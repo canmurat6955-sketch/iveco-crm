@@ -3883,6 +3883,49 @@ IVECO ERC Samsun Otomotiv
                 <FiMessageSquare size={19} /> Bu Araç İçin WhatsApp'tan Hemen Fiyat & Bilgi Al
               </button>
 
+              <button
+                type="button"
+                onClick={() => {
+                  const activeBankObj = visibleFinderBanks.find(b => b.id === activeFinderBankId);
+                  const bankTitle = lockedBank?.name || activeBankObj?.name || 'IVECO Anlaşmalı Banka';
+                  const campLine = loanCurrencyMode === 'EUR' && activeEurCampaign
+                    ? `• Seçilen Euro Kredisi: ${activeEurCampaign.title} — Aylık *€${(activeEurCampaign.monthly || 0).toLocaleString('tr-TR')} / Ay* (Toplam: €${(activeEurCampaign.total || 0).toLocaleString('tr-TR')})`
+                    : activeCampaign
+                      ? `• Seçilen Kredi Planı (${bankTitle}): ${activeCampaign.title} — Aylık *${(activeCampaign.monthly || 0).toLocaleString('tr-TR')} TL / Ay* (Toplam: ${(activeCampaign.total || (activeCampaign.monthly * activeCampaign.term) || 0).toLocaleString('tr-TR')} TL)`
+                      : `• Kredi Kampanyası: 1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay) veya 6 Ay Ödemesiz Ticari Kredi`;
+                  recordCustomerFootprint('Hesap Özeti Ortağa / Muhasebeciye Gönderildi', matched?.modelTitle, campLine);
+                  const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_ortak_muhasebe_secici${lockedBank ? `&bank=${lockedBank.id}` : ''}`;
+                  const msg =
+                    `📋 *2026 IVECO ARAÇ FİYAT, KREDİ & MUHASEBE HESAP ÖZETİ*\n\n` +
+                    `🚛 *Seçilen Araç:* *${matched?.fullTitle || matched?.title}*\n` +
+                    `💰 *Fiyat Bilgisi:* ${matched?.priceRange || '-'}\n` +
+                    `${campLine}\n` +
+                    `⚖️ *Kantar & İstiap:* ${matched?.kantarTitle || '-'} (${matched?.kantarDesc || ''})\n` +
+                    `🧾 *Muhasebe & Vergi Avantajı:* %20 İndirilecek KDV tek seferde mahsup edilir; ticari şaside kıst amortisman yoktur, 1. yıl %20 tam amortisman gider yazılabilir.\n\n` +
+                    `📞 *Yetkili:* ${SALES_REP.name} — ${SALES_REP.phoneDisplay} (IVECO ERC Samsun Otomotiv)\n` +
+                    `👇 *Detaylı fiyat, takas ve kredi hesaplama ekranı:*\n${shareUrl}`;
+                  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+                }}
+                style={{
+                  width: '100%',
+                  background: 'rgba(16, 185, 129, 0.16)',
+                  color: '#6ee7b7',
+                  border: '1.5px solid rgba(16, 185, 129, 0.5)',
+                  borderRadius: '11px',
+                  padding: '11px 14px',
+                  fontWeight: 900,
+                  fontSize: isMobileView ? '0.82rem' : '0.86rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '7px',
+                  cursor: 'pointer',
+                  marginBottom: '12px'
+                }}
+              >
+                📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
+              </button>
+
               {!submitted ? (
                 <form onSubmit={handleSubmitLead} style={{ background: 'rgba(15, 23, 42, 0.78)', border: '1px solid rgba(56, 189, 248, 0.28)', borderRadius: '12px', padding: '12px' }}>
                   <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>

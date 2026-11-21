@@ -710,39 +710,105 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     return `🚛 Resmi Kantar Uyumlu • 🏦 ${lockedBank ? `${lockedBank.name} Özel` : 'Anlaşmalı Banka & Katılım'} Finansmanı`;
   };
 
-  const handleShareWithPartner = (vehicle, effectiveTlPrice, vatShieldTl, remainingAfterTradeIn, monthlyPaymentEst) => {
-    const netMatrah = effectiveTlPrice > 0 ? Math.round(effectiveTlPrice - vatShieldTl) : 0;
+  const handleShareWithPartner = (
+    vehicle,
+    effectiveTlPrice,
+    vatShieldTl,
+    remainingAfterTradeIn,
+    monthlyPaymentEst,
+    calcDetails = {}
+  ) => {
+    const friendly = getFriendlyVehicleDisplay(vehicle);
+    const fullLoanPrice = calcDetails.fullPriceForLoan || vehicle.campaignPrice || effectiveTlPrice || 0;
+    const cashPriceVal = effectiveTlPrice || vehicle.cashPrice || fullLoanPrice;
+    const activeVat = vatShieldTl > 0 ? vatShieldTl : (cashPriceVal > 0 ? Math.round(cashPriceVal - (cashPriceVal / 1.20)) : 0);
+    const netMatrah = cashPriceVal > 0 ? Math.round(cashPriceVal - activeVat) : 0;
     const firstYearAmortisman = netMatrah > 0 ? Math.round(netMatrah * 0.20) : 0;
     const corpTaxShield = firstYearAmortisman > 0 ? Math.round(firstYearAmortisman * 0.25) : 0;
+    const totalTaxGain = activeVat + corpTaxShield;
+
+    const isEurMode = calcDetails.currency === 'EUR' || (vehicle.currency === 'EUR' && !calcDetails.forceTl);
+    const activeTradeIn = Number(calcDetails.tradeIn ?? tradeInValue ?? 0);
+    const activeTermVal = Number(calcDetails.term ?? tradeInTerm ?? 12);
+    const activeGrace = Number(calcDetails.graceMonths ?? inlineGraceMonths ?? 0);
+    const activeRatePct = Number(calcDetails.ratePct ?? 0);
+    const activeTotalRepayment = Number(calcDetails.totalRepayment ?? (monthlyPaymentEst * activeTermVal) ?? 0);
+
     if (onTrackFootprint) {
       onTrackFootprint(
-        '📤 KDV & Kampanya Tablosu Mali Müşavire / Ortağa İletildi',
+        '📤 Tüm Hesap & KDV Özeti Ortağa / Muhasebeciye Gönderildi',
         vehicle.model,
-        `KDV Avantajı: ${vatShieldTl.toLocaleString('tr-TR')} TL | 1.Yıl Amortisman: ${firstYearAmortisman.toLocaleString('tr-TR')} TL`
+        isEurMode
+          ? `Euro Kredi: €${(calcDetails.eurRemaining || 0).toLocaleString('tr-TR')} (${activeTermVal} Ay x ~€${(calcDetails.eurMonthly || 0).toLocaleString('tr-TR')}/Ay)`
+          : `Peşinat/Takas: ${activeTradeIn.toLocaleString('tr-TR')} TL | Kredi: ${(remainingAfterTradeIn || 0).toLocaleString('tr-TR')} TL (${activeTermVal} Ay x ~${(monthlyPaymentEst || 0).toLocaleString('tr-TR')} TL/Ay)`
       );
     }
+
     const bankQuery = lockedBank ? `&bank=${lockedBank.id}` : '';
-    const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_muhasebe_paylasim${bankQuery}`;
-    const priceLine = vehicle.isCustomPrice
-      ? `💰 *Fiyat:* Özel Şantiye / Proje Teklifi`
-      : vehicle.currency === 'EUR'
-        ? `💰 *Net Fiyat:* €${(vehicle.eurPrice || vehicle.cashPrice || 0).toLocaleString('tr-TR')} (+%20 KDV)`
-        : `💰 *Fatura Toplamı (KDV Dahil):* ${effectiveTlPrice.toLocaleString('tr-TR')} TL\n📐 *KDV Hariç Net Matrah:* ~${netMatrah.toLocaleString('tr-TR')} TL`;
-    const vatLine = vatShieldTl > 0
-      ? `\n🧾 *İndirilecek %20 KDV (Tek Seferde Mahsup):* ~${vatShieldTl.toLocaleString('tr-TR')} TL\n📉 *1. Yıl Tam Amortisman Gideri (%20 - Ticari Şaside Kıst Amortisman Yok):* ~${firstYearAmortisman.toLocaleString('tr-TR')} TL (~${corpTaxShield.toLocaleString('tr-TR')} TL Kurumlar Vergisi Avantajı)\n⚡ *Yıl Sonu Fatura Notu:* Üstyapının (kasa/frigo/tente) tamamlanmasını beklemeden *ŞASİ faturası hemen kesilip* 2026 KDV ve amortisman hakkı kullanılabilir.`
+    const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_ortak_muhasebe_hesap${bankQuery}`;
+    const bankNameLabel = lockedBank ? lockedBank.name : 'IVECO Anlaşmalı Banka (Kuveyt Türk / Albaraka / Garanti / TEB)';
+
+    let priceBlock = '';
+    if (vehicle.isCustomPrice) {
+      priceBlock = `💰 *Fiyat:* Özel Şantiye / Proje Teklifi`;
+    } else if (vehicle.currency === 'EUR') {
+      const eurBase = vehicle.eurPrice || vehicle.cashPrice || 0;
+      priceBlock =
+        `💰 *Net Euro Fiyatı:* €${eurBase.toLocaleString('tr-TR')} (+%20 KDV)\n` +
+        `💱 *TL Fatura Karşılığı (KDV Dahil):* ~${fullLoanPrice.toLocaleString('tr-TR')} TL (Kur: ${tcmbEurRate.toFixed(2)} TL)`;
+    } else {
+      priceBlock =
+        `💵 *Nakit / Peşin Alım Fiyatı (KDV Dahil):* *${cashPriceVal.toLocaleString('tr-TR')} TL*\n` +
+        (fullLoanPrice !== cashPriceVal
+          ? `💳 *Kredili / Kampanyalı Liste Fiyatı:* ${fullLoanPrice.toLocaleString('tr-TR')} TL (Nakit İndirimi: ${(fullLoanPrice - cashPriceVal).toLocaleString('tr-TR')} TL)`
+          : `💳 *Kredili / Kampanyalı Fiyat:* ${fullLoanPrice.toLocaleString('tr-TR')} TL`);
+    }
+
+    let loanBlock = '';
+    if (!vehicle.isCustomPrice) {
+      if (isEurMode && calcDetails.eurFullPrice > 0) {
+        const eurGraceText = calcDetails.eurGraceMonths === 6 ? 'İlk 6 Ay 0 € Ödemesiz + ' : '';
+        loanBlock =
+          `\n\n💶 *TAKAS & İHRACATÇI EURO (€) KREDİ HESABI*\n` +
+          `• *Araç Euro Bedeli:* ~€${(calcDetails.eurFullPrice || 0).toLocaleString('tr-TR')}\n` +
+          `• *Peşinat / Takasımız:* -€${(calcDetails.eurTradeIn || 0).toLocaleString('tr-TR')}\n` +
+          `• *Kullanılacak Euro Kredisi:* *€${(calcDetails.eurRemaining || 0).toLocaleString('tr-TR')}*\n` +
+          `• *Vade & Oran:* ${eurGraceText}${calcDetails.eurTerm || 36} Ay • ${calcDetails.eurRatePct === 0 ? '*%0 Kâr Payı / Faiz*' : `Aylık %${Number(calcDetails.eurRatePct || 0).toFixed(2)}`}\n` +
+          `• *Aylık Taksit:* *~€${(calcDetails.eurMonthly || 0).toLocaleString('tr-TR')} / Ay*\n` +
+          `• *Toplam Geri Ödeme:* ~€${(calcDetails.eurTotal || 0).toLocaleString('tr-TR')}`;
+      } else if (remainingAfterTradeIn > 0) {
+        const graceText = activeGrace === 6 ? 'İlk 6 Ay 0 TL Ödemesiz + ' : '';
+        const rateText = activeRatePct === 0 ? '*%0 Faiz / Kâr Payı (Sübvansiyonlu)*' : `Aylık %${activeRatePct.toFixed(2)}`;
+        loanBlock =
+          `\n\n💳 *TAKAS & KREDİ ÖDEME PLANI HESABI*\n` +
+          `• *Finansman Kurumu:* ${bankNameLabel}\n` +
+          `• *Araç Bedeli:* ${fullLoanPrice.toLocaleString('tr-TR')} TL\n` +
+          `• *Peşinat / Takas Bedeli:* -${activeTradeIn.toLocaleString('tr-TR')} TL\n` +
+          `• *Kullandırılacak Kredi:* *${remainingAfterTradeIn.toLocaleString('tr-TR')} TL*\n` +
+          `• *Vade & Kampanya Oranı:* ${graceText}*${activeTermVal} Ay* • ${rateText}\n` +
+          `• *Aylık Taksit:* *~${monthlyPaymentEst.toLocaleString('tr-TR')} TL / Ay*\n` +
+          `• *Toplam Kredi Geri Ödemesi:* ~${activeTotalRepayment.toLocaleString('tr-TR')} TL` +
+          (activeTradeIn > 0 ? `\n• *Peşinat/Takas Dahil Toplam Maliyet:* ~${(activeTotalRepayment + activeTradeIn).toLocaleString('tr-TR')} TL` : '');
+      }
+    }
+
+    const vatBlock = activeVat > 0
+      ? `\n\n🧾 *MUHASEBE, %20 KDV & TAM AMORTİSMAN ÖZETİ*\n` +
+        `• *KDV Hariç Net Fatura Matrahı:* ~${netMatrah.toLocaleString('tr-TR')} TL\n` +
+        `• *1. İndirilecek %20 KDV (Tek Seferde Mahsup):* *~${activeVat.toLocaleString('tr-TR')} TL*\n` +
+        `• *2. 1. Yıl Tam Amortisman Gideri (%20 - Kıst Yok):* *~${firstYearAmortisman.toLocaleString('tr-TR')} TL*\n` +
+        `• *3. Kurumlar Vergisi Kalkanı (%25):* *~${corpTaxShield.toLocaleString('tr-TR')} TL*\n` +
+        `✅ *1. Yıl Toplam KDV + Vergi Avantajı:* *~${totalTaxGain.toLocaleString('tr-TR')} TL*\n` +
+        `⚡ *Not:* Ticari şaside kıst amortisman yoktur; üstyapı bitmeden şasi faturası hemen kesilip vergiden düşülebilir.`
       : '';
-    const bankPrefix = lockedBank ? `${lockedBank.name} • ` : '';
-    const loanLine = (!vehicle.isCustomPrice && vehicle.currency !== 'EUR' && remainingAfterTradeIn > 0)
-      ? `\n💳 *Kampanya Özeti:* ${bankPrefix}1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay) | ${Number(tradeInValue || 0).toLocaleString('tr-TR')} TL Peşinat/Takas Sonrası Kalan: ${remainingAfterTradeIn.toLocaleString('tr-TR')} TL (~${monthlyPaymentEst.toLocaleString('tr-TR')} TL/Ay)`
-      : `\n💳 *Kampanya Özeti:* ${bankPrefix}1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay) veya 6 Ay Ödemesiz Ticari Kredi`;
 
     const text =
-      `📋 *2026 IVECO Yıl Sonu KDV, Amortisman & Kampanya Tablosu (Mali Müşavir / Muhasebe Özeti)*\n` +
-      `🚛 *Model:* ${vehicle.model} (${vehicle.category})\n` +
-      `${priceLine}${vatLine}${loanLine}\n` +
-      `👤 *Yetkili:* Satış Sorumlusu Can Murat — 0544 622 59 31 (IVECO ERC Samsun Otomotiv)\n\n` +
-      `👇 Tüm modellerin KDV tablosu, kredi ve kantar detaylarını buradan inceleyebilirsin:\n\n` +
-      `${shareUrl}`;
+      `📋 *2026 IVECO ARAÇ FİYAT, KREDİ, TAKAS & MUHASEBE HESAP ÖZETİ*\n\n` +
+      `🚛 *Araç:* *${friendly.title}*\n` +
+      `📌 *Fabrika Modeli:* ${vehicle.model} (${vehicle.category})\n` +
+      `${priceBlock}${loanBlock}${vatBlock}\n\n` +
+      `📞 *Yetkili:* Satış Sorumlusu Can Murat — 0544 622 59 31 (IVECO ERC Samsun Otomotiv)\n` +
+      `👇 *Canlı hesaplama ve tüm modeller için bağlantı:*\n${shareUrl}`;
 
     const waShareUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(waShareUrl, '_blank', 'noopener,noreferrer');
@@ -1170,33 +1236,78 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleGeneralTradeInSubmit}
-                style={{
-                  width: isMobileView ? '100%' : 'auto',
-                  background: uploadedPhotoCount === 4
-                    ? 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)'
-                    : 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
-                  color: uploadedPhotoCount === 4 ? '#fff' : '#0f172a',
-                  border: 'none',
-                  borderRadius: '9px',
-                  padding: '10px 14px',
-                  fontSize: '0.78rem',
-                  fontWeight: 800,
-                  cursor: 'pointer',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '6px',
-                  boxShadow: '0 4px 12px rgba(34, 197, 94, 0.3)'
-                }}
-              >
-                <FiMessageSquare size={14} />
-                {uploadedPhotoCount === 4
-                  ? '4 Resmi & Takas Hesabımı Gönder'
-                  : `4 Resmi Ekle & Takasla Fiyat Al (${uploadedPhotoCount}/4)`}
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', width: isMobileView ? '100%' : 'auto' }}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const targetVeh = tradeInCatalogModels.find(v => v.id === selectedTradeInVehicleId) || tradeInCatalogModels[0];
+                    if (targetVeh) {
+                      const vatAmt = Math.round(tradeInCalc.vehiclePrice - (tradeInCalc.vehiclePrice / 1.20));
+                      handleShareWithPartner(
+                        targetVeh,
+                        tradeInCalc.vehiclePrice,
+                        vatAmt,
+                        tradeInCalc.remainingPrincipal,
+                        tradeInCalc.monthlyPayment,
+                        {
+                          fullPriceForLoan: tradeInCalc.vehiclePrice,
+                          tradeIn: tradeInCalc.safeTradeVal,
+                          term: tradeInCalc.term,
+                          graceMonths: tradeInCalc.graceMonths,
+                          ratePct: tradeInCalc.appliedRatePct,
+                          totalRepayment: tradeInCalc.totalRepayment,
+                          forceTl: true
+                        }
+                      );
+                    }
+                  }}
+                  style={{
+                    flex: isMobileView ? '1 1 100%' : 'initial',
+                    background: 'rgba(16, 185, 129, 0.2)',
+                    color: '#6ee7b7',
+                    border: '1.5px solid rgba(16, 185, 129, 0.55)',
+                    borderRadius: '9px',
+                    padding: '10px 14px',
+                    fontSize: '0.78rem',
+                    fontWeight: 900,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px'
+                  }}
+                >
+                  📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WA)
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleGeneralTradeInSubmit}
+                  style={{
+                    flex: isMobileView ? '1 1 100%' : 'initial',
+                    background: uploadedPhotoCount === 4
+                      ? 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)'
+                      : 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+                    color: uploadedPhotoCount === 4 ? '#fff' : '#0f172a',
+                    border: 'none',
+                    borderRadius: '9px',
+                    padding: '10px 14px',
+                    fontSize: '0.78rem',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    boxShadow: '0 4px 12px rgba(34, 197, 94, 0.3)'
+                  }}
+                >
+                  <FiMessageSquare size={14} />
+                  {uploadedPhotoCount === 4
+                    ? '4 Resmi & Takas Hesabımı Gönder'
+                    : `4 Resmi Ekle & Takasla Fiyat Al (${uploadedPhotoCount}/4)`}
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -3015,6 +3126,48 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           💬 Euro Kredi & Dip Fiyatı Sor
                         </button>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleShareWithPartner(
+                            vehicle,
+                            effectiveTlPrice,
+                            vatShieldTl,
+                            remainingAfterTradeIn,
+                            monthlyPaymentEst,
+                            {
+                              currency: 'EUR',
+                              fullPriceForLoan,
+                              eurFullPrice: fullPriceEurForLoan,
+                              eurTradeIn: Number(eurTradeInValue) || 0,
+                              eurRemaining: remainingEurAfterTradeIn,
+                              eurTerm: activeEurTerm,
+                              eurGraceMonths: inlineEurGraceMonths,
+                              eurRatePct: appliedEurRatePct,
+                              eurMonthly: monthlyEurPaymentEst,
+                              eurTotal: totalEurRepaymentEst
+                            }
+                          )
+                        }
+                        style={{
+                          width: '100%',
+                          padding: '8px 10px',
+                          borderRadius: '7px',
+                          background: 'rgba(16, 185, 129, 0.2)',
+                          border: '1.5px solid rgba(16, 185, 129, 0.55)',
+                          color: '#6ee7b7',
+                          fontSize: '0.71rem',
+                          fontWeight: 900,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '5px'
+                        }}
+                      >
+                        📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
+                      </button>
                     </>
                   ) : (
                     <>
@@ -3299,6 +3452,45 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           💬 Son Dip Fiyat & Taksiti Sor
                         </button>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleShareWithPartner(
+                            vehicle,
+                            effectiveTlPrice,
+                            vatShieldTl,
+                            remainingAfterTradeIn,
+                            monthlyPaymentEst,
+                            {
+                              fullPriceForLoan,
+                              tradeIn: Number(tradeInValue) || 0,
+                              term: activeTerm,
+                              graceMonths: inlineGraceMonths,
+                              ratePct: appliedTlRatePct,
+                              totalRepayment: totalTlRepaymentEst,
+                              forceTl: true
+                            }
+                          )
+                        }
+                        style={{
+                          width: '100%',
+                          padding: '8px 10px',
+                          borderRadius: '7px',
+                          background: 'rgba(16, 185, 129, 0.2)',
+                          border: '1.5px solid rgba(16, 185, 129, 0.55)',
+                          color: '#6ee7b7',
+                          fontSize: '0.71rem',
+                          fontWeight: 900,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          gap: '5px'
+                        }}
+                      >
+                        📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
+                      </button>
                     </>
                   )}
                 </div>
@@ -3374,6 +3566,59 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   {vehicle.isCustomPrice ? 'Özel Dip Fiyatı Sor' : 'Son Oluru / Dip Fiyatı Sor'}
                 </button>
               </div>
+
+              {!vehicle.isCustomPrice && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleShareWithPartner(
+                      vehicle,
+                      effectiveTlPrice,
+                      vatShieldTl,
+                      remainingAfterTradeIn,
+                      monthlyPaymentEst,
+                      {
+                        currency: inlineCalcCurrency === 'EUR' || vehicle.currency === 'EUR' ? 'EUR' : 'TRY',
+                        fullPriceForLoan,
+                        tradeIn: Number(tradeInValue) || 0,
+                        term: activeTerm,
+                        graceMonths: inlineGraceMonths,
+                        ratePct: appliedTlRatePct,
+                        totalRepayment: totalTlRepaymentEst,
+                        eurFullPrice: fullPriceEurForLoan,
+                        eurTradeIn: Number(eurTradeInValue) || 0,
+                        eurRemaining: remainingEurAfterTradeIn,
+                        eurTerm: activeEurTerm,
+                        eurGraceMonths: inlineEurGraceMonths,
+                        eurRatePct: appliedEurRatePct,
+                        eurMonthly: monthlyEurPaymentEst,
+                        eurTotal: totalEurRepaymentEst
+                      }
+                    )
+                  }
+                  style={{
+                    marginTop: '6px',
+                    width: '100%',
+                    background: 'rgba(15, 23, 42, 0.65)',
+                    color: '#6ee7b7',
+                    border: '1px solid rgba(16, 185, 129, 0.42)',
+                    borderRadius: '8px',
+                    padding: '7px 8px',
+                    fontSize: '0.70rem',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '5px',
+                    textAlign: 'center',
+                    lineHeight: 1.2
+                  }}
+                  title="Bu aracın fiyat, kredi/takas ve %20 KDV & amortisman hesabını WhatsApp'tan ortağına veya muhasebecine gönder"
+                >
+                  📤 Tüm Hesabı & KDV Özetini Ortağıma / Muhasebecime Gönder
+                </button>
+              )}
             </div>
           );
         })}
