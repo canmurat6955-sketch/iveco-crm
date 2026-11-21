@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { IVECO_PRICING_CATALOG, getVehicleSticker } from '../../../data/ivecoPricingCatalog';
 import { calculatePartnerVehiclePricing } from '../../../data/partnerProtocols';
 import { fetchTcmbEurRate } from '../../../api/client';
-import { openWhatsAppChat } from '../../../utils/openExternal';
+import { openWhatsAppChat, openWhatsAppPartnerShare } from '../../../utils/openExternal';
 import { FiTruck, FiSearch, FiFilter, FiCheck, FiMessageSquare, FiExternalLink, FiDollarSign, FiTag, FiCamera } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
@@ -810,8 +810,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       `📞 *Yetkili:* Satış Sorumlusu Can Murat — 0544 622 59 31 (IVECO ERC Samsun Otomotiv)\n` +
       `👇 *Canlı hesaplama ve tüm modeller için bağlantı:*\n${shareUrl}`;
 
-    const waShareUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
-    window.open(waShareUrl, '_blank', 'noopener,noreferrer');
+    openWhatsAppPartnerShare(text, friendly.title);
   };
 
   const handleVehicleTradeIn = (vehicle) => {
@@ -3768,7 +3767,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             `💳 *Aktif Kredi Kampanyası:* ${lockedBank ? `${lockedBank.name} • ` : ''}${activeLoanShareSummary}\n\n` +
             `📞 *Yetkili:* Satış Sorumlusu Can Murat — 0544 622 59 31 (IVECO ERC Samsun Otomotiv)\n` +
             `👇 *Canlı katalog ve tüm modellerin KDV tablosu:*\n${shareUrl}`;
-          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+          openWhatsAppPartnerShare(msg, selectedModalVeh?.model || '2026 KDV & Kampanya Tablosu');
         };
 
         return (

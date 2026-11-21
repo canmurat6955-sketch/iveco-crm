@@ -62,3 +62,27 @@ export const openWhatsAppChat = (phone, text = '') => {
   }, 1400);
 };
 
+/**
+ * Tüm hesap özetini (Fiyat + Kredi/Takas + %20 KDV & Amortisman) ortağa veya
+ * muhasebeciye WhatsApp üzerinden göndermek için:
+ * 1) Metni anında panoya (clipboard) kopyalar,
+ * 2) Hem Bilgisayar (WhatsApp Desktop - numara girerek doğrudan sohbet açma)
+ *    hem Mobil (Rehberden kişi seçme) seçeneklerini içeren gönderim penceresini açar.
+ */
+export const openWhatsAppPartnerShare = (text = '', title = 'IVECO 2026 Hesap Özeti') => {
+  if (typeof window === 'undefined') return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+  } catch {
+    // ignore clipboard error
+  }
+  window.dispatchEvent(
+    new CustomEvent('iveco:open-partner-share', {
+      detail: { text, title }
+    })
+  );
+};
+
+

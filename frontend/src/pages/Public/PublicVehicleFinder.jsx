@@ -33,7 +33,7 @@ import {
   FiMail
 } from 'react-icons/fi';
 import { getPublicOrigin } from '../../utils/publicUrl';
-import { openWhatsAppChat } from '../../utils/openExternal';
+import { openWhatsAppChat, openWhatsAppPartnerShare, openExternal } from '../../utils/openExternal';
 import { getVehicleSticker } from '../../data/ivecoPricingCatalog';
 import PricingCatalogTab from './components/PricingCatalogTab';
 import BodyStructureTab from './components/BodyStructureTab';
@@ -884,6 +884,32 @@ export default function PublicVehicleFinder() {
   const [sendContactName, setSendContactName] = useState(nameParam || '');
   const [sendTemplate, setSendTemplate] = useState('vip'); // 'vip' | 'quick' | 'heavy'
   const [showQrCode, setShowQrCode] = useState(false);
+
+  // Ortağa / Muhasebeciye Tüm Hesabı WhatsApp'tan Gönderme Penceresi
+  const [partnerShareModal, setPartnerShareModal] = useState(null);
+  const [partnerTargetPhone, setPartnerTargetPhone] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    try {
+      return window.localStorage.getItem('iveco_partner_share_phone_v1') || '';
+    } catch {
+      return '';
+    }
+  });
+
+  useEffect(() => {
+    const onOpenPartnerShare = (e) => {
+      const detail = e?.detail;
+      if (detail?.text) {
+        setPartnerShareModal({
+          text: detail.text,
+          title: detail.title || 'IVECO 2026 Hesap Özeti'
+        });
+        toast.success('📋 Tüm hesap özeti hazırlandı ve panoya kopyalandı!');
+      }
+    };
+    window.addEventListener('iveco:open-partner-share', onOpenPartnerShare);
+    return () => window.removeEventListener('iveco:open-partner-share', onOpenPartnerShare);
+  }, []);
 
   useEffect(() => {
     if (companyParam) {
@@ -3904,7 +3930,7 @@ IVECO ERC Samsun Otomotiv
                     `🧾 *Muhasebe & Vergi Avantajı:* %20 İndirilecek KDV tek seferde mahsup edilir; ticari şaside kıst amortisman yoktur, 1. yıl %20 tam amortisman gider yazılabilir.\n\n` +
                     `📞 *Yetkili:* ${SALES_REP.name} — ${SALES_REP.phoneDisplay} (IVECO ERC Samsun Otomotiv)\n` +
                     `👇 *Detaylı fiyat, takas ve kredi hesaplama ekranı:*\n${shareUrl}`;
-                  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+                  openWhatsAppPartnerShare(msg, matched?.fullTitle || matched?.title);
                 }}
                 style={{
                   width: '100%',
@@ -4811,6 +4837,234 @@ IVECO ERC Samsun Otomotiv
             >
               <FiMessageSquare size={14} /> Son Dip Fiyatı Sor (WA)
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── 📤 ORTAĞA / MUHASEBECİYE TÜM HESABI WHATSAPP'TAN GÖNDERME PENCERESİ ── */}
+      {partnerShareModal && (
+        <div
+          onClick={() => setPartnerShareModal(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10050,
+            background: 'rgba(2, 6, 23, 0.86)',
+            backdropFilter: 'blur(6px)',
+            WebkitBackdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '12px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '540px',
+              maxHeight: '88dvh',
+              overflowY: 'auto',
+              WebkitOverflowScrolling: 'touch',
+              background: 'linear-gradient(165deg, #0f172a 0%, #172554 100%)',
+              border: '2px solid #10b981',
+              borderRadius: '16px',
+              padding: isMobileView ? '14px' : '18px',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.75)',
+              color: '#f8fafc',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
+              <div>
+                <div style={{ fontSize: '0.72rem', fontWeight: 900, color: '#4ade80', textTransform: 'uppercase' }}>
+                  📤 ORTAĞA / MALİ MÜŞAVİRE WHATSAPP HESAP AKTARIMI
+                </div>
+                <h3 style={{ margin: '2px 0 0', fontSize: isMobileView ? '1rem' : '1.08rem', fontWeight: 900, color: '#ffffff' }}>
+                  {partnerShareModal.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPartnerShareModal(null)}
+                style={{
+                  background: 'rgba(255,255,255,0.1)',
+                  border: 'none',
+                  color: '#cbd5e1',
+                  borderRadius: '8px',
+                  padding: '6px 10px',
+                  fontSize: '0.82rem',
+                  fontWeight: 900,
+                  cursor: 'pointer'
+                }}
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* 1. YOL: Numara Yazarak Doğrudan WhatsApp Masaüstü / Mobil Uygulamasından Gönder */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const digits = (partnerTargetPhone || '').replace(/\D/g, '');
+                if (digits.length < 10) {
+                  toast.error('Lütfen ortağınızın veya muhasebecinizin 10 haneli cep numarasını yazın (Örn: 05XX XXX XX XX)');
+                  return;
+                }
+                try {
+                  window.localStorage.setItem('iveco_partner_share_phone_v1', partnerTargetPhone.trim());
+                } catch {}
+                toast.success('📲 WhatsApp açılıyor, tüm hesap mesaj kutusuna aktarıldı!');
+                openWhatsAppChat(partnerTargetPhone.trim(), partnerShareModal.text);
+              }}
+              style={{
+                background: 'rgba(16, 185, 129, 0.14)',
+                border: '1.5px solid rgba(16, 185, 129, 0.5)',
+                borderRadius: '12px',
+                padding: '12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px'
+              }}
+            >
+              <label style={{ fontSize: '0.76rem', fontWeight: 900, color: '#6ee7b7' }}>
+                1️⃣ Ortağınızın veya Muhasebecinizin WhatsApp Numarasını Yazıp Direkt Gönderin:
+              </label>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                <input
+                  type="tel"
+                  value={partnerTargetPhone}
+                  onChange={(e) => setPartnerTargetPhone(formatPhoneInput(e.target.value))}
+                  placeholder="05XX XXX XX XX (Ortak / Muhasebeci Tel)"
+                  autoFocus={!isMobileView}
+                  style={{
+                    flex: '1 1 200px',
+                    padding: '10px 12px',
+                    borderRadius: '9px',
+                    border: '1.5px solid #10b981',
+                    background: 'rgba(2, 6, 23, 0.9)',
+                    color: '#ffffff',
+                    fontSize: '16px',
+                    fontWeight: 800
+                  }}
+                />
+                <button
+                  type="submit"
+                  style={{
+                    flex: isMobileView ? '1 1 100%' : 'initial',
+                    background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '9px',
+                    padding: '10px 16px',
+                    fontSize: '0.82rem',
+                    fontWeight: 900,
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '6px',
+                    boxShadow: '0 4px 14px rgba(34, 197, 94, 0.4)'
+                  }}
+                >
+                  📲 Numaraya WhatsApp'tan Gönder
+                </button>
+              </div>
+              <div style={{ fontSize: '0.68rem', color: '#a7f3d0' }}>
+                💡 Bilgisayarda (WhatsApp Masaüstü) ve telefonda numaraya doğrudan tüm hesap dökümüyle sohbet açar.
+              </div>
+            </form>
+
+            {/* 2. YOL: Numara Yazmadan Rehberden Seç veya Kopyala */}
+            <div style={{ display: 'grid', gridTemplateColumns: isMobileView ? '1fr' : '1fr 1fr', gap: '8px' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  const encoded = encodeURIComponent(partnerShareModal.text);
+                  if (isMobileView && navigator.share) {
+                    navigator.share({ title: partnerShareModal.title, text: partnerShareModal.text }).catch(() => {
+                      window.location.href = `whatsapp://send?text=${encoded}`;
+                    });
+                  } else if (isMobileView) {
+                    window.location.href = `whatsapp://send?text=${encoded}`;
+                  } else {
+                    openExternal(`https://web.whatsapp.com/send?text=${encoded}`);
+                  }
+                }}
+                style={{
+                  background: 'rgba(2, 132, 199, 0.25)',
+                  border: '1.5px solid #38bdf8',
+                  color: '#e0f2fe',
+                  borderRadius: '9px',
+                  padding: '10px 12px',
+                  fontSize: '0.77rem',
+                  fontWeight: 900,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px'
+                }}
+              >
+                📱 {isMobileView ? 'Rehberden Kişi Seçerek Gönder' : 'WhatsApp Web’den Kişi Seç'}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  try {
+                    navigator.clipboard.writeText(partnerShareModal.text);
+                    toast.success('✅ Tüm hesap kopyalandı! WhatsApp sohbetine yapıştırabilirsiniz (Ctrl+V).');
+                  } catch {
+                    toast.error('Kopyalanamadı, aşağıdaki kutudan seçip kopyalayabilirsiniz.');
+                  }
+                }}
+                style={{
+                  background: 'rgba(245, 158, 11, 0.2)',
+                  border: '1.5px solid #f59e0b',
+                  color: '#fde68a',
+                  borderRadius: '9px',
+                  padding: '10px 12px',
+                  fontSize: '0.77rem',
+                  fontWeight: 900,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px'
+                }}
+              >
+                📋 Tüm Hesabı Kopyala (Yapıştır)
+              </button>
+            </div>
+
+            {/* 3. Tam Hesap Dökümü Önizlemesi */}
+            <div>
+              <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#94a3b8', marginBottom: '4px', display: 'flex', justifyContent: 'space-between' }}>
+                <span>📋 GÖNDERİLECEK TAM HESAP DÖKÜMÜ:</span>
+                <span style={{ color: '#4ade80' }}>✓ Otomatik Kopyalandı</span>
+              </div>
+              <textarea
+                readOnly
+                value={partnerShareModal.text}
+                rows={10}
+                onClick={(e) => e.target.select()}
+                style={{
+                  width: '100%',
+                  background: 'rgba(2, 6, 23, 0.85)',
+                  border: '1px solid rgba(148, 163, 184, 0.3)',
+                  borderRadius: '10px',
+                  padding: '10px',
+                  color: '#e2e8f0',
+                  fontSize: '0.74rem',
+                  fontFamily: 'inherit',
+                  lineHeight: 1.45,
+                  resize: 'vertical'
+                }}
+              />
+            </div>
           </div>
         </div>
       )}
