@@ -16,8 +16,8 @@ import {
 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
-const STEP_DURATION_SEC = 4.5; // Her sahne 4.5 saniye (Ahmet Neural erkek spiker sesinin doğal hızda 1.0x okunması için)
-const DURATION_SEC = STEP_DURATION_SEC * 4; // 4 adım x 4.5 saniye = 18 saniye
+const STEP_DURATION_SEC = 5.6; // Her sahne 5.6 saniye (Ahmet Neural erkek spiker sesinin 1.0x doğal hızda kesilmeden okunması için)
+const DURATION_SEC = STEP_DURATION_SEC * 4; // 4 adım x 5.6 saniye = 22.4 saniye (WhatsApp Durum 30 sn sınırına tam uyumlu)
 const FPS = 30;
 const CANVAS_W = 1080;
 const CANVAS_H = 1920;
@@ -56,8 +56,8 @@ const VIDEO_SCENARIOS = [
       {
         badge: 'ADIM 1 / 4 • RESİMLİ 6 ARAÇ GRUBUNDAN BİRİNE DOKUNUN',
         title: '1. Üstten Araç Grubunu Seçin & Çoktan Seçmeli Başlasın',
-        subtitle: '3.5T Kamyonet, Panelvan, 7T Kamyon, Eurocargo, S-Way Çekici veya T-Way Mikser/Hafriyat.',
-        voiceover: 'Üstten araç grubunu seçip çoktan seçmeli adımlarla modelinizi belirleyin.',
+        subtitle: 'Daily, Eurocargo, S-Way (Es-Wey) Çekici veya T-Way (Ti-Wey) Mikser/Hafriyat.',
+        voiceover: 'Daily, Eurocargo, S-Way çekici veya T-Way şantiye grubunu tek dokunuşla seçin.',
         audioUrl: '/audio/wa-scenarios/kilavuz_1.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -66,16 +66,16 @@ const VIDEO_SCENARIOS = [
         badge: 'ADIM 2 / 4 • TEK/ÇİFT TEKER → KISA/ORTA/UZUN ŞASİ → VİTES',
         title: '2. Teker Tipini, Şasi Boyunu ve Vitesi Seçin',
         subtitle: '10 kart arasında kaybolmadan: 1. Çift/Tek Teker → 2. Kısa/Orta/Uzun Şasi → 3. Manuel/Otomatik!',
-        voiceover: 'Teker tipini, kısa orta uzun şasi boyunu ve vitesinizi tek dokunuşla seçin.',
+        voiceover: 'Teker tipini, kısa orta uzun şasi boyunu ve vitesinizi saniyeler içinde belirleyin.',
         audioUrl: '/audio/wa-scenarios/kilavuz_2.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
       },
       {
-        badge: 'ADIM 3 / 4 • KART İÇİ TAKSİT HESAPLA & SON DİP FİYATI SOR',
-        title: "3. Kart İçinden Taksit Hesaplayın veya Dip Fiyatı Sorun",
-        subtitle: 'TL veya İhracatçı Euro Kredisi taksitini görün, yeşil tuşla Can Murat’a son oluru sorun!',
-        voiceover: 'Kartın içinden taksit hesaplayın veya yeşil tuşla son dip fiyatı sorun.',
+        badge: 'ADIM 3 / 4 • TAKSİT HESAPLA & ORTAĞA / MUHASEBEYE GÖNDER',
+        title: '3. Taksit Hesaplayın & Tek Tuşla Ortağa/Muhasebeye Atın',
+        subtitle: 'TL veya Euro taksitini görün, tüm hesabı WhatsApp’tan ortağınıza veya muhasebecinize gönderin!',
+        voiceover: 'Kart içinde taksit hesaplayın, tüm hesabı tek tuşla ortağınıza veya muhasebecinize gönderin.',
         audioUrl: '/audio/wa-scenarios/kilavuz_3.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.22)'
@@ -84,7 +84,7 @@ const VIDEO_SCENARIOS = [
         badge: 'ADIM 4 / 4 • ŞİMDİ KENDİ TELEFONUNUZDA DENEYİN',
         title: 'Aşağıdaki Linke Dokunun, Hesabınızı Canlı Yapın!',
         subtitle: 'Karmaşık liste yok! Linke tıklayıp 3 adımda aracınızı, taksitinizi ve dip fiyatı görün.',
-        voiceover: 'Aşağıdaki linke dokunun, kendi hesabınızı on saniyede canlı yapın!',
+        voiceover: 'Aşağıdaki linke dokunun, kendi hesabınızı canlı ekranda hemen yapın!',
         audioUrl: '/audio/wa-scenarios/kilavuz_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -105,8 +105,8 @@ const VIDEO_SCENARIOS = [
       {
         badge: 'ÇOKTAN SEÇMELİ 1 / 4 • 3.5T KAMYONET & 7T KAMYON',
         title: 'Uzun Listelerde Arama Yok: 3 Adımda Aracınız Hazır!',
-        subtitle: 'Hem 3.5 Ton Kamyonette hem 7 Ton Daily 70C Kamyonda adım adım çoktan seçmeli sistem.',
-        voiceover: 'Kamyonet ve yedi ton kamyonda karışıklık bitti, adım adım aracınızı seçin.',
+        subtitle: 'Hem 3.5 Ton Daily Kamyonette hem 7 Ton Daily 70C Kamyonda adım adım çoktan seçmeli sistem.',
+        voiceover: 'Daily kamyonet ve yedi ton kamyonda uzun listelerde kaybolmadan adım adım aracınızı seçin.',
         audioUrl: '/audio/wa-scenarios/coktan_secmeli_1.mp3',
         accent: '#38bdf8',
         accentBg: 'rgba(56, 189, 248, 0.22)'
@@ -115,16 +115,16 @@ const VIDEO_SCENARIOS = [
         badge: 'ÇOKTAN SEÇMELİ 2 / 4 • TEKER TİPİ & ŞASİ BOYU SEÇİMİ',
         title: '1. Çift/Tek Teker → 2. Kısa / Orta / Uzun Şasi',
         subtitle: '35C Çift Teker (3.0 Motor) veya 35S Tek Teker; 3.5m Kısa, 4.3m Orta, 4.8m ve 5.9m Uzun Şasi!',
-        voiceover: 'Önce çift teker veya tek tekeri, ardından kısa, orta, uzun şasiyi seçin.',
+        voiceover: 'Önce çift teker veya tek tekeri, ardından kasa boyuna göre kısa, orta, uzun şasiyi seçin.',
         audioUrl: '/audio/wa-scenarios/coktan_secmeli_2.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
       },
       {
-        badge: 'ÇOKTAN SEÇMELİ 3 / 4 • SON SEÇİM: MANUEL / OTOMATİK',
-        title: '3. Manuel veya 8 İleri Otomatik Seçin, Kart Açılsın!',
+        badge: 'ÇOKTAN SEÇMELİ 3 / 4 • SON SEÇİM: MANUEL / HI-MATIC OTOMATİK',
+        title: '3. Manuel veya Hi-Matic Otomatik Seçin, Kart Açılsın!',
         subtitle: 'Sadece seçtiğiniz aracın net peşin fiyatı, %20 KDV mahsubu ve taksit hesaplayıcısı açılır.',
-        voiceover: 'Son adımda manuel veya otomatik vitesi seçip net fiyatı anında görün.',
+        voiceover: 'Manuel veya Hi-Matic otomatik vitesi seçip net peşin fiyatı ve KDV avantajını anında görün.',
         audioUrl: '/audio/wa-scenarios/coktan_secmeli_3.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -133,7 +133,7 @@ const VIDEO_SCENARIOS = [
         badge: 'ÇOKTAN SEÇMELİ 4 / 4 • HEMEN DENEYİN',
         title: 'Aşağıdaki Linke Tıklayın, 3 Adımda İveco’nuzu Seçin!',
         subtitle: 'İster 3.5 Ton Kamyonet ister 7 Ton Kamyon; kendi şasi boyunuzu seçip dip fiyat isteyin.',
-        voiceover: 'Aşağıdaki linke tıklayın, üç adımda size en uygun İveco’yu bulun!',
+        voiceover: 'Aşağıdaki linke tıklayın, üç adımda işinize en uygun İveco’yu hemen bulun!',
         audioUrl: '/audio/wa-scenarios/coktan_secmeli_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -155,7 +155,7 @@ const VIDEO_SCENARIOS = [
         badge: 'TAKAS ADIM 1 / 4 • KART İÇİNDE PEŞİNAT SEÇİN',
         title: "'💳 Taksit & Takas Hesapla' Tuşuna Basıp Takası Seçin",
         subtitle: '500 Bin, 1 Milyon, 1.5 Milyon veya 2 Milyon TL takas değerinizi tek dokunuşla seçin.',
-        voiceover: "Mevcut ticari aracınızı peşinata saydırıp sıfır İveco'ya geçin.",
+        voiceover: 'Mevcut ticari aracınızı takasa verip sıfır İveco’ya ayda kaç liraya geçeceğinizi canlı görün.',
         audioUrl: '/audio/wa-scenarios/takas_1.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
@@ -164,16 +164,16 @@ const VIDEO_SCENARIOS = [
         badge: 'TAKAS ADIM 2 / 4 • SADECE FARKI KREDİLENDİRİN',
         title: 'Sıfır Araçtan Takas Düşer, Aylık Taksit Anında Çıkar!',
         subtitle: 'Örn: 2.390.000 TL araçtan 1.500.000 TL takas düşüldüğünde sadece 890.000 TL kalır.',
-        voiceover: 'Sıfır araçtan takas bedelini düşüp sadece kalan farkı ödeyin.',
+        voiceover: 'Sıfır araç fiyatından takas bedeliniz otomatik düşer, sadece kalan farka kredi kullanırsınız.',
         audioUrl: '/audio/wa-scenarios/takas_2.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
       },
       {
         badge: 'TAKAS ADIM 3 / 4 • 4 RESİMLE HIZLI EKSPERTİZ',
-        title: "Kalan Farka %0 Faiz + 4 Resimle Ekspertiz",
+        title: 'Kalan Farka %0 Faiz + 4 Resimle Ekspertiz',
         subtitle: 'Aracınızın dış, iç, KM ve ruhsat fotoğrafını seçip WhatsApp üzerinden fiyat alın.',
-        voiceover: 'Kalan farka sıfır faiz kullanın, dört fotoğrafla ekspertiz alın.',
+        voiceover: 'Kalan farka sıfır faiz veya altı ay erteleme seçip dört fotoğrafla hızlı ekspertiz alın.',
         audioUrl: '/audio/wa-scenarios/takas_3.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.22)'
@@ -182,7 +182,7 @@ const VIDEO_SCENARIOS = [
         badge: 'TAKAS ADIM 4 / 4 • CANLI TAKAS SİMÜLATÖRÜ',
         title: 'Kendi Aracınızla Üste Ne Çıkıyor Hemen Görün!',
         subtitle: 'Aşağıdaki linke dokunun, istediğiniz aracın kartında kendi fark taksitinizi görün.',
-        voiceover: 'Aşağıdaki linke tıklayın, aracınızın takas farkını hemen hesaplayın!',
+        voiceover: 'Aşağıdaki linke tıklayın, kendi aracınızla üste çıkacak taksiti hemen hesaplayın!',
         audioUrl: '/audio/wa-scenarios/takas_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -204,25 +204,25 @@ const VIDEO_SCENARIOS = [
         badge: 'FİNANSMAN 1 / 4 • NAKİT AKIŞINIZI KORUYUN',
         title: 'Aracı Şimdi Alın, İlk Taksiti 3-6 Ay Sonra Ödeyin!',
         subtitle: 'Aracınız hemen kazandırmaya başlasın; ödemeniz 3 veya 6 ay sonra başlasın.',
-        voiceover: 'Aracınızı bugün teslim alın, ilk taksitini altı ay sonra ödeyin!',
+        voiceover: 'Aracınızı bugün teslim alıp işinize başlayın, ilk taksitini altı ay sonra ödeyin!',
         audioUrl: '/audio/wa-scenarios/odemesiz_1.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.22)'
       },
       {
-        badge: 'FİNANSMAN 2 / 4 • KUVEYT TÜRK 1M - 5M TL PAKETİ',
+        badge: 'FİNANSMAN 2 / 4 • KUVEYT TÜRK & ALBARAKA 5M TL PAKETİ',
         title: '5 Milyon TL’ye Kadar 3 ve 6 Ay Ödemesiz Kredi',
-        subtitle: 'Kuveyt Türk Katılım Finansmanı ile 6 aydan 36 aya kadar esnek vade tablosu.',
-        voiceover: "Kuveyt Türk'te beş milyon liraya kadar ödemesiz krediyi inceleyin.",
+        subtitle: 'Kuveyt Türk ve Albaraka Katılım Finansmanı ile 6 aydan 36 aya kadar esnek vade tablosu.',
+        voiceover: "Kuveyt Türk ve Albaraka'da beş milyon liraya kadar altı ay ödemesiz krediyi inceleyin.",
         audioUrl: '/audio/wa-scenarios/odemesiz_2.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
       },
       {
         badge: 'FİNANSMAN 3 / 4 • 1 MİLYON TL %0 FAİZ PAKETLERİ',
-        title: 'Garanti, Akbank, İş Bankası, DenizBank & Yapı Kredi',
+        title: 'Garanti, Akbank, İş Bankası, DenizBank & TEB',
         subtitle: '1.000.000 TL %0 Faiz veya 2M - 5M TL yüksek limitli ticari kredi paketleri.',
-        voiceover: 'Anlaşmalı bankalarda bir milyon lira sıfır faiz fırsatını görün.',
+        voiceover: 'Garanti, Akbank, İş Bankası ve TEB’de bir milyon lira sıfır faiz fırsatını karşılaştırın.',
         audioUrl: '/audio/wa-scenarios/odemesiz_3.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -231,7 +231,7 @@ const VIDEO_SCENARIOS = [
         badge: 'FİNANSMAN 4 / 4 • TÜM BANKALAR TEK EKRANDA',
         title: 'Şubeye Gitmeden Bankaları Telefonunuzda Kıyaslayın!',
         subtitle: 'Aşağıdaki linke tıklayın, istediğiniz kredi tutarını seçip taksitleri canlı görün.',
-        voiceover: 'Şubeye gitmeden tüm bankaları kıyaslamak için aşağıdaki linke dokunun!',
+        voiceover: 'Şubeye gitmeden tüm bankaları canlı kıyaslamak için aşağıdaki linke dokunun!',
         audioUrl: '/audio/wa-scenarios/odemesiz_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -240,8 +240,8 @@ const VIDEO_SCENARIOS = [
   },
   {
     id: 'kdv',
-    dayLabel: '5. Senaryo • %20 KDV & Nakit İndirimi',
-    shortTitle: '🧾 %20 KDV Avantajı & 325 Bin TL Nakit İndirimi',
+    dayLabel: '5. Senaryo • %20 KDV, Nakit İndirimi & Muhasebeye Gönder',
+    shortTitle: '🧾 %20 KDV & Tek Tuşla Muhasebeye Gönder',
     refCode: 'wa_durum_kdv',
     urlBar: '🔒 iveco-crm.onrender.com — %20 KDV Kalkanı & Peşin İndirimler',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kdv',
@@ -253,7 +253,7 @@ const VIDEO_SCENARIOS = [
         badge: 'MUHASEBE 1 / 4 • YIL SONU %20 KDV VERGİ KALKANI',
         title: 'Her Araç Kartında %20 KDV Vergi İndirimi Net Yazar!',
         subtitle: '380.000 TL’den 975.000 TL’ye varan indirilecek %20 KDV tutarını kart üzerinde görün.',
-        voiceover: 'Vergi ödemek yerine yüzde yirmi KDV avantajıyla filonuzu yenileyin.',
+        voiceover: 'Yıl sonunda vergi ödemek yerine yüzde yirmi KDV ve tam amortisman avantajıyla filonuzu yenileyin.',
         audioUrl: '/audio/wa-scenarios/kdv_1.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -262,16 +262,16 @@ const VIDEO_SCENARIOS = [
         badge: 'MUHASEBE 2 / 4 • 325.000 TL’YE VARAN NAKİT İNDİRİMİ',
         title: 'Daily’de 260 Bin, 12 Teker T-Way’de 325 Bin TL İndirim!',
         subtitle: '12 Teker Mikser 5.750.000 TL Nakit, 12 Teker Hafriyat 5.850.000 TL Nakit fırsatıyla.',
-        voiceover: 'Üç yüz yirmi beş bin liraya varan nakit alım indirimini yakalayın.',
+        voiceover: 'Daily’de iki yüz altmış bin, on iki teker T-Way’de üç yüz yirmi beş bin lira nakit indirimini yakalayın.',
         audioUrl: '/audio/wa-scenarios/kdv_2.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.22)'
       },
       {
-        badge: 'MUHASEBE 3 / 4 • TEK TUŞLA MUHASEBEYE GÖNDERİN',
-        title: "'Teknik & KDV Detayı'ndan Muhasebecinize Atın",
-        subtitle: 'Aracın KDV matrahını, 1. yıl tam amortismanını ve taksitini tek tuşla iletin.',
-        voiceover: 'Tek tuşla araç ve KDV özetini mali müşavirinize gönderin.',
+        badge: 'MUHASEBE 3 / 4 • TEK TUŞLA ORTAĞA & MUHASEBEYE GÖNDERİN',
+        title: "'📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder' Tuşu!",
+        subtitle: 'Aracın KDV matrahını, 1. yıl tam amortismanını ve kredi taksitini tek tuşla WhatsApp’a dökün.',
+        voiceover: 'Tüm kredi, KDV ve amortisman hesabını tek tuşla WhatsApp’tan mali müşavirinize gönderin.',
         audioUrl: '/audio/wa-scenarios/kdv_3.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
@@ -280,7 +280,7 @@ const VIDEO_SCENARIOS = [
         badge: 'MUHASEBE 4 / 4 • ŞİRKETİNİZ İÇİN CANLI HESAPLAYIN',
         title: 'Aşağıdaki Linkten KDV ve Nakit Tablosunu Açın!',
         subtitle: 'Hemen linke dokunun, yıl sonu vergi avantajınızı kendi telefonunuzda inceleyin.',
-        voiceover: 'Şirketinize özel vergi ve indirim tablosu için linke tıklayın!',
+        voiceover: 'Şirketinize özel vergi kalkanı ve nakit indirim tablosu için aşağıdaki linke tıklayın!',
         audioUrl: '/audio/wa-scenarios/kdv_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -289,38 +289,38 @@ const VIDEO_SCENARIOS = [
   },
   {
     id: 'ihracat_euro',
-    dayLabel: '6. Senaryo • İhracatçıya Özel Euro (€) Kredisi',
-    shortTitle: '💶 İhracatçı Euro (€) Kredisi • %0 Kâr Payı',
+    dayLabel: '6. Senaryo • S-Way Net Euro €123.000 & İhracatçı Kredisi',
+    shortTitle: '💶 S-Way €123.000 Net • %0 Euro Kredisi',
     refCode: 'ihracat_euro',
     urlBar: '🔒 iveco-crm.onrender.com/?loan=eur — İhracatçı Euro Kredisi',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?loan=eur&ref=ihracat_euro',
     caption:
-      `🇪🇺 İhracatçı firmalarımıza özel %0 kâr paylı & 6 ay ödemesiz Euro (€) kredisi taksit tablosu 👇\n\n` +
+      `🇪🇺 S-Way Çekici €123.000 Net fiyat & ihracatçıya özel %0 kâr paylı / 6 ay ödemesiz Euro kredisi 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?loan=eur&ref=ihracat_euro`,
     steps: [
       {
         badge: 'İHRACATÇI 1 / 4 • 32 SAYILI KARAR EURO (€) FİNANSMANI',
-        title: 'İhracatçı & Döviz Gelirli Firmalara Euro (€) Kredisi!',
+        title: 'S-Way (Es-Wey) Çekici & Tüm Seride Euro (€) Kredisi!',
         subtitle: 'Yüksek TL faiz maliyetine girmeden tüm 2026 IVECO modellerinde Euro bazlı ticari kredi.',
-        voiceover: 'İhracatçı ve döviz gelirli firmalarımıza özel Euro kredisi fırsatı başladı.',
+        voiceover: 'İhracatçı firmalarımıza özel S-Way çekici ve tüm seride Euro kredisi fırsatı başladı.',
         audioUrl: '/audio/wa-scenarios/ihracat_euro_1.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.24)'
       },
       {
-        badge: 'İHRACATÇI 2 / 4 • KART İÇİNDE EURO (€) TAKSİT HESABI',
-        title: "Kart İçinde '💶 İhracatçı Euro (€) Kredisi' Sekmesi!",
+        badge: 'İHRACATÇI 2 / 4 • NET EURO FİYATI: €123.000 & TAKSİT HESABI',
+        title: 'S-Way €123.000 Net Fiyat Üzerinden Canlı Euro Taksiti!',
         subtitle: '€15.000 - €75.000 peşinat ve 12-24-36-48 ay Euro taksitlerini aynı kart içinde görün.',
-        voiceover: 'Kart içindeki hesaplayıcıdan Euro kredisini seçip aylık taksitinizi görün.',
+        voiceover: 'S-Way çekicide yüz yirmi üç bin Euro net fiyat üzerinden peşinat ve Euro taksitinizi canlı hesaplayın.',
         audioUrl: '/audio/wa-scenarios/ihracat_euro_2.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
       },
       {
-        badge: 'İHRACATÇI 3 / 4 • KUVEYT TÜRK %0 KÂR PAYI & 6 AY ÖDEMESİZ',
-        title: 'Kuveyt Türk %0 Kâr Payı • Garanti BBVA • Albaraka & DenizBank',
-        subtitle: 'S-Way Çekici, Eurocargo, T-Way ve Daily serisinde 6 ay ödemesiz veya 60 aya varan Euro vade.',
-        voiceover: "Kuveyt Türk'te sıfır kâr payı veya altı ay ödemesiz Euro finansmanı kullanın.",
+        badge: 'İHRACATÇI 3 / 4 • KUVEYT TÜRK %0 KÂR PAYI & ORTAĞA GÖNDER',
+        title: 'Kuveyt Türk %0 Kâr Payı • 6 Ay Erteleme • Ortağa Gönder',
+        subtitle: 'S-Way Çekici, Eurocargo, T-Way ve Daily serisinde Euro hesabınızı tek tuşla ortağınıza atın.',
+        voiceover: "Kuveyt Türk'te sıfır kâr payı veya altı ay ödemesiz Euro finansmanını ortağınızla paylaşın.",
         audioUrl: '/audio/wa-scenarios/ihracat_euro_3.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -329,7 +329,7 @@ const VIDEO_SCENARIOS = [
         badge: 'İHRACATÇI 4 / 4 • EURO KREDİ EKRANINI AÇIN',
         title: 'Aşağıdaki Linkten Euro (€) Taksitinizi Canlı Görün!',
         subtitle: 'Linke dokunduğunuzda Euro (€) kredi hesaplayıcısı otomatik açık olarak gelir.',
-        voiceover: 'İhracatçıya özel Euro taksit tablosu için aşağıdaki linke dokunun!',
+        voiceover: 'İhracatçıya özel canlı Euro taksit ekranımız için aşağıdaki linke dokunun!',
         audioUrl: '/audio/wa-scenarios/ihracat_euro_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -338,38 +338,38 @@ const VIDEO_SCENARIOS = [
   },
   {
     id: 'santiye_tway',
-    dayLabel: '7. Senaryo • 12 Teker T-Way Mikser, Damper & S-Way',
-    shortTitle: '🏗️ 12 Teker Mikser 5.75M • Hafriyat 5.85M TL',
+    dayLabel: '7. Senaryo • 12 Teker T-Way (Ti-Wey) & S-Way (Es-Wey)',
+    shortTitle: '🏗️ 12 Teker T-Way 5.75M • S-Way €123.000',
     refCode: 'beton_agrega',
     urlBar: '🔒 iveco-crm.onrender.com — Beton Santrali, Hafriyat & Çekici Serisi',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega',
     caption:
-      `🏗️ 12 Teker T-Way Mikser (5.75M TL) & Hafriyat (5.85M TL) -325 Bin TL nakit indirimi tablosu 👇\n\n` +
+      `🏗️ 12 Teker T-Way Mikser (5.75M TL), Hafriyat (5.85M TL) & S-Way Çekici (€123.000) canlı tablo 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega`,
     steps: [
       {
         badge: 'ŞANTİYE 1 / 4 • HAZIR BETON, MADEN & HAFRİYAT SERİSİ',
         title: '12 Teker (8x4) T-Way & S-Way Çekici Özel Vitrini!',
         subtitle: 'Beton santralleri, taş ocakları ve hafriyat filoları için 10mm çelik şasili ağır hizmet serisi.',
-        voiceover: 'Hazır beton, hafriyat ve ağır nakliye filolarına özel şantiye serisi.',
+        voiceover: 'Hazır beton, hafriyat ve ağır nakliyeye özel on iki teker T-Way ve S-Way çekici serisi.',
         audioUrl: '/audio/wa-scenarios/santiye_tway_1.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.24)'
       },
       {
         badge: 'ŞANTİYE 2 / 4 • 325.000 TL NAKİT ALIM İNDİRİMİ',
-        title: '12 Teker Mikser 5.750.000 TL • Hafriyat 5.850.000 TL!',
+        title: '12 Teker T-Way Mikser 5.75M TL • Hafriyat 5.85M TL!',
         subtitle: '6.075.000 TL / 6.175.000 TL liste fiyatı yerine tam 325.000 TL nakit indirimiyle hemen teslim.',
-        voiceover: 'On iki teker mikser ve hafriyat damperinde üç yüz yirmi beş bin lira nakit indirimi.',
+        voiceover: 'On iki teker T-Way mikser ve hafriyat damperinde tam üç yüz yirmi beş bin lira nakit indirimi.',
         audioUrl: '/audio/wa-scenarios/santiye_tway_2.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
       },
       {
-        badge: 'ŞANTİYE 3 / 4 • ~975.000 TL %20 KDV & S-WAY ÇEKİCİ',
-        title: 'S-Way 500/580 BG Çekici & ~975 Bin TL KDV Kalkanı!',
+        badge: 'ŞANTİYE 3 / 4 • ~975.000 TL %20 KDV & S-WAY €123.000',
+        title: 'S-Way €123.000 Net Fiyat & ~975 Bin TL KDV Kalkanı!',
         subtitle: 'Üstyapıyı beklemeden şasi faturanızı hemen kesip ~975.000 TL KDV’yi verginizden düşün.',
-        voiceover: 'S-Way çekici ve T-Way serisinde yüzde yirmi KDV kalkanıyla vergiden düşün.',
+        voiceover: 'S-Way çekici ve T-Way serisinde yüzde yirmi KDV kalkanıyla yaklaşık bir milyon lira vergiden düşün.',
         audioUrl: '/audio/wa-scenarios/santiye_tway_3.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.22)'
@@ -377,8 +377,8 @@ const VIDEO_SCENARIOS = [
       {
         badge: 'ŞANTİYE 4 / 4 • ŞANTİYE ÖZEL LİNKİNİ AÇIN',
         title: 'Aşağıdaki Linkten T-Way & S-Way Fiyatlarını İnceleyin!',
-        subtitle: 'Yeşil "Son Oluru / Dip Fiyatı Sor" tuşuyla şantiyenize özel filo iskontosunu öğrenin.',
-        voiceover: 'Şantiye ve çekici özel fiyat ekranımız için aşağıdaki linke tıklayın!',
+        subtitle: 'Tüm şantiye hesabını ortağınıza gönderin veya yeşil tuşla özel filo iskontosunu öğrenin.',
+        voiceover: 'T-Way ve S-Way canlı fiyat ve taksit ekranımız için aşağıdaki linke tıklayın!',
         audioUrl: '/audio/wa-scenarios/santiye_tway_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -387,47 +387,47 @@ const VIDEO_SCENARIOS = [
   },
   {
     id: 'kantar',
-    dayLabel: '8. Senaryo • 3.5T / 7T Kamyon / Eurocargo Kıyaslama',
-    shortTitle: '⚖️ 3.5T, 7T Kamyon, Eurocargo & T-Way Fiyatları',
+    dayLabel: '8. Senaryo • Daily, Eurocargo, T-Way & S-Way Kıyaslama',
+    shortTitle: '⚖️ 3.5T, 7T, Eurocargo, T-Way & S-Way',
     refCode: 'wa_durum_kantar',
     urlBar: '🔒 iveco-crm.onrender.com — Gerçek Görselli Araç & Fiyat Kataloğu',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kantar',
     caption:
-      `⚖️ 3.5T Kamyonet, 7T Kamyon, Eurocargo ve T-Way net peşin fiyatlarını karşılaştırın 👇\n\n` +
+      `⚖️ 3.5T Daily, 7T Kamyon, Eurocargo, T-Way ve S-Way net fiyatlarını canlı karşılaştırın 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kantar`,
     steps: [
       {
-        badge: 'ARAÇ GRUBU 1 / 4 • B EHLİYET 3.5 TON KAMYONET & VAN',
-        title: 'Daily 3.5 Ton Tek/Çift Teker & Kapalı Panelvan',
+        badge: 'ARAÇ GRUBU 1 / 4 • B EHLİYET 3.5T DAILY & 7 TON KAMYON',
+        title: 'Daily 3.5 Ton Kamyonet mi, 7 Ton Güçlü Kamyon mu?',
         subtitle: 'Çoktan seçmeli Kısa, Orta ve Uzun Şasi (1.905.000 TL’den başlayan peşin fiyatlarla).',
-        voiceover: 'B ehliyetle kullanılan takograf muafiyetli üç buçuk ton kamyonet mi?',
+        voiceover: 'B ehliyetle kullanılan üç buçuk ton Daily kamyonet mi, yoksa yedi ton güçlü kamyon mu?',
         audioUrl: '/audio/wa-scenarios/kantar_1.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.22)'
       },
       {
-        badge: 'ARAÇ GRUBU 2 / 4 • 7 TON DAILY 70C & EUROCARGO',
-        title: 'Daily 7 Ton Kamyon (Kısa/Orta/Uzun) & Eurocargo!',
-        subtitle: '7 Ton Kamyonda 260.000 TL nakit indirimi (2.390.000 TL’den başlayan fiyat) ve Eurocargo serisi.',
-        voiceover: 'Beş tona yakın yük taşıyan indirimli yedi ton kamyon mu?',
+        badge: 'ARAÇ GRUBU 2 / 4 • EUROCARGO & 12 TEKER T-WAY ŞANTİYE',
+        title: '18 Ton Eurocargo mu, 12 Teker T-Way Şantiye Serisi mi?',
+        subtitle: '14–20 Palet Eurocargo (3.33M TL’den) veya -325.000 TL İndirimli 12 Teker T-Way Mikser/Hafriyat.',
+        voiceover: 'On sekiz tona kadar yük taşıyan Eurocargo mu, yoksa on iki teker T-Way şantiye serisi mi?',
         audioUrl: '/audio/wa-scenarios/kantar_2.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
       },
       {
-        badge: 'ARAÇ GRUBU 3 / 4 • 12 TEKER T-WAY MİKSER & HAFRİYAT',
-        title: '12 Teker Mikser 5.750.000 TL • Hafriyat 5.850.000 TL!',
-        subtitle: 'Liste 6.075.000 TL / 6.175.000 TL yerine tam 325.000 TL Nakit Alım İndirimiyle!',
-        voiceover: 'Yoksa on iki teker mikser ve hafriyat serisi mi? Hepsini inceleyin.',
+        badge: 'ARAÇ GRUBU 3 / 4 • S-WAY €123.000 NET FİYATLI ÇEKİCİ',
+        title: 'S-Way 500/580 BG Çekici (€123.000 Net Fiyat)!',
+        subtitle: '12-24 Ay %0 Kâr Paylı veya 6 Ay Ertelemeli İhracatçı Euro Kredisiyle hemen teslim!',
+        voiceover: 'Uluslararası lojistik için yüz yirmi üç bin Euro net fiyatlı S-Way çekici mi? Hepsi tek ekranda.',
         audioUrl: '/audio/wa-scenarios/kantar_3.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
       },
       {
-        badge: 'ARAÇ GRUBU 4 / 4 • KENDİ ARACINIZI SEÇİN',
-        title: 'Aşağıdaki Linke Dokunun, Grubunuzu Seçip İnceleyin!',
-        subtitle: '6 araç grubundan işinize uygun olana dokunun, peşin ve vadeli fiyatı anında görün.',
-        voiceover: 'Aşağıdaki linke dokunun, işinize en uygun aracı canlı karşılaştırın!',
+        badge: 'ARAÇ GRUBU 4 / 4 • KENDİ ARACINIZI SEÇİN & PAYLAŞIN',
+        title: 'Aşağıdaki Linke Dokunun, Hesaplayıp Ortağınıza Atın!',
+        subtitle: '6 araç grubundan işinize uygun olana dokunun, tüm hesabı WhatsApp’a tek tuşla dökün.',
+        voiceover: 'Aşağıdaki linke dokunun, tüm modelleri canlı hesaplayıp ortağınıza gönderin!',
         audioUrl: '/audio/wa-scenarios/kantar_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -491,7 +491,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     });
   }, []);
 
-  // Yuvarlatılmış beyaz/vitrin çerçeve içinde gerçek araç fotoğrafı çizen yardımcı
+  // Yuvarlatılmış beyaz/vitrin çerçeve içinde gerçek araç fotoğrafı çizen yardımcı (Canlı Ken-Burns Zoom/Pan + Parlak Işık Geçişi)
   const drawVehiclePhotoBox = (ctx, imgKey, x, y, w, h, radius = 14, borderColor = '#38bdf8', mode = 'contain', bg = '#ffffff') => {
     ctx.save();
     drawRoundedRect(ctx, x, y, w, h, radius);
@@ -504,6 +504,12 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     }
     ctx.clip();
 
+    const tNow = performance.now() / 1000;
+    const phase = (x * 0.007) + (y * 0.005);
+    const kenBurnsZoom = 1 + 0.075 * ((Math.sin(tNow * 2.1 + phase) + 1) / 2);
+    const panX = Math.cos(tNow * 1.6 + phase) * 5;
+    const panY = Math.sin(tNow * 1.4 + phase) * 3;
+
     const img = loadedImagesRef.current[imgKey];
     if (img && img.complete && img.naturalWidth > 0) {
       const iw = img.naturalWidth;
@@ -511,14 +517,25 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       const pad = mode === 'contain' ? 6 : 0;
       const availW = w - pad * 2;
       const availH = h - pad * 2;
-      const scale = mode === 'cover'
+      const baseScale = mode === 'cover'
         ? Math.max(availW / iw, availH / ih)
         : Math.min(availW / iw, availH / ih);
+      const scale = baseScale * kenBurnsZoom;
       const dw = iw * scale;
       const dh = ih * scale;
-      const dx = x + (w - dw) / 2;
-      const dy = y + (h - dh) / 2;
+      const dx = x + (w - dw) / 2 + panX;
+      const dy = y + (h - dh) / 2 + panY;
       ctx.drawImage(img, dx, dy, dw, dh);
+
+      // Canlı parlak vitrin ışık hüzmesi (Glossy Shimmer Sweep)
+      const sweepPos = ((tNow * 0.65 + phase) % 1.8) - 0.4;
+      const sweepX = x + sweepPos * w;
+      const shimmer = ctx.createLinearGradient(sweepX - 36, y, sweepX + 36, y + h);
+      shimmer.addColorStop(0, 'rgba(255,255,255,0)');
+      shimmer.addColorStop(0.5, 'rgba(255,255,255,0.22)');
+      shimmer.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = shimmer;
+      ctx.fillRect(x, y, w, h);
     } else {
       ctx.fillStyle = '#0f172a';
       ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
@@ -839,38 +856,74 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       };
 
       const bullets = scenarioBullets[scId] || scenarioBullets.kilavuz;
+      const activeBulletIdx = Math.floor(stepLocalT * bullets.length * 1.6) % bullets.length;
+      const scrollWave = Math.sin(stepLocalT * Math.PI * 2) * 8;
       ctx.textAlign = 'left';
       bullets.forEach((b, idx) => {
-        const itemAppear = easeOutCubic(Math.min(1, Math.max(0, (stepLocalT - idx * 0.08) * 3.5)));
-        const by = phoneY + 415 + idx * 82 + (1 - itemAppear) * 20;
+        const itemAppear = easeOutCubic(Math.min(1, Math.max(0, (stepLocalT - idx * 0.06) * 4.0)));
+        const isCurrentRow = idx === activeBulletIdx;
+        const rowShiftX = isCurrentRow ? 10 : 0;
+        const by = phoneY + 408 + idx * 80 + (1 - itemAppear) * 20 + scrollWave * 0.4;
         ctx.save();
         ctx.globalAlpha = itemAppear;
-        drawRoundedRect(ctx, contentX + 38, by, contentW - 76, 66, 15);
-        ctx.fillStyle = idx === activeShowIdx ? 'rgba(34, 197, 94, 0.22)' : 'rgba(255, 255, 255, 0.07)';
+        drawRoundedRect(ctx, contentX + 34 + rowShiftX, by, contentW - 68, 68, 16);
+        ctx.fillStyle = isCurrentRow ? 'rgba(34, 197, 94, 0.28)' : 'rgba(15, 23, 42, 0.82)';
         ctx.fill();
-        if (idx === activeShowIdx) {
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = '#4ade80';
-          ctx.stroke();
+        ctx.lineWidth = isCurrentRow ? 3 : 1.5;
+        ctx.strokeStyle = isCurrentRow ? '#fde047' : 'rgba(148, 163, 184, 0.22)';
+        ctx.stroke();
+
+        // Canlı dolan ilerleme şeridi
+        if (isCurrentRow) {
+          const barFillW = (contentW - 88) * ((stepLocalT * bullets.length * 1.6) % 1);
+          drawRoundedRect(ctx, contentX + 44 + rowShiftX, by + 58, Math.max(24, barFillW), 5, 3);
+          ctx.fillStyle = '#4ade80';
+          ctx.fill();
         }
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = '700 23px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(b, contentX + 60, by + 42);
+
+        ctx.fillStyle = isCurrentRow ? '#fef08a' : '#e2e8f0';
+        ctx.font = isCurrentRow ? '900 23px "Segoe UI", Inter, Arial, sans-serif' : '700 22px "Segoe UI", Inter, Arial, sans-serif';
+        ctx.fillText(b, contentX + 56 + rowShiftX, by + 42);
         ctx.restore();
       });
 
-      const bounceY = Math.sin(stepLocalT * Math.PI * 6) * 12;
-      drawRoundedRect(ctx, contentX + 40, phoneY + 860 + bounceY, contentW - 80, 175, 26);
+      // Yeni Müşteri Avantajı: Ortağa / Muhasebeciye WhatsApp Gönderim Canlı Kartı
+      const sharePulse = (Math.sin(stepLocalT * Math.PI * 8) + 1) / 2;
+      drawRoundedRect(ctx, contentX + 40, phoneY + 818, contentW - 80, 62, 16);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#34d399';
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = '900 21px "Segoe UI", Inter, Arial, sans-serif';
+      ctx.fillText('📤 Tüm Hesabı Tek Tuşla Ortağınıza / Muhasebecinize (WhatsApp) Gönderin!', CANVAS_W / 2, phoneY + 857);
+
+      const bounceY = Math.sin(stepLocalT * Math.PI * 6) * 10;
+      drawRoundedRect(ctx, contentX + 40, phoneY + 894 + bounceY, contentW - 80, 162, 26);
       ctx.fillStyle = '#22c55e';
       ctx.fill();
+      ctx.lineWidth = 3 + sharePulse * 2;
+      ctx.strokeStyle = '#fef08a';
+      ctx.stroke();
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#052e16';
       ctx.font = '900 35px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('👇 HEMEN AŞAĞIDAKİ LİNKE DOKUNUN!', CANVAS_W / 2, phoneY + 928 + bounceY);
+      ctx.fillText('👇 HEMEN AŞAĞIDAKİ LİNKE DOKUNUN!', CANVAS_W / 2, phoneY + 958 + bounceY);
 
       ctx.font = '800 24px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('iveco-crm.onrender.com/fiyat-listesi', CANVAS_W / 2, phoneY + 986 + bounceY);
+      ctx.fillText('iveco-crm.onrender.com/fiyat-listesi', CANVAS_W / 2, phoneY + 1012 + bounceY);
+
+      // Canlı Gezen Dokunma İmleci (Satırlardan Yeşil Link Butonuna Kayar)
+      const cursorTargetY = stepLocalT < 0.55
+        ? phoneY + 440 + activeBulletIdx * 80
+        : phoneY + 965 + bounceY;
+      const cursorTargetX = stepLocalT < 0.55
+        ? contentX + contentW - 110
+        : CANVAS_W / 2 + 230;
+      drawAnimatedTouchCursor(ctx, cursorTargetX, cursorTargetY, stepLocalT, '#fde047');
 
       ctx.fillStyle = '#fde047';
       ctx.font = '800 24px "Segoe UI", Inter, Arial, sans-serif';
@@ -1451,23 +1504,35 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.font = '800 22px "Segoe UI", Inter, Arial, sans-serif';
       ctx.fillText(`💳 ${m.loanNote}`, contentX + 48, cardY + 672);
 
-      // 2 Büyük Aksiyon Butonu
-      drawRoundedRect(ctx, contentX + 28, cardY + 735, 410, 96, 18);
+      // 2 Büyük Aksiyon Butonu + Ortağa/Muhasebeciye Gönder Butonu
+      drawRoundedRect(ctx, contentX + 28, cardY + 725, 410, 76, 16);
       ctx.fillStyle = '#0284c7';
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.font = '900 24px "Segoe UI", Inter, Arial, sans-serif';
+      ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('💳 Taksit & 6 Ay Erteleme', contentX + 233, cardY + 792);
+      ctx.fillText('💳 Taksit & 6 Ay Erteleme', contentX + 233, cardY + 772);
 
-      drawRoundedRect(ctx, contentX + 454, cardY + 735, 410, 96, 18);
+      drawRoundedRect(ctx, contentX + 454, cardY + 725, 410, 76, 16);
       ctx.fillStyle = '#22c55e';
       ctx.fill();
       ctx.fillStyle = '#052e16';
-      ctx.fillText('💬 Şantiye Dip Fiyatı Sor', contentX + 659, cardY + 792);
+      ctx.fillText('💬 Şantiye Dip Fiyatı Sor', contentX + 659, cardY + 772);
+
+      drawRoundedRect(ctx, contentX + 28, cardY + 814, contentW - 56, 74, 16);
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#34d399';
+      ctx.stroke();
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '900 22px "Segoe UI", Inter, Arial, sans-serif';
+      ctx.fillText('📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)', CANVAS_W / 2, cardY + 860);
       ctx.textAlign = 'left';
 
-      drawAnimatedTouchCursor(ctx, contentX + 650, cardY + 785, stepLocalT, m.color);
+      const curX = stepLocalT < 0.35 ? contentX + 233 : stepLocalT < 0.7 ? contentX + 659 : CANVAS_W / 2 + 180;
+      const curY = stepLocalT < 0.7 ? cardY + 768 : cardY + 855;
+      drawAnimatedTouchCursor(ctx, curX, curY, stepLocalT, m.color);
       return;
     }
 
@@ -2279,19 +2344,29 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       boxY + 536
     );
 
-    drawRoundedRect(ctx, contentX + 48, boxY + 622, contentW - 96, 92, 18);
+    drawRoundedRect(ctx, contentX + 48, boxY + 615, contentW - 96, 82, 16);
     ctx.fillStyle = '#22c55e';
     ctx.fill();
     ctx.fillStyle = '#052e16';
-    ctx.font = '900 27px "Segoe UI", Inter, Arial, sans-serif';
+    ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('💬 Son Dip Fiyat & Taksiti Can Murat’a Sor', CANVAS_W / 2, boxY + 678);
+    ctx.fillText('💬 Son Dip Fiyat & Taksiti Can Murat’a Sor', CANVAS_W / 2, boxY + 666);
+
+    drawRoundedRect(ctx, contentX + 48, boxY + 712, contentW - 96, 78, 16);
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = '#34d399';
+    ctx.stroke();
+    ctx.fillStyle = '#6ee7b7';
+    ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
+    ctx.fillText('📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)', CANVAS_W / 2, boxY + 760);
     ctx.textAlign = 'left';
 
     drawAnimatedTouchCursor(
       ctx,
-      showGrace ? contentX + 654 : contentX + 243,
-      boxY + 250,
+      stepLocalT > 0.72 ? CANVAS_W / 2 + 180 : (showGrace ? contentX + 654 : contentX + 243),
+      stepLocalT > 0.72 ? boxY + 755 : boxY + 250,
       stepLocalT,
       '#fde047'
     );
@@ -2457,7 +2532,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
   const loadStepAudioBuffer = async (audioUrl) => {
     if (!audioUrl) return null;
-    const cacheKey = `${audioUrl}?v=ahmet_male_v5`;
+    const cacheKey = `${audioUrl}?v=ahmet_en_v6`;
     if (audioBufferCacheRef.current[cacheKey]) {
       return audioBufferCacheRef.current[cacheKey];
     }
@@ -3052,12 +3127,11 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                   type="button"
                   disabled={isRecording}
                   onClick={() => {
-                    setIsPlaying(false);
-                    const targetT = idx * STEP_DURATION_SEC + 1.8;
+                    const targetT = idx * STEP_DURATION_SEC + 0.05;
                     setCurrentTime(targetT);
-                    if (canvasRef.current) {
-                      renderFrame(canvasRef.current.getContext('2d'), targetT, currentScenario);
-                    }
+                    startTimeRef.current = performance.now() - targetT * 1000;
+                    lastSpokenStepRef.current = idx;
+                    setIsPlaying(true);
                     playSingleStepPreview(idx);
                   }}
                   style={{
@@ -3172,12 +3246,11 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                   <div
                     key={idx}
                     onClick={() => {
-                      setIsPlaying(false);
-                      const targetT = idx * STEP_DURATION_SEC + 1.8;
+                      const targetT = idx * STEP_DURATION_SEC + 0.05;
                       setCurrentTime(targetT);
-                      if (canvasRef.current) {
-                        renderFrame(canvasRef.current.getContext('2d'), targetT, currentScenario);
-                      }
+                      startTimeRef.current = performance.now() - targetT * 1000;
+                      lastSpokenStepRef.current = idx;
+                      setIsPlaying(true);
                       playSingleStepPreview(idx);
                     }}
                     style={{
