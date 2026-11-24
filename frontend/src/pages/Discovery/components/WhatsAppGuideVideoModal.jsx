@@ -1095,7 +1095,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       if (stepIdx === 0) {
         // Sahne 1: İhracatçı Araç Vitrini (S-Way Çekici + Eurocargo + Daily) & Euro Sekmesine Geçiş
         const eurShowCards = [
-          { img: 'sway', title: 'S-Way 500 / 580 BG Çekici (Full Plus)', price: '€123.000 (+KDV)', sub: 'Uluslararası TIR & Lojistik Filoları İçin Euro Kredisi', color: '#60a5fa' },
+          { img: 'sway', title: 'S-Way 500 / 580 BG Çekici (Full Plus)', price: '€123.000', sub: 'Uluslararası TIR & Lojistik Filoları İçin Euro Kredisi', color: '#60a5fa' },
           { img: 'eurocargo_big', title: 'Eurocargo 15–18 Ton Kamyon', price: '~€98.500 Karşılığı', sub: 'İhracatçı Fabrika & Dağıtım Filolarına Özel Euro Taksit', color: '#4ade80' }
         ];
         eurShowCards.forEach((c, idx) => {
@@ -1165,7 +1165,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.fillText('S-Way 500 / 580 BG Çekici (Full Plus)', contentX + 26, cardY + 60);
       ctx.fillStyle = '#86efac';
       ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('NET EURO FİYATI: €123.000 (+KDV)', contentX + 26, cardY + 98);
+      ctx.fillText('NET EURO FİYATI: €123.000', contentX + 26, cardY + 98);
       ctx.fillStyle = '#93c5fd';
       ctx.font = '700 18px "Segoe UI", Inter, Arial, sans-serif';
       ctx.fillText('🇪🇺 Kuveyt Türk %0 Kâr Payı & 6 Ay Erteleme • Garanti BBVA • Albaraka & DenizBank', contentX + 26, cardY + 132);
@@ -1363,7 +1363,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           specs: '40 Ton Katar • Retarderli • 12 İleri Hi-Tronix • İhracatçı Euro & TL Kredili',
           listPrice: '€129.000 Liste',
           discount: 'Şantiye & Filo Özel İskontolu',
-          cashPrice: '€123.000 (+KDV)',
+          cashPrice: '€123.000',
           kdv: '€110.000 12 Ay %0 Kâr Payı veya 6 Ay Ertelemeli Euro Kredisi',
           loanNote: 'Üstyapıyı Beklemeden Hemen Şasi Faturası + %20 Tam Yıl Amortisman!',
           color: '#60a5fa'
@@ -1983,7 +1983,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
               tag: '🛣️ 40 TON KATAR • 500 BG & 580 BG • RETARDERLİ ÇEKİCİ',
               title: 'IVECO S-Way 500 Full Plus & 580 Diamond Çekici',
               kasa: 'Uluslararası Lojistik, Tenteli Treyler & Lowbed Ağır Nakliye',
-              price: 'Net Euro: €123.000 (+KDV)  |  12-24 Ay %0 Euro Kredisi!',
+              price: 'Net Euro: €123.000  |  12-24 Ay %0 Euro Kredisi!',
               color: '#38bdf8'
             }
           ]

@@ -719,13 +719,12 @@ export function calculatePricing(vehicle, paymentType = 'cash', options = {}) {
   }
 
   if (vehicle.currency === 'EUR') {
-    // S-Way Çekici (EUR fiyatlar KDV hariç baz fiyat olup fatura/kredi TL karşılığı %20 KDV dahildir)
+    // S-Way Çekici (EUR fiyatlar net baz fiyat olup TL karşılığı güncel TCMB kuru ile hesaplanır)
     const eurVal = vehicle.eurPrice || 123000;
     basePrice = eurVal;
     discount = 0;
     finalPrice = eurVal;
-    const tryNetMatrah = Math.round(finalPrice * eurExchangeRate);
-    const tryEquivalent = Math.round(finalPrice * eurExchangeRate * 1.20);
+    const tryEquivalent = Math.round(finalPrice * eurExchangeRate);
 
     return {
       currency: 'EUR',
@@ -734,7 +733,6 @@ export function calculatePricing(vehicle, paymentType = 'cash', options = {}) {
       basePrice,
       discount,
       finalPrice,
-      tryNetMatrah,
       tryEquivalent,
       paymentType,
       isCash: paymentType === 'cash'

@@ -672,7 +672,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       const eurVal = partnerPricing?.isEur ? partnerPricing.finalEur : (vehicle.eurPrice || vehicle.cashPrice || 0);
       const tryEq = Math.round(eurVal * tcmbEurRate);
       const priceText = vehicle.currency === 'EUR'
-        ? `€${eurVal.toLocaleString('tr-TR')} (${tryEq.toLocaleString('tr-TR')} TL) + KDV`
+        ? `€${eurVal.toLocaleString('tr-TR')} (${tryEq.toLocaleString('tr-TR')} TL)`
         : partnerPricing
           ? `${partnerPricing.finalCash.toLocaleString('tr-TR')} TL (${partnerProtocol.shortName} Üye Fiyatı)`
           : (vehicle.cashDiscount > 0
@@ -754,8 +754,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     } else if (vehicle.currency === 'EUR') {
       const eurBase = vehicle.eurPrice || vehicle.cashPrice || 0;
       priceBlock =
-        `💰 *Net Euro Fiyatı:* €${eurBase.toLocaleString('tr-TR')} (+%20 KDV)\n` +
-        `💱 *TL Fatura Karşılığı (KDV Dahil):* ~${fullLoanPrice.toLocaleString('tr-TR')} TL (Kur: ${tcmbEurRate.toFixed(2)} TL)`;
+        `💰 *Net Euro Fiyatı:* €${eurBase.toLocaleString('tr-TR')}\n` +
+        `💱 *TL Fatura Karşılığı:* ~${fullLoanPrice.toLocaleString('tr-TR')} TL (Kur: ${tcmbEurRate.toFixed(2)} TL)`;
     } else {
       priceBlock =
         `💵 *Nakit / Peşin Alım Fiyatı (KDV Dahil):* *${cashPriceVal.toLocaleString('tr-TR')} TL*\n` +
@@ -2317,16 +2317,18 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           const partnerPricing = partnerProtocol
             ? calculatePartnerVehiclePricing(vehicle, partnerProtocol, tcmbEurRate)
             : null;
-          const effectiveTlPrice = partnerPricing && !partnerPricing.isEur
-            ? partnerPricing.finalCash
-            : (vehicle.cashPrice || vehicle.campaignPrice || 0);
+          const effectiveTlPrice = vehicle.currency === 'EUR'
+            ? Math.round((partnerPricing ? partnerPricing.finalEur : (vehicle.eurPrice || vehicle.cashPrice || 123000)) * tcmbEurRate)
+            : (partnerPricing && !partnerPricing.isEur
+                ? partnerPricing.finalCash
+                : (vehicle.cashPrice || vehicle.campaignPrice || 0));
           const vatShieldTl = effectiveTlPrice > 0 ? Math.round(effectiveTlPrice - (effectiveTlPrice / 1.20)) : 0;
           const isDetailOpen = showAllCardDetails || Boolean(expandedCardIds[vehicle.id]);
           const isInlineCalcOpen = activeInlineCalcId === vehicle.id;
           const friendlyInfo = getFriendlyVehicleDisplay(vehicle);
 
           const fullPriceForLoan = vehicle.currency === 'EUR'
-            ? Math.round(((partnerPricing ? partnerPricing.finalEur : (vehicle.eurPrice || vehicle.cashPrice || 123000)) * tcmbEurRate) * 1.20)
+            ? Math.round((partnerPricing ? partnerPricing.finalEur : (vehicle.eurPrice || vehicle.cashPrice || 123000)) * tcmbEurRate)
             : (partnerPricing && !partnerPricing.isEur ? partnerPricing.finalCampaign : (vehicle.campaignPrice || vehicle.cashPrice || 0));
 
           const fullPriceEurForLoan = vehicle.currency === 'EUR'
@@ -2586,7 +2588,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
                     <div>
                       <div style={{ fontSize: '0.7rem', color: '#7dd3fc', fontWeight: 800 }}>
-                        {partnerPricing ? `NET ${partnerProtocol.shortName.toUpperCase()} FİYATI` : 'NET EURO FİYATI (+KDV)'}
+                        {partnerPricing ? `NET ${partnerProtocol.shortName.toUpperCase()} FİYATI` : 'NET EURO FİYATI'}
                       </div>
                       <div style={{ fontSize: isMobileView ? '1.2rem' : '1.12rem', color: '#38bdf8', fontWeight: 900 }}>
                         €{(partnerPricing ? partnerPricing.finalEur : (vehicle.eurPrice || vehicle.cashPrice)).toLocaleString('tr-TR')}{' '}
@@ -3714,7 +3716,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           ? calculatePartnerVehiclePricing(selectedModalVeh, partnerProtocol, tcmbEurRate)
           : null;
         const baseInvoiceTl = selectedModalVeh?.currency === 'EUR'
-          ? Math.round(((modalPartnerPricing ? modalPartnerPricing.finalEur : (selectedModalVeh.eurPrice || selectedModalVeh.cashPrice || 123000)) * tcmbEurRate) * 1.20)
+          ? Math.round((modalPartnerPricing ? modalPartnerPricing.finalEur : (selectedModalVeh.eurPrice || selectedModalVeh.cashPrice || 123000)) * tcmbEurRate)
           : (modalPartnerPricing ? modalPartnerPricing.finalCash : (selectedModalVeh?.cashPrice || selectedModalVeh?.campaignPrice || 1925000));
         const activeInvoiceTl = customTaxInvoiceTl > 0 ? Number(customTaxInvoiceTl) : baseInvoiceTl;
         const netMatrahTl = Math.round(activeInvoiceTl / 1.20);
@@ -3737,7 +3739,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           { label: 'Eurocargo 150E21 / 160E32 Şasi', gross: getCatalogPrice('eurocargo-mlc-150e21-4185', 4080000), campaign: lockedBank ? `${lockedBank.name} Özel Ticari Kredisi` : 'Anlaşmalı Banka & Katılım Kredisi' },
           { label: 'T-Way 12 Teker Beton Mikseri (8x4)', gross: getCatalogPrice('tway-ad410t46-8x4', 5750000), campaign: `${bankTag}5.750.000 TL Nakit / 6.075.000 TL Liste` },
           { label: 'T-Way 12 Teker Hafriyat Damper (8x4)', gross: getCatalogPrice('tway-ad410t54-8x4', 5850000), campaign: `${bankTag}5.850.000 TL Nakit / 6.175.000 TL Liste` },
-          { label: 'S-Way 500 / 580 4x2 Çekici (Euro + KDV)', gross: Math.round(123000 * tcmbEurRate * 1.20), campaign: lockedBank ? `${lockedBank.name} Filo Finansmanı` : 'İhracatçı Euro & TL Filo Finansmanı' }
+          { label: 'S-Way 500 / 580 4x2 Çekici (Euro)', gross: Math.round(123000 * tcmbEurRate), campaign: lockedBank ? `${lockedBank.name} Filo Finansmanı` : 'İhracatçı Euro & TL Filo Finansmanı' }
         ];
 
         const activeLoanShareSummary = selectedModalVeh?.segment === 'Daily 35'
@@ -3903,7 +3905,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     >
                       {tradeInCatalogModels.map(m => (
                         <option key={m.id} value={m.id}>
-                          {m.model} ({m.currency === 'EUR' ? `€${(m.eurPrice || m.cashPrice).toLocaleString('tr-TR')}+KDV` : `${(m.cashPrice || m.campaignPrice).toLocaleString('tr-TR')} TL`})
+                          {m.model} ({m.currency === 'EUR' ? `€${(m.eurPrice || m.cashPrice).toLocaleString('tr-TR')}` : `${(m.cashPrice || m.campaignPrice).toLocaleString('tr-TR')} TL`})
                         </option>
                       ))}
                     </select>
