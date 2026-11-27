@@ -159,12 +159,17 @@ def create_all_tables():
     if not is_sqlite:
         with engine.begin() as conn:
             conn.execute(text(PG_TR_NORM_SQL))
-    # customers tablosuna landline_phone sütununu güvenle ekle
-    try:
-        with engine.begin() as conn:
-            conn.execute(text("ALTER TABLE customers ADD COLUMN landline_phone VARCHAR(50)"))
-    except Exception:
-        pass
+    # customers tablosuna eksik sütunları güvenle ekle
+    for alter_sql in (
+        "ALTER TABLE customers ADD COLUMN landline_phone VARCHAR(50)",
+        "ALTER TABLE customers ADD COLUMN vip_link_sent_at TIMESTAMP",
+        "ALTER TABLE customers ADD COLUMN vip_link_status VARCHAR(30)",
+    ):
+        try:
+            with engine.begin() as conn:
+                conn.execute(text(alter_sql))
+        except Exception:
+            pass
 
 
 # Modelleri uygulama ilk ayağa kalkarken otomatik yükle

@@ -76,6 +76,10 @@ export default function Sidebar() {
             <span className="nav-icon" style={{ color: '#f59e0b' }}><FiTarget size={18} /></span>
             Canlı Niyet Radarı
           </NavLink>
+          <NavLink to="/vip-planlama" className={`nav-item ${isActive('/vip-planlama') ? 'active' : ''}`}>
+            <span className="nav-icon" style={{ color: '#22c55e' }}><FiMessageSquare size={18} /></span>
+            👑 VIP Link Planlama
+          </NavLink>
           <NavLink to="/proforma/quick" className={`nav-item ${isActive('/proforma/quick') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#38bdf8' }}><FiFileText size={18} /></span>
             Hızlı Proforma

@@ -32,6 +32,7 @@ function lazyWithRetry(factory) {
 // Sayfalar ihtiyaç anında yüklenir (code splitting): ilk açılışta tüm uygulama inmez.
 const Dashboard = lazyWithRetry(() => import('./pages/Dashboard'));
 const CustomerList = lazyWithRetry(() => import('./pages/CRM/CustomerList'));
+const VipOutreachPlanner = lazyWithRetry(() => import('./pages/CRM/VipOutreachPlanner'));
 const CustomerDetail = lazyWithRetry(() => import('./pages/CRM/CustomerDetail'));
 const ImportCustomers = lazyWithRetry(() => import('./pages/CRM/ImportCustomers'));
 const CampaignList = lazyWithRetry(() => import('./pages/Campaigns/CampaignList'));
@@ -157,6 +158,7 @@ export default function App() {
                 <Route path="dashboard" element={page(Dashboard)} />
                 <Route path="workbench" element={page(Workbench)} />
                 <Route path="customers" element={page(CustomerList)} />
+                <Route path="vip-planlama" element={page(VipOutreachPlanner)} />
                 <Route path="customers/:id" element={page(CustomerDetail)} />
                 <Route path="customers/import" element={page(ImportCustomers)} />
                 <Route path="contacts" element={page(PersonalContacts)} />

@@ -208,6 +208,10 @@ export const crmApi = {
   getInteractions: (id) => api.get(`/crm/customers/${id}/interactions`),
   createInteraction: (id, data) => api.post(`/crm/customers/${id}/interactions`, data),
   getStats: () => api.get('/crm/stats'),
+  getVipOutreachPlan: (params) => api.get('/crm/vip-outreach/plan', { params }),
+  syncExistingVipLinks: () => api.post('/crm/vip-outreach/sync-existing'),
+  markVipLinkSent: (id, data = {}) => api.post(`/crm/vip-outreach/${id}/mark-sent`, data),
+  resetVipLinkSent: (id) => api.post(`/crm/vip-outreach/${id}/reset-sent`),
   getDuplicates: () => api.get('/crm/duplicates'),
   checkDuplicate: (data) => api.post('/crm/customers/check-duplicate', data),
   // Contact (irtibat kişisi) endpoints

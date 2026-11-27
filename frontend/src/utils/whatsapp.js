@@ -149,6 +149,10 @@ export function sendCustomerVipPortalWhatsApp(cust, options = {}) {
       next_action: '48 Saat Unutma Kalkanı: VIP Katalog & Teklif geri dönüş takibi',
       next_action_date: followUpDate48h
     }).catch(() => {});
+    crmApi.markVipLinkSent(cid, {
+      status: 'sent',
+      note: `[WhatsApp] VIP Dijital Showroom Linki gönderildi${sectorNote}.`,
+    }).catch(() => {});
   }
 
   openWhatsApp(cust.phone, msg, {

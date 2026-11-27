@@ -807,4 +807,82 @@ def get_nearby_customers(
     return CRMService(db).get_nearby_customers(lat=lat, lng=actual_lng, radius_km=actual_radius_km, limit=limit)
 
 
+# ── VIP Link Planlama, Otomatik Mükerrer Birleştirme & ERC Senkronizasyon ──
+
+@router.get("/vip-outreach/plan")
+def get_vip_outreach_plan_route(
+    city: Optional[str] = Query(None),
+    status_filter: str = Query("ready"),
+    source_filter: str = Query("all"),
+    search: Optional[str] = Query(None),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(30, ge=5, le=200),
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    from app.modules.crm.vip_outreach_service import get_vip_outreach_plan
+    return get_vip_outreach_plan(
+        db=db,
+        city=city,
+        status_filter=status_filter,
+        source_filter=source_filter,
+        search=search,
+        page=page,
+        page_size=page_size,
+    )
+
+
+@router.post("/vip-outreach/sync-existing")
+def sync_existing_vip_links_route(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    from app.modules.crm.vip_outreach_service import sync_existing_vip_links
+    return sync_existing_vip_links(db)
+
+
+@router.post("/vip-outreach/{customer_id}/mark-sent")
+def mark_vip_link_sent_route(
+    customer_id: int,
+    payload: Optional[dict] = None,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    from app.modules.crm.vip_outreach_service import mark_vip_link_sent
+    note = (payload or {}).get("note")
+    status = (payload or {}).get("status", "sent")
+    return mark_vip_link_sent(db, customer_id, getattr(current_user, "id", None), note=note, status=status)
+
+
+@router.post("/vip-outreach/{customer_id}/reset-sent")
+def reset_vip_link_status_route(
+    customer_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    from app.modules.crm.vip_outreach_service import reset_vip_link_status
+    return reset_vip_link_status(db, customer_id)
+
+
+@router.post("/deduplicate-auto")
+def deduplicate_auto_route(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    from app.modules.crm.vip_outreach_service import deduplicate_crm_auto
+    return deduplicate_crm_auto(db)
+
+
+@router.post("/bulk-sync-erc")
+def bulk_sync_erc_route(
+    payload: dict,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    from app.modules.crm.vip_outreach_service import bulk_sync_erc_batch
+    records = payload.get("records") or []
+    return bulk_sync_erc_batch(db, records)
+
+
+
 

@@ -47,6 +47,10 @@ class Customer(Base):
     latitude = Column(Float, nullable=True)
     longitude = Column(Float, nullable=True)
     
+    # VIP Link gönderim takibi
+    vip_link_sent_at = Column(DateTime, nullable=True, index=True)
+    vip_link_status = Column(String(30), nullable=True, index=True)  # None=bekliyor | sent=atıldı | opened=inceledi
+
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
 

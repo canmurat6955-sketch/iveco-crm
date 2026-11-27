@@ -65,6 +65,8 @@ class CustomerUpdate(BaseModel):
     pipeline_note: Optional[str] = None
     assigned_to_id: Optional[int] = None
     is_active: Optional[bool] = None
+    vip_link_sent_at: Optional[datetime] = None
+    vip_link_status: Optional[str] = None
     
     # GPS ve Google Places
     google_place_id: Optional[str] = None
@@ -108,6 +110,10 @@ class CustomerResponse(BaseModel):
     latitude: Optional[float] = None
     longitude: Optional[float] = None
     
+    # VIP Link gönderim takibi
+    vip_link_sent_at: Optional[datetime] = None
+    vip_link_status: Optional[str] = None
+
     created_at: datetime
     updated_at: datetime
     priority_score: Optional[int] = 0
