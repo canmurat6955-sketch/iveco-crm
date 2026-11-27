@@ -410,19 +410,57 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
   const uploadedPhotoCount = REQUIRED_TRADEIN_PHOTOS.filter(p => Boolean(tradeInPhotos[p.id])).length;
 
-  const handleSelectTradeInPhoto = (slotId, e) => {
+  const compressTradeInFile = (file, maxDim = 780, quality = 0.62) =>
+    new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.onerror = () => resolve(ev.target.result);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+  const handleSelectTradeInPhoto = async (slotId, e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      setTradeInPhotos(prev => ({
+    const dataUrl = await compressTradeInFile(file);
+    setTradeInPhotos(prev => {
+      const next = {
         ...prev,
-        [slotId]: { name: file.name, dataUrl: ev.target.result }
-      }));
+        [slotId]: { name: file.name, dataUrl }
+      };
       const slotMeta = REQUIRED_TRADEIN_PHOTOS.find(s => s.id === slotId);
       toast.success(`${slotMeta?.label || 'Resim'} eklendi ✓`);
-    };
-    reader.readAsDataURL(file);
+
+      // Resimler yüklendikçe Canlı Müşteri Radarı'na (IntentRadar) kaydet ki satış temsilcisi anında görebilsin
+      const photoPayload = {};
+      REQUIRED_TRADEIN_PHOTOS.forEach(p => {
+        if (next[p.id]?.dataUrl) photoPayload[p.id] = next[p.id].dataUrl;
+      });
+      const count = Object.keys(photoPayload).length;
+      if (onTrackFootprint && count > 0) {
+        const modelName = selectedTradeVehicle?.model || tradeInTargetModel;
+        onTrackFootprint(
+          `📸 Takas Ekspertiz Resmi Yüklendi (${count}/4 Resim)`,
+          modelName,
+          `Takas Aracı: ${tradeInVehicleText.trim() || 'Belirtilmedi'} | Tahmini Takas: ${tradeInCalc.safeTradeVal.toLocaleString('tr-TR')} TL (${count}/4 Resim)`,
+          undefined,
+          undefined,
+          `||TRADEIN_PHOTOS_JSON:${JSON.stringify(photoPayload)}`
+        );
+      }
+      return next;
+    });
   };
 
   useEffect(() => {
@@ -851,11 +889,23 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       return;
     }
     const modelName = selectedTradeVehicle?.model || tradeInTargetModel;
+    const photoPayload = {};
+    REQUIRED_TRADEIN_PHOTOS.forEach(p => {
+      if (tradeInPhotos[p.id]?.dataUrl) {
+        photoPayload[p.id] = tradeInPhotos[p.id].dataUrl;
+      }
+    });
+    const serializedPhotos = Object.keys(photoPayload).length > 0
+      ? `||TRADEIN_PHOTOS_JSON:${JSON.stringify(photoPayload)}`
+      : '';
     if (onTrackFootprint) {
       onTrackFootprint(
-        'Takas + Kredi Teklif Talebi (4 Resimli)',
+        '📸 4 Resimli Takas + Kredi Teklif Talebi',
         modelName,
-        `Takas: ${tradeInCalc.safeTradeVal.toLocaleString('tr-TR')} TL | Kalan Kredi: ${tradeInCalc.remainingPrincipal.toLocaleString('tr-TR')} TL (${tradeInCalc.term} Ay x ${tradeInCalc.monthlyPayment.toLocaleString('tr-TR')} TL) | 4/4 Resim Hazır`
+        `Takas: ${tradeInCalc.safeTradeVal.toLocaleString('tr-TR')} TL | Kalan Kredi: ${tradeInCalc.remainingPrincipal.toLocaleString('tr-TR')} TL (${tradeInCalc.term} Ay x ${tradeInCalc.monthlyPayment.toLocaleString('tr-TR')} TL) | 4/4 Resim Yüklendi`,
+        undefined,
+        undefined,
+        serializedPhotos
       );
     }
     if (onDirectWhatsApp) {

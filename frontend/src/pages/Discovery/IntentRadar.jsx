@@ -534,6 +534,35 @@ export default function IntentRadar() {
   const [generatorCompany, setGeneratorCompany] = useState('');
   const [generatedLink, setGeneratedLink] = useState('');
   const [copiedLink, setCopiedLink] = useState(false);
+  const [tradeInLightboxData, setTradeInLightboxData] = useState(null); // { signal, photosObj, activeSlot }
+
+  const TRADEIN_SLOT_LABELS = {
+    dis_gorunum: '1. Dışarıdan Görünüm',
+    ic_gorunum: '2. İçeriden Kabin',
+    km_saati: '3. Kilometre (KM) Kadranı',
+    ruhsat: '4. Araç Ruhsat Resmi'
+  };
+
+  const extractTradeInPhotos = (notesInput) => {
+    const list = Array.isArray(notesInput) ? notesInput : [notesInput];
+    const merged = {};
+    list.forEach(noteStr => {
+      if (!noteStr || !String(noteStr).includes('||TRADEIN_PHOTOS_JSON:')) return;
+      const parts = String(noteStr).split('||TRADEIN_PHOTOS_JSON:');
+      for (let i = 1; i < parts.length; i++) {
+        try {
+          const jsonChunk = parts[i].split('\n')[0].trim();
+          const parsed = JSON.parse(jsonChunk);
+          if (parsed && typeof parsed === 'object') {
+            Object.assign(merged, parsed);
+          }
+        } catch {
+          // ignore malformed chunk
+        }
+      }
+    });
+    return Object.keys(merged).length > 0 ? merged : null;
+  };
 
   // Verileri Yükle (50 sınırı olmadan 2000 kayda kadar çek)
   const fetchData = async () => {
@@ -886,7 +915,8 @@ export default function IntentRadar() {
         duration_seconds: grp.total_duration_seconds,
         scroll_depth: grp.max_scroll_depth,
         created_at: grp.last_seen_at,
-        notes: grp.notesList[0] || null,
+        notes: grp.notesList.find(n => String(n).includes('||TRADEIN_PHOTOS_JSON:')) || grp.notesList[0] || null,
+        tradeInPhotosObj: extractTradeInPhotos(grp.notesList),
         eventCount: grp.events.length,
         isIdentified,
         hasMeaningfulAction,
@@ -1006,6 +1036,7 @@ export default function IntentRadar() {
             queriesList: classified.actionsList,
             displayActions: classified.displayActions,
             sourcesList: s.source ? [s.source] : [],
+            tradeInPhotosObj: extractTradeInPhotos(s.notes),
             eventCount: 1,
             events: [s],
             isIdentified: isId,
@@ -1018,6 +1049,7 @@ export default function IntentRadar() {
     return baseList.filter(item => {
       if (visitorSegment === 'identified' && !item.isIdentified) return false;
       if (visitorSegment === 'with_phone' && !item.phone) return false;
+      if (visitorSegment === 'with_tradein_photos' && !item.tradeInPhotosObj) return false;
       if (visitorSegment === 'high_intent' && !item.hasHighAction) return false;
       if (visitorSegment === 'repeat' && item.eventCount < 2) return false;
       if (visitorSegment === 'anonymous' && item.isIdentified) return false;
@@ -1722,6 +1754,13 @@ export default function IntentRadar() {
                 onClick: () => { setVisitorSegment('identified'); setSourceFilter('all'); }
               },
               {
+                id: 'tradein_photos_only',
+                label: `📸 Takas Resmi Gönderenler (${(viewMode === 'raw' ? dateFilteredSignals.filter(s => extractTradeInPhotos(s.notes)) : groupedVisitors.filter(g => g.tradeInPhotosObj)).length})`,
+                active: visitorSegment === 'with_tradein_photos',
+                color: '#ec4899',
+                onClick: () => { setVisitorSegment(visitorSegment === 'with_tradein_photos' ? 'all' : 'with_tradein_photos'); setSourceFilter('all'); }
+              },
+              {
                 id: 'partner_links',
                 label: `🏛️ Özel Kampanya / Oda Linkleri`,
                 active: sourceFilter === 'partner_only',
@@ -2296,6 +2335,68 @@ export default function IntentRadar() {
                         <div style={{ color: 'var(--text-secondary)', fontSize: '0.76rem', fontWeight: 600 }}>
                           {signal.displayActions}
                         </div>
+                        {signal.tradeInPhotosObj && (
+                          <div style={{ marginTop: '7px', padding: '7px 8px', background: 'rgba(236, 72, 153, 0.1)', border: '1px solid rgba(236, 72, 153, 0.4)', borderRadius: '8px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', gap: '6px' }}>
+                              <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#f472b6' }}>
+                                📸 Takas Resimleri ({Object.keys(signal.tradeInPhotosObj).length}/4):
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => setTradeInLightboxData({
+                                  signal,
+                                  photosObj: signal.tradeInPhotosObj,
+                                  activeSlot: Object.keys(signal.tradeInPhotosObj)[0]
+                                })}
+                                style={{
+                                  background: '#ec4899',
+                                  color: '#fff',
+                                  border: 'none',
+                                  borderRadius: '5px',
+                                  padding: '2px 8px',
+                                  fontSize: '0.68rem',
+                                  fontWeight: 800,
+                                  cursor: 'pointer'
+                                }}
+                              >
+                                🔍 Büyüt / İncele
+                              </button>
+                            </div>
+                            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                              {Object.entries(signal.tradeInPhotosObj).map(([k, src]) => (
+                                <button
+                                  key={k}
+                                  type="button"
+                                  onClick={() => setTradeInLightboxData({
+                                    signal,
+                                    photosObj: signal.tradeInPhotosObj,
+                                    activeSlot: k
+                                  })}
+                                  style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
+                                    background: 'rgba(15, 23, 42, 0.85)',
+                                    border: '1px solid rgba(236, 72, 153, 0.45)',
+                                    borderRadius: '6px',
+                                    padding: '3px',
+                                    cursor: 'pointer'
+                                  }}
+                                  title="Büyütmek için tıklayın"
+                                >
+                                  <img
+                                    src={src}
+                                    alt={TRADEIN_SLOT_LABELS[k] || k}
+                                    style={{ width: '50px', height: '38px', objectFit: 'cover', borderRadius: '4px' }}
+                                  />
+                                  <span style={{ fontSize: '0.62rem', color: '#fbcfe8', fontWeight: 800, marginTop: '2px' }}>
+                                    {(TRADEIN_SLOT_LABELS[k] || k).split(' ')[0]} {(TRADEIN_SLOT_LABELS[k] || k).split(' ')[1] || ''}
+                                  </span>
+                                </button>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </td>
 
                       {/* 6. SÜTUN: Hızlı İşlem */}
@@ -2582,11 +2683,14 @@ export default function IntentRadar() {
                           {photosObj && Object.keys(photosObj).length > 0 && (
                             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '6px' }}>
                               {Object.entries(photosObj).map(([k, src]) => (
-                                <a
+                                <button
                                   key={k}
-                                  href={src}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
+                                  type="button"
+                                  onClick={() => setTradeInLightboxData({
+                                    signal,
+                                    photosObj,
+                                    activeSlot: k
+                                  })}
                                   style={{
                                     display: 'flex',
                                     flexDirection: 'column',
@@ -2595,7 +2699,7 @@ export default function IntentRadar() {
                                     border: '1px solid rgba(16, 185, 129, 0.4)',
                                     borderRadius: '6px',
                                     padding: '4px',
-                                    textDecoration: 'none'
+                                    cursor: 'pointer'
                                   }}
                                   title="Büyütmek için tıklayın"
                                 >
@@ -2607,7 +2711,7 @@ export default function IntentRadar() {
                                   <span style={{ fontSize: '0.65rem', color: '#34d399', fontWeight: 700, marginTop: '2px' }}>
                                     {photoLabels[k] || k}
                                   </span>
-                                </a>
+                                </button>
                               ))}
                             </div>
                           )}
@@ -3284,6 +3388,132 @@ export default function IntentRadar() {
                 </>
               );
             })()}
+          </div>
+        </div>
+      )}
+
+      {/* 📸 Müşteri Takas Fotoğrafları Tam Ekran İnceleme & İndirme Modalı */}
+      {tradeInLightboxData && (
+        <div
+          onClick={() => setTradeInLightboxData(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(2, 6, 23, 0.88)',
+            backdropFilter: 'blur(8px)',
+            zIndex: 10050,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '16px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: '#0f172a',
+              border: '1.5px solid rgba(236, 72, 153, 0.5)',
+              borderRadius: '16px',
+              maxWidth: '920px',
+              width: '100%',
+              maxHeight: '92vh',
+              overflowY: 'auto',
+              padding: '20px',
+              boxShadow: '0 24px 60px rgba(0,0,0,0.75)'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', gap: '10px', flexWrap: 'wrap' }}>
+              <div>
+                <div style={{ fontSize: '1.05rem', fontWeight: 900, color: '#f472b6' }}>
+                  📸 Müşteri Takas Ekspertiz Fotoğrafları ({Object.keys(tradeInLightboxData.photosObj).length}/4 Resim)
+                </div>
+                <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '3px' }}>
+                  <strong>{tradeInLightboxData.signal?.company_name || 'Müşteri'}</strong>
+                  {tradeInLightboxData.signal?.phone ? ` • 📞 ${tradeInLightboxData.signal.phone}` : ''}
+                  {tradeInLightboxData.signal?.displayModel ? ` • 🚛 Hedef: ${tradeInLightboxData.signal.displayModel}` : ''}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTradeInLightboxData(null)}
+                style={{
+                  background: 'rgba(239, 68, 68, 0.2)',
+                  color: '#fca5a5',
+                  border: '1px solid rgba(239, 68, 68, 0.45)',
+                  borderRadius: '8px',
+                  padding: '6px 12px',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                ✕ Kapat
+              </button>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
+              {Object.entries(tradeInLightboxData.photosObj).map(([slotKey, dataUrl]) => (
+                <div
+                  key={slotKey}
+                  style={{
+                    background: '#020617',
+                    border: tradeInLightboxData.activeSlot === slotKey ? '2px solid #ec4899' : '1px solid #334155',
+                    borderRadius: '12px',
+                    padding: '10px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '8px'
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f9a8d4' }}>
+                      {TRADEIN_SLOT_LABELS[slotKey] || slotKey}
+                    </span>
+                    <a
+                      href={dataUrl}
+                      download={`Takas_${tradeInLightboxData.signal?.company_name || 'Musteri'}_${slotKey}.jpg`}
+                      style={{
+                        background: 'rgba(16, 185, 129, 0.2)',
+                        color: '#34d399',
+                        border: '1px solid rgba(16, 185, 129, 0.45)',
+                        borderRadius: '6px',
+                        padding: '3px 8px',
+                        fontSize: '0.72rem',
+                        fontWeight: 800,
+                        textDecoration: 'none'
+                      }}
+                    >
+                      ⬇ İndir
+                    </a>
+                  </div>
+                  <img
+                    src={dataUrl}
+                    alt={TRADEIN_SLOT_LABELS[slotKey] || slotKey}
+                    onClick={() => setTradeInLightboxData(prev => ({ ...prev, activeSlot: slotKey }))}
+                    style={{
+                      width: '100%',
+                      height: '210px',
+                      objectFit: 'contain',
+                      background: '#090f1d',
+                      borderRadius: '8px',
+                      cursor: 'zoom-in'
+                    }}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {tradeInLightboxData.activeSlot && tradeInLightboxData.photosObj[tradeInLightboxData.activeSlot] && (
+              <div style={{ marginTop: '14px', background: '#020617', border: '1px solid #334155', borderRadius: '12px', padding: '12px', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#fde047', marginBottom: '8px' }}>
+                  🔍 Seçili Büyük Görünüm: {TRADEIN_SLOT_LABELS[tradeInLightboxData.activeSlot] || tradeInLightboxData.activeSlot}
+                </div>
+                <img
+                  src={tradeInLightboxData.photosObj[tradeInLightboxData.activeSlot]}
+                  alt="Büyük Takas Resmi"
+                  style={{ maxWidth: '100%', maxHeight: '480px', objectFit: 'contain', borderRadius: '8px' }}
+                />
+              </div>
+            )}
           </div>
         </div>
       )}

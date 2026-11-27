@@ -1567,7 +1567,7 @@ export default function PublicVehicleFinder() {
     return /facebookexternalhit|facebot|meta-externalagent|whatsapp|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|googlebot|bingbot|yandexbot|headlesschrome|lighthouse/i.test(ua);
   }, []);
 
-  const recordCustomerFootprint = (actionLabel, modelOverride, campaignOverride, phoneOverride, nameOverride) => {
+  const recordCustomerFootprint = (actionLabel, modelOverride, campaignOverride, phoneOverride, nameOverride, extraNotes = '') => {
     if (isAdminMode || isPreviewMode || isBotVisitor) return;
     const effectivePhone = (phoneOverride ?? customerPhone ?? '').trim();
     const isGroupRef = (refCode || '').includes('fb_grup') || (refCode || '').includes('wa_grup');
@@ -1577,7 +1577,7 @@ export default function PublicVehicleFinder() {
       ? ''
       : rawNameCandidate;
 
-    const key = `${actionLabel}|${modelOverride || ''}|${campaignOverride || ''}|${effectivePhone}`;
+    const key = `${actionLabel}|${modelOverride || ''}|${campaignOverride || ''}|${effectivePhone}|${extraNotes ? extraNotes.length : 0}`;
     if (sentFootprintsRef.current.has(key)) return;
     sentFootprintsRef.current.add(key);
 
@@ -1600,10 +1600,10 @@ export default function PublicVehicleFinder() {
       referrer: String(document.referrer || (refCode || 'whatsapp_vip_link')).slice(0, 490),
       duration_seconds: durationSeconds,
       scroll_depth: 80,
-      intent_score: (effectiveName || customerIdParam || effectivePhone) ? 95 : 90,
+      intent_score: (effectiveName || customerIdParam || effectivePhone || extraNotes) ? 95 : 90,
       intent_level: 'very_high',
       matched_customer_id: !isNaN(parsedCid) ? parsedCid : undefined,
-      notes: `📡 Canlı Portal Hareketi: ${actionLabel}\nKaynak: ${socialSourceLabel || 'Doğrudan / VIP Link'}\nNumara: ${effectivePhone || 'Henüz Tanımlanmadı'}\nİncelenen Araç: ${modelOverride || matched?.modelTitle || '-'}\nDetay: ${campaignOverride || '-'}`
+      notes: `📡 Canlı Portal Hareketi: ${actionLabel}\nKaynak: ${socialSourceLabel || 'Doğrudan / VIP Link'}\nNumara: ${effectivePhone || 'Henüz Tanımlanmadı'}\nİncelenen Araç: ${modelOverride || matched?.modelTitle || '-'}\nDetay: ${campaignOverride || '-'}${extraNotes ? `\n${extraNotes}` : ''}`
     }).catch(() => {
       // KVKK gereği tarayıcıdan herkese açık ntfy kanalına müşteri telefonu gönderilmez
     });

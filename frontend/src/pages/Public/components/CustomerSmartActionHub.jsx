@@ -275,14 +275,35 @@ export default function CustomerSmartActionHub({
     if (!file) return;
     try {
       const dataUrl = await compressImageToDataUrl(file);
-      setTradeInPhotos(prev => ({
-        ...prev,
-        [slotId]: {
-          file,
-          name: file.name,
-          dataUrl
+      setTradeInPhotos(prev => {
+        const next = {
+          ...prev,
+          [slotId]: {
+            file,
+            name: file.name,
+            dataUrl
+          }
+        };
+        const photoPayload = {};
+        REQUIRED_TRADEIN_PHOTOS.forEach(p => {
+          if (next[p.id]?.dataUrl) photoPayload[p.id] = next[p.id].dataUrl;
+        });
+        const count = Object.keys(photoPayload).length;
+        if (count > 0) {
+          sendSignalToCrm({
+            tag: `📸 4 RESİMLE TAKAS FİYAT TALEBİ (${count}/4 Resim)`,
+            model: activeModelTitle,
+            campaign: `Takas Ekspertizi (${count}/4 Resim Yüklendi)`,
+            notes:
+              `Müşteri Takas Fotoğrafı Yükledi (${count}/4)!\n` +
+              `• Hedef Sıfır Araç: ${activeModelTitle}\n` +
+              `• Mevcut Takas Aracı: ${tradeInCarInfo.trim() || 'Belirtilmedi'}\n` +
+              `• Mevcut KM: ${tradeInKmInput.trim() || 'KM Resminde'}\n` +
+              `||TRADEIN_PHOTOS_JSON:${JSON.stringify(photoPayload)}`
+          }).catch(() => {});
         }
-      }));
+        return next;
+      });
       const slotMeta = REQUIRED_TRADEIN_PHOTOS.find(s => s.id === slotId);
       toast.success(`${slotMeta?.shortLabel || 'Resim'} eklendi ✓`);
     } catch {
