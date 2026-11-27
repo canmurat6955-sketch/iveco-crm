@@ -1049,7 +1049,7 @@ export default function IntentRadar() {
     return baseList.filter(item => {
       if (visitorSegment === 'identified' && !item.isIdentified) return false;
       if (visitorSegment === 'with_phone' && !item.phone) return false;
-      if (visitorSegment === 'with_tradein_photos' && !item.tradeInPhotosObj) return false;
+      if (visitorSegment === 'with_tradein_photos' && !item.tradeInPhotosObj && !String(item.displayBudget || '').includes('Resim') && !String(item.displayActions || '').includes('4 Resimli Takas')) return false;
       if (visitorSegment === 'high_intent' && !item.hasHighAction) return false;
       if (visitorSegment === 'repeat' && item.eventCount < 2) return false;
       if (visitorSegment === 'anonymous' && item.isIdentified) return false;
@@ -1755,7 +1755,7 @@ export default function IntentRadar() {
               },
               {
                 id: 'tradein_photos_only',
-                label: `📸 Takas Resmi Gönderenler (${(viewMode === 'raw' ? dateFilteredSignals.filter(s => extractTradeInPhotos(s.notes)) : groupedVisitors.filter(g => g.tradeInPhotosObj)).length})`,
+                label: `📸 Takas Resmi / Talebi Olanlar`,
                 active: visitorSegment === 'with_tradein_photos',
                 color: '#ec4899',
                 onClick: () => { setVisitorSegment(visitorSegment === 'with_tradein_photos' ? 'all' : 'with_tradein_photos'); setSourceFilter('all'); }
@@ -2335,6 +2335,43 @@ export default function IntentRadar() {
                         <div style={{ color: 'var(--text-secondary)', fontSize: '0.76rem', fontWeight: 600 }}>
                           {signal.displayActions}
                         </div>
+                        {!signal.tradeInPhotosObj && (
+                          String(signal.displayBudget || '').includes('Resim') ||
+                          String(signal.displayActions || '').includes('4 Resimli Takas')
+                        ) && (
+                          <div style={{ marginTop: '6px', padding: '6px 8px', background: 'rgba(245, 158, 11, 0.12)', border: '1px dashed rgba(245, 158, 11, 0.45)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                            <span style={{ fontSize: '0.7rem', color: '#fde68a', fontWeight: 700 }}>
+                              📸 Müşteri cihazında 4 resmi seçip WhatsApp'a geçti
+                            </span>
+                            {signal.phone && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const cleanPh = signal.phone.replace(/\D/g, '');
+                                  const waPh = cleanPh.startsWith('0') ? `9${cleanPh}` : (cleanPh.startsWith('90') ? cleanPh : `90${cleanPh}`);
+                                  const text = encodeURIComponent(
+                                    `Merhaba ${signal.company_name || ''} 👋\n\n` +
+                                    `2026 IVECO *${signal.displayModel || 'Ticari Araç'}* için yaptığınız *${signal.displayBudget || 'Takas + Kredi'}* hesabınızı ve 4 resimlik takas talebinizi sistemimizde gördüm.\n\n` +
+                                    `Ekspertiz için seçtiğiniz 4 fotoğrafı (Dış, İç, KM, Ruhsat) bu sohbetten doğrudan gönderebilirsiniz, hemen net takas fiyatınızı çıkaralım.`
+                                  );
+                                  window.open(`https://wa.me/${waPh}?text=${text}`, '_blank');
+                                }}
+                                style={{
+                                  background: '#22c55e',
+                                  color: '#052e16',
+                                  border: 'none',
+                                  borderRadius: '6px',
+                                  padding: '3px 8px',
+                                  fontSize: '0.69rem',
+                                  fontWeight: 900,
+                                  cursor: 'pointer'
+                                }}
+                              >
+                                💬 4 Resmi WhatsApp'tan İste
+                              </button>
+                            )}
+                          </div>
+                        )}
                         {signal.tradeInPhotosObj && (
                           <div style={{ marginTop: '7px', padding: '7px 8px', background: 'rgba(236, 72, 153, 0.1)', border: '1px solid rgba(236, 72, 153, 0.4)', borderRadius: '8px' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', gap: '6px' }}>

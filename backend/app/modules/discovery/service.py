@@ -1233,9 +1233,35 @@ class DiscoveryService:
                         if data.target_model and "Katalog" not in data.target_model and "Fiyat & Kredi Listesi" not in data.target_model:
                             recent_sig.target_model = data.target_model
                         if data.target_campaign:
-                            recent_sig.target_campaign = data.target_campaign
+                            # Eğer önceki kampanya bilgisinde "Resim" / "Takas" varsa ve yenisinde yoksa koru veya birleştir
+                            prev_camp = str(recent_sig.target_campaign or "")
+                            if "Resim" in prev_camp and "Resim" not in data.target_campaign:
+                                recent_sig.target_campaign = f"{prev_camp} | {data.target_campaign}"[:200]
+                            else:
+                                recent_sig.target_campaign = data.target_campaign
                         if data.notes:
-                            recent_sig.notes = data.notes
+                            prev_notes = str(recent_sig.notes or "")
+                            marker = "||TRADEIN_PHOTOS_JSON:"
+                            if marker in prev_notes and marker not in data.notes:
+                                # Önceki adımda yüklenen takas fotoğraflarını sonraki tıklamalarda asla silme!
+                                photo_part = prev_notes.split(marker, 1)[1].split("\n")[0].strip()
+                                recent_sig.notes = f"{data.notes}\n{marker}{photo_part}"
+                            elif marker in prev_notes and marker in data.notes:
+                                # Her iki adımda da fotoğraf varsa JSON sözlüklerini birleştir (1/4 -> 2/4 -> 3/4 -> 4/4)
+                                try:
+                                    import json as _json
+                                    old_p = _json.loads(prev_notes.split(marker, 1)[1].split("\n")[0].strip())
+                                    new_p = _json.loads(data.notes.split(marker, 1)[1].split("\n")[0].strip())
+                                    if isinstance(old_p, dict) and isinstance(new_p, dict):
+                                        old_p.update(new_p)
+                                        clean_base = data.notes.split(marker, 1)[0].strip()
+                                        recent_sig.notes = f"{clean_base}\n{marker}{_json.dumps(old_p)}"
+                                    else:
+                                        recent_sig.notes = data.notes
+                                except Exception:
+                                    recent_sig.notes = data.notes
+                            else:
+                                recent_sig.notes = data.notes
                     if data.phone and not recent_sig.phone and not is_mail_open:
                         recent_sig.phone = data.phone
                     if data.company_name and "Ziyaretçisi" not in data.company_name:
