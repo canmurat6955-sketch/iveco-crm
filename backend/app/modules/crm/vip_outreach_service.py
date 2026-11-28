@@ -221,7 +221,7 @@ def safe_merge_customer(db: Session, primary: Customer, sec: Customer) -> None:
     # 4. Preserve VIP link sent/opened status
     if _vip_rank(sec.vip_link_status) > _vip_rank(primary.vip_link_status):
         primary.vip_link_status = sec.vip_link_status
-    if sec.vip_link_sent_at and (not primary.vip_link_sent_at or sec.vip_link_sent_at > primary.vip_link_sent_at):
+    if sec.vip_link_sent_at and (not primary.vip_link_sent_at or str(sec.vip_link_sent_at)[:19] > str(primary.vip_link_sent_at)[:19]):
         primary.vip_link_sent_at = sec.vip_link_sent_at
 
     # 5. Merge sales notes cleanly without duplicating
@@ -256,7 +256,7 @@ def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
             if _vip_rank(c.vip_link_status) < 2:
                 c.vip_link_status = "opened"
                 if not c.vip_link_sent_at:
-                    c.vip_link_sent_at = c.created_at or datetime.now(timezone.utc)
+                    c.vip_link_sent_at = datetime.utcnow()
             opened_ids.add(c.id)
 
         for field in (c.phone, c.landline_phone):
@@ -276,10 +276,11 @@ def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
 
     # 1. Scan web_intent_signals (anyone who opened a VIP / WhatsApp / custom link)
     try:
-        rows = db.execute(text(
-            "SELECT matched_customer_id, visitor_phone, company_name, source, created_at "
-            "FROM web_intent_signals"
-        )).fetchall()
+        with db.begin_nested():
+            rows = db.execute(text(
+                "SELECT matched_customer_id, phone, company_name, source, created_at "
+                "FROM web_intent_signals"
+            )).fetchall()
         for row in rows:
             mcid, vphone, cname, src, created_at = row[0], row[1], row[2], (row[3] or "").lower(), row[4]
             matched_list: List[Customer] = []
@@ -296,26 +297,27 @@ def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
             for c in matched_list:
                 if _vip_rank(c.vip_link_status) < 2:
                     c.vip_link_status = "opened"
-                if created_at and (not c.vip_link_sent_at or str(created_at) > str(c.vip_link_sent_at)):
+                if created_at and (not c.vip_link_sent_at or str(created_at)[:19] > str(c.vip_link_sent_at)[:19]):
                     if isinstance(created_at, str):
                         try:
-                            c.vip_link_sent_at = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+                            c.vip_link_sent_at = datetime.fromisoformat(created_at.replace("Z", "+00:00")).replace(tzinfo=None)
                         except Exception:
-                            c.vip_link_sent_at = datetime.now(timezone.utc)
+                            c.vip_link_sent_at = datetime.utcnow()
                     else:
-                        c.vip_link_sent_at = created_at
+                        c.vip_link_sent_at = created_at.replace(tzinfo=None) if getattr(created_at, "tzinfo", None) else created_at
                 elif not c.vip_link_sent_at:
-                    c.vip_link_sent_at = datetime.now(timezone.utc)
+                    c.vip_link_sent_at = datetime.utcnow()
                 opened_ids.add(c.id)
     except Exception:
         pass
 
     # 2. Scan customer_interactions (VIP link sent via CRM WhatsApp button)
     try:
-        rows = db.execute(text(
-            "SELECT customer_id, interaction_type, notes, created_at "
-            "FROM customer_interactions"
-        )).fetchall()
+        with db.begin_nested():
+            rows = db.execute(text(
+                "SELECT customer_id, interaction_type, notes, created_at "
+                "FROM customer_interactions"
+            )).fetchall()
         for row in rows:
             cid, itype, notes, created_at = row[0], (row[1] or "").lower(), (row[2] or "").lower(), row[3]
             if cid not in by_id:
@@ -327,23 +329,24 @@ def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
                 if not c.vip_link_sent_at:
                     if isinstance(created_at, str):
                         try:
-                            c.vip_link_sent_at = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+                            c.vip_link_sent_at = datetime.fromisoformat(created_at.replace("Z", "+00:00")).replace(tzinfo=None)
                         except Exception:
-                            c.vip_link_sent_at = datetime.now(timezone.utc)
+                            c.vip_link_sent_at = datetime.utcnow()
                     elif created_at:
-                        c.vip_link_sent_at = created_at
+                        c.vip_link_sent_at = created_at.replace(tzinfo=None) if getattr(created_at, "tzinfo", None) else created_at
                     else:
-                        c.vip_link_sent_at = datetime.now(timezone.utc)
+                        c.vip_link_sent_at = datetime.utcnow()
                 sent_ids.add(c.id)
     except Exception:
         pass
 
     # 3. Scan sales_activities
     try:
-        rows = db.execute(text(
-            "SELECT customer_id, activity_type, message_content, notes, created_at "
-            "FROM sales_activities"
-        )).fetchall()
+        with db.begin_nested():
+            rows = db.execute(text(
+                "SELECT customer_id, activity_type, message_content, notes, created_at "
+                "FROM sales_activities"
+            )).fetchall()
         for row in rows:
             cid, atype, msg, notes, created_at = row[0], (row[1] or "").lower(), (row[2] or "").lower(), (row[3] or "").lower(), row[4]
             if cid not in by_id:
@@ -353,7 +356,10 @@ def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
                 if _vip_rank(c.vip_link_status) < 1:
                     c.vip_link_status = "sent"
                 if not c.vip_link_sent_at:
-                    c.vip_link_sent_at = created_at if isinstance(created_at, datetime) else datetime.now(timezone.utc)
+                    if isinstance(created_at, datetime):
+                        c.vip_link_sent_at = created_at.replace(tzinfo=None) if getattr(created_at, "tzinfo", None) else created_at
+                    else:
+                        c.vip_link_sent_at = datetime.utcnow()
                 sent_ids.add(c.id)
     except Exception:
         pass
@@ -366,7 +372,7 @@ def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
     }
 
 
-def deduplicate_crm_auto(db: Session) -> Dict[str, Any]:
+def deduplicate_crm_auto(db: Session, max_groups: int = 20) -> Dict[str, Any]:
     """
     CRM içindeki şehir yazım hatalarını (örn. 'samsun' -> 'Samsun') düzeltir,
     (👑 WhatsApp Özel Müşteri Ziyaretçisi) eklerini temizler ve
@@ -388,7 +394,7 @@ def deduplicate_crm_auto(db: Session) -> Dict[str, Any]:
             if _vip_rank(c.vip_link_status) < 2:
                 c.vip_link_status = "opened"
                 if not c.vip_link_sent_at:
-                    c.vip_link_sent_at = c.created_at or datetime.now(timezone.utc)
+                    c.vip_link_sent_at = datetime.utcnow()
             names_cleaned += 1
 
     db.flush()
@@ -414,6 +420,8 @@ def deduplicate_crm_auto(db: Session) -> Dict[str, Any]:
             by_phone[d].append(c)
 
     for d, group in by_phone.items():
+        if groups_merged >= max_groups:
+            break
         alive = [c for c in group if c.id not in removed_ids]
         if len(alive) < 2:
             continue
@@ -435,6 +443,8 @@ def deduplicate_crm_auto(db: Session) -> Dict[str, Any]:
             by_name_city[(nk, ct)].append(c)
 
     for key, group in by_name_city.items():
+        if groups_merged >= max_groups:
+            break
         alive = [c for c in group if c.id not in removed_ids]
         if len(alive) < 2:
             continue
@@ -566,7 +576,6 @@ def bulk_sync_erc_batch(db: Session, records: List[Dict[str, Any]]) -> Dict[str,
                 potential_score=0,
             )
             db.add(target_cust)
-            db.flush()
 
             if len(nk) >= 4 and (nk, city) not in by_name_city:
                 by_name_city[(nk, city)] = target_cust
@@ -576,8 +585,9 @@ def bulk_sync_erc_batch(db: Session, records: List[Dict[str, Any]]) -> Dict[str,
             if d not in by_phone:
                 by_phone[d] = target_cust
 
-        # Add Yetkili contacts (deduplicated)
-        cset = contacts_by_cid[target_cust.id]
+        # Add Yetkili contacts (deduplicated, using ORM relationship to avoid per-row flush!)
+        cid_key = target_cust.id if target_cust.id is not None else id(target_cust)
+        cset = contacts_by_cid[cid_key]
         for ct in (rec.get("contacts") or []):
             cname = (ct.get("name") or "").strip()
             cphone_d = clean_phone_10(ct.get("phone"))
@@ -588,14 +598,18 @@ def bulk_sync_erc_batch(db: Session, records: List[Dict[str, Any]]) -> Dict[str,
                 continue
             if not cname_norm and cphone_d and ("p", cphone_d) in cset:
                 continue
-            db.add(CustomerContact(
-                customer_id=target_cust.id,
+            new_ct = CustomerContact(
                 contact_name=(cname or "Yetkili")[:195],
                 role="Yetkili",
                 phone=format_phone_tr(cphone_d) if cphone_d else None,
                 notes="ERC OTO Excel",
                 is_primary=(len(cset) == 0),
-            ))
+            )
+            if target_cust.id is not None:
+                new_ct.customer_id = target_cust.id
+                db.add(new_ct)
+            else:
+                target_cust.contacts.append(new_ct)
             if cname_norm:
                 cset.add(("n", cname_norm))
             if cphone_d:
@@ -795,7 +809,7 @@ def mark_vip_link_sent(
     cust = db.query(Customer).filter(Customer.id == customer_id).first()
     if not cust:
         return {"error": "Müşteri bulunamadı"}
-    now = datetime.now(timezone.utc)
+    now = datetime.utcnow()
     if _vip_rank(status) >= _vip_rank(cust.vip_link_status):
         cust.vip_link_status = status
     cust.vip_link_sent_at = now
