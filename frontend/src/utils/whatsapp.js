@@ -60,17 +60,61 @@ export function openWhatsApp(phone, text = '', options = {}) {
   }));
 }
 
+function hasTrWord(haystack, words) {
+  for (const w of words) {
+    const escaped = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(^|[^a-z0-9çğıöşü])${escaped}($|[^a-z0-9çğıöşü])`, 'i');
+    if (re.test(haystack)) return true;
+  }
+  return false;
+}
+
 export function detectCustomerSectorKey(cust) {
   if (!cust) return 'all';
-  const text = `${cust.sector || ''} ${cust.company_name || ''} ${cust.sales_notes || ''} ${cust.note || ''}`.toLowerCase();
-  if (text.includes('ambalaj') || text.includes('plastik') || text.includes('plast') || text.includes('imalat') || text.includes('fabrika') || text.includes('tekstil') || text.includes('makina') || text.includes('makine') || text.includes('kimya')) return 'sanayi_imalat';
-  if (text.includes('gıda') || text.includes('gida') || text.includes('frigo') || text.includes('süt') || text.includes('et ') || text.includes('market') || text.includes('meşrubat') || text.includes('balık') || text.includes('balik')) return 'gida_frigo';
-  if (text.includes('hafriyat') || text.includes('şantiye') || text.includes('santiye') || text.includes('maden') || text.includes('beton') || text.includes('agrega') || text.includes('damper') || text.includes('mermer')) return 'hafriyat_santiye';
-  if (text.includes('uluslararası') || text.includes('tır') || text.includes('lojistik') || text.includes('ağır nakli')) return 'agir_nakliye';
-  if (text.includes('kargo') || text.includes('dağıtım') || text.includes('dagitim') || text.includes('mobilya') || text.includes('nakliyat') || text.includes('nakliye') || text.includes('taşımac')) return 'kargo_dagitim';
-  if (text.includes('inşaat') || text.includes('insaat') || text.includes('nalbur') || text.includes('kereste') || text.includes('demir') || text.includes('hırdavat') || text.includes('yapı malz') || text.includes('yapi malz') || text.includes('çimento')) return 'insaat_malzeme';
-  if (text.includes('tarım') || text.includes('tarim') || text.includes('yem') || text.includes('un ') || text.includes('fındık') || text.includes('findik') || text.includes('çeltik') || text.includes('gübre') || text.includes('hayvanc')) return 'tarim_yem';
-  if (text.includes('kurtarma') || text.includes('yol yardım') || text.includes('oto çekici')) return 'oto_kurtarma';
+  // Yalnızca firma adı ve sektör alanına bak (satış notları/adres yanlış tetiklemesin)
+  const text = `${cust.sector || ''} ${cust.company_name || ''}`.toLocaleLowerCase('tr-TR');
+
+  // 1. Önce bariz imalat / cam / ambalaj / plastik / mobilya / metal / tekstil
+  if (hasTrWord(text, [
+    'cam', 'ayna', 'ambalaj', 'plastik', 'plast', 'imalat', 'fabrika', 'tekstil',
+    'makina', 'makine', 'kimya', 'alüminyum', 'aluminyum', 'pvc', 'doğrama', 'dograma',
+    'mobilya', 'orman', 'kereste', 'metal', 'çelik', 'celik', 'kablo', 'elektrik'
+  ])) {
+    return 'sanayi_imalat';
+  }
+  // 2. Hafriyat / Beton / Şantiye / Maden
+  if (hasTrWord(text, ['hafriyat', 'şantiye', 'santiye', 'maden', 'madencilik', 'beton', 'agrega', 'damper', 'mermer', 'taş ocağı'])) {
+    return 'hafriyat_santiye';
+  }
+  // 3. Uzun Yol / Uluslararası Tır / Lojistik
+  if (hasTrWord(text, ['uluslararası', 'uluslararasi', 'tır', 'tir', 'lojistik', 'ağır nakliye', 'agir nakliye'])) {
+    return 'agir_nakliye';
+  }
+  // 4. Oto Kurtarma / Yol Yardım
+  if (hasTrWord(text, ['kurtarma', 'yol yardım', 'yol yardim', 'oto çekici', 'oto cekici'])) {
+    return 'oto_kurtarma';
+  }
+  // 5. Gıda & Soğuk Zincir (SADECE tam kelime eşleşmesi — "TİCARET" içindeki "et" ASLA eşleşmez!)
+  if (hasTrWord(text, [
+    'gıda', 'gida', 'frigo', 'frigorifik', 'soğuk zincir', 'soguk zincir',
+    'süt', 'sut', 'süt ürünleri', 'et entegre', 'kasap', 'tavuk', 'piliç', 'pilic',
+    'balık', 'balik', 'balıkçılık', 'balikcilik', 'su ürünleri', 'meşrubat', 'mesrubat',
+    'dondurma', 'market', 'süpermarket', 'kuruyemiş', 'kuruyemis', 'bakliyat', 'ekmek', 'fırın'
+  ])) {
+    return 'gida_frigo';
+  }
+  // 6. Kargo, Dağıtım & Nakliye
+  if (hasTrWord(text, ['kargo', 'dağıtım', 'dagitim', 'nakliyat', 'nakliye', 'taşımacılık', 'tasimacilik', 'taşıyıcılar', 'tasiyicilar'])) {
+    return 'kargo_dagitim';
+  }
+  // 7. İnşaat, Nalbur & Yapı Malzemeleri
+  if (hasTrWord(text, ['inşaat', 'insaat', 'nalbur', 'nalburiye', 'hırdavat', 'hirdavat', 'yapı', 'yapi', 'çimento', 'cimento', 'taahhüt', 'taahhut', 'demir'])) {
+    return 'insaat_malzeme';
+  }
+  // 8. Tarım, Yem, Fındık & Hayvancılık
+  if (hasTrWord(text, ['tarım', 'tarim', 'yem', 'fındık', 'findik', 'çeltik', 'celtik', 'gübre', 'gubre', 'hayvancılık', 'hayvancilik', 'ziraat', 'un fabrikası', 'un sanayi'])) {
+    return 'tarim_yem';
+  }
   return 'all';
 }
 

@@ -68,7 +68,10 @@ function buildConfiguredMessage(cust, cfg, link) {
 
   const resolvedSector = cfg.sector === 'auto' ? detectCustomerSectorKey(cust) : cfg.sector;
   const sectorObj = SECTOR_PROFILES.find((s) => s.id === resolvedSector);
-  const jobDesc = sectorObj?.desc ? `*${sectorObj.desc}*` : 'ticari araç';
+  const customJob = (cfg.customJobDesc || '').trim();
+  const jobDesc = customJob
+    ? `*${customJob}*`
+    : (sectorObj?.desc ? `*${sectorObj.desc}*` : 'ticari araç ve filo');
 
   const selectedGroupLabels = (cfg.groups || [])
     .map((gid) => VEHICLE_GROUPS.find((g) => g.id === gid)?.short)
@@ -160,7 +163,8 @@ export default function VipOutreachPlanner() {
 
   // Varsayılan (Hızlı Gönderim + Konfigüratör Başlangıç) Ayarları
   const [defaultCfg, setDefaultCfg] = useState({
-    sector: 'auto',
+    sector: 'all',
+    customJobDesc: '',
     groups: [],
     scenario: 'job_specific',
     openTab: 'catalog',
@@ -1186,6 +1190,21 @@ export default function VipOutreachPlanner() {
                     value={modalCfg.contactName}
                     onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, contactName: e.target.value })); }}
                     placeholder="Örn: Ahmet Bey"
+                    style={{
+                      width: '100%', padding: '8px 10px', borderRadius: '9px', boxSizing: 'border-box',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.82rem',
+                    }}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                    ✍️ İşe Özel Tanım (Opsiyonel — örn. cam ve ayna sevkiyatı)
+                  </label>
+                  <input
+                    type="text"
+                    value={modalCfg.customJobDesc || ''}
+                    onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, customJobDesc: e.target.value })); }}
+                    placeholder="Boş bırakırsanız aşağıdaki sektör profili kullanılır"
                     style={{
                       width: '100%', padding: '8px 10px', borderRadius: '9px', boxSizing: 'border-box',
                       background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.82rem',
