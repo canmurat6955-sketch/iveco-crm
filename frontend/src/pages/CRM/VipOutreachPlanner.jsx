@@ -1,20 +1,149 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { crmApi } from '../../api/client';
-import { sendCustomerVipPortalWhatsApp, buildCustomerVipPortalLink } from '../../utils/whatsapp';
+import {
+  buildCustomerVipPortalLink,
+  detectCustomerSectorKey,
+  launchNativeWhatsApp,
+} from '../../utils/whatsapp';
 import toast from 'react-hot-toast';
 import {
   FiSend, FiCheckCircle, FiSearch, FiRefreshCw, FiPhone,
-  FiExternalLink, FiMapPin, FiUser, FiCopy, FiRotateCcw, FiFilter
+  FiExternalLink, FiMapPin, FiUser, FiCopy, FiRotateCcw,
+  FiSliders, FiEye, FiX
 } from 'react-icons/fi';
 
 const DAILY_GOAL_OPTIONS = [20, 30, 50, 100];
 
-const TONE_OPTIONS = [
-  { id: 'new_lead', label: '🏢 Kurumsal İlk Temas' },
-  { id: 'friendly', label: '🤝 Samimi Esnaf' },
-  { id: 'corporate_fleet', label: '🚛 Kurumsal Filo & KDV' },
+const SECTOR_PROFILES = [
+  { id: 'auto', label: '✨ Otomatik (Firmaya Göre)', desc: '' },
+  { id: 'all', label: '🏢 Genel Vitrin (Tüm Modeller)', desc: 'ticari araç ve filo' },
+  { id: 'sanayi_imalat', label: '🏭 İmalat, Ambalaj & Fabrika Sevkiyat', desc: 'fabrika sevkiyatı ve ürün dağıtımı' },
+  { id: 'kargo_dagitim', label: '🚛 Nakliye, Kargo & Dağıtım', desc: 'şehir içi ve şehirlerarası dağıtım' },
+  { id: 'agir_nakliye', label: '🛣️ Uzun Yol & Uluslararası Tır / Lojistik', desc: 'uzun yol çekici ve ağır nakliye' },
+  { id: 'hafriyat_santiye', label: '🚜 Hafriyat, Beton & Şantiye', desc: 'mikser, damper ve şantiye' },
+  { id: 'insaat_malzeme', label: '🏗️ İnşaat, Nalbur & Yapı Malzemeleri', desc: 'yapı malzemesi ve şantiye sevkiyatı' },
+  { id: 'gida_frigo', label: '❄️ Gıda, Soğuk Zincir & Frigo', desc: 'frigorifik ve soğuk zincir dağıtımı' },
+  { id: 'tarim_yem', label: '🌾 Tarım, Yem, Fındık & Hayvancılık', desc: 'tarım, yem ve tonajlı taşımacılık' },
+  { id: 'oto_kurtarma', label: '🛞 Oto Kurtarma & Yol Yardım', desc: 'oto kurtarma ve kayar kasa' },
 ];
+
+const VEHICLE_GROUPS = [
+  { id: 'daily35_chassis', label: '🛻 Daily 3.5T Şasi', short: 'Daily 3.5T Şasi' },
+  { id: 'daily35_van', label: '🚐 Daily Panelvan', short: 'Daily Panelvan' },
+  { id: 'daily70', label: '🚛 Daily 70C (7 Ton)', short: 'Daily 70C' },
+  { id: 'eurocargo', label: '🚚 Eurocargo (10–18T)', short: 'Eurocargo' },
+  { id: 'sway', label: '🛣️ S-Way Çekici', short: 'S-Way Çekici' },
+  { id: 'tway', label: '🚜 T-Way (Mikser/Hafriyat)', short: 'T-Way' },
+];
+
+const VEHICLE_PRESETS = [
+  { id: 'all', label: '🌟 Tümü', groups: [] },
+  { id: 'fabrika', label: '🏭 Fabrika & Sevkiyat', groups: ['daily70', 'eurocargo', 'daily35_chassis'] },
+  { id: 'agir', label: '🛣️ Tır & Lojistik', groups: ['sway', 'eurocargo'] },
+  { id: 'santiye', label: '🚜 Şantiye & Beton', groups: ['tway', 'sway'] },
+  { id: 'esnaf', label: '📦 Şehir İçi Dağıtım', groups: ['daily35_chassis', 'daily35_van', 'daily70'] },
+];
+
+const SCENARIO_OPTIONS = [
+  { id: 'job_specific', label: '🎯 İş Özelinde Kurumsal' },
+  { id: 'tax_kdv', label: '🧾 %20 KDV & Şasi Faturası' },
+  { id: 'tradein', label: '🔄 Takas & 15 Dk Ön Fiyat' },
+  { id: 'friendly', label: '🤝 Samimi Esnaf' },
+  { id: 'exporter_eur', label: '🇪🇺 İhracatçı Euro Kredisi' },
+];
+
+const OPEN_TAB_OPTIONS = [
+  { id: 'catalog', label: '📋 Fiyat Listesi & Katalog' },
+  { id: 'krediler', label: '💳 Kredi & Taksit Hesaplayıcı' },
+  { id: 'ustyapi', label: '🏗️ Üstyapı & Kasa Örnekleri' },
+];
+
+function buildConfiguredMessage(cust, cfg, link) {
+  const companyName = (cfg.companyName || cust?.company_name || 'Değerli İş Ortağımız').trim();
+  const contactName = (cfg.contactName || '').trim();
+  const greeting = contactName
+    ? `Sayın *${contactName}* (${companyName})`
+    : `Sayın *${companyName}* Yetkilisi`;
+
+  const resolvedSector = cfg.sector === 'auto' ? detectCustomerSectorKey(cust) : cfg.sector;
+  const sectorObj = SECTOR_PROFILES.find((s) => s.id === resolvedSector);
+  const jobDesc = sectorObj?.desc ? `*${sectorObj.desc}*` : 'ticari araç';
+
+  const selectedGroupLabels = (cfg.groups || [])
+    .map((gid) => VEHICLE_GROUPS.find((g) => g.id === gid)?.short)
+    .filter(Boolean);
+  const vehicleFocusText = selectedGroupLabels.length > 0
+    ? `*${selectedGroupLabels.join(', ')}*`
+    : '2026 model IVECO ticari araç';
+
+  const discountLine = cfg.enableDiscount && Number(cfg.discountValue) > 0
+    ? `\n🎁 *Size Özel VIP İndirim:* ${cfg.discountType === 'percent' ? `%${cfg.discountValue}` : `${Number(cfg.discountValue).toLocaleString('tr-TR')} TL`} (${cfg.discountTitle || 'Özel Müşteri İskontosu'}) linkinizde otomatik tanımlıdır.`
+    : '';
+
+  const eurLine = cfg.eurLoan
+    ? `\n🇪🇺 *İhracatçıya Özel Euro (€) Kredisi* seçenekleri de ekranınızda aktif edilmiştir.`
+    : '';
+
+  if (cfg.scenario === 'tax_kdv') {
+    return (
+      `${greeting},\n\n` +
+      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
+      `${jobDesc} operasyonunuzda yıl sonu yüksek KDV ve vergi ödemek yerine ${vehicleFocusText} ile filonuzu yenileyebilmeniz için firmanıza özel canlı ekranı hazırladım:\n\n` +
+      `🧾 *%20 İndirilecek KDV:* Ticari araç faturasındaki KDV'nin tamamı tek seferde mahsup edilir.\n` +
+      `⚡ *Üstyapıyı Beklemeden Hemen Şasi Faturası:* Kasa/frigo imalatını beklemeden şasi faturanızı hemen kesip vergi avantajını bu dönem kullanabilirsiniz.\n` +
+      `💳 *Finansman:* 1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay) + takas imkanı.${discountLine}${eurLine}\n\n` +
+      `👇 *Firmanıza özel fiyat, KDV ve taksit tablosunu incelemek (isterseniz tek tuşla muhasebecinize iletmek) için tıklayın:*\n` +
+      `${link}\n\n` +
+      `İyi çalışmalar dilerim.\n*Can Murat — 0544 622 59 31 | IVECO ERC Samsun*`
+    );
+  }
+
+  if (cfg.scenario === 'tradein') {
+    return (
+      `${greeting},\n\n` +
+      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
+      `Mevcut aracınızı takasa verip ${vehicleFocusText} grubundan sıfır 2026 modele geçmek isterseniz, telefon trafiğine girmeden 10 saniyede hesap yapabileceğiniz size özel ekranı hazırladım:\n\n` +
+      `🔄 Elinizdeki aracın takas değerini düşüp *1.000.000 TL %0 Faizle* kalan taksitinizi anında görün.\n` +
+      `📸 Dilerseniz aracınızın 4 resmini (dıştan, içten, KM, ruhsat) ekrandan yükleyin, 15 dakikada net takas ön fiyatınızı iletelim.${discountLine}${eurLine}\n\n` +
+      `👇 *Size özel canlı fiyat ve takas ekranınız:*\n` +
+      `${link}\n\n` +
+      `*Satış Sorumlusu Can Murat — 0544 622 59 31*`
+    );
+  }
+
+  if (cfg.scenario === 'friendly') {
+    const friendlyGreet = contactName ? `${contactName} abi selamlar` : `Merhaba, hayırlı işler`;
+    return (
+      `${friendlyGreet}, bol kazançlar dilerim. 🙏\n\n` +
+      `Ben IVECO ERC Samsun'dan *Can Murat* (0544 622 59 31). ${jobDesc} işinize uygun ${vehicleFocusText} 2026 güncel fiyatları, takas düşümü ve 1M TL %0 faiz taksit tablosunu tek ekranda topladım.${discountLine}${eurLine}\n\n` +
+      `Kimseyi aramadan 10 saniyede kendiniz bakabilir, kafanıza yatan model olursa tek tuşla bana düşürebilirsiniz:\n` +
+      `👉 ${link}\n\n` +
+      `Hayırlı işler, selamlar!\n*Can Murat — 0544 622 59 31*`
+    );
+  }
+
+  if (cfg.scenario === 'exporter_eur') {
+    return (
+      `${greeting},\n\n` +
+      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
+      `İhracatçı ve döviz geliri olan firmalarımıza özel *Euro (€) bazlı ticari araç finansmanı* ve ${vehicleFocusText} grubundaki 2026 model güncel fiyat / %20 KDV avantaj tablomuzu firmanız adına hazırladım.${discountLine}\n\n` +
+      `👇 *Euro (€) kredi simülasyonu ve firmanıza özel teklif ekranını açmak için tıklayın:*\n` +
+      `${link}\n\n` +
+      `Saygılarımla,\n*Satış Sorumlusu Can Murat — 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`
+    );
+  }
+
+  // Default: 'job_specific' (İş Özelinde Kurumsal)
+  return (
+    `${greeting},\n\n` +
+    `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
+    `Firmanızın ${jobDesc} operasyonuna uygun olarak süzdüğüm ${vehicleFocusText} 2026 güncel fiyat listesi, takas + %0 faizli kredi hesaplayıcısı ve tek tuşla mali müşavirinize iletebileceğiniz %20 KDV / amortisman özetini içeren size özel bağlantıyı paylaşıyorum:${discountLine}${eurLine}\n\n` +
+    `👉 ${link}\n\n` +
+    `İhtiyacınıza özel proforma çalışması veya yerinizde görüşme için bu mesajdan ya da bağlantı üzerinden doğrudan dönüş yapabilirsiniz.\n\n` +
+    `İyi çalışmalar dilerim.\n*Satış Sorumlusu Can Murat — 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`
+  );
+}
 
 export default function VipOutreachPlanner() {
   const navigate = useNavigate();
@@ -28,7 +157,27 @@ export default function VipOutreachPlanner() {
   const [search, setSearch] = useState('');
   const [searchInput, setSearchInput] = useState('');
   const [page, setPage] = useState(1);
-  const [tone, setTone] = useState('new_lead');
+
+  // Varsayılan (Hızlı Gönderim + Konfigüratör Başlangıç) Ayarları
+  const [defaultCfg, setDefaultCfg] = useState({
+    sector: 'auto',
+    groups: [],
+    scenario: 'job_specific',
+    openTab: 'catalog',
+    eurLoan: false,
+    enableDiscount: false,
+    discountType: 'amount',
+    discountValue: 50000,
+    discountTitle: 'VIP Müşteri İskontosu',
+  });
+  const [showGlobalConfig, setShowGlobalConfig] = useState(true);
+
+  // Müşteri Özelinde Konfigürasyon Modalı
+  const [configCustomer, setConfigCustomer] = useState(null);
+  const [modalCfg, setModalCfg] = useState(null);
+  const [customMessage, setCustomMessage] = useState('');
+  const [isMessageManuallyEdited, setIsMessageManuallyEdited] = useState(false);
+
   const [dailyGoal, setDailyGoal] = useState(() => {
     try {
       return Number(localStorage.getItem('iveco_vip_daily_goal')) || 30;
@@ -53,7 +202,7 @@ export default function VipOutreachPlanner() {
         page_size: 30,
       });
       setData(res.data);
-    } catch (err) {
+    } catch {
       toast.error('VIP planlama listesi yüklenemedi');
     } finally {
       setLoading(false);
@@ -87,37 +236,6 @@ export default function VipOutreachPlanner() {
     } catch {}
   }, [loadPlan]);
 
-  const handleBulkMarkSubmit = async () => {
-    const lines = bulkText.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
-    if (lines.length === 0) {
-      toast.error('Lütfen en az bir telefon numarası veya firma adı yapıştırın');
-      return;
-    }
-    const phones = [];
-    const names = [];
-    for (const line of lines) {
-      const digits = line.replace(/\D/g, '');
-      if (digits.length >= 10) {
-        phones.push(digits);
-      } else if (line.length >= 4) {
-        names.push(line);
-      }
-    }
-    setBulkSubmitting(true);
-    try {
-      const res = await crmApi.bulkMarkVipSent({ phones, names, note: '[Toplu İşaretleme] Daha önce WhatsApp ile VIP link gönderildi.' });
-      const d = res.data || {};
-      toast.success(`✅ ${d.newly_marked || 0} yeni müşteri "VIP Atıldı" işaretlendi (${d.already_marked || 0} zaten işaretliydi).`);
-      setBulkText('');
-      setShowBulkModal(false);
-      loadPlan();
-    } catch {
-      toast.error('Toplu işaretleme sırasında hata oluştu');
-    } finally {
-      setBulkSubmitting(false);
-    }
-  };
-
   useEffect(() => {
     const t = setTimeout(() => {
       setSearch(searchInput.trim());
@@ -125,6 +243,47 @@ export default function VipOutreachPlanner() {
     }, 350);
     return () => clearTimeout(t);
   }, [searchInput]);
+
+  // Modal için canlı link & otomatik mesaj üretimi
+  const modalGeneratedLink = useMemo(() => {
+    if (!configCustomer || !modalCfg) return '';
+    const resolvedSec = modalCfg.sector === 'auto' ? detectCustomerSectorKey(configCustomer) : modalCfg.sector;
+    return buildCustomerVipPortalLink(configCustomer, resolvedSec, {
+      ...modalCfg,
+      eurLoan: modalCfg.eurLoan || modalCfg.scenario === 'exporter_eur',
+      refCode: 'wa_ozel',
+    });
+  }, [configCustomer, modalCfg]);
+
+  useEffect(() => {
+    if (!configCustomer || !modalCfg || isMessageManuallyEdited) return;
+    setCustomMessage(buildConfiguredMessage(configCustomer, {
+      ...modalCfg,
+      eurLoan: modalCfg.eurLoan || modalCfg.scenario === 'exporter_eur',
+    }, modalGeneratedLink));
+  }, [configCustomer, modalCfg, modalGeneratedLink, isMessageManuallyEdited]);
+
+  const openCustomerConfigurator = (cust) => {
+    const autoSec = detectCustomerSectorKey(cust);
+    setConfigCustomer(cust);
+    setModalCfg({
+      ...defaultCfg,
+      companyName: cust.company_name || '',
+      contactName: cust.primary_contact_name || '',
+      sector: defaultCfg.sector === 'auto' ? autoSec : defaultCfg.sector,
+    });
+    setIsMessageManuallyEdited(false);
+  };
+
+  const toggleGroupIn = (setter, gid) => {
+    setter((prev) => {
+      const exists = (prev.groups || []).includes(gid);
+      return {
+        ...prev,
+        groups: exists ? prev.groups.filter((x) => x !== gid) : [...(prev.groups || []), gid],
+      };
+    });
+  };
 
   const handleGoalChange = (g) => {
     setDailyGoal(g);
@@ -147,42 +306,75 @@ export default function VipOutreachPlanner() {
     }
   };
 
-  const handleSendVip = async (cust) => {
+  const finalizeSentInDb = async (cust, noteText) => {
+    await crmApi.markVipLinkSent(cust.id, {
+      status: 'sent',
+      note: noteText,
+    });
+    setData((prev) => {
+      if (!prev) return prev;
+      const wasPending = !cust.vip_link_status;
+      return {
+        ...prev,
+        summary: {
+          ...prev.summary,
+          ready_gsm_pending: Math.max(0, (prev.summary?.ready_gsm_pending || 0) - (wasPending ? 1 : 0)),
+          already_sent_or_opened: (prev.summary?.already_sent_or_opened || 0) + (wasPending ? 1 : 0),
+          sent_today: (prev.summary?.sent_today || 0) + (wasPending ? 1 : 0),
+        },
+        items: statusFilter === 'ready'
+          ? prev.items.filter((x) => x.id !== cust.id)
+          : prev.items.map((x) =>
+              x.id === cust.id
+                ? { ...x, vip_link_status: x.vip_link_status === 'opened' ? 'opened' : 'sent', vip_link_sent_at: new Date().toISOString() }
+                : x
+            ),
+      };
+    });
+  };
+
+  const handleQuickSendVip = async (cust) => {
     if (!cust.phone) {
       toast.error('Bu müşterinin GSM numarası bulunmuyor');
       return;
     }
     setBusyId(cust.id);
     try {
-      // 1. WhatsApp'ta kişiye özel VIP mesajı direkt aç
-      sendCustomerVipPortalWhatsApp(cust, { tone, skipModal: true });
-      // 2. Canlı CRM'de "VIP Link Atıldı" olarak işaretle (bir daha çift gönderim olmasın)
-      await crmApi.markVipLinkSent(cust.id, {
-        status: 'sent',
-        note: `[VIP Planlama - ${tone}] Kişiye özel VIP Dijital Showroom linki WhatsApp ile gönderildi.`,
-      });
-      toast.success(`✅ ${cust.company_name} — VIP link açıldı ve "Atıldı" olarak işaretlendi`);
-      // Optimistik güncelleme
-      setData((prev) => {
-        if (!prev) return prev;
-        const wasPending = !cust.vip_link_status;
-        return {
-          ...prev,
-          summary: {
-            ...prev.summary,
-            ready_gsm_pending: Math.max(0, (prev.summary?.ready_gsm_pending || 0) - (wasPending ? 1 : 0)),
-            already_sent_or_opened: (prev.summary?.already_sent_or_opened || 0) + (wasPending ? 1 : 0),
-            sent_today: (prev.summary?.sent_today || 0) + (wasPending ? 1 : 0),
-          },
-          items: statusFilter === 'ready'
-            ? prev.items.filter((x) => x.id !== cust.id)
-            : prev.items.map((x) =>
-                x.id === cust.id
-                  ? { ...x, vip_link_status: x.vip_link_status === 'opened' ? 'opened' : 'sent', vip_link_sent_at: new Date().toISOString() }
-                  : x
-              ),
-        };
-      });
+      const cfg = {
+        ...defaultCfg,
+        companyName: cust.company_name || '',
+        contactName: cust.primary_contact_name || '',
+        eurLoan: defaultCfg.eurLoan || defaultCfg.scenario === 'exporter_eur',
+      };
+      const resolvedSec = cfg.sector === 'auto' ? detectCustomerSectorKey(cust) : cfg.sector;
+      const link = buildCustomerVipPortalLink(cust, resolvedSec, { ...cfg, refCode: 'wa_ozel' });
+      const msg = buildConfiguredMessage(cust, cfg, link);
+      launchNativeWhatsApp(cust.phone, msg);
+      await finalizeSentInDb(cust, `[VIP Planlama - ${cfg.scenario}${cfg.groups.length ? ' / ' + cfg.groups.join(',') : ''}] Özel VIP link WhatsApp ile gönderildi.`);
+      toast.success(`✅ ${cust.company_name} — VIP link açıldı ve "Atıldı" işaretlendi`);
+    } catch {
+      toast.error('Gönderim durumu kaydedilemedi');
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const handleModalSendVip = async () => {
+    if (!configCustomer || !configCustomer.phone) {
+      toast.error('Bu müşterinin GSM numarası bulunmuyor');
+      return;
+    }
+    setBusyId(configCustomer.id);
+    try {
+      launchNativeWhatsApp(configCustomer.phone, customMessage);
+      const grpNote = modalCfg?.groups?.length ? ` [${modalCfg.groups.join(',')}]` : '';
+      const discNote = modalCfg?.enableDiscount ? ` [İskonto: ${modalCfg.discountValue}${modalCfg.discountType === 'percent' ? '%' : 'TL'}]` : '';
+      await finalizeSentInDb(
+        configCustomer,
+        `[VIP Konfigüratör - ${modalCfg?.scenario}]${grpNote}${discNote} İş özelinde VIP link WhatsApp ile gönderildi.`
+      );
+      toast.success(`✅ ${configCustomer.company_name} — Konfigüre edilmiş VIP link gönderildi!`);
+      setConfigCustomer(null);
     } catch {
       toast.error('Gönderim durumu kaydedilemedi');
     } finally {
@@ -219,10 +411,45 @@ export default function VipOutreachPlanner() {
     }
   };
 
-  const handleCopyLink = (cust) => {
-    const link = buildCustomerVipPortalLink(cust);
+  const handleBulkMarkSubmit = async () => {
+    const lines = bulkText.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
+    if (lines.length === 0) {
+      toast.error('Lütfen en az bir telefon numarası veya firma adı yapıştırın');
+      return;
+    }
+    const phones = [];
+    const names = [];
+    for (const line of lines) {
+      const digits = line.replace(/\D/g, '');
+      if (digits.length >= 10) phones.push(digits);
+      else if (line.length >= 4) names.push(line);
+    }
+    setBulkSubmitting(true);
+    try {
+      const res = await crmApi.bulkMarkVipSent({ phones, names, note: '[Toplu İşaretleme] Daha önce WhatsApp ile VIP link gönderildi.' });
+      const d = res.data || {};
+      toast.success(`✅ ${d.newly_marked || 0} yeni müşteri "VIP Atıldı" işaretlendi (${d.already_marked || 0} zaten işaretliydi).`);
+      setBulkText('');
+      setShowBulkModal(false);
+      loadPlan();
+    } catch {
+      toast.error('Toplu işaretleme sırasında hata oluştu');
+    } finally {
+      setBulkSubmitting(false);
+    }
+  };
+
+  const handleCopyConfiguredLink = (cust) => {
+    const resolvedSec = defaultCfg.sector === 'auto' ? detectCustomerSectorKey(cust) : defaultCfg.sector;
+    const link = buildCustomerVipPortalLink(cust, resolvedSec, {
+      ...defaultCfg,
+      companyName: cust.company_name,
+      contactName: cust.primary_contact_name || '',
+      eurLoan: defaultCfg.eurLoan || defaultCfg.scenario === 'exporter_eur',
+      refCode: 'wa_ozel',
+    });
     navigator.clipboard.writeText(link);
-    toast.success(`📋 ${cust.company_name} VIP linki kopyalandı`);
+    toast.success(`📋 ${cust.company_name} konfigüre edilmiş VIP linki kopyalandı`);
   };
 
   const summary = data?.summary || {};
@@ -230,30 +457,23 @@ export default function VipOutreachPlanner() {
   const items = data?.items || [];
   const sentToday = summary.sent_today || 0;
   const goalPct = Math.min(100, Math.round((sentToday / Math.max(1, dailyGoal)) * 100));
-
   const topCities = cityBreakdown.slice(0, 10);
 
   return (
     <div style={{ padding: '16px', maxWidth: '1400px', margin: '0 auto', color: '#f8fafc' }}>
       {/* Üst Başlık */}
       <div style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: '12px',
-        marginBottom: '18px',
-        padding: '16px 20px',
-        borderRadius: '14px',
+        display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
+        gap: '12px', marginBottom: '16px', padding: '16px 20px', borderRadius: '14px',
         background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.45) 100%)',
         border: '1px solid rgba(56, 189, 248, 0.3)',
       }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px', color: '#f8fafc' }}>
-            👑 VIP Link Gönderim & Planlama Merkezi
+          <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc' }}>
+            👑 VIP Link Gönderim & Konfigürasyon Merkezi
           </h1>
           <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: '#94a3b8' }}>
-            Daha önce VIP link attıklarınız otomatik elenir; kalan tüm ERC + CRM müşterilerinizi şehir şehir planlayıp tek tıkla WhatsApp&apos;tan gönderin.
+            Her müşteriye kendi işine, tonajına ve araç grubuna özel VIP link &amp; mesaj konfigüre edin — gönderilenler otomatik işaretlenir.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -293,17 +513,15 @@ export default function VipOutreachPlanner() {
               color: '#e2e8f0', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer',
             }}
           >
-            Müşteri Listesine Dön
+            Müşteri Listesi
           </button>
         </div>
       </div>
 
-      {/* KPI Özet Kartları + Günlük Hedef */}
+      {/* KPI Özet Kartları */}
       <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-        gap: '12px',
-        marginBottom: '16px',
+        display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+        gap: '12px', marginBottom: '14px',
       }}>
         <div
           onClick={() => { setStatusFilter('ready'); setPage(1); }}
@@ -354,8 +572,7 @@ export default function VipOutreachPlanner() {
 
         <div style={{
           padding: '14px 16px', borderRadius: '12px',
-          background: 'rgba(15, 23, 42, 0.85)',
-          border: '1px solid rgba(168, 85, 247, 0.35)',
+          background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.35)',
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.75rem', color: '#d8b4fe', fontWeight: 700 }}>🎯 BUGÜNKÜ HEDEF</span>
@@ -385,16 +602,206 @@ export default function VipOutreachPlanner() {
         </div>
       </div>
 
+      {/* İŞ ÖZELİNDE VARSAYILAN VIP LİNK KONFİGÜRATÖRÜ */}
+      <div style={{
+        marginBottom: '14px', padding: '14px 16px', borderRadius: '12px',
+        background: 'linear-gradient(135deg, rgba(15,23,42,0.92), rgba(2,132,199,0.12))',
+        border: '1px solid rgba(56, 189, 248, 0.3)',
+      }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: showGlobalConfig ? '12px' : 0 }}>
+          <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#7dd3fc', display: 'flex', alignItems: 'center', gap: '7px' }}>
+            <FiSliders size={15} /> ⚙️ Varsayılan VIP Link &amp; Mesaj Konfigüratörü
+            <span style={{ fontSize: '0.73rem', fontWeight: 500, color: '#94a3b8' }}>
+              (Hızlı gönderimde bunlar kullanılır • Her müşteri için satırdaki &quot;Konfigüre Et&quot; ile tek tek de özelleştirebilirsiniz)
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowGlobalConfig((v) => !v)}
+            style={{
+              padding: '4px 10px', borderRadius: '7px', background: 'rgba(255,255,255,0.08)',
+              border: 'none', color: '#cbd5e1', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+            }}
+          >
+            {showGlobalConfig ? 'Gizle ▲' : 'Göster ▼'}
+          </button>
+        </div>
+
+        {showGlobalConfig && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {/* Satır 1: Senaryo + İş Profili + Açılış Sekmesi */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  🎯 İş / Sektör Profili
+                </label>
+                <select
+                  value={defaultCfg.sector}
+                  onChange={(e) => setDefaultCfg((p) => ({ ...p, sector: e.target.value }))}
+                  style={{
+                    width: '100%', padding: '8px 10px', borderRadius: '9px',
+                    background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.28)',
+                    color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+                  }}
+                >
+                  {SECTOR_PROFILES.map((s) => (
+                    <option key={s.id} value={s.id}>{s.label}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  🗣️ Mesaj Senaryosu
+                </label>
+                <select
+                  value={defaultCfg.scenario}
+                  onChange={(e) => setDefaultCfg((p) => ({ ...p, scenario: e.target.value }))}
+                  style={{
+                    width: '100%', padding: '8px 10px', borderRadius: '9px',
+                    background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.28)',
+                    color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+                  }}
+                >
+                  {SCENARIO_OPTIONS.map((s) => (
+                    <option key={s.id} value={s.id}>{s.label}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  📄 Linkte İlk Açılacak Sekme
+                </label>
+                <select
+                  value={defaultCfg.openTab}
+                  onChange={(e) => setDefaultCfg((p) => ({ ...p, openTab: e.target.value }))}
+                  style={{
+                    width: '100%', padding: '8px 10px', borderRadius: '9px',
+                    background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.28)',
+                    color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+                  }}
+                >
+                  {OPEN_TAB_OPTIONS.map((t) => (
+                    <option key={t.id} value={t.id}>{t.label}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Satır 2: Araç Grubu Paketleri & Tekli Seçim */}
+            <div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
+                <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700 }}>🚛 Linkte Gösterilecek Araçlar:</span>
+                {VEHICLE_PRESETS.map((pr) => {
+                  const active = JSON.stringify([...(defaultCfg.groups || [])].sort()) === JSON.stringify([...pr.groups].sort());
+                  return (
+                    <button
+                      key={pr.id}
+                      type="button"
+                      onClick={() => setDefaultCfg((p) => ({ ...p, groups: [...pr.groups] }))}
+                      style={{
+                        padding: '4px 9px', borderRadius: '7px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer',
+                        background: active ? '#0284c7' : 'rgba(255,255,255,0.06)',
+                        color: active ? '#fff' : '#cbd5e1', border: 'none',
+                      }}
+                    >
+                      {pr.label}
+                    </button>
+                  );
+                })}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {VEHICLE_GROUPS.map((g) => {
+                  const sel = (defaultCfg.groups || []).includes(g.id);
+                  return (
+                    <button
+                      key={g.id}
+                      type="button"
+                      onClick={() => toggleGroupIn(setDefaultCfg, g.id)}
+                      style={{
+                        padding: '5px 10px', borderRadius: '8px', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+                        background: sel ? 'rgba(34,197,94,0.22)' : 'rgba(2,6,23,0.6)',
+                        color: sel ? '#4ade80' : '#94a3b8',
+                        border: `1px solid ${sel ? '#22c55e' : 'rgba(148,163,184,0.2)'}`,
+                      }}
+                    >
+                      {sel ? '✓ ' : ''}{g.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Satır 3: Euro Kredisi & VIP İskonto */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', paddingTop: '4px' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#93c5fd', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={defaultCfg.eurLoan}
+                  onChange={(e) => setDefaultCfg((p) => ({ ...p, eurLoan: e.target.checked }))}
+                />
+                🇪🇺 İhracatçı Euro (€) Kredisi Aktif
+              </label>
+
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#fcd34d', cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={defaultCfg.enableDiscount}
+                  onChange={(e) => setDefaultCfg((p) => ({ ...p, enableDiscount: e.target.checked }))}
+                />
+                🏷️ Özel VIP İskonto Tanımla
+              </label>
+
+              {defaultCfg.enableDiscount && (
+                <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
+                  <input
+                    type="number"
+                    value={defaultCfg.discountValue}
+                    onChange={(e) => setDefaultCfg((p) => ({ ...p, discountValue: Number(e.target.value) || 0 }))}
+                    style={{
+                      width: '105px', padding: '5px 8px', borderRadius: '7px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.45)',
+                      color: '#fde68a', fontSize: '0.78rem', fontWeight: 700,
+                    }}
+                  />
+                  <select
+                    value={defaultCfg.discountType}
+                    onChange={(e) => setDefaultCfg((p) => ({ ...p, discountType: e.target.value }))}
+                    style={{
+                      padding: '5px 8px', borderRadius: '7px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.45)',
+                      color: '#fde68a', fontSize: '0.78rem', fontWeight: 700,
+                    }}
+                  >
+                    <option value="amount">TL</option>
+                    <option value="percent">%</option>
+                  </select>
+                  <input
+                    type="text"
+                    value={defaultCfg.discountTitle}
+                    onChange={(e) => setDefaultCfg((p) => ({ ...p, discountTitle: e.target.value }))}
+                    placeholder="İskonto başlığı"
+                    style={{
+                      width: '180px', padding: '5px 8px', borderRadius: '7px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.35)',
+                      color: '#f8fafc', fontSize: '0.78rem',
+                    }}
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* İl Bazlı Planlama Şeridi */}
       <div style={{
-        marginBottom: '14px',
-        padding: '12px 14px',
-        borderRadius: '12px',
-        background: 'rgba(15, 23, 42, 0.85)',
-        border: '1px solid rgba(148, 163, 184, 0.18)',
+        marginBottom: '12px', padding: '12px 14px', borderRadius: '12px',
+        background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(148, 163, 184, 0.18)',
       }}>
         <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#94a3b8', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <FiMapPin size={13} color="#38bdf8" /> İL BAZLI GÖNDERİM PLANLAMA (Tıklayıp o ili süzün):
+          <FiMapPin size={13} color="#38bdf8" /> İL BAZLI GÖNDERİM PLANLAMA:
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           <button
@@ -447,90 +854,64 @@ export default function VipOutreachPlanner() {
         </div>
       </div>
 
-      {/* Filtre & Mesaj Tonu Barı */}
+      {/* Arama & Liste Filtre Barı */}
       <div style={{
-        display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between',
-        marginBottom: '14px', padding: '12px 14px', borderRadius: '12px',
+        display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center',
+        marginBottom: '12px', padding: '10px 14px', borderRadius: '12px',
         background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(148,163,184,0.18)',
       }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', flex: '1 1 360px' }}>
-          <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: '340px' }}>
-            <FiSearch size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
-            <input
-              type="text"
-              value={searchInput}
-              onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Firma adı, ilçe veya telefon ara..."
-              style={{
-                width: '100%', padding: '8px 10px 8px 32px', borderRadius: '9px',
-                background: 'rgba(2, 6, 23, 0.7)', border: '1px solid rgba(148,163,184,0.25)',
-                color: '#f8fafc', fontSize: '0.82rem',
-              }}
-            />
-          </div>
-
-          <select
-            value={sourceFilter}
-            onChange={(e) => { setSourceFilter(e.target.value); setPage(1); }}
+        <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: '380px' }}>
+          <FiSearch size={14} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
+          <input
+            type="text"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            placeholder="Firma adı, sektör, ilçe veya telefon ara..."
             style={{
-              padding: '8px 10px', borderRadius: '9px',
-              background: 'rgba(2, 6, 23, 0.85)', border: '1px solid rgba(148,163,184,0.25)',
-              color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+              width: '100%', padding: '8px 10px 8px 32px', borderRadius: '9px',
+              background: 'rgba(2, 6, 23, 0.7)', border: '1px solid rgba(148,163,184,0.25)',
+              color: '#f8fafc', fontSize: '0.82rem',
             }}
-          >
-            <option value="all">Tüm Kaynaklar</option>
-            <option value="erc_oto_excel">Sadece ERC OTO Excel</option>
-            <option value="crm">Sadece Mevcut CRM</option>
-          </select>
-
-          <select
-            value={statusFilter}
-            onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            style={{
-              padding: '8px 10px', borderRadius: '9px',
-              background: 'rgba(2, 6, 23, 0.85)', border: '1px solid rgba(148,163,184,0.25)',
-              color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
-            }}
-          >
-            <option value="ready">🟢 Gönderime Hazır (GSM Var)</option>
-            <option value="sent">✅ VIP Link Atıldı / İnceledi</option>
-            <option value="landline_only">☎️ Sadece Sabit Hat</option>
-            <option value="all">📋 Tümü</option>
-          </select>
+          />
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '0.75rem', color: '#94a3b8', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
-            <FiFilter size={12} /> Mesaj Tonu:
-          </span>
-          {TONE_OPTIONS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setTone(t.id)}
-              style={{
-                padding: '6px 10px', borderRadius: '8px', fontSize: '0.75rem', fontWeight: 700, cursor: 'pointer',
-                background: tone === t.id ? '#22c55e' : 'rgba(255,255,255,0.06)',
-                color: tone === t.id ? '#052e16' : '#cbd5e1',
-                border: 'none',
-              }}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
+        <select
+          value={sourceFilter}
+          onChange={(e) => { setSourceFilter(e.target.value); setPage(1); }}
+          style={{
+            padding: '8px 10px', borderRadius: '9px',
+            background: 'rgba(2, 6, 23, 0.85)', border: '1px solid rgba(148,163,184,0.25)',
+            color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+          }}
+        >
+          <option value="all">Tüm Kaynaklar</option>
+          <option value="erc_oto_excel">Sadece ERC OTO Excel</option>
+          <option value="crm">Sadece Mevcut CRM</option>
+        </select>
+
+        <select
+          value={statusFilter}
+          onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
+          style={{
+            padding: '8px 10px', borderRadius: '9px',
+            background: 'rgba(2, 6, 23, 0.85)', border: '1px solid rgba(148,163,184,0.25)',
+            color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+          }}
+        >
+          <option value="ready">🟢 Gönderime Hazır (GSM Var)</option>
+          <option value="sent">✅ VIP Link Atıldı / İnceledi</option>
+          <option value="landline_only">☎️ Sadece Sabit Hat</option>
+          <option value="all">📋 Tümü</option>
+        </select>
       </div>
 
-      {/* Liste */}
+      {/* Müşteri Listesi */}
       <div style={{
-        borderRadius: '14px',
-        background: 'rgba(15, 23, 42, 0.85)',
-        border: '1px solid rgba(148, 163, 184, 0.18)',
-        overflow: 'hidden',
+        borderRadius: '14px', background: 'rgba(15, 23, 42, 0.85)',
+        border: '1px solid rgba(148, 163, 184, 0.18)', overflow: 'hidden',
       }}>
         <div style={{
-          padding: '10px 16px',
-          borderBottom: '1px solid rgba(148,163,184,0.15)',
+          padding: '10px 16px', borderBottom: '1px solid rgba(148,163,184,0.15)',
           display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px',
           fontSize: '0.8rem', color: '#94a3b8',
         }}>
@@ -588,13 +969,18 @@ export default function VipOutreachPlanner() {
                   }}
                 >
                   <div style={{ flex: '1 1 300px', minWidth: 0 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
                       <span
                         onClick={() => navigate(`/customers/${c.id}`)}
                         style={{ fontWeight: 800, fontSize: '0.92rem', color: '#f8fafc', cursor: 'pointer' }}
                       >
                         {c.company_name}
                       </span>
+                      {c.sector && (
+                        <span style={{ padding: '2px 7px', borderRadius: '6px', fontSize: '0.67rem', fontWeight: 700, background: 'rgba(148,163,184,0.15)', color: '#cbd5e1' }}>
+                          {c.sector}
+                        </span>
+                      )}
                       {c.vip_link_status === 'opened' && (
                         <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '0.68rem', fontWeight: 800, background: 'rgba(16,185,129,0.2)', color: '#34d399' }}>
                           👀 VIP Linki İnceledi
@@ -632,20 +1018,34 @@ export default function VipOutreachPlanner() {
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                     {c.has_gsm && (
-                      <button
-                        type="button"
-                        disabled={busyId === c.id}
-                        onClick={() => handleSendVip(c)}
-                        style={{
-                          display: 'inline-flex', alignItems: 'center', gap: '6px',
-                          padding: '8px 13px', borderRadius: '9px', border: 'none', cursor: 'pointer',
-                          background: isSent ? 'rgba(34,197,94,0.2)' : '#22c55e',
-                          color: isSent ? '#86efac' : '#052e16',
-                          fontWeight: 900, fontSize: '0.78rem',
-                        }}
-                      >
-                        <FiSend size={13} /> {isSent ? 'Tekrar VIP At' : '💬 VIP Link At'}
-                      </button>
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openCustomerConfigurator(c)}
+                          style={{
+                            display: 'inline-flex', alignItems: 'center', gap: '5px',
+                            padding: '8px 12px', borderRadius: '9px', cursor: 'pointer',
+                            background: 'rgba(56, 189, 248, 0.18)', border: '1px solid rgba(56, 189, 248, 0.45)',
+                            color: '#7dd3fc', fontWeight: 800, fontSize: '0.77rem',
+                          }}
+                        >
+                          <FiSliders size={13} /> Konfigüre Et
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busyId === c.id}
+                          onClick={() => handleQuickSendVip(c)}
+                          style={{
+                            display: 'inline-flex', alignItems: 'center', gap: '6px',
+                            padding: '8px 13px', borderRadius: '9px', border: 'none', cursor: 'pointer',
+                            background: isSent ? 'rgba(34,197,94,0.2)' : '#22c55e',
+                            color: isSent ? '#86efac' : '#052e16',
+                            fontWeight: 900, fontSize: '0.78rem',
+                          }}
+                        >
+                          <FiSend size={13} /> {isSent ? 'Tekrar At' : 'Hızlı VIP At'}
+                        </button>
+                      </>
                     )}
 
                     {!c.has_gsm && c.phone && (
@@ -664,8 +1064,8 @@ export default function VipOutreachPlanner() {
 
                     <button
                       type="button"
-                      onClick={() => handleCopyLink(c)}
-                      title="VIP Linki Kopyala"
+                      onClick={() => handleCopyConfiguredLink(c)}
+                      title="Konfigüre VIP Linki Kopyala"
                       style={{
                         padding: '8px 9px', borderRadius: '9px',
                         background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
@@ -726,6 +1126,336 @@ export default function VipOutreachPlanner() {
           </div>
         )}
       </div>
+
+      {/* MÜŞTERİ ÖZELİNDE VIP LİNK & MESAJ KONFİGÜRATÖR MODALI */}
+      {configCustomer && modalCfg && (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 1100, background: 'rgba(2, 6, 23, 0.82)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '14px',
+          overflowY: 'auto',
+        }}>
+          <div style={{
+            width: '100%', maxWidth: '760px', maxHeight: '92vh', overflowY: 'auto',
+            borderRadius: '16px', padding: '20px',
+            background: '#0f172a', border: '1px solid rgba(56, 189, 248, 0.4)', color: '#f8fafc',
+          }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '14px' }}>
+              <div>
+                <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#f8fafc' }}>
+                  ⚙️ İş Özelinde VIP Link &amp; Mesaj Konfigüratörü
+                </h2>
+                <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '3px' }}>
+                  {configCustomer.company_name} • 📍 {configCustomer.city} • 📱 {configCustomer.phone}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setConfigCustomer(null)}
+                style={{
+                  padding: '6px', borderRadius: '8px', background: 'rgba(255,255,255,0.08)',
+                  border: 'none', color: '#cbd5e1', cursor: 'pointer',
+                }}
+              >
+                <FiX size={18} />
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {/* 1. Hitap & Yetkili */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                    🏢 Linkte &amp; Mesajda Görünecek Firma Adı
+                  </label>
+                  <input
+                    type="text"
+                    value={modalCfg.companyName}
+                    onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, companyName: e.target.value })); }}
+                    style={{
+                      width: '100%', padding: '8px 10px', borderRadius: '9px', boxSizing: 'border-box',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.82rem',
+                    }}
+                  />
+                </div>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                    👤 Yetkili Adı (Opsiyonel — örn. Mehmet Bey)
+                  </label>
+                  <input
+                    type="text"
+                    value={modalCfg.contactName}
+                    onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, contactName: e.target.value })); }}
+                    placeholder="Örn: Ahmet Bey"
+                    style={{
+                      width: '100%', padding: '8px 10px', borderRadius: '9px', boxSizing: 'border-box',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.82rem',
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* 2. İş Profili, Senaryo, Açılış Sekmesi */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '10px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                    🎯 İş / Sektör Profili
+                  </label>
+                  <select
+                    value={modalCfg.sector}
+                    onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, sector: e.target.value })); }}
+                    style={{
+                      width: '100%', padding: '8px 10px', borderRadius: '9px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.8rem',
+                    }}
+                  >
+                    {SECTOR_PROFILES.filter((s) => s.id !== 'auto').map((s) => (
+                      <option key={s.id} value={s.id}>{s.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                    🗣️ Mesaj Senaryosu
+                  </label>
+                  <select
+                    value={modalCfg.scenario}
+                    onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, scenario: e.target.value })); }}
+                    style={{
+                      width: '100%', padding: '8px 10px', borderRadius: '9px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.8rem',
+                    }}
+                  >
+                    {SCENARIO_OPTIONS.map((s) => (
+                      <option key={s.id} value={s.id}>{s.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                    📄 Açılacak İlk Sekme
+                  </label>
+                  <select
+                    value={modalCfg.openTab}
+                    onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, openTab: e.target.value })); }}
+                    style={{
+                      width: '100%', padding: '8px 10px', borderRadius: '9px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.8rem',
+                    }}
+                  >
+                    {OPEN_TAB_OPTIONS.map((t) => (
+                      <option key={t.id} value={t.id}>{t.label}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* 3. Araç Grupları */}
+              <div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginBottom: '6px' }}>
+                  <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700 }}>🚛 Sadece Seçili Araçları Göster:</span>
+                  {VEHICLE_PRESETS.map((pr) => (
+                    <button
+                      key={pr.id}
+                      type="button"
+                      onClick={() => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, groups: [...pr.groups] })); }}
+                      style={{
+                        padding: '3px 8px', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer',
+                        background: 'rgba(255,255,255,0.08)', color: '#e2e8f0', border: 'none',
+                      }}
+                    >
+                      {pr.label}
+                    </button>
+                  ))}
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  {VEHICLE_GROUPS.map((g) => {
+                    const sel = (modalCfg.groups || []).includes(g.id);
+                    return (
+                      <button
+                        key={g.id}
+                        type="button"
+                        onClick={() => { setIsMessageManuallyEdited(false); toggleGroupIn(setModalCfg, g.id); }}
+                        style={{
+                          padding: '5px 10px', borderRadius: '8px', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+                          background: sel ? 'rgba(34,197,94,0.22)' : 'rgba(2,6,23,0.65)',
+                          color: sel ? '#4ade80' : '#94a3b8',
+                          border: `1px solid ${sel ? '#22c55e' : 'rgba(148,163,184,0.22)'}`,
+                        }}
+                      >
+                        {sel ? '✓ ' : ''}{g.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 4. Euro Kredisi & VIP İskonto */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#93c5fd', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={modalCfg.eurLoan}
+                    onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, eurLoan: e.target.checked })); }}
+                  />
+                  🇪🇺 Euro (€) Kredisi Aktif
+                </label>
+
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#fcd34d', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={modalCfg.enableDiscount}
+                    onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, enableDiscount: e.target.checked })); }}
+                  />
+                  🏷️ Özel VIP İskonto
+                </label>
+
+                {modalCfg.enableDiscount && (
+                  <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexWrap: 'wrap' }}>
+                    <input
+                      type="number"
+                      value={modalCfg.discountValue}
+                      onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, discountValue: Number(e.target.value) || 0 })); }}
+                      style={{
+                        width: '100px', padding: '5px 8px', borderRadius: '7px',
+                        background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.45)',
+                        color: '#fde68a', fontSize: '0.78rem', fontWeight: 700,
+                      }}
+                    />
+                    <select
+                      value={modalCfg.discountType}
+                      onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, discountType: e.target.value })); }}
+                      style={{
+                        padding: '5px 8px', borderRadius: '7px',
+                        background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.45)',
+                        color: '#fde68a', fontSize: '0.78rem', fontWeight: 700,
+                      }}
+                    >
+                      <option value="amount">TL</option>
+                      <option value="percent">%</option>
+                    </select>
+                    <input
+                      type="text"
+                      value={modalCfg.discountTitle}
+                      onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, discountTitle: e.target.value })); }}
+                      placeholder="İskonto başlığı"
+                      style={{
+                        width: '165px', padding: '5px 8px', borderRadius: '7px',
+                        background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.35)',
+                        color: '#f8fafc', fontSize: '0.78rem',
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* 5. Oluşan VIP Link Önizleme */}
+              <div style={{
+                padding: '9px 12px', borderRadius: '10px',
+                background: 'rgba(2,6,23,0.8)', border: '1px solid rgba(56,189,248,0.28)',
+                display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap',
+              }}>
+                <div style={{ fontSize: '0.73rem', color: '#7dd3fc', wordBreak: 'break-all', flex: '1 1 300px' }}>
+                  🔗 {modalGeneratedLink}
+                </div>
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  <a
+                    href={modalGeneratedLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex', alignItems: 'center', gap: '4px',
+                      padding: '5px 9px', borderRadius: '7px', textDecoration: 'none',
+                      background: 'rgba(56,189,248,0.18)', color: '#7dd3fc', fontSize: '0.73rem', fontWeight: 700,
+                    }}
+                  >
+                    <FiEye size={12} /> Önizle
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => { navigator.clipboard.writeText(modalGeneratedLink); toast.success('📋 VIP link kopyalandı'); }}
+                    style={{
+                      display: 'inline-flex', alignItems: 'center', gap: '4px',
+                      padding: '5px 9px', borderRadius: '7px', border: 'none', cursor: 'pointer',
+                      background: 'rgba(255,255,255,0.1)', color: '#e2e8f0', fontSize: '0.73rem', fontWeight: 700,
+                    }}
+                  >
+                    <FiCopy size={12} /> Kopyala
+                  </button>
+                </div>
+              </div>
+
+              {/* 6. Düzenlenebilir WhatsApp Mesajı */}
+              <div>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                  <label style={{ fontSize: '0.74rem', color: '#86efac', fontWeight: 700 }}>
+                    💬 Gönderilecek WhatsApp Mesajı (İstediğiniz gibi düzenleyebilirsiniz):
+                  </label>
+                  {isMessageManuallyEdited && (
+                    <button
+                      type="button"
+                      onClick={() => setIsMessageManuallyEdited(false)}
+                      style={{
+                        padding: '2px 8px', borderRadius: '6px', background: 'rgba(255,255,255,0.08)',
+                        border: 'none', color: '#cbd5e1', fontSize: '0.7rem', cursor: 'pointer',
+                      }}
+                    >
+                      ↺ Otomatik Metne Dön
+                    </button>
+                  )}
+                </div>
+                <textarea
+                  rows={9}
+                  value={customMessage}
+                  onChange={(e) => { setIsMessageManuallyEdited(true); setCustomMessage(e.target.value); }}
+                  style={{
+                    width: '100%', padding: '10px 12px', borderRadius: '10px', boxSizing: 'border-box',
+                    background: 'rgba(2, 6, 23, 0.9)', border: '1px solid rgba(34, 197, 94, 0.35)',
+                    color: '#f8fafc', fontSize: '0.82rem', lineHeight: 1.45, resize: 'vertical',
+                  }}
+                />
+              </div>
+
+              {/* Aksiyonlar */}
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  onClick={() => setConfigCustomer(null)}
+                  style={{
+                    padding: '9px 14px', borderRadius: '9px', background: 'rgba(255,255,255,0.08)',
+                    border: 'none', color: '#cbd5e1', fontWeight: 700, cursor: 'pointer',
+                  }}
+                >
+                  Kapat
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { navigator.clipboard.writeText(customMessage); toast.success('📋 Mesaj ve VIP link kopyalandı'); }}
+                  style={{
+                    padding: '9px 14px', borderRadius: '9px', background: 'rgba(56,189,248,0.18)',
+                    border: '1px solid rgba(56,189,248,0.4)', color: '#7dd3fc', fontWeight: 800, cursor: 'pointer',
+                  }}
+                >
+                  📋 Mesajı Kopyala
+                </button>
+                <button
+                  type="button"
+                  disabled={busyId === configCustomer.id}
+                  onClick={handleModalSendVip}
+                  style={{
+                    display: 'inline-flex', alignItems: 'center', gap: '6px',
+                    padding: '9px 18px', borderRadius: '9px', background: '#22c55e',
+                    border: 'none', color: '#052e16', fontWeight: 900, fontSize: '0.84rem', cursor: 'pointer',
+                  }}
+                >
+                  <FiSend size={14} /> WhatsApp&apos;tan Gönder &amp; Atıldı İşaretle
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Toplu Atıldı İşaretleme Modalı */}
       {showBulkModal && (

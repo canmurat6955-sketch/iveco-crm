@@ -63,34 +63,63 @@ export function openWhatsApp(phone, text = '', options = {}) {
 export function detectCustomerSectorKey(cust) {
   if (!cust) return 'all';
   const text = `${cust.sector || ''} ${cust.company_name || ''} ${cust.sales_notes || ''} ${cust.note || ''}`.toLowerCase();
-  if (text.includes('gıda') || text.includes('gida') || text.includes('frigo') || text.includes('süt') || text.includes('et') || text.includes('market') || text.includes('meşrubat')) return 'gida_frigo';
-  if (text.includes('kargo') || text.includes('dağıtım') || text.includes('dagitim') || text.includes('mobilya') || text.includes('nakliyat')) return 'kargo_dagitim';
-  if (text.includes('inşaat') || text.includes('insaat') || text.includes('nalbur') || text.includes('kereste') || text.includes('demir') || text.includes('hırdavat') || text.includes('sanayi')) return 'insaat_malzeme';
-  if (text.includes('tarım') || text.includes('tarim') || text.includes('yem') || text.includes('un') || text.includes('fındık') || text.includes('çeltik') || text.includes('gübre')) return 'tarim_yem';
+  if (text.includes('ambalaj') || text.includes('plastik') || text.includes('plast') || text.includes('imalat') || text.includes('fabrika') || text.includes('tekstil') || text.includes('makina') || text.includes('makine') || text.includes('kimya')) return 'sanayi_imalat';
+  if (text.includes('gıda') || text.includes('gida') || text.includes('frigo') || text.includes('süt') || text.includes('et ') || text.includes('market') || text.includes('meşrubat') || text.includes('balık') || text.includes('balik')) return 'gida_frigo';
+  if (text.includes('hafriyat') || text.includes('şantiye') || text.includes('santiye') || text.includes('maden') || text.includes('beton') || text.includes('agrega') || text.includes('damper') || text.includes('mermer')) return 'hafriyat_santiye';
+  if (text.includes('uluslararası') || text.includes('tır') || text.includes('lojistik') || text.includes('ağır nakli')) return 'agir_nakliye';
+  if (text.includes('kargo') || text.includes('dağıtım') || text.includes('dagitim') || text.includes('mobilya') || text.includes('nakliyat') || text.includes('nakliye') || text.includes('taşımac')) return 'kargo_dagitim';
+  if (text.includes('inşaat') || text.includes('insaat') || text.includes('nalbur') || text.includes('kereste') || text.includes('demir') || text.includes('hırdavat') || text.includes('yapı malz') || text.includes('yapi malz') || text.includes('çimento')) return 'insaat_malzeme';
+  if (text.includes('tarım') || text.includes('tarim') || text.includes('yem') || text.includes('un ') || text.includes('fındık') || text.includes('findik') || text.includes('çeltik') || text.includes('gübre') || text.includes('hayvanc')) return 'tarim_yem';
   if (text.includes('kurtarma') || text.includes('yol yardım') || text.includes('oto çekici')) return 'oto_kurtarma';
-  if (text.includes('hafriyat') || text.includes('şantiye') || text.includes('santiye') || text.includes('maden') || text.includes('beton') || text.includes('agrega') || text.includes('damper')) return 'hafriyat_santiye';
-  if (text.includes('uluslararası') || text.includes('tır') || text.includes('lojistik')) return 'agir_nakliye';
   return 'all';
 }
 
-export function buildCustomerVipPortalLink(cust, sectorOverride) {
+export function buildCustomerVipPortalLink(cust, sectorOverride, config = {}) {
   if (!cust) return '';
   const origin = getPublicOrigin();
   const cleanPhone = cust.phone ? String(cust.phone).replace(/\D/g, '') : '';
-  const secKey = sectorOverride || detectCustomerSectorKey(cust);
-  const secParam = secKey && secKey !== 'all' ? `&sector=${encodeURIComponent(secKey)}` : '';
-  const companyName = cust.company_name || cust.customer_name || '';
+  const secKey = sectorOverride !== undefined ? sectorOverride : detectCustomerSectorKey(cust);
+  const companyName = (config.companyName !== undefined ? config.companyName : (cust.company_name || cust.customer_name || '')).trim();
   const cid = cust.id || cust.customer_id || '';
-  return `${origin}/fiyat-listesi?cid=${cid}&company=${encodeURIComponent(companyName)}&phone=${cleanPhone}${secParam}&ref=muratonay`;
+  const params = new URLSearchParams();
+  if (cid) params.set('cid', String(cid));
+  if (companyName) params.set('company', companyName);
+  if (config.contactName && config.contactName.trim()) params.set('name', config.contactName.trim());
+  if (cleanPhone.length >= 10) params.set('phone', cleanPhone);
+
+  const groups = Array.isArray(config.groups) ? config.groups.filter(Boolean) : [];
+  if (groups.length > 0) {
+    params.set('groups', groups.join(','));
+  } else if (secKey && secKey !== 'all' && secKey !== 'sanayi_imalat') {
+    params.set('sector', secKey);
+  }
+
+  if (config.eurLoan) {
+    params.set('loan', 'eur');
+  }
+  if (config.openTab && config.openTab !== 'catalog') {
+    params.set('tab', config.openTab);
+  }
+  if (config.enableDiscount && Number(config.discountValue) > 0) {
+    params.set('partner', 'vip_ozel');
+    params.set('pshort', companyName || 'VIP Müşteri');
+    params.set('pname', (config.discountTitle || '').trim() || `${companyName || 'Firmanıza'} Özel İskonto`);
+    params.set('pdisc', String(config.discountValue));
+    params.set('pdisc_type', config.discountType || 'amount');
+    params.set('picon', '👑');
+  }
+  params.set('ref', config.refCode || 'wa_ozel');
+  return `${origin}/fiyat-listesi?${params.toString()}`;
 }
 
 const SECTOR_TITLES = {
+  sanayi_imalat: 'Üretim, İmalat & Sevkiyat',
   gida_frigo: 'Gıda & Soğuk Zincir Dağıtım',
   kargo_dagitim: 'Kargo, Dağıtım & Nakliye',
-  insaat_malzeme: 'İnşaat, Nalbur & Sanayi',
+  insaat_malzeme: 'İnşaat, Nalbur & Yapı Malzemeleri',
   tarim_yem: 'Tarım, Yem & Tonajlı Taşımacılık',
   oto_kurtarma: 'Oto Kurtarma & Yol Yardım',
-  hafriyat_santiye: 'Hafriyat & Şantiye',
+  hafriyat_santiye: 'Hafriyat, Beton & Şantiye',
   agir_nakliye: 'Uzun Yol & Uluslararası Lojistik'
 };
 
