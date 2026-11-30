@@ -864,6 +864,21 @@ def reset_vip_link_status_route(
     return reset_vip_link_status(db, customer_id)
 
 
+@router.post("/vip-outreach/bulk-mark-sent")
+def bulk_mark_vip_sent_route(
+    payload: dict,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    from app.modules.crm.vip_outreach_service import bulk_mark_vip_sent_by_phones
+    return bulk_mark_vip_sent_by_phones(
+        db=db,
+        phones=payload.get("phones") or [],
+        names=payload.get("names") or [],
+        note=payload.get("note"),
+    )
+
+
 @router.post("/deduplicate-auto")
 def deduplicate_auto_route(
     db: Session = Depends(get_db),

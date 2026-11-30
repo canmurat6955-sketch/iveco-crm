@@ -837,3 +837,64 @@ def reset_vip_link_status(db: Session, customer_id: int) -> Dict[str, Any]:
     cust.vip_link_sent_at = None
     db.commit()
     return {"id": cust.id, "vip_link_status": None, "vip_link_sent_at": None}
+
+
+def bulk_mark_vip_sent_by_phones(
+    db: Session,
+    phones: List[str],
+    names: Optional[List[str]] = None,
+    note: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Tarayıcı geçmişinden (localStorage), Dashboard VIP Link Üretici'den veya toplu yapıştırmadan
+    gelen telefon numaraları / firma isimlerini canlı CRM müşterileriyle eşleştirip
+    vip_link_status='sent' olarak işaretler.
+    """
+    target_phones = {d for d in (clean_phone_10(p) for p in (phones or [])) if d}
+    target_names = {norm_company_strict(n) for n in (names or []) if len(norm_company_strict(n)) >= 5}
+
+    if not target_phones and not target_names:
+        return {"newly_marked": 0, "already_marked": 0, "total_matched": 0}
+
+    customers = db.query(Customer).filter(Customer.is_active == True).all()
+    by_id = {c.id: c for c in customers}
+    matched_customers: Dict[int, Customer] = {}
+
+    for c in customers:
+        for f in (c.phone, c.landline_phone):
+            d = clean_phone_10(f)
+            if d and d in target_phones:
+                matched_customers[c.id] = c
+                break
+        if c.id not in matched_customers and target_names:
+            nk = norm_company_strict(c.company_name)
+            if nk and nk in target_names:
+                matched_customers[c.id] = c
+
+    # Also match CustomerContact phones
+    if target_phones:
+        for ct in db.query(CustomerContact.customer_id, CustomerContact.phone).all():
+            d = clean_phone_10(ct[1])
+            if d and d in target_phones and ct[0] in by_id:
+                matched_customers[ct[0]] = by_id[ct[0]]
+
+    now = datetime.utcnow()
+    newly_marked = 0
+    already_marked = 0
+
+    for c in matched_customers.values():
+        if c.vip_link_status in ("sent", "opened"):
+            already_marked += 1
+        else:
+            c.vip_link_status = "sent"
+            c.vip_link_sent_at = now
+            newly_marked += 1
+
+    if newly_marked > 0:
+        db.commit()
+
+    return {
+        "newly_marked": newly_marked,
+        "already_marked": already_marked,
+        "total_matched": len(matched_customers),
+    }

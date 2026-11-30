@@ -37,6 +37,9 @@ export default function VipOutreachPlanner() {
     }
   });
   const [busyId, setBusyId] = useState(null);
+  const [showBulkModal, setShowBulkModal] = useState(false);
+  const [bulkText, setBulkText] = useState('');
+  const [bulkSubmitting, setBulkSubmitting] = useState(false);
 
   const loadPlan = useCallback(async () => {
     setLoading(true);
@@ -60,6 +63,60 @@ export default function VipOutreachPlanner() {
   useEffect(() => {
     loadPlan();
   }, [loadPlan]);
+
+  // Tarayıcı localStorage'da kayıtlı eski Vergi Radarı / Dashboard gönderimlerini otomatik canlı CRM'e aktar
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem('iveco_year_end_tax_sent_v1');
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      const phones = Object.keys(parsed || {}).filter(Boolean);
+      if (phones.length === 0) return;
+      const syncFlag = 'iveco_tax_sent_synced_count_v1';
+      if (Number(window.localStorage.getItem(syncFlag) || 0) === phones.length) return;
+      crmApi.bulkMarkVipSent({ phones, note: '[Tarayıcı Geçmişi] Daha önce gönderilen VIP/Vergi Radarı linki eşitlendi.' })
+        .then((res) => {
+          window.localStorage.setItem(syncFlag, String(phones.length));
+          const newly = res.data?.newly_marked || 0;
+          if (newly > 0) {
+            toast.success(`🔄 Tarayıcınızdan ${newly} eski VIP gönderimi canlı CRM ile eşitlendi!`);
+            loadPlan();
+          }
+        })
+        .catch(() => {});
+    } catch {}
+  }, [loadPlan]);
+
+  const handleBulkMarkSubmit = async () => {
+    const lines = bulkText.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
+    if (lines.length === 0) {
+      toast.error('Lütfen en az bir telefon numarası veya firma adı yapıştırın');
+      return;
+    }
+    const phones = [];
+    const names = [];
+    for (const line of lines) {
+      const digits = line.replace(/\D/g, '');
+      if (digits.length >= 10) {
+        phones.push(digits);
+      } else if (line.length >= 4) {
+        names.push(line);
+      }
+    }
+    setBulkSubmitting(true);
+    try {
+      const res = await crmApi.bulkMarkVipSent({ phones, names, note: '[Toplu İşaretleme] Daha önce WhatsApp ile VIP link gönderildi.' });
+      const d = res.data || {};
+      toast.success(`✅ ${d.newly_marked || 0} yeni müşteri "VIP Atıldı" işaretlendi (${d.already_marked || 0} zaten işaretliydi).`);
+      setBulkText('');
+      setShowBulkModal(false);
+      loadPlan();
+    } catch {
+      toast.error('Toplu işaretleme sırasında hata oluştu');
+    } finally {
+      setBulkSubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -200,6 +257,18 @@ export default function VipOutreachPlanner() {
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={() => setShowBulkModal(true)}
+            style={{
+              display: 'flex', alignItems: 'center', gap: '6px',
+              padding: '9px 14px', borderRadius: '10px',
+              background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(16, 185, 129, 0.45)',
+              color: '#6ee7b7', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer',
+            }}
+          >
+            <FiCheckCircle size={14} /> Toplu Atıldı İşaretle
+          </button>
           <button
             type="button"
             onClick={handleSyncExisting}
@@ -657,6 +726,60 @@ export default function VipOutreachPlanner() {
           </div>
         )}
       </div>
+
+      {/* Toplu Atıldı İşaretleme Modalı */}
+      {showBulkModal && (
+        <div style={{
+          position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(2, 6, 23, 0.78)',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px',
+        }}>
+          <div style={{
+            width: '100%', maxWidth: '540px', borderRadius: '14px', padding: '20px',
+            background: '#0f172a', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#f8fafc',
+          }}>
+            <h3 style={{ margin: '0 0 6px', fontSize: '1.05rem', fontWeight: 800 }}>
+              ✅ Daha Önce VIP Link Attıklarınızı Toplu İşaretleyin
+            </h3>
+            <p style={{ margin: '0 0 12px', fontSize: '0.8rem', color: '#94a3b8' }}>
+              WhatsApp&apos;tan veya dışarıdan daha önce VIP link attığınız kişilerin <strong>telefon numaralarını veya firma adlarını</strong> alt alta yapıştırın; sistem CRM&apos;de eşleştirip hepsini tek seferde &quot;VIP Atıldı&quot; olarak işaretler.
+            </p>
+            <textarea
+              rows={8}
+              value={bulkText}
+              onChange={(e) => setBulkText(e.target.value)}
+              placeholder={'Örnek:\n0532 123 45 67\n0544 987 65 43\nHSM Hafriyat\n...'}
+              style={{
+                width: '100%', padding: '10px', borderRadius: '10px',
+                background: 'rgba(2, 6, 23, 0.85)', border: '1px solid rgba(148,163,184,0.3)',
+                color: '#f8fafc', fontSize: '0.83rem', resize: 'vertical', boxSizing: 'border-box',
+              }}
+            />
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>
+              <button
+                type="button"
+                onClick={() => setShowBulkModal(false)}
+                style={{
+                  padding: '8px 14px', borderRadius: '9px', background: 'rgba(255,255,255,0.08)',
+                  border: 'none', color: '#cbd5e1', fontWeight: 700, cursor: 'pointer',
+                }}
+              >
+                Vazgeç
+              </button>
+              <button
+                type="button"
+                disabled={bulkSubmitting}
+                onClick={handleBulkMarkSubmit}
+                style={{
+                  padding: '8px 16px', borderRadius: '9px', background: '#22c55e',
+                  border: 'none', color: '#052e16', fontWeight: 900, cursor: 'pointer',
+                }}
+              >
+                {bulkSubmitting ? 'İşaretleniyor...' : 'Hepsini VIP Atıldı İşaretle'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

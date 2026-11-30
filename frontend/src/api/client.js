@@ -212,6 +212,7 @@ export const crmApi = {
   syncExistingVipLinks: () => api.post('/crm/vip-outreach/sync-existing'),
   markVipLinkSent: (id, data = {}) => api.post(`/crm/vip-outreach/${id}/mark-sent`, data),
   resetVipLinkSent: (id) => api.post(`/crm/vip-outreach/${id}/reset-sent`),
+  bulkMarkVipSent: (data) => api.post('/crm/vip-outreach/bulk-mark-sent', data),
   getDuplicates: () => api.get('/crm/duplicates'),
   checkDuplicate: (data) => api.post('/crm/customers/check-duplicate', data),
   // Contact (irtibat kişisi) endpoints

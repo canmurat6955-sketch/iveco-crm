@@ -970,6 +970,11 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
     try {
       window.localStorage.setItem(TAX_OUTREACH_SENT_KEY, JSON.stringify(updated));
     } catch {}
+    crmApi.bulkMarkVipSent({
+      phones: [target.phoneKey || target.phone].filter(Boolean),
+      names: [target.name].filter(Boolean),
+      note: '[Dashboard Vergi Radarı] VIP link WhatsApp ile gönderildi.'
+    }).catch(() => {});
     toast.success(`💬 ${target.name} için özel mesaj WhatsApp'ta açıldı!`);
   };
 
@@ -2242,7 +2247,19 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                         const clean = vipPhone.replace(/\D/g, '');
                         if (clean.length >= 10) {
                           openWhatsAppChat(clean, channelGeneratedMessage);
-                          toast.success('💬 WhatsApp açılıyor...');
+                          if (vipSelectedCustomer?.id) {
+                            crmApi.markVipLinkSent(vipSelectedCustomer.id, {
+                              status: 'sent',
+                              note: '[Dashboard VIP Link Üretici] Özel VIP link WhatsApp ile gönderildi.'
+                            }).catch(() => {});
+                          } else {
+                            crmApi.bulkMarkVipSent({
+                              phones: [clean],
+                              names: vipCompanyName ? [vipCompanyName] : [],
+                              note: '[Dashboard VIP Link Üretici] Özel VIP link WhatsApp ile gönderildi.'
+                            }).catch(() => {});
+                          }
+                          toast.success('💬 WhatsApp açılıyor ve CRM\'de "VIP Atıldı" işaretlendi...');
                         } else {
                           navigator.clipboard.writeText(channelGeneratedMessage);
                           toast.success('📋 Metin kopyalandı! (Doğrudan kişiye açmak için yukarıya telefon numarası yazabilirsin)');
