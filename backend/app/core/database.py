@@ -150,6 +150,7 @@ def import_all_models():
     import app.modules.notifications.models  # noqa: F401
     import app.modules.vehicles.models  # noqa: F401
     import app.modules.contacts.models  # noqa: F401
+    import app.modules.agents.models  # noqa: F401
 
 
 def create_all_tables():

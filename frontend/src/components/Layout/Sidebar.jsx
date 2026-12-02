@@ -80,6 +80,10 @@ export default function Sidebar() {
             <span className="nav-icon" style={{ color: '#22c55e' }}><FiMessageSquare size={18} /></span>
             👑 VIP Link Planlama
           </NavLink>
+          <NavLink to="/ai-ekip" className={`nav-item ${isActive('/ai-ekip') ? 'active' : ''}`}>
+            <span className="nav-icon" style={{ color: '#38bdf8' }}><FiActivity size={18} /></span>
+            🤖 AI Satış Ekibi (8)
+          </NavLink>
           <NavLink to="/proforma/quick" className={`nav-item ${isActive('/proforma/quick') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#38bdf8' }}><FiFileText size={18} /></span>
             Hızlı Proforma

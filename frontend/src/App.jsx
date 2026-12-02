@@ -33,6 +33,7 @@ function lazyWithRetry(factory) {
 const Dashboard = lazyWithRetry(() => import('./pages/Dashboard'));
 const CustomerList = lazyWithRetry(() => import('./pages/CRM/CustomerList'));
 const VipOutreachPlanner = lazyWithRetry(() => import('./pages/CRM/VipOutreachPlanner'));
+const AgentHub = lazyWithRetry(() => import('./pages/Agents/AgentHub'));
 const CustomerDetail = lazyWithRetry(() => import('./pages/CRM/CustomerDetail'));
 const ImportCustomers = lazyWithRetry(() => import('./pages/CRM/ImportCustomers'));
 const CampaignList = lazyWithRetry(() => import('./pages/Campaigns/CampaignList'));
@@ -159,6 +160,7 @@ export default function App() {
                 <Route path="workbench" element={page(Workbench)} />
                 <Route path="customers" element={page(CustomerList)} />
                 <Route path="vip-planlama" element={page(VipOutreachPlanner)} />
+                <Route path="ai-ekip" element={page(AgentHub)} />
                 <Route path="customers/:id" element={page(CustomerDetail)} />
                 <Route path="customers/import" element={page(ImportCustomers)} />
                 <Route path="contacts" element={page(PersonalContacts)} />

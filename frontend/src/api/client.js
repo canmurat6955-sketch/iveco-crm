@@ -579,3 +579,14 @@ export const whatsappApi = {
   sendTestMessage: () => api.post('/whatsapp/test'),
   updateSettings: (data) => api.post('/whatsapp/settings', data),
 };
+
+// ── AI Satış Ekibi (8 Agent) API ─────────────────────────────────
+export const agentsApi = {
+  getOverview: () => api.get('/agents/overview'),
+  getTasks: (params) => api.get('/agents/tasks', { params }),
+  getMessages: (params) => api.get('/agents/messages', { params }),
+  runCycle: (agent_key = 'all') => api.post('/agents/run-cycle', { agent_key }),
+  toggleAutonomous: (enabled) => api.post('/agents/toggle-autonomous', { enabled }),
+  approveTask: (id) => api.post(`/agents/tasks/${id}/approve`),
+  rejectTask: (id) => api.post(`/agents/tasks/${id}/reject`),
+};

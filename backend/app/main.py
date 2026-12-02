@@ -3,6 +3,7 @@ Iveco CRM — Müşteri İstihbarat + Satış Operasyon Platformu
 FastAPI Application Entry Point
 """
 import os
+import asyncio
 from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, HTTPException
@@ -14,6 +15,24 @@ from fastapi.middleware.gzip import GZipMiddleware
 from app.core.config import settings
 from app.core.database import create_all_tables, SessionLocal
 from app.core.security import get_password_hash
+
+
+async def _autonomous_agents_loop():
+    """8 Agentlık AI Satış Ekibini arka planda her 15 dakikada bir otomatik çalıştırır."""
+    from app.modules.agents.engine import AUTONOMOUS_STATE, run_agent_cycle
+    await asyncio.sleep(25)  # İlk açılışta sunucu otursun
+    while True:
+        try:
+            if AUTONOMOUS_STATE.get("enabled") and not AUTONOMOUS_STATE.get("is_running"):
+                db = SessionLocal()
+                try:
+                    run_agent_cycle(db, trigger_type="scheduled", agent_scope="all")
+                finally:
+                    db.close()
+        except Exception as exc:
+            print(f"[AI Agents Loop] Hata: {exc}")
+        interval_sec = max(5, int(AUTONOMOUS_STATE.get("interval_minutes", 15))) * 60
+        await asyncio.sleep(interval_sec)
 
 
 @asynccontextmanager
@@ -29,11 +48,14 @@ async def lifespan(app: FastAPI):
     import app.modules.vehicles.models
     import app.modules.contacts.models
     import app.modules.whatsapp.models
+    import app.modules.agents.models
     create_all_tables()
     _seed_initial_data()
     os.makedirs(settings.FILE_STORAGE_PATH, exist_ok=True)
+    agent_bg_task = asyncio.create_task(_autonomous_agents_loop())
     yield
-    # Shutdown: cleanup if needed
+    # Shutdown: cleanup background loop
+    agent_bg_task.cancel()
 
 
 app = FastAPI(
@@ -73,6 +95,7 @@ from app.modules.vehicles.router import router as vehicles_router
 from app.modules.contacts.router import router as contacts_router
 from app.modules.workbench.router import router as workbench_router
 from app.modules.whatsapp.router import router as whatsapp_router
+from app.modules.agents.router import router as agents_router
 
 app.include_router(auth_router)
 app.include_router(crm_router)
@@ -87,6 +110,7 @@ app.include_router(vehicles_router)
 app.include_router(contacts_router)
 app.include_router(workbench_router)
 app.include_router(whatsapp_router)
+app.include_router(agents_router)
 
 # Yanıtları sıkıştır (mobil veri ve hız için)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
