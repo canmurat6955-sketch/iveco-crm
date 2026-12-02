@@ -115,8 +115,12 @@ export default function AgentHub() {
       if (task.phone && waMsg) {
         launchNativeWhatsApp(task.phone, waMsg);
       }
-      await agentsApi.approveTask(task.id);
-      toast.success(`✅ ${task.company_name || task.title} onaylandı${waMsg ? ' ve WhatsApp açıldı' : ''}!`);
+      const res = await agentsApi.approveTask(task.id);
+      if (task.task_type === 'lead_discovery') {
+        toast.success(`✅ "${task.company_name}" yeni müşteri olarak CRM'e eklendi!`);
+      } else {
+        toast.success(`✅ ${task.company_name || task.title} onaylandı${waMsg ? ' ve WhatsApp açıldı' : ''}!`);
+      }
       setTasks((prev) => prev.filter((x) => x.id !== task.id));
       loadAll();
     } catch {
@@ -418,10 +422,23 @@ export default function AgentHub() {
                       )}
                     </div>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: '170px' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: '185px' }}>
                       {t.status === 'pending_approval' && (
                         <>
-                          {waMsg && t.phone ? (
+                          {t.task_type === 'lead_discovery' ? (
+                            <button
+                              type="button"
+                              disabled={busyTaskId === t.id}
+                              onClick={() => handleApproveAndSend(t)}
+                              style={{
+                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+                                padding: '9px 12px', borderRadius: '9px', border: 'none', cursor: 'pointer',
+                                background: '#38bdf8', color: '#020617', fontWeight: 900, fontSize: '0.78rem',
+                              }}
+                            >
+                              <FiCheckCircle size={13} /> ➕ CRM&apos;e Ekle (Onayla)
+                            </button>
+                          ) : waMsg && t.phone ? (
                             <button
                               type="button"
                               disabled={busyTaskId === t.id}
@@ -432,7 +449,7 @@ export default function AgentHub() {
                                 background: '#22c55e', color: '#052e16', fontWeight: 900, fontSize: '0.78rem',
                               }}
                             >
-                              <FiSend size={13} /> Onayla &amp; WA Gönder
+                              <FiSend size={13} /> {t.task_type === 'hot_intent_followup' ? 'Onayla & WA Konuş' : 'Onayla & VIP At'}
                             </button>
                           ) : (
                             <button
@@ -445,8 +462,38 @@ export default function AgentHub() {
                                 background: '#22c55e', color: '#052e16', fontWeight: 900, fontSize: '0.78rem',
                               }}
                             >
-                              <FiCheckCircle size={13} /> Onayla
+                              <FiCheckCircle size={13} /> Tamamlandı İşaretle
                             </button>
+                          )}
+
+                          {t.phone && (
+                            <a
+                              href={`tel:${t.phone.replace(/\s+/g, '')}`}
+                              style={{
+                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
+                                padding: '7px 10px', borderRadius: '8px', textDecoration: 'none',
+                                background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(16, 185, 129, 0.4)',
+                                color: '#6ee7b7', fontWeight: 800, fontSize: '0.75rem',
+                              }}
+                            >
+                              📞 Hemen Ara
+                            </a>
+                          )}
+
+                          {t.payload?.google_maps_url && (
+                            <a
+                              href={t.payload.google_maps_url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              style={{
+                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
+                                padding: '7px 10px', borderRadius: '8px', textDecoration: 'none',
+                                background: 'rgba(56, 189, 248, 0.14)', border: '1px solid rgba(56, 189, 248, 0.35)',
+                                color: '#7dd3fc', fontWeight: 700, fontSize: '0.75rem',
+                              }}
+                            >
+                              📍 Haritada Gör
+                            </a>
                           )}
 
                           {proformaUrl && (
@@ -475,7 +522,7 @@ export default function AgentHub() {
                               color: '#fca5a5', fontWeight: 700, fontSize: '0.75rem',
                             }}
                           >
-                            <FiXCircle size={13} /> Reddet
+                            <FiXCircle size={13} /> Reddet / Kaldır
                           </button>
                         </>
                       )}

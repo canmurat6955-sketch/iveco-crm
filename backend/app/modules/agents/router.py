@@ -19,7 +19,8 @@ from app.modules.agents.engine import (
     AUTONOMOUS_STATE,
     run_agent_cycle,
 )
-from app.modules.crm.vip_outreach_service import mark_vip_link_sent
+from app.modules.crm.models import Customer
+from app.modules.crm.vip_outreach_service import mark_vip_link_sent, clean_phone_10, is_gsm_10, format_phone_tr
 
 router = APIRouter(prefix="/api/agents", tags=["AI Satış Ekibi (8 Agent)"])
 
@@ -100,6 +101,21 @@ def list_agent_tasks(
         q = q.filter(AgentTask.priority == priority)
 
     rows = q.order_by(desc(AgentTask.id)).limit(limit).all()
+    TASK_PRIORITY_ORDER = {
+        "lead_discovery": 1,
+        "hot_intent_followup": 2,
+        "tradein_finance_pack": 3,
+        "vip_outreach_ready": 4,
+        "fleet_renewal": 5,
+        "proforma_draft": 6,
+    }
+    PRIO_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+    rows.sort(key=lambda t: (
+        0 if t.priority == "critical" else 1,
+        TASK_PRIORITY_ORDER.get(t.task_type, 9),
+        PRIO_RANK.get(t.priority, 5),
+        -t.id,
+    ))
     items = []
     for t in rows:
         try:
@@ -207,8 +223,48 @@ def approve_agent_task(
         raise HTTPException(status_code=404, detail="Görev bulunamadı")
     task.status = "approved"
     task.resolved_at = datetime.utcnow()
+    created_customer_id = task.customer_id
 
-    # Eğer VIP gönderim göreviyse canlı CRM'de otomatik "VIP Atıldı" işaretle!
+    # 1. Kaan'ın bulduğu yeni firmayı onayla -> GERÇEKTEN CRM'e yeni müşteri olarak ekle!
+    if task.task_type == "lead_discovery" and not task.customer_id:
+        try:
+            pl = json.loads(task.payload_json or "{}")
+        except Exception:
+            pl = {}
+        d10 = clean_phone_10(task.phone)
+        fmt_p = format_phone_tr(d10) if d10 else task.phone
+        new_cust = Customer(
+            company_name=(task.company_name or "Yeni Firma")[:490],
+            city=task.city or "Samsun",
+            address=pl.get("address"),
+            phone=fmt_p if is_gsm_10(d10) else fmt_p,
+            landline_phone=None if is_gsm_10(d10) else fmt_p,
+            website=pl.get("website"),
+            sector=(pl.get("sector") or "")[:190] or None,
+            google_place_id=pl.get("google_place_id"),
+            google_maps_url=pl.get("google_maps_url"),
+            latitude=pl.get("latitude"),
+            longitude=pl.get("longitude"),
+            source="kaan_ai_discovery",
+            sales_notes=f"[Kaan AI Keşif] {pl.get('search_query') or ''} — Önerilen Araç: {pl.get('vehicle_label') or ''}",
+            is_active=True,
+            potential_score=65 if is_gsm_10(d10) else 45,
+        )
+        db.add(new_cust)
+        db.flush()
+        task.customer_id = new_cust.id
+        created_customer_id = new_cust.id
+        db.add(AgentMessage(
+            from_agent="selin",
+            to_agent="deniz",
+            customer_id=new_cust.id,
+            task_id=task.id,
+            message_type="handoff",
+            message=f"✅ Kaan'ın bulduğu '{new_cust.company_name}' ({new_cust.city}) CRM'e eklendi! {'GSM mevcut — VIP link sırasına alabilirsin.' if is_gsm_10(d10) else 'Sabit hatlı — aranıp GSM istenecek.'}",
+            created_at=datetime.utcnow(),
+        ))
+
+    # 2. VIP gönderim / takip göreviyse canlı CRM'de otomatik "VIP Atıldı" işaretle!
     if task.task_type in ("vip_outreach_ready", "fleet_renewal") and task.customer_id:
         mark_vip_link_sent(
             db,
@@ -228,7 +284,7 @@ def approve_agent_task(
         created_at=datetime.utcnow(),
     ))
     db.commit()
-    return {"id": task.id, "status": task.status}
+    return {"id": task.id, "status": task.status, "customer_id": created_customer_id}
 
 
 @router.post("/tasks/{task_id}/reject")

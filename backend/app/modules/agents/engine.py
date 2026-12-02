@@ -13,14 +13,38 @@ from typing import Dict, Any, List, Optional
 from sqlalchemy.orm import Session
 from sqlalchemy import desc, text
 
+from app.core.config import settings
 from app.modules.agents.models import AgentTask, AgentMessage, AgentRunLog
 from app.modules.crm.models import Customer, CustomerContact
 from app.modules.crm.vip_outreach_service import (
     clean_phone_10,
     is_gsm_10,
+    format_phone_tr,
     norm_city_tr,
+    norm_company_strict,
     tr_ascii,
 )
+
+PLACES_SEARCH_URL = "https://places.googleapis.com/v1/places:searchText"
+
+KAAN_DISCOVERY_QUERIES = [
+    ("Samsun lojistik nakliyat firmaları", "Samsun"),
+    ("Samsun hafriyat hazır beton", "Samsun"),
+    ("Samsun organize sanayi ambalaj plastik fabrika", "Samsun"),
+    ("Ordu fındık işleme lojistik nakliyat", "Ordu"),
+    ("Çorum yem un fabrikası nakliye", "Çorum"),
+    ("Tokat gıda toptancısı soğuk hava deposu", "Tokat"),
+    ("Amasya mermer madencilik hafriyat", "Amasya"),
+    ("Giresun nakliyat lojistik kargo", "Giresun"),
+    ("Sinop kereste orman ürünleri nakliye", "Sinop"),
+    ("Samsun oto kurtarma yol yardım", "Samsun"),
+    ("Ordu inşaat yapı malzemeleri nalbur", "Ordu"),
+    ("Çorum makina metal imalat sanayi", "Çorum"),
+    ("Samsun gıda toptancısı süt et dağıtım", "Samsun"),
+    ("Bafra tarım çeltik yem fabrikası", "Samsun"),
+    ("Ünye Fatsa lojistik nakliyat hafriyat", "Ordu"),
+    ("Samsun mobilya imalat fabrika", "Samsun"),
+]
 
 PUBLIC_PORTAL_BASE = "https://iveco-crm.onrender.com/fiyat-listesi"
 
@@ -239,74 +263,148 @@ def _has_open_task(db: Session, task_type: str, customer_id: Optional[int] = Non
     return False
 
 
-# ── 1. KAAN: Data & Pazar İstihbarat Avcısı ───────────────────────────────────
+# ── 1. KAAN: Data & Pazar İstihbarat Avcısı (ÖNCELİK #1: GERÇEK YENİ MÜŞTERİ BULMA) ──
 def run_kaan(db: Session) -> Dict[str, int]:
+    """
+    Google Places API üzerinden Karadeniz bölgesinde CRM'de HENÜZ OLMAYAN gerçek ticari araç
+    alıcısı firmaları (nakliyat, hafriyat, beton, sanayi, gıda, kereste vb.) canlı olarak bulur
+    ve tek tıkla CRM'e eklenmek üzere Onay Kutusu'nun en üstüne koyar.
+    """
     created = 0
     msgs = 0
-    try:
-        with db.begin_nested():
-            rows = db.execute(text(
-                "SELECT id, company_name, city, sector, phone, enrichment_score "
-                "FROM discovered_companies "
-                "WHERE status = 'new' AND matched_customer_id IS NULL "
-                "ORDER BY enrichment_score DESC NULLS LAST, id DESC LIMIT 5"
-            )).fetchall()
-    except Exception:
-        rows = []
 
-    if rows:
-        for r in rows:
-            did, cname, ccity, csec, cphone, score = r
-            if _has_open_task(db, "lead_discovery", phone=cphone):
-                continue
-            existing_title = db.query(AgentTask).filter(
-                AgentTask.task_type == "lead_discovery",
-                AgentTask.company_name == cname,
-                AgentTask.status == "pending_approval",
-            ).first()
-            if existing_title:
-                continue
-            t = AgentTask(
-                agent_key="kaan",
-                target_agent_key="selin",
-                company_name=cname,
-                city=norm_city_tr(ccity) if ccity else "Samsun",
-                phone=cphone,
-                task_type="lead_discovery",
-                priority="medium",
-                status="pending_approval",
-                title=f"Yeni Keşif Adayı: {cname}",
-                summary=f"B2B Keşif havuzunda yeni potansiyel firma bulundu (Skor: {score or 0}). CRM'e alınıp Selin tarafından sınıflandırılmaya hazır.",
-                payload_json=json.dumps({
-                    "discovered_id": did,
-                    "sector": csec,
-                    "score": score or 0,
-                }, ensure_ascii=False),
+    existing_pending = db.query(AgentTask).filter(
+        AgentTask.task_type == "lead_discovery",
+        AgentTask.status == "pending_approval",
+    ).count()
+    if existing_pending >= 12:
+        return {"tasks": 0, "messages": 0}
+
+    api_key = getattr(settings, "GOOGLE_MAPS_API_KEY", None)
+    if not api_key or api_key == "MOCK_GOOGLE_MAPS_API_KEY":
+        return {"tasks": 0, "messages": 0}
+
+    # Mevcut CRM telefon ve firma adlarını hafızaya al (mükerrer aday önermesin)
+    existing_phones = set()
+    existing_names = set()
+    for c_name, c_phone, c_land in db.query(Customer.company_name, Customer.phone, Customer.landline_phone).filter(Customer.is_active == True).all():
+        d1 = clean_phone_10(c_phone)
+        d2 = clean_phone_10(c_land)
+        if d1:
+            existing_phones.add(d1)
+        if d2:
+            existing_phones.add(d2)
+        nk = norm_company_strict(c_name)
+        if len(nk) >= 4:
+            existing_names.add(nk)
+
+    # Daha önce Kaan'ın önerdiği (onaylı/bekleyen/reddedilen) isimleri de atla
+    for prev_name, prev_phone in db.query(AgentTask.company_name, AgentTask.phone).filter(AgentTask.task_type == "lead_discovery").all():
+        nk = norm_company_strict(prev_name)
+        if len(nk) >= 4:
+            existing_names.add(nk)
+        dp = clean_phone_10(prev_phone)
+        if dp:
+            existing_phones.add(dp)
+
+    # Her turda farklı bir şehir/sektör sorgusunu döndür
+    run_count = db.query(AgentRunLog).count()
+    need = min(6, 12 - existing_pending)
+    found_names = []
+
+    try:
+        import httpx
+        headers = {
+            "Content-Type": "application/json",
+            "X-Goog-Api-Key": api_key,
+            "X-Goog-FieldMask": ",".join([
+                "places.id",
+                "places.displayName",
+                "places.formattedAddress",
+                "places.nationalPhoneNumber",
+                "places.websiteUri",
+                "places.googleMapsUri",
+                "places.rating",
+                "places.userRatingCount",
+                "places.location",
+            ]),
+        }
+
+        for offset in range(2):
+            if created >= need:
+                break
+            q_text, q_city = KAAN_DISCOVERY_QUERIES[(run_count + offset) % len(KAAN_DISCOVERY_QUERIES)]
+            resp = httpx.post(
+                PLACES_SEARCH_URL,
+                headers=headers,
+                json={"textQuery": q_text, "languageCode": "tr", "maxResultCount": 12},
+                timeout=15.0,
             )
-            db.add(t)
-            db.flush()
+            if resp.status_code != 200:
+                continue
+            places = resp.json().get("places") or []
+            for pl in places:
+                if created >= need:
+                    break
+                cname = (pl.get("displayName") or {}).get("text", "").strip()
+                if len(cname) < 3:
+                    continue
+                raw_phone = pl.get("nationalPhoneNumber") or ""
+                d10 = clean_phone_10(raw_phone)
+                if not d10:
+                    continue  # Telefonsuz firma önerme!
+                nk = norm_company_strict(cname)
+                if d10 in existing_phones or (len(nk) >= 4 and nk in existing_names):
+                    continue
+
+                prof = classify_business_profile(cname)
+                fmt_p = format_phone_tr(d10)
+                addr = pl.get("formattedAddress") or ""
+                loc = pl.get("location") or {}
+                maps_url = pl.get("googleMapsUri") or ""
+                web_url = pl.get("websiteUri") or ""
+                phone_type = "📱 GSM" if is_gsm_10(d10) else "☎️ Sabit Hat"
+
+                t = AgentTask(
+                    agent_key="kaan",
+                    target_agent_key="selin",
+                    company_name=cname,
+                    city=q_city,
+                    phone=fmt_p,
+                    task_type="lead_discovery",
+                    priority="high" if is_gsm_10(d10) else "medium",
+                    status="pending_approval",
+                    title=f"🔍 Yeni Firma Bulundu: {cname}",
+                    summary=f"{phone_type}: {fmt_p} • {q_city} • Önerilen Araç: {prof['vehicle_label']} • Arama: {q_text}",
+                    payload_json=json.dumps({
+                        "google_place_id": pl.get("id"),
+                        "address": addr,
+                        "website": web_url,
+                        "google_maps_url": maps_url,
+                        "latitude": loc.get("latitude"),
+                        "longitude": loc.get("longitude"),
+                        "sector": prof["sector_label"] or q_text,
+                        "vehicle_label": prof["vehicle_label"],
+                        "is_gsm": is_gsm_10(d10),
+                        "search_query": q_text,
+                    }, ensure_ascii=False),
+                )
+                db.add(t)
+                existing_phones.add(d10)
+                if len(nk) >= 4:
+                    existing_names.add(nk)
+                created += 1
+                found_names.append(f"{cname} ({q_city})")
+
+        if created > 0:
             _log_msg(
                 db, "kaan", "selin",
-                f"Yeni potansiyel filo adayı yakaladım: {cname} ({ccity or 'Bölge'}). Telefon ve sektör doğrulaması için sana paslıyorum.",
-                "handoff", task_id=t.id,
-            )
-            created += 1
-            msgs += 1
-    else:
-        # Bölgedeki telefonsuz/eksik veri potansiyeli hakkında Selin'e istihbarat bırak
-        landline_only_samsun = db.query(Customer).filter(
-            Customer.is_active == True,
-            Customer.city == "Samsun",
-            Customer.phone.isnot(None),
-        ).limit(500).all()
-        sabit_cnt = sum(1 for c in landline_only_samsun if not is_gsm_10(clean_phone_10(c.phone)))
-        if sabit_cnt > 0:
-            _log_msg(
-                db, "kaan", "selin",
-                f"Bölge taraması tamam: Samsun havuzunda sadece sabit hatlı {sabit_cnt}+ firma var; GSM zenginleştirme listesine öncelik verelim.",
-                "alert",
+                f"🔍 Google haritalar taramasından CRM'de OLMAYAN {created} yeni telefonlu firma buldum: {', '.join(found_names[:3])}{'...' if created > 3 else ''}. Can Murat onaylayınca CRM'e eklenecek!",
+                "handoff",
             )
             msgs += 1
+    except Exception as exc:
+        print(f"[Kaan Discovery] Hata: {exc}")
 
     return {"tasks": created, "messages": msgs}
 
@@ -544,21 +642,28 @@ def run_emre(db: Session) -> Dict[str, int]:
 
 # ── 5. KEREM: Takas, Finansman & Vergi (KDV/TCO) Uzmanı ──────────────────────
 def run_kerem(db: Session) -> Dict[str, int]:
-    """Emre'nin yakaladığı sıcak sinyalleri alıp Kredi + %20 KDV + Amortisman paketi hesaplar ve Buse'ye paslar."""
+    """
+    SADECE gerçekten 4 takas fotoğrafı yükleyen veya somut takas talebi bırakan sıcak müşteriler için
+    finans + %20 KDV + amortisman ön özeti hazırlar (ilk kez tıklayan soğuk ziyaretçilerle ekranı şişirmez).
+    """
     created = 0
     msgs = 0
     hot_tasks = db.query(AgentTask).filter(
         AgentTask.task_type == "hot_intent_followup",
         AgentTask.status == "pending_approval",
-    ).order_by(desc(AgentTask.id)).limit(10).all()
+        AgentTask.priority == "critical",
+    ).order_by(desc(AgentTask.id)).limit(5).all()
 
     for ht in hot_tasks:
-        if _has_open_task(db, "tradein_finance_pack", customer_id=ht.customer_id, phone=ht.phone):
-            continue
         try:
             hp = json.loads(ht.payload_json or "{}")
         except Exception:
             hp = {}
+        if not hp.get("has_tradein_photos"):
+            continue
+        if _has_open_task(db, "tradein_finance_pack", customer_id=ht.customer_id, phone=ht.phone):
+            continue
+
         model = hp.get("target_model") or "Daily 35C / 70C"
         est_price = 5800000 if "t-way" in model.lower() else (
             4800000 if "s-way" in model.lower() else (
@@ -573,34 +678,33 @@ def run_kerem(db: Session) -> Dict[str, int]:
 
         t = AgentTask(
             agent_key="kerem",
-            target_agent_key="buse",
+            target_agent_key="emre",
             customer_id=ht.customer_id,
             company_name=ht.company_name,
             city=ht.city,
             phone=ht.phone,
             task_type="tradein_finance_pack",
-            priority=ht.priority,
+            priority="critical",
             status="pending_approval",
-            title=f"💰 Finans & KDV Paketi: {ht.company_name}",
+            title=f"💰 Takas + KDV Konuşma Notu: {ht.company_name}",
             summary=(
-                f"{model} için ~{kdv_shield:,} TL %20 İndirilecek KDV + ~{amortisman_y1:,} TL 1. Yıl Tam Amortisman + "
-                f"1M TL 12 Ay %0 Faiz ({zero_rate_monthly:,} TL/ay) hazırlandı."
+                f"4 takas resmi geldi! Ararken kullanılacak özet: {model} için ~{kdv_shield:,} TL %20 KDV + "
+                f"~{amortisman_y1:,} TL 1. yıl amortisman + 1M TL %0 faiz ({zero_rate_monthly:,} TL/ay)."
             ).replace(",", "."),
             payload_json=json.dumps({
                 "source_task_id": ht.id,
                 "target_model": model,
-                "estimated_price_tl": est_price,
                 "kdv_shield_tl": kdv_shield,
                 "amortisman_y1_tl": amortisman_y1,
                 "zero_rate_monthly_tl": zero_rate_monthly,
-                "has_tradein_photos": hp.get("has_tradein_photos", False),
+                "has_tradein_photos": True,
             }, ensure_ascii=False),
         )
         db.add(t)
         db.flush()
         _log_msg(
-            db, "kerem", "buse",
-            f"{ht.company_name} için {model} KDV kalkanı (~{kdv_shield:,} TL) ve 1M TL %0 faiz planını çıkardım. Proforma ve üstyapı önerisini birleştirir misin?".replace(",", "."),
+            db, "kerem", "emre",
+            f"📸 {ht.company_name} 4 takas resmi yüklemiş! Ararken söyleyeceğin KDV (~{kdv_shield:,} TL) ve 1M %0 faiz notunu hazırladım.".replace(",", "."),
             "handoff", customer_id=ht.customer_id, task_id=t.id,
         )
         created += 1
@@ -611,50 +715,45 @@ def run_kerem(db: Session) -> Dict[str, int]:
 
 # ── 6. BUSE: Satış Destek, Proforma & Üstyapı Koordinatörü ───────────────────
 def run_buse(db: Session) -> Dict[str, int]:
-    """Kerem'in finans paketlerini alıp uygun üstyapı + Proforma taslağına dönüştürür ve Hakan'a onaya sunar."""
+    """
+    ÖNCE KONUŞMA KURALI: Buse soğuk ziyaretçiye proforma çıkarmaz!
+    Yalnızca senin konuşup Pipeline'da 'proposal' (Teklif) veya 'negotiation' (Pazarlık)
+    aşamasına aldığın müşteriler için proforma & üstyapı taslağı hazırlar.
+    """
     created = 0
     msgs = 0
-    fin_tasks = db.query(AgentTask).filter(
-        AgentTask.task_type == "tradein_finance_pack",
-        AgentTask.status == "pending_approval",
-    ).order_by(desc(AgentTask.id)).limit(10).all()
+    ready_deals = db.query(Customer).filter(
+        Customer.is_active == True,
+        Customer.pipeline_stage.in_(["proposal", "negotiation"]),
+    ).order_by(desc(Customer.updated_at)).limit(5).all()
 
-    for ft in fin_tasks:
-        if _has_open_task(db, "proforma_draft", customer_id=ft.customer_id, phone=ft.phone):
+    for c in ready_deals:
+        if _has_open_task(db, "proforma_draft", customer_id=c.id):
             continue
-        try:
-            fp = json.loads(ft.payload_json or "{}")
-        except Exception:
-            fp = {}
-        prof = classify_business_profile(ft.company_name or "")
-        model = fp.get("target_model") or prof["vehicle_label"]
-
+        prof = classify_business_profile(c.company_name, c.sector)
         t = AgentTask(
             agent_key="buse",
             target_agent_key="hakan",
-            customer_id=ft.customer_id,
-            company_name=ft.company_name,
-            city=ft.city,
-            phone=ft.phone,
+            customer_id=c.id,
+            company_name=c.company_name,
+            city=c.city,
+            phone=c.phone,
             task_type="proforma_draft",
-            priority=ft.priority,
+            priority="high",
             status="pending_approval",
-            title=f"📋 Proforma & Üstyapı Taslağı: {ft.company_name}",
-            summary=f"Model: {model} • Önerilen Üstyapı: {prof['bodywork']} • Hemen Şasi Faturası + Mali Müşavir KDV Özeti hazır.",
+            title=f"📋 Proforma Hazır (Teklif Aşaması): {c.company_name}",
+            summary=f"Müşteri '{c.pipeline_stage}' aşamasında • Önerilen: {prof['vehicle_label']} + {prof['bodywork']}.",
             payload_json=json.dumps({
-                "finance_task_id": ft.id,
-                "target_model": model,
                 "recommended_bodywork": prof["bodywork"],
-                "kdv_shield_tl": fp.get("kdv_shield_tl"),
-                "proforma_url": f"/customers/{ft.customer_id}/proforma/new" if ft.customer_id else "/proforma/quick",
+                "proforma_url": f"/customers/{c.id}/proforma/new",
             }, ensure_ascii=False),
         )
         db.add(t)
         db.flush()
         _log_msg(
             db, "buse", "hakan",
-            f"{ft.company_name} için {model} + {prof['bodywork']} proforma taslağı hazır. Son denetim ve Can Murat onayı için gönderiyorum.",
-            "handoff", customer_id=ft.customer_id, task_id=t.id,
+            f"Teklif/Pazarlık aşamasındaki {c.company_name} için proforma kısayolu ve üstyapı önerisi hazır.",
+            "handoff", customer_id=c.id, task_id=t.id,
         )
         created += 1
         msgs += 1
@@ -727,6 +826,30 @@ def run_hakan(db: Session) -> Dict[str, Any]:
     msgs = 0
     audited_pass = 0
     audited_block = 0
+
+    # Önce konuşma kuralı: Daha konuşulmamış soğuk ziyaretçilere açılmış eski proforma/finans taslaklarını temizle
+    premature = db.query(AgentTask).filter(
+        AgentTask.status == "pending_approval",
+        AgentTask.task_type.in_(["proforma_draft", "tradein_finance_pack"]),
+    ).all()
+    for pt in premature:
+        if pt.task_type == "proforma_draft":
+            cust = db.query(Customer).filter(Customer.id == pt.customer_id).first() if pt.customer_id else None
+            if not cust or cust.pipeline_stage not in ("proposal", "negotiation"):
+                pt.status = "rejected"
+                pt.audit_note = "Hakan (Müdür): Müşteriyle önce konuşulmalı, erken proforma kaldırıldı."
+                pt.resolved_at = datetime.utcnow()
+                audited_block += 1
+        elif pt.task_type == "tradein_finance_pack":
+            try:
+                p = json.loads(pt.payload_json or "{}")
+            except Exception:
+                p = {}
+            if not p.get("has_tradein_photos"):
+                pt.status = "rejected"
+                pt.audit_note = "Hakan (Müdür): Takas resmi yok, önce telefon/WhatsApp teması öncelikli."
+                pt.resolved_at = datetime.utcnow()
+                audited_block += 1
 
     unaudited = db.query(AgentTask).filter(
         AgentTask.status == "pending_approval",
