@@ -50,13 +50,13 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — Çoktan Seçmeli 2026 Fiyat & Taksit',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kilavuz',
     caption:
-      `📲 3 adımda aracınızı seçip aynı kart içinde 2026 IVECO fiyat ve taksitinizi hesaplayın 👇\n\n` +
+      `📲 Aracınızı 3 dokunuşla seçin, taksiti kendiniz görün. Kimse aramaz, kayıt istemez 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kilavuz`,
     steps: [
       {
         badge: 'ADIM 1 / 4 • RESİMLİ 6 ARAÇ GRUBUNDAN BİRİNE DOKUNUN',
         title: '1. Üstten Araç Grubunu Seçin & Çoktan Seçmeli Başlasın',
-        subtitle: 'Daily, Eurocargo, S-Way (Es-Wey) Çekici veya T-Way (Ti-Wey) Mikser/Hafriyat.',
+        subtitle: 'Daily, Eurocargo, S-Way Çekici veya T-Way Mikser/Hafriyat.',
         voiceover: 'Daily, Eurocargo, S-Way çekici veya T-Way şantiye grubunu tek dokunuşla seçin.',
         audioUrl: '/audio/wa-scenarios/kilavuz_1.mp3',
         accent: '#10b981',
@@ -99,7 +99,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — 3 Adımlı Kamyonet & 70C Kamyon Seçici',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_coktan',
     caption:
-      `🛻 Tek/Çift teker ve Kısa/Orta/Uzun şasiyi 3 adımda seçip 2026 IVECO fiyatını görün 👇\n\n` +
+      `🛻 Kısa mı, orta mı, uzun şasi mi? 3 dokunuşta size uyan Daily'yi ve fiyatını görün 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_coktan`,
     steps: [
       {
@@ -148,7 +148,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — Kart İçi Takas & Taksit Hesaplayıcı',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_takas',
     caption:
-      `🔄 Aracınızı takasa verince sıfır IVECO ayda kaç TL'ye gelir? 1M TL %0 Faizle hesaplayın 👇\n\n` +
+      `🔄 Eski aracınız sıfır IVECO'ya ne kadar yaklaştırır? 10 saniyede kendiniz bakın 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_takas`,
     steps: [
       {
@@ -197,7 +197,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — Resmi Banka Kredi Oranları Tablosu',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_odemesiz',
     caption:
-      `⏳ Şimdi alın, ilk taksiti 3-6 ay sonra ödeyin: Anlaşmalı bankalarda %0 faizli kredi tablosu 👇\n\n` +
+      `⏳ Araç bugün çalışsın, ilk taksit 6 ay sonra başlasın. Ödeme tablonuza göz atın 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_odemesiz`,
     steps: [
       {
@@ -210,10 +210,10 @@ const VIDEO_SCENARIOS = [
         accentBg: 'rgba(59, 130, 246, 0.22)'
       },
       {
-        badge: 'FİNANSMAN 2 / 4 • KUVEYT TÜRK & ALBARAKA 5M TL PAKETİ',
+        badge: 'FİNANSMAN 2 / 4 • ANLAŞMALI BANKALARDA 5M TL PAKETİ',
         title: '5 Milyon TL’ye Kadar 3 ve 6 Ay Ödemesiz Kredi',
-        subtitle: 'Kuveyt Türk ve Albaraka Katılım Finansmanı ile 6 aydan 36 aya kadar esnek vade tablosu.',
-        voiceover: "Kuveyt Türk ve Albaraka'da beş milyon liraya kadar altı ay ödemesiz krediyi inceleyin.",
+        subtitle: 'Anlaşmalı bankalarda 6 aydan 36 aya kadar esnek vade tablosu tek ekranda.',
+        voiceover: "Anlaşmalı bankalarda beş milyon liraya kadar altı ay ödemesiz krediyi inceleyin.",
         audioUrl: '/audio/wa-scenarios/odemesiz_2.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
@@ -246,7 +246,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — %20 KDV Kalkanı & Peşin İndirimler',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kdv',
     caption:
-      `🧾 Vergi ödemek yerine filoyu yenileyin: %20 KDV avantajı ve 325 Bin TL'ye varan nakit indirimi 👇\n\n` +
+      `🧾 Yıl sonu vergisi yerine şirkete araç: %20 KDV avantajını kendi rakamlarınızla görün 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kdv`,
     steps: [
       {
@@ -295,12 +295,12 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com/?loan=eur — İhracatçı Euro Kredisi',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?loan=eur&ref=ihracat_euro',
     caption:
-      `🇪🇺 S-Way Çekici €123.000 Net fiyat & ihracatçıya özel %0 kâr paylı / 6 ay ödemesiz Euro kredisi 👇\n\n` +
+      `💶 Döviz geliriniz varsa S-Way €123.000 net ve Euro kredisi daha avantajlı olabilir 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?loan=eur&ref=ihracat_euro`,
     steps: [
       {
         badge: 'İHRACATÇI 1 / 4 • 32 SAYILI KARAR EURO (€) FİNANSMANI',
-        title: 'S-Way (Es-Wey) Çekici & Tüm Seride Euro (€) Kredisi!',
+        title: 'S-Way Çekici & Tüm Seride Euro (€) Kredisi!',
         subtitle: 'Yüksek TL faiz maliyetine girmeden tüm 2026 IVECO modellerinde Euro bazlı ticari kredi.',
         voiceover: 'İhracatçı firmalarımıza özel S-Way çekici ve tüm seride Euro kredisi fırsatı başladı.',
         audioUrl: '/audio/wa-scenarios/ihracat_euro_1.mp3',
@@ -317,10 +317,10 @@ const VIDEO_SCENARIOS = [
         accentBg: 'rgba(245, 158, 11, 0.22)'
       },
       {
-        badge: 'İHRACATÇI 3 / 4 • KUVEYT TÜRK %0 KÂR PAYI & ORTAĞA GÖNDER',
-        title: 'Kuveyt Türk %0 Kâr Payı • 6 Ay Erteleme • Ortağa Gönder',
+        badge: 'İHRACATÇI 3 / 4 • %0 KÂR PAYI & ORTAĞA GÖNDER',
+        title: '%0 Kâr Payı • 6 Ay Erteleme • Ortağa Gönder',
         subtitle: 'S-Way Çekici, Eurocargo, T-Way ve Daily serisinde Euro hesabınızı tek tuşla ortağınıza atın.',
-        voiceover: "Kuveyt Türk'te sıfır kâr payı veya altı ay ödemesiz Euro finansmanını ortağınızla paylaşın.",
+        voiceover: "Sıfır kâr payı veya altı ay ödemesiz Euro finansmanını ortağınızla paylaşın.",
         audioUrl: '/audio/wa-scenarios/ihracat_euro_3.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -338,13 +338,13 @@ const VIDEO_SCENARIOS = [
   },
   {
     id: 'santiye_tway',
-    dayLabel: '7. Senaryo • 12 Teker T-Way (Ti-Wey) & S-Way (Es-Wey)',
+    dayLabel: '7. Senaryo • 12 Teker T-Way & S-Way',
     shortTitle: '🏗️ 12 Teker T-Way 5.75M • S-Way €123.000',
     refCode: 'beton_agrega',
     urlBar: '🔒 iveco-crm.onrender.com — Beton Santrali, Hafriyat & Çekici Serisi',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega',
     caption:
-      `🏗️ 12 Teker T-Way Mikser (5.75M TL), Hafriyat (5.85M TL) & S-Way Çekici (€123.000) canlı tablo 👇\n\n` +
+      `🏗️ 12 teker T-Way mikser 5.75M, damper 5.85M TL. Şantiyenize uyanı karşılaştırın 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega`,
     steps: [
       {
@@ -393,7 +393,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — Gerçek Görselli Araç & Fiyat Kataloğu',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kantar',
     caption:
-      `⚖️ 3.5T Daily, 7T Kamyon, Eurocargo, T-Way ve S-Way net fiyatlarını canlı karşılaştırın 👇\n\n` +
+      `⚖️ 3.5 tondan çekiciye kadar tüm IVECO net fiyatları tek ekranda. Merak edene 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kantar`,
     steps: [
       {
@@ -444,7 +444,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — Canlı 2026 IVECO Dijital Satış Sistemi',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_sistem',
     caption:
-      `🚀 Bayi bayi gezmeden 30 saniyede aracınızı seçin, taksitinizi ve KDV avantajınızı canlı görün 👇\n\n` +
+      `🚀 Bayi gezmeden aracınızı seçin; taksit ve KDV avantajını telefonda görün. 30 saniye 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_sistem`,
     steps: [
       {
@@ -494,7 +494,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — Canlı Banka & Euro Kredi Kıyaslama',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_banka',
     caption:
-      `💳 Şube şube aramadan 5 bankanın %0 faiz ve 6 ay ödemesiz taksitlerini sistemde canlı kıyaslayın 👇\n\n` +
+      `💳 Hangi banka kaç taksit yapıyor? 5 bankayı şube aramadan tek ekranda kıyaslayın 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_banka`,
     steps: [
       {
@@ -544,7 +544,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — Canlı Takas & Sıfır Faiz Motoru',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_takas',
     caption:
-      `🔄 Eski aracınızı satmadan sıfır IVECO’ya geçin! Takas farkınızı sistemde 10 saniyede canlı hesaplayın 👇\n\n` +
+      `🔄 Eski aracı satmadan sıfıra geçmek mümkün mü? Üste kalanı 10 saniyede görün 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_takas`,
     steps: [
       {
@@ -594,7 +594,7 @@ const VIDEO_SCENARIOS = [
     urlBar: '🔒 iveco-crm.onrender.com — Canlı %20 KDV & Nakit İndirimi Ekranı',
     onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_vergi',
     caption:
-      `🧾 Vergi ödemek yerine filoyu yenileyin! Sistemde %20 KDV ve 325 Bin TL nakit indirimini canlı görün 👇\n\n` +
+      `🧾 Vergi ödemek yerine filoyu yenilemek mantıklı mı? Kendi KDV hesabınızı görün 👇\n\n` +
       `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_vergi`,
     steps: [
       {
@@ -1023,7 +1023,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           '⏳  Kart içinde tek tuşla "6 Ay Erteleme (İlk 6 Ay 0 TL)" seçimi!',
           '💰  Aracı bugün teslim alıp çalıştırın, taksit 7. ayda başlasın',
           '🔥  Hemen başlayan planda 1.2M - 2M TL %0 Faiz avantajı',
-          '📅  6+24 Ay ve 6+36 Ay resmi Kuveyt Türk & Albaraka oranları',
+          '📅  6+24 Ay ve 6+36 Ay resmi anlaşmalı banka oranları',
           '⚡  Şubeye gitmeden tüm banka taksitlerini canlı kıyaslayın'
         ],
         kdv: [
@@ -1036,7 +1036,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         ihracat_euro: [
           '🇪🇺  32 Sayılı Karar kapsamında İhracatçıya Özel Euro (€) Kredisi',
           '💶  Kart içinde "🇹🇷 TL Kredi | 💶 İhracatçı Euro Kredisi" sekmesi',
-          '🔥  Kuveyt Türk 12-24 Ay %0 Kâr Payı veya 6 Ay Ertelemeli Euro',
+          '🔥  12-24 Ay %0 Kâr Payı veya 6 Ay Ertelemeli Euro',
           '🏦  Garanti BBVA & Albaraka & DenizBank 12 - 24 - 36 - 48 Ay Euro Taksit',
           '💬  Euro ödeme planınızla birlikte özel filo dip fiyatını sorun'
         ],
@@ -1369,7 +1369,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.fillText('🇪🇺 32 SAYILI KARAR • İHRACATÇI & DÖVİZ GELİRLİ FİRMALARA ÖZEL EURO (€) KREDİSİ', contentX + 24, phoneY + 142);
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 25px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Kuveyt Türk %0 Kâr Payı & 6 Ay Erteleme • Garanti BBVA • Albaraka & DenizBank', contentX + 24, phoneY + 182);
+      ctx.fillText('%0 Kâr Payı & 6 Ay Erteleme • 5 Anlaşmalı Banka Tek Ekranda', contentX + 24, phoneY + 182);
       ctx.fillStyle = '#fde047';
       ctx.font = '700 18px "Segoe UI", Inter, Arial, sans-serif';
       ctx.fillText('S-Way Çekici, Eurocargo, T-Way ve Daily serisinde kart içi canlı Euro (€) taksit hesabı!', contentX + 24, phoneY + 214);
@@ -1450,7 +1450,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.fillText('NET EURO FİYATI: €123.000', contentX + 26, cardY + 98);
       ctx.fillStyle = '#93c5fd';
       ctx.font = '700 18px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('🇪🇺 Kuveyt Türk %0 Kâr Payı & 6 Ay Erteleme • Garanti BBVA • Albaraka & DenizBank', contentX + 26, cardY + 132);
+      ctx.fillText('🇪🇺 %0 Kâr Payı & 6 Ay Erteleme • 5 Anlaşmalı Banka Tek Ekranda', contentX + 26, cardY + 132);
 
       const calcY = cardY + 158;
       drawRoundedRect(ctx, contentX + 22, calcY, contentW - 44, 662, 20);
@@ -1584,7 +1584,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.fillText(
         isGraceEur
           ? '⏳ Aracı hemen teslim alıp çalıştırın, ilk Euro taksitini 6 ay sonra ödeyin!'
-          : '🇪🇺 Kuveyt Türk %0 Kâr Payı, Garanti BBVA & Albaraka & DenizBank Resmi Euro Tablosu',
+          : '🇪🇺 %0 Kâr Payı • 5 Anlaşmalı Bankanın Resmi Euro Tablosu',
         contentX + 66,
         calcY + 492
       );
@@ -1621,7 +1621,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           discount: '-325.000 TL Nakit İndirimi!',
           cashPrice: '5.750.000 TL',
           kdv: '~958.333 TL (%20 İndirilecek KDV)',
-          loanNote: '2.000.000 TL %0 Faiz veya Kuveyt Türk 6 Ay Ertelemeli Şantiye Kredisi',
+          loanNote: '2.000.000 TL %0 Faiz veya 6 Ay Ertelemeli Şantiye Kredisi',
           color: '#fde047'
         },
         {
@@ -2027,7 +2027,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         const timelineRows = [
           { m: '1. – 6. Ay Arası (İlk 6 Ay):', v: '0 TL TAKSİT (Hiç Ödeme Yok!)', c: '#fde047' },
           { m: '7. Aydan İtibaren (24 Taksit):', v: '1.000.000 TL İçin ~61.825 TL / Ay', c: '#4ade80' },
-          { m: 'Geçerli Bankalar:', v: 'Kuveyt Türk & Albaraka Türk Resmi Kampanyası', c: '#93c5fd' }
+          { m: 'Geçerli Bankalar:', v: '5 Anlaşmalı Bankanın Resmi Kampanyası', c: '#93c5fd' }
         ];
         timelineRows.forEach((tr, idx) => {
           const ty = phoneY + 538 + idx * 88;
@@ -2568,7 +2568,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     ctx.fillText(
       showGrace
         ? '⏳ Aracı hemen teslim alıp çalıştırın, taksit ödemesine 7. ayda başlayın!'
-        : '🔥 1.2M TL’ye kadar %0 Faiz veya Kuveyt Türk / Albaraka 6 Ay Erteleme!',
+        : '🔥 1.2M TL’ye kadar %0 Faiz veya 6 Ay Erteleme!',
       contentX + 68,
       boxY + 536
     );
@@ -3191,7 +3191,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
             </div>
             <div>
               <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800 }}>
-                🎬 8 Akılcı Senaryolu, Gerçek Araç Görselli & Tok Erkek Spiker Sesli WhatsApp Durum Stüdyosu
+                🎬 WhatsApp Durum Video Stüdyosu • 12 Hazır Video (Sesli & Hareketli)
               </h2>
               <p style={{ margin: 0, fontSize: '0.79rem', color: 'var(--text-secondary)' }}>
                 Çoktan seçmeli yeni ekran görselleri, gerçek IVECO araç fotoğrafları, Ahmet AI erkek spiker sesi ve takip linki
@@ -3214,114 +3214,98 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           </button>
         </div>
 
-        {/* ── 1. BÖLÜM: HAREKETLİ CANLI SİSTEM TANITIM VİDEOLARI (SİSTEM İÇİNE ÇEKEN) ── */}
-        <div style={{
-          marginBottom: '12px',
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(245, 158, 11, 0.12) 100%)',
-          padding: '10px',
-          borderRadius: '12px',
-          border: '1.5px solid rgba(52, 211, 153, 0.45)'
-        }}>
-          <div style={{ fontSize: '0.76rem', fontWeight: 900, color: '#34d399', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            🚀 HAREKETLİ CANLI SİSTEM TANITIM VİDEOLARI (Anlatırken Sistem Ekranı Canlı Hareket Eder — Müşteriyi İçeri Çeker)
-          </div>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '8px'
-          }}>
-            {VIDEO_SCENARIOS.map((sc, idx) => {
-              if (sc.category !== 'promo') return null;
-              const isSelected = scenarioIdx === idx;
-              return (
-                <button
-                  key={sc.id}
-                  type="button"
-                  disabled={isRecording}
-                  onClick={() => {
-                    setScenarioIdx(idx);
-                    setCurrentTime(0);
-                    lastSpokenStepRef.current = -1;
-                    setIsPlaying(true);
-                    setCopiedCaption(false);
-                  }}
-                  style={{
-                    background: isSelected
-                      ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.32) 0%, rgba(245, 158, 11, 0.28) 100%)'
-                      : 'rgba(15, 23, 42, 0.85)',
-                    border: isSelected ? '2px solid #34d399' : '1px solid rgba(52, 211, 153, 0.3)',
-                    borderRadius: '9px',
-                    padding: '9px 11px',
-                    textAlign: 'left',
-                    cursor: isRecording ? 'wait' : 'pointer',
-                    transition: 'all 0.15s ease'
-                  }}
-                >
-                  <div style={{ fontSize: '0.69rem', fontWeight: 800, color: isSelected ? '#fde047' : '#34d399', marginBottom: '2px' }}>
-                    {sc.dayLabel}
-                  </div>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#ffffff' }}>
-                    {sc.shortTitle}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        {/* ── VİDEO KATEGORİ SEKMELERİ + KOMPAKT SENARYO SEÇİCİ ─────────────── */}
+        {(() => {
+          const CATS = [
+            { id: 'promo', label: '🚀 Sistem Tanıtım', hint: 'Müşteriyi sisteme çeken hareketli tanıtımlar', color: '#34d399' },
+            { id: 'guide', label: '📲 Kullanım Kılavuzu', hint: 'Ekranı nasıl kullanacağını gösteren kısa rehber', color: '#38bdf8' },
+            { id: 'campaign', label: '💰 Kampanya & Fiyat', hint: 'Takas, KDV, Euro, şantiye ve fiyat odaklı', color: '#fbbf24' },
+          ];
+          const catOf = (sc) => (sc.category === 'promo' ? 'promo' : (sc.id === 'kilavuz' || sc.id === 'coktan_secmeli') ? 'guide' : 'campaign');
+          const activeCat = catOf(currentScenario);
+          const pickScenario = (idx) => {
+            setScenarioIdx(idx);
+            setCurrentTime(0);
+            lastSpokenStepRef.current = -1;
+            setIsPlaying(true);
+            setCopiedCaption(false);
+          };
+          const activeCatObj = CATS.find((c) => c.id === activeCat) || CATS[0];
+          return (
+            <div style={{
+              marginBottom: '16px',
+              background: 'var(--bg-secondary)',
+              padding: '10px',
+              borderRadius: '12px',
+              border: '1px solid var(--border-color)'
+            }}>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
+                {CATS.map((c) => {
+                  const firstIdx = VIDEO_SCENARIOS.findIndex((sc) => catOf(sc) === c.id);
+                  const count = VIDEO_SCENARIOS.filter((sc) => catOf(sc) === c.id).length;
+                  const isActive = activeCat === c.id;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      disabled={isRecording}
+                      onClick={() => { if (!isActive && firstIdx >= 0) pickScenario(firstIdx); }}
+                      style={{
+                        padding: '7px 12px',
+                        borderRadius: '8px',
+                        border: isActive ? `1.5px solid ${c.color}` : '1px solid var(--border-color)',
+                        background: isActive ? 'rgba(255,255,255,0.08)' : 'transparent',
+                        color: isActive ? c.color : 'var(--text-secondary)',
+                        fontWeight: 800,
+                        fontSize: '0.8rem',
+                        cursor: isRecording ? 'wait' : 'pointer'
+                      }}
+                    >
+                      {c.label} <span style={{ opacity: 0.7, fontWeight: 700 }}>({count})</span>
+                    </button>
+                  );
+                })}
+                <span style={{ alignSelf: 'center', fontSize: '0.72rem', color: 'var(--text-muted)', marginLeft: '4px' }}>
+                  {activeCatObj.hint}
+                </span>
+              </div>
 
-        {/* ── 2. BÖLÜM: KILAVUZ & KAMPANYA VİDEOLARI ────────────────────────── */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-          gap: '8px',
-          marginBottom: '16px',
-          background: 'var(--bg-secondary)',
-          padding: '10px',
-          borderRadius: '12px',
-          border: '1px solid var(--border-color)'
-        }}>
-          {VIDEO_SCENARIOS.map((sc, idx) => {
-            if (sc.category === 'promo') return null;
-            const isSelected = scenarioIdx === idx;
-            return (
-              <button
-                key={sc.id}
-                type="button"
-                disabled={isRecording}
-                onClick={() => {
-                  setScenarioIdx(idx);
-                  setCurrentTime(0);
-                  lastSpokenStepRef.current = -1;
-                  setIsPlaying(true);
-                  setCopiedCaption(false);
-                }}
-                style={{
-                  background: isSelected
-                    ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(37, 99, 235, 0.22) 100%)'
-                    : 'var(--bg-card)',
-                  border: isSelected ? '1.5px solid #10b981' : '1px solid var(--border-color)',
-                  borderRadius: '9px',
-                  padding: '9px 11px',
-                  textAlign: 'left',
-                  cursor: isRecording ? 'wait' : 'pointer',
-                  transition: 'all 0.15s ease'
-                }}
-              >
-                <div style={{ fontSize: '0.69rem', fontWeight: 800, color: isSelected ? '#34d399' : 'var(--text-muted)', marginBottom: '2px' }}>
-                  {sc.dayLabel}
-                </div>
-                <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isSelected ? '#ffffff' : 'var(--text-primary)' }}>
-                  {sc.shortTitle}
-                </div>
-              </button>
-            );
-          })}
-        </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: '6px' }}>
+                {VIDEO_SCENARIOS.map((sc, idx) => {
+                  if (catOf(sc) !== activeCat) return null;
+                  const isSelected = scenarioIdx === idx;
+                  return (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      disabled={isRecording}
+                      onClick={() => pickScenario(idx)}
+                      style={{
+                        background: isSelected ? 'rgba(16, 185, 129, 0.16)' : 'var(--bg-card)',
+                        border: isSelected ? `1.5px solid ${activeCatObj.color}` : '1px solid var(--border-color)',
+                        borderRadius: '8px',
+                        padding: '8px 10px',
+                        textAlign: 'left',
+                        cursor: isRecording ? 'wait' : 'pointer',
+                        fontSize: '0.8rem',
+                        fontWeight: 800,
+                        color: isSelected ? '#ffffff' : 'var(--text-primary)',
+                        lineHeight: 1.3
+                      }}
+                    >
+                      {sc.shortTitle}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* İçerik Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gridTemplateColumns: (typeof window !== 'undefined' && window.innerWidth < 860) ? 'minmax(0, 1fr)' : 'minmax(290px, 330px) minmax(0, 1fr)',
           gap: '22px',
           alignItems: 'start'
         }}>
