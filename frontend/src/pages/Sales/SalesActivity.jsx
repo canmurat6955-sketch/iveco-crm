@@ -571,7 +571,7 @@ export default function SalesActivityPage() {
                 <h3 className="card-title">Pipeline Özeti</h3>
                 <span className="text-xs text-muted">Toplam: {pipeline.total}</span>
               </div>
-              <div className="stat-grid" style={{ gridTemplateColumns: 'repeat(7, 1fr)' }}>
+              <div className="stat-grid stat-grid-7" style={{ gridTemplateColumns: 'repeat(7, 1fr)' }}>
                 {Object.entries(STATUS_MAP).map(([key, { label }]) => (
                   <div key={key} style={{ textAlign: 'center', cursor: 'pointer' }} onClick={() => setStatusFilter(key === statusFilter ? '' : key)}>
                     <div style={{ fontSize: '1.5rem', fontWeight: 800, color: PIPELINE_COLORS[key] }}>{pipeline[key] || 0}</div>

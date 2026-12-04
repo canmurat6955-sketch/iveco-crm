@@ -2545,7 +2545,7 @@ export default function IntentRadar() {
                   position: 'relative'
                 }}
               >
-                <div style={{
+                <div className="ir-card-grid" style={{
                   display: 'grid',
                   gridTemplateColumns: 'minmax(270px, 1.7fr) minmax(270px, 1.7fr) minmax(190px, 1fr) minmax(210px, 1.1fr)',
                   gap: '18px',

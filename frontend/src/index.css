@@ -1958,3 +1958,39 @@ a:hover { text-decoration: underline; }
 
 
 
+
+/* ── MOBİL TARAMA DÜZELTMELERİ (Aralık 2026) ───────────────────────── */
+@media (max-width: 1100px) {
+  /* Niyet Radarı kart görünümü: 4 sütun telefonda/tablette taşıyordu */
+  .ir-card-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 768px) {
+  .ir-card-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  /* Satış aktivitesi 7'li istatistik şeridi telefonda sıkışıyordu */
+  .stat-grid-7 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  /* Tüm data-table tabloları telefonda yatay kaydırılabilir olsun, sayfayı taşırmasın */
+  .data-table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+  /* Görsel ve canvas'lar ekran dışına taşmasın */
+  img, video, canvas {
+    max-width: 100%;
+    height: auto;
+  }
+  /* Uzun firma adları / linkler kutuyu taşırmasın */
+  .card, .glass-card {
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}

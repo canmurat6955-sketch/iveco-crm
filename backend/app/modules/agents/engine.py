@@ -27,6 +27,22 @@ from app.modules.crm.vip_outreach_service import (
 
 PLACES_SEARCH_URL = "https://places.googleapis.com/v1/places:searchText"
 
+# Ücretsiz OpenStreetMap (Overpass) yedek tarama merkezleri: (il, enlem, boylam)
+OSM_CITY_CENTERS = [
+    ("Samsun", 41.2867, 36.3300),
+    ("Samsun", 41.5650, 35.9050),   # Bafra
+    ("Samsun", 41.2000, 36.7200),   # Çarşamba / Tekkeköy OSB
+    ("Ordu", 40.9839, 37.8764),
+    ("Ordu", 41.1300, 37.2900),     # Ünye
+    ("Çorum", 40.5506, 34.9556),
+    ("Tokat", 40.3167, 36.5500),
+    ("Amasya", 40.6499, 35.8353),
+    ("Amasya", 40.8700, 35.4600),   # Merzifon
+    ("Giresun", 40.9128, 38.3895),
+    ("Sinop", 42.0231, 35.1531),
+    ("Sivas", 39.7477, 37.0179),
+]
+
 KAAN_DISCOVERY_QUERIES = [
     ("Samsun lojistik nakliyat firmaları", "Samsun"),
     ("Samsun hafriyat hazır beton", "Samsun"),
@@ -281,8 +297,7 @@ def run_kaan(db: Session) -> Dict[str, int]:
         return {"tasks": 0, "messages": 0}
 
     api_key = getattr(settings, "GOOGLE_MAPS_API_KEY", None)
-    if not api_key or api_key == "MOCK_GOOGLE_MAPS_API_KEY":
-        return {"tasks": 0, "messages": 0}
+    google_enabled = bool(api_key and api_key != "MOCK_GOOGLE_MAPS_API_KEY")
 
     # Mevcut CRM telefon ve firma adlarını hafızaya al (mükerrer aday önermesin)
     existing_phones = set()
@@ -330,7 +345,7 @@ def run_kaan(db: Session) -> Dict[str, int]:
             ]),
         }
 
-        for offset in range(2):
+        for offset in range(2 if google_enabled else 0):
             if created >= need:
                 break
             q_text, q_city = KAAN_DISCOVERY_QUERIES[(run_count + offset) % len(KAAN_DISCOVERY_QUERIES)]
@@ -396,10 +411,93 @@ def run_kaan(db: Session) -> Dict[str, int]:
                 created += 1
                 found_names.append(f"{cname} ({q_city})")
 
+        # ── YEDEK KAYNAK: Google kapalı/403 ise ücretsiz OpenStreetMap (Overpass) taraması ──
+        source_label = "Google Haritalar"
+        if created == 0:
+            source_label = "OpenStreetMap"
+            city_idx = run_count % len(OSM_CITY_CENTERS)
+            for step in range(2):
+                if created >= need:
+                    break
+                o_city, o_lat, o_lon = OSM_CITY_CENTERS[(city_idx + step) % len(OSM_CITY_CENTERS)]
+                ql = (
+                    "[out:json][timeout:25];("
+                    f'nwr["phone"]["name"]["craft"](around:18000,{o_lat},{o_lon});'
+                    f'nwr["phone"]["name"]["industrial"](around:18000,{o_lat},{o_lon});'
+                    f'nwr["phone"]["name"]["man_made"="works"](around:18000,{o_lat},{o_lon});'
+                    f'nwr["phone"]["name"]["office"~"company|logistics|construction"](around:18000,{o_lat},{o_lon});'
+                    f'nwr["phone"]["name"]["shop"~"wholesale|trade|hardware|doityourself|building_materials|farm|agrarian"](around:18000,{o_lat},{o_lon});'
+                    f'nwr["contact:phone"]["name"]["craft"](around:18000,{o_lat},{o_lon});'
+                    ");out center 60;"
+                )
+                try:
+                    oresp = httpx.post(
+                        "https://overpass-api.de/api/interpreter",
+                        data={"data": ql},
+                        headers={"User-Agent": "IvecoErcSamsunCRM/1.0"},
+                        timeout=30.0,
+                    )
+                    elements = oresp.json().get("elements", []) if oresp.status_code == 200 else []
+                except Exception as oexc:
+                    print(f"[Kaan OSM] Hata: {oexc}")
+                    elements = []
+
+                for el in elements:
+                    if created >= need:
+                        break
+                    tags = el.get("tags") or {}
+                    cname = (tags.get("name") or "").strip()
+                    if len(cname) < 3:
+                        continue
+                    raw_phone = tags.get("phone") or tags.get("contact:phone") or tags.get("contact:mobile") or ""
+                    d10 = clean_phone_10(raw_phone.split(";")[0])
+                    if not d10:
+                        continue
+                    nk = norm_company_strict(cname)
+                    if d10 in existing_phones or (len(nk) >= 4 and nk in existing_names):
+                        continue
+                    kind = tags.get("craft") or tags.get("industrial") or tags.get("office") or tags.get("shop") or tags.get("man_made") or ""
+                    prof = classify_business_profile(f"{cname} {kind}")
+                    fmt_p = format_phone_tr(d10)
+                    lat = el.get("lat") or (el.get("center") or {}).get("lat")
+                    lon = el.get("lon") or (el.get("center") or {}).get("lon")
+                    addr = " ".join(x for x in [tags.get("addr:street"), tags.get("addr:housenumber"), tags.get("addr:district") or tags.get("addr:suburb"), tags.get("addr:city")] if x)
+                    maps_url = f"https://www.google.com/maps/search/?api=1&query={lat},{lon}" if lat and lon else ""
+                    phone_type = "📱 GSM" if is_gsm_10(d10) else "☎️ Sabit Hat"
+                    t = AgentTask(
+                        agent_key="kaan",
+                        target_agent_key="selin",
+                        company_name=cname,
+                        city=o_city,
+                        phone=fmt_p,
+                        task_type="lead_discovery",
+                        priority="high" if is_gsm_10(d10) else "medium",
+                        status="pending_approval",
+                        title=f"🔍 Yeni Firma Bulundu: {cname}",
+                        summary=f"{phone_type}: {fmt_p} • {o_city} • Tür: {kind or 'işletme'} • Önerilen Araç: {prof['vehicle_label']}",
+                        payload_json=json.dumps({
+                            "address": addr,
+                            "website": tags.get("website") or tags.get("contact:website"),
+                            "google_maps_url": maps_url,
+                            "latitude": lat,
+                            "longitude": lon,
+                            "sector": prof["sector_label"] or kind,
+                            "vehicle_label": prof["vehicle_label"],
+                            "is_gsm": is_gsm_10(d10),
+                            "search_query": f"OSM {o_city} {kind}",
+                        }, ensure_ascii=False),
+                    )
+                    db.add(t)
+                    existing_phones.add(d10)
+                    if len(nk) >= 4:
+                        existing_names.add(nk)
+                    created += 1
+                    found_names.append(f"{cname} ({o_city})")
+
         if created > 0:
             _log_msg(
                 db, "kaan", "selin",
-                f"🔍 Google haritalar taramasından CRM'de OLMAYAN {created} yeni telefonlu firma buldum: {', '.join(found_names[:3])}{'...' if created > 3 else ''}. Can Murat onaylayınca CRM'e eklenecek!",
+                f"🔍 {source_label} taramasından CRM'de OLMAYAN {created} yeni telefonlu firma buldum: {', '.join(found_names[:3])}{'...' if created > 3 else ''}. Can Murat onaylayınca CRM'e eklenecek!",
                 "handoff",
             )
             msgs += 1
@@ -826,6 +924,18 @@ def run_hakan(db: Session) -> Dict[str, Any]:
     msgs = 0
     audited_pass = 0
     audited_block = 0
+
+    # 7 günden eski onaylanmamış bayat görevleri otomatik kapat (onay kutusu şişmesin)
+    stale_cutoff = datetime.utcnow() - timedelta(days=7)
+    stale_tasks = db.query(AgentTask).filter(
+        AgentTask.status == "pending_approval",
+        AgentTask.created_at < stale_cutoff,
+    ).all()
+    for st in stale_tasks:
+        st.status = "rejected"
+        st.audit_note = "Hakan (Müdür): 7 günü geçtiği için otomatik arşivlendi."
+        st.resolved_at = datetime.utcnow()
+        audited_block += 1
 
     # Önce konuşma kuralı: Daha konuşulmamış soğuk ziyaretçilere açılmış eski proforma/finans taslaklarını temizle
     premature = db.query(AgentTask).filter(
