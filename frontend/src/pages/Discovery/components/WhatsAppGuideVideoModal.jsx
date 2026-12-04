@@ -433,6 +433,207 @@ const VIDEO_SCENARIOS = [
         accentBg: 'rgba(34, 197, 94, 0.25)'
       }
     ]
+  },
+  // ── YENİ: 4 HAREKETLİ CANLI SİSTEM TANITIM VİDEOSU (SİSTEM İÇİNE ÇEKEN) ──
+  {
+    id: 'promo_canli_sistem',
+    category: 'promo',
+    dayLabel: '🔥 Sistem Tanıtım 1 • 30 Saniyede Canlı Teklif Turu',
+    shortTitle: '🚀 Bayiye Gitmeden Canlı Sistemde Teklif Al',
+    refCode: 'wa_promo_sistem',
+    urlBar: '🔒 iveco-crm.onrender.com — Canlı 2026 IVECO Dijital Satış Sistemi',
+    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_sistem',
+    caption:
+      `🚀 Bayi bayi gezmeden 30 saniyede aracınızı seçin, taksitinizi ve KDV avantajınızı canlı görün 👇\n\n` +
+      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_sistem`,
+    steps: [
+      {
+        badge: 'CANLI SİSTEM 1 / 4 • TELEFONDAN ANINDA ARAÇ SEÇİMİ',
+        title: 'Bayi Bayi Gezmek Bitti! Canlı Sisteme Girin',
+        subtitle: 'Gerçek araç görselleriyle 6 gruptan aracınızı seçin, güncel net fiyatlar anında açılsın.',
+        voiceover: 'Bayi bayi gezip fiyat sormak bitti! Telefonunuzdan canlı İveco sistemine girip aracınızı seçin.',
+        audioUrl: '/audio/wa-scenarios/promo_canli_sistem_1.mp3',
+        accent: '#f59e0b',
+        accentBg: 'rgba(245, 158, 11, 0.26)'
+      },
+      {
+        badge: 'CANLI SİSTEM 2 / 4 • KAYDIR & TAKSİTİ CANLI HESAPLA',
+        title: 'Peşinatı Kaydırın, Taksit Saniyesinde Çıksın!',
+        subtitle: 'Kart içinde peşinat ve vadeyi değiştirin; %0 faiz ve banka taksitleri canlı güncellensin.',
+        voiceover: 'Kart içinde peşinatı kaydırın, aylık taksit ve sıfır faiz planı saniyesinde önünüze gelsin.',
+        audioUrl: '/audio/wa-scenarios/promo_canli_sistem_2.mp3',
+        accent: '#38bdf8',
+        accentBg: 'rgba(56, 189, 248, 0.25)'
+      },
+      {
+        badge: 'CANLI SİSTEM 3 / 4 • KDV KALKANI & TEK TUŞ PAYLAŞIM',
+        title: '%20 KDV’yi Görün, Tek Tuşla Ortağa/Muhasebeye Atın!',
+        subtitle: 'İndirilecek KDV ve nakit indirimini görün, tüm hesabı WhatsApp’tan anında paylaşın.',
+        voiceover: 'Yüzde yirmi KDV indirimini görün, tüm hesabı tek tuşla ortağınıza veya muhasebecinize atın.',
+        audioUrl: '/audio/wa-scenarios/promo_canli_sistem_3.mp3',
+        accent: '#10b981',
+        accentBg: 'rgba(16, 185, 129, 0.25)'
+      },
+      {
+        badge: 'CANLI SİSTEM 4 / 4 • ŞİMDİ KENDİ TELEFONUNUZDA DENEYİN',
+        title: 'Hemen Linke Dokunun, Canlı Sistem Sizi Bekliyor!',
+        subtitle: 'Üyelik yok, beklemek yok! 30 saniyede kendi aracınızı ve en dip taksitinizi hesaplayın.',
+        voiceover: 'Kendi aracınızın canlı hesabını görmek için hemen aşağıdaki linke dokunun!',
+        audioUrl: '/audio/wa-scenarios/promo_canli_sistem_4.mp3',
+        accent: '#22c55e',
+        accentBg: 'rgba(34, 197, 94, 0.28)'
+      }
+    ]
+  },
+  {
+    id: 'promo_sifir_faiz_radar',
+    category: 'promo',
+    dayLabel: '🔥 Sistem Tanıtım 2 • 5 Banka & 6 Ay Erteleme',
+    shortTitle: '💳 5 Bankayı Canlı Kıyasla • İlk 6 Ay 0 TL',
+    refCode: 'wa_promo_banka',
+    urlBar: '🔒 iveco-crm.onrender.com — Canlı Banka & Euro Kredi Kıyaslama',
+    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_banka',
+    caption:
+      `💳 Şube şube aramadan 5 bankanın %0 faiz ve 6 ay ödemesiz taksitlerini sistemde canlı kıyaslayın 👇\n\n` +
+      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_banka`,
+    steps: [
+      {
+        badge: 'BANKA RADARI 1 / 4 • 5 ANLAŞMALI BANKA TEK EKRANDA',
+        title: 'Şube Şube Aramayın, 5 Bankayı Canlı Kıyaslayın!',
+        subtitle: '5 anlaşmalı bankanın %0 faiz ve 6 ay ödemesiz ticari kredi oranları tek canlı ekranda.',
+        voiceover: 'Hangi banka kaç taksit yapıyor? Şube aramayın, beş anlaşmalı bankayı sistemde canlı kıyaslayın.',
+        audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_1.mp3',
+        accent: '#3b82f6',
+        accentBg: 'rgba(59, 130, 246, 0.26)'
+      },
+      {
+        badge: 'BANKA RADARI 2 / 4 • 6 AY ÖDEMESİZ ZAMAN ÇİZELGESİ',
+        title: 'İlk 6 Ay 0 TL Ödeme: Araç Bugün Kazansın!',
+        subtitle: 'Tek tuşla 6 Ay Ertelemeyi açın; aracınız 6 ay çalışsın, ilk taksit 7. ayda başlasın.',
+        voiceover: 'Altı ay erteleme tuşuna basın, aracınız bugün çalışsın ilk taksiti yedinci ayda ödeyin.',
+        audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_2.mp3',
+        accent: '#10b981',
+        accentBg: 'rgba(16, 185, 129, 0.26)'
+      },
+      {
+        badge: 'BANKA RADARI 3 / 4 • TEK TUŞLA TL ↔ EURO KREDİSİ',
+        title: 'İhracatçıya Tek Tuşla %0 Kâr Paylı Euro (€) Kredisi!',
+        subtitle: 'S-Way €123.000 Net ve tüm seride TL yerine düşük oranlı Euro taksitlerine anında geçin.',
+        voiceover: 'İhracatçıysanız tek tuşla Euro kredisine geçin, S-Way ve tüm seride düşük oranları görün.',
+        audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_3.mp3',
+        accent: '#f59e0b',
+        accentBg: 'rgba(245, 158, 11, 0.26)'
+      },
+      {
+        badge: 'BANKA RADARI 4 / 4 • KENDİ ÖDEME PLANINIZI ÇIKARIN',
+        title: 'Aşağıdaki Linkten Banka Taksitlerini Canlı Görün!',
+        subtitle: 'Kredi tutarınızı seçin, en avantajlı bankayı ve dip taksiti telefonunuzda hemen görün.',
+        voiceover: 'Kendi ödeme planınızı şubeye gitmeden çıkarmak için aşağıdaki linke hemen tıklayın!',
+        audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_4.mp3',
+        accent: '#22c55e',
+        accentBg: 'rgba(34, 197, 94, 0.28)'
+      }
+    ]
+  },
+  {
+    id: 'promo_takas_motoru',
+    category: 'promo',
+    dayLabel: '🔥 Sistem Tanıtım 3 • Canlı Takas Farkı Motoru',
+    shortTitle: '🔄 Eski Aracı Düş, Kalan Farka %0 Faiz Gör',
+    refCode: 'wa_promo_takas',
+    urlBar: '🔒 iveco-crm.onrender.com — Canlı Takas & Sıfır Faiz Motoru',
+    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_takas',
+    caption:
+      `🔄 Eski aracınızı satmadan sıfır IVECO’ya geçin! Takas farkınızı sistemde 10 saniyede canlı hesaplayın 👇\n\n` +
+      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_takas`,
+    steps: [
+      {
+        badge: 'TAKAS MOTORU 1 / 4 • ANINDA FİYATTAN DÜŞEN TAKAS',
+        title: 'Eski Aracınızı Seçin, Sıfır Fiyattan Anında Düşsün!',
+        subtitle: 'İlanla uğraşmadan aracınızın tahmini değerine dokunun, kalan net fark ekranda anında çıksın!',
+        voiceover: 'Eski aracınızı satmakla uğraşmayın! Sistemde takas değerini seçin, araç fiyatından anında düşsün.',
+        audioUrl: '/audio/wa-scenarios/promo_takas_motoru_1.mp3',
+        accent: '#f59e0b',
+        accentBg: 'rgba(245, 158, 11, 0.26)'
+      },
+      {
+        badge: 'TAKAS MOTORU 2 / 4 • KALAN FARKA %0 FAİZ TAKSİTİ',
+        title: 'Sadece Kalan Farka %0 Faizle Taksit Hesaplayın!',
+        subtitle: 'Örn: 890.000 TL kalan farka 12 ay %0 faizle ayda 74.167 TL taksitle sıfır IVECO’ya geçin.',
+        voiceover: 'Sadece kalan farkı kredilendirin, sıfır faizle aylık ne ödeyeceğinizi canlı ekranda görün.',
+        audioUrl: '/audio/wa-scenarios/promo_takas_motoru_2.mp3',
+        accent: '#10b981',
+        accentBg: 'rgba(16, 185, 129, 0.26)'
+      },
+      {
+        badge: 'TAKAS MOTORU 3 / 4 • 4 FOTOĞRAFLA HIZLI EKSPERTİZ',
+        title: '4 Fotoğraf Seçin, WhatsApp’tan Hızlı Ekspertiz Alın!',
+        subtitle: 'Dış, kabin içi, kilometre ve ruhsat fotoğrafıyla bayiye gelmeden net takas fiyatı alın.',
+        voiceover: 'Aracınızın dört fotoğrafını seçin, WhatsApp üzerinden hızlı ön ekspertiz fiyatınızı hemen alın.',
+        audioUrl: '/audio/wa-scenarios/promo_takas_motoru_3.mp3',
+        accent: '#38bdf8',
+        accentBg: 'rgba(56, 189, 248, 0.25)'
+      },
+      {
+        badge: 'TAKAS MOTORU 4 / 4 • KENDİ FARKINIZI CANLI GÖRÜN',
+        title: 'Üste Ne Kaldığını 10 Saniyede Canlı Hesaplayın!',
+        subtitle: 'Aşağıdaki linke dokunun, istediğiniz IVECO modelinde takas farkınızı hemen görün.',
+        voiceover: 'Kendi aracınızla üste ne kaldığını canlı hesaplamak için aşağıdaki linke dokunun!',
+        audioUrl: '/audio/wa-scenarios/promo_takas_motoru_4.mp3',
+        accent: '#22c55e',
+        accentBg: 'rgba(34, 197, 94, 0.28)'
+      }
+    ]
+  },
+  {
+    id: 'promo_vergi_kalkani',
+    category: 'promo',
+    dayLabel: '🔥 Sistem Tanıtım 4 • Vergi Kalkanı & Nakit İndirimi',
+    shortTitle: '🧾 Vergi Yerine Sıfır IVECO: Canlı KDV Hesabı',
+    refCode: 'wa_promo_vergi',
+    urlBar: '🔒 iveco-crm.onrender.com — Canlı %20 KDV & Nakit İndirimi Ekranı',
+    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_vergi',
+    caption:
+      `🧾 Vergi ödemek yerine filoyu yenileyin! Sistemde %20 KDV ve 325 Bin TL nakit indirimini canlı görün 👇\n\n` +
+      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_vergi`,
+    steps: [
+      {
+        badge: 'VERGİ KALKANI 1 / 4 • NAKİT İNDİRİMİ + %20 KDV SAYACI',
+        title: '325 Bin TL Nakit İndirimi + %20 KDV Avantajı!',
+        subtitle: 'Daily, Eurocargo ve 12 Teker T-Way’de indirilecek KDV tutarını her kartta canlı görün.',
+        voiceover: 'Yıl sonunda yüksek vergi ödemek yerine, sistemde aracınızın KDV ve nakit indirimini canlı görün.',
+        audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_1.mp3',
+        accent: '#10b981',
+        accentBg: 'rgba(16, 185, 129, 0.26)'
+      },
+      {
+        badge: 'VERGİ KALKANI 2 / 4 • VERGİ VS SIFIR ARAÇ KIYASLAMASI',
+        title: 'Devlete Vergi Yerine Şirketinize Sıfır Varlık Alın!',
+        subtitle: '%20 KDV mahsubu ve 1. yıl tam amortisman kalkanıyla aracın net şirket maliyeti düşer.',
+        voiceover: 'Yüzde yirmi KDV mahsubu ve amortisman kalkanıyla aracın net maliyeti ciddi oranda düşer.',
+        audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_2.mp3',
+        accent: '#3b82f6',
+        accentBg: 'rgba(59, 130, 246, 0.26)'
+      },
+      {
+        badge: 'VERGİ KALKANI 3 / 4 • MALİ MÜŞAVİRE TEK TUŞ RAPOR',
+        title: 'Tek Tuşla Mali Müşavirinize KDV Raporu Gönderin!',
+        subtitle: 'Matrah, %20 KDV ve aylık taksit özetini tek tıkla WhatsApp’tan muhasebecinize iletin.',
+        voiceover: 'Tüm KDV ve taksit tablosunu tek tuşla WhatsApp üzerinden mali müşavirinize gönderin.',
+        audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_3.mp3',
+        accent: '#f59e0b',
+        accentBg: 'rgba(245, 158, 11, 0.26)'
+      },
+      {
+        badge: 'VERGİ KALKANI 4 / 4 • ŞİRKETİNİZE ÖZEL HESAP',
+        title: 'Vergi Avantajınızı Sistemde Hemen Hesaplayın!',
+        subtitle: 'Aşağıdaki linke dokunun, tüm seride KDV mahsubunu ve nakit indirimini canlı inceleyin.',
+        voiceover: 'Şirketinize özel vergi kalkanını sistemde hemen görmek için aşağıdaki linke tıklayın!',
+        audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_4.mp3',
+        accent: '#22c55e',
+        accentBg: 'rgba(34, 197, 94, 0.28)'
+      }
+    ]
   }
 ];
 
@@ -466,7 +667,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   const lastSpokenStepRef = useRef(-1);
   const loadedImagesRef = useRef({});
 
-  const [scenarioIdx, setScenarioIdx] = useState(0);
+  const [scenarioIdx, setScenarioIdx] = useState(8);
   const [isPlaying, setIsPlaying] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
@@ -852,6 +1053,34 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           '🚚  Eurocargo (10–18 Ton • 14–20 Palet): 3.330.000 TL’den başlayan',
           '🏗️  T-Way 12 Teker Mikser & Hafriyat: 5.750.000 TL Nakit Fırsatı',
           '💳  Her araç kartının içinde tek tuşla TL, Euro & 6 Ay Erteleme'
+        ],
+        promo_canli_sistem: [
+          '🚀  Bayi gezmeden 30 saniyede telefonunuzdan canlı teklif alın',
+          '🎛️  Peşinat & vade sürgüsünü kaydırın, aylık taksit canlı hesaplansın',
+          '🏦  5 anlaşmalı bankanın %0 faiz ve 6 ay erteleme planlarını görün',
+          '🧾  Her kartta %20 KDV mahsubu ve nakit indirimi anında hesaplanır',
+          '📤  Tek tuşla tüm hesabı ortağınıza veya muhasebecinize gönderin'
+        ],
+        promo_sifir_faiz_radar: [
+          '🏦  Kuveyt Türk, Albaraka, Garanti, İş Bankası & DenizBank tek ekranda',
+          '⏳  "6 Ay Ödemesiz" tuşuyla ilk 6 ay 0 TL ödeyip aracınızı çalıştırın',
+          '🔥  Hemen başlayan planda 1.2M TL’ye kadar %0 Faiz fırsatı',
+          '💶  İhracatçılara tek tuşla Euro (€) kredisi & S-Way €123.000 Net',
+          '⚡  Şubeye gitmeden kendi kredi tablonuzu telefonunuzda çıkarın'
+        ],
+        promo_takas_motoru: [
+          '🔄  Eski aracınızı ilanla uğraşmadan değerinde takasa verin',
+          '📉  Takas bedeli sıfır IVECO fiyatından sistemde anında düşer',
+          '🔥  Sadece üste kalan farka %0 Faiz veya 6 Ay Erteleme kullanın',
+          '📸  4 fotoğraf (Dış, İç, KM, Ruhsat) ile WhatsApp’tan hızlı ekspertiz',
+          '💬  Üste kaç TL kaldığını ve aylık taksiti 10 saniyede canlı görün'
+        ],
+        promo_vergi_kalkani: [
+          '🧾  Her sıfır IVECO’da %20 İndirilebilir KDV Vergi Kalkanı',
+          '💵  Daily 7T’de 260 Bin, 12 Teker T-Way’de 325 Bin TL Nakit İndirimi',
+          '📊  1. yıl tam amortisman + KDV mahsubuyla net şirket maliyeti düşer',
+          '📤  Tek tuşla tüm KDV ve taksit raporunu mali müşavirinize gönderin',
+          '📈  Devlete vergi ödemek yerine şirketinizin filosuna yeni araç katın'
         ]
       };
 
@@ -2985,7 +3214,62 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           </button>
         </div>
 
-        {/* ── 8 AKILCI SENARYO SEÇİCİ SEKMELER ─────────────────────────────── */}
+        {/* ── 1. BÖLÜM: HAREKETLİ CANLI SİSTEM TANITIM VİDEOLARI (SİSTEM İÇİNE ÇEKEN) ── */}
+        <div style={{
+          marginBottom: '12px',
+          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.14) 0%, rgba(245, 158, 11, 0.12) 100%)',
+          padding: '10px',
+          borderRadius: '12px',
+          border: '1.5px solid rgba(52, 211, 153, 0.45)'
+        }}>
+          <div style={{ fontSize: '0.76rem', fontWeight: 900, color: '#34d399', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            🚀 HAREKETLİ CANLI SİSTEM TANITIM VİDEOLARI (Anlatırken Sistem Ekranı Canlı Hareket Eder — Müşteriyi İçeri Çeker)
+          </div>
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '8px'
+          }}>
+            {VIDEO_SCENARIOS.map((sc, idx) => {
+              if (sc.category !== 'promo') return null;
+              const isSelected = scenarioIdx === idx;
+              return (
+                <button
+                  key={sc.id}
+                  type="button"
+                  disabled={isRecording}
+                  onClick={() => {
+                    setScenarioIdx(idx);
+                    setCurrentTime(0);
+                    lastSpokenStepRef.current = -1;
+                    setIsPlaying(true);
+                    setCopiedCaption(false);
+                  }}
+                  style={{
+                    background: isSelected
+                      ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.32) 0%, rgba(245, 158, 11, 0.28) 100%)'
+                      : 'rgba(15, 23, 42, 0.85)',
+                    border: isSelected ? '2px solid #34d399' : '1px solid rgba(52, 211, 153, 0.3)',
+                    borderRadius: '9px',
+                    padding: '9px 11px',
+                    textAlign: 'left',
+                    cursor: isRecording ? 'wait' : 'pointer',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  <div style={{ fontSize: '0.69rem', fontWeight: 800, color: isSelected ? '#fde047' : '#34d399', marginBottom: '2px' }}>
+                    {sc.dayLabel}
+                  </div>
+                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#ffffff' }}>
+                    {sc.shortTitle}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ── 2. BÖLÜM: KILAVUZ & KAMPANYA VİDEOLARI ────────────────────────── */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
@@ -2997,6 +3281,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           border: '1px solid var(--border-color)'
         }}>
           {VIDEO_SCENARIOS.map((sc, idx) => {
+            if (sc.category === 'promo') return null;
             const isSelected = scenarioIdx === idx;
             return (
               <button
@@ -3036,7 +3321,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         {/* İçerik Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(290px, 330px) 1fr',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
           gap: '22px',
           alignItems: 'start'
         }}>

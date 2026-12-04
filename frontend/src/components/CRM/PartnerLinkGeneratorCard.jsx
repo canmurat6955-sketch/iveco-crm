@@ -133,7 +133,16 @@ const QUICK_TL_DISCOUNTS = [25000, 40000, 50000, 75000, 100000];
 const QUICK_PCT_DISCOUNTS = [1.5, 2, 3, 4, 5];
 const TAX_OUTREACH_SENT_KEY = 'iveco_year_end_tax_sent_v1';
 
-export default function PartnerLinkGeneratorCard({ isMobile = false }) {
+export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = false }) {
+  const [viewportMobile, setViewportMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth <= 900 : false
+  );
+  useEffect(() => {
+    const onResize = () => setViewportMobile(window.innerWidth <= 900);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+  const isMobile = Boolean(isMobileProp || viewportMobile);
   const [isExpanded, setIsExpanded] = useState(true);
   // 'channels' = WhatsApp Durum / Müşteri / Özel Müşteri / Kurumsal Mail / Bankacılara Özel / Mali Müşavir / FB Grupları / Instagram / LinkedIn
   // 'partners' = Dernek, Oda & Birlik Protokolleri (SİMDER, SMMM, Arıcılar Birliği vb.)
@@ -1175,7 +1184,11 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
         border: '1.5px solid rgba(56, 189, 248, 0.45)',
         background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.92) 100%)',
         boxShadow: '0 12px 34px rgba(2, 132, 199, 0.18)',
-        padding: isMobile ? '14px' : '18px 20px'
+        padding: isMobile ? '12px' : '18px 20px',
+        width: '100%',
+        maxWidth: '100%',
+        boxSizing: 'border-box',
+        overflowX: 'hidden'
       }}
     >
       {/* Üst Başlık */}
@@ -1333,16 +1346,18 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
             /* =====================================================================
                MOD 1: WHATSAPP DURUM / MÜŞTERİ / ÖZEL MÜŞTERİ / FACEBOOK GRUPLARI / INSTAGRAM / LINKEDIN
                ===================================================================== */
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0, maxWidth: '100%' }}>
               {/* 1. Mecra Seçimi */}
-              <div>
+              <div style={{ minWidth: 0, maxWidth: '100%' }}>
                 <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#cbd5e1', marginBottom: '7px' }}>
                   1. Hangi Kanal İçin Link & Mesaj Üretmek İstiyorsun?
                 </div>
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(auto-fit, minmax(128px, 1fr))',
-                  gap: '7px'
+                  gridTemplateColumns: isMobile ? 'repeat(2, minmax(0, 1fr))' : 'repeat(auto-fit, minmax(128px, 1fr))',
+                  gap: '7px',
+                  width: '100%',
+                  minWidth: 0
                 }}>
                   {SOCIAL_CHANNELS.map(ch => {
                     const isSel = selectedChannelId === ch.id;
@@ -1497,16 +1512,20 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
               {/* 2. Özel Müşteri Bilgileri & İsteğe Bağlı Özel İndirim / Sektör */}
               <div style={{
                 display: 'grid',
-                gridTemplateColumns: isMobile ? '1fr' : '1.2fr 1fr',
+                gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : 'minmax(0, 1.2fr) minmax(0, 1fr)',
                 gap: '12px',
                 background: 'rgba(15, 23, 42, 0.78)',
                 border: '1px solid rgba(255,255,255,0.08)',
                 borderRadius: '12px',
-                padding: '12px'
+                padding: isMobile ? '10px' : '12px',
+                width: '100%',
+                maxWidth: '100%',
+                boxSizing: 'border-box',
+                minWidth: 0
               }}>
                 {/* Sol Kutu: Müşteri / Firma / Facebook Grubu / Bankacı Seçimi */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#38bdf8' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0, maxWidth: '100%' }}>
+                  <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#38bdf8', wordBreak: 'break-word', lineHeight: 1.35 }}>
                     {selectedChannelId === 'fb_grup'
                       ? '📘 Paylaşılacak Facebook Grubu Adı (Opsiyonel - Hangi Gruptan Geldiğini Görmek İçin):'
                       : selectedChannelId === 'banka_kanal'
@@ -1573,7 +1592,7 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                       ))}
                     </div>
                   ) : (
-                    <div style={{ position: 'relative' }}>
+                    <div style={{ position: 'relative', minWidth: 0, width: '100%' }}>
                       <input
                         type="text"
                         value={vipCustomerSearch}
@@ -1581,6 +1600,8 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                         placeholder="🔍 Kayıtlı müşterilerden ara (Örn: Yılmaz, 0532...)"
                         style={{
                           width: '100%',
+                          minWidth: 0,
+                          boxSizing: 'border-box',
                           padding: '7px 10px',
                           borderRadius: '8px',
                           background: 'rgba(2, 6, 23, 0.85)',
@@ -1631,7 +1652,13 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                     </div>
                   )}
 
-                  <div style={{ display: 'grid', gridTemplateColumns: selectedChannelId === 'fb_grup' ? '1fr' : '1.2fr 1fr', gap: '8px' }}>
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: (isMobile || selectedChannelId === 'fb_grup') ? 'minmax(0, 1fr)' : 'minmax(0, 1.2fr) minmax(0, 1fr)',
+                    gap: '8px',
+                    width: '100%',
+                    minWidth: 0
+                  }}>
                     <input
                       type="text"
                       value={vipCompanyName}
@@ -1659,6 +1686,9 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                               : 'Firma veya Müşteri Adı (Opsiyonel)'
                       }
                       style={{
+                        width: '100%',
+                        minWidth: 0,
+                        boxSizing: 'border-box',
                         padding: '8px 10px',
                         borderRadius: '8px',
                         background: 'rgba(2, 6, 23, 0.85)',
@@ -1675,6 +1705,9 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                         onChange={(e) => setVipEmail(e.target.value)}
                         placeholder="Alıcı E-Posta (Örn: satinalma@firma.com)"
                         style={{
+                          width: '100%',
+                          minWidth: 0,
+                          boxSizing: 'border-box',
                           padding: '8px 10px',
                           borderRadius: '8px',
                           background: 'rgba(2, 6, 23, 0.85)',
@@ -1691,6 +1724,9 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                         onChange={(e) => setVipPhone(e.target.value)}
                         placeholder={selectedChannelId === 'banka_kanal' ? 'Bankacı WA Tel (05xx...)' : 'WhatsApp Tel (05xx...)'}
                         style={{
+                          width: '100%',
+                          minWidth: 0,
+                          boxSizing: 'border-box',
                           padding: '8px 10px',
                           borderRadius: '8px',
                           background: 'rgba(2, 6, 23, 0.85)',
@@ -1734,8 +1770,8 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                 </div>
 
                 {/* Sağ Kutu: Çoklu Araç Grubu Seçici & İsteğe Bağlı Özel İndirim Tanımlama */}
-                <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '8px' }}>
-                  <div>
+                <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '8px', minWidth: 0, maxWidth: '100%' }}>
+                  <div style={{ minWidth: 0, maxWidth: '100%' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', flexWrap: 'wrap', gap: '4px' }}>
                       <label style={{ fontSize: '0.74rem', fontWeight: 900, color: '#38bdf8' }}>
                         🚛 Linkte Hangi Araç Grupları Gözüksün?
@@ -1748,7 +1784,7 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                     </div>
 
                     {/* Hızlı Hazır Paketler (Örn: Beton Santrali = S-Way + T-Way + Daily) */}
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '7px' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '7px', maxWidth: '100%' }}>
                       {VEHICLE_GROUP_PRESETS.map(preset => {
                         const isPresetActive =
                           preset.groups.length === selectedVehicleGroups.length &&
@@ -1769,7 +1805,11 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                               color: isPresetActive ? '#fde047' : '#cbd5e1',
                               fontSize: '0.66rem',
                               fontWeight: 800,
-                              cursor: 'pointer'
+                              cursor: 'pointer',
+                              maxWidth: '100%',
+                              whiteSpace: 'normal',
+                              textAlign: 'left',
+                              lineHeight: 1.25
                             }}
                           >
                             {preset.label}
@@ -1781,8 +1821,10 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                     {/* Tek Tek Araç Grubu Seçme Kutucukları */}
                     <div style={{
                       display: 'grid',
-                      gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                      gap: '5px'
+                      gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
+                      gap: '5px',
+                      width: '100%',
+                      minWidth: 0
                     }}>
                       {VEHICLE_GROUP_OPTIONS.map(grp => {
                         const isChecked = selectedVehicleGroups.length === 0 || selectedVehicleGroups.includes(grp.id);
@@ -1793,6 +1835,9 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                             type="button"
                             onClick={() => toggleVehicleGroup(grp.id)}
                             style={{
+                              width: '100%',
+                              minWidth: 0,
+                              boxSizing: 'border-box',
                               padding: '6px 8px',
                               borderRadius: '7px',
                               border: isExplicitlyPicked
@@ -1816,10 +1861,10 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                               textAlign: 'left'
                             }}
                           >
-                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
                               {grp.label}
                             </span>
-                            <span style={{ color: isChecked ? '#4ade80' : '#475569', fontSize: '0.72rem', fontWeight: 900 }}>
+                            <span style={{ color: isChecked ? '#4ade80' : '#475569', fontSize: '0.72rem', fontWeight: 900, flexShrink: 0 }}>
                               {isChecked ? '✓' : '○'}
                             </span>
                           </button>
@@ -1833,15 +1878,17 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                     padding: '8px 10px',
                     borderRadius: '9px',
                     background: enableExporterEurLoan ? 'rgba(37, 99, 235, 0.22)' : 'rgba(2, 6, 23, 0.6)',
-                    border: enableExporterEurLoan ? '1.5px solid #60a5fa' : '1px solid rgba(255,255,255,0.08)'
+                    border: enableExporterEurLoan ? '1.5px solid #60a5fa' : '1px solid rgba(255,255,255,0.08)',
+                    boxSizing: 'border-box',
+                    maxWidth: '100%'
                   }}>
-                    <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', fontSize: '0.73rem', fontWeight: 900, color: enableExporterEurLoan ? '#93c5fd' : '#cbd5e1' }}>
-                      <span>🇪🇺 İhracatçı Müşteri: Euro (€) Kredisi Seçeneğini Öne Çıkar (?loan=eur)</span>
+                    <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'pointer', fontSize: '0.73rem', fontWeight: 900, color: enableExporterEurLoan ? '#93c5fd' : '#cbd5e1' }}>
+                      <span style={{ minWidth: 0, wordBreak: 'break-word', lineHeight: 1.3 }}>🇪🇺 İhracatçı Müşteri: Euro (€) Kredisi Seçeneğini Öne Çıkar (?loan=eur)</span>
                       <input
                         type="checkbox"
                         checked={enableExporterEurLoan}
                         onChange={(e) => setEnableExporterEurLoan(e.target.checked)}
-                        style={{ accentColor: '#3b82f6', width: '16px', height: '16px', cursor: 'pointer' }}
+                        style={{ accentColor: '#3b82f6', width: '16px', height: '16px', cursor: 'pointer', flexShrink: 0 }}
                       />
                     </label>
                     {enableExporterEurLoan && (
@@ -1856,15 +1903,17 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                     padding: '8px 10px',
                     borderRadius: '9px',
                     background: enableChannelDiscount ? 'rgba(16, 185, 129, 0.14)' : 'rgba(2, 6, 23, 0.6)',
-                    border: enableChannelDiscount ? '1px solid rgba(16, 185, 129, 0.45)' : '1px solid rgba(255,255,255,0.08)'
+                    border: enableChannelDiscount ? '1px solid rgba(16, 185, 129, 0.45)' : '1px solid rgba(255,255,255,0.08)',
+                    boxSizing: 'border-box',
+                    maxWidth: '100%'
                   }}>
-                    <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', fontSize: '0.74rem', fontWeight: 800, color: enableChannelDiscount ? '#4ade80' : '#cbd5e1' }}>
-                      <span>🏷️ Bu Linke Özel Araç Başı İndirim / Oran Uygula</span>
+                    <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'pointer', fontSize: '0.74rem', fontWeight: 800, color: enableChannelDiscount ? '#4ade80' : '#cbd5e1' }}>
+                      <span style={{ minWidth: 0, wordBreak: 'break-word', lineHeight: 1.3 }}>🏷️ Bu Linke Özel Araç Başı İndirim / Oran Uygula</span>
                       <input
                         type="checkbox"
                         checked={enableChannelDiscount}
                         onChange={(e) => setEnableChannelDiscount(e.target.checked)}
-                        style={{ accentColor: '#10b981', width: '16px', height: '16px', cursor: 'pointer' }}
+                        style={{ accentColor: '#10b981', width: '16px', height: '16px', cursor: 'pointer', flexShrink: 0 }}
                       />
                     </label>
 
@@ -1947,10 +1996,14 @@ export default function PartnerLinkGeneratorCard({ isMobile = false }) {
                 background: 'rgba(2, 6, 23, 0.82)',
                 border: `1.5px solid ${activeChannel.color}66`,
                 borderRadius: '12px',
-                padding: '12px 14px',
+                padding: isMobile ? '10px' : '12px 14px',
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '10px'
+                gap: '10px',
+                width: '100%',
+                maxWidth: '100%',
+                minWidth: 0,
+                boxSizing: 'border-box'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#f8fafc' }}>
