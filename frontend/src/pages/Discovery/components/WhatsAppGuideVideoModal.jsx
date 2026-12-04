@@ -115,7 +115,7 @@ const VIDEO_SCENARIOS = [
         badge: 'ÇOKTAN SEÇMELİ 2 / 4 • TEKER TİPİ & ŞASİ BOYU SEÇİMİ',
         title: '1. Çift/Tek Teker → 2. Kısa / Orta / Uzun Şasi',
         subtitle: '35C Çift Teker (3.0 Motor) veya 35S Tek Teker; 3.5m Kısa, 4.3m Orta, 4.8m ve 5.9m Uzun Şasi!',
-        voiceover: 'Önce çift teker veya tek tekeri, ardından kasa boyuna göre kısa, orta, uzun şasiyi seçin.',
+        voiceover: "Teker tipini ve kısa, orta, uzun şasiyi seçin.",
         audioUrl: '/audio/wa-scenarios/coktan_secmeli_2.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
@@ -124,7 +124,7 @@ const VIDEO_SCENARIOS = [
         badge: 'ÇOKTAN SEÇMELİ 3 / 4 • SON SEÇİM: MANUEL / HI-MATIC OTOMATİK',
         title: '3. Manuel veya Hi-Matic Otomatik Seçin, Kart Açılsın!',
         subtitle: 'Sadece seçtiğiniz aracın net peşin fiyatı, %20 KDV mahsubu ve taksit hesaplayıcısı açılır.',
-        voiceover: 'Manuel veya Hi-Matic otomatik vitesi seçip net peşin fiyatı ve KDV avantajını anında görün.',
+        voiceover: "Vitesi seçin, net fiyat ve KDV avantajı anında açılsın.",
         audioUrl: '/audio/wa-scenarios/coktan_secmeli_3.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -253,7 +253,7 @@ const VIDEO_SCENARIOS = [
         badge: 'MUHASEBE 1 / 4 • YIL SONU %20 KDV VERGİ KALKANI',
         title: 'Her Araç Kartında %20 KDV Vergi İndirimi Net Yazar!',
         subtitle: '380.000 TL’den 975.000 TL’ye varan indirilecek %20 KDV tutarını kart üzerinde görün.',
-        voiceover: 'Yıl sonunda vergi ödemek yerine yüzde yirmi KDV ve tam amortisman avantajıyla filonuzu yenileyin.',
+        voiceover: "Vergi yerine filoyu yenileyin, KDV avantajını canlı görün.",
         audioUrl: '/audio/wa-scenarios/kdv_1.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -271,7 +271,7 @@ const VIDEO_SCENARIOS = [
         badge: 'MUHASEBE 3 / 4 • TEK TUŞLA ORTAĞA & MUHASEBEYE GÖNDERİN',
         title: "'📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder' Tuşu!",
         subtitle: 'Aracın KDV matrahını, 1. yıl tam amortismanını ve kredi taksitini tek tuşla WhatsApp’a dökün.',
-        voiceover: 'Tüm kredi, KDV ve amortisman hesabını tek tuşla WhatsApp’tan mali müşavirinize gönderin.',
+        voiceover: "Tüm hesabı tek tuşla muhasebecinize gönderin.",
         audioUrl: '/audio/wa-scenarios/kdv_3.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
@@ -369,7 +369,7 @@ const VIDEO_SCENARIOS = [
         badge: 'ŞANTİYE 3 / 4 • ~975.000 TL %20 KDV & S-WAY €123.000',
         title: 'S-Way €123.000 Net Fiyat & ~975 Bin TL KDV Kalkanı!',
         subtitle: 'Üstyapıyı beklemeden şasi faturanızı hemen kesip ~975.000 TL KDV’yi verginizden düşün.',
-        voiceover: 'S-Way çekici ve T-Way serisinde yüzde yirmi KDV kalkanıyla yaklaşık bir milyon lira vergiden düşün.',
+        voiceover: "Şantiye hesabını tek tuşla ortağınıza gönderin.",
         audioUrl: '/audio/wa-scenarios/santiye_tway_3.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.22)'
@@ -418,7 +418,7 @@ const VIDEO_SCENARIOS = [
         badge: 'ARAÇ GRUBU 3 / 4 • S-WAY €123.000 NET FİYATLI ÇEKİCİ',
         title: 'S-Way 500/580 BG Çekici (€123.000 Net Fiyat)!',
         subtitle: '12-24 Ay %0 Kâr Paylı veya 6 Ay Ertelemeli İhracatçı Euro Kredisiyle hemen teslim!',
-        voiceover: 'Uluslararası lojistik için yüz yirmi üç bin Euro net fiyatlı S-Way çekici mi? Hepsi tek ekranda.',
+        voiceover: "Tüm modellerin net fiyatını tek ekranda karşılaştırın.",
         audioUrl: '/audio/wa-scenarios/kantar_3.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.22)'
@@ -451,7 +451,7 @@ const VIDEO_SCENARIOS = [
         badge: 'CANLI SİSTEM 1 / 4 • TELEFONDAN ANINDA ARAÇ SEÇİMİ',
         title: 'Bayi Bayi Gezmek Bitti! Canlı Sisteme Girin',
         subtitle: 'Gerçek araç görselleriyle 6 gruptan aracınızı seçin, güncel net fiyatlar anında açılsın.',
-        voiceover: 'Bayi bayi gezip fiyat sormak bitti! Telefonunuzdan canlı İveco sistemine girip aracınızı seçin.',
+        voiceover: "Bayi bayi gezmeyin! Aracınızı telefondan canlı sistemde seçin.",
         audioUrl: '/audio/wa-scenarios/promo_canli_sistem_1.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.26)'
@@ -469,7 +469,7 @@ const VIDEO_SCENARIOS = [
         badge: 'CANLI SİSTEM 3 / 4 • KDV KALKANI & TEK TUŞ PAYLAŞIM',
         title: '%20 KDV’yi Görün, Tek Tuşla Ortağa/Muhasebeye Atın!',
         subtitle: 'İndirilecek KDV ve nakit indirimini görün, tüm hesabı WhatsApp’tan anında paylaşın.',
-        voiceover: 'Yüzde yirmi KDV indirimini görün, tüm hesabı tek tuşla ortağınıza veya muhasebecinize atın.',
+        voiceover: "Yüzde yirmi KDV'yi görün, hesabı tek tuşla muhasebecinize atın.",
         audioUrl: '/audio/wa-scenarios/promo_canli_sistem_3.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.25)'
@@ -501,7 +501,7 @@ const VIDEO_SCENARIOS = [
         badge: 'BANKA RADARI 1 / 4 • 5 ANLAŞMALI BANKA TEK EKRANDA',
         title: 'Şube Şube Aramayın, 5 Bankayı Canlı Kıyaslayın!',
         subtitle: '5 anlaşmalı bankanın %0 faiz ve 6 ay ödemesiz ticari kredi oranları tek canlı ekranda.',
-        voiceover: 'Hangi banka kaç taksit yapıyor? Şube aramayın, beş anlaşmalı bankayı sistemde canlı kıyaslayın.',
+        voiceover: "Şube aramayın, beş bankanın taksitini tek ekranda kıyaslayın.",
         audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_1.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.26)'
@@ -510,7 +510,7 @@ const VIDEO_SCENARIOS = [
         badge: 'BANKA RADARI 2 / 4 • 6 AY ÖDEMESİZ ZAMAN ÇİZELGESİ',
         title: 'İlk 6 Ay 0 TL Ödeme: Araç Bugün Kazansın!',
         subtitle: 'Tek tuşla 6 Ay Ertelemeyi açın; aracınız 6 ay çalışsın, ilk taksit 7. ayda başlasın.',
-        voiceover: 'Altı ay erteleme tuşuna basın, aracınız bugün çalışsın ilk taksiti yedinci ayda ödeyin.',
+        voiceover: "Araç bugün çalışsın, ilk taksiti yedinci ayda ödeyin.",
         audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_2.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.26)'
@@ -519,7 +519,7 @@ const VIDEO_SCENARIOS = [
         badge: 'BANKA RADARI 3 / 4 • TEK TUŞLA TL ↔ EURO KREDİSİ',
         title: 'İhracatçıya Tek Tuşla %0 Kâr Paylı Euro (€) Kredisi!',
         subtitle: 'S-Way €123.000 Net ve tüm seride TL yerine düşük oranlı Euro taksitlerine anında geçin.',
-        voiceover: 'İhracatçıysanız tek tuşla Euro kredisine geçin, S-Way ve tüm seride düşük oranları görün.',
+        voiceover: "İhracatçıysanız tek tuşla Euro kredisine geçin.",
         audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_3.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.26)'
@@ -551,7 +551,7 @@ const VIDEO_SCENARIOS = [
         badge: 'TAKAS MOTORU 1 / 4 • ANINDA FİYATTAN DÜŞEN TAKAS',
         title: 'Eski Aracınızı Seçin, Sıfır Fiyattan Anında Düşsün!',
         subtitle: 'İlanla uğraşmadan aracınızın tahmini değerine dokunun, kalan net fark ekranda anında çıksın!',
-        voiceover: 'Eski aracınızı satmakla uğraşmayın! Sistemde takas değerini seçin, araç fiyatından anında düşsün.',
+        voiceover: "Eski aracınızı seçin, değeri sıfır fiyattan anında düşsün.",
         audioUrl: '/audio/wa-scenarios/promo_takas_motoru_1.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.26)'
@@ -560,7 +560,7 @@ const VIDEO_SCENARIOS = [
         badge: 'TAKAS MOTORU 2 / 4 • KALAN FARKA %0 FAİZ TAKSİTİ',
         title: 'Sadece Kalan Farka %0 Faizle Taksit Hesaplayın!',
         subtitle: 'Örn: 890.000 TL kalan farka 12 ay %0 faizle ayda 74.167 TL taksitle sıfır IVECO’ya geçin.',
-        voiceover: 'Sadece kalan farkı kredilendirin, sıfır faizle aylık ne ödeyeceğinizi canlı ekranda görün.',
+        voiceover: "Sadece kalan farka sıfır faizli taksiti canlı görün.",
         audioUrl: '/audio/wa-scenarios/promo_takas_motoru_2.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.26)'
@@ -569,7 +569,7 @@ const VIDEO_SCENARIOS = [
         badge: 'TAKAS MOTORU 3 / 4 • 4 FOTOĞRAFLA HIZLI EKSPERTİZ',
         title: '4 Fotoğraf Seçin, WhatsApp’tan Hızlı Ekspertiz Alın!',
         subtitle: 'Dış, kabin içi, kilometre ve ruhsat fotoğrafıyla bayiye gelmeden net takas fiyatı alın.',
-        voiceover: 'Aracınızın dört fotoğrafını seçin, WhatsApp üzerinden hızlı ön ekspertiz fiyatınızı hemen alın.',
+        voiceover: "Dört fotoğraf yükleyin, on beş dakikada takas fiyatınız gelsin.",
         audioUrl: '/audio/wa-scenarios/promo_takas_motoru_3.mp3',
         accent: '#38bdf8',
         accentBg: 'rgba(56, 189, 248, 0.25)'
@@ -578,7 +578,7 @@ const VIDEO_SCENARIOS = [
         badge: 'TAKAS MOTORU 4 / 4 • KENDİ FARKINIZI CANLI GÖRÜN',
         title: 'Üste Ne Kaldığını 10 Saniyede Canlı Hesaplayın!',
         subtitle: 'Aşağıdaki linke dokunun, istediğiniz IVECO modelinde takas farkınızı hemen görün.',
-        voiceover: 'Kendi aracınızla üste ne kaldığını canlı hesaplamak için aşağıdaki linke dokunun!',
+        voiceover: "Üste ne kaldığını görmek için aşağıdaki linke dokunun!",
         audioUrl: '/audio/wa-scenarios/promo_takas_motoru_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.28)'
@@ -601,7 +601,7 @@ const VIDEO_SCENARIOS = [
         badge: 'VERGİ KALKANI 1 / 4 • NAKİT İNDİRİMİ + %20 KDV SAYACI',
         title: '325 Bin TL Nakit İndirimi + %20 KDV Avantajı!',
         subtitle: 'Daily, Eurocargo ve 12 Teker T-Way’de indirilecek KDV tutarını her kartta canlı görün.',
-        voiceover: 'Yıl sonunda yüksek vergi ödemek yerine, sistemde aracınızın KDV ve nakit indirimini canlı görün.',
+        voiceover: "Yıl sonu vergisi yerine, aracınızın KDV avantajını canlı görün.",
         audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_1.mp3',
         accent: '#10b981',
         accentBg: 'rgba(16, 185, 129, 0.26)'
@@ -610,7 +610,7 @@ const VIDEO_SCENARIOS = [
         badge: 'VERGİ KALKANI 2 / 4 • VERGİ VS SIFIR ARAÇ KIYASLAMASI',
         title: 'Devlete Vergi Yerine Şirketinize Sıfır Varlık Alın!',
         subtitle: '%20 KDV mahsubu ve 1. yıl tam amortisman kalkanıyla aracın net şirket maliyeti düşer.',
-        voiceover: 'Yüzde yirmi KDV mahsubu ve amortisman kalkanıyla aracın net maliyeti ciddi oranda düşer.',
+        voiceover: "KDV mahsubu ve tam amortismanla aracın net maliyeti düşer.",
         audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_2.mp3',
         accent: '#3b82f6',
         accentBg: 'rgba(59, 130, 246, 0.26)'
@@ -619,7 +619,7 @@ const VIDEO_SCENARIOS = [
         badge: 'VERGİ KALKANI 3 / 4 • MALİ MÜŞAVİRE TEK TUŞ RAPOR',
         title: 'Tek Tuşla Mali Müşavirinize KDV Raporu Gönderin!',
         subtitle: 'Matrah, %20 KDV ve aylık taksit özetini tek tıkla WhatsApp’tan muhasebecinize iletin.',
-        voiceover: 'Tüm KDV ve taksit tablosunu tek tuşla WhatsApp üzerinden mali müşavirinize gönderin.',
+        voiceover: "Şasi faturası hemen kesilir, KDV tablosu tek tuşla muhasebecinize gider.",
         audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_3.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.26)'
@@ -628,7 +628,7 @@ const VIDEO_SCENARIOS = [
         badge: 'VERGİ KALKANI 4 / 4 • ŞİRKETİNİZE ÖZEL HESAP',
         title: 'Vergi Avantajınızı Sistemde Hemen Hesaplayın!',
         subtitle: 'Aşağıdaki linke dokunun, tüm seride KDV mahsubunu ve nakit indirimini canlı inceleyin.',
-        voiceover: 'Şirketinize özel vergi kalkanını sistemde hemen görmek için aşağıdaki linke tıklayın!',
+        voiceover: "Vergi kalkanınızı görmek için aşağıdaki linke dokunun!",
         audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.28)'
@@ -2761,7 +2761,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
   const loadStepAudioBuffer = async (audioUrl) => {
     if (!audioUrl) return null;
-    const cacheKey = `${audioUrl}?v=ahmet_en_v6`;
+    const cacheKey = `${audioUrl}?v=ahmet_short_v7`;
     if (audioBufferCacheRef.current[cacheKey]) {
       return audioBufferCacheRef.current[cacheKey];
     }
@@ -2930,7 +2930,9 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   };
 
   // Tek bir sahneyi canlı önizlemede seslendir
+  const previewTokenRef = useRef(0);
   const playSingleStepPreview = async (stepIdx, overrideMode = voiceMode) => {
+    const myToken = ++previewTokenRef.current;
     try {
       const ctx = getAudioContext();
       if (activePreviewSourceRef.current) {
@@ -2944,8 +2946,18 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       scheduleTransitionChime(ctx, ctx.destination, ctx.currentTime + 0.01, stepIdx);
       if (overrideMode !== 'muted' && st.audioUrl) {
         const buf = await loadStepAudioBuffer(st.audioUrl);
+        // Yükleme sırasında başka sahneye geçildiyse bu sesi ÇALMA (üst üste binme kalkanı)
+        if (myToken !== previewTokenRef.current) return;
+        if (activePreviewSourceRef.current) {
+          try { activePreviewSourceRef.current.stop(); } catch (_) {}
+        }
         if (buf) {
-          activePreviewSourceRef.current = scheduleVoiceClip(ctx, ctx.destination, buf, ctx.currentTime + 0.06, overrideMode);
+          const startAt = ctx.currentTime + 0.06;
+          const src = scheduleVoiceClip(ctx, ctx.destination, buf, startAt, overrideMode);
+          if (src) {
+            try { src.stop(startAt + STEP_DURATION_SEC - 0.12); } catch (_) {}
+          }
+          activePreviewSourceRef.current = src;
         }
       }
     } catch (e) {
@@ -3045,7 +3057,11 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           if (buf && voiceMode !== 'muted') {
             const clipStart = baseAudioTime + idx * STEP_DURATION_SEC + 0.08;
             const srcNode = scheduleVoiceClip(audioCtx, masterMix, buf, clipStart, voiceMode);
-            if (srcNode) scheduledNodes.push(srcNode);
+            if (srcNode) {
+              // Sahne bitince sesi kes: bir sonraki sahnenin sesiyle ASLA üst üste binmesin
+              try { srcNode.stop(baseAudioTime + (idx + 1) * STEP_DURATION_SEC - 0.05); } catch (_) {}
+              scheduledNodes.push(srcNode);
+            }
           }
         });
 
