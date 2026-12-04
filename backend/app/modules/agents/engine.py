@@ -150,6 +150,62 @@ def _has_tr_word(haystack: str, words: List[str]) -> bool:
     return False
 
 
+def generate_ai_whatsapp_message(prompt: str, fallback: str) -> str:
+    """
+    GEMINI_API_KEY tanımlıysa Gemini 2.5 Flash ile firmaya özel, şablon kokmayan
+    doğal Türkçe WhatsApp mesajı üretir; anahtar yoksa veya hata olursa fallback döner.
+    """
+    api_key = (getattr(settings, "GEMINI_API_KEY", "") or "").strip()
+    if not api_key:
+        return fallback
+    try:
+        import httpx
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+        resp = httpx.post(
+            url,
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {"temperature": 0.65, "maxOutputTokens": 320},
+            },
+            timeout=8.0,
+        )
+        if resp.status_code == 200:
+            data = resp.json()
+            cands = data.get("candidates") or []
+            if cands:
+                parts = (cands[0].get("content") or {}).get("parts") or []
+                txt = "".join(p.get("text", "") for p in parts).strip()
+                if len(txt) >= 40:
+                    return txt
+    except Exception:
+        pass
+    return fallback
+
+
+def trigger_instant_signal_agents_async(signal_id: Optional[int] = None) -> None:
+    """
+    Müşteri linke tıkladığı veya 4 takas resmi yüklediği SANİYEDE 15 dk beklemeden
+    arka planda Emre -> Kerem -> Hakan zincirini tetikler.
+    """
+    import threading
+
+    def _worker():
+        from app.core.database import SessionLocal
+        db = SessionLocal()
+        try:
+            run_emre(db)
+            run_kerem(db)
+            run_hakan(db)
+            db.commit()
+        except Exception as exc:
+            db.rollback()
+            print(f"[Instant Agent Trigger] Hata: {exc}")
+        finally:
+            db.close()
+
+    threading.Thread(target=_worker, daemon=True).start()
+
+
 def classify_business_profile(company_name: str, sector: Optional[str] = None) -> Dict[str, Any]:
     """
     Tam kelime eşleşmesiyle firmanın gerçek iş profilini, uygun araç gruplarını ve
@@ -411,8 +467,129 @@ def run_kaan(db: Session) -> Dict[str, int]:
                 created += 1
                 found_names.append(f"{cname} ({q_city})")
 
-        # ── YEDEK KAYNAK: Google kapalı/403 ise ücretsiz OpenStreetMap (Overpass) taraması ──
+        # ── YEDEK 1: Google Legacy Places TextSearch (bazı projelerde New 403 iken Legacy açık olur) ──
         source_label = "Google Haritalar"
+        if created == 0 and google_enabled:
+            for offset in range(2):
+                if created >= need:
+                    break
+                q_text, q_city = KAAN_DISCOVERY_QUERIES[(run_count + offset) % len(KAAN_DISCOVERY_QUERIES)]
+                try:
+                    lresp = httpx.get(
+                        "https://maps.googleapis.com/maps/api/place/textsearch/json",
+                        params={"query": q_text, "language": "tr", "key": api_key},
+                        timeout=12.0,
+                    )
+                    lresults = lresp.json().get("results", []) if lresp.status_code == 200 else []
+                except Exception:
+                    lresults = []
+                for pl in lresults[:6]:
+                    if created >= need:
+                        break
+                    pid = pl.get("place_id")
+                    cname = (pl.get("name") or "").strip()
+                    if not pid or len(cname) < 3:
+                        continue
+                    nk = norm_company_strict(cname)
+                    if len(nk) >= 4 and nk in existing_names:
+                        continue
+                    # Telefonu Place Details ile çek
+                    try:
+                        dresp = httpx.get(
+                            "https://maps.googleapis.com/maps/api/place/details/json",
+                            params={"place_id": pid, "fields": "formatted_phone_number,website,url", "language": "tr", "key": api_key},
+                            timeout=10.0,
+                        )
+                        det = dresp.json().get("result", {}) if dresp.status_code == 200 else {}
+                    except Exception:
+                        det = {}
+                    d10 = clean_phone_10(det.get("formatted_phone_number") or "")
+                    if not d10 or d10 in existing_phones:
+                        continue
+                    prof = classify_business_profile(cname)
+                    fmt_p = format_phone_tr(d10)
+                    loc = (pl.get("geometry") or {}).get("location") or {}
+                    phone_type = "📱 GSM" if is_gsm_10(d10) else "☎️ Sabit Hat"
+                    db.add(AgentTask(
+                        agent_key="kaan",
+                        target_agent_key="selin",
+                        company_name=cname,
+                        city=q_city,
+                        phone=fmt_p,
+                        task_type="lead_discovery",
+                        priority="high" if is_gsm_10(d10) else "medium",
+                        status="pending_approval",
+                        title=f"🔍 Yeni Firma Bulundu: {cname}",
+                        summary=f"{phone_type}: {fmt_p} • {q_city} • Önerilen Araç: {prof['vehicle_label']}",
+                        payload_json=json.dumps({
+                            "google_place_id": pid,
+                            "address": pl.get("formatted_address") or "",
+                            "website": det.get("website") or "",
+                            "google_maps_url": det.get("url") or "",
+                            "latitude": loc.get("lat"),
+                            "longitude": loc.get("lng"),
+                            "sector": prof["sector_label"] or q_text,
+                            "vehicle_label": prof["vehicle_label"],
+                            "is_gsm": is_gsm_10(d10),
+                            "search_query": q_text,
+                        }, ensure_ascii=False),
+                    ))
+                    existing_phones.add(d10)
+                    if len(nk) >= 4:
+                        existing_names.add(nk)
+                    created += 1
+                    found_names.append(f"{cname} ({q_city})")
+
+        # ── YEDEK 2: İç Keşif / Yeni Şirket / İhale Havuzları (CRM'de henüz olmayanlar) ──
+        if created == 0:
+            source_label = "İç Keşif & İhale Havuzu"
+            for sql_q, kind_lbl in [
+                ("SELECT company_name, city, phone, sector FROM discovered_companies WHERE matched_customer_id IS NULL AND phone IS NOT NULL ORDER BY id DESC LIMIT 20", "B2B Keşif"),
+                ("SELECT company_name, city, phone, sector FROM new_company_registrations WHERE matched_customer_id IS NULL AND phone IS NOT NULL ORDER BY id DESC LIMIT 20", "Yeni Kurulan Şirket"),
+            ]:
+                if created >= need:
+                    break
+                try:
+                    with db.begin_nested():
+                        irows = db.execute(text(sql_q)).fetchall()
+                except Exception:
+                    irows = []
+                for ir in irows:
+                    if created >= need:
+                        break
+                    cname, ccity, cphone, csec = ir[0], ir[1] or "Samsun", ir[2], ir[3]
+                    d10 = clean_phone_10(cphone)
+                    nk = norm_company_strict(cname)
+                    if not d10 or d10 in existing_phones or (len(nk) >= 4 and nk in existing_names):
+                        continue
+                    prof = classify_business_profile(cname, csec)
+                    fmt_p = format_phone_tr(d10)
+                    phone_type = "📱 GSM" if is_gsm_10(d10) else "☎️ Sabit Hat"
+                    db.add(AgentTask(
+                        agent_key="kaan",
+                        target_agent_key="selin",
+                        company_name=cname,
+                        city=norm_city_tr(ccity),
+                        phone=fmt_p,
+                        task_type="lead_discovery",
+                        priority="high" if is_gsm_10(d10) else "medium",
+                        status="pending_approval",
+                        title=f"🔍 Yeni Firma Bulundu: {cname}",
+                        summary=f"{phone_type}: {fmt_p} • {norm_city_tr(ccity)} • Kaynak: {kind_lbl} • Araç: {prof['vehicle_label']}",
+                        payload_json=json.dumps({
+                            "sector": prof["sector_label"] or csec,
+                            "vehicle_label": prof["vehicle_label"],
+                            "is_gsm": is_gsm_10(d10),
+                            "search_query": kind_lbl,
+                        }, ensure_ascii=False),
+                    ))
+                    existing_phones.add(d10)
+                    if len(nk) >= 4:
+                        existing_names.add(nk)
+                    created += 1
+                    found_names.append(f"{cname} ({norm_city_tr(ccity)})")
+
+        # ── YEDEK 3: Google kapalı/403 ise ücretsiz OpenStreetMap (Overpass) taraması ──
         if created == 0:
             source_label = "OpenStreetMap"
             city_idx = run_count % len(OSM_CITY_CENTERS)
@@ -595,7 +772,7 @@ def run_deniz(db: Session, batch_limit: int = 8) -> Dict[str, int]:
         vip_link = f"{PUBLIC_PORTAL_BASE}?{urlencode(params)}"
 
         greeting = f"Sayın *{contact_name}* ({c.company_name})" if contact_name else f"Sayın *{c.company_name}* Yetkilisi"
-        wa_message = (
+        fallback_msg = (
             f"{greeting},\n\n"
             f"Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n"
             f"Firmanızın *{prof['job_desc']}* operasyonuna uygun *{prof['vehicle_label']}* 2026 güncel fiyat listesi, "
@@ -603,6 +780,13 @@ def run_deniz(db: Session, batch_limit: int = 8) -> Dict[str, int]:
             f"👉 {vip_link}\n\n"
             f"İhtiyacınıza özel proforma çalışması veya yerinizde görüşme için doğrudan bu mesajdan dönüş yapabilirsiniz.\n\n"
             f"İyi çalışmalar dilerim.\n*Satış Sorumlusu Can Murat — 0544 622 59 31*"
+        )
+        wa_message = generate_ai_whatsapp_message(
+            f"IVECO ERC Samsun Satış Sorumlusu Can Murat (0544 622 59 31) adına '{c.company_name}' ({c.city}) firmasına "
+            f"({contact_name or 'Yetkili'}) kısa, samimi ama kurumsal, baskısız ve merak uyandıran Türkçe WhatsApp mesajı yaz. "
+            f"İş alanı: {prof['job_desc']}. Uygun araç: {prof['vehicle_label']}. Kampanya: {prof['campaign']}. "
+            f"Mesajın içinde mutlaka şu link aynen yer alsın: {vip_link}. En fazla 5 kısa satır olsun, gereksiz süsleme yapma.",
+            fallback_msg,
         )
 
         t = AgentTask(
@@ -693,13 +877,19 @@ def run_emre(db: Session) -> Dict[str, int]:
             "💳 Kredi / Takas Hesaplaması Yaptı" if has_calc else f"🔥 Sayfada {dur or 0} sn İnceleme"
         )
 
-        wa_reply = (
+        fallback_reply = (
             f"Merhaba *{clean_cname}*,\n\n"
             f"Az önce 2026 IVECO fiyat & finansman ekranımızda *{model or 'ticari araçlarımızı'}* incelediğinizi gördüm. "
             f"{'Gönderdiğiniz takas bilgilerini inceledim; ' if has_tradein_photos else ''}"
             f"size özel net dip fiyat, takas düşümü ve 1M TL %0 faiz / KDV avantaj tablosunu hemen paylaşabilirim. "
             f"Uygun olduğunuzda 2 dakika görüşelim mi?\n\n"
             f"*Satış Sorumlusu Can Murat — 0544 622 59 31*"
+        )
+        wa_reply = generate_ai_whatsapp_message(
+            f"IVECO ERC Samsun Satış Sorumlusu Can Murat (0544 622 59 31) adına az önce portalımızda "
+            f"'{model or 'IVECO 2026'}' modelini inceleyen '{clean_cname}' firmasına ({reason}) kısa, doğal, "
+            f"insan gibi bir Türkçe WhatsApp dönüş mesajı yaz. En fazla 4 kısa satır, baskısız ve yardımsever olsun.",
+            fallback_reply,
         )
 
         t = AgentTask(

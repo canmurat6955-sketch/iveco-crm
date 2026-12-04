@@ -43,6 +43,9 @@ class Settings(BaseSettings):
     # Google Maps Platform
     GOOGLE_MAPS_API_KEY: str = ""
 
+    # Gemini AI (Agent kişiye özel mesaj üretimi için opsiyonel)
+    GEMINI_API_KEY: str = ""
+
 
     model_config = {
         "env_file": ".env",

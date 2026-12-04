@@ -1206,6 +1206,12 @@ class DiscoveryService:
                     recent_sig.duration_seconds = max(recent_sig.duration_seconds or 0, data.duration_seconds or 0)
                     recent_sig.scroll_depth = max(recent_sig.scroll_depth or 0, data.scroll_depth or 0)
                     self.db.commit()
+                    if not is_new_generic_open and (data.notes and ("TRADEIN_PHOTOS_JSON" in data.notes or "takas" in data.notes.lower() or "kredi" in data.notes.lower())):
+                        try:
+                            from app.modules.agents.engine import trigger_instant_signal_agents_async
+                            trigger_instant_signal_agents_async(recent_sig.id)
+                        except Exception:
+                            pass
                     return {
                         "id": recent_sig.id,
                         "message": "İnceleme süresi güncellendi",
@@ -1269,6 +1275,12 @@ class DiscoveryService:
                     if data.intent_score and data.intent_score > (recent_sig.intent_score or 0):
                         recent_sig.intent_score = data.intent_score
                     self.db.commit()
+                    if not is_new_generic_open and (data.notes and ("TRADEIN_PHOTOS_JSON" in data.notes or "takas" in data.notes.lower() or "kredi" in data.notes.lower())):
+                        try:
+                            from app.modules.agents.engine import trigger_instant_signal_agents_async
+                            trigger_instant_signal_agents_async(recent_sig.id)
+                        except Exception:
+                            pass
                     return {
                         "id": recent_sig.id,
                         "message": "Mevcut ziyaret oturumu güncellendi",
@@ -1301,6 +1313,14 @@ class DiscoveryService:
         self.db.add(signal)
         self.db.commit()
         self.db.refresh(signal)
+
+        # Sıcak sinyal (telefonlu, takaslı veya yüksek skorlu) gelince 15 dk beklemeden Emre+Kerem+Hakan'ı ANINDA tetikle
+        if signal.phone or (signal.intent_score or 0) >= 85 or (signal.notes and "TRADEIN_PHOTOS_JSON" in signal.notes):
+            try:
+                from app.modules.agents.engine import trigger_instant_signal_agents_async
+                trigger_instant_signal_agents_async(signal.id)
+            except Exception:
+                pass
 
         # Eğer müşteri ID veya telefon numarası iletildiyse
         # CRM müşterisiyle eşleştir veya otomatik olarak Lead (Aday Müşteri) olarak kaydet
