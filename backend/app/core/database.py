@@ -160,11 +160,31 @@ def create_all_tables():
     if not is_sqlite:
         with engine.begin() as conn:
             conn.execute(text(PG_TR_NORM_SQL))
-    # customers tablosuna eksik sütunları güvenle ekle
+    # customers ve agent tablolarına eksik sütunları güvenle ekle (geriye uyumlu)
     for alter_sql in (
         "ALTER TABLE customers ADD COLUMN landline_phone VARCHAR(50)",
         "ALTER TABLE customers ADD COLUMN vip_link_sent_at TIMESTAMP",
         "ALTER TABLE customers ADD COLUMN vip_link_status VARCHAR(30)",
+        "ALTER TABLE agent_tasks ADD COLUMN parent_task_id INTEGER",
+        "ALTER TABLE agent_tasks ADD COLUMN idempotency_key VARCHAR(160)",
+        "ALTER TABLE agent_tasks ADD COLUMN input_data_json TEXT",
+        "ALTER TABLE agent_tasks ADD COLUMN output_data_json TEXT",
+        "ALTER TABLE agent_tasks ADD COLUMN evidence_json TEXT",
+        "ALTER TABLE agent_tasks ADD COLUMN tool_calls_json TEXT",
+        "ALTER TABLE agent_tasks ADD COLUMN started_at TIMESTAMP",
+        "ALTER TABLE agent_tasks ADD COLUMN retry_count INTEGER DEFAULT 0",
+        "ALTER TABLE agent_tasks ADD COLUMN error_message TEXT",
+        "ALTER TABLE agent_tasks ADD COLUMN approval_required BOOLEAN DEFAULT FALSE",
+        "ALTER TABLE agent_tasks ADD COLUMN risk_level VARCHAR(20) DEFAULT 'low'",
+        "ALTER TABLE agent_tasks ADD COLUMN model_id VARCHAR(80)",
+        "ALTER TABLE agent_tasks ADD COLUMN input_tokens INTEGER DEFAULT 0",
+        "ALTER TABLE agent_tasks ADD COLUMN output_tokens INTEGER DEFAULT 0",
+        "ALTER TABLE agent_tasks ADD COLUMN cost_usd FLOAT DEFAULT 0.0",
+        "ALTER TABLE agent_tasks ADD COLUMN duration_ms INTEGER DEFAULT 0",
+        "ALTER TABLE agent_messages ADD COLUMN expected_output TEXT",
+        "ALTER TABLE agent_messages ADD COLUMN input_reference VARCHAR(255)",
+        "ALTER TABLE agent_messages ADD COLUMN priority VARCHAR(20) DEFAULT 'medium'",
+        "ALTER TABLE agent_messages ADD COLUMN handoff_status VARCHAR(30) DEFAULT 'delivered'",
     ):
         try:
             with engine.begin() as conn:

@@ -18,19 +18,26 @@ from app.core.security import get_password_hash
 
 
 async def _autonomous_agents_loop():
-    """8 Agentlık AI Satış Ekibini arka planda her 15 dakikada bir otomatik çalıştırır."""
-    from app.modules.agents.engine import AUTONOMOUS_STATE, run_agent_cycle
-    await asyncio.sleep(25)  # İlk açılışta sunucu otursun
+    """Akıllı ajan zamanlayıcısı: veri değişimi + ajan bazlı takvim + günlük maliyet limiti kontrolü."""
+    from app.modules.agents.engine import AUTONOMOUS_STATE
+    from app.modules.agents.orchestrator import run_smart_scheduler_tick
+    await asyncio.sleep(30)  # İlk açılışta sunucu otursun
     while True:
         try:
             if AUTONOMOUS_STATE.get("enabled") and not AUTONOMOUS_STATE.get("is_running"):
+                AUTONOMOUS_STATE["is_running"] = True
                 db = SessionLocal()
                 try:
-                    run_agent_cycle(db, trigger_type="scheduled", agent_scope="all")
+                    res = run_smart_scheduler_tick(db, force_scope=None)
+                    AUTONOMOUS_STATE["last_run_at"] = datetime.utcnow().isoformat() if "datetime" in globals() else None
+                    if res.get("ran_agents"):
+                        print(f"[Smart Agent Scheduler] Çalışan: {[r['agent'] for r in res['ran_agents']]}")
                 finally:
                     db.close()
+                    AUTONOMOUS_STATE["is_running"] = False
         except Exception as exc:
-            print(f"[AI Agents Loop] Hata: {exc}")
+            AUTONOMOUS_STATE["is_running"] = False
+            print(f"[Smart Agent Scheduler] Hata: {exc}")
         interval_sec = max(5, int(AUTONOMOUS_STATE.get("interval_minutes", 15))) * 60
         await asyncio.sleep(interval_sec)
 

@@ -1,596 +1,948 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { agentsApi } from '../../api/client';
-import { launchNativeWhatsApp } from '../../utils/whatsapp';
-import toast from 'react-hot-toast';
-import {
-  FiPlay, FiPause, FiRefreshCw, FiCheckCircle, FiXCircle,
-  FiSend, FiExternalLink, FiMessageSquare, FiInbox, FiShield, FiFileText
-} from 'react-icons/fi';
 
-const PRIORITY_STYLE = {
-  critical: { label: '🔥 KRİTİK', bg: 'rgba(239, 68, 68, 0.2)', color: '#fca5a5', border: 'rgba(239, 68, 68, 0.45)' },
-  high: { label: '⚡ YÜKSEK', bg: 'rgba(245, 158, 11, 0.2)', color: '#fcd34d', border: 'rgba(245, 158, 11, 0.45)' },
-  medium: { label: '🟢 NORMAL', bg: 'rgba(56, 189, 248, 0.16)', color: '#7dd3fc', border: 'rgba(56, 189, 248, 0.35)' },
-  low: { label: '⚪ DÜŞÜK', bg: 'rgba(148, 163, 184, 0.16)', color: '#cbd5e1', border: 'rgba(148, 163, 184, 0.3)' },
+const STATE_META = {
+  IDLE: { label: 'HAZIR', bg: 'rgba(148,163,184,0.14)', border: 'rgba(148,163,184,0.35)', color: '#cbd5e1' },
+  QUEUED: { label: 'SIRADA', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.4)', color: '#7dd3fc' },
+  RUNNING: { label: 'ÇALIŞIYOR', bg: 'rgba(245,158,11,0.18)', border: 'rgba(245,158,11,0.5)', color: '#fde68a' },
+  WAITING_APPROVAL: { label: 'ONAY BEKLİYOR', bg: 'rgba(168,85,247,0.18)', border: 'rgba(168,85,247,0.5)', color: '#e9d5ff' },
+  COMPLETED: { label: 'TAMAMLANDI', bg: 'rgba(34,197,94,0.16)', border: 'rgba(34,197,94,0.45)', color: '#86efac' },
+  FAILED: { label: 'HATA', bg: 'rgba(239,68,68,0.18)', border: 'rgba(239,68,68,0.55)', color: '#fca5a5' },
 };
 
-const MSG_TYPE_BADGE = {
-  handoff: { label: 'Görev Paslaşması', bg: 'rgba(56, 189, 248, 0.16)', color: '#7dd3fc' },
-  alert: { label: '🔥 Sıcak Alarm', bg: 'rgba(245, 158, 11, 0.2)', color: '#fcd34d' },
-  audit_pass: { label: '✅ Müdür Onayı', bg: 'rgba(34, 197, 94, 0.18)', color: '#4ade80' },
-  audit_block: { label: '⛔ Çift Gönderim Engeli', bg: 'rgba(239, 68, 68, 0.2)', color: '#fca5a5' },
-  report: { label: '👔 Yönetici Özeti', bg: 'rgba(234, 179, 8, 0.2)', color: '#fde047' },
+const RISK_META = {
+  high: { label: 'YÜKSEK RİSK', color: '#f87171', bg: 'rgba(239,68,68,0.16)' },
+  medium: { label: 'ORTA RİSK', color: '#fbbf24', bg: 'rgba(245,158,11,0.16)' },
+  low: { label: 'DÜŞÜK RİSK', color: '#4ade80', bg: 'rgba(34,197,94,0.14)' },
 };
 
 function fmtTime(iso) {
   if (!iso) return '—';
   try {
-    const d = new Date(iso.endsWith('Z') ? iso : iso + 'Z');
-    return d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    return new Date(iso).toLocaleString('tr-TR', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
   } catch {
     return iso;
   }
 }
 
+function buildWaLink(phone, text) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  if (digits.length < 10) return null;
+  const tr = digits.startsWith('90') ? digits : digits.startsWith('0') ? `9${digits}` : `90${digits}`;
+  return `https://wa.me/${tr}?text=${encodeURIComponent(text || '')}`;
+}
+
 export default function AgentHub() {
-  const navigate = useNavigate();
   const [overview, setOverview] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [messages, setMessages] = useState([]);
+  const [schedules, setSchedules] = useState([]);
+  const [scenarios, setScenarios] = useState([]);
+
+  const [activeTab, setActiveTab] = useState('inbox'); // inbox | chain | test_center | scheduler
+  const [selectedAgent, setSelectedAgent] = useState('all');
+  const [taskStatusFilter, setTaskStatusFilter] = useState('WAITING_FOR_APPROVAL');
   const [loading, setLoading] = useState(true);
   const [runningScope, setRunningScope] = useState(null);
+  const [toast, setToast] = useState(null);
 
-  const [activeTab, setActiveTab] = useState('inbox'); // inbox | chat
-  const [selectedAgent, setSelectedAgent] = useState('all');
-  const [taskStatus, setTaskStatus] = useState('pending_approval');
-  const [busyTaskId, setBusyTaskId] = useState(null);
+  // Düzenle & Onayla state
+  const [editingTaskId, setEditingTaskId] = useState(null);
+  const [editMessage, setEditMessage] = useState('');
+  const [editSummary, setEditSummary] = useState('');
+
+  // Görev Zinciri state
+  const [chainGoal, setChainGoal] = useState(
+    "Amasya'da yeni nakliye firmaları bul, mevcut CRM ile karşılaştır, temiz kayıtları çıkar, satış potansiyellerini değerlendir ve uygun olanlar için VIP bağlantı taslakları hazırla."
+  );
+  const [chainCity, setChainCity] = useState('Amasya');
+  const [chainSector, setChainSector] = useState('nakliye');
+  const [chainDryRun, setChainDryRun] = useState(false);
+  const [chainRunning, setChainRunning] = useState(false);
+  const [chainResult, setChainResult] = useState(null);
+
+  // Agent Test Merkezi (DRY RUN) state
+  const [testRunning, setTestRunning] = useState(false);
+  const [testAgentScope, setTestAgentScope] = useState('all');
+  const [testResult, setTestResult] = useState(null);
+
+  const showToast = (msg, type = 'info') => {
+    setToast({ msg, type });
+    setTimeout(() => setToast(null), 4200);
+  };
 
   const loadAll = useCallback(async () => {
-    setLoading(true);
     try {
-      const [ovRes, tRes, mRes] = await Promise.all([
+      const [ovRes, tRes, mRes, scRes, tsRes] = await Promise.all([
         agentsApi.getOverview(),
         agentsApi.getTasks({
-          status: taskStatus,
-          agent_key: selectedAgent === 'all' ? undefined : selectedAgent,
-          limit: 80,
+          status: taskStatusFilter,
+          agent_key: selectedAgent !== 'all' ? selectedAgent : undefined,
+          limit: 60,
         }),
         agentsApi.getMessages({
-          agent_key: selectedAgent === 'all' ? undefined : selectedAgent,
-          limit: 80,
+          agent_key: selectedAgent !== 'all' ? selectedAgent : undefined,
+          limit: 60,
         }),
+        agentsApi.getSchedules(),
+        agentsApi.getTestScenarios(),
       ]);
       setOverview(ovRes.data);
       setTasks(tRes.data?.items || []);
       setMessages(mRes.data?.items || []);
-    } catch {
-      toast.error('AI Satış Ekibi verileri yüklenemedi');
+      setSchedules(scRes.data?.items || []);
+      setScenarios(tsRes.data?.items || []);
+    } catch (err) {
+      console.error('AgentHub load error:', err);
+      showToast('Ajan verileri yüklenirken hata oluştu.', 'error');
     } finally {
       setLoading(false);
     }
-  }, [taskStatus, selectedAgent]);
+  }, [selectedAgent, taskStatusFilter]);
 
   useEffect(() => {
     loadAll();
   }, [loadAll]);
 
-  // 45 saniyede bir canlı yenile
-  useEffect(() => {
-    const id = setInterval(() => {
-      loadAll();
-    }, 45000);
-    return () => clearInterval(id);
-  }, [loadAll]);
-
-  const handleRunCycle = async (agentKey = 'all') => {
-    setRunningScope(agentKey);
+  const handleRunAgent = async (scope) => {
+    setRunningScope(scope);
     try {
-      const res = await agentsApi.runCycle(agentKey);
-      toast.success(`🤖 ${res.data?.summary || 'Agent turu tamamlandı!'}`);
+      const res = await agentsApi.runCycle(scope);
+      const ran = res.data?.ran_agents || [];
+      showToast(`${ran.length} ajan gerçek tool'larla çalıştı.`, 'success');
       await loadAll();
-    } catch {
-      toast.error('Agent çalıştırılırken hata oluştu');
+    } catch (err) {
+      showToast('Ajan çalıştırma hatası: ' + (err?.response?.data?.detail || err.message), 'error');
     } finally {
       setRunningScope(null);
     }
   };
 
   const handleToggleAutonomous = async () => {
-    const cur = overview?.autonomous?.enabled;
     try {
-      const res = await agentsApi.toggleAutonomous(!cur);
-      const next = res.data?.autonomous?.enabled;
-      toast.success(next ? '🟢 7/24 Otonom Mod Aktif Edildi' : '⏸️ Otonom Mod Duraklatıldı');
-      loadAll();
+      const cur = !!overview?.autonomous?.enabled;
+      await agentsApi.toggleAutonomous(!cur);
+      showToast(!cur ? 'Akıllı otonom zamanlayıcı açıldı.' : 'Otonom zamanlayıcı durduruldu.', 'success');
+      await loadAll();
     } catch {
-      toast.error('Mod değiştirilemedi');
+      showToast('Otonom mod değiştirilemedi.', 'error');
     }
   };
 
-  const handleApproveAndSend = async (task) => {
-    setBusyTaskId(task.id);
+  const handleApprove = async (task) => {
     try {
-      const waMsg = task.payload?.wa_message;
-      if (task.phone && waMsg) {
-        launchNativeWhatsApp(task.phone, waMsg);
-      }
-      const res = await agentsApi.approveTask(task.id);
-      if (task.task_type === 'lead_discovery') {
-        toast.success(`✅ "${task.company_name}" yeni müşteri olarak CRM'e eklendi!`);
-      } else {
-        toast.success(`✅ ${task.company_name || task.title} onaylandı${waMsg ? ' ve WhatsApp açıldı' : ''}!`);
-      }
-      setTasks((prev) => prev.filter((x) => x.id !== task.id));
-      loadAll();
+      await agentsApi.approveTask(task.id);
+      showToast(`✅ #${task.id} onaylandı ve işleme alındı.`, 'success');
+      await loadAll();
     } catch {
-      toast.error('Onay işlemi başarısız');
-    } finally {
-      setBusyTaskId(null);
+      showToast('Onay işlemi başarısız.', 'error');
     }
   };
 
   const handleReject = async (task) => {
-    setBusyTaskId(task.id);
     try {
       await agentsApi.rejectTask(task.id);
-      toast.success('Görev reddedildi');
-      setTasks((prev) => prev.filter((x) => x.id !== task.id));
-      loadAll();
+      showToast(`❌ #${task.id} reddedildi.`, 'info');
+      await loadAll();
     } catch {
-      toast.error('Reddetme başarısız');
-    } finally {
-      setBusyTaskId(null);
+      showToast('Red işlemi başarısız.', 'error');
     }
   };
 
-  const autonomous = overview?.autonomous || {};
+  const startEdit = (task) => {
+    setEditingTaskId(task.id);
+    setEditSummary(task.summary || '');
+    const wa = task.payload?.whatsapp_message || task.payload?.vip_drafts?.[0]?.whatsapp_message || '';
+    setEditMessage(wa);
+  };
+
+  const handleSaveEditApprove = async (task) => {
+    try {
+      await agentsApi.editApproveTask(task.id, {
+        summary: editSummary,
+        whatsapp_message: editMessage,
+      });
+      setEditingTaskId(null);
+      showToast(`✏️ #${task.id} düzenlenerek onaylandı.`, 'success');
+      await loadAll();
+    } catch {
+      showToast('Düzenleme/onay hatası.', 'error');
+    }
+  };
+
+  const handleRunChain = async () => {
+    setChainRunning(true);
+    setChainResult(null);
+    try {
+      const res = await agentsApi.runChain({
+        user_goal: chainGoal,
+        city: chainCity,
+        sector: chainSector,
+        dry_run: chainDryRun,
+      });
+      setChainResult(res.data);
+      showToast(
+        res.data?.ok
+          ? `✅ Zincir tamamlandı (${res.data.total_tool_calls} tool, ${res.data.total_handoffs} devir).`
+          : '⚠️ Zincir kısmi uyarıyla tamamlandı.',
+        res.data?.ok ? 'success' : 'error'
+      );
+      if (!chainDryRun) await loadAll();
+    } catch (err) {
+      showToast('Zincir çalıştırma hatası: ' + (err?.response?.data?.detail || err.message), 'error');
+    } finally {
+      setChainRunning(false);
+    }
+  };
+
+  const handleRunTestCenter = async (scope = testAgentScope) => {
+    setTestRunning(true);
+    try {
+      const res = await agentsApi.runTestCenter(scope);
+      setTestResult(res.data);
+      showToast(
+        `🧪 DRY-RUN tamamlandı: ${res.data.passed}/${res.data.total_tests} geçti (%${res.data.pass_rate_pct}).`,
+        res.data.ok ? 'success' : 'error'
+      );
+    } catch (err) {
+      showToast('Test merkezi hatası: ' + (err?.response?.data?.detail || err.message), 'error');
+    } finally {
+      setTestRunning(false);
+    }
+  };
+
+  const handleUpdateSchedule = async (agentKey, patch) => {
+    try {
+      await agentsApi.updateSchedule(agentKey, patch);
+      showToast(`${agentKey} zamanlama güncellendi.`, 'success');
+      await loadAll();
+    } catch {
+      showToast('Zamanlama güncellenemedi.', 'error');
+    }
+  };
+
   const stats = overview?.stats || {};
+  const auto = overview?.autonomous || {};
   const agents = overview?.agents || [];
 
   return (
-    <div style={{ padding: '16px', maxWidth: '1420px', margin: '0 auto', color: '#f8fafc' }}>
-      {/* Üst Kontrol Paneli */}
-      <div style={{
-        display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
-        gap: '12px', marginBottom: '16px', padding: '16px 20px', borderRadius: '14px',
-        background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(16, 185, 129, 0.16) 100%)',
-        border: '1px solid rgba(52, 211, 153, 0.35)',
-      }}>
+    <div style={{ padding: '16px', maxWidth: 1440, margin: '0 auto', color: '#f1f5f9' }}>
+      {toast && (
+        <div
+          style={{
+            position: 'fixed',
+            top: 16,
+            right: 16,
+            zIndex: 9999,
+            padding: '10px 16px',
+            borderRadius: 10,
+            fontSize: 13,
+            fontWeight: 600,
+            background: toast.type === 'error' ? '#7f1d1d' : toast.type === 'success' ? '#14532d' : '#1e293b',
+            border: '1px solid rgba(255,255,255,0.2)',
+            color: '#fff',
+            boxShadow: '0 8px 24px rgba(0,0,0,0.45)',
+          }}
+        >
+          {toast.msg}
+        </div>
+      )}
+
+      {/* Üst Başlık + Model & Otonom Kontrol */}
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          gap: 12,
+          marginBottom: 16,
+          padding: '14px 16px',
+          borderRadius: 14,
+          background: 'linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.9))',
+          border: '1px solid rgba(56,189,248,0.25)',
+        }}
+      >
         <div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 900, color: '#f8fafc' }}>
-              🤖 AI Satış Ekibi — 8 Otonom Agent
-            </h1>
-            <span style={{
-              padding: '3px 10px', borderRadius: '99px', fontSize: '0.72rem', fontWeight: 800,
-              background: autonomous.enabled ? 'rgba(34, 197, 94, 0.2)' : 'rgba(245, 158, 11, 0.2)',
-              color: autonomous.enabled ? '#4ade80' : '#fcd34d',
-              border: `1px solid ${autonomous.enabled ? 'rgba(34,197,94,0.45)' : 'rgba(245,158,11,0.45)'}`,
-            }}>
-              {autonomous.enabled ? `🟢 Otonom Çalışıyor (Her ${autonomous.interval_minutes || 15} Dk)` : '⏸️ Duraklatıldı'}
+          <h1 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>
+            🤖 IVECO ERC Otonom AI Satış Ekibi (Merkezi Orchestrator)
+          </h1>
+          <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            <span>
+              Model: <strong style={{ color: '#38bdf8' }}>{auto.model_id || 'gemini-2.5-flash'}</strong>
             </span>
+            <span>
+              Gemini API:{' '}
+              <strong style={{ color: auto.gemini_api_configured ? '#4ade80' : '#fbbf24' }}>
+                {auto.gemini_api_configured ? 'Aktif (Function Calling)' : 'Anahtar Eksik (Tool-Backed Deterministik Mod)'}
+              </strong>
+            </span>
+            <span>Son Çalışma: {fmtTime(auto.last_run_at)}</span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: '0.82rem', color: '#94a3b8' }}>
-            Data keşfinden VIP linke, Niyet Radarı&apos;ndan proforma &amp; takas hesabına kadar 8 agent arka planda birbirine iş paslar; son onay sende!
-            {autonomous.last_run_at && (
-              <span style={{ color: '#cbd5e1', marginLeft: '8px' }}>
-                • Son Tur: <strong>{fmtTime(autonomous.last_run_at)}</strong>
-              </span>
-            )}
-          </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           <button
-            type="button"
-            disabled={Boolean(runningScope)}
-            onClick={() => handleRunCycle('all')}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '7px',
-              padding: '10px 16px', borderRadius: '10px', border: 'none', cursor: 'pointer',
-              background: '#22c55e', color: '#052e16', fontWeight: 900, fontSize: '0.82rem',
-            }}
-          >
-            <FiPlay size={14} /> {runningScope === 'all' ? '8 Agent Çalışıyor...' : '🚀 8 Agentı Şimdi Çalıştır'}
-          </button>
-
-          <button
-            type="button"
             onClick={handleToggleAutonomous}
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: '6px',
-              padding: '10px 13px', borderRadius: '10px', cursor: 'pointer',
-              background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.16)',
-              color: '#e2e8f0', fontWeight: 700, fontSize: '0.8rem',
+              padding: '8px 14px',
+              borderRadius: 8,
+              border: '1px solid rgba(255,255,255,0.18)',
+              background: auto.enabled ? 'rgba(34,197,94,0.18)' : 'rgba(148,163,184,0.15)',
+              color: auto.enabled ? '#86efac' : '#cbd5e1',
+              fontWeight: 700,
+              fontSize: 12,
+              cursor: 'pointer',
             }}
           >
-            {autonomous.enabled ? <><FiPause size={13} /> Duraklat</> : <><FiPlay size={13} /> Otonomu Aç</>}
+            {auto.enabled ? '🟢 Akıllı Zamanlayıcı: AÇIK' : '⚪ Akıllı Zamanlayıcı: KAPALI'}
           </button>
-
           <button
-            type="button"
-            onClick={loadAll}
+            onClick={() => handleRunAgent('all')}
+            disabled={!!runningScope}
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: '5px',
-              padding: '10px 12px', borderRadius: '10px', cursor: 'pointer',
-              background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)',
-              color: '#cbd5e1', fontSize: '0.8rem',
+              padding: '8px 14px',
+              borderRadius: 8,
+              border: 'none',
+              background: 'linear-gradient(135deg, #2563eb, #0284c7)',
+              color: '#fff',
+              fontWeight: 700,
+              fontSize: 12,
+              cursor: runningScope ? 'wait' : 'pointer',
             }}
           >
-            <FiRefreshCw size={14} />
+            {runningScope === 'all' ? '⏳ Ekip Çalışıyor...' : '⚡ Tüm Ajanları Çalıştır'}
           </button>
         </div>
       </div>
 
-      {/* 8 Agent Kartı */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-        gap: '10px',
-        marginBottom: '16px',
-      }}>
+      {/* KPI Şeridi */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))',
+          gap: 10,
+          marginBottom: 16,
+        }}
+      >
+        {[
+          { label: 'Bugün Tamamlanan', value: stats.completed_today ?? 0, color: '#4ade80' },
+          { label: 'Onay Bekleyen', value: stats.pending_approval ?? 0, color: '#c084fc' },
+          { label: 'Hatalı Görev', value: stats.failed_count ?? 0, color: '#f87171' },
+          { label: 'Keşif Görevi', value: stats.new_discoveries ?? 0, color: '#38bdf8' },
+          { label: 'Dedup Kontrol', value: stats.dedup_proposals ?? 0, color: '#a78bfa' },
+          { label: 'VIP Taslağı', value: stats.vip_drafts ?? 0, color: '#22c55e' },
+          { label: 'Fırsat / Proforma', value: `${stats.opportunities_found ?? 0} / ${stats.proforma_drafts ?? 0}`, color: '#fbbf24' },
+          {
+            label: 'Bugün AI Maliyet',
+            value: `$${Number(stats.today_cost_usd || 0).toFixed(4)} / $${Number(stats.cost_limit_usd || 2).toFixed(1)}`,
+            color: '#67e8f9',
+          },
+          { label: 'Ort. Süre', value: `${stats.avg_duration_ms ?? 0} ms`, color: '#cbd5e1' },
+        ].map((k, idx) => (
+          <div
+            key={idx}
+            style={{
+              padding: '10px 12px',
+              borderRadius: 10,
+              background: 'rgba(15,23,42,0.85)',
+              border: '1px solid rgba(148,163,184,0.18)',
+            }}
+          >
+            <div style={{ fontSize: 11, color: '#94a3b8' }}>{k.label}</div>
+            <div style={{ fontSize: 16, fontWeight: 800, color: k.color, marginTop: 2 }}>{k.value}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* 8 Ajan Kartları */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(265px, 1fr))',
+          gap: 12,
+          marginBottom: 18,
+        }}
+      >
         {agents.map((a) => {
-          const isSelected = selectedAgent === a.key;
+          const st = STATE_META[a.live_state] || STATE_META.IDLE;
+          const isSel = selectedAgent === a.key;
           return (
             <div
               key={a.key}
-              onClick={() => setSelectedAgent(isSelected ? 'all' : a.key)}
+              onClick={() => setSelectedAgent(isSel ? 'all' : a.key)}
               style={{
-                padding: '12px 14px', borderRadius: '12px', cursor: 'pointer',
-                background: isSelected ? 'rgba(56, 189, 248, 0.16)' : 'rgba(15, 23, 42, 0.88)',
-                border: `1px solid ${isSelected ? a.color : 'rgba(148,163,184,0.18)'}`,
+                padding: 12,
+                borderRadius: 12,
+                cursor: 'pointer',
+                background: isSel ? 'rgba(30,58,138,0.35)' : 'rgba(15,23,42,0.85)',
+                border: `1px solid ${isSel ? a.color : 'rgba(148,163,184,0.2)'}`,
                 transition: 'all 0.15s',
               }}
             >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }}>
-                <div>
-                  <div style={{ fontWeight: 900, fontSize: '0.95rem', color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span>{a.emoji}</span> {a.name}
-                    {a.pending_count > 0 && (
-                      <span style={{
-                        padding: '1px 7px', borderRadius: '99px', fontSize: '0.7rem', fontWeight: 800,
-                        background: a.color, color: '#020617',
-                      }}>
-                        {a.pending_count}
-                      </span>
-                    )}
-                  </div>
-                  <div style={{ fontSize: '0.73rem', color: a.color, fontWeight: 700, marginTop: '2px' }}>
-                    {a.role}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={{ fontSize: 20 }}>{a.emoji}</span>
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: 14 }}>{a.name}</div>
+                    <div style={{ fontSize: 11, color: '#94a3b8' }}>{a.role}</div>
                   </div>
                 </div>
-                <button
-                  type="button"
-                  disabled={Boolean(runningScope)}
-                  onClick={(e) => { e.stopPropagation(); handleRunCycle(a.key); }}
-                  title={`${a.name} agentını tek başına çalıştır`}
+                <span
                   style={{
-                    padding: '4px 8px', borderRadius: '7px', border: '1px solid rgba(255,255,255,0.14)',
-                    background: 'rgba(255,255,255,0.06)', color: '#e2e8f0', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer',
+                    fontSize: 10,
+                    fontWeight: 800,
+                    padding: '3px 7px',
+                    borderRadius: 99,
+                    background: st.bg,
+                    border: `1px solid ${st.border}`,
+                    color: st.color,
                   }}
                 >
-                  {runningScope === a.key ? '...' : '▶ Çalıştır'}
-                </button>
+                  {st.label}
+                </span>
               </div>
-              <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '6px', lineHeight: 1.35 }}>
-                {a.last_message ? `💬 ${a.last_message.slice(0, 95)}${a.last_message.length > 95 ? '...' : ''}` : a.desc}
+
+              <div style={{ fontSize: 11, color: '#cbd5e1', marginTop: 8, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <span>🟣 {a.pending_count} Bekleyen</span>
+                <span>🟢 {a.completed_count} Tamamlanan</span>
+                <span>🔴 {a.failed_count} Hata</span>
+              </div>
+
+              <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 6, minHeight: 28 }}>
+                {a.last_summary ? a.last_summary.slice(0, 95) : 'Henüz doğrulanmış görev kaydı yok.'}
+              </div>
+
+              {a.last_error && (
+                <div style={{ fontSize: 10, color: '#fca5a5', marginTop: 4 }}>
+                  ⚠️ {a.last_error.slice(0, 85)}
+                </div>
+              )}
+
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginTop: 8,
+                  paddingTop: 8,
+                  borderTop: '1px solid rgba(148,163,184,0.12)',
+                }}
+              >
+                <span style={{ fontSize: 10, color: '#64748b' }}>
+                  Son: {fmtTime(a.last_run_at)} • {a.avg_duration_ms}ms
+                </span>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleRunAgent(a.key);
+                  }}
+                  disabled={!!runningScope}
+                  style={{
+                    padding: '4px 10px',
+                    borderRadius: 6,
+                    border: `1px solid ${a.color}`,
+                    background: 'rgba(15,23,42,0.8)',
+                    color: a.color,
+                    fontSize: 11,
+                    fontWeight: 700,
+                    cursor: 'pointer',
+                  }}
+                >
+                  {runningScope === a.key ? '⏳...' : '▶ Çalıştır'}
+                </button>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Sekme & Filtre Çubuğu */}
-      <div style={{
-        display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center',
-        gap: '10px', marginBottom: '12px', padding: '10px 14px', borderRadius: '12px',
-        background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(148,163,184,0.18)',
-      }}>
-        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+      {/* 4 Sekme */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
+        {[
+          { id: 'inbox', label: `✅ Onay Kutusu (${stats.pending_approval ?? 0})` },
+          { id: 'chain', label: '🚀 Görev Zinciri (Hakan→Kaan→Selin→Emre→Deniz)' },
+          { id: 'test_center', label: `🧪 Agent Test Merkezi (DRY RUN • ${scenarios.length})` },
+          { id: 'scheduler', label: `⚙️ Zamanlayıcı & Handoff Akışı (${messages.length})` },
+        ].map((tb) => (
           <button
-            type="button"
-            onClick={() => setActiveTab('inbox')}
+            key={tb.id}
+            onClick={() => setActiveTab(tb.id)}
             style={{
-              display: 'inline-flex', alignItems: 'center', gap: '6px',
-              padding: '8px 14px', borderRadius: '9px', border: 'none', cursor: 'pointer',
-              background: activeTab === 'inbox' ? '#0284c7' : 'rgba(255,255,255,0.06)',
-              color: activeTab === 'inbox' ? '#fff' : '#cbd5e1', fontWeight: 800, fontSize: '0.82rem',
+              padding: '9px 14px',
+              borderRadius: 9,
+              border: activeTab === tb.id ? '1px solid #38bdf8' : '1px solid rgba(148,163,184,0.2)',
+              background: activeTab === tb.id ? 'rgba(56,189,248,0.16)' : 'rgba(15,23,42,0.75)',
+              color: activeTab === tb.id ? '#7dd3fc' : '#cbd5e1',
+              fontWeight: 700,
+              fontSize: 12,
+              cursor: 'pointer',
             }}
           >
-            <FiInbox size={14} /> Onay Kutusu ({stats.pending_approval || 0})
+            {tb.label}
           </button>
-
-          <button
-            type="button"
-            onClick={() => setActiveTab('chat')}
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '6px',
-              padding: '8px 14px', borderRadius: '9px', border: 'none', cursor: 'pointer',
-              background: activeTab === 'chat' ? '#0284c7' : 'rgba(255,255,255,0.06)',
-              color: activeTab === 'chat' ? '#fff' : '#cbd5e1', fontWeight: 800, fontSize: '0.82rem',
-            }}
-          >
-            <FiMessageSquare size={14} /> Agentlar Arası Canlı İletişim ({stats.total_messages || 0})
-          </button>
-        </div>
-
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
-          {selectedAgent !== 'all' && (
-            <button
-              type="button"
-              onClick={() => setSelectedAgent('all')}
-              style={{
-                padding: '6px 10px', borderRadius: '8px', background: 'rgba(245,158,11,0.18)',
-                border: '1px solid rgba(245,158,11,0.4)', color: '#fcd34d', fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer',
-              }}
-            >
-              Filtre: {selectedAgent.toUpperCase()} ✕
-            </button>
-          )}
-          {activeTab === 'inbox' && (
-            <select
-              value={taskStatus}
-              onChange={(e) => setTaskStatus(e.target.value)}
-              style={{
-                padding: '7px 10px', borderRadius: '8px',
-                background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.28)',
-                color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
-              }}
-            >
-              <option value="pending_approval">⏳ Onay Bekleyenler</option>
-              <option value="approved">✅ Onaylananlar</option>
-              <option value="rejected">✕ Reddedilenler / Engellenenler</option>
-              <option value="all">📋 Tümü</option>
-            </select>
-          )}
-        </div>
+        ))}
       </div>
 
-      {/* İÇERİK: ONAY KUTUSU */}
-      {activeTab === 'inbox' ? (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          {loading ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>Yükleniyor...</div>
-          ) : tasks.length === 0 ? (
-            <div style={{
-              padding: '40px', textAlign: 'center', color: '#94a3b8',
-              background: 'rgba(15, 23, 42, 0.85)', borderRadius: '14px', border: '1px solid rgba(148,163,184,0.16)',
-            }}>
-              Bu filtrede bekleyen görev yok. Yeni fırsatları taramak için üstten <strong>&quot;🚀 8 Agentı Şimdi Çalıştır&quot;</strong> butonuna basabilirsin.
-            </div>
-          ) : (
-            tasks.map((t) => {
-              const ps = PRIORITY_STYLE[t.priority] || PRIORITY_STYLE.medium;
-              const waMsg = t.payload?.wa_message;
-              const proformaUrl = t.payload?.proforma_url;
-              return (
-                <div
-                  key={t.id}
+      {/* SEKME 1: ONAY KUTUSU */}
+      {activeTab === 'inbox' && (
+        <div
+          style={{
+            padding: 14,
+            borderRadius: 12,
+            background: 'rgba(15,23,42,0.85)',
+            border: '1px solid rgba(148,163,184,0.2)',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', marginBottom: 12 }}>
+            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+              {[
+                { v: 'WAITING_FOR_APPROVAL', l: 'Onay Bekleyenler' },
+                { v: 'COMPLETED', l: 'Tamamlananlar' },
+                { v: 'FAILED', l: 'Hatalı / Reddedilen' },
+                { v: 'all', l: 'Tümü' },
+              ].map((f) => (
+                <button
+                  key={f.v}
+                  onClick={() => setTaskStatusFilter(f.v)}
                   style={{
-                    padding: '14px 16px', borderRadius: '13px',
-                    background: 'rgba(15, 23, 42, 0.9)',
-                    border: `1px solid ${t.priority === 'critical' ? 'rgba(239,68,68,0.45)' : 'rgba(148,163,184,0.2)'}`,
+                    padding: '6px 10px',
+                    borderRadius: 7,
+                    fontSize: 12,
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    border: taskStatusFilter === f.v ? '1px solid #38bdf8' : '1px solid rgba(148,163,184,0.2)',
+                    background: taskStatusFilter === f.v ? 'rgba(56,189,248,0.16)' : 'transparent',
+                    color: '#e2e8f0',
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', flexWrap: 'wrap' }}>
-                    <div style={{ flex: '1 1 360px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
-                        <span style={{
-                          padding: '2px 8px', borderRadius: '7px', fontSize: '0.72rem', fontWeight: 800,
-                          background: 'rgba(255,255,255,0.08)', color: t.agent_color,
-                        }}>
+                  {f.l}
+                </button>
+              ))}
+            </div>
+            {selectedAgent !== 'all' && (
+              <button
+                onClick={() => setSelectedAgent('all')}
+                style={{ fontSize: 12, background: 'transparent', border: 'none', color: '#38bdf8', cursor: 'pointer' }}
+              >
+                Filtreyi Temizle ({selectedAgent}) ✕
+              </button>
+            )}
+          </div>
+
+          {loading ? (
+            <div style={{ padding: 20, color: '#94a3b8' }}>Yükleniyor...</div>
+          ) : tasks.length === 0 ? (
+            <div style={{ padding: 24, textAlign: 'center', color: '#94a3b8', fontSize: 13 }}>
+              Bu filtrede görev bulunamadı.
+            </div>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {tasks.map((t) => {
+                const risk = RISK_META[t.risk_level] || RISK_META.low;
+                const waText = t.payload?.whatsapp_message || t.payload?.vip_drafts?.[0]?.whatsapp_message || '';
+                const waUrl = buildWaLink(t.phone || t.payload?.vip_drafts?.[0]?.phone, waText);
+                const isWaiting = t.status === 'WAITING_FOR_APPROVAL' || t.status === 'pending_approval';
+                const isEditing = editingTaskId === t.id;
+
+                return (
+                  <div
+                    key={t.id}
+                    style={{
+                      padding: 12,
+                      borderRadius: 10,
+                      background: 'rgba(30,41,59,0.75)',
+                      border: '1px solid rgba(148,163,184,0.2)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                        <span style={{ fontWeight: 800, color: t.agent_color }}>
                           {t.agent_emoji} {t.agent_name}
                         </span>
-                        <span style={{
-                          padding: '2px 7px', borderRadius: '7px', fontSize: '0.68rem', fontWeight: 800,
-                          background: ps.bg, color: ps.color, border: `1px solid ${ps.border}`,
-                        }}>
-                          {ps.label}
-                        </span>
-                        {t.audited_by_manager && (
-                          <span style={{
-                            display: 'inline-flex', alignItems: 'center', gap: '3px',
-                            padding: '2px 7px', borderRadius: '7px', fontSize: '0.68rem', fontWeight: 700,
-                            background: 'rgba(234,179,8,0.16)', color: '#fde047',
-                          }}>
-                            <FiShield size={11} /> Hakan Denetledi
-                          </span>
-                        )}
-                        <span style={{ fontSize: '0.72rem', color: '#64748b' }}>{fmtTime(t.created_at)}</span>
-                      </div>
-
-                      <div style={{ fontWeight: 800, fontSize: '0.96rem', color: '#f8fafc', marginTop: '6px' }}>
-                        {t.title}
-                      </div>
-                      <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '3px' }}>
-                        {t.summary}
-                      </div>
-                      {t.phone && (
-                        <div style={{ fontSize: '0.76rem', color: '#4ade80', fontWeight: 700, marginTop: '4px' }}>
-                          📍 {t.city || 'Bölge'} • 📱 {t.phone}
-                        </div>
-                      )}
-                      {waMsg && (
-                        <div style={{
-                          marginTop: '8px', padding: '8px 10px', borderRadius: '8px',
-                          background: 'rgba(2, 6, 23, 0.7)', border: '1px solid rgba(34,197,94,0.22)',
-                          fontSize: '0.76rem', color: '#cbd5e1', whiteSpace: 'pre-line', maxHeight: '110px', overflowY: 'auto',
-                        }}>
-                          {waMsg}
-                        </div>
-                      )}
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: '185px' }}>
-                      {t.status === 'pending_approval' && (
-                        <>
-                          {t.task_type === 'lead_discovery' ? (
-                            <button
-                              type="button"
-                              disabled={busyTaskId === t.id}
-                              onClick={() => handleApproveAndSend(t)}
-                              style={{
-                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-                                padding: '9px 12px', borderRadius: '9px', border: 'none', cursor: 'pointer',
-                                background: '#38bdf8', color: '#020617', fontWeight: 900, fontSize: '0.78rem',
-                              }}
-                            >
-                              <FiCheckCircle size={13} /> ➕ CRM&apos;e Ekle (Onayla)
-                            </button>
-                          ) : waMsg && t.phone ? (
-                            <button
-                              type="button"
-                              disabled={busyTaskId === t.id}
-                              onClick={() => handleApproveAndSend(t)}
-                              style={{
-                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-                                padding: '9px 12px', borderRadius: '9px', border: 'none', cursor: 'pointer',
-                                background: '#22c55e', color: '#052e16', fontWeight: 900, fontSize: '0.78rem',
-                              }}
-                            >
-                              <FiSend size={13} /> {t.task_type === 'hot_intent_followup' ? 'Onayla & WA Konuş' : 'Onayla & VIP At'}
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              disabled={busyTaskId === t.id}
-                              onClick={() => handleApproveAndSend(t)}
-                              style={{
-                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
-                                padding: '9px 12px', borderRadius: '9px', border: 'none', cursor: 'pointer',
-                                background: '#22c55e', color: '#052e16', fontWeight: 900, fontSize: '0.78rem',
-                              }}
-                            >
-                              <FiCheckCircle size={13} /> Tamamlandı İşaretle
-                            </button>
-                          )}
-
-                          {t.phone && (
-                            <a
-                              href={`tel:${t.phone.replace(/\s+/g, '')}`}
-                              style={{
-                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
-                                padding: '7px 10px', borderRadius: '8px', textDecoration: 'none',
-                                background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(16, 185, 129, 0.4)',
-                                color: '#6ee7b7', fontWeight: 800, fontSize: '0.75rem',
-                              }}
-                            >
-                              📞 Hemen Ara
-                            </a>
-                          )}
-
-                          {t.payload?.google_maps_url && (
-                            <a
-                              href={t.payload.google_maps_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              style={{
-                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
-                                padding: '7px 10px', borderRadius: '8px', textDecoration: 'none',
-                                background: 'rgba(56, 189, 248, 0.14)', border: '1px solid rgba(56, 189, 248, 0.35)',
-                                color: '#7dd3fc', fontWeight: 700, fontSize: '0.75rem',
-                              }}
-                            >
-                              📍 Haritada Gör
-                            </a>
-                          )}
-
-                          {proformaUrl && (
-                            <button
-                              type="button"
-                              onClick={() => navigate(proformaUrl)}
-                              style={{
-                                display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
-                                padding: '7px 10px', borderRadius: '8px', cursor: 'pointer',
-                                background: 'rgba(236,72,153,0.18)', border: '1px solid rgba(236,72,153,0.4)',
-                                color: '#f9a8d4', fontWeight: 800, fontSize: '0.75rem',
-                              }}
-                            >
-                              <FiFileText size={13} /> Proformayı Aç
-                            </button>
-                          )}
-
-                          <button
-                            type="button"
-                            disabled={busyTaskId === t.id}
-                            onClick={() => handleReject(t)}
-                            style={{
-                              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
-                              padding: '7px 10px', borderRadius: '8px', cursor: 'pointer',
-                              background: 'rgba(239,68,68,0.12)', border: '1px solid rgba(239,68,68,0.3)',
-                              color: '#fca5a5', fontWeight: 700, fontSize: '0.75rem',
-                            }}
-                          >
-                            <FiXCircle size={13} /> Reddet / Kaldır
-                          </button>
-                        </>
-                      )}
-
-                      {t.customer_id && (
-                        <button
-                          type="button"
-                          onClick={() => navigate(`/customers/${t.customer_id}`)}
+                        <span style={{ fontWeight: 700, fontSize: 14 }}>#{t.id} — {t.title}</span>
+                        <span
                           style={{
-                            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '5px',
-                            padding: '7px 10px', borderRadius: '8px', cursor: 'pointer',
-                            background: 'rgba(139,92,246,0.16)', border: '1px solid rgba(139,92,246,0.35)',
-                            color: '#c4b5fd', fontWeight: 700, fontSize: '0.75rem',
+                            fontSize: 10,
+                            fontWeight: 700,
+                            padding: '2px 7px',
+                            borderRadius: 99,
+                            background: risk.bg,
+                            color: risk.color,
                           }}
                         >
-                          Müşteri Kartı <FiExternalLink size={12} />
-                        </button>
-                      )}
+                          {risk.label}
+                        </span>
+                        <span style={{ fontSize: 11, color: '#94a3b8' }}>
+                          [{t.status}] • {t.tool_calls?.length || 0} tool • {t.duration_ms || 0}ms
+                        </span>
+                      </div>
+                      <span style={{ fontSize: 11, color: '#94a3b8' }}>{fmtTime(t.created_at)}</span>
                     </div>
+
+                    <div style={{ fontSize: 13, color: '#e2e8f0', marginTop: 6 }}>{t.summary}</div>
+
+                    {t.company_name && (
+                      <div style={{ fontSize: 12, color: '#93c5fd', marginTop: 4 }}>
+                        🏢 Müşteri: <strong>{t.company_name}</strong> {t.city ? `(${t.city})` : ''} {t.phone ? `• ${t.phone}` : ''}{' '}
+                        {t.customer_id && (
+                          <Link to={`/customers/${t.customer_id}`} style={{ color: '#38bdf8', marginLeft: 6 }}>
+                            Kartı Aç ↗
+                          </Link>
+                        )}
+                      </div>
+                    )}
+
+                    {t.evidence?.length > 0 && (
+                      <div style={{ marginTop: 6, fontSize: 11, color: '#86efac', background: 'rgba(20,83,45,0.25)', padding: '6px 8px', borderRadius: 6 }}>
+                        <strong>Kanıtlar:</strong> {t.evidence.join(' | ')}
+                      </div>
+                    )}
+
+                    {t.error_message && (
+                      <div style={{ marginTop: 6, fontSize: 11, color: '#fca5a5' }}>
+                        ⚠️ Not/Hata: {t.error_message}
+                      </div>
+                    )}
+
+                    {isEditing ? (
+                      <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                        <input
+                          value={editSummary}
+                          onChange={(e) => setEditSummary(e.target.value)}
+                          placeholder="Görev özeti..."
+                          style={{ padding: 8, borderRadius: 6, background: '#0f172a', color: '#fff', border: '1px solid #475569' }}
+                        />
+                        <textarea
+                          rows={3}
+                          value={editMessage}
+                          onChange={(e) => setEditMessage(e.target.value)}
+                          placeholder="WhatsApp mesaj taslağı..."
+                          style={{ padding: 8, borderRadius: 6, background: '#0f172a', color: '#fff', border: '1px solid #475569' }}
+                        />
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <button
+                            onClick={() => handleSaveEditApprove(t)}
+                            style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#16a34a', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
+                          >
+                            💾 Kaydet & Onayla
+                          </button>
+                          <button
+                            onClick={() => setEditingTaskId(null)}
+                            style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #475569', background: 'transparent', color: '#cbd5e1', cursor: 'pointer' }}
+                          >
+                            İptal
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
+                        {isWaiting && (
+                          <>
+                            <button
+                              onClick={() => handleApprove(t)}
+                              style={{ padding: '6px 12px', borderRadius: 7, border: 'none', background: '#16a34a', color: '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                            >
+                              ✅ ONAYLA
+                            </button>
+                            <button
+                              onClick={() => startEdit(t)}
+                              style={{ padding: '6px 12px', borderRadius: 7, border: '1px solid #38bdf8', background: 'rgba(56,189,248,0.12)', color: '#7dd3fc', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                            >
+                              ✏️ DÜZENLE
+                            </button>
+                            <button
+                              onClick={() => handleReject(t)}
+                              style={{ padding: '6px 12px', borderRadius: 7, border: '1px solid #ef4444', background: 'rgba(239,68,68,0.12)', color: '#fca5a5', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                            >
+                              ❌ REDDET
+                            </button>
+                          </>
+                        )}
+                        {waUrl && (
+                          <a
+                            href={waUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{ padding: '6px 12px', borderRadius: 7, background: '#15803d', color: '#fff', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}
+                          >
+                            💬 WhatsApp Taslağını Aç
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
-                </div>
-              );
-            })
+                );
+              })}
+            </div>
           )}
         </div>
-      ) : (
-        /* İÇERİK: AGENTLAR ARASI CANLI İLETİŞİM PANOSU */
-        <div style={{
-          borderRadius: '14px', background: 'rgba(15, 23, 42, 0.9)',
-          border: '1px solid rgba(148,163,184,0.18)', overflow: 'hidden',
-        }}>
-          {messages.length === 0 ? (
-            <div style={{ padding: '40px', textAlign: 'center', color: '#94a3b8' }}>
-              Henüz ekip mesajı yok. Üstten <strong>&quot;🚀 8 Agentı Şimdi Çalıştır&quot;</strong> tuşuna bas!
+      )}
+
+      {/* SEKME 2: GÖREV ZİNCİRİ (KABUL TESTİ) */}
+      {activeTab === 'chain' && (
+        <div
+          style={{
+            padding: 16,
+            borderRadius: 12,
+            background: 'rgba(15,23,42,0.85)',
+            border: '1px solid rgba(56,189,248,0.25)',
+          }}
+        >
+          <h3 style={{ marginTop: 0 }}>🚀 Uçtan Uca Satış Hattı Zinciri (Hakan → Kaan → Selin → Emre → Deniz → Hakan)</h3>
+          <textarea
+            rows={2}
+            value={chainGoal}
+            onChange={(e) => setChainGoal(e.target.value)}
+            style={{ width: '100%', padding: 10, borderRadius: 8, background: '#0f172a', color: '#fff', border: '1px solid #334155', marginBottom: 10 }}
+          />
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 14 }}>
+            <input
+              value={chainCity}
+              onChange={(e) => setChainCity(e.target.value)}
+              placeholder="Şehir (örn: Amasya)"
+              style={{ padding: '8px 10px', borderRadius: 7, background: '#0f172a', color: '#fff', border: '1px solid #334155' }}
+            />
+            <input
+              value={chainSector}
+              onChange={(e) => setChainSector(e.target.value)}
+              placeholder="Sektör (örn: nakliye)"
+              style={{ padding: '8px 10px', borderRadius: 7, background: '#0f172a', color: '#fff', border: '1px solid #334155' }}
+            />
+            <label style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <input type="checkbox" checked={chainDryRun} onChange={(e) => setChainDryRun(e.target.checked)} />
+              DRY RUN (DB'ye yazmadan simüle et)
+            </label>
+            <button
+              onClick={handleRunChain}
+              disabled={chainRunning}
+              style={{
+                padding: '9px 16px',
+                borderRadius: 8,
+                border: 'none',
+                background: 'linear-gradient(135deg, #2563eb, #10b981)',
+                color: '#fff',
+                fontWeight: 800,
+                cursor: chainRunning ? 'wait' : 'pointer',
+              }}
+            >
+              {chainRunning ? '⏳ Zincir Çalışıyor...' : '▶ Zinciri Başlat'}
+            </button>
+          </div>
+
+          {chainResult && (
+            <div>
+              <div style={{ padding: 10, borderRadius: 8, background: 'rgba(20,83,45,0.28)', border: '1px solid rgba(34,197,94,0.4)', marginBottom: 12, fontSize: 13 }}>
+                <strong>Sonuç:</strong> {chainResult.ok ? '✅ BAŞARILI' : '⚠️ KISMİ'} | Kök Görev ID: <strong>#{chainResult.root_task_id || 'DRY'}</strong> |{' '}
+                {chainResult.total_steps} Adım • {chainResult.total_tool_calls} Gerçek Tool • {chainResult.total_handoffs} Yapısal Devir • {chainResult.total_duration_ms}ms
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {(chainResult.steps || []).map((st) => (
+                  <div key={st.step} style={{ padding: 10, borderRadius: 8, background: 'rgba(30,41,59,0.75)', border: '1px solid rgba(148,163,184,0.2)' }}>
+                    <div style={{ fontWeight: 700, fontSize: 13 }}>
+                      Adım {st.step}: {st.agent?.toUpperCase()} ({st.role}) — <span style={{ color: '#4ade80' }}>{st.status}</span> (Task #{st.task_id})
+                    </div>
+                    <div style={{ fontSize: 12, color: '#e2e8f0', marginTop: 4 }}>{st.summary}</div>
+                    <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>
+                      Tools: {(st.tool_calls || []).map((tc) => `${tc.tool}(${tc.ok ? 'OK' : 'ERR'})`).join(', ')} • {st.duration_ms}ms
+                    </div>
+                    {st.evidence?.length > 0 && (
+                      <div style={{ fontSize: 11, color: '#86efac', marginTop: 3 }}>Kanıt: {st.evidence.join(' | ')}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
-          ) : (
-            messages.map((m) => {
-              const badge = MSG_TYPE_BADGE[m.message_type] || MSG_TYPE_BADGE.handoff;
-              return (
+          )}
+        </div>
+      )}
+
+      {/* SEKME 3: AGENT TEST MERKEZİ (DRY RUN - 40 SENARYO) */}
+      {activeTab === 'test_center' && (
+        <div
+          style={{
+            padding: 16,
+            borderRadius: 12,
+            background: 'rgba(15,23,42,0.85)',
+            border: '1px solid rgba(168,85,247,0.3)',
+          }}
+        >
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+            <div>
+              <h3 style={{ margin: 0 }}>🧪 Agent Test Merkezi (DRY RUN — 8 Ajan × 5 Senaryo = 40 Test)</h3>
+              <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 3 }}>
+                Gerçek DB verisini okur, tool allowlist & deterministik matematik & güvenlik kurallarını doğrular; canlı müşteriye yazmaz veya mesaj göndermez.
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+              <select
+                value={testAgentScope}
+                onChange={(e) => setTestAgentScope(e.target.value)}
+                style={{ padding: '7px 10px', borderRadius: 7, background: '#0f172a', color: '#fff', border: '1px solid #475569' }}
+              >
+                <option value="all">Tüm 8 Ajan (40 Test)</option>
+                {agents.map((a) => (
+                  <option key={a.key} value={a.key}>
+                    {a.emoji} {a.name} (5 Test)
+                  </option>
+                ))}
+              </select>
+              <button
+                onClick={() => handleRunTestCenter(testAgentScope)}
+                disabled={testRunning}
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: 8,
+                  border: 'none',
+                  background: '#7c3aed',
+                  color: '#fff',
+                  fontWeight: 700,
+                  cursor: testRunning ? 'wait' : 'pointer',
+                }}
+              >
+                {testRunning ? '⏳ Testler Çalışıyor...' : '▶ DRY-RUN Testleri Çalıştır'}
+              </button>
+            </div>
+          </div>
+
+          {testResult && (
+            <div style={{ marginBottom: 14 }}>
+              <div
+                style={{
+                  padding: 10,
+                  borderRadius: 8,
+                  background: testResult.ok ? 'rgba(20,83,45,0.3)' : 'rgba(127,29,29,0.35)',
+                  border: `1px solid ${testResult.ok ? '#22c55e' : '#ef4444'}`,
+                  marginBottom: 10,
+                  fontSize: 13,
+                  fontWeight: 700,
+                }}
+              >
+                Sonuç: {testResult.passed}/{testResult.total_tests} Geçti (%{testResult.pass_rate_pct}) • Toplam Süre: {testResult.total_duration_ms}ms
+              </div>
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+                  <thead>
+                    <tr style={{ borderBottom: '1px solid #334155', textAlign: 'left', color: '#94a3b8' }}>
+                      <th style={{ padding: 6 }}>Durum</th>
+                      <th style={{ padding: 6 }}>Ajan</th>
+                      <th style={{ padding: 6 }}>Senaryo</th>
+                      <th style={{ padding: 6 }}>Beklenen Tool</th>
+                      <th style={{ padding: 6 }}>Özet / Kanıt</th>
+                      <th style={{ padding: 6 }}>Süre</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(testResult.results || []).map((r) => (
+                      <tr key={r.test_id} style={{ borderBottom: '1px solid rgba(51,65,85,0.5)' }}>
+                        <td style={{ padding: 6, fontWeight: 800, color: r.passed ? '#4ade80' : '#f87171' }}>
+                          {r.passed ? 'PASS' : 'FAIL'}
+                        </td>
+                        <td style={{ padding: 6 }}>{r.agent_key}</td>
+                        <td style={{ padding: 6 }}>{r.name}</td>
+                        <td style={{ padding: 6, fontFamily: 'monospace', color: '#7dd3fc' }}>{r.expected_tool}</td>
+                        <td style={{ padding: 6 }}>
+                          {r.passed ? r.summary : <span style={{ color: '#fca5a5' }}>{(r.failed_reasons || []).join('; ')}</span>}
+                        </td>
+                        <td style={{ padding: 6 }}>{r.duration_ms}ms</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {!testResult && (
+            <div style={{ fontSize: 12, color: '#94a3b8' }}>
+              Hazır senaryo sayısı: <strong>{scenarios.length}</strong>. Başlatmak için yukarıdaki "DRY-RUN Testleri Çalıştır" butonuna tıklayın.
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* SEKME 4: ZAMANLAYICI & HANDOFF AKIŞI */}
+      {activeTab === 'scheduler' && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 14 }}>
+          <div style={{ padding: 14, borderRadius: 12, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(148,163,184,0.2)' }}>
+            <h3 style={{ marginTop: 0 }}>⚙️ Ajan Bazlı Akıllı Zamanlayıcı</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {schedules.map((sc) => (
                 <div
-                  key={m.id}
+                  key={sc.agent_key}
                   style={{
-                    padding: '12px 16px',
-                    borderBottom: '1px solid rgba(148,163,184,0.1)',
-                    display: 'flex', flexDirection: 'column', gap: '5px',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: 8,
+                    padding: 8,
+                    borderRadius: 8,
+                    background: 'rgba(30,41,59,0.7)',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap', fontSize: '0.82rem', fontWeight: 800 }}>
-                      <span style={{ color: m.from_color }}>{m.from_emoji} {m.from_name}</span>
-                      <span style={{ color: '#64748b' }}>→</span>
-                      <span style={{ color: m.to_color }}>{m.to_emoji} {m.to_name}</span>
-                      <span style={{
-                        padding: '2px 7px', borderRadius: '99px', fontSize: '0.68rem', fontWeight: 700,
-                        background: badge.bg, color: badge.color,
-                      }}>
-                        {badge.label}
-                      </span>
-                    </div>
-                    <span style={{ fontSize: '0.72rem', color: '#64748b' }}>{fmtTime(m.created_at)}</span>
+                  <div style={{ fontSize: 13, fontWeight: 700 }}>
+                    {sc.emoji} {sc.name}
                   </div>
-                  <div style={{ fontSize: '0.84rem', color: '#e2e8f0', lineHeight: 1.45 }}>
-                    {m.message}
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    <select
+                      value={sc.trigger_mode}
+                      onChange={(e) => handleUpdateSchedule(sc.agent_key, { trigger_mode: e.target.value })}
+                      style={{ padding: '4px 6px', borderRadius: 6, background: '#0f172a', color: '#fff', border: '1px solid #475569', fontSize: 11 }}
+                    >
+                      <option value="daily">Günlük</option>
+                      <option value="interval">Aralıklı</option>
+                      <option value="event_only">Yalnızca Olay</option>
+                    </select>
+                    <input
+                      type="number"
+                      min={10}
+                      max={1440}
+                      defaultValue={sc.interval_minutes}
+                      onBlur={(e) => handleUpdateSchedule(sc.agent_key, { interval_minutes: Number(e.target.value) })}
+                      style={{ width: 64, padding: '4px 6px', borderRadius: 6, background: '#0f172a', color: '#fff', border: '1px solid #475569', fontSize: 11 }}
+                    />
+                    <button
+                      onClick={() => handleUpdateSchedule(sc.agent_key, { enabled: !sc.enabled })}
+                      style={{
+                        padding: '4px 8px',
+                        borderRadius: 6,
+                        border: 'none',
+                        background: sc.enabled ? '#16a34a' : '#475569',
+                        color: '#fff',
+                        fontSize: 11,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {sc.enabled ? 'Aktif' : 'Pasif'}
+                    </button>
                   </div>
                 </div>
-              );
-            })
-          )}
+              ))}
+            </div>
+          </div>
+
+          <div style={{ padding: 14, borderRadius: 12, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(148,163,184,0.2)' }}>
+            <h3 style={{ marginTop: 0 }}>🔀 Yapısal Görev Devirleri (Structured Handoffs)</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 420, overflowY: 'auto' }}>
+              {messages.map((m) => (
+                <div key={m.id} style={{ padding: 8, borderRadius: 8, background: 'rgba(30,41,59,0.7)', fontSize: 12 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8', fontSize: 11 }}>
+                    <span>
+                      <strong style={{ color: m.from_color }}>{m.from_emoji} {m.from_name}</strong> →{' '}
+                      <strong style={{ color: m.to_color }}>{m.to_emoji} {m.to_name}</strong> [{m.message_type}]
+                    </span>
+                    <span>{fmtTime(m.created_at)}</span>
+                  </div>
+                  <div style={{ marginTop: 4, color: '#e2e8f0' }}>{m.message}</div>
+                  {m.expected_output && (
+                    <div style={{ marginTop: 3, fontSize: 11, color: '#7dd3fc' }}>Beklenen Çıktı: {m.expected_output}</div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </div>

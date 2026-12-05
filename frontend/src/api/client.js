@@ -586,7 +586,13 @@ export const agentsApi = {
   getTasks: (params) => api.get('/agents/tasks', { params }),
   getMessages: (params) => api.get('/agents/messages', { params }),
   runCycle: (agent_key = 'all') => api.post('/agents/run-cycle', { agent_key }),
+  runChain: (data) => api.post('/agents/chains/run', data || {}),
   toggleAutonomous: (enabled) => api.post('/agents/toggle-autonomous', { enabled }),
   approveTask: (id) => api.post(`/agents/tasks/${id}/approve`),
+  editApproveTask: (id, data) => api.post(`/agents/tasks/${id}/edit-approve`, data || {}),
   rejectTask: (id) => api.post(`/agents/tasks/${id}/reject`),
+  getSchedules: () => api.get('/agents/schedules'),
+  updateSchedule: (agent_key, data) => api.put(`/agents/schedules/${agent_key}`, data || {}),
+  getTestScenarios: () => api.get('/agents/test-center/scenarios'),
+  runTestCenter: (agent_key = 'all') => api.post('/agents/test-center/run', { agent_key }),
 };

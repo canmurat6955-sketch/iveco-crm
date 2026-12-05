@@ -43,8 +43,10 @@ class Settings(BaseSettings):
     # Google Maps Platform
     GOOGLE_MAPS_API_KEY: str = ""
 
-    # Gemini AI (Agent kişiye özel mesaj üretimi için opsiyonel)
+    # Gemini AI (Gemini Neon / Function Calling & Agent Orchestration)
     GEMINI_API_KEY: str = ""
+    GEMINI_MODEL_ID: str = "gemini-2.5-flash"
+    AGENT_DAILY_COST_LIMIT_USD: float = 2.0
 
 
     model_config = {

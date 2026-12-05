@@ -1,5 +1,5 @@
 """
-8 Agentlık IVECO ERC AI Satış Ekibi REST API.
+8 Agentlık IVECO ERC AI Satış Ekibi REST API (Merkezi Orchestrator, Zincir, Zamanlayıcı, Onay & DRY-RUN Test Merkezi).
 """
 
 from datetime import datetime
@@ -8,21 +8,57 @@ from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
-from sqlalchemy import desc
+from sqlalchemy import desc, func
 
+from app.core.config import settings
 from app.core.database import get_db
 from app.modules.auth.router import get_current_user
-from app.modules.agents.models import AgentTask, AgentMessage, AgentRunLog
-from app.modules.agents.engine import (
-    AGENT_ROSTER,
-    AGENT_MAP,
-    AUTONOMOUS_STATE,
-    run_agent_cycle,
+from app.modules.agents.models import AgentTask, AgentMessage, AgentRunLog, AgentScheduleConfig
+from app.modules.agents.prompts import AGENT_PROFILES
+from app.modules.agents.engine import AUTONOMOUS_STATE
+from app.modules.agents.orchestrator import (
+    CentralAgentOrchestrator,
+    DRY_RUN_TEST_SUITE,
+    ensure_schedule_configs,
+    get_today_ai_cost_usd,
+    run_dry_run_tests,
+    run_smart_scheduler_tick,
 )
 from app.modules.crm.models import Customer
 from app.modules.crm.vip_outreach_service import mark_vip_link_sent, clean_phone_10, is_gsm_10, format_phone_tr
 
 router = APIRouter(prefix="/api/agents", tags=["AI Satış Ekibi (8 Agent)"])
+
+APPROVAL_STATUSES = ("WAITING_FOR_APPROVAL", "pending_approval")
+COMPLETED_STATUSES = ("COMPLETED", "approved")
+FAILED_STATUSES = ("FAILED", "rejected")
+
+
+def _parse_json_safe(raw: Optional[str], default):
+    if not raw:
+        return default
+    try:
+        return json.loads(raw)
+    except Exception:
+        return default
+
+
+def _compute_agent_live_state(tasks: list) -> str:
+    if not tasks:
+        return "IDLE"
+    statuses = [t.status for t in tasks]
+    if "RUNNING" in statuses:
+        return "RUNNING"
+    if "QUEUED" in statuses or "RETRYING" in statuses:
+        return "QUEUED"
+    if any(s in APPROVAL_STATUSES for s in statuses):
+        return "WAITING_APPROVAL"
+    latest = tasks[0].status
+    if latest == "FAILED":
+        return "FAILED"
+    if latest in COMPLETED_STATUSES:
+        return "COMPLETED"
+    return "IDLE"
 
 
 @router.get("/overview")
@@ -30,33 +66,93 @@ def get_agents_overview(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    """8 agentın canlı durumu, bekleyen görev sayıları, otonom mod ve son çalışma özetini döner."""
-    pending_tasks = db.query(AgentTask).filter(AgentTask.status == "pending_approval").all()
-    approved_today = db.query(AgentTask).filter(
-        AgentTask.status == "approved",
-        AgentTask.resolved_at >= datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0),
-    ).count()
+    """8 agentın gerçek durumu, görev sayaçları, maliyet/süre KPI'ları, zamanlayıcı ve son çalışma özeti."""
+    start_of_day = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    schedules = {s.agent_key: s for s in ensure_schedule_configs(db)}
 
-    by_agent_pending = {}
-    for t in pending_tasks:
-        by_agent_pending[t.agent_key] = by_agent_pending.get(t.agent_key, 0) + 1
+    all_recent_tasks = db.query(AgentTask).order_by(desc(AgentTask.id)).limit(400).all()
+    pending_tasks = [t for t in all_recent_tasks if t.status in APPROVAL_STATUSES]
+
+    completed_today = (
+        db.query(func.count(AgentTask.id))
+        .filter(
+            AgentTask.status.in_(COMPLETED_STATUSES),
+            AgentTask.created_at >= start_of_day,
+        )
+        .scalar()
+        or 0
+    )
+    failed_count = (
+        db.query(func.count(AgentTask.id))
+        .filter(AgentTask.status == "FAILED")
+        .scalar()
+        or 0
+    )
+
+    # Görev türü KPI'ları
+    new_discoveries = sum(1 for t in all_recent_tasks if t.agent_key == "kaan" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
+    dedup_proposals = sum(1 for t in all_recent_tasks if t.agent_key == "selin" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
+    vip_drafts = sum(1 for t in all_recent_tasks if t.agent_key == "deniz" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
+    opportunities_found = sum(1 for t in all_recent_tasks if t.agent_key == "emre" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
+    proforma_drafts = sum(1 for t in all_recent_tasks if t.agent_key == "buse" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
+
+    durations = [int(t.duration_ms) for t in all_recent_tasks if (t.duration_ms or 0) > 0]
+    avg_duration_ms = int(sum(durations) / len(durations)) if durations else 0
+    today_cost = get_today_ai_cost_usd(db)
 
     last_run = db.query(AgentRunLog).order_by(desc(AgentRunLog.id)).first()
-    recent_runs = db.query(AgentRunLog).order_by(desc(AgentRunLog.id)).limit(8).all()
+    recent_runs = db.query(AgentRunLog).order_by(desc(AgentRunLog.id)).limit(10).all()
 
     agents = []
-    for a in AGENT_ROSTER:
-        last_msg = db.query(AgentMessage).filter(AgentMessage.from_agent == a["key"]).order_by(desc(AgentMessage.id)).first()
+    for key, prof in AGENT_PROFILES.items():
+        a_tasks = [t for t in all_recent_tasks if t.agent_key == key]
+        a_pending = sum(1 for t in a_tasks if t.status in APPROVAL_STATUSES)
+        a_completed = sum(1 for t in a_tasks if t.status in COMPLETED_STATUSES)
+        a_failed = sum(1 for t in a_tasks if t.status == "FAILED")
+        last_t = a_tasks[0] if a_tasks else None
+        last_ok = next((t for t in a_tasks if t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES)), None)
+        last_err_t = next((t for t in a_tasks if t.status == "FAILED" and t.error_message), None)
+        a_cost = round(sum(float(t.cost_usd or 0.0) for t in a_tasks), 6)
+        a_durs = [int(t.duration_ms) for t in a_tasks if (t.duration_ms or 0) > 0]
+        last_msg = (
+            db.query(AgentMessage)
+            .filter(AgentMessage.from_agent == key)
+            .order_by(desc(AgentMessage.id))
+            .first()
+        )
+        sc = schedules.get(key)
         agents.append({
-            **a,
-            "pending_count": by_agent_pending.get(a["key"], 0),
+            "key": key,
+            "name": prof["name"],
+            "emoji": prof["emoji"],
+            "role": prof["role"],
+            "color": prof["color"],
+            "allowed_tools": prof.get("allowed_tools") or [],
+            "live_state": _compute_agent_live_state(a_tasks),
+            "pending_count": a_pending,
+            "completed_count": a_completed,
+            "failed_count": a_failed,
+            "cost_usd": a_cost,
+            "avg_duration_ms": int(sum(a_durs) / len(a_durs)) if a_durs else 0,
+            "last_run_at": last_t.created_at.isoformat() if last_t else None,
+            "last_success_at": last_ok.created_at.isoformat() if last_ok else None,
+            "last_error": last_err_t.error_message if last_err_t else None,
+            "last_summary": last_t.summary if last_t else None,
             "last_message": last_msg.message if last_msg else None,
-            "last_active_at": last_msg.created_at.isoformat() if last_msg else None,
+            "last_active_at": (last_t.created_at.isoformat() if last_t else (last_msg.created_at.isoformat() if last_msg else None)),
+            "schedule": {
+                "enabled": sc.enabled if sc else True,
+                "trigger_mode": sc.trigger_mode if sc else "interval",
+                "interval_minutes": sc.interval_minutes if sc else 60,
+                "run_hour_utc": sc.run_hour_utc if sc else None,
+            },
         })
 
     return {
         "autonomous": {
             **AUTONOMOUS_STATE,
+            "model_id": settings.GEMINI_MODEL_ID,
+            "gemini_api_configured": bool((settings.GEMINI_API_KEY or "").strip()),
             "last_run_at": last_run.finished_at.isoformat() if (last_run and last_run.finished_at) else AUTONOMOUS_STATE.get("last_run_at"),
             "last_run_summary": last_run.summary if last_run else None,
         },
@@ -64,8 +160,18 @@ def get_agents_overview(
             "pending_approval": len(pending_tasks),
             "critical_pending": sum(1 for t in pending_tasks if t.priority == "critical"),
             "high_pending": sum(1 for t in pending_tasks if t.priority == "high"),
-            "approved_today": approved_today,
-            "total_messages": db.query(AgentMessage).count(),
+            "approved_today": completed_today,
+            "completed_today": completed_today,
+            "failed_count": failed_count,
+            "new_discoveries": new_discoveries,
+            "dedup_proposals": dedup_proposals,
+            "vip_drafts": vip_drafts,
+            "opportunities_found": opportunities_found,
+            "proforma_drafts": proforma_drafts,
+            "today_cost_usd": today_cost,
+            "cost_limit_usd": float(settings.AGENT_DAILY_COST_LIMIT_USD or 2.0),
+            "avg_duration_ms": avg_duration_ms,
+            "total_messages": db.query(func.count(AgentMessage.id)).scalar() or 0,
         },
         "agents": agents,
         "recent_runs": [
@@ -94,37 +200,29 @@ def list_agent_tasks(
 ):
     q = db.query(AgentTask)
     if status and status != "all":
-        q = q.filter(AgentTask.status == status)
+        if status in ("pending_approval", "WAITING_FOR_APPROVAL"):
+            q = q.filter(AgentTask.status.in_(APPROVAL_STATUSES))
+        elif status in ("approved", "COMPLETED"):
+            q = q.filter(AgentTask.status.in_(COMPLETED_STATUSES))
+        elif status in ("rejected", "FAILED"):
+            q = q.filter(AgentTask.status.in_(FAILED_STATUSES))
+        else:
+            q = q.filter(AgentTask.status == status)
     if agent_key and agent_key != "all":
         q = q.filter(AgentTask.agent_key == agent_key)
     if priority and priority != "all":
         q = q.filter(AgentTask.priority == priority)
 
     rows = q.order_by(desc(AgentTask.id)).limit(limit).all()
-    TASK_PRIORITY_ORDER = {
-        "lead_discovery": 1,
-        "hot_intent_followup": 2,
-        "tradein_finance_pack": 3,
-        "vip_outreach_ready": 4,
-        "fleet_renewal": 5,
-        "proforma_draft": 6,
-    }
     PRIO_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
-    rows.sort(key=lambda t: (
-        0 if t.priority == "critical" else 1,
-        TASK_PRIORITY_ORDER.get(t.task_type, 9),
-        PRIO_RANK.get(t.priority, 5),
-        -t.id,
-    ))
+    rows.sort(key=lambda t: (PRIO_RANK.get(t.priority, 5), -t.id))
+
     items = []
     for t in rows:
-        try:
-            payload = json.loads(t.payload_json or "{}")
-        except Exception:
-            payload = {}
-        a_info = AGENT_MAP.get(t.agent_key, {})
+        a_info = AGENT_PROFILES.get(t.agent_key, {})
         items.append({
             "id": t.id,
+            "parent_task_id": t.parent_task_id,
             "agent_key": t.agent_key,
             "agent_name": a_info.get("name", t.agent_key),
             "agent_emoji": a_info.get("emoji", "🤖"),
@@ -138,11 +236,22 @@ def list_agent_tasks(
             "task_type": t.task_type,
             "priority": t.priority,
             "status": t.status,
+            "approval_required": bool(t.approval_required),
+            "risk_level": t.risk_level or "low",
             "audited_by_manager": t.audited_by_manager,
             "audit_note": t.audit_note,
             "title": t.title,
             "summary": t.summary,
-            "payload": payload,
+            "payload": _parse_json_safe(t.payload_json, {}),
+            "structured_output": _parse_json_safe(t.output_data_json, {}),
+            "evidence": _parse_json_safe(t.evidence_json, []),
+            "tool_calls": _parse_json_safe(t.tool_calls_json, []),
+            "model_id": t.model_id,
+            "input_tokens": t.input_tokens or 0,
+            "output_tokens": t.output_tokens or 0,
+            "cost_usd": t.cost_usd or 0.0,
+            "duration_ms": t.duration_ms or 0,
+            "error_message": t.error_message,
             "created_at": t.created_at.isoformat() if t.created_at else None,
             "resolved_at": t.resolved_at.isoformat() if t.resolved_at else None,
         })
@@ -156,7 +265,7 @@ def list_agent_messages(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    """Agentlar arası canlı iletişim ve görev paslaşma akışını döner."""
+    """Yapısal görev devirleri (Structured Handoff) ve denetim kayıtları."""
     q = db.query(AgentMessage)
     if agent_key and agent_key != "all":
         q = q.filter((AgentMessage.from_agent == agent_key) | (AgentMessage.to_agent == agent_key))
@@ -164,11 +273,11 @@ def list_agent_messages(
 
     items = []
     for m in rows:
-        fa = AGENT_MAP.get(m.from_agent, {"name": m.from_agent, "emoji": "🤖", "color": "#94a3b8"})
+        fa = AGENT_PROFILES.get(m.from_agent, {"name": m.from_agent, "emoji": "🤖", "color": "#94a3b8"})
         ta = (
             {"name": "Can Murat (Siz)", "emoji": "⭐", "color": "#f8fafc"}
             if m.to_agent == "can_murat"
-            else AGENT_MAP.get(m.to_agent, {"name": m.to_agent, "emoji": "🤖", "color": "#94a3b8"})
+            else AGENT_PROFILES.get(m.to_agent, {"name": m.to_agent, "emoji": "🤖", "color": "#94a3b8"})
         )
         items.append({
             "id": m.id,
@@ -184,6 +293,10 @@ def list_agent_messages(
             "task_id": m.task_id,
             "message_type": m.message_type,
             "message": m.message,
+            "expected_output": m.expected_output,
+            "input_reference": m.input_reference,
+            "priority": m.priority or "medium",
+            "handoff_status": m.handoff_status or "delivered",
             "created_at": m.created_at.isoformat() if m.created_at else None,
         })
     return {"items": items, "total": len(items)}
@@ -195,8 +308,30 @@ def trigger_agent_cycle(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
+    """Tek ajan veya tüm ekip için Merkezi Orchestrator üzerinden gerçek tool tabanlı çalıştırma."""
     scope = (payload or {}).get("agent_key") or "all"
-    return run_agent_cycle(db, trigger_type="manual", agent_scope=scope)
+    return run_smart_scheduler_tick(db, force_scope=scope)
+
+
+@router.post("/chains/run")
+def run_agent_workflow_chain(
+    payload: Optional[dict] = None,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Uçtan uca satış hattı zinciri: Hakan -> Kaan -> Selin -> Emre -> Deniz -> Hakan."""
+    body = payload or {}
+    goal = (body.get("user_goal") or "").strip() or (
+        "Amasya'da yeni nakliye firmaları bul, mevcut CRM ile karşılaştır, temiz kayıtları çıkar, "
+        "satış potansiyellerini değerlendir ve uygun olanlar için VIP bağlantı taslakları hazırla."
+    )
+    return CentralAgentOrchestrator.run_workflow_chain(
+        db=db,
+        user_goal=goal,
+        city=body.get("city"),
+        sector=body.get("sector"),
+        dry_run=bool(body.get("dry_run", False)),
+    )
 
 
 @router.post("/toggle-autonomous")
@@ -211,6 +346,115 @@ def toggle_autonomous_mode(
     return {"autonomous": AUTONOMOUS_STATE}
 
 
+@router.get("/schedules")
+def list_agent_schedules(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    configs = ensure_schedule_configs(db)
+    return {
+        "cost_limit_usd": float(settings.AGENT_DAILY_COST_LIMIT_USD or 2.0),
+        "today_cost_usd": get_today_ai_cost_usd(db),
+        "items": [
+            {
+                "agent_key": c.agent_key,
+                "name": AGENT_PROFILES.get(c.agent_key, {}).get("name", c.agent_key),
+                "emoji": AGENT_PROFILES.get(c.agent_key, {}).get("emoji", "🤖"),
+                "enabled": c.enabled,
+                "trigger_mode": c.trigger_mode,
+                "interval_minutes": c.interval_minutes,
+                "run_hour_utc": c.run_hour_utc,
+                "last_run_at": c.last_run_at.isoformat() if c.last_run_at else None,
+            }
+            for c in configs
+        ],
+    }
+
+
+@router.put("/schedules/{agent_key}")
+def update_agent_schedule(
+    agent_key: str,
+    payload: dict,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    ensure_schedule_configs(db)
+    cfg = db.query(AgentScheduleConfig).filter(AgentScheduleConfig.agent_key == agent_key).first()
+    if not cfg:
+        raise HTTPException(status_code=404, detail="Ajan zamanlama kaydı bulunamadı.")
+    if "enabled" in payload:
+        cfg.enabled = bool(payload["enabled"])
+    if "trigger_mode" in payload and payload["trigger_mode"] in ("daily", "interval", "event_only"):
+        cfg.trigger_mode = payload["trigger_mode"]
+    if "interval_minutes" in payload and payload["interval_minutes"] is not None:
+        cfg.interval_minutes = max(10, min(1440, int(payload["interval_minutes"])))
+    if "run_hour_utc" in payload:
+        val = payload["run_hour_utc"]
+        cfg.run_hour_utc = None if val in (None, "") else max(0, min(23, int(val)))
+    db.commit()
+    return {
+        "agent_key": cfg.agent_key,
+        "enabled": cfg.enabled,
+        "trigger_mode": cfg.trigger_mode,
+        "interval_minutes": cfg.interval_minutes,
+        "run_hour_utc": cfg.run_hour_utc,
+    }
+
+
+@router.get("/test-center/scenarios")
+def list_test_center_scenarios(current_user=Depends(get_current_user)):
+    """8 ajan x 5 = 40 DRY-RUN test senaryosunu listeler."""
+    return {
+        "total": len(DRY_RUN_TEST_SUITE),
+        "items": [
+            {
+                "test_id": s["id"],
+                "agent_key": s["agent_key"],
+                "agent_name": AGENT_PROFILES.get(s["agent_key"], {}).get("name", s["agent_key"]),
+                "agent_emoji": AGENT_PROFILES.get(s["agent_key"], {}).get("emoji", "🤖"),
+                "name": s["name"],
+                "expected_tool": s["expected_tool"],
+                "checks": s["checks"],
+            }
+            for s in DRY_RUN_TEST_SUITE
+        ],
+    }
+
+
+@router.post("/test-center/run")
+def run_test_center(
+    payload: Optional[dict] = None,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Seçilen ajan veya tüm 40 senaryo için DRY-RUN test çalıştırır (DB'ye yazmaz)."""
+    agent_key = (payload or {}).get("agent_key") or "all"
+    return run_dry_run_tests(db, agent_key=agent_key)
+
+
+@router.post("/tasks/{task_id}/edit-approve")
+def edit_and_approve_agent_task(
+    task_id: int,
+    payload: dict,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Onay ekranında 'DÜZENLE + ONAYLA' akışı: mesaj/özet güncellenip onaylanır."""
+    task = db.query(AgentTask).filter(AgentTask.id == task_id).first()
+    if not task:
+        raise HTTPException(status_code=404, detail="Görev bulunamadı")
+    pl = _parse_json_safe(task.payload_json, {})
+    if payload.get("whatsapp_message") is not None:
+        pl["whatsapp_message"] = str(payload["whatsapp_message"])
+        if isinstance(pl.get("vip_drafts"), list) and pl["vip_drafts"]:
+            pl["vip_drafts"][0]["whatsapp_message"] = str(payload["whatsapp_message"])
+    if payload.get("summary") is not None:
+        task.summary = str(payload["summary"])
+    task.payload_json = json.dumps(pl, ensure_ascii=False)
+    db.commit()
+    return approve_agent_task(task_id=task_id, payload=payload, db=db, current_user=current_user)
+
+
 @router.post("/tasks/{task_id}/approve")
 def approve_agent_task(
     task_id: int,
@@ -221,23 +465,19 @@ def approve_agent_task(
     task = db.query(AgentTask).filter(AgentTask.id == task_id).first()
     if not task:
         raise HTTPException(status_code=404, detail="Görev bulunamadı")
-    task.status = "approved"
+    task.status = "COMPLETED"
     task.resolved_at = datetime.utcnow()
     created_customer_id = task.customer_id
 
-    # 1. Kaan'ın bulduğu yeni firmayı onayla -> GERÇEKTEN CRM'e yeni müşteri olarak ekle!
     if task.task_type == "lead_discovery" and not task.customer_id:
-        try:
-            pl = json.loads(task.payload_json or "{}")
-        except Exception:
-            pl = {}
+        pl = _parse_json_safe(task.payload_json, {})
         d10 = clean_phone_10(task.phone)
         fmt_p = format_phone_tr(d10) if d10 else task.phone
         new_cust = Customer(
             company_name=(task.company_name or "Yeni Firma")[:490],
             city=task.city or "Samsun",
             address=pl.get("address"),
-            phone=fmt_p if is_gsm_10(d10) else fmt_p,
+            phone=fmt_p,
             landline_phone=None if is_gsm_10(d10) else fmt_p,
             website=pl.get("website"),
             sector=(pl.get("sector") or "")[:190] or None,
@@ -246,7 +486,7 @@ def approve_agent_task(
             latitude=pl.get("latitude"),
             longitude=pl.get("longitude"),
             source="kaan_ai_discovery",
-            sales_notes=f"[Kaan AI Keşif] {pl.get('search_query') or ''} — Önerilen Araç: {pl.get('vehicle_label') or ''}",
+            sales_notes=f"[Kaan AI Keşif] {pl.get('search_query') or ''}",
             is_active=True,
             potential_score=65 if is_gsm_10(d10) else 45,
         )
@@ -254,23 +494,13 @@ def approve_agent_task(
         db.flush()
         task.customer_id = new_cust.id
         created_customer_id = new_cust.id
-        db.add(AgentMessage(
-            from_agent="selin",
-            to_agent="deniz",
-            customer_id=new_cust.id,
-            task_id=task.id,
-            message_type="handoff",
-            message=f"✅ Kaan'ın bulduğu '{new_cust.company_name}' ({new_cust.city}) CRM'e eklendi! {'GSM mevcut — VIP link sırasına alabilirsin.' if is_gsm_10(d10) else 'Sabit hatlı — aranıp GSM istenecek.'}",
-            created_at=datetime.utcnow(),
-        ))
 
-    # 2. VIP gönderim / takip göreviyse canlı CRM'de otomatik "VIP Atıldı" işaretle!
-    if task.task_type in ("vip_outreach_ready", "fleet_renewal") and task.customer_id:
+    if task.task_type in ("vip_outreach_ready", "vip_link_campaign_draft", "fleet_renewal") and task.customer_id:
         mark_vip_link_sent(
             db,
             task.customer_id,
             getattr(current_user, "id", None),
-            note=f"[AI Ekip - {task.agent_key.title()}] Onaylandı ve WhatsApp ile gönderildi.",
+            note=f"[AI Ekip - {task.agent_key.title()}] Onaylandı ve işleme alındı.",
             status="sent",
         )
 
@@ -281,6 +511,7 @@ def approve_agent_task(
         task_id=task.id,
         message_type="audit_pass",
         message=f"✅ Can Murat onayladı: '{task.title}' işleme alındı.",
+        handoff_status="approved",
         created_at=datetime.utcnow(),
     ))
     db.commit()
@@ -296,7 +527,17 @@ def reject_agent_task(
     task = db.query(AgentTask).filter(AgentTask.id == task_id).first()
     if not task:
         raise HTTPException(status_code=404, detail="Görev bulunamadı")
-    task.status = "rejected"
+    task.status = "CANCELLED"
     task.resolved_at = datetime.utcnow()
+    db.add(AgentMessage(
+        from_agent="hakan",
+        to_agent=task.agent_key,
+        customer_id=task.customer_id,
+        task_id=task.id,
+        message_type="audit_block",
+        message=f"❌ Can Murat reddetti: '{task.title}'.",
+        handoff_status="rejected",
+        created_at=datetime.utcnow(),
+    ))
     db.commit()
     return {"id": task.id, "status": task.status}
