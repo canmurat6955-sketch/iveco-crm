@@ -13,6 +13,15 @@ import {
   FiSliders, FiEye, FiX
 } from 'react-icons/fi';
 
+// Backend zamanları saat dilimi eki olmadan UTC döndürür; 'Z' eklenmezse tarayıcı yerel saat sanar.
+function formatVipDate(value) {
+  if (!value) return '';
+  const iso = /[zZ]|[+-]\d{2}:?\d{2}$/.test(value) ? value : `${value}Z`;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return ` · ${d.toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}`;
+}
+
 const DAILY_GOAL_OPTIONS = [20, 30, 50, 100];
 
 const SECTOR_PROFILES = [
@@ -324,6 +333,7 @@ export default function VipOutreachPlanner() {
           ...prev.summary,
           ready_gsm_pending: Math.max(0, (prev.summary?.ready_gsm_pending || 0) - (wasPending ? 1 : 0)),
           already_sent_or_opened: (prev.summary?.already_sent_or_opened || 0) + (wasPending ? 1 : 0),
+          already_sent: (prev.summary?.already_sent || 0) + (wasPending ? 1 : 0),
           sent_today: (prev.summary?.sent_today || 0) + (wasPending ? 1 : 0),
         },
         items: statusFilter === 'ready'
@@ -987,12 +997,12 @@ export default function VipOutreachPlanner() {
                       )}
                       {c.vip_link_status === 'opened' && (
                         <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '0.68rem', fontWeight: 800, background: 'rgba(16,185,129,0.2)', color: '#34d399' }}>
-                          👀 VIP Linki İnceledi
+                          👀 VIP Linki İnceledi{formatVipDate(c.vip_link_opened_at)}
                         </span>
                       )}
                       {c.vip_link_status === 'sent' && (
                         <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '0.68rem', fontWeight: 800, background: 'rgba(56,189,248,0.2)', color: '#7dd3fc' }}>
-                          ✅ VIP Link Atıldı
+                          ✅ VIP Link Atıldı{formatVipDate(c.vip_link_sent_at)}
                         </span>
                       )}
                       {c.source === 'erc_oto_excel' && (

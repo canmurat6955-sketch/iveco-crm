@@ -1173,6 +1173,16 @@ class DiscoveryService:
             data.phone = None
             data.matched_customer_id = None
 
+        # Kişiye özel VIP link (?cid=) açıldıysa müşteriyi anında "VIP Linki İnceledi" yap.
+        # Commit aşağıdaki kayıt/güncelleme adımlarında yapılır.
+        if not is_heartbeat and data.matched_customer_id:
+            try:
+                from app.modules.crm.vip_outreach_service import is_personal_vip_link_url, mark_vip_link_opened
+                if is_personal_vip_link_url(data.page_url):
+                    mark_vip_link_opened(self.db, data.matched_customer_id)
+            except Exception as exc:
+                print(f"[VIP open] Müşteri durumu güncellenemedi: {exc}")
+
         # Aynı IP'den son 10 dakika içinde oluşturulmuş aktif oturum kaydı varsa:
         # - Heartbeat ise sadece süreyi ve scroll derinliğini güncelle (yeni satır açma).
         # - Aynı ziyaretçinin peş peşe yaptığı adımları (Araç Grubu Seçimi -> Şasi Boyu Seçimi -> Taksit & 6 Ay Erteleme Hesabı)
@@ -1202,6 +1212,14 @@ class DiscoveryService:
                     and (not data.source or not recent_sig.source or data.source == recent_sig.source or is_heartbeat)
                 )
 
+                prev_q = str(recent_sig.search_query or "")
+                new_q = str(data.search_query or "")
+                is_new_generic_open = (
+                    "Linkine Tıkladı" in new_q
+                    or "Linki Açıldı" in new_q
+                    or "Araç Seçiciyi Açtı" in new_q
+                )
+
                 if is_heartbeat and is_same_visitor_session:
                     recent_sig.duration_seconds = max(recent_sig.duration_seconds or 0, data.duration_seconds or 0)
                     recent_sig.scroll_depth = max(recent_sig.scroll_depth or 0, data.scroll_depth or 0)
@@ -1219,13 +1237,6 @@ class DiscoveryService:
                         "is_heartbeat_only": True,
                     }
 
-                prev_q = str(recent_sig.search_query or "")
-                new_q = str(data.search_query or "")
-                is_new_generic_open = (
-                    "Linkine Tıkladı" in new_q
-                    or "Linki Açıldı" in new_q
-                    or "Araç Seçiciyi Açtı" in new_q
-                )
                 if is_same_visitor_session:
                     recent_sig.duration_seconds = max(recent_sig.duration_seconds or 0, data.duration_seconds or 0)
                     recent_sig.scroll_depth = max(recent_sig.scroll_depth or 0, data.scroll_depth or 0)

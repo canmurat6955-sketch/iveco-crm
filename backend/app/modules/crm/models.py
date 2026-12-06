@@ -50,6 +50,7 @@ class Customer(Base):
     # VIP Link gönderim takibi
     vip_link_sent_at = Column(DateTime, nullable=True, index=True)
     vip_link_status = Column(String(30), nullable=True, index=True)  # None=bekliyor | sent=atıldı | opened=inceledi
+    vip_link_opened_at = Column(DateTime, nullable=True)  # Müşterinin kişiye özel (cid'li) linki son açtığı an (UTC)
 
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))

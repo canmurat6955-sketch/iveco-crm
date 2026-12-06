@@ -3,7 +3,7 @@ import os
 from PIL import Image
 
 src_path = r"C:\Users\Murat\.gemini\antigravity\brain\1e5e0c54-8add-48bd-bdd6-0d5930c46491\logo512_1786294997885.png"
-dest_dir = r"C:\Users\Murat\.gemini\antigravity\scratch\iveco-crm\frontend\public"
+dest_dir = r"C:\Projeler\iveco-crm\frontend\public"
 
 os.makedirs(dest_dir, exist_ok=True)
 

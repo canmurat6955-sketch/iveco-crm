@@ -67,6 +67,7 @@ class CustomerUpdate(BaseModel):
     is_active: Optional[bool] = None
     vip_link_sent_at: Optional[datetime] = None
     vip_link_status: Optional[str] = None
+    vip_link_opened_at: Optional[datetime] = None
     
     # GPS ve Google Places
     google_place_id: Optional[str] = None
@@ -113,6 +114,7 @@ class CustomerResponse(BaseModel):
     # VIP Link gönderim takibi
     vip_link_sent_at: Optional[datetime] = None
     vip_link_status: Optional[str] = None
+    vip_link_opened_at: Optional[datetime] = None
 
     created_at: datetime
     updated_at: datetime

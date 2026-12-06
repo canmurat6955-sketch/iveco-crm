@@ -2,7 +2,7 @@
 VIP Link Planlama Merkezi, Otomatik Mükerrer Birleştirme ve ERC OTO Toplu Senkronizasyon Servisi.
 """
 
-from datetime import datetime, timezone, date
+from datetime import datetime, timezone, date, timedelta
 import re
 from collections import defaultdict
 from typing import Optional, List, Dict, Any
@@ -221,8 +221,10 @@ def safe_merge_customer(db: Session, primary: Customer, sec: Customer) -> None:
     # 4. Preserve VIP link sent/opened status
     if _vip_rank(sec.vip_link_status) > _vip_rank(primary.vip_link_status):
         primary.vip_link_status = sec.vip_link_status
-    if sec.vip_link_sent_at and (not primary.vip_link_sent_at or str(sec.vip_link_sent_at)[:19] > str(primary.vip_link_sent_at)[:19]):
+    if sec.vip_link_sent_at and (not primary.vip_link_sent_at or _to_naive_utc(sec.vip_link_sent_at) > _to_naive_utc(primary.vip_link_sent_at)):
         primary.vip_link_sent_at = sec.vip_link_sent_at
+    if sec.vip_link_opened_at and (not primary.vip_link_opened_at or _to_naive_utc(sec.vip_link_opened_at) > _to_naive_utc(primary.vip_link_opened_at)):
+        primary.vip_link_opened_at = sec.vip_link_opened_at
 
     # 5. Merge sales notes cleanly without duplicating
     if sec.sales_notes and sec.sales_notes.strip():
@@ -235,15 +237,67 @@ def safe_merge_customer(db: Session, primary: Customer, sec: Customer) -> None:
     db.flush()
 
 
+# Bir etkileşim/aktivite notunun gerçekten VIP link gönderimi olduğunu gösteren işaretler
+# (sadece "whatsapp" türü yetmez: sıradan WhatsApp mesajları VIP link sayılmamalı)
+VIP_SENT_MARKERS = ("vip link", "[vip", "fiyat-listesi", "dijital showroom")
+
+
+def _is_vip_sent_text(*texts: Optional[str]) -> bool:
+    for t in texts:
+        low = (t or "").lower()
+        if any(m in low for m in VIP_SENT_MARKERS):
+            return True
+    return False
+
+
+def _to_naive_utc(value: Any) -> Optional[datetime]:
+    """DB'den gelen datetime/str değerini karşılaştırılabilir naive UTC datetime'a çevirir."""
+    if value is None:
+        return None
+    if isinstance(value, str):
+        try:
+            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+    if not isinstance(value, datetime):
+        return None
+    if value.tzinfo is not None:
+        value = value.astimezone(timezone.utc).replace(tzinfo=None)
+    return value
+
+
+def is_personal_vip_link_url(page_url: Optional[str]) -> bool:
+    """Kişiye özel VIP link (buildCustomerVipPortalLink) her zaman ?cid=<müşteri id> taşır."""
+    return bool(page_url) and re.search(r"[?&]cid=\d+", page_url) is not None
+
+
+def mark_vip_link_opened(db: Session, customer_id: int, opened_at: Optional[datetime] = None) -> bool:
+    """
+    Müşteri kişiye özel VIP linkini açtığında çağrılır: durumu 'opened' yapar ve
+    vip_link_opened_at'i günceller. vip_link_sent_at'e DOKUNMAZ (gönderim zamanı korunur).
+    Commit çağırana aittir. Müşteri bulunamazsa False döner.
+    """
+    cust = db.query(Customer).filter(Customer.id == customer_id).first()
+    if not cust:
+        return False
+    opened_at = _to_naive_utc(opened_at) or datetime.utcnow()
+    cust.vip_link_status = "opened"
+    prev = _to_naive_utc(cust.vip_link_opened_at)
+    if not prev or opened_at > prev:
+        cust.vip_link_opened_at = opened_at
+    return True
+
+
 def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
     """
-    Daha önce VIP link gönderilmiş veya linke tıklamış müşterileri otomatik tespit edip
-    vip_link_status ('opened' / 'sent') ve vip_link_sent_at alanlarına işler.
+    Geçmiş kayıtlardan VIP link durumunu eşitler (sadece yükseltir, hiçbir durumu düşürmez):
+    - 'opened': müşterinin kişiye özel (?cid=) VIP linkinden gelen portal sinyali varsa.
+      Telefon / firma adı benzerliği ile tahmini eşleştirme YAPILMAZ.
+    - 'sent': notunda VIP link gönderim işareti olan WhatsApp etkileşimi veya satış aktivitesi varsa.
+    Açılma zamanı vip_link_opened_at'e yazılır; vip_link_sent_at sadece boşsa gönderim kaydının zamanıyla doldurulur.
     """
     customers = db.query(Customer).filter(Customer.is_active == True).all()
     by_id: Dict[int, Customer] = {c.id: c for c in customers}
-    by_phone: Dict[str, List[Customer]] = defaultdict(list)
-    by_name: Dict[str, List[Customer]] = defaultdict(list)
 
     cleaned_names = 0
     opened_ids = set()
@@ -253,116 +307,54 @@ def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
         if c.company_name and "WhatsApp Özel Müşteri" in c.company_name:
             c.company_name = strip_vip_suffix(c.company_name)
             cleaned_names += 1
-            if _vip_rank(c.vip_link_status) < 2:
-                c.vip_link_status = "opened"
-                if not c.vip_link_sent_at:
-                    c.vip_link_sent_at = datetime.utcnow()
-            opened_ids.add(c.id)
 
-        for field in (c.phone, c.landline_phone):
-            d = clean_phone_10(field)
-            if d:
-                by_phone[d].append(c)
-        nk = norm_company_strict(c.company_name)
-        if len(nk) >= 5:
-            by_name[nk].append(c)
-
-    # Also index CustomerContact phones
-    for ct in db.query(CustomerContact).all():
-        d = clean_phone_10(ct.phone)
-        if d and ct.customer_id in by_id:
-            if by_id[ct.customer_id] not in by_phone[d]:
-                by_phone[d].append(by_id[ct.customer_id])
-
-    # 1. Scan web_intent_signals (anyone who opened a VIP / WhatsApp / custom link)
+    # 1. Kişiye özel VIP linkten gelen portal sinyalleri -> 'opened'
     try:
         with db.begin_nested():
             rows = db.execute(text(
-                "SELECT matched_customer_id, phone, company_name, source, created_at "
-                "FROM web_intent_signals"
+                "SELECT matched_customer_id, page_url, created_at "
+                "FROM web_intent_signals WHERE matched_customer_id IS NOT NULL"
             )).fetchall()
-        for row in rows:
-            mcid, vphone, cname, src, created_at = row[0], row[1], row[2], (row[3] or "").lower(), row[4]
-            matched_list: List[Customer] = []
-            if mcid and mcid in by_id:
-                matched_list.append(by_id[mcid])
-            d = clean_phone_10(vphone)
-            if d and d in by_phone:
-                matched_list.extend(by_phone[d])
-            if not matched_list and cname:
-                nk = norm_company_strict(cname)
-                if len(nk) >= 5 and nk in by_name:
-                    matched_list.extend(by_name[nk])
-
-            for c in matched_list:
-                if _vip_rank(c.vip_link_status) < 2:
-                    c.vip_link_status = "opened"
-                if created_at and (not c.vip_link_sent_at or str(created_at)[:19] > str(c.vip_link_sent_at)[:19]):
-                    if isinstance(created_at, str):
-                        try:
-                            c.vip_link_sent_at = datetime.fromisoformat(created_at.replace("Z", "+00:00")).replace(tzinfo=None)
-                        except Exception:
-                            c.vip_link_sent_at = datetime.utcnow()
-                    else:
-                        c.vip_link_sent_at = created_at.replace(tzinfo=None) if getattr(created_at, "tzinfo", None) else created_at
-                elif not c.vip_link_sent_at:
-                    c.vip_link_sent_at = datetime.utcnow()
-                opened_ids.add(c.id)
-    except Exception:
-        pass
-
-    # 2. Scan customer_interactions (VIP link sent via CRM WhatsApp button)
-    try:
-        with db.begin_nested():
-            rows = db.execute(text(
-                "SELECT customer_id, interaction_type, notes, created_at "
-                "FROM customer_interactions"
-            )).fetchall()
-        for row in rows:
-            cid, itype, notes, created_at = row[0], (row[1] or "").lower(), (row[2] or "").lower(), row[3]
-            if cid not in by_id:
+        for mcid, page_url, created_at in rows:
+            if mcid not in by_id or not is_personal_vip_link_url(page_url):
                 continue
-            if itype == "whatsapp" or "vip" in notes or "fiyat-listesi" in notes or "dijital showroom" in notes:
-                c = by_id[cid]
-                if _vip_rank(c.vip_link_status) < 1:
-                    c.vip_link_status = "sent"
-                if not c.vip_link_sent_at:
-                    if isinstance(created_at, str):
-                        try:
-                            c.vip_link_sent_at = datetime.fromisoformat(created_at.replace("Z", "+00:00")).replace(tzinfo=None)
-                        except Exception:
-                            c.vip_link_sent_at = datetime.utcnow()
-                    elif created_at:
-                        c.vip_link_sent_at = created_at.replace(tzinfo=None) if getattr(created_at, "tzinfo", None) else created_at
-                    else:
-                        c.vip_link_sent_at = datetime.utcnow()
-                sent_ids.add(c.id)
-    except Exception:
-        pass
+            mark_vip_link_opened(db, mcid, created_at)
+            opened_ids.add(mcid)
+    except Exception as exc:
+        print(f"[VIP sync] web_intent_signals taranamadı: {exc}")
 
-    # 3. Scan sales_activities
+    def _mark_sent(cid: int, created_at: Any) -> None:
+        c = by_id[cid]
+        if _vip_rank(c.vip_link_status) < 1:
+            c.vip_link_status = "sent"
+        if not c.vip_link_sent_at:
+            c.vip_link_sent_at = _to_naive_utc(created_at) or datetime.utcnow()
+        sent_ids.add(cid)
+
+    # 2. CRM etkileşimleri (VIP Planlama / WhatsApp butonu notları) -> 'sent'
     try:
         with db.begin_nested():
             rows = db.execute(text(
-                "SELECT customer_id, activity_type, message_content, notes, created_at "
-                "FROM sales_activities"
+                "SELECT customer_id, interaction_type, notes, created_at FROM customer_interactions"
             )).fetchall()
-        for row in rows:
-            cid, atype, msg, notes, created_at = row[0], (row[1] or "").lower(), (row[2] or "").lower(), (row[3] or "").lower(), row[4]
-            if cid not in by_id:
-                continue
-            if atype == "whatsapp" or "vip" in msg or "fiyat-listesi" in msg or "vip" in notes:
-                c = by_id[cid]
-                if _vip_rank(c.vip_link_status) < 1:
-                    c.vip_link_status = "sent"
-                if not c.vip_link_sent_at:
-                    if isinstance(created_at, datetime):
-                        c.vip_link_sent_at = created_at.replace(tzinfo=None) if getattr(created_at, "tzinfo", None) else created_at
-                    else:
-                        c.vip_link_sent_at = datetime.utcnow()
-                sent_ids.add(c.id)
-    except Exception:
-        pass
+        for cid, itype, notes, created_at in rows:
+            # Portal ziyaretleri 'web' türüyle ve "VIP Link" geçen notla yazılır: gönderim sayılmaz
+            if cid in by_id and (itype or "").lower() == "whatsapp" and _is_vip_sent_text(notes):
+                _mark_sent(cid, created_at)
+    except Exception as exc:
+        print(f"[VIP sync] customer_interactions taranamadı: {exc}")
+
+    # 3. Satış aktiviteleri -> 'sent'
+    try:
+        with db.begin_nested():
+            rows = db.execute(text(
+                "SELECT customer_id, activity_type, message_content, notes, created_at FROM sales_activities"
+            )).fetchall()
+        for cid, atype, msg, notes, created_at in rows:
+            if cid in by_id and (atype or "").lower() == "whatsapp" and _is_vip_sent_text(msg, notes):
+                _mark_sent(cid, created_at)
+    except Exception as exc:
+        print(f"[VIP sync] sales_activities taranamadı: {exc}")
 
     db.commit()
     return {
@@ -391,10 +383,6 @@ def deduplicate_crm_auto(db: Session, max_groups: int = 20) -> Dict[str, Any]:
                 cities_normalized += 1
         if c.company_name and "WhatsApp Özel Müşteri" in c.company_name:
             c.company_name = strip_vip_suffix(c.company_name)
-            if _vip_rank(c.vip_link_status) < 2:
-                c.vip_link_status = "opened"
-                if not c.vip_link_sent_at:
-                    c.vip_link_sent_at = datetime.utcnow()
             names_cleaned += 1
 
     db.flush()
@@ -650,11 +638,14 @@ def get_vip_outreach_plan(
         Customer.source,
         Customer.vip_link_status,
         Customer.vip_link_sent_at,
+        Customer.vip_link_opened_at,
         Customer.sales_notes,
         Customer.pipeline_stage,
     ).filter(Customer.is_active == True).all()
 
-    today_utc = datetime.now(timezone.utc).date()
+    # "Bugün" Türkiye saatine (UTC+3, yaz saati yok) göre; DB'deki zamanlar naive UTC
+    tr_offset = timedelta(hours=3)
+    today_tr = (datetime.utcnow() + tr_offset).date()
 
     summary = {
         "total_customers": len(all_rows),
@@ -679,7 +670,7 @@ def get_vip_outreach_plan(
 
     filtered = []
     for r in all_rows:
-        cid, cname, ccity, cdistrict, cphone, cland, csector, csource, vstatus, vsent_at, cnotes, cstage = r
+        cid, cname, ccity, cdistrict, cphone, cland, csector, csource, vstatus, vsent_at, vopened_at, cnotes, cstage = r
         norm_ct = norm_city_tr(ccity) if ccity else "Belirtilmemiş"
         d_phone = clean_phone_10(cphone)
         d_land = clean_phone_10(cland)
@@ -687,10 +678,9 @@ def get_vip_outreach_plan(
         has_landline = (bool(d_phone) and not has_gsm) or bool(d_land)
         is_sent_or_opened = vstatus in ("sent", "opened")
 
-        if vsent_at:
-            sent_d = vsent_at.date() if hasattr(vsent_at, "date") else None
-            if sent_d == today_utc:
-                summary["sent_today"] += 1
+        sent_utc = _to_naive_utc(vsent_at)
+        if sent_utc and (sent_utc + tr_offset).date() == today_tr:
+            summary["sent_today"] += 1
 
         if is_sent_or_opened:
             summary["already_sent_or_opened"] += 1
@@ -751,6 +741,7 @@ def get_vip_outreach_plan(
             "source": csource,
             "vip_link_status": vstatus,
             "vip_link_sent_at": vsent_at.isoformat() if vsent_at else None,
+            "vip_link_opened_at": vopened_at.isoformat() if vopened_at else None,
             "pipeline_stage": cstage,
             "sales_notes": cnotes,
         })
@@ -761,7 +752,11 @@ def get_vip_outreach_plan(
         "Kastamonu": 8, "Sivas": 9, "İstanbul": 10, "Ankara": 11
     }
     if status_filter == "sent":
-        filtered.sort(key=lambda x: (x["vip_link_sent_at"] or "", x["id"]), reverse=True)
+        # En son hareket (açılma veya gönderim) en üstte
+        filtered.sort(
+            key=lambda x: (max(x["vip_link_opened_at"] or "", x["vip_link_sent_at"] or ""), x["id"]),
+            reverse=True,
+        )
     else:
         filtered.sort(key=lambda x: (PRIORITY_ORDER.get(x["city"], 99), tr_ascii(x["company_name"])))
 

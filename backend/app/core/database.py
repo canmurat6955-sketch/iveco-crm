@@ -165,6 +165,7 @@ def create_all_tables():
         "ALTER TABLE customers ADD COLUMN landline_phone VARCHAR(50)",
         "ALTER TABLE customers ADD COLUMN vip_link_sent_at TIMESTAMP",
         "ALTER TABLE customers ADD COLUMN vip_link_status VARCHAR(30)",
+        "ALTER TABLE customers ADD COLUMN vip_link_opened_at TIMESTAMP",
         "ALTER TABLE agent_tasks ADD COLUMN parent_task_id INTEGER",
         "ALTER TABLE agent_tasks ADD COLUMN idempotency_key VARCHAR(160)",
         "ALTER TABLE agent_tasks ADD COLUMN input_data_json TEXT",
