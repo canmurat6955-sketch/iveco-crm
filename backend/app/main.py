@@ -4,6 +4,7 @@ FastAPI Application Entry Point
 """
 import os
 import asyncio
+from datetime import datetime
 from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, HTTPException
@@ -29,7 +30,7 @@ async def _autonomous_agents_loop():
                 db = SessionLocal()
                 try:
                     res = run_smart_scheduler_tick(db, force_scope=None)
-                    AUTONOMOUS_STATE["last_run_at"] = datetime.utcnow().isoformat() if "datetime" in globals() else None
+                    AUTONOMOUS_STATE["last_run_at"] = datetime.utcnow().isoformat()
                     if res.get("ran_agents"):
                         print(f"[Smart Agent Scheduler] Çalışan: {[r['agent'] for r in res['ran_agents']]}")
                 finally:
