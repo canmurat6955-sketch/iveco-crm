@@ -667,7 +667,7 @@ export default function DiscoveryList() {
                     }}
                   >
                     <div className="flex justify-between items-start w-full flex-wrap gap-4">
-                      <div className="flex-1 min-w-[280px]">
+                      <div className="flex-1" style={{ minWidth: 'min(280px, 100%)' }}>
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-semibold text-base" style={{ color: 'var(--text-heading)' }}>{biz.company_name}</span>
                           {biz.rating && <span className="badge badge-amber">★ {biz.rating}</span>}
@@ -800,7 +800,7 @@ export default function DiscoveryList() {
                 {tenders.map(t => (
                   <div key={t.id} className="list-item" style={{ padding: '1.25rem', background: 'var(--bg-input)', borderLeft: '4px solid var(--accent-purple)' }}>
                     <div className="flex justify-between items-start w-full flex-wrap gap-4">
-                      <div className="flex-1 min-w-[280px]">
+                      <div className="flex-1" style={{ minWidth: 'min(280px, 100%)' }}>
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-bold text-base" style={{ color: 'var(--text-heading)' }}>{t.title}</span>
                           {t.tender_number && <span className="badge badge-blue">İKN: {t.tender_number}</span>}
@@ -1000,7 +1000,7 @@ export default function DiscoveryList() {
             </div>
 
             {bodybuilders.length > 0 ? (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', gap: '1rem' }}>
                 {bodybuilders.map(bb => (
                   <div key={bb.id} className="card glass-card">
                     <div className="flex justify-between items-start mb-2">

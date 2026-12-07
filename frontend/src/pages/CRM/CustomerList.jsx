@@ -290,7 +290,7 @@ export default function CustomerList() {
 
       {/* Toolbar */}
       <div className="flex items-center justify-between mb-6" style={{ flexWrap: 'wrap', gap: '1rem' }}>
-        <div className="flex gap-3" style={{ flex: 1, maxWidth: 740, flexWrap: 'wrap' }}>
+        <div className="flex gap-3 customer-toolbar-filters" style={{ flex: 1, maxWidth: 740, flexWrap: 'wrap' }}>
           <input className="form-input" placeholder="Firma adı, telefon veya e-posta ile ara..." value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} style={{ minWidth: 200, flex: 1 }} />
           <select className="form-select" style={{ width: 175 }} value={city} onChange={e => { setCity(e.target.value); setPage(1); }}>
             <option value="target_9">🎯 Hedef 9 İl (Tümü)</option>

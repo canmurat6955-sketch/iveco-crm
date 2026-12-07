@@ -391,7 +391,7 @@ export default function CampaignList() {
                 <div style={{
                   marginTop: 14,
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))',
                   gap: '0.75rem'
                 }}>
                   {recipients.map(r => (
@@ -472,7 +472,7 @@ export default function CampaignList() {
           )}
 
           {/* Matris Kartları Grid */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))', gap: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(360px, 100%), 1fr))', gap: '1.25rem' }}>
             {financingMatrices.map(matrix => {
               let tiers = [];
               try {
@@ -624,7 +624,7 @@ export default function CampaignList() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: '1.25rem' }}>
             {campaigns.map(c => (
               <div key={c.id} className="card" style={{ position: 'relative' }}>
                 <div className="flex items-center justify-between mb-4">

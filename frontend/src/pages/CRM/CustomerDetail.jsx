@@ -589,17 +589,17 @@ export default function CustomerDetail() {
         <FiArrowLeft size={16} /> Müşteri Listesi
       </button>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1.5rem' }}>
+      <div className="cd-main-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)', gap: '1.5rem' }}>
         {/* Main Info */}
         <div className="card">
-          <div className="flex items-center justify-between mb-6">
-            <div>
+          <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
+            <div style={{ minWidth: 0 }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 800 }}>{customer.company_name}</h2>
               <p className="text-muted" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
                 <FiMapPin size={14} /> {customer.city}{customer.district ? ` / ${customer.district}` : ''}
               </p>
             </div>
-            <div className="flex gap-2 flex-wrap">
+            <div className="flex gap-2 flex-wrap" style={{ minWidth: 0, maxWidth: '100%' }}>
               <button className="btn btn-primary btn-sm" onClick={openEditModal} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <FiEdit2 size={15} /> Düzenle
               </button>
@@ -1602,7 +1602,7 @@ export default function CustomerDetail() {
           </button>
         </div>
         {contacts.length > 0 ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: '0.75rem' }}>
             {contacts.map(c => {
               const roleColors = {
                 'Patron': '#ef4444', 'Sahip': '#ef4444', 'Müdür': '#3b82f6', 'Yönetici': '#3b82f6',
@@ -1652,7 +1652,7 @@ export default function CustomerDetail() {
           </button>
         </div>
         {proformas.length > 0 ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '0.75rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: '0.75rem' }}>
             {proformas.map(p => (
               <div key={p.id} style={{
                 background: 'var(--bg-input)', borderRadius: 'var(--radius-md)', padding: '0.875rem',
@@ -1704,7 +1704,7 @@ export default function CustomerDetail() {
         </div>
 
         {vehicleInterests.length > 0 ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem', padding: '1.25rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '1rem', padding: '1.25rem' }}>
             {vehicleInterests.map(inter => {
               const v = inter.vehicle;
               const vTitle = v?.display_title || `${v?.vehicle_group || 'IVECO'} ${v?.model_code || ''}`;
@@ -1892,7 +1892,7 @@ export default function CustomerDetail() {
         </div>
 
         {fleet.length > 0 ? (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '0.85rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: '0.85rem' }}>
             {fleet.map(veh => {
               return (
                 <div key={veh.id} style={{

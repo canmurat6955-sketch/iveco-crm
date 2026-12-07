@@ -517,7 +517,7 @@ export default function Workbench() {
                     <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px', color: '#fbbf24' }}>
                       <FiAlertCircle size={18} /> Takip Günü Gelen / Geciken Müşteriler ({todayData.followups.length})
                     </h3>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '12px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))', gap: '12px' }}>
                       {todayData.followups.map(c => renderCallCard(c, loadTodayQueue, openWhatsAppModal, openCallModal))}
                     </div>
                   </div>
@@ -529,7 +529,7 @@ export default function Workbench() {
                     <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px', color: '#38bdf8' }}>
                       <FiClock size={18} /> 7+ Gündür Görüşülmeyen Sıcak Fırsatlar ({todayData.stale_pipeline.length})
                     </h3>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '12px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))', gap: '12px' }}>
                       {todayData.stale_pipeline.map(c => renderCallCard(c, loadTodayQueue, openWhatsAppModal, openCallModal))}
                     </div>
                   </div>
@@ -541,7 +541,7 @@ export default function Workbench() {
                     <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px', color: '#10b981' }}>
                       <FiCheckCircle size={18} /> Hedef İllerde Yeni Aranacak Yüksek Öncelikli Firmalar ({todayData.new_calls.length})
                     </h3>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '12px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))', gap: '12px' }}>
                       {todayData.new_calls.map(c => renderCallCard(c, loadTodayQueue, openWhatsAppModal, openCallModal))}
                     </div>
                   </div>
@@ -892,7 +892,7 @@ export default function Workbench() {
                       </button>
                     </div>
 
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: '10px' }}>
                       {g.customers.map(c => {
                         const isPrimary = c.id === currentPrimaryId;
                         return (

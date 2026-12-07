@@ -147,7 +147,7 @@ export default function TodayOpportunitiesCard({
         {activeTab === 'unvisited_a' && (
           <div>
             {(fieldAssistant?.unvisited_a?.length > 0) ? (
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(320px, 1fr))', gap: '0.85rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '0.85rem' }}>
                 {fieldAssistant.unvisited_a.map((item, idx) => (
                   <div
                     key={idx}
@@ -263,7 +263,7 @@ export default function TodayOpportunitiesCard({
         {activeTab === 'quote_pending' && (
           <div>
             {((fieldAssistant?.proposals_pending?.length > 0) || (opportunities?.quote_pending?.length > 0)) ? (
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(320px, 1fr))', gap: '0.85rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '0.85rem' }}>
                 {[...(fieldAssistant?.proposals_pending || []), ...(opportunities?.quote_pending || [])].map((item, idx) => (
                   <div
                     key={idx}
@@ -338,7 +338,7 @@ export default function TodayOpportunitiesCard({
         {activeTab === 'follow_ups' && (
           <div>
             {((fieldAssistant?.follow_ups?.length > 0) || (opportunities?.follow_up_needed?.length > 0)) ? (
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(320px, 1fr))', gap: '0.85rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '0.85rem' }}>
                 {[...(fieldAssistant?.follow_ups || []), ...(opportunities?.follow_up_needed || [])].map((item, idx) => (
                   <div
                     key={idx}
@@ -414,7 +414,7 @@ export default function TodayOpportunitiesCard({
         {activeTab === 'new_discoveries' && (
           <div>
             {(fieldAssistant?.new_discoveries?.length > 0) ? (
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(320px, 1fr))', gap: '0.85rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '0.85rem' }}>
                 {fieldAssistant.new_discoveries.map((item, idx) => (
                   <div
                     key={idx}
@@ -477,7 +477,7 @@ export default function TodayOpportunitiesCard({
         {activeTab === 'hot_leads' && (
           <div>
             {(opportunities?.hot_leads?.length > 0 || opportunities?.stock_matches?.length > 0) ? (
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(320px, 1fr))', gap: '0.85rem' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '0.85rem' }}>
                 {[...(opportunities?.hot_leads || []), ...(opportunities?.stock_matches || [])].map((item, idx) => (
                   <div
                     key={idx}

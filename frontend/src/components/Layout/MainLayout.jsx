@@ -27,6 +27,12 @@ export default function MainLayout() {
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
   );
+  // Ana ekrana eklenmiş (tam ekran) iOS: saat/çentik alanı için büyük üst boşluk gerekir.
+  // Safari sekmesinde adres çubuğu zaten var; orada ekstra 48px boşa yer kaplıyordu.
+  const isIOSStandalone = isIOS && typeof window !== 'undefined' && (
+    window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+  );
 
   if (isMobile) {
     return (
@@ -42,7 +48,7 @@ export default function MainLayout() {
             backdropFilter: 'blur(12px)',
             WebkitBackdropFilter: 'blur(12px)',
             borderBottom: '1px solid rgba(56, 189, 248, 0.25)',
-            paddingTop: isIOS
+            paddingTop: isIOSStandalone
               ? 'max(48px, calc(env(safe-area-inset-top, 44px) + 8px))'
               : 'max(12px, calc(env(safe-area-inset-top, 12px) + 6px))',
             paddingBottom: '8px',

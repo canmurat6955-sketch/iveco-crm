@@ -102,7 +102,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
             Kritik eşikte filo yenileme alarmı bulunmuyor.
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))', gap: '14px' }}>
             {filteredItems.map((item) => (
               <div
                 key={item.id}

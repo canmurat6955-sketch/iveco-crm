@@ -230,7 +230,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
         {/* Modal Gövdesi: 2 Sütunlu Grid */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))',
           gap: 16,
           padding: '20px 22px',
           overflowY: 'auto',

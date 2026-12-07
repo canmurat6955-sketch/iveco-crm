@@ -2131,6 +2131,12 @@ IVECO ERC Samsun Otomotiv
     /iPad|iPhone|iPod/.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
   );
+  // Büyük üst boşluk ve sabit koyu şerit sadece ana ekrana eklenmiş tam ekran iOS'ta gerekli;
+  // Safari / WhatsApp içi tarayıcıda içeriği gereksiz yere aşağı itip üstünü kapatıyordu.
+  const isIOSStandaloneView = isIOSDevice && typeof window !== 'undefined' && (
+    window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+  );
 
   return (
     <div style={{
@@ -2142,10 +2148,10 @@ IVECO ERC Samsun Otomotiv
       color: '#f1f5f9',
       fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
       padding: isMobileView
-        ? `${isIOSDevice ? 'max(52px, calc(env(safe-area-inset-top, 44px) + 10px))' : 'max(18px, calc(env(safe-area-inset-top, 14px) + 10px))'} 10px 88px`
+        ? `${isIOSStandaloneView ? 'max(52px, calc(env(safe-area-inset-top, 44px) + 10px))' : 'max(18px, calc(env(safe-area-inset-top, 14px) + 10px))'} 10px 88px`
         : '16px 12px 60px'
     }}>
-      {isMobileView && isIOSDevice && (
+      {isMobileView && isIOSStandaloneView && (
         <div style={{
           position: 'fixed',
           top: 0,

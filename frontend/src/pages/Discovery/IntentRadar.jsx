@@ -1634,7 +1634,7 @@ export default function IntentRadar() {
       {/* ── BÜYÜK VE NET 2 ANA GÖRÜNÜM SEÇİCİ (VARSAYILAN: KOMPLE LİNK GİRİŞLERİ) ── */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
         gap: '12px',
         marginBottom: '16px'
       }}>
@@ -1915,7 +1915,7 @@ export default function IntentRadar() {
       {showReportPanel && (
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))',
           gap: '16px',
           marginBottom: '22px'
         }}>

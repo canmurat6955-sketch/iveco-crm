@@ -1988,9 +1988,41 @@ a:hover { text-decoration: underline; }
     max-width: 100%;
     height: auto;
   }
-  /* Uzun firma adları / linkler kutuyu taşırmasın */
+  /* Uzun firma adları / linkler kutuyu taşırmasın.
+     'anywhere' yerine 'break-word': anywhere min-content genişliğini tek harfe indiriyor,
+     grid/flex sütunlarını harf harf ezip metni dikey diziyordu. */
   .card, .glass-card {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  /* Müşteri detay: 2fr/1fr iki sütun telefonda tek sütuna insin */
+  .cd-main-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 1rem !important;
+  }
+  /* Araç yönetimi tabloları: hücreler bölünmesin, tablo kendi kutusunda yatay kaysın */
+  .vm-table-wrap .table th,
+  .vm-table-wrap .table td {
+    white-space: nowrap;
+  }
+  /* Müşteri listesi filtreleri: arama tam satır, seçimler ikişer ikişer */
+  .customer-toolbar-filters > input {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+  .customer-toolbar-filters > select {
+    flex: 1 1 calc(50% - 0.75rem);
+    width: auto !important;
     min-width: 0;
   }
 }
+
+/* ── Kodda kullanılan ama tanımsız kalan düzen yardımcıları ───────── */
+.flex-wrap { flex-wrap: wrap; }
+.flex-1 { flex: 1 1 0%; }
+.min-w-0 { min-width: 0; }
+.items-start { align-items: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.inline-flex { display: inline-flex; }
+.block { display: block; }

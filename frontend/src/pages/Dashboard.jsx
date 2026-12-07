@@ -704,7 +704,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: '10px', marginTop: '8px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(310px, 100%), 1fr))', gap: '10px', marginTop: '8px' }}>
             {liveFootprints.slice(0, 6).map((fp, idx) => (
               <div
                 key={fp.id || idx}
@@ -1069,7 +1069,7 @@ export default function Dashboard() {
                     ))}
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '0.85rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: '0.85rem' }}>
                     {vehiclePipeline.breakdown?.slice(0, 8).map((b, i) => (
                       <div key={i} style={{
                         background: 'var(--bg-input)', padding: '0.85rem 1rem', borderRadius: 8,

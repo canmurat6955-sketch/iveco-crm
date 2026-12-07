@@ -286,7 +286,7 @@ export default function VehicleManagement() {
             </button>
           </div>
 
-          <div style={{ overflowX: 'auto' }}>
+          <div className="vm-table-wrap" style={{ overflowX: 'auto' }}>
             <table className="table" style={{ width: '100%', fontSize: '0.85rem' }}>
               <thead>
                 <tr>
@@ -363,7 +363,7 @@ export default function VehicleManagement() {
           </div>
 
           <div style={{ overflowX: 'auto', padding: '1rem' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '1rem' }}>
               {stocks.map(st => {
                 const v = st.vehicle;
                 return (

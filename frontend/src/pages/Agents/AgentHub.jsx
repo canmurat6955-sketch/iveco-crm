@@ -370,7 +370,7 @@ export default function AgentHub() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(265px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(265px, 100%), 1fr))',
           gap: 12,
           marginBottom: 18,
         }}
@@ -891,7 +891,7 @@ export default function AgentHub() {
 
       {/* SEKME 4: ZAMANLAYICI & HANDOFF AKIŞI */}
       {activeTab === 'scheduler' && (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))', gap: 14 }}>
           <div style={{ padding: 14, borderRadius: 12, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(148,163,184,0.2)' }}>
             <h3 style={{ marginTop: 0 }}>⚙️ Ajan Bazlı Akıllı Zamanlayıcı</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
