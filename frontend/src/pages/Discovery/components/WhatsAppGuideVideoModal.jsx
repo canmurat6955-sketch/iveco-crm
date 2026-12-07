@@ -669,7 +669,7 @@ function easeInOutQuad(t) {
 const CINE_FONT = '"Segoe UI", Inter, Arial, sans-serif';
 const SALES_REP = {
   name: 'Can Murat Onay',
-  title: 'IVECO ERC Samsun • Satış Danışmanı',
+  title: 'IVECO ERC Samsun • Satış Sorumlusu',
   phone: '0544 622 59 31',
   initials: 'CM'
 };
