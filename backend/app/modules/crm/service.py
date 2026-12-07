@@ -1289,8 +1289,8 @@ class CRMService:
         city_label = f" ({customer.city})" if customer and customer.city else ""
         notif = Notification(
             user_id=tracking.created_by_id,
-            title="🔔 Teklifiniz Şu Anda İnceleniyor!",
-            message=f"{company_label}{city_label} için hazırladığınız {proforma.vehicle_model} teklifi müşteri tarafından görüntülendi! Sıcağı sıcağına aramak için harika bir an.",
+            title="Teklif açıldı",
+            message=f"{company_label}{city_label}, {proforma.vehicle_model} teklifini şu an inceliyor. Aramak için iyi bir zaman.",
             notification_type="proposal_viewed",
             related_entity_type="proforma",
             related_entity_id=proforma.id,

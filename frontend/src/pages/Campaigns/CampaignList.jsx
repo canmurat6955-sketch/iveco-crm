@@ -172,7 +172,7 @@ export default function CampaignList() {
         tiers_json: JSON.stringify(matrixForm.tiers),
         is_active: true
       });
-      toast.success('Yeni çatı kampanya matrisi kaydedildi!');
+      toast.success('Yeni çatı kampanya matrisi kaydedildi');
       setShowAddMatrix(false);
       loadFinancing();
     } catch {

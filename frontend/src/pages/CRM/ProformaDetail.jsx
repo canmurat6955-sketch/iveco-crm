@@ -131,7 +131,7 @@ export default function ProformaDetail() {
     
     try {
       await html2pdf().from(element).set(opt).save();
-      toast.success('PDF başarıyla indirildi!', { id: 'pdf' });
+      toast.success('PDF başarıyla indirildi', { id: 'pdf' });
     } catch (err) {
       console.error(err);
       toast.error('PDF oluşturulurken bir hata oluştu.', { id: 'pdf' });
@@ -158,7 +158,7 @@ export default function ProformaDetail() {
       link.click();
       document.body.removeChild(link);
       
-      toast.success('Excel başarıyla indirildi!', { id: 'excel' });
+      toast.success('Excel başarıyla indirildi', { id: 'excel' });
     } catch (err) {
       console.error(err);
       toast.error('Excel dosyası oluşturulurken bir hata oluştu.', { id: 'excel' });
@@ -215,14 +215,14 @@ export default function ProformaDetail() {
       if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
         try {
           await navigator.share({ files: [pdfFile], text: shareText });
-          toast.success('Proforma paylaşıldı!', { id: 'pdf-share' });
+          toast.success('Proforma paylaşıldı', { id: 'pdf-share' });
         } catch (shareErr) {
           if (shareErr?.name === 'AbortError') {
             toast('Paylaşım iptal edildi.', { id: 'pdf-share' });
           } else {
             // iPhone, PDF hazırlanırken geçen süre yüzünden ilk denemeyi engelleyebilir → tek dokunuşla paylaş butonu
             setPendingShare({ file: pdfFile, text: shareText });
-            toast.success('PDF hazır! Alttaki "WhatsApp\'ta Paylaş" butonuna dokunun.', { id: 'pdf-share', duration: 6000 });
+            toast.success('PDF hazır. Alttaki "WhatsApp\'ta Paylaş" butonuna dokunun.', { id: 'pdf-share', duration: 6000 });
           }
         }
         return;
@@ -242,7 +242,7 @@ export default function ProformaDetail() {
         ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(shareText)}`
         : `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
-      toast.success('PDF indirildi! WhatsApp açıldı. Sohbete Ataş (ek) > Belge ile ekleyiniz.', { id: 'pdf-share', duration: 9000 });
+      toast.success('PDF indirildi. WhatsApp açıldı. Sohbete Ataş (ek) > Belge ile ekleyiniz.', { id: 'pdf-share', duration: 9000 });
 
       setTimeout(() => {
         openExternal(wpUrl);
@@ -279,7 +279,7 @@ export default function ProformaDetail() {
       : `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
     openExternal(wpUrl);
-    toast.success('WhatsApp açıldı! Müşteri linki açtığında canlı bildirim alacaksınız.');
+    toast.success('WhatsApp açıldı. Müşteri linki açtığında canlı bildirim alacaksınız.');
   };
 
   const handleCopyTrackingLink = () => {
@@ -288,7 +288,7 @@ export default function ProformaDetail() {
     const trackingUrl = `${origin}/p/${trackingInfo.token}`;
     navigator.clipboard.writeText(trackingUrl);
     setCopiedLink(true);
-    toast.success('Akıllı takip bağlantısı panoya kopyalandı!');
+    toast.success('Akıllı takip bağlantısı panoya kopyalandı');
     setTimeout(() => setCopiedLink(false), 2500);
   };
 
@@ -347,7 +347,7 @@ export default function ProformaDetail() {
               const ps = pendingShare;
               try {
                 await navigator.share({ files: [ps.file], text: ps.text });
-                toast.success('Proforma paylaşıldı!');
+                toast.success('Proforma paylaşıldı');
               } catch (e) {
                 if (e?.name !== 'AbortError') toast.error('Paylaşım açılamadı, tekrar deneyin.');
               } finally {

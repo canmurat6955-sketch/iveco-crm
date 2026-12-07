@@ -14,6 +14,16 @@ from sqlalchemy.orm import Session
 
 from app.modules.whatsapp.models import WhatsAppSession, WhatsAppMessageLog
 
+_EMOJI_RE = re.compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D\u20E3]+"
+)
+
+
+def _plain(text: Optional[str]) -> str:
+    """Bildirim metinlerinden emoji ve WhatsApp kalın işaretlerini temizler."""
+    cleaned = _EMOJI_RE.sub("", text or "").replace("*", "")
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
 DEFAULT_CALLMEBOT_APIKEY = os.environ.get("CALLMEBOT_APIKEY", "6810148")
 DEFAULT_NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "iveco_can_murat_5931")
 _LAST_PORTAL_ALERT_TS: Dict[str, float] = {}
@@ -220,9 +230,9 @@ class WhatsAppService:
             clean_text = _redact_phones_for_public_ntfy(content.replace("*", ""))
             ntfy_url = f"https://ntfy.sh/{DEFAULT_NTFY_TOPIC}"
             headers = {
-                "Title": "IVECO Canli Niyet Radari - Can Murat",
+                "Title": "IVECO CRM bildirimi",
                 "Priority": "high",
-                "Tags": "truck,fire",
+                "Tags": "truck",
                 "User-Agent": "IVECO-CRM-Notifier/2.0",
             }
             req = urllib.request.Request(
@@ -288,14 +298,14 @@ class WhatsAppService:
                         or "successful" in body_lower
                     ):
                         delivery_status = "delivered"
-                        delivery_detail = "Bildirim hem WhatsApp/Telegram hem de Ücretsiz Cep Kanalına (ntfy) iletildi!"
+                        delivery_detail = "Bildirim hem WhatsApp/Telegram hem de Ücretsiz Cep Kanalına (ntfy) iletildi."
                     elif "0</b> messages left" in body_lower or "0 messages left" in body_lower or "subscribe" in body_lower:
                         callmebot_quota_exceeded = True
                         if ntfy_ok:
                             delivery_status = "delivered"
                             delivery_detail = (
                                 "⚠️ CallMeBot ücretsiz WhatsApp kotası (Salı günü itibarıyla) dolmuş! "
-                                "Ancak bildirim Ücretsiz Sınırsız Cep Kanalına (ntfy: iveco_can_murat_5931) başarıyla iletildi!"
+                                "Ancak bildirim Ücretsiz Sınırsız Cep Kanalına (ntfy: iveco_can_murat_5931) başarıyla iletildi."
                             )
                         else:
                             delivery_status = "quota_exceeded"
@@ -303,20 +313,20 @@ class WhatsAppService:
                     else:
                         if ntfy_ok:
                             delivery_status = "delivered"
-                            delivery_detail = "Bildirim Ücretsiz Sınırsız Cep Kanalına (ntfy: iveco_can_murat_5931) iletildi!"
+                            delivery_detail = "Bildirim Ücretsiz Sınırsız Cep Kanalına (ntfy: iveco_can_murat_5931) iletildi."
                         else:
                             delivery_status = "api_error"
                             delivery_detail = f"CallMeBot yanıtı: {body[:120]}"
             except Exception as exc:
                 if ntfy_ok:
                     delivery_status = "delivered"
-                    delivery_detail = "Bildirim Ücretsiz Sınırsız Cep Kanalına (ntfy: iveco_can_murat_5931) iletildi!"
+                    delivery_detail = "Bildirim Ücretsiz Sınırsız Cep Kanalına (ntfy: iveco_can_murat_5931) iletildi."
                 else:
                     delivery_status = "api_error"
                     delivery_detail = f"Bağlantı hatası: {str(exc)[:100]}"
         elif ntfy_ok:
             delivery_status = "delivered"
-            delivery_detail = "Bildirim Ücretsiz Sınırsız Cep Kanalına (ntfy: iveco_can_murat_5931) iletildi!"
+            delivery_detail = "Bildirim Ücretsiz Sınırsız Cep Kanalına (ntfy: iveco_can_murat_5931) iletildi."
 
         log = WhatsAppMessageLog(
             recipient_phone=clean_phone,
@@ -360,11 +370,9 @@ class WhatsAppService:
 
         city_text = f" ({city})" if city else ""
         alert_text = (
-            f"🔔 *TEKLİFİNİZ İNCELENİYOR! (Canlı Radar)*\n\n"
-            f"Sayın Satış Sorumlusu Can Murat,\n"
-            f"*{company_name}*{city_text} az önce *{vehicle_model}* teklifinizi açtı ve incelemeye başladı.\n\n"
-            f"📍 Sıcak temas için tam arama anı!\n"
-            f"🔗 Teklif: https://iveco-fiyat-listesi.vercel.app/p/{token}"
+            f"Teklif açıldı\n\n"
+            f"{company_name}{city_text}, {vehicle_model} teklifini az önce açtı. Aramak için iyi bir zaman.\n\n"
+            f"Teklif: https://iveco-crm.onrender.com/p/{token}"
         )
 
         return self.send_message(
@@ -408,40 +416,40 @@ class WhatsAppService:
         # Kanal etiketini anlaşılır hale getir
         src_lower = (source_channel or "").lower()
         if "wa_durum" in src_lower or "durum" in src_lower:
-            channel_label = "🟢 WhatsApp Durum Paylaşımı"
+            channel_label = "WhatsApp durum paylaşımı"
         elif "fb_grup" in src_lower or "facebook" in src_lower or "fb" in src_lower:
-            channel_label = "📘 Facebook Kamyoncu / Nakliye Grubu"
+            channel_label = "Facebook nakliye grubu"
         elif "wa_grup" in src_lower or "grup" in src_lower or "nakliye" in src_lower:
-            channel_label = "🚚 Nakliye WhatsApp Grubu"
+            channel_label = "Nakliye WhatsApp grubu"
         elif "wa_ozel" in src_lower or "crm_existing" in src_lower:
-            channel_label = "👑 Kişiye Özel VIP Link"
+            channel_label = "Kişiye özel VIP link"
         elif "wa_musteri" in src_lower or "musteri" in src_lower:
-            channel_label = "💬 WhatsApp Müşteri Linki"
+            channel_label = "WhatsApp müşteri linki"
         elif "insta" in src_lower or "reels" in src_lower:
-            channel_label = "📸 Instagram Paylaşımı"
+            channel_label = "Instagram paylaşımı"
         elif "linkedin" in src_lower:
-            channel_label = "💼 LinkedIn Gönderisi"
+            channel_label = "LinkedIn gönderisi"
         elif "simder" in src_lower or "partner" in src_lower or "dernek" in src_lower:
-            channel_label = f"🏛️ Dernek / Protokol Linki ({source_channel})"
+            channel_label = f"Dernek / protokol linki ({source_channel})"
         else:
-            channel_label = source_channel or "🌐 Dijital Fiyat & Kredi Portalı"
+            channel_label = source_channel or "Fiyat ve kredi portalı"
 
         city_text = f" ({city})" if city else ""
         if phone and len(clean_visitor_phone) >= 10:
             phone_block = (
-                f"\n📞 *Tel:* {phone}"
-                f"\n💬 *Tek Tıkla Yaz:* https://wa.me/{wa_visitor_phone}"
+                f"\nTel: {phone}"
+                f"\nWhatsApp: https://wa.me/{wa_visitor_phone}"
             )
         else:
-            phone_block = "\n📞 *Tel:* Henüz numara girmedi (İzleyici şu an fiyatları inceliyor)"
+            phone_block = "\nTel: henüz numara bırakmadı (fiyatlara bakıyor)"
 
         alert_text = (
-            f"🔥 *MÜŞTERİ ŞU AN PORTALDA!*\n"
-            f"📡 *Kanal:* {channel_label}\n"
-            f"🏢 *Ziyaretçi:* *{company_name}*{city_text}"
+            f"Portalda müşteri var\n\n"
+            f"Ziyaretçi: {_plain(company_name)}{city_text}"
             f"{phone_block}\n"
-            f"⚡ *İşlem:* {action_label}\n"
-            f"🚛 *Model:* {vehicle_model}"
+            f"İşlem: {_plain(action_label)}\n"
+            f"Model: {_plain(vehicle_model)}\n"
+            f"Kanal: {channel_label}"
         )
         return self.send_message(
             recipient_phone=session.notify_phone or "905446225931",

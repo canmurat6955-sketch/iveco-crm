@@ -111,7 +111,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
         // Hata verse bile ziyareti engelleme
       }
 
-      toast.success('Hızlı ziyaret kaydı başarıyla tamamlandı!', { id: 'save_visit' });
+      toast.success('Hızlı ziyaret kaydı başarıyla tamamlandı', { id: 'save_visit' });
       if (onSuccess) onSuccess();
       onClose();
     } catch (err) {

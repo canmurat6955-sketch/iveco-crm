@@ -814,7 +814,7 @@ export default function PublicVehicleFinder() {
     setVolumeM3(item.volumeM3);
     setSelectedBody(item.bodyType || 'kapali_kutu');
     setCustomDims(false);
-    toast.success(`${isObj && modelKeyOrObj.model ? modelKeyOrObj.model : item.title} seçildi! `);
+    toast.success(`${isObj && modelKeyOrObj.model ? modelKeyOrObj.model : item.title} seçildi`);
   };
 
   const handlePayloadChange = (val) => {
@@ -912,7 +912,7 @@ export default function PublicVehicleFinder() {
           text: detail.text,
           title: detail.title || 'IVECO 2026 Hesap Özeti'
         });
-        toast.success('Tüm hesap özeti hazırlandı ve panoya kopyalandı!');
+        toast.success('Tüm hesap özeti hazırlandı ve panoya kopyalandı');
       }
     };
     window.addEventListener('iveco:open-partner-share', onOpenPartnerShare);
@@ -1649,7 +1649,7 @@ export default function PublicVehicleFinder() {
       cleanPhone,
       cleanName
     );
-    toast.success('Numaranız tanımlandı! Size özel nakit ve kredi avantajları aktif edildi.');
+    toast.success('Numaranız tanımlandı. Size özel nakit ve kredi avantajları aktif edildi.');
     return true;
   };
 
@@ -1758,14 +1758,14 @@ export default function PublicVehicleFinder() {
         ...leadPayload,
         timestamp: new Date().toLocaleTimeString('tr-TR')
       });
-      toast.success('VIP TEST: Simülasyon çalıştırıldı! CRM Pipeline kaydı aşağıda gösterilmektedir.', { duration: 5000 });
+      toast.success('VIP TEST: Simülasyon çalıştırıldı. CRM Pipeline kaydı aşağıda gösterilmektedir.', { duration: 5000 });
       return;
     }
 
     try {
       await discoveryApi.recordIntentSignal(leadPayload);
       setSubmitted(true);
-      toast.success('Talebiniz alındı! Satış Sorumlusu en kısa sürede sizinle iletişime geçecektir.');
+      toast.success('Talebiniz alındı. Satış Sorumlusu en kısa sürede sizinle iletişime geçecektir.');
     } catch (err) {
       console.error(err);
       toast.error('Kayıt alınırken bir sorun oluştu, lütfen doğrudan WhatsApp üzerinden iletişime geçin.');
@@ -1782,7 +1782,7 @@ export default function PublicVehicleFinder() {
       return;
     }
     recordCustomerFootprint('Üst Bar WhatsApp Tıklandı', matched?.modelTitle || 'Genel Katalog', 'WhatsApp Direkt Mesaj');
-    toast.success('WhatsApp açılıyor... Mesajınız hazırlandı!', { duration: 3000 });
+    toast.success('WhatsApp açılıyor... Mesajınız hazırlandı', { duration: 3000 });
     const clientGreeting = (customerCompany || customerName)
       ? `Merhaba Can Murat Bey, ben ${customerCompany || customerName}. Paylaştığınız IVECO 2026 fiyat ve şasi kataloğu üzerinden inceleme yaptım.\n\n`
       : `Merhaba Can Murat Bey, paylaştığınız IVECO 2026 fiyat ve şasi kataloğu üzerinden inceleme yaptım.\n\n`;
@@ -1846,7 +1846,7 @@ END:VCARD`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    toast.success('Satış Sorumlusu Can Murat dijital kartviziti indirildi! Telefon rehberinize kaydedebilirsiniz.', { duration: 4000 });
+    toast.success('Satış Sorumlusu Can Murat dijital kartviziti indirildi. Telefon rehberinize kaydedebilirsiniz.', { duration: 4000 });
   };
 
   // Doğrudan E-Posta Gönderme
@@ -1880,7 +1880,7 @@ END:VCARD`;
 
     try {
       await navigator.clipboard.writeText(shareUrl);
-      toast.success('Konfigürasyon bağlantısı kopyalandı!');
+      toast.success('Konfigürasyon bağlantısı kopyalandı');
     } catch {
       toast.error('Bağlantı kopyalanamadı.');
     }
@@ -1936,7 +1936,7 @@ END:VCARD`;
     const link = getGeneratedVipLink(false);
     if (navigator.clipboard) {
       navigator.clipboard.writeText(link);
-      toast.success('Müşteri VIP Linki Kopyalandı!');
+      toast.success('Müşteri VIP Linki Kopyalandı');
     } else {
       prompt('Müşteri VIP Linki:', link);
     }
@@ -1948,7 +1948,7 @@ END:VCARD`;
     const text = `Sayın ${cleanCompany} yetkilisi, merhaba.\n\nIVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Firmanız için önerdiğim şasileri, kasa ölçülerini ve 2026 banka kredi hesabını (%0 faiz ve yüksek limitli ticari kredi seçenekleri) bir sayfada topladım:\n\n${link}\n\nİnceledikten sonra uygun gördüğünüz aracı bana yazmanız yeterli.\n\nSaygılarımla,\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31\nmurat.onay@ercsamsunotomotiv.com`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
-      toast.success('VIP WhatsApp Metni & Linki Kopyalandı!');
+      toast.success('VIP WhatsApp Metni & Linki Kopyalandı');
     } else {
       prompt('WhatsApp Metni:', text);
     }
@@ -1975,7 +1975,7 @@ Sorularınız için: Can Murat, IVECO ERC Samsun – 0544 622 59 31
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(postText);
-      toast.success('LinkedIn Gönderi Metni & Linki Kopyalandı!');
+      toast.success('LinkedIn Gönderi Metni & Linki Kopyalandı');
     } else {
       prompt('LinkedIn Gönderi Metni:', postText);
     }
@@ -2095,7 +2095,7 @@ ${sig}`
       url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     }
     window.open(url, '_blank');
-    toast.success('WhatsApp sohbeti açıldı!');
+    toast.success('WhatsApp sohbeti açıldı');
   };
 
   // Müşteriye Hazır E-Posta Taslağı Aç (Outlook / Webmail)
@@ -2107,14 +2107,14 @@ ${sig}`
       ? `mailto:${cleanMail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       : `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailtoUrl;
-    toast.success('E-posta taslağı hazırlandı!');
+    toast.success('E-posta taslağı hazırlandı');
   };
 
   const handleCopyMessage = () => {
     const text = getFormattedMessage();
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
-      toast.success('Mesaj metni kopyalandı!');
+      toast.success('Mesaj metni kopyalandı');
     } else {
       prompt('Mesaj Metni:', text);
     }
@@ -2123,7 +2123,7 @@ ${sig}`
   const handleCopyOnlyLink = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(currentClientLink);
-      toast.success('Müşteri bağlantısı kopyalandı!');
+      toast.success('Müşteri bağlantısı kopyalandı');
     } else {
       prompt('Müşteri Linki:', currentClientLink);
     }
@@ -4924,7 +4924,7 @@ ${sig}`
                 try {
                   window.localStorage.setItem('iveco_partner_share_phone_v1', partnerTargetPhone.trim());
                 } catch {}
-                toast.success('WhatsApp açılıyor, tüm hesap mesaj kutusuna aktarıldı!');
+                toast.success('WhatsApp açılıyor, tüm hesap mesaj kutusuna aktarıldı');
                 openWhatsAppChat(partnerTargetPhone.trim(), partnerShareModal.text);
               }}
               style={{
@@ -5024,7 +5024,7 @@ ${sig}`
                 onClick={() => {
                   try {
                     navigator.clipboard.writeText(partnerShareModal.text);
-                    toast.success('Tüm hesap kopyalandı! WhatsApp sohbetine yapıştırabilirsiniz (Ctrl+V).');
+                    toast.success('Tüm hesap kopyalandı. WhatsApp sohbetine yapıştırabilirsiniz (Ctrl+V).');
                   } catch {
                     toast.error('Kopyalanamadı, aşağıdaki kutudan seçip kopyalayabilirsiniz.');
                   }

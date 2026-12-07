@@ -65,10 +65,8 @@ class NotificationService:
         district_info = ""
         title = "Yeni potansiyel müşteri bulundu"
         message = (
-            f"📍 {city}\n"
-            f"🏢 {company_name}\n"
-            f"📊 Potansiyel skoru: {score}/100\n"
-            f"Çekici/kamyon kullanıcısı olma ihtimali yüksek."
+            f"{company_name} – {city}\n"
+            f"Potansiyel skoru: {score}/100. Çekici veya kamyon kullanıyor olma ihtimali yüksek."
         )
         return self.create_notification(
             title=title, message=message,

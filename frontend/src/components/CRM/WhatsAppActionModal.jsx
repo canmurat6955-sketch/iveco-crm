@@ -285,7 +285,7 @@ export default function WhatsAppActionModal({
         ? base.replace(salesSig, `${financeSnippet}\n\n${salesSig}`)
         : `${base}\n\n${financeSnippet}`;
     });
-    toast.success(`${activeMatrix.bank_name} taksit teklifi mesaja eklendi!`);
+    toast.success(`${activeMatrix.bank_name} taksit teklifi mesaja eklendi`);
   };
 
   const handleAddDays = (days) => {
@@ -402,7 +402,7 @@ export default function WhatsAppActionModal({
       // 5. Yerel WhatsApp Uygulamasını Aç (Deep Link)
       launchNativeWhatsApp(targetPhone, message);
 
-      toast.success(`WhatsApp açıldı ve müşteri Satış Pipeline'ına (${STAGE_LABELS[pStage] || pStage}) eklendi!`, { duration: 5000 });
+      toast.success(`WhatsApp açıldı ve müşteri Satış Pipeline'ına (${STAGE_LABELS[pStage] || pStage}) eklendi`, { duration: 5000 });
 
       if (onSuccess) {
         onSuccess({ status, interestId, customerId: effectiveCustId, pipeline_stage: pStage });
@@ -434,7 +434,7 @@ export default function WhatsAppActionModal({
         pipeline_note: `Aşama ${STAGE_LABELS[newStage] || newStage} olarak güncellendi.`
       });
       setPipelineStage(newStage);
-      toast.success(`Pipeline Aşaması "${STAGE_LABELS[newStage]}" olarak güncellendi!`);
+      toast.success(`Pipeline Aşaması "${STAGE_LABELS[newStage]}" olarak güncellendi`);
       if (onSuccess) {
         onSuccess({ status, interestId, customerId: custId, pipeline_stage: newStage });
       }
@@ -489,7 +489,7 @@ export default function WhatsAppActionModal({
         }
 
         setCustomerSaved(true);
-        toast.success(`Müşteri bilgileri güncellendi!`);
+        toast.success(`Müşteri bilgileri güncellendi`);
       }
     } catch (err) {
       console.error('Müşteri kaydetme hatası:', err);
@@ -712,7 +712,7 @@ export default function WhatsAppActionModal({
                   onClick={() => {
                     const msg = buildVipPortalMessageByTone({ ...customer, ...customerForm }, 'friendly');
                     setMessage(msg);
-                    toast.success('Samimi Esnaf diliyle VIP link metni hazırlandı!');
+                    toast.success('Samimi Esnaf diliyle VIP link metni hazırlandı');
                   }}
                   style={{
                     fontSize: '12px',
@@ -736,7 +736,7 @@ export default function WhatsAppActionModal({
                   onClick={() => {
                     const msg = buildVipPortalMessageByTone({ ...customer, ...customerForm }, 'new_lead');
                     setMessage(msg);
-                    toast.success('Yeni Müşteri (İlk Temas) VIP link metni hazırlandı!');
+                    toast.success('Yeni Müşteri (İlk Temas) VIP link metni hazırlandı');
                   }}
                   style={{
                     fontSize: '12px',
@@ -760,7 +760,7 @@ export default function WhatsAppActionModal({
                   onClick={() => {
                     const msg = buildVipPortalMessageByTone({ ...customer, ...customerForm }, 'corporate_fleet');
                     setMessage(msg);
-                    toast.success('Kurumsal Filo & %20 KDV VIP link metni hazırlandı!');
+                    toast.success('Kurumsal Filo & %20 KDV VIP link metni hazırlandı');
                   }}
                   style={{
                     fontSize: '12px',

@@ -646,7 +646,7 @@ export default function MapPage() {
           initialCustomerId={selectedCustomer.id}
           initialCompanyName={selectedCustomer.company_name}
           onSuccess={() => {
-            toast.success('Ziyaret başarıyla kaydedildi!');
+            toast.success('Ziyaret başarıyla kaydedildi');
           }}
         />
       )}
@@ -661,7 +661,7 @@ export default function MapPage() {
           interestId={whatsAppModalData.interestId}
           defaultStatus={whatsAppModalData.defaultStatus}
           onSuccess={() => {
-            toast.success('WhatsApp mesajı iletildi ve kayıt güncellendi!');
+            toast.success('WhatsApp mesajı iletildi ve kayıt güncellendi');
           }}
         />
       )}

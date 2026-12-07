@@ -160,7 +160,7 @@ export default function CustomerDetail() {
     if (!customer) return;
     const link = buildCustomerVipLink();
     navigator.clipboard.writeText(link).then(() => {
-      toast.success(`${customer.company_name} için Sektöre Özel VIP Fiyat & Kredi bağlantısı kopyalandı!`);
+      toast.success(`${customer.company_name} için Sektöre Özel VIP Fiyat & Kredi bağlantısı kopyalandı`);
     }).catch(() => toast.error('Link kopyalanamadı'));
   };
 
@@ -1447,7 +1447,7 @@ export default function CustomerDetail() {
                   ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(msg)}`
                   : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
                 window.open(wp, '_blank');
-                toast.success('WhatsApp açıldı! Müşteriye 2026 Fiyat & Şasi Kataloğu iletiliyor.');
+                toast.success('WhatsApp açıldı. Müşteriye 2026 Fiyat & Şasi Kataloğu iletiliyor.');
               }}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600, borderColor: 'rgba(56, 189, 248, 0.4)', color: '#38bdf8' }}
               title="Müşteriye 2026 Model Fiyat ve Şasi Kataloğu Linkini WhatsApp'tan Gönder"
@@ -1561,7 +1561,7 @@ export default function CustomerDetail() {
                             ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(msg)}`
                             : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
                           window.open(wp, '_blank');
-                          toast.success('WhatsApp açıldı! Müşteri linki incelediğinde canlı bildirim alacaksınız.');
+                          toast.success('WhatsApp açıldı. Müşteri linki incelediğinde canlı bildirim alacaksınız.');
                         }}
                         style={{
                           display: 'inline-flex',
@@ -2062,7 +2062,7 @@ export default function CustomerDetail() {
                           {typeCfg.label}
                         </span>
                         <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: isPast && !rem.is_completed ? '#ef4444' : 'var(--text-secondary)' }}>
-                          📅 {new Date(rem.reminder_date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                          {new Date(rem.reminder_date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}
                           {isPast && !rem.is_completed && ' (Günü Geçti!)'}
                         </span>
                       </div>

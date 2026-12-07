@@ -164,7 +164,7 @@ export default function Dashboard() {
             const newest = list[0];
             playFootprintChime();
             toast.success(
-              `CANLI MÜŞTERİ PORTALDA: ${newest.company_name || 'Ziyaretçi'} şu an ${newest.target_model || '2026 Katalog'} inceliyor!`,
+              `CANLI MÜŞTERİ PORTALDA: ${newest.company_name || 'Ziyaretçi'} şu an ${newest.target_model || '2026 Katalog'} inceliyor`,
               { duration: 8000 }
             );
             if (typeof document !== 'undefined') {

@@ -94,7 +94,7 @@ export default function ProformaNew() {
       };
 
       const res = await crmApi.createProforma(customerId, payload);
-      toast.success('Proforma Fatura başarıyla oluşturuldu!');
+      toast.success('Proforma Fatura başarıyla oluşturuldu');
       navigate(`/proformas/${res.data.id}`);
     } catch (err) {
       toast.error('Proforma oluşturulurken hata meydana geldi.');

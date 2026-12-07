@@ -197,7 +197,7 @@ export default function CardScanner() {
       if (results && results.length > 0) {
         setLatitude(results[0].lat);
         setLongitude(results[0].lon);
-        toast.success(`Adres konumu haritada işaretlendi!`, { id: 'addr_load' });
+        toast.success(`Adres konumu haritada işaretlendi`, { id: 'addr_load' });
       } else {
         toast.success(`Varsayılan bölge (${resolvedCity}) konumu atandı.`, { id: 'addr_load' });
       }
@@ -330,7 +330,7 @@ export default function CardScanner() {
         return;
       }
 
-      toast.success(`Firma Satış Pipeline'ına (${pipelineStage.toUpperCase()}) aktarıldı!`, { id: 'route_load' });
+      toast.success(`Firma Satış Pipeline'ına (${pipelineStage.toUpperCase()}) aktarıldı`, { id: 'route_load' });
       navigate('/pipeline');
     } finally {
       setRoutingInProgress(false);

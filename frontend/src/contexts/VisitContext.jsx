@@ -59,7 +59,7 @@ export function VisitProvider({ children }) {
       };
       
       setActiveVisit(visitObj);
-      toast.success(`'${companyName}' ziyareti başarıyla başlatıldı!`, { id: 'visit_loading' });
+      toast.success(`'${companyName}' ziyareti başarıyla başlatıldı`, { id: 'visit_loading' });
       return true;
     } catch (err) {
       toast.error(err.response?.data?.detail || "Ziyaret başlatılamadı.", { id: 'visit_loading' });

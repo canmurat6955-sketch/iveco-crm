@@ -440,7 +440,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         [slotId]: { name: file.name, dataUrl }
       };
       const slotMeta = REQUIRED_TRADEIN_PHOTOS.find(s => s.id === slotId);
-      toast.success(`${slotMeta?.label || 'Resim'} eklendi `);
+      toast.success(`${slotMeta?.label || 'Resim'} eklendi`);
 
       // Resimler yüklendikçe Canlı Müşteri Radarı'na (IntentRadar) kaydet ki satış temsilcisi anında görebilsin
       const photoPayload = {};
@@ -1915,7 +1915,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               if (onTrackFootprint) {
                                 onTrackFootprint('Kamyonet Şasi Seçimi Yapıldı', '35C Çift Teker Uzun Şasi (4100mm)', sOpt.kasa);
                               }
-                              toast.success('4.5–4.8m Uzun Şasi 35C Çift Teker modelimizde üretilmektedir; 35C Uzun Şasi seçildi ');
+                              toast.success('4.5–4.8m Uzun Şasi 35C Çift Teker modelimizde üretilmektedir; 35C Uzun Şasi seçildi');
                               return;
                             }
                             setKamyonetChassisLen(sOpt.len);
@@ -2025,7 +2025,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               setKamyonetWheelType('cift_teker');
                               setKamyonetChassisLen('3750');
                               setKamyonetGearType('otomatik');
-                              toast.success('Orta Şasi Otomatik vites 35C Çift Teker modelimizde mevcuttur; otomatik seçildi ');
+                              toast.success('Orta Şasi Otomatik vites 35C Çift Teker modelimizde mevcuttur; otomatik seçildi');
                             } else {
                               setKamyonetGearType(gOpt.id);
                             }

@@ -968,7 +968,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       names: [target.name].filter(Boolean),
       note: '[Dashboard Vergi Radarı] VIP link WhatsApp ile gönderildi.'
     }).catch(() => {});
-    toast.success(`${target.name} için özel mesaj WhatsApp'ta açıldı!`);
+    toast.success(`${target.name} için özel mesaj WhatsApp'ta açıldı`);
   };
 
   const handleSendMailToTarget = (target) => {
@@ -1076,7 +1076,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     setDiscountValue(40000);
     setDefaultSector('nakliye_lojistik');
     setExtraPerk('');
-    toast.success('Yeni dernek / kooperatif alanı temizlendi — kurum adını aşağıya yazabilirsin!');
+    toast.success('Yeni dernek / kooperatif alanı temizlendi — kurum adını aşağıya yazabilirsin');
   };
 
   const currentConfig = useMemo(() => {
@@ -1121,12 +1121,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(generatedLink);
-    toast.success(`${currentConfig.shortName} indirimli takip linki kopyalandı!`);
+    toast.success(`${currentConfig.shortName} indirimli takip linki kopyalandı`);
   };
 
   const handleCopyAnnouncement = () => {
     navigator.clipboard.writeText(generatedAnnouncement);
-    toast.success(`${currentConfig.shortName} hazır WhatsApp grup duyuru metni ve linki kopyalandı!`);
+    toast.success(`${currentConfig.shortName} hazır WhatsApp grup duyuru metni ve linki kopyalandı`);
   };
 
   const handleSaveAsPreset = () => {
@@ -1139,7 +1139,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     if (updated.length > 0) {
       setSelectedId(updated[0].id);
     }
-    toast.success(`"${shortName}" hızlı dernek/birlik listene kaydedildi!`);
+    toast.success(`"${shortName}" hızlı dernek/birlik listene kaydedildi`);
   };
 
   const handleDeleteCustom = (e, id) => {
@@ -1615,7 +1615,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                 if (c.email) setVipEmail(c.email);
                                 setVipCustomerSearch('');
                                 setVipMatchedCustomers([]);
-                                toast.success(`${c.company_name} seçildi!`);
+                                toast.success(`${c.company_name} seçildi`);
                               }}
                               style={{
                                 padding: '6px 8px',
@@ -2089,7 +2089,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         type="button"
                         onClick={() => {
                           navigator.clipboard.writeText(mailSubject);
-                          toast.success('E-Posta konu başlığı kopyalandı!');
+                          toast.success('E-Posta konu başlığı kopyalandı');
                         }}
                         style={{
                           padding: '4px 9px',
@@ -2174,7 +2174,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(channelGeneratedLink);
-                      toast.success(`${activeChannel.label} linki kopyalandı!`);
+                      toast.success(`${activeChannel.label} linki kopyalandı`);
                     }}
                     style={{
                       padding: '10px 12px',
@@ -2198,7 +2198,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(channelGeneratedMessage);
-                      toast.success(`${activeChannel.label} hazır metni + linki kopyalandı!`);
+                      toast.success(`${activeChannel.label} hazır metni + linki kopyalandı`);
                     }}
                     style={{
                       padding: '10px 12px',
@@ -2252,7 +2252,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           const toAddr = vipEmail.trim();
                           const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toAddr)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(channelGeneratedMessage)}`;
                           window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-                          toast.success('Gmail yeni mesaj ekranı konu + metin + link hazır olarak açıldı!');
+                          toast.success('Gmail yeni mesaj ekranı konu + metin + link hazır olarak açıldı');
                         }}
                         style={{
                           padding: '10px 12px',
@@ -2278,7 +2278,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       onClick={() => {
                         if (selectedChannelId === 'fb_grup') {
                           navigator.clipboard.writeText(channelGeneratedMessage);
-                          toast.success('Gönderi metni kopyalandı! Facebook grubunda "Ctrl+V / Yapıştır" yapabilirsiniz.');
+                          toast.success('Gönderi metni kopyalandı. Facebook grubunda "Ctrl+V / Yapıştır" yapabilirsiniz.');
                           window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(channelGeneratedLink)}`, '_blank', 'noopener,noreferrer');
                           return;
                         }
@@ -2300,7 +2300,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           toast.success('WhatsApp açılıyor ve CRM\'de "VIP Atıldı" işaretlendi...');
                         } else {
                           navigator.clipboard.writeText(channelGeneratedMessage);
-                          toast.success('Metin kopyalandı! (Doğrudan kişiye açmak için yukarıya telefon numarası yazabilirsin)');
+                          toast.success('Metin kopyalandı. (Doğrudan kişiye açmak için yukarıya telefon numarası yazabilirsin)');
                         }
                       }}
                       style={{
@@ -3012,7 +3012,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               type="button"
                               onClick={() => {
                                 navigator.clipboard.writeText(buildTaxRadarCustomerMessage(target));
-                                toast.success(`${target.name} için mesaj + özel takip linki kopyalandı!`);
+                                toast.success(`${target.name} için mesaj + özel takip linki kopyalandı`);
                               }}
                               style={{
                                 padding: '7px 10px',

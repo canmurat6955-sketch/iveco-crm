@@ -243,7 +243,7 @@ export default function CustomerSmartActionHub({
     });
     setSubmitting(false);
     setSuccessMsg(`✅ "${apptType.title}" randevu talebiniz (${apptDay}, ${apptTime}) Satış Sorumlusu Can Murat ekranına iletildi!`);
-    toast.success('Randevu talebiniz alındı!');
+    toast.success('Randevu talebiniz alındı');
   };
 
   // 2. 24 Saat Şasi Opsiyonla
@@ -305,7 +305,7 @@ export default function CustomerSmartActionHub({
         return next;
       });
       const slotMeta = REQUIRED_TRADEIN_PHOTOS.find(s => s.id === slotId);
-      toast.success(`${slotMeta?.shortLabel || 'Resim'} eklendi `);
+      toast.success(`${slotMeta?.shortLabel || 'Resim'} eklendi`);
     } catch {
       toast.error('Fotoğraf yüklenirken bir sorun oluştu, lütfen tekrar deneyin.');
     }
@@ -407,7 +407,7 @@ export default function CustomerSmartActionHub({
     });
     setSubmitting(false);
     setSuccessMsg(`📦 "${activeModelTitle} + ${selectedBodyPkg}" anahtar teslim paket talebiniz Satış Sorumlusu Can Murat ekranına iletildi!`);
-    toast.success('Üstyapı dahil paket talebiniz alındı!');
+    toast.success('Üstyapı dahil paket talebiniz alındı');
   };
 
   // 6. Takastan Temiz 2. El Habercisi
@@ -427,7 +427,7 @@ export default function CustomerSmartActionHub({
     });
     setSubmitting(false);
     setSuccessMsg(`🔔 Kaydınız alındı! Takastan temiz "${selectedSecondHand}" geldiği anda ilk size haber vereceğiz.`);
-    toast.success('2. El Takas Habercisi kaydınız oluşturuldu!');
+    toast.success('2. El Takas Habercisi kaydınız oluşturuldu');
   };
 
   const basePriceNum = Number(activePrice) || 2150000;

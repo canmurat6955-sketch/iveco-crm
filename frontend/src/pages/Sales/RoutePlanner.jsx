@@ -231,7 +231,7 @@ export default function RoutePlanner() {
         items = items.filter(c => (c.sector || '').toLowerCase().includes(alongSectorFilter.toLowerCase()));
       }
       setAlongResults(items);
-      toast.success(`${items.length} potansiyel firma güzergah koridorunda bulundu!`, { id: 'search_along_load' });
+      toast.success(`${items.length} potansiyel firma güzergah koridorunda bulundu`, { id: 'search_along_load' });
     } catch (err) {
       toast.error("Güzergah araması başarısız.", { id: 'search_along_load' });
     } finally {
@@ -804,7 +804,7 @@ export default function RoutePlanner() {
                         className="btn btn-sm btn-primary"
                         onClick={() => {
                           setSelectedCustomerIds(prev => Array.from(new Set([...prev, c.id])));
-                          toast.success(`${c.company_name} rota listesine eklendi!`);
+                          toast.success(`${c.company_name} rota listesine eklendi`);
                         }}
                         style={{ padding: '6px 10px', fontSize: '12px', fontWeight: 700, borderRadius: 8 }}
                       >

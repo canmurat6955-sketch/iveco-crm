@@ -30,7 +30,7 @@ export const offlineSync = {
     };
     queue.push(newRequest);
     localStorage.setItem('offline_requests_queue', JSON.stringify(queue));
-    toast.success(`Çevrimdışısınız. ${description} kaydedildi, internet geldiğinde senkronize edilecek. 📴`);
+    toast.success(`Çevrimdışısınız. ${description} kaydedildi, internet geldiğinde senkronize edilecek.`);
   },
 
   /**

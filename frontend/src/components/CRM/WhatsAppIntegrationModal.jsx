@@ -86,7 +86,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
         phone: '0544 622 59 31',
         display_name: 'Can Murat Onay'
       });
-      toast.success('WhatsApp bağlantısı aktif edildi!');
+      toast.success('WhatsApp bağlantısı aktif edildi');
       setQrData(null);
       await loadStatus();
     } catch (err) {
@@ -118,37 +118,39 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
       fetch('https://ntfy.sh/iveco_can_murat_5931', {
         method: 'POST',
         headers: {
-          'Title': 'IVECO CRM Canli Radar Testi',
+          'Title': 'IVECO CRM testi',
           'Priority': 'high',
-          'Tags': 'white_check_mark,truck'
+          'Tags': 'truck'
         },
-        body: '✅ Satış Sorumlusu Can Murat — Sınırsız & Ücretsiz Cep Bildirim Hattınız (iveco_can_murat_5931) sorunsuz çalışıyor!'
+        body: 'Cep bildirim kanalı (iveco_can_murat_5931) çalışıyor.'
       }).catch(() => {});
 
       const res = await whatsappApi.sendTestMessage();
       const data = res?.data || {};
       if (data.callmebot_quota_exceeded) {
         toast.success(
-          'Bildirim Ücretsiz Cep Kanalınıza (iveco_can_murat_5931) iletildi! (Not: CallMeBot WhatsApp ücretsiz kotası Salı günü dolmuş, ntfy veya Telegram kanalını kullanabilirsiniz.)',
+          'Bildirim Ücretsiz Cep Kanalınıza (iveco_can_murat_5931) iletildi. (Not: CallMeBot WhatsApp ücretsiz kotası Salı günü dolmuş, ntfy veya Telegram kanalını kullanabilirsiniz.)',
           { duration: 6500 }
         );
       } else if (data.delivery_status === 'delivered') {
-        toast.success('Bildirim cep telefonunuza başarıyla gönderildi!');
+        toast.success('Bildirim cep telefonunuza başarıyla gönderildi');
       } else {
-        toast.success('Bildirim Ücretsiz Cep Kanalına (iveco_can_murat_5931) gönderildi!');
+        toast.success('Bildirim Ücretsiz Cep Kanalına (iveco_can_murat_5931) gönderildi');
       }
       await loadStatus();
     } catch (err) {
-      toast.success('Test bildirimi Ücretsiz Cep Kanalına (iveco_can_murat_5931) gönderildi!');
+      toast.success('Test bildirimi Ücretsiz Cep Kanalına (iveco_can_murat_5931) gönderildi');
     } finally {
       setTestingSend(false);
     }
   };
 
   const handleDirectDesktopTest = () => {
-    const msg = `✅ *ERC SAMSUN IVECO CRM — Masaüstü WhatsApp Köprüsü Testi*\n\nSatış Sorumlusu Can Murat merhaba, bilgisayarınızdaki WhatsApp Masaüstü / Web köprüsü sorunsuz çalışıyor! Müşterilere gönderdiğiniz tüm VIP linkler ve teklifler bu hat üzerinden doğrudan açılacaktır.`;
+    const msg = `IVECO CRM masaüstü WhatsApp testi
+
+Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönderdiğiniz linkler ve teklifler buradan açılacak.`;
     launchNativeWhatsApp('905446225931', msg);
-    toast.success('Bilgisayarınızdaki gerçek WhatsApp uygulaması açıldı!');
+    toast.success('Bilgisayarınızdaki gerçek WhatsApp uygulaması açıldı');
   };
 
   const handleOpenNewCallMeBotNumber = () => {
@@ -156,7 +158,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
     const botPhone = '34644957356';
     const botText = 'I allow callmebot to send me messages';
     launchNativeWhatsApp(botPhone, botText);
-    toast.success('Yeni CallMeBot numarası (+34 644 95 73 56) WhatsApp’ta açıldı! Önce numarayı rehberinize kaydedip mesajı gönderin.');
+    toast.success('Yeni CallMeBot numarası (+34 644 95 73 56) WhatsApp’ta açıldı. Önce numarayı rehberinize kaydedip mesajı gönderin.');
   };
 
   const handleToggleAutoNotify = async () => {

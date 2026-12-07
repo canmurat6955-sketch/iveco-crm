@@ -913,8 +913,8 @@ class SalesActivityService:
         # Satış ekibine anlık yüksek öncelikli bildirim
         notif = Notification(
             user_id=1,
-            title="🔥 Yeni Talep Geldi (Meta / Web Form)!",
-            message=f"{company_name} ({city}) firması {vehicle_interest} için teklif talep etti. Tel: {phone}",
+            title="Yeni talep (Meta / web formu)",
+            message=f"{company_name} ({city}), {vehicle_interest} için teklif istedi. Tel: {phone}",
             notification_type="lead_created",
             related_entity_type="customer",
             related_entity_id=cust_id,

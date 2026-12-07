@@ -164,7 +164,7 @@ export default function OfficeQuickAssistantDrawer() {
           sales_notes: notes.trim() || 'Ofis hızlı görüşme kaydı ile eklendi.'
         });
         targetCustomer = createRes.data;
-        toast.success(`"${companyTitle}" yeni müşteri olarak eklendi!`);
+        toast.success(`"${companyTitle}" yeni müşteri olarak eklendi`);
       }
 
       const nextDate = new Date(Date.now() + followUpDays * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
@@ -177,7 +177,7 @@ export default function OfficeQuickAssistantDrawer() {
         next_action_date: nextDate
       });
 
-      toast.success(`${targetCustomer.company_name} görüşmesi kaydedildi ve ${followUpDays} gün sonraya takip kuruldu!`);
+      toast.success(`${targetCustomer.company_name} görüşmesi kaydedildi ve ${followUpDays} gün sonraya takip kuruldu`);
 
       if (alsoSendVip && (targetCustomer.phone || rawInput.replace(/\D/g, '').length >= 10)) {
         sendCustomerVipPortalWhatsApp(
@@ -895,7 +895,7 @@ export default function OfficeQuickAssistantDrawer() {
 
                   const copyToClipboard = (val, label) => {
                     navigator.clipboard.writeText(val);
-                    toast.success(`${label} panoya kopyalandı!`);
+                    toast.success(`${label} panoya kopyalandı`);
                   };
 
                   return (

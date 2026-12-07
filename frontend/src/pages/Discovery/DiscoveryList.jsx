@@ -290,7 +290,7 @@ export default function DiscoveryList() {
       toast.loading("İlan.gov.tr'den canlı kamu ihaleleri taranıyor...", { id: 'tender-scrape' });
       const res = await discoveryApi.scrapeLiveTenders(targetCity);
       setTenders(res.data || []);
-      toast.success(`${res.data?.length || 0} aktif kamu ihalesi güncellendi!`, { id: 'tender-scrape' });
+      toast.success(`${res.data?.length || 0} aktif kamu ihalesi güncellendi`, { id: 'tender-scrape' });
     } catch {
       toast.error('Canlı ihale taramasında hata oluştu.', { id: 'tender-scrape' });
     } finally {
@@ -302,7 +302,7 @@ export default function DiscoveryList() {
     e.preventDefault();
     try {
       await discoveryApi.createTender(newTender);
-      toast.success('Yeni ihale başarıyla kaydedildi!');
+      toast.success('Yeni ihale başarıyla kaydedildi');
       setShowTenderModal(false);
       loadTenders();
     } catch {
@@ -345,7 +345,7 @@ export default function DiscoveryList() {
     e.preventDefault();
     try {
       await discoveryApi.createReferral(newReferral);
-      toast.success('Müşteri şasi talebi başarıyla kaydedildi!');
+      toast.success('Müşteri şasi talebi başarıyla kaydedildi');
       setShowReferralModal(false);
       loadBodybuildersAndReferrals();
     } catch {
@@ -357,7 +357,7 @@ export default function DiscoveryList() {
     e.preventDefault();
     try {
       await discoveryApi.createBodybuilder(newBb);
-      toast.success('Yeni üst yapıcı partneri eklendi!');
+      toast.success('Yeni üst yapıcı partneri eklendi');
       setShowBbModal(false);
       loadBodybuildersAndReferrals();
     } catch {

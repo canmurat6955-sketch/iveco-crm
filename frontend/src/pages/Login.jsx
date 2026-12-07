@@ -89,7 +89,7 @@ export default function Login() {
         return;
       } catch (err2) {
         console.error('Login error:', err2);
-        toast.error('Hatalı giriş kodu! Lütfen kontrol edip tekrar deneyin.');
+        toast.error('Hatalı giriş kodu. Lütfen kontrol edip tekrar deneyin.');
       }
     } finally {
       setLoading(false);

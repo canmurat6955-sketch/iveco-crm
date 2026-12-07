@@ -239,7 +239,7 @@ export default function VipOutreachPlanner() {
           window.localStorage.setItem(syncFlag, String(phones.length));
           const newly = res.data?.newly_marked || 0;
           if (newly > 0) {
-            toast.success(`Tarayıcınızdan ${newly} eski VIP gönderimi canlı CRM ile eşitlendi!`);
+            toast.success(`Tarayıcınızdan ${newly} eski VIP gönderimi canlı CRM ile eşitlendi`);
             loadPlan();
           }
         })
@@ -385,7 +385,7 @@ export default function VipOutreachPlanner() {
         configCustomer,
         `[VIP Konfigüratör - ${modalCfg?.scenario}]${grpNote}${discNote} İş özelinde VIP link WhatsApp ile gönderildi.`
       );
-      toast.success(`${configCustomer.company_name} — Konfigüre edilmiş VIP link gönderildi!`);
+      toast.success(`${configCustomer.company_name} — Konfigüre edilmiş VIP link gönderildi`);
       setConfigCustomer(null);
     } catch {
       toast.error('Gönderim durumu kaydedilemedi');

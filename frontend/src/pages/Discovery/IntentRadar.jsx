@@ -1200,7 +1200,7 @@ export default function IntentRadar() {
     if (!generatedLink) return;
     navigator.clipboard.writeText(generatedLink);
     setCopiedLink(true);
-    toast.success('Akıllı kampanya linki panoya kopyalandı!');
+    toast.success('Akıllı kampanya linki panoya kopyalandı');
     setTimeout(() => setCopiedLink(false), 3000);
   };
 
@@ -1469,7 +1469,7 @@ export default function IntentRadar() {
       }
     ]);
 
-    toast.success(`Akıllı Excel Raporu (.xlsx) 3 ayrı sekme ve düzenlenmiş sütunlarla indirildi!`);
+    toast.success(`Akıllı Excel Raporu (.xlsx) 3 ayrı sekme ve düzenlenmiş sütunlarla indirildi`);
   };
 
   const toggleExpandVisitor = (key) => {
@@ -3354,7 +3354,7 @@ export default function IntentRadar() {
                       onClick={() => {
                         navigator.clipboard.writeText(activeTpl.text);
                         setCopiedStatusText(true);
-                        toast.success('WhatsApp Durum metni ve linki panoya kopyalandı!');
+                        toast.success('WhatsApp Durum metni ve linki panoya kopyalandı');
                         setTimeout(() => setCopiedStatusText(false), 3000);
                       }}
                       style={{

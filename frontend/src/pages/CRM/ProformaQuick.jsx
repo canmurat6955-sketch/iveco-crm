@@ -302,7 +302,7 @@ export default function ProformaQuick() {
         district: res.data.district || ''
       });
       
-      toast.success('Vergi levhası başarıyla ayrıştırıldı!', { id: 'ocr' });
+      toast.success('Vergi levhası başarıyla ayrıştırıldı', { id: 'ocr' });
     } catch (err) {
       toast.error('Belge taranamadı. Bilgileri elle doldurabilirsiniz.', { id: 'ocr' });
     } finally {
@@ -424,7 +424,7 @@ export default function ProformaQuick() {
       const proformaRes = await crmApi.createProforma(customerId, proformaPayload);
       const proformaId = proformaRes.data.id;
 
-      toast.success('Proforma başarıyla oluşturuldu!', { id: 'save' });
+      toast.success('Proforma başarıyla oluşturuldu', { id: 'save' });
 
       // 3. Share on WhatsApp
       const origin = getPublicOrigin();
@@ -453,7 +453,7 @@ export default function ProformaQuick() {
           `💳 *Anahtar Teslim Toplam:* ${Number(calculations.grand_total).toLocaleString('tr-TR')} TL\n\n`;
       }
 
-      toast.success('Proforma faturanız hazırlandı! PDF ekranına yönlendiriliyorsunuz...', { id: 'save' });
+      toast.success('Proforma faturanız hazırlandı. PDF ekranına yönlendiriliyorsunuz...', { id: 'save' });
       navigate(`/proformas/${proformaId}`);
 
     } catch (err) {

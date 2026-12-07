@@ -186,7 +186,7 @@ export default function PipelineOpportunityModal({
         role: newContact.role.trim() || 'Firma Yetkilisi',
         is_primary: contacts.length === 0
       });
-      toast.success('Yetkili eklendi! ');
+      toast.success('Yetkili eklendi');
       const added = res.data;
       setContacts(prev => [...prev, added]);
       setSelectedContactId(added.id);
@@ -312,7 +312,7 @@ export default function PipelineOpportunityModal({
         }
       }
 
-      toast.success(`"${finalCompanyName}" Pipeline'a başarıyla kaydedildi!`, { id: toastId });
+      toast.success(`"${finalCompanyName}" Pipeline'a başarıyla kaydedildi`, { id: toastId });
       if (onSuccess) onSuccess({ id: customerId, company_name: finalCompanyName, pipeline_stage: pipelineStage });
       onClose();
     } catch (err) {

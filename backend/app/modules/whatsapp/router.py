@@ -92,10 +92,8 @@ def send_test_message(db: Session = Depends(get_db)):
     service = WhatsAppService(db)
     session = service.get_or_create_session()
     test_msg = (
-        "✅ *IVECO CRM — WhatsApp Entegrasyon Testi Başarılı!*\n\n"
-        "Can Murat Bey selamlar,\n"
-        "WhatsApp hattınız IVECO CRM satış platformuna başarıyla bağlandı.\n"
-        "Artık müşterileriniz teklifleri incelediğinde canlı radar uyarıları bu hatta gelecektir."
+        "IVECO CRM WhatsApp testi\n\n"
+        "Bağlantı çalışıyor. Müşteriler teklif ya da portal üzerinde işlem yaptığında bildirimler bu numaraya gelecek."
     )
     return service.send_message(
         recipient_phone=session.notify_phone or "905446225931",
