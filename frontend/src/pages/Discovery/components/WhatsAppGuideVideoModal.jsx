@@ -38,6 +38,8 @@ const SYSTEM_IMAGE_URLS = {
   hero_daily35_front: '/ustyapi/daily35-4.jpg',
   hero_daily72_box: '/ustyapi/daily72-2.jpg',
   hero_daily35_box: '/ustyapi/daily35-3.jpg',
+  hero_daily72_tall: '/ustyapi/daily72-1.jpg',
+  hero_eurocargo: '/ustyapi/eurocargo-5.jpg',
   // Kapanış kartındaki satış danışmanı fotoğrafı (yoksa baş harfli rozet çizilir)
   sales_rep_photo: '/satis-danismani.jpg'
 };
@@ -444,7 +446,6 @@ const VIDEO_SCENARIOS = [
   {
     id: 'promo_canli_sistem',
     category: 'promo',
-    style: 'cinematic',
     dayLabel: '🔥 Sistem Tanıtım 1 • 30 Saniyede Canlı Teklif Turu',
     shortTitle: '🚀 Bayiye Gitmeden Canlı Sistemde Teklif Al',
     refCode: 'wa_promo_sistem',
@@ -744,7 +745,7 @@ function drawKaraokeCaption(ctx, text, localT, accent) {
     lines = [];
     let cur = [];
     words.forEach((w, i) => {
-      const test = [...cur, w].map(x => x.w).join(' ');
+      const test = [...cur.map(x => x.w), w].join(' ');
       if (cur.length && ctx.measureText(test).width > maxW) {
         lines.push(cur);
         cur = [{ w, i }];
@@ -783,6 +784,147 @@ function drawKaraokeCaption(ctx, text, localT, accent) {
   });
   ctx.restore();
 }
+
+// ── SİNEMATİK SAHNE TABLOLARI ────────────────────────────────────────────────
+// Her senaryo 4 sahne: kanca → değer/rakam → kanıt → kapanış (yanıtla-CTA).
+// Rakamların tamamı ilgili senaryonun eski telefon ekranındaki değerlerden alınmıştır.
+// Sahne tipleri: hook | slider | stat | list | close
+const CINE_SCENES = {
+  promo_canli_sistem: [
+    { type: 'hook', photo: 'hero_daily35_front', focusX: 0.1, chip: '🔥 2026 IVECO DAILY • CANLI FİYAT', line1: 'BAYİ BAYİ', line2: 'GEZMEYİN!', sub: 'Aracınızı telefondan seçin, net fiyatı anında görün' },
+    { type: 'slider', photo: 'hero_daily72_box', focusX: 0.35, h1: 'PEŞİNATI KAYDIR,', h2: 'TAKSİT ANINDA ÇIKSIN', label: 'Peşinat', from: 500000, to: 1000000, round: 10000, suffix: ' TL',
+      rows: [{ label: 'İlk 6 ay', value: '0 TL', big: true }, { label: '7. aydan itibaren', value: '~61.825 TL/ay' }] },
+    { type: 'stat', big: '%20', h: 'KDV AVANTAJI',
+      rows: [{ label: 'Net fiyat', value: '2.170.000 TL' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }],
+      button: { text: '💬 Muhasebecime Gönder', ok: '✅ Hesap muhasebecinize gitti' } },
+    { type: 'close', keyword: 'FİYAT', sub: 'özel fiyatı hemen göndereyim', photo: 'hero_daily35_box' }
+  ],
+  kilavuz: [
+    { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: '📲 3 ADIMDA • TELEFONDAN', line1: 'ARACINI SEÇ,', line2: 'TAKSİTİ GÖR', sub: 'Daily, Eurocargo, S-Way ve T-Way tek ekranda' },
+    { type: 'list', h1: '3 DOKUNUŞ', h2: 'ARACINIZ HAZIR',
+      rows: [
+        { icon: '1️⃣', title: 'Teker tipi', value: 'Tek / Çift' },
+        { icon: '2️⃣', title: 'Şasi boyu', value: 'Kısa / Orta / Uzun' },
+        { icon: '3️⃣', title: 'Vites', value: 'Manuel / Hi-Matic' }
+      ] },
+    { type: 'stat', big: '0 TL', h: 'İLK 6 AY ÖDEME',
+      rows: [{ label: 'Kalan kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }],
+      button: { text: '💬 Ortağıma Gönder', ok: '✅ Hesap ortağınıza gitti' } },
+    { type: 'close', keyword: 'FİYAT', sub: 'size özel hesabı hemen göndereyim', photo: 'hero_daily35_front' }
+  ],
+  coktan_secmeli: [
+    { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: '🛻 DAILY 3.5 TON & 7 TON', line1: 'UZUN LİSTE YOK', line2: '3 ADIMDA HAZIR', sub: 'Kaybolmadan, adım adım aracınızı seçin' },
+    { type: 'list', h1: 'TEKER VE ŞASİ', h2: 'TEK DOKUNUŞLA',
+      rows: [
+        { photo: 'daily35_sasi', title: '35S Tek Teker', value: '1.905.000 TL’den' },
+        { photo: 'daily70', title: '35C Çift Teker', value: '2.035.000 TL' },
+        { icon: '📏', title: 'Şasi boyu', value: 'Kısa / Orta / Uzun' }
+      ] },
+    { type: 'stat', big: '2.170.000 TL', h: 'NET FİYAT ANINDA',
+      rows: [{ label: 'Daily 3.5T • Orta şasi', value: 'Otomatik' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }] },
+    { type: 'close', keyword: 'FİYAT', sub: 'işinize uygun Iveco’yu birlikte seçelim', photo: 'hero_daily35_box' }
+  ],
+  takas: [
+    { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: '🔄 TAKAS + KREDİ', line1: 'ESKİ ARACIN', line2: 'PEŞİNAT OLSUN', sub: 'Ayda kaç liraya sıfır Iveco’ya geçeceğinizi görün' },
+    { type: 'slider', photo: 'hero_daily35_box', focusX: 0.1, h1: 'TAKAS DÜŞSÜN,', h2: 'SADECE FARKI ÖDE', label: 'Takas değeri', from: 1000000, to: 1200000, round: 10000, suffix: ' TL',
+      rows: [{ label: 'Kalan fark', value: '1.190.000 TL', big: true }, { label: 'Sıfır 2026 IVECO', value: '2.390.000 TL' }] },
+    { type: 'stat', big: '%0', h: 'FAİZ VEYA 6 AY ERTELEME',
+      rows: [{ label: '12 ay %0 taksit', value: '~99.167 TL/ay', color: '#4ade80' }, { label: 'Ekspertiz', value: '4 fotoğraf' }],
+      button: { text: '📸 Fotoğrafları Gönder', ok: '✅ Ekspertiz talebiniz alındı' } },
+    { type: 'close', keyword: 'TAKAS', sub: 'aracınızın değerini hemen söyleyeyim', photo: 'hero_daily72_box' }
+  ],
+  odemesiz: [
+    { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: '⏳ ÖDEMESİZ KREDİ', line1: 'ŞİMDİ AL,', line2: '6 AY SONRA ÖDE', sub: 'Aracınız bugün çalışsın, ilk taksit 7. ayda' },
+    { type: 'stat', big: '6 AY', h: 'ÖDEMESİZ • 5M TL’YE KADAR',
+      rows: [{ label: 'Kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }] },
+    { type: 'list', h1: '5 BANKA', h2: 'TEK EKRANDA',
+      rows: [
+        { icon: '🌿', title: 'Kuveyt Türk', value: '1.2M %0' },
+        { icon: '🕌', title: 'Albaraka Türk', value: '1.5M %0' },
+        { icon: '🍀', title: 'Garanti BBVA', value: '1.1M %0' },
+        { icon: '🏛️', title: 'TEB & Cetelem', value: '1.0M %0' },
+        { icon: '🦁', title: 'Akbank & İş Bankası', value: '5M’ye kadar' }
+      ] },
+    { type: 'close', keyword: 'KREDİ', sub: 'en uygun bankayı birlikte seçelim', photo: 'hero_daily35_box' }
+  ],
+  kdv: [
+    { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: '🧾 YIL SONU VERGİ KALKANI', line1: '%20 KDV', line2: 'VERGİNDEN DÜŞ', sub: 'Vergi yerine filonuzu yenileyin' },
+    { type: 'list', h1: 'NAKİT İNDİRİM', h2: 'KDV’YE EK OLARAK',
+      rows: [
+        { photo: 'daily70', title: 'Daily 7 Ton', value: '-260.000 TL' },
+        { photo: 'tway', title: 'T-Way 12 Teker', value: '-325.000 TL' }
+      ] },
+    { type: 'stat', big: '%20', h: 'KDV + %20 AMORTİSMAN',
+      rows: [{ label: 'Daily 7 Ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 Teker KDV', value: '958.333 TL', color: '#4ade80' }],
+      button: { text: '💬 Muhasebecime Gönder', ok: '✅ Tablo muhasebecinize gitti' } },
+    { type: 'close', keyword: 'KDV', sub: 'şirketinize özel tabloyu göndereyim', photo: 'hero_daily72_tall' }
+  ],
+  ihracat_euro: [
+    { type: 'hook', photo: 'sway', photoMode: 'contain', chip: '💶 İHRACATÇIYA ÖZEL', line1: 'EURO İLE', line2: 'S-WAY ALIN', sub: 'S-Way çekici ve tüm seride Euro kredisi' },
+    { type: 'slider', photo: 'sway', photoMode: 'contain', h1: 'PEŞİNATI SEÇ,', h2: 'EURO TAKSİTİ GÖR', label: 'Peşinat', from: 15000, to: 30000, round: 1000, prefix: '€',
+      rows: [{ label: '12 ay %0 kâr payı', value: '~€7.750/ay', big: true }, { label: 'Net fiyat', value: '€123.000' }] },
+    { type: 'stat', big: '%0', h: 'KÂR PAYI • 6 AY ERTELEME',
+      rows: [{ label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }, { label: 'Liste fiyatı', value: '€129.000' }],
+      button: { text: '💬 Ortağıma Gönder', ok: '✅ Plan ortağınıza gitti' } },
+    { type: 'close', keyword: 'EURO', sub: 'Euro taksit planınızı göndereyim', photo: 'hero_eurocargo' }
+  ],
+  santiye_tway: [
+    { type: 'hook', photo: 'tway', photoMode: 'contain', chip: '🏗️ MİKSER • HAFRİYAT • ÇEKİCİ', line1: '12 TEKER', line2: 'T-WAY', sub: 'Hazır beton, hafriyat ve ağır nakliyeye özel' },
+    { type: 'list', h1: 'NAKİT FİYATLAR', h2: '325 BİN TL İNDİRİMLE',
+      rows: [
+        { photo: 'tway', title: 'T-Way Mikser', value: '5.750.000 TL' },
+        { photo: 'tway', title: 'T-Way Hafriyat', value: '5.850.000 TL' },
+        { photo: 'sway', title: 'S-Way Çekici', value: '€123.000' }
+      ] },
+    { type: 'stat', big: '~975 BİN TL', h: 'KDV KALKANI (HAFRİYAT)',
+      rows: [{ label: 'Mikser KDV', value: '~958.333 TL', color: '#4ade80' }, { label: 'Hafriyat KDV', value: '~975.000 TL', color: '#4ade80' }],
+      button: { text: '💬 Ortağıma Gönder', ok: '✅ Şantiye hesabı ortağınıza gitti' } },
+    { type: 'close', keyword: 'FİYAT', sub: 'şantiye teklifini hemen hazırlayayım', photo: 'hero_eurocargo' }
+  ],
+  kantar: [
+    { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: '⚖️ DOĞRU TONAJI SEÇİN', line1: '3.5 TON MU,', line2: '7 TON MU?', sub: 'B ehliyetli kamyonetten güçlü kamyona' },
+    { type: 'list', h1: 'EUROCARGO MU,', h2: 'T-WAY Mİ?',
+      rows: [
+        { photo: 'eurocargo', title: 'Eurocargo 10–18 Ton', value: '3.330.000 TL’den' },
+        { photo: 'tway', title: 'T-Way 12 Teker', value: '5.750.000 TL' }
+      ] },
+    { type: 'list', h1: 'TÜM MODELLER', h2: 'TEK EKRANDA',
+      rows: [
+        { photo: 'daily35_sasi', title: 'Daily 3.5 Ton', value: '1.905.000 TL’den' },
+        { photo: 'daily70', title: 'Daily 7 Ton', value: '2.390.000 TL' },
+        { photo: 'eurocargo', title: 'Eurocargo', value: '3.330.000 TL’den' },
+        { photo: 'tway', title: 'T-Way 12 Teker', value: '5.750.000 TL' },
+        { photo: 'sway', title: 'S-Way Çekici', value: '€123.000' }
+      ] },
+    { type: 'close', keyword: 'FİYAT', sub: 'tonajınıza uygun aracı birlikte seçelim', photo: 'hero_eurocargo' }
+  ],
+  promo_sifir_faiz_radar: [
+    { type: 'hook', photo: 'hero_daily35_front', focusX: 0.1, chip: '🏦 5 BANKA TEK EKRANDA', line1: 'ŞUBE ŞUBE', line2: 'GEZMEYİN!', sub: 'Beş bankanın taksitini telefonda kıyaslayın' },
+    { type: 'stat', big: '0 TL', h: 'İLK 6 AY ÖDEME',
+      rows: [{ label: 'Kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }] },
+    { type: 'stat', big: '%0', h: 'KÂR PAYLI EURO KREDİSİ',
+      rows: [{ label: 'İhracatçıya özel', value: 'Tek tuşla' }, { label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }] },
+    { type: 'close', keyword: 'KREDİ', sub: 'ödeme planınızı hemen çıkarayım', photo: 'hero_daily72_box' }
+  ],
+  promo_takas_motoru: [
+    { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: '🔄 TAKAS MOTORU', line1: 'ESKİ ARACI DÜŞ,', line2: 'FARKI ÖDE', sub: 'Değeri sıfır araç fiyatından anında düşsün' },
+    { type: 'slider', photo: 'hero_daily35_front', focusX: 0.1, h1: 'SADECE FARKA', h2: '%0 FAİZ', label: 'Takas değeri', from: 1000000, to: 1200000, round: 10000, suffix: ' TL',
+      rows: [{ label: '12 ay %0 taksit', value: '~99.167 TL/ay', big: true }, { label: 'Kalan fark', value: '1.190.000 TL' }] },
+    { type: 'stat', big: '15 DK', h: 'İÇİNDE TAKAS FİYATI',
+      rows: [{ label: 'Gerekenler', value: '4 fotoğraf' }, { label: 'Dış • İç • KM • Ruhsat', value: 'WhatsApp’tan' }],
+      button: { text: '📸 Fotoğrafları Gönder', ok: '✅ Ekspertiz talebiniz alındı' } },
+    { type: 'close', keyword: 'TAKAS', sub: 'aracınızın değerini hemen söyleyeyim', photo: 'hero_daily35_front' }
+  ],
+  promo_vergi_kalkani: [
+    { type: 'hook', photo: 'hero_eurocargo', focusX: 0.3, chip: '🧾 + %20 KDV AVANTAJI', line1: '325 BİN TL', line2: 'NAKİT İNDİRİM', sub: 'Yıl sonu vergisi yerine sıfır Iveco' },
+    { type: 'stat', big: '%20', h: 'KDV + TAM AMORTİSMAN',
+      rows: [{ label: 'Daily 7 Ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 Teker KDV', value: '958.333 TL', color: '#4ade80' }] },
+    { type: 'stat', big: '1 TUŞ', h: 'MALİ MÜŞAVİRE RAPOR',
+      rows: [{ label: 'Şasi faturası', value: 'Hemen' }, { label: 'KDV tablosu', value: 'WhatsApp’tan' }],
+      button: { text: '💬 Muhasebecime Gönder', ok: '✅ KDV raporu gönderildi' } },
+    { type: 'close', keyword: 'KDV', sub: 'vergi kalkanınızı hemen hesaplayayım', photo: 'hero_daily35_box' }
+  ]
+};
 
 export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   const canvasRef = useRef(null);
@@ -2731,18 +2873,97 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   };
 
   // Ana Canvas Çizim Motoru
-  // ── SİNEMATİK ŞABLON ÇİZİCİ (style: 'cinematic' olan senaryolar) ──────────
+  // ── SİNEMATİK ŞABLON ÇİZİCİ (CINE_SCENES tablosu olan tüm senaryolar) ──────
   const renderCinematicFrame = (ctx, tSec, activeScenario) => {
     const imgs = loadedImagesRef.current;
+    const scenes = CINE_SCENES[activeScenario.id];
     const clampedT = Math.max(0, Math.min(DURATION_SEC - 0.001, tSec));
     const stepIdx = Math.min(3, Math.floor(clampedT / STEP_DURATION_SEC));
     const lt = (clampedT % STEP_DURATION_SEC) / STEP_DURATION_SEC;
     const sec = lt * STEP_DURATION_SEC;
     const step = activeScenario.steps[stepIdx] || activeScenario.steps[0];
+    const scene = scenes[stepIdx];
     const accent = step.accent;
     const W = CANVAS_W;
     const H = CANVAS_H;
     const pop = (delaySec, durSec = 0.55) => clamp01((sec - delaySec) / durSec);
+
+    const darkFade = (y0, y1, a0, a1) => {
+      const g = ctx.createLinearGradient(0, y0, 0, y1);
+      g.addColorStop(0, `rgba(5,10,21,${a0})`);
+      g.addColorStop(1, `rgba(5,10,21,${a1})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, y0, W, y1 - y0);
+    };
+
+    // Fotoğraf alanı: yüksek çözünürlüklü saha fotoğrafı "cover", küçük katalog görseli
+    // bulanık arka plan + ortada beyaz vitrin kartında "contain" çizilir.
+    const drawPhotoArea = (key, areaH, focusX = 0.3, mode = 'cover') => {
+      const img = imgs[key];
+      if (!img) return;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, W, areaH);
+      ctx.clip();
+      if (mode === 'contain') {
+        ctx.filter = 'blur(18px)';
+        drawCoverImage(ctx, img, -40, -40, W + 80, areaH + 80, 1.1, 0.5, 0.5);
+        ctx.filter = 'none';
+        ctx.fillStyle = 'rgba(5,10,21,0.55)';
+        ctx.fillRect(0, 0, W, areaH);
+        const cardW = W - 140;
+        const cardH = Math.min(areaH - 260, cardW * 0.62);
+        const cardY = 170 + (areaH - 260 - cardH) / 2;
+        const k = 1 + 0.05 * lt;
+        ctx.save();
+        ctx.translate(W / 2, cardY + cardH / 2);
+        ctx.scale(k, k);
+        drawRoundedRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 36);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(0,0,0,0.5)';
+        ctx.shadowBlur = 40;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.clip();
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        const s = Math.min((cardW - 60) / iw, (cardH - 60) / ih);
+        ctx.drawImage(img, -iw * s / 2, -ih * s / 2, iw * s, ih * s);
+        ctx.restore();
+      } else {
+        drawCoverImage(ctx, img, 0, 0, W, areaH, 1.0 + 0.08 * lt, clamp01(focusX + 0.05 * lt), 0.55);
+      }
+      ctx.restore();
+    };
+
+    // Kart içinde "etiket ........ değer" satırı
+    const drawRow = (label, value, x, y, w, color = '#ffffff', valueSize = 60) => {
+      ctx.textAlign = 'left';
+      fitCineFont(ctx, label, 700, 44, w * 0.48);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(label, x, y);
+      ctx.textAlign = 'right';
+      fitCineFont(ctx, value, 900, valueSize, w * 0.5);
+      ctx.fillStyle = color;
+      ctx.fillText(value, x + w, y + 4);
+    };
+
+    const drawCardBox = (x, y, w, h, stroke) => {
+      drawRoundedRect(ctx, x, y, w, h, 34);
+      ctx.fillStyle = 'rgba(15,23,42,0.94)';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = stroke;
+      ctx.stroke();
+    };
+
+    const drawTapFinger = (x, y) => {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.font = `84px "Segoe UI Emoji", ${CINE_FONT}`;
+      ctx.fillText('👆', x, y);
+      ctx.restore();
+    };
 
     ctx.save();
     ctx.textBaseline = 'alphabetic';
@@ -2753,97 +2974,59 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, W, H);
 
-    const darkFade = (y0, y1, a0, a1) => {
-      const g = ctx.createLinearGradient(0, y0, 0, y1);
-      g.addColorStop(0, `rgba(5,10,21,${a0})`);
-      g.addColorStop(1, `rgba(5,10,21,${a1})`);
-      ctx.fillStyle = g;
-      ctx.fillRect(0, y0, W, y1 - y0);
-    };
-
-    if (stepIdx === 0) {
-      // SAHNE 1 — KANCA: tam ekran gerçek araç + dev yazı
-      // Fotoğraf üst ~%63'ü kaplar: aracın önü tamamen görünsün (tam ekran kırpma kapıya/aynaya düşüyordu)
-      const img = imgs.hero_daily35_front;
-      if (img) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, W, 1220);
-        ctx.clip();
-        drawCoverImage(ctx, img, 0, 0, W, 1220, 1.0 + 0.08 * lt, 0.1 + 0.05 * lt, 0.55);
-        ctx.restore();
-      }
+    if (scene.type === 'hook') {
+      // KANCA: fotoğraf + dev iki satır başlık (ilk saniyede dikkat çeker)
+      drawPhotoArea(scene.photo, 1220, scene.focusX ?? 0.3, scene.photoMode || 'cover');
       darkFade(0, 380, 0.7, 0);
       darkFade(800, 1222, 0, 0.96);
       ctx.fillStyle = 'rgba(5,10,21,0.96)';
       ctx.fillRect(0, 1220, W, H - 1220);
 
       const chipP = pop(0.1, 0.4);
-      if (chipP > 0) {
+      if (chipP > 0 && scene.chip) {
         ctx.save();
         ctx.globalAlpha = chipP;
-        setCineFont(ctx, 800, 34);
-        const chip = '🔥 2026 IVECO DAILY • CANLI FİYAT';
-        const cw = ctx.measureText(chip).width + 64;
+        fitCineFont(ctx, scene.chip, 800, 34, W - 200);
+        const cw = ctx.measureText(scene.chip).width + 64;
         drawRoundedRect(ctx, (W - cw) / 2, 950, cw, 70, 35);
         ctx.fillStyle = accent;
         ctx.fill();
         ctx.fillStyle = '#111827';
         ctx.textAlign = 'center';
-        ctx.fillText(chip, W / 2, 997);
+        ctx.fillText(scene.chip, W / 2, 997);
         ctx.restore();
       }
-      drawPopText(ctx, 'BAYİ BAYİ', W / 2, 1180, { size: 160, progress: pop(0.25) });
-      drawPopText(ctx, 'GEZMEYİN!', W / 2, 1345, { size: 160, color: accent, progress: pop(0.55) });
+      drawPopText(ctx, scene.line1, W / 2, 1180, { size: 160, progress: pop(0.25) });
+      drawPopText(ctx, scene.line2, W / 2, 1345, { size: 160, color: accent, progress: pop(0.55) });
       const subP = pop(1.0, 0.5);
-      if (subP > 0) {
+      if (subP > 0 && scene.sub) {
         ctx.save();
         ctx.globalAlpha = subP;
         ctx.textAlign = 'center';
         ctx.fillStyle = '#e2e8f0';
-        fitCineFont(ctx, 'Aracınızı telefondan seçin, net fiyatı anında görün', 700, 46, W - 140);
-        ctx.fillText('Aracınızı telefondan seçin, net fiyatı anında görün', W / 2, 1440);
+        fitCineFont(ctx, scene.sub, 700, 46, W - 140);
+        ctx.fillText(scene.sub, W / 2, 1440);
         ctx.restore();
       }
-    } else if (stepIdx === 1) {
-      // SAHNE 2 — PEŞİNAT KAYDIR, TAKSİT ÇIKSIN
-      const img = imgs.hero_daily72_box;
-      if (img) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, W, 780);
-        ctx.clip();
-        drawCoverImage(ctx, img, 0, 0, W, 780, 1.05 + 0.1 * lt, 0.5, 0.45);
-        ctx.restore();
-      }
+    } else if (scene.type === 'slider') {
+      // KAYDIRMA: değer kayar, ardından sonuç rakamı belirir
+      drawPhotoArea(scene.photo, 780, scene.focusX ?? 0.35, scene.photoMode || 'cover');
       darkFade(0, 300, 0.65, 0);
       darkFade(480, 790, 0, 1);
-
-      drawPopText(ctx, 'PEŞİNATI KAYDIR,', W / 2, 880, { size: 104, progress: pop(0.05) });
-      drawPopText(ctx, 'TAKSİT ANINDA ÇIKSIN', W / 2, 990, { size: 96, color: accent, progress: pop(0.3) });
+      drawPopText(ctx, scene.h1, W / 2, 880, { size: 104, progress: pop(0.05) });
+      drawPopText(ctx, scene.h2, W / 2, 990, { size: 96, color: accent, progress: pop(0.3) });
 
       const cardP = easeOutCubic(pop(0.45, 0.5));
       ctx.save();
       ctx.globalAlpha = cardP;
       ctx.translate(0, (1 - cardP) * 60);
       const cx = 70, cy = 1050, cwid = W - 140, ch = 470;
-      drawRoundedRect(ctx, cx, cy, cwid, ch, 36);
-      ctx.fillStyle = 'rgba(15,23,42,0.94)';
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = accent;
-      ctx.stroke();
+      drawCardBox(cx, cy, cwid, ch, accent);
 
       const slideP = easeInOutQuad((sec - 0.9) / 2.0);
-      const downPayment = Math.round((500000 + 500000 * slideP) / 10000) * 10000;
-      ctx.textAlign = 'left';
-      setCineFont(ctx, 700, 42);
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText('Peşinat', cx + 50, cy + 82);
-      ctx.textAlign = 'right';
-      setCineFont(ctx, 900, 60);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText(`${downPayment.toLocaleString('tr-TR')} TL`, cx + cwid - 50, cy + 86);
+      const rnd = scene.round || 1;
+      const val = Math.round((scene.from + (scene.to - scene.from) * slideP) / rnd) * rnd;
+      drawRow(scene.label, `${scene.prefix || ''}${val.toLocaleString('tr-TR')}${scene.suffix || ''}`, cx + 50, cy + 82, cwid - 100, '#ffffff', 60);
 
       const trackX = cx + 50, trackY = cy + 120, trackW = cwid - 100;
       const knobX = trackX + trackW * (0.25 + 0.4 * slideP);
@@ -2860,134 +3043,187 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.lineWidth = 6;
       ctx.strokeStyle = accent;
       ctx.stroke();
-      if (sec > 0.7 && sec < 3.4) {
-        ctx.textAlign = 'center';
-        ctx.font = `72px "Segoe UI Emoji", ${CINE_FONT}`;
-        ctx.fillText('👆', knobX + 10, trackY + 110);
-      }
+      if (sec > 0.7 && sec < 3.4) drawTapFinger(knobX + 10, trackY + 110);
 
       ctx.fillStyle = 'rgba(148,163,184,0.25)';
       ctx.fillRect(cx + 50, cy + 205, cwid - 100, 2);
 
       const resP = pop(3.0, 0.5);
+      const [bigRow, smallRow] = scene.rows;
       ctx.textAlign = 'left';
-      setCineFont(ctx, 700, 46);
+      fitCineFont(ctx, bigRow.label, 700, 46, (cwid - 100) * 0.45);
       ctx.fillStyle = '#cbd5e1';
-      ctx.fillText('İlk 6 ay', cx + 50, cy + 300);
+      ctx.fillText(bigRow.label, cx + 50, cy + 300);
+      ctx.save();
+      ctx.textAlign = 'right';
       if (resP > 0) {
-        ctx.save();
         ctx.globalAlpha = clamp01(resP * 2);
-        ctx.textAlign = 'right';
         const k = 0.6 + 0.4 * easeOutBack(resP);
         ctx.translate(cx + cwid - 50, cy + 312);
         ctx.scale(k, k);
-        setCineFont(ctx, 900, 120);
+        fitCineFont(ctx, bigRow.value, 900, 110, (cwid - 100) * 0.55);
         ctx.fillStyle = '#4ade80';
-        ctx.fillText('0 TL', 0, 0);
-        ctx.restore();
+        ctx.fillText(bigRow.value, 0, 0);
       } else {
-        ctx.textAlign = 'right';
-        setCineFont(ctx, 900, 120);
+        setCineFont(ctx, 900, 110);
         ctx.fillStyle = 'rgba(74,222,128,0.25)';
         ctx.fillText('…', cx + cwid - 50, cy + 312);
       }
-      ctx.textAlign = 'left';
-      setCineFont(ctx, 700, 40);
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText('7. aydan itibaren', cx + 50, cy + 410);
-      ctx.textAlign = 'right';
-      setCineFont(ctx, 900, 56);
-      ctx.fillStyle = resP > 0 ? '#ffffff' : 'rgba(255,255,255,0.25)';
-      ctx.fillText('~61.825 TL/ay', cx + cwid - 50, cy + 414);
       ctx.restore();
-    } else if (stepIdx === 2) {
-      // SAHNE 3 — %20 KDV + TEK TUŞLA MUHASEBECİYE
+      if (smallRow) {
+        drawRow(smallRow.label, smallRow.value, cx + 50, cy + 410, cwid - 100, resP > 0 ? '#ffffff' : 'rgba(255,255,255,0.25)', 56);
+      }
+      ctx.restore();
+    } else if (scene.type === 'stat') {
+      // RAKAM: dev tek rakam + kanıt kartı + isteğe bağlı paylaş butonu
       const glow = ctx.createRadialGradient(W / 2, 520, 40, W / 2, 520, 620);
-      glow.addColorStop(0, 'rgba(16,185,129,0.35)');
+      glow.addColorStop(0, 'rgba(16,185,129,0.32)');
       glow.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, 1100);
 
+      // Buton yoksa içerik bloğu altyazıya kadar boş kalmasın: aşağı kaydır
+      const rowsCount = (scene.rows || []).length;
+      const oy = scene.button ? 0 : Math.max(0, 140 - Math.max(0, rowsCount - 2) * 60);
+      ctx.save(); // kaydırma sadece bu sahnenin içeriğine uygulanır (çubuk/logo/altyazı etkilenmez)
+      ctx.translate(0, oy);
       ctx.save();
       ctx.shadowColor = 'rgba(74,222,128,0.65)';
       ctx.shadowBlur = 60;
-      drawPopText(ctx, '%20', W / 2, 640, { size: 340, color: '#4ade80', progress: pop(0.05, 0.6), shadow: false });
+      drawPopText(ctx, scene.big, W / 2, 620, { size: 320, maxW: W - 120, color: scene.bigColor || '#4ade80', progress: pop(0.05, 0.6), shadow: false });
       ctx.restore();
-      drawPopText(ctx, 'KDV AVANTAJI', W / 2, 790, { size: 100, progress: pop(0.35) });
+      drawPopText(ctx, scene.h, W / 2, 780, { size: 92, progress: pop(0.35) });
 
+      const rows = scene.rows || [];
       const rowP = easeOutCubic(pop(0.8, 0.5));
-      ctx.save();
-      ctx.globalAlpha = rowP;
-      const cx = 70, cy = 860, cwid = W - 140;
-      drawRoundedRect(ctx, cx, cy, cwid, 270, 32);
-      ctx.fillStyle = 'rgba(15,23,42,0.94)';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgba(74,222,128,0.6)';
-      ctx.stroke();
-      ctx.textAlign = 'left';
-      setCineFont(ctx, 700, 44);
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText('Net fiyat', cx + 50, cy + 95);
-      ctx.fillText('İndirilecek KDV', cx + 50, cy + 210);
-      ctx.textAlign = 'right';
-      setCineFont(ctx, 900, 62);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText('2.170.000 TL', cx + cwid - 50, cy + 100);
-      ctx.fillStyle = '#4ade80';
-      ctx.fillText('~361.667 TL', cx + cwid - 50, cy + 215);
-      ctx.restore();
-
-      const btnP = easeOutCubic(pop(1.4, 0.5));
-      const pressed = sec > 2.7 && sec < 3.0;
-      ctx.save();
-      ctx.globalAlpha = btnP;
-      const bx = 110, by = 1200, bw = W - 220, bh = 150;
-      ctx.translate(W / 2, by + bh / 2);
-      const bk = pressed ? 0.95 : 1;
-      ctx.scale(bk, bk);
-      drawRoundedRect(ctx, -bw / 2, -bh / 2, bw, bh, 75);
-      ctx.fillStyle = '#25d366';
-      ctx.shadowColor = 'rgba(37,211,102,0.55)';
-      ctx.shadowBlur = 40;
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#ffffff';
-      fitCineFont(ctx, '💬 Muhasebecime Gönder', 900, 56, bw - 80);
-      ctx.fillText('💬 Muhasebecime Gönder', 0, 20);
-      ctx.restore();
-
-      if (sec > 1.8 && sec < 3.3) {
-        const fp = easeInOutQuad((sec - 1.8) / 0.9);
+      const cx = 70, cy = 850, cwid = W - 140;
+      const cardH = 60 + rows.length * 115;
+      if (rows.length) {
         ctx.save();
-        ctx.textAlign = 'center';
-        ctx.font = `86px "Segoe UI Emoji", ${CINE_FONT}`;
-        ctx.fillText('👆', 760 - 120 * fp, 1560 - 250 * fp);
+        ctx.globalAlpha = rowP;
+        drawCardBox(cx, cy, cwid, cardH, 'rgba(74,222,128,0.6)');
+        rows.forEach((r, i) => drawRow(r.label, r.value, cx + 50, cy + 95 + i * 115, cwid - 100, r.color || '#ffffff', 60));
         ctx.restore();
       }
-      const okP = pop(3.0, 0.45);
-      if (okP > 0) {
+
+      if (scene.button) {
+        const btnP = easeOutCubic(pop(1.4, 0.5));
+        const pressed = sec > 2.7 && sec < 3.0;
+        const by = cy + cardH + 60;
+        const bw = W - 220, bh = 150;
         ctx.save();
-        ctx.globalAlpha = clamp01(okP * 2);
-        setCineFont(ctx, 800, 42);
-        const okText = '✅ Hesap muhasebecinize gitti';
-        const ow = ctx.measureText(okText).width + 70;
-        drawRoundedRect(ctx, (W - ow) / 2, 1395, ow, 78, 39);
-        ctx.fillStyle = 'rgba(20,83,45,0.92)';
+        ctx.globalAlpha = btnP;
+        ctx.translate(W / 2, by + bh / 2);
+        const bk = pressed ? 0.95 : 1;
+        ctx.scale(bk, bk);
+        drawRoundedRect(ctx, -bw / 2, -bh / 2, bw, bh, 75);
+        ctx.fillStyle = '#25d366';
+        ctx.shadowColor = 'rgba(37,211,102,0.55)';
+        ctx.shadowBlur = 40;
         ctx.fill();
+        ctx.shadowBlur = 0;
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#bbf7d0';
-        ctx.fillText(okText, W / 2, 1448);
+        ctx.fillStyle = '#ffffff';
+        fitCineFont(ctx, scene.button.text, 900, 56, bw - 80);
+        ctx.fillText(scene.button.text, 0, 20);
         ctx.restore();
+
+        if (sec > 1.8 && sec < 3.3) {
+          const fp = easeInOutQuad((sec - 1.8) / 0.9);
+          drawTapFinger(760 - 120 * fp, by + bh + 210 - 250 * fp);
+        }
+        const okP = pop(3.0, 0.45);
+        if (okP > 0) {
+          ctx.save();
+          ctx.globalAlpha = clamp01(okP * 2);
+          fitCineFont(ctx, scene.button.ok, 800, 42, W - 220);
+          const ow = ctx.measureText(scene.button.ok).width + 70;
+          const oy = by + bh + 30;
+          drawRoundedRect(ctx, (W - ow) / 2, oy, ow, 78, 39);
+          ctx.fillStyle = 'rgba(20,83,45,0.92)';
+          ctx.fill();
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#bbf7d0';
+          ctx.fillText(scene.button.ok, W / 2, oy + 53);
+          ctx.restore();
+        }
       }
+      ctx.restore();
+    } else if (scene.type === 'list') {
+      // LİSTE: modeller / bankalar / adımlar; sırayla belirir, aktif satır vurgulanır
+      const glow = ctx.createRadialGradient(W / 2, 300, 40, W / 2, 300, 700);
+      glow.addColorStop(0, step.accentBg || 'rgba(56,189,248,0.25)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, 1100);
+      const rows = scene.rows || [];
+      const n = rows.length;
+      const gap = 22;
+      const rowH = Math.min(190, Math.floor((1540 - 480 - gap * (n - 1)) / n));
+      // Az satırlı listelerde blok altyazıya kadar boş kalmasın: başlık + satırları aşağı kaydır
+      const listShift = Math.min(220, Math.max(0, (1540 - 480 - (n * rowH + (n - 1) * gap)) / 2));
+      ctx.save(); // kaydırma sadece liste içeriğine uygulanır
+      ctx.translate(0, listShift);
+      drawPopText(ctx, scene.h1, W / 2, 300, { size: 104, progress: pop(0.05) });
+      drawPopText(ctx, scene.h2, W / 2, 410, { size: 92, color: accent, progress: pop(0.3) });
+      const activeRow = Math.min(n - 1, Math.floor(clamp01((sec - 0.9) / (STEP_DURATION_SEC - 1.4)) * n));
+      rows.forEach((r, i) => {
+        const p = easeOutCubic(pop(0.55 + i * 0.22, 0.45));
+        if (p <= 0) return;
+        const ry = 480 + i * (rowH + gap);
+        const isActive = i === activeRow && sec > 0.9;
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.translate((1 - p) * 120, 0);
+        drawRoundedRect(ctx, 70, ry, W - 140, rowH, 30);
+        ctx.fillStyle = isActive ? 'rgba(30,41,59,0.98)' : 'rgba(15,23,42,0.92)';
+        ctx.fill();
+        ctx.lineWidth = isActive ? 5 : 2;
+        ctx.strokeStyle = isActive ? accent : 'rgba(148,163,184,0.3)';
+        ctx.stroke();
+
+        let textX = 110;
+        const thumbH = rowH - 40;
+        if (r.photo && imgs[r.photo]) {
+          const thumbW = Math.round(thumbH * 1.45);
+          drawRoundedRect(ctx, 95, ry + 20, thumbW, thumbH, 18);
+          ctx.fillStyle = '#ffffff';
+          ctx.fill();
+          ctx.save();
+          ctx.clip();
+          const img = imgs[r.photo];
+          const iw = img.naturalWidth || img.width;
+          const ih = img.naturalHeight || img.height;
+          const s = Math.min((thumbW - 12) / iw, (thumbH - 12) / ih);
+          ctx.drawImage(img, 95 + (thumbW - iw * s) / 2, ry + 20 + (thumbH - ih * s) / 2, iw * s, ih * s);
+          ctx.restore();
+          textX = 95 + thumbW + 30;
+        } else if (r.icon) {
+          ctx.textAlign = 'center';
+          ctx.font = `${Math.round(rowH * 0.42)}px "Segoe UI Emoji", ${CINE_FONT}`;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(r.icon, 150, ry + rowH / 2 + rowH * 0.15);
+          textX = 210;
+        }
+        const avail = W - 110 - textX;
+        ctx.textAlign = 'left';
+        fitCineFont(ctx, r.title, 800, Math.min(48, Math.round(rowH * 0.3)), avail);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(r.title, textX, ry + rowH * 0.44);
+        fitCineFont(ctx, r.value, 900, Math.min(56, Math.round(rowH * 0.32)), avail);
+        ctx.fillStyle = isActive ? accent : '#4ade80';
+        ctx.fillText(r.value, textX, ry + rowH * 0.82);
+        ctx.restore();
+      });
+      ctx.restore();
     } else {
-      // SAHNE 4 — KAPANIŞ KARTI: yüz + isim + "FİYAT yazıp yanıtla"
-      const img = imgs.hero_daily35_box;
+      // KAPANIŞ KARTI: yüz + isim + "<KELİME> yazıp yanıtla"
+      const img = imgs[scene.photo];
       if (img) {
         ctx.save();
         ctx.filter = 'blur(14px)';
         drawCoverImage(ctx, img, -40, -40, W + 80, H + 80, 1.08, 0.5, 0.5);
+        ctx.filter = 'none';
         ctx.restore();
       }
       ctx.fillStyle = 'rgba(5,10,21,0.8)';
@@ -3042,10 +3278,10 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
       const ctaP = easeOutCubic(pop(0.7, 0.5));
       const pulse = 0.5 + 0.5 * Math.sin(sec * 5);
+      const cx = 70, cy = 800, cwid = W - 140, ch = 560;
       ctx.save();
       ctx.globalAlpha = ctaP;
       ctx.translate(0, (1 - ctaP) * 80);
-      const cx = 70, cy = 800, cwid = W - 140, ch = 560;
       drawRoundedRect(ctx, cx, cy, cwid, ch, 44);
       ctx.fillStyle = 'rgba(17,24,39,0.95)';
       ctx.shadowColor = `rgba(250,204,21,${0.35 + 0.35 * pulse})`;
@@ -3062,15 +3298,15 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.fillStyle = '#ffffff';
       ctx.fillText('Bu duruma', W / 2, cy + 225);
       ctx.restore();
-      drawPopText(ctx, '“FİYAT” YAZIN', W / 2, cy + 370 + (1 - ctaP) * 80, { size: 124, maxW: cwid - 100, color: '#facc15', progress: pop(1.0, 0.6) });
+      drawPopText(ctx, `“${scene.keyword}” YAZIN`, W / 2, cy + 370 + (1 - ctaP) * 80, { size: 124, maxW: cwid - 100, color: '#facc15', progress: pop(1.0, 0.6) });
       const subP = pop(1.4, 0.5);
       if (subP > 0) {
         ctx.save();
         ctx.globalAlpha = subP;
         ctx.textAlign = 'center';
-        fitCineFont(ctx, 'özel fiyatı hemen göndereyim', 700, 50, cwid - 80);
+        fitCineFont(ctx, scene.sub, 700, 50, cwid - 80);
         ctx.fillStyle = '#e5e7eb';
-        ctx.fillText('özel fiyatı hemen göndereyim', W / 2, cy + 470);
+        ctx.fillText(scene.sub, W / 2, cy + 470);
         ctx.restore();
       }
       const linkP = pop(2.0, 0.5);
@@ -3093,12 +3329,12 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
     // Üst marka bandı + WhatsApp durum ilerleme çubukları
     const logo = imgs.logo_iveco;
-    if (logo && stepIdx !== 3) {
+    if (logo && scene.type !== 'close') {
       const lh = 40;
       const lw = (logo.naturalWidth / logo.naturalHeight) * lh;
       ctx.drawImage(logo, 50, 84, lw, lh);
     }
-    if (stepIdx !== 3) {
+    if (scene.type !== 'close') {
       ctx.textAlign = 'right';
       setCineFont(ctx, 800, 30);
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
@@ -3125,7 +3361,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   };
 
   const renderFrame = (ctx, tSec, activeScenario = currentScenario) => {
-    if (activeScenario.style === 'cinematic') {
+    if (CINE_SCENES[activeScenario.id]) {
       renderCinematicFrame(ctx, tSec, activeScenario);
       return;
     }
