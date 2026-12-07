@@ -6,6 +6,7 @@ import VehicleAISearchModal from '../Search/VehicleAISearchModal';
 import VoiceDebriefModal from '../VoiceDebrief/VoiceDebriefModal';
 import TCOCalculatorModal from '../TCO/TCOCalculatorModal';
 import BodybuilderMatcherModal from '../Bodybuilder/BodybuilderMatcherModal';
+import ThemeToggle from './ThemeToggle';
 
 const PAGE_TITLES = {
   '/': 'Dashboard',
@@ -182,6 +183,8 @@ export default function Header() {
               {time.toLocaleDateString('tr-TR', { weekday: 'short', day: 'numeric', month: 'short' })}
             </span>
           </div>
+
+          <ThemeToggle compact />
 
           <button
             type="button"

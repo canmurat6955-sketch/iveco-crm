@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useLayoutEffect } from 'react';
+import { getThemePref, startLightTheme, stopLightTheme } from '../../theme/lightTheme';
 import { Outlet } from 'react-router-dom';
 import { FiSearch } from 'react-icons/fi';
 import Sidebar from './Sidebar';
@@ -18,6 +19,13 @@ export default function MainLayout() {
   const isMobile = useDeviceDetect();
   const { activeVisit, startVisit } = useVisit();
   const [showMobileSearch, setShowMobileSearch] = useState(false);
+
+  // Açık tema yalnızca CRM arayüzünde; müşteri portalına geçince kapanır
+  useLayoutEffect(() => {
+    if (getThemePref() !== 'light') return undefined;
+    startLightTheme();
+    return () => stopLightTheme();
+  }, []);
 
   const handleQuickVisit = () => {
     toast.error("Ziyaret başlatmak için lütfen önce Müşteriler veya Firma Keşfi ekranından bir firma seçin.");

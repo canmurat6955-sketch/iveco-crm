@@ -7,6 +7,7 @@ import {
 } from 'react-icons/fi';
 import { useState } from 'react';
 import NearbyRadarModal from '../CRM/NearbyRadarModal';
+import ThemeToggle from './ThemeToggle';
 import VoiceDebriefModal from '../VoiceDebrief/VoiceDebriefModal';
 import TCOCalculatorModal from '../TCO/TCOCalculatorModal';
 import BodybuilderMatcherModal from '../Bodybuilder/BodybuilderMatcherModal';
@@ -234,6 +235,8 @@ export default function BottomNav({ onVisitStart }) {
                     <FiBell size={14} color="#38bdf8" /> Bildirimler
                   </span>
                 </button>
+
+                <ThemeToggle className="more-menu-card" style={{ flex: 1, minHeight: 44, padding: '8px 12px', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, fontSize: '0.75rem', fontWeight: 700 }} />
 
                 <button 
                   type="button"
