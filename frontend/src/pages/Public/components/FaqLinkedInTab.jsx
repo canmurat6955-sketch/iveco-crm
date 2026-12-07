@@ -108,7 +108,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
 
   const handleAskSpecificQuestion = (questionTitle) => {
     if (onDirectWhatsApp) {
-      const msg = `Merhaba ${salesRep?.name || 'Can Murat Bey'}, Müşteri Rehberinizdeki *"${questionTitle}"* konusu hakkında size danışmak ve şirketimize özel detaylı bilgi almak istiyorum.`;
+      const msg = `Merhaba Can Murat Bey, Müşteri rehberinizdeki "${questionTitle}" konusu hakkında size danışmak ve şirketimize özel detaylı bilgi almak istiyorum.`;
       onDirectWhatsApp(msg);
     }
   };
@@ -322,7 +322,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
         <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
           <button
             type="button"
-            onClick={() => onDirectWhatsApp && onDirectWhatsApp(`Merhaba ${salesRep?.name || 'Satış Sorumlusu Can Murat'}, aklıma takılan bir soru var ve sizinle görüşmek istiyorum.`)}
+            onClick={() => onDirectWhatsApp && onDirectWhatsApp(`Merhaba Can Murat Bey, aklıma takılan bir soru var ve sizinle görüşmek istiyorum.`)}
             style={{
               background: '#22c55e',
               color: '#fff',

@@ -350,15 +350,15 @@ export default function CustomerSmartActionHub({
     setSubmitting(false);
 
     const carDesc = tradeInCarInfo.trim() ? `*${tradeInCarInfo.trim()}*` : 'mevcut ticari aracım';
-    const kmDesc = tradeInKmInput.trim() ? ` (*${tradeInKmInput.trim()} KM*)` : '';
+    const kmDesc = tradeInKmInput.trim() ? ` (${tradeInKmInput.trim()} KM)` : '';
     const msg =
       `Merhaba Can Murat Bey,\n\n` +
-      `2026 model *${activeModelTitle}* için elimdeki ${carDesc}${kmDesc} adına *Takasla Ön Fiyat Almak* istiyorum.\n\n` +
-      `📸 *Takas Ekspertizi İçin 4 Resim (${crmSaved ? 'Portala Yüklendi' : 'WhatsApp’tan İletilecek'}):*\n` +
-      `1️⃣ *Dışarıdan Görünüm Resmi (1 Adet)* ${tradeInPhotos.dis_gorunum ? '✅' : '📷'}\n` +
-      `2️⃣ *İçeriden Kabin Resmi (1 Adet)* ${tradeInPhotos.ic_gorunum ? '✅' : '📷'}\n` +
-      `3️⃣ *Kilometre (KM) Kadran Resmi (1 Adet)* ${tradeInPhotos.km_saati ? '✅' : '📷'}\n` +
-      `4️⃣ *Araç Ruhsat Resmi (1 Adet)* ${tradeInPhotos.ruhsat ? '✅' : '📷'}\n\n` +
+      `2026 model ${activeModelTitle} için elimdeki ${carDesc}${kmDesc} adına takasla ön fiyat almak istiyorum.\n\n` +
+      `Takas için 4 fotoğraf (${crmSaved ? 'Portala Yüklendi' : 'WhatsApp’tan İletilecek'}):\n` +
+      `1. Dış görünüm ${tradeInPhotos.dis_gorunum ? '(yüklendi)' : '(eklenecek)'}\n` +
+      `2. Kabin içi ${tradeInPhotos.ic_gorunum ? '(yüklendi)' : '(eklenecek)'}\n` +
+      `3. KM göstergesi ${tradeInPhotos.km_saati ? '(yüklendi)' : '(eklenecek)'}\n` +
+      `4. Ruhsat ${tradeInPhotos.ruhsat ? '(yüklendi)' : '(eklenecek)'}\n\n` +
       `Tahmini takas bedelini ve kalan kredi ödeme planını çıkarabilir miyiz?`;
 
     setSuccessMsg(
@@ -384,10 +384,10 @@ export default function CustomerSmartActionHub({
     });
     const msg =
       `Merhaba Can Murat Bey,\n\n` +
-      `*${activeModelTitle}* yatırımı için mali müşavirime / muhasebeme iletmek üzere;\n` +
-      `• *%20 İndirilecek KDV Tutarı (~${kdvAmount.toLocaleString('tr-TR')} TL)*,\n` +
-      `• *Yıllık Amortisman Gideri (~${yearlyDepreciation.toLocaleString('tr-TR')} TL)* ve\n` +
-      `• *Resmi Proforma / Finansman Ödeme Planı* tablosunu WhatsApp üzerinden gönderebilir misiniz?`;
+      `${activeModelTitle} yatırımı için mali müşavirime / muhasebeme iletmek üzere;\n` +
+      `• %20 İndirilecek KDV Tutarı (~${kdvAmount.toLocaleString('tr-TR')} TL),\n` +
+      `• Yıllık Amortisman Gideri (~${yearlyDepreciation.toLocaleString('tr-TR')} TL) ve\n` +
+      `• Resmi Proforma / Finansman Ödeme Planı tablosunu WhatsApp üzerinden gönderebilir misiniz?`;
     openWhatsAppChat(cleanWhatsappPhone, msg);
   };
 

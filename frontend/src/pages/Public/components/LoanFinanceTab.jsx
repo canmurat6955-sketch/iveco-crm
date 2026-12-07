@@ -110,14 +110,14 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
   const handleWhatsAppLoan = () => {
     if (onDirectWhatsApp) {
-      const msg = `Merhaba ${salesRep?.name || 'Can Murat Bey'}, IVECO ERC Samsun finansman portalından *${activeBank.name}* için *${loanAmount.toLocaleString('tr-TR')} TL* tutarında *${loanTerm} Ay Vadeli* ticari kredi imkanları ve şirketimize özel ön onay şartları hakkında bilgi almak istiyorum.`;
+      const msg = `Merhaba Can Murat Bey, IVECO ERC Samsun finansman portalından ${activeBank.name} için ${loanAmount.toLocaleString('tr-TR')} TL tutarında ${loanTerm} Ay Vadeli ticari kredi imkanları ve şirketimize özel ön onay şartları hakkında bilgi almak istiyorum.`;
       onDirectWhatsApp(msg);
     }
   };
 
   const handleWhatsAppEurLoan = (amount, term, monthly, bankName) => {
     if (onDirectWhatsApp) {
-      const msg = `Merhaba ${salesRep?.name || 'Can Murat Bey'}, şirketimiz ihracat/döviz gelirine sahip olup (32 Sayılı Karar kapsamında), *${bankName || activeEurBank.name}* üzerinden *€${amount.toLocaleString('tr-TR')}* tutarında *${term} Ay Vadeli* (Aylık Yaklaşık €${monthly.toLocaleString('tr-TR')}) İhracatçı Euro Taşıt Kredisi imkanları hakkında detaylı bilgi ve ön onay talep ediyoruz.`;
+      const msg = `Merhaba Can Murat Bey, şirketimiz ihracat/döviz gelirine sahip olup (32 Sayılı Karar kapsamında), ${bankName || activeEurBank.name} üzerinden €${amount.toLocaleString('tr-TR')} tutarında ${term} Ay Vadeli (Aylık Yaklaşık €${monthly.toLocaleString('tr-TR')}) ihracatçı Euro taşıt kredisi için bilgi ve ön onay rica ediyoruz.`;
       onDirectWhatsApp(msg);
     }
   };
@@ -640,12 +640,12 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                   onClick={() => {
                     if (onDirectWhatsApp) {
                       const msg =
-                        `Merhaba ${salesRep?.name || 'Can Murat Bey'}, mevcut ticari aracımı takasa vererek peşinat saydırmak ve kalan tutar için *${activeBank.name}* üzerinden ticari kredi kullanmak istiyorum.\n\n` +
-                        `📸 *Takas Ön Ekspertiz İçin Gerekli 4 Resim:*\n` +
-                        `1️⃣ Dışarıdan Görünüm Resmi (1 Adet)\n` +
-                        `2️⃣ İçeriden Kabin Resmi (1 Adet)\n` +
-                        `3️⃣ Kilometre (KM) Kadran Resmi (1 Adet)\n` +
-                        `4️⃣ Araç Ruhsat Resmi (1 Adet)\n\n` +
+                        `Merhaba Can Murat Bey, mevcut ticari aracımı takasa vererek peşinat saydırmak ve kalan tutar için ${activeBank.name} üzerinden ticari kredi kullanmak istiyorum.\n\n` +
+                        `Takas için göndereceğim 4 fotoğraf:\n` +
+                        `1. Dış görünüm\n` +
+                        `2. Kabin içi\n` +
+                        `3. KM göstergesi\n` +
+                        `4. Ruhsat\n\n` +
                         `Takas değerleme ve kredi ödeme planı hakkında bilgi alabilir miyim?`;
                       onDirectWhatsApp(msg);
                     }
@@ -741,7 +741,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                           type="button"
                           onClick={() => {
                             if (onDirectWhatsApp) {
-                              const msg = `Merhaba ${salesRep?.name || 'Satış Sorumlusu Can Murat'}, IVECO portalından *${activeBank.name}* bünyesindeki *${camp.title || (camp.principal + ' TL')}* kampanyası (Aylık ${(camp.monthly || 0).toLocaleString('tr-TR')} TL) için ön onay ve başvuru şartlarını öğrenmek istiyorum.`;
+                              const msg = `Merhaba Can Murat Bey, IVECO portalından ${activeBank.name} bünyesindeki ${camp.title || (camp.principal + ' TL')} kampanyası (Aylık ${(camp.monthly || 0).toLocaleString('tr-TR')} TL) için ön onay ve başvuru şartlarını öğrenmek istiyorum.`;
                               onDirectWhatsApp(msg);
                             }
                           }}

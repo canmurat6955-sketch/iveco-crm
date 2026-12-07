@@ -53,7 +53,7 @@ export default function BodyworkExamplesGallery({
   };
 
   const handleAskChassisOnWhatsApp = (item) => {
-    const text = `Merhaba Satış Sorumlusu Can Murat Bey, portalınızdaki "${item.title}" (${item.seriesLabel}) örnek üstyapı görselini inceledim. Bu IVECO şasi aracın güncel şasi fiyatı ve kredi kampanyası hakkında bilgi alabilir miyim?`;
+    const text = `Merhaba Can Murat Bey, portalınızdaki "${item.title}" (${item.seriesLabel}) örnek üstyapı görselini inceledim. Bu IVECO şasi aracın güncel şasi fiyatı ve kredi kampanyası hakkında bilgi alabilir miyim?`;
     openWhatsAppChat('905446225931', text);
   };
 

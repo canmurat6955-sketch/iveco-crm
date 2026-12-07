@@ -703,7 +703,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           ? ` [*${lockedBank.name}* Özel Finansman]`
           : '';
       if (vehicle.isCustomPrice) {
-        const msg = `Merhaba ${salesRep?.name || 'Satış Sorumlusu Can Murat'}, 2026 Fiyat Listesindeki *${friendlyInfo.title}* (${vehicle.model})${protocolPrefix} için şantiye/proje ihtiyacımıza özel yapabileceğiniz son dip fiyat ve teslimat bilgisi nedir?`;
+        const msg = `Merhaba Can Murat Bey, 2026 fiyat listesindeki ${friendlyInfo.title} (${vehicle.model})${protocolPrefix} için şantiye/proje ihtiyacımıza özel yapabileceğiniz en iyi fiyat ve teslim süresi ne olur?`;
         onDirectWhatsApp(msg);
         return;
       }
@@ -716,7 +716,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           : (vehicle.cashDiscount > 0
               ? `${vehicle.cashPrice.toLocaleString('tr-TR')} TL Nakit / ${vehicle.campaignPrice.toLocaleString('tr-TR')} TL Liste`
               : `${(vehicle.campaignPrice || vehicle.cashPrice).toLocaleString('tr-TR')} TL Liste`);
-      const msg = `Merhaba ${salesRep?.name || 'Satış Sorumlusu Can Murat'}, 2026 Fiyat Listesindeki *${friendlyInfo.title}* (${vehicle.model} — ${priceText})${protocolPrefix} aracınızı inceledim. Bu araçta peşin, kredili veya takaslı alımda bana özel yapabileceğiniz son olur / dip fiyat ve ekstra bayi iskontosu nedir?`;
+      const msg = `Merhaba Can Murat Bey, 2026 fiyat listesindeki ${friendlyInfo.title} (${vehicle.model} — ${priceText})${protocolPrefix} aracınızı inceledim. Bu araçta peşin, kredili veya takaslı alımda bana özel yapabileceğiniz en iyi fiyat ve ek iskonto ne olur?`;
       onDirectWhatsApp(msg);
     }
   };
@@ -788,18 +788,18 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
     let priceBlock = '';
     if (vehicle.isCustomPrice) {
-      priceBlock = `*Fiyat:* Özel Şantiye / Proje Teklifi`;
+      priceBlock = `Fiyat: Özel Şantiye / Proje Teklifi`;
     } else if (vehicle.currency === 'EUR') {
       const eurBase = vehicle.eurPrice || vehicle.cashPrice || 0;
       priceBlock =
-        `💰 *Net Euro Fiyatı:* €${eurBase.toLocaleString('tr-TR')}\n` +
-        `💱 *TL Fatura Karşılığı:* ~${fullLoanPrice.toLocaleString('tr-TR')} TL (Kur: ${tcmbEurRate.toFixed(2)} TL)`;
+        `Net Euro Fiyatı: €${eurBase.toLocaleString('tr-TR')}\n` +
+        `TL Fatura Karşılığı: ~${fullLoanPrice.toLocaleString('tr-TR')} TL (Kur: ${tcmbEurRate.toFixed(2)} TL)`;
     } else {
       priceBlock =
-        `💵 *Nakit / Peşin Alım Fiyatı (KDV Dahil):* *${cashPriceVal.toLocaleString('tr-TR')} TL*\n` +
+        `Nakit / Peşin Alım Fiyatı (KDV Dahil): ${cashPriceVal.toLocaleString('tr-TR')} TL\n` +
         (fullLoanPrice !== cashPriceVal
-          ? `💳 *Kredili / Kampanyalı Liste Fiyatı:* ${fullLoanPrice.toLocaleString('tr-TR')} TL (Nakit İndirimi: ${(fullLoanPrice - cashPriceVal).toLocaleString('tr-TR')} TL)`
-          : `*Kredili / Kampanyalı Fiyat:* ${fullLoanPrice.toLocaleString('tr-TR')} TL`);
+          ? `Kredili / Kampanyalı Liste Fiyatı: ${fullLoanPrice.toLocaleString('tr-TR')} TL (Nakit İndirimi: ${(fullLoanPrice - cashPriceVal).toLocaleString('tr-TR')} TL)`
+          : `Kredili / Kampanyalı Fiyat: ${fullLoanPrice.toLocaleString('tr-TR')} TL`);
     }
 
     let loanBlock = '';
@@ -807,46 +807,46 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       if (isEurMode && calcDetails.eurFullPrice > 0) {
         const eurGraceText = calcDetails.eurGraceMonths === 6 ? 'İlk 6 Ay 0 € Ödemesiz + ' : '';
         loanBlock =
-          `\n\n💶 *TAKAS & İHRACATÇI EURO (€) KREDİ HESABI*\n` +
-          `• *Araç Euro Bedeli:* ~€${(calcDetails.eurFullPrice || 0).toLocaleString('tr-TR')}\n` +
-          `• *Peşinat / Takasımız:* -€${(calcDetails.eurTradeIn || 0).toLocaleString('tr-TR')}\n` +
-          `• *Kullanılacak Euro Kredisi:* *€${(calcDetails.eurRemaining || 0).toLocaleString('tr-TR')}*\n` +
-          `• *Vade & Oran:* ${eurGraceText}${calcDetails.eurTerm || 36} Ay • ${calcDetails.eurRatePct === 0 ? '*%0 Kâr Payı / Faiz*' : `Aylık %${Number(calcDetails.eurRatePct || 0).toFixed(2)}`}\n` +
-          `• *Aylık Taksit:* *~€${(calcDetails.eurMonthly || 0).toLocaleString('tr-TR')} / Ay*\n` +
-          `• *Toplam Geri Ödeme:* ~€${(calcDetails.eurTotal || 0).toLocaleString('tr-TR')}`;
+          `\n\nTakas ve ihracatçı Euro kredisi\n` +
+          `• Araç Euro Bedeli: ~€${(calcDetails.eurFullPrice || 0).toLocaleString('tr-TR')}\n` +
+          `• Peşinat / Takasımız: -€${(calcDetails.eurTradeIn || 0).toLocaleString('tr-TR')}\n` +
+          `• Kullanılacak Euro Kredisi: €${(calcDetails.eurRemaining || 0).toLocaleString('tr-TR')}\n` +
+          `• Vade & Oran: ${eurGraceText}${calcDetails.eurTerm || 36} Ay • ${calcDetails.eurRatePct === 0 ? '%0 Kâr Payı / Faiz' : `Aylık %${Number(calcDetails.eurRatePct || 0).toFixed(2)}`}\n` +
+          `• Aylık Taksit: ~€${(calcDetails.eurMonthly || 0).toLocaleString('tr-TR')} / Ay\n` +
+          `• Toplam Geri Ödeme: ~€${(calcDetails.eurTotal || 0).toLocaleString('tr-TR')}`;
       } else if (remainingAfterTradeIn > 0) {
         const graceText = activeGrace === 6 ? 'İlk 6 Ay 0 TL Ödemesiz + ' : '';
-        const rateText = activeRatePct === 0 ? '*%0 Faiz / Kâr Payı (Sübvansiyonlu)*' : `Aylık %${activeRatePct.toFixed(2)}`;
+        const rateText = activeRatePct === 0 ? '%0 Faiz / Kâr Payı (Sübvansiyonlu)' : `Aylık %${activeRatePct.toFixed(2)}`;
         loanBlock =
-          `\n\n💳 *TAKAS & KREDİ ÖDEME PLANI HESABI*\n` +
-          `• *Finansman Kurumu:* ${bankNameLabel}\n` +
-          `• *Araç Bedeli:* ${fullLoanPrice.toLocaleString('tr-TR')} TL\n` +
-          `• *Peşinat / Takas Bedeli:* -${activeTradeIn.toLocaleString('tr-TR')} TL\n` +
-          `• *Kullandırılacak Kredi:* *${remainingAfterTradeIn.toLocaleString('tr-TR')} TL*\n` +
-          `• *Vade & Kampanya Oranı:* ${graceText}*${activeTermVal} Ay* • ${rateText}\n` +
-          `• *Aylık Taksit:* *~${monthlyPaymentEst.toLocaleString('tr-TR')} TL / Ay*\n` +
-          `• *Toplam Kredi Geri Ödemesi:* ~${activeTotalRepayment.toLocaleString('tr-TR')} TL` +
-          (activeTradeIn > 0 ? `\n• *Peşinat/Takas Dahil Toplam Maliyet:* ~${(activeTotalRepayment + activeTradeIn).toLocaleString('tr-TR')} TL` : '');
+          `\n\nTakas ve kredi ödeme planı\n` +
+          `• Finansman Kurumu: ${bankNameLabel}\n` +
+          `• Araç Bedeli: ${fullLoanPrice.toLocaleString('tr-TR')} TL\n` +
+          `• Peşinat / Takas Bedeli: -${activeTradeIn.toLocaleString('tr-TR')} TL\n` +
+          `• Kullandırılacak Kredi: ${remainingAfterTradeIn.toLocaleString('tr-TR')} TL\n` +
+          `• Vade & Kampanya Oranı: ${graceText}${activeTermVal} Ay • ${rateText}\n` +
+          `• Aylık Taksit: ~${monthlyPaymentEst.toLocaleString('tr-TR')} TL / Ay\n` +
+          `• Toplam Kredi Geri Ödemesi: ~${activeTotalRepayment.toLocaleString('tr-TR')} TL` +
+          (activeTradeIn > 0 ? `\n• Peşinat/Takas Dahil Toplam Maliyet: ~${(activeTotalRepayment + activeTradeIn).toLocaleString('tr-TR')} TL` : '');
       }
     }
 
     const vatBlock = activeVat > 0
-      ? `\n\n🧾 *MUHASEBE, %20 KDV & TAM AMORTİSMAN ÖZETİ*\n` +
-        `• *KDV Hariç Net Fatura Matrahı:* ~${netMatrah.toLocaleString('tr-TR')} TL\n` +
-        `• *1. İndirilecek %20 KDV (Tek Seferde Mahsup):* *~${activeVat.toLocaleString('tr-TR')} TL*\n` +
-        `• *2. 1. Yıl Tam Amortisman Gideri (%20 - Kıst Yok):* *~${firstYearAmortisman.toLocaleString('tr-TR')} TL*\n` +
-        `• *3. Kurumlar Vergisi Kalkanı (%25):* *~${corpTaxShield.toLocaleString('tr-TR')} TL*\n` +
-        `✅ *1. Yıl Toplam KDV + Vergi Avantajı:* *~${totalTaxGain.toLocaleString('tr-TR')} TL*\n` +
-        `⚡ *Not:* Ticari şaside kıst amortisman yoktur; üstyapı bitmeden şasi faturası hemen kesilip vergiden düşülebilir.`
+      ? `\n\nMuhasebe: %20 KDV ve amortisman özeti\n` +
+        `• KDV Hariç Net Fatura Matrahı: ~${netMatrah.toLocaleString('tr-TR')} TL\n` +
+        `• 1. İndirilecek %20 KDV (Tek Seferde Mahsup): ~${activeVat.toLocaleString('tr-TR')} TL\n` +
+        `• 2. 1. Yıl Tam Amortisman Gideri (%20 - Kıst Yok): ~${firstYearAmortisman.toLocaleString('tr-TR')} TL\n` +
+        `• 3. Kurumlar Vergisi Kalkanı (%25): ~${corpTaxShield.toLocaleString('tr-TR')} TL\n` +
+        `1. Yıl Toplam KDV + Vergi Avantajı: ~${totalTaxGain.toLocaleString('tr-TR')} TL\n` +
+        `Not: Ticari şaside kıst amortisman yoktur; üstyapı bitmeden şasi faturası hemen kesilip vergiden düşülebilir.`
       : '';
 
     const text =
-      `📋 *2026 IVECO ARAÇ FİYAT, KREDİ, TAKAS & MUHASEBE HESAP ÖZETİ*\n\n` +
-      `🚛 *Araç:* *${friendly.title}*\n` +
-      `📌 *Fabrika Modeli:* ${vehicle.model} (${vehicle.category})\n` +
+      `2026 IVECO araç fiyatı, kredi, takas ve muhasebe özeti\n\n` +
+      `Araç: ${friendly.title}\n` +
+      `Fabrika Modeli: ${vehicle.model} (${vehicle.category})\n` +
       `${priceBlock}${loanBlock}${vatBlock}\n\n` +
-      `📞 *Yetkili:* Satış Sorumlusu Can Murat — 0544 622 59 31 (IVECO ERC Samsun Otomotiv)\n` +
-      `👇 *Canlı hesaplama ve tüm modeller için bağlantı:*\n${shareUrl}`;
+      `Yetkili: Can Murat, IVECO ERC Samsun – 0544 622 59 31\n` +
+      `Canlı hesaplama ve tüm modeller için bağlantı:\n${shareUrl}`;
 
     openWhatsAppPartnerShare(text, friendly.title);
   };
@@ -868,12 +868,12 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     }
     if (onDirectWhatsApp) {
       const msg =
-        `Merhaba ${salesRep?.name || 'Can Bey'}, mevcut ticari aracımı takasa vererek sıfır *${vehicle.model}* almak istiyorum.\n\n` +
-        `📸 *Takas Ön Ekspertiz İçin Gerekli 4 Resim:*\n` +
-        `1️⃣ Dışarıdan Görünüm Resmi (1 Adet)\n` +
-        `2️⃣ İçeriden Kabin Resmi (1 Adet)\n` +
-        `3️⃣ Kilometre (KM) Kadran Resmi (1 Adet)\n` +
-        `4️⃣ Araç Ruhsat Resmi (1 Adet)\n\n` +
+        `Merhaba Can Murat Bey, mevcut ticari aracımı takasa vererek sıfır ${vehicle.model} almak istiyorum.\n\n` +
+        `Takas için göndereceğim 4 fotoğraf:\n` +
+        `1. Dış görünüm\n` +
+        `2. Kabin içi\n` +
+        `3. KM göstergesi\n` +
+        `4. Ruhsat\n\n` +
         `Takas ekspertiz ve ödeme planı için görüşebilir miyiz?`;
       onDirectWhatsApp(msg);
     }
@@ -909,19 +909,19 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       );
     }
     if (onDirectWhatsApp) {
-      const currentCar = tradeInVehicleText.trim() ? `*${tradeInVehicleText.trim()}*` : 'mevcut ticari aracımı';
+      const currentCar = tradeInVehicleText.trim() ? `${tradeInVehicleText.trim()}` : 'mevcut ticari aracımı';
       const msg =
-        `Merhaba ${salesRep?.name || 'Can Bey'}, elimdeki ${currentCar} (Tahmini Takas Değeri: *${tradeInCalc.safeTradeVal.toLocaleString('tr-TR')} TL*) peşinata saydırarak sıfır *${modelName}* (*${tradeInCalc.vehiclePrice.toLocaleString('tr-TR')} TL*) almak istiyorum.\n\n` +
-        `📊 *Takas + Kredi Hesabım:*\n` +
+        `Merhaba Can Murat Bey, elimdeki ${currentCar} (Tahmini Takas Değeri: ${tradeInCalc.safeTradeVal.toLocaleString('tr-TR')} TL) peşinata saydırarak sıfır ${modelName} (${tradeInCalc.vehiclePrice.toLocaleString('tr-TR')} TL) almak istiyorum.\n\n` +
+        `Takas + Kredi Hesabım:\n` +
         `• Sıfır Araç Bedeli: ${tradeInCalc.vehiclePrice.toLocaleString('tr-TR')} TL\n` +
         `• Takas Peşinatım: -${tradeInCalc.safeTradeVal.toLocaleString('tr-TR')} TL\n` +
-        `• Kredilendirilecek Fark: *${tradeInCalc.remainingPrincipal.toLocaleString('tr-TR')} TL*\n` +
-        `• Tercih Edilen Vade: *${tradeInCalc.term} Ay* (Aylık ~${tradeInCalc.monthlyPayment.toLocaleString('tr-TR')} TL)\n\n` +
-        `📸 *Takas Ekspertizi 4 Resim Kontrolü (Tamamlandı ✓):*\n` +
-        `1️⃣ Dışarıdan Görünüm Resmi (1 Adet) ✅\n` +
-        `2️⃣ İçeriden Kabin Resmi (1 Adet) ✅\n` +
-        `3️⃣ Kilometre (KM) Kadran Resmi (1 Adet) ✅\n` +
-        `4️⃣ Araç Ruhsat Resmi (1 Adet) ✅\n\n` +
+        `• Kredilendirilecek Fark: ${tradeInCalc.remainingPrincipal.toLocaleString('tr-TR')} TL\n` +
+        `• Tercih Edilen Vade: ${tradeInCalc.term} Ay (Aylık ~${tradeInCalc.monthlyPayment.toLocaleString('tr-TR')} TL)\n\n` +
+        `Takas için 4 fotoğrafı yükledim:\n` +
+        `1. Dış görünüm\n` +
+        `2. Kabin içi\n` +
+        `3. KM göstergesi\n` +
+        `4. Ruhsat\n\n` +
         `Takas ekspertiz ve kesin ödeme planı için benimle iletişime geçebilir misiniz?`;
       onDirectWhatsApp(msg);
     }
@@ -931,7 +931,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     if (onTrackFootprint) {
       onTrackFootprint('Çoklu Filo İskonto Talebi', fleetTargetModel, `${fleetQuantity} Filo Alımı`);
     }
-    const msg = `Merhaba ${salesRep?.name || 'Can Bey'}, şirketimiz bünyesinde *${fleetQuantity}* *IVECO ${fleetTargetModel}* çoklu filo alımı planlıyoruz. Kurumsal filo özel iskontonuz, teslimat kotası ve finansman koşullarınız hakkında teklif rica ederiz.`;
+    const msg = `Merhaba Can Murat Bey, şirketimiz bünyesinde ${fleetQuantity} IVECO ${fleetTargetModel} alımı planlıyoruz. Filo iskontosu, teslim süresi ve finansman koşulları için teklif rica ederiz.`;
     toast.success(`${fleetQuantity} ${fleetTargetModel} için Filo Özel İskonto talebiniz hazırlandı, WhatsApp açılıyor...`, { duration: 3500 });
     if (onDirectWhatsApp) {
       onDirectWhatsApp(msg);
@@ -3152,11 +3152,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               );
                             }
                             const msg =
-                              `Merhaba ${salesRep?.name || 'Satış Sorumlusu Can Murat'}, ihracatçı firmamız için *${friendlyInfo.title}* (${vehicle.model}) aracıyla ilgileniyoruz:\n` +
+                              `Merhaba Can Murat Bey, ihracatçı firmamız için ${friendlyInfo.title} (${vehicle.model}) aracıyla ilgileniyoruz:\n` +
                               `• Araç Euro Karşılığı: ~€${fullPriceEurForLoan.toLocaleString('tr-TR')} (${fullPriceForLoan.toLocaleString('tr-TR')} TL)\n` +
                               `• Peşinat / Takasımız: €${(Number(eurTradeInValue) || 0).toLocaleString('tr-TR')}\n` +
                               `• İhracatçı Euro Kredisi: €${remainingEurAfterTradeIn.toLocaleString('tr-TR')} (${graceLabel}${activeEurTerm} Ay ~€${monthlyEurPaymentEst.toLocaleString('tr-TR')}/Ay • Oran: %${appliedEurRatePct.toFixed(2)})\n` +
-                              `İhracatçı Euro kredisi (Kuveyt Türk / Garanti BBVA / Albaraka Türk / DenizBank) ve firmanıza özel son dip fiyat teklifinizi paylaşabilir misiniz?`;
+                              `İhracatçı Euro kredisi (Kuveyt Türk / Garanti BBVA / Albaraka Türk / DenizBank) ve en iyi fiyat teklifinizi paylaşabilir misiniz?`;
                             if (onDirectWhatsApp) {
                               onDirectWhatsApp(msg);
                             } else {
@@ -3478,11 +3478,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               );
                             }
                             const msg =
-                              `Merhaba ${salesRep?.name || 'Satış Sorumlusu Can Murat'}, *${friendlyInfo.title}* (${vehicle.model}) aracı için:\n` +
+                              `Merhaba Can Murat Bey, ${friendlyInfo.title} (${vehicle.model}) aracı için:\n` +
                               `• Araç Bedeli: ${fullPriceForLoan.toLocaleString('tr-TR')} TL\n` +
                               `• Peşinat / Takasım: ${(Number(tradeInValue) || 0).toLocaleString('tr-TR')} TL\n` +
                               `• Kalan Kredi: ${remainingAfterTradeIn.toLocaleString('tr-TR')} TL (${gracePrefix}${activeTerm} Ay ~${monthlyPaymentEst.toLocaleString('tr-TR')} TL/Ay • Oran: %${appliedTlRatePct.toFixed(2)})\n` +
-                              `Bu ödeme planında bana özel yapabileceğiniz son dip fiyat / ekstra bayi iskontosu nedir?`;
+                              `Bu ödeme planında bana özel yapabileceğiniz en iyi fiyat ve ek iskonto ne olur?`;
                             if (onDirectWhatsApp) {
                               onDirectWhatsApp(msg);
                             } else {
@@ -3807,18 +3807,18 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           const bankQuery = lockedBank ? `&bank=${lockedBank.id}` : '';
           const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_smmm_tablo${bankQuery}`;
           const msg =
-            `👨‍💼 *2026 IVECO Yıl Sonu KDV, Tam Amortisman & Kampanya Tablosu (Mali Müşavir / Muhasebe Özeti)*\n\n` +
-            `🚛 *Seçilen Araç:* ${selectedModalVeh?.model || 'IVECO 2026 Ticari Şasi'}\n` +
-            `💰 *Fatura Toplamı (KDV Dahil):* ${activeInvoiceTl.toLocaleString('tr-TR')} TL\n` +
-            `📐 *KDV Hariç Net Matrah:* ${netMatrahTl.toLocaleString('tr-TR')} TL\n` +
-            `🧾 *1. İndirilecek %20 KDV (Tek Seferde Mahsup):* *${kdvAmountTl.toLocaleString('tr-TR')} TL*\n` +
-            `📉 *2. 1. Yıl Tam Amortisman Gideri (%20 - Kıst Amortisman Yok):* *${firstYearDepTl.toLocaleString('tr-TR')} TL*\n` +
-            `🏦 *3. Kurumlar/Gelir Vergisi Kalkanı (%${Math.round(taxEntityRate * 100)}):* *~${incomeTaxShieldTl.toLocaleString('tr-TR')} TL*\n` +
-            `✅ *1. Yıl Toplam KDV + Vergi Avantajı:* *~${totalFirstYearGainTl.toLocaleString('tr-TR')} TL*\n\n` +
-            `⚡ *Kritik Yıl Sonu Avantajı:* Ticari şasi alımlarında binek araçtaki kıst amortisman ve gider kısıtlaması yoktur. Üstyapının (kasa/frigo/tente) bitmesini beklemeden *ŞASİ faturası hemen kesilip* 2026 vergisinden düşülebilir.\n` +
-            `💳 *Aktif Kredi Kampanyası:* ${lockedBank ? `${lockedBank.name} • ` : ''}${activeLoanShareSummary}\n\n` +
-            `📞 *Yetkili:* Satış Sorumlusu Can Murat — 0544 622 59 31 (IVECO ERC Samsun Otomotiv)\n` +
-            `👇 *Canlı katalog ve tüm modellerin KDV tablosu:*\n${shareUrl}`;
+            `2026 IVECO yıl sonu KDV, amortisman ve kampanya tablosu (mali müşavir özeti)\n\n` +
+            `Seçilen Araç: ${selectedModalVeh?.model || 'IVECO 2026 Ticari Şasi'}\n` +
+            `Fatura Toplamı (KDV Dahil): ${activeInvoiceTl.toLocaleString('tr-TR')} TL\n` +
+            `KDV Hariç Net Matrah: ${netMatrahTl.toLocaleString('tr-TR')} TL\n` +
+            `1. İndirilecek %20 KDV (Tek Seferde Mahsup): ${kdvAmountTl.toLocaleString('tr-TR')} TL\n` +
+            `2. 1. Yıl Tam Amortisman Gideri (%20 - Kıst Amortisman Yok): ${firstYearDepTl.toLocaleString('tr-TR')} TL\n` +
+            `3. Kurumlar/Gelir Vergisi Kalkanı (%${Math.round(taxEntityRate * 100)}): ~${incomeTaxShieldTl.toLocaleString('tr-TR')} TL\n` +
+            `1. Yıl Toplam KDV + Vergi Avantajı: ~${totalFirstYearGainTl.toLocaleString('tr-TR')} TL\n\n` +
+            `Kritik Yıl Sonu Avantajı: Ticari şasi alımlarında binek araçtaki kıst amortisman ve gider kısıtlaması yoktur. Üstyapının (kasa/frigo/tente) bitmesini beklemeden şasi faturası hemen kesilip 2026 vergisinden düşülebilir.\n` +
+            `Aktif Kredi Kampanyası: ${lockedBank ? `${lockedBank.name} • ` : ''}${activeLoanShareSummary}\n\n` +
+            `Yetkili: Can Murat, IVECO ERC Samsun – 0544 622 59 31\n` +
+            `Canlı katalog ve tüm modellerin KDV tablosu:\n${shareUrl}`;
           openWhatsAppPartnerShare(msg, selectedModalVeh?.model || '2026 KDV & Kampanya Tablosu');
         };
 

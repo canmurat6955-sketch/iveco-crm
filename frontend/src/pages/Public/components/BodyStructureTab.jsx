@@ -177,7 +177,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
 
   const handleWhatsAppConsult = (body) => {
     if (onDirectWhatsApp) {
-      const msg = `Merhaba ${salesRep?.name || 'Can Murat Bey'}, *${body.title}* üst yapı çözümü ve buna en uygun IVECO şasi tavsiyeniz hakkında detaylı bilgi ve anahtar teslim fiyat teklifi rica ediyorum.`;
+      const msg = `Merhaba Can Murat Bey, ${body.title} üst yapı çözümü ve buna en uygun IVECO şasi tavsiyeniz hakkında detaylı bilgi ve anahtar teslim fiyat teklifi rica ediyorum.`;
       onDirectWhatsApp(msg);
     }
   };

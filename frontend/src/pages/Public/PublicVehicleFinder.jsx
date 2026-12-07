@@ -1784,39 +1784,39 @@ export default function PublicVehicleFinder() {
     recordCustomerFootprint('Üst Bar WhatsApp Tıklandı', matched?.modelTitle || 'Genel Katalog', 'WhatsApp Direkt Mesaj');
     toast.success('WhatsApp açılıyor... Mesajınız hazırlandı!', { duration: 3000 });
     const clientGreeting = (customerCompany || customerName)
-      ? `Merhaba Can Bey, ben ${customerCompany || customerName}. Paylaştığınız IVECO 2026 Model Fiyat ve Şasi Kataloğu üzerinden inceleme yaptım.\n\n`
-      : `Merhaba Can Bey, paylaştığınız IVECO 2026 Model Fiyat ve Şasi Kataloğu üzerinden inceleme yaptım.\n\n`;
+      ? `Merhaba Can Murat Bey, ben ${customerCompany || customerName}. Paylaştığınız IVECO 2026 fiyat ve şasi kataloğu üzerinden inceleme yaptım.\n\n`
+      : `Merhaba Can Murat Bey, paylaştığınız IVECO 2026 fiyat ve şasi kataloğu üzerinden inceleme yaptım.\n\n`;
 
     const priceText = matched.isTway
-      ? `*Fiyatlandırma:* T-Way Şantiye & Ağır Hizmet Özel Fiyatı\n`
+      ? `Fiyatlandırma: T-Way Şantiye & Ağır Hizmet Özel Fiyatı\n`
       : matched.currency === 'EUR'
-        ? `*Fiyat Aralığı:* 500 Full Plus: 123.000 € (${Math.round(123000 * tcmbEurRate).toLocaleString('tr-TR')} TL) • 580 Full Plus: 126.000 € (${Math.round(126000 * tcmbEurRate).toLocaleString('tr-TR')} TL) • 580 Diamond: 131.000 € (${Math.round(131000 * tcmbEurRate).toLocaleString('tr-TR')} TL) [TCMB Kur: ${tcmbEurRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL]\n`
+        ? `Fiyat Aralığı: 500 Full Plus: 123.000 € (${Math.round(123000 * tcmbEurRate).toLocaleString('tr-TR')} TL) • 580 Full Plus: 126.000 € (${Math.round(126000 * tcmbEurRate).toLocaleString('tr-TR')} TL) • 580 Diamond: 131.000 € (${Math.round(131000 * tcmbEurRate).toLocaleString('tr-TR')} TL) [TCMB Kur: ${tcmbEurRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL]\n`
         : matched.cashPriceText
           ? (matched.cashDiscountText
-              ? `*Kampanyalı Fiyat:* ${matched.campaignPriceText}\n*Net Peşin Fiyat:* ${matched.cashPriceText} (-${matched.cashDiscountText} Peşin İndirimi)\n`
-              : `*Kredili / Net Fiyat:* ${matched.campaignPriceText} (Peşin indirimi uygulanmamaktadır)\n`)
+              ? `Kampanyalı Fiyat: ${matched.campaignPriceText}\nNet Peşin Fiyat: ${matched.cashPriceText} (-${matched.cashDiscountText} Peşin İndirimi)\n`
+              : `Kredili / Net Fiyat: ${matched.campaignPriceText} (Peşin indirimi uygulanmamaktadır)\n`)
           : '';
 
     const isEurFinancing = loanCurrencyMode === 'EUR' || (matched.currency === 'EUR' && loanCurrencyMode !== 'TRY');
 
     const campaignText = (isEurFinancing && activeEurCampaign)
-      ? `*Finansman Tercihi:* ${activeEurBankMeta.name} — ${activeEurCampaign.title}\n` +
-        `*Aylık Taksit:* €${activeEurCampaign.monthly.toLocaleString('tr-TR')} / ay (Toplam Geri Ödeme: €${activeEurCampaign.total.toLocaleString('tr-TR')})\n` +
-        `*Kredi Kapsamı:* S-Way / T-Way Euro Finansman Kampanyası\n\n`
+      ? `Finansman Tercihi: ${activeEurBankMeta.name} — ${activeEurCampaign.title}\n` +
+        `Aylık Taksit: €${activeEurCampaign.monthly.toLocaleString('tr-TR')} / ay (Toplam Geri Ödeme: €${activeEurCampaign.total.toLocaleString('tr-TR')})\n` +
+        `Kredi Kapsamı: S-Way / T-Way Euro Finansman Kampanyası\n\n`
       : activeCampaign
-        ? `*Seçilen Finansman:* ${currentBankMeta.name} — ${activeCampaign.title}\n` +
-          `*Aylık Taksit:* ${activeCampaign.monthly.toLocaleString('tr-TR')} TL / ay (Toplam Geri Ödeme: ${activeCampaign.total.toLocaleString('tr-TR')} TL)\n\n`
-        : `*Finansman Tercihi:* ${currentBankMeta.name} (Resmi Bayi Finansman Desteği)\n\n`;
+        ? `Seçilen Finansman: ${currentBankMeta.name} — ${activeCampaign.title}\n` +
+          `Aylık Taksit: ${activeCampaign.monthly.toLocaleString('tr-TR')} TL / ay (Toplam Geri Ödeme: ${activeCampaign.total.toLocaleString('tr-TR')} TL)\n\n`
+        : `Finansman Tercihi: ${currentBankMeta.name} (Resmi Bayi Finansman Desteği)\n\n`;
 
     const partnerProtocolLine = activePartner
-      ? `🏛️ *Kurumsal Protokol:* ${activePartner.fullName} (${activePartner.discountLabel})\n`
+      ? `Kurumsal Protokol: ${activePartner.fullName} (${activePartner.discountLabel})\n`
       : '';
 
     const msg = (
       clientGreeting +
       partnerProtocolLine +
-      `*İncelenen Şasi Modeli:* ${matched.modelTitle}\n` +
-      `*Taşıma Kapasitesi:* ${payloadKg} kg Net Yük | ${matched.kantarTitle}\n` +
+      `İncelenen Şasi Modeli: ${matched.modelTitle}\n` +
+      `Taşıma Kapasitesi: ${payloadKg} kg Net Yük | ${matched.kantarTitle}\n` +
       priceText +
       campaignText +
       `Bu aracın hazır stok teslim durumu ve resmi proforma teklifi hakkında detaylı bilgi almak istiyorum.`
@@ -1945,7 +1945,7 @@ END:VCARD`;
   const handleCopyVipWhatsAppTemplate = () => {
     const link = getGeneratedVipLink(false);
     const cleanCompany = (testGenCompany || 'Değerli İş Ortağımız').trim();
-    const text = `Sayın ${cleanCompany} Yetkilisi,\n\nIVECO ERC Samsun Otomotiv olarak filonuza ve taşıma operasyonunuza özel hazırladığımız dijital şasi, kasa boyutu ve 2026 güncel anlaşmalı banka kredi simülatörünü (%0 Faiz ve Yüksek Limitli Ticari Kredi Seçenekleri) incelemeniz için aşağıdaki bağlantıyı hazırladık:\n\n🔗 ${link}\n\nİnceledikten sonra dilediğiniz şasi konfigürasyonunu doğrudan bana iletebilirsiniz.\n\nSaygılarımla,\nSatış Sorumlusu Can Murat\nIVECO ERC Samsun Otomotiv\n📞 0544 622 59 31\n✉️ murat.onay@ercsamsunotomotiv.com`;
+    const text = `Sayın ${cleanCompany} yetkilisi, merhaba.\n\nIVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Firmanız için önerdiğim şasileri, kasa ölçülerini ve 2026 banka kredi hesabını (%0 faiz ve yüksek limitli ticari kredi seçenekleri) bir sayfada topladım:\n\n${link}\n\nİnceledikten sonra uygun gördüğünüz aracı bana yazmanız yeterli.\n\nSaygılarımla,\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31\nmurat.onay@ercsamsunotomotiv.com`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
       toast.success('VIP WhatsApp Metni & Linki Kopyalandı!');
@@ -1958,22 +1958,18 @@ END:VCARD`;
     const origin = getPublicOrigin();
     const link = `${origin}/musteri?ref=linkedin`;
     const postText = 
-`🚛 Ticari araç filonuz ve taşımacılık operasyonunuz için merak edilen tüm soruların yanıtlarını, kasa çözümlerini ve güncel fiyat listesini tek bir interaktif portalda topladık!
+`Ticari araç ve filo kararı verecek olanlar için IVECO ERC Samsun'un müşteri bilgi sayfasını paylaşıyorum.
 
-💼 Sayın Lojistik, Dağıtım ve Filo Yöneticileri;
-IVECO ERC Samsun Otomotiv olarak hazırladığımız dijital müşteri ve bilgi merkezimizde:
-✅ B Sınıfı Ehliyetle Kullanılan Daily 35 Kamyonetler (Şehir İçi Serbest Dağıtım)
-✅ Resmi Fabrika Kota Tahsisi ve Ticari Finansman Çözümleri
-✅ Frigo, Damper, Kapalı Kutu ve Kayar Perde Üst Yapı Kasa Ölçüleri & Palet Kapasiteleri
-✅ 1.000.000 TL'ye kadar %0 Faiz ve Anlaşmalı Banka Ticari Kredi Simülatörü
-✅ Şirketler İçin %20 KDV Mahsubu ve 5 Yıllık Amortisman Rehberi
-✅ Kantar Toleransları, Motor Ömrü ve Merak Edilen 10 Kritik Soru & Yanıtları
+Sayfada:
+- B ehliyetle kullanılabilen Daily 35 kamyonetler
+- Frigo, damper, kapalı kasa ve perdeli kasa ölçüleri, palet kapasiteleri
+- 1.000.000 TL'ye kadar %0 faiz ve banka ticari kredi hesabı
+- Şirketler için %20 KDV mahsubu ve amortisman özeti
+- Kantar toleransları, motor ömrü ve en çok sorulan 10 soru
 
-Aşağıdaki bağlantıdan doğrudan inceleyebilir, aklınıza takılan her konuyu bana sorabilirsiniz:
-👉 ${link}
+${link}
 
-📞 İletişim: Satış Sorumlusu Can Murat | 0544 622 59 31
-IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş.
+Sorularınız için: Can Murat, IVECO ERC Samsun – 0544 622 59 31
 
 #IVECO #Daily35 #Eurocargo #Kamyonet #TicariAraç #Lojistik #FiloYönetimi #Taşıma #Samsun #ERCSamsun #Kredi #Finansman`;
 
@@ -3927,21 +3923,21 @@ ${sig}`
                   const activeBankObj = visibleFinderBanks.find(b => b.id === activeFinderBankId);
                   const bankTitle = lockedBank?.name || activeBankObj?.name || 'IVECO Anlaşmalı Banka';
                   const campLine = loanCurrencyMode === 'EUR' && activeEurCampaign
-                    ? `• Seçilen Euro Kredisi: ${activeEurCampaign.title} — Aylık *€${(activeEurCampaign.monthly || 0).toLocaleString('tr-TR')} / Ay* (Toplam: €${(activeEurCampaign.total || 0).toLocaleString('tr-TR')})`
+                    ? `• Seçilen Euro Kredisi: ${activeEurCampaign.title} — Aylık €${(activeEurCampaign.monthly || 0).toLocaleString('tr-TR')} / Ay (Toplam: €${(activeEurCampaign.total || 0).toLocaleString('tr-TR')})`
                     : activeCampaign
-                      ? `• Seçilen Kredi Planı (${bankTitle}): ${activeCampaign.title} — Aylık *${(activeCampaign.monthly || 0).toLocaleString('tr-TR')} TL / Ay* (Toplam: ${(activeCampaign.total || (activeCampaign.monthly * activeCampaign.term) || 0).toLocaleString('tr-TR')} TL)`
+                      ? `• Seçilen Kredi Planı (${bankTitle}): ${activeCampaign.title} — Aylık ${(activeCampaign.monthly || 0).toLocaleString('tr-TR')} TL / Ay (Toplam: ${(activeCampaign.total || (activeCampaign.monthly * activeCampaign.term) || 0).toLocaleString('tr-TR')} TL)`
                       : `• Kredi Kampanyası: 1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay) veya 6 Ay Ödemesiz Ticari Kredi`;
                   recordCustomerFootprint('Hesap Özeti Ortağa / Muhasebeciye Gönderildi', matched?.modelTitle, campLine);
                   const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_ortak_muhasebe_secici${lockedBank ? `&bank=${lockedBank.id}` : ''}`;
                   const msg =
-                    `📋 *2026 IVECO ARAÇ FİYAT, KREDİ & MUHASEBE HESAP ÖZETİ*\n\n` +
-                    `🚛 *Seçilen Araç:* *${matched?.fullTitle || matched?.title}*\n` +
-                    `💰 *Fiyat Bilgisi:* ${matched?.priceRange || '-'}\n` +
+                    `2026 IVECO araç fiyatı, kredi ve muhasebe özeti\n\n` +
+                    `Seçilen Araç: ${matched?.fullTitle || matched?.title}\n` +
+                    `Fiyat Bilgisi: ${matched?.priceRange || '-'}\n` +
                     `${campLine}\n` +
-                    `⚖️ *Kantar & İstiap:* ${matched?.kantarTitle || '-'} (${matched?.kantarDesc || ''})\n` +
-                    `🧾 *Muhasebe & Vergi Avantajı:* %20 İndirilecek KDV tek seferde mahsup edilir; ticari şaside kıst amortisman yoktur, 1. yıl %20 tam amortisman gider yazılabilir.\n\n` +
-                    `📞 *Yetkili:* ${SALES_REP.name} — ${SALES_REP.phoneDisplay} (IVECO ERC Samsun Otomotiv)\n` +
-                    `👇 *Detaylı fiyat, takas ve kredi hesaplama ekranı:*\n${shareUrl}`;
+                    `Kantar & İstiap: ${matched?.kantarTitle || '-'} (${matched?.kantarDesc || ''})\n` +
+                    `Muhasebe & Vergi Avantajı: %20 İndirilecek KDV tek seferde mahsup edilir; ticari şaside kıst amortisman yoktur, 1. yıl %20 tam amortisman gider yazılabilir.\n\n` +
+                    `Yetkili: Can Murat, IVECO ERC Samsun – ${SALES_REP.phoneDisplay}\n` +
+                    `Detaylı fiyat, takas ve kredi hesaplama ekranı:\n${shareUrl}`;
                   openWhatsAppPartnerShare(msg, matched?.fullTitle || matched?.title);
                 }}
                 style={{
@@ -4827,7 +4823,7 @@ ${sig}`
               onClick={() => {
                 recordCustomerFootprint('Mobil Alt Bar: Son Dip Fiyat Soruldu', matched?.modelTitle, 'Doğrudan WhatsApp');
                 handleDirectWhatsApp(
-                  `Merhaba ${SALES_REP.name}, 2026 Fiyat Listesindeki araçlarınızı inceledim. Peşin, kredili veya takaslı alımda bana özel yapabileceğiniz son olur / dip fiyat ve ekstra bayi iskontosu nedir?`
+                  `Merhaba Can Murat Bey, 2026 fiyat listesindeki araçlarınızı inceledim. Peşin, kredili veya takaslı alımda bana özel yapabileceğiniz en iyi fiyat ve ek iskonto ne olur?`
                 );
               }}
               style={{

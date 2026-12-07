@@ -9,7 +9,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
 
   const handleConsultantQuote = (topic) => {
     if (onDirectWhatsApp) {
-      const msg = `Merhaba ${salesRep?.name || 'Can Murat Bey'}, TCO & Rakip Karşılaştırma analizinizdeki *${topic}* hakkında detaylı bilgi ve işletmemize özel filo tasarruf simülasyonu talep ediyorum.`;
+      const msg = `Merhaba Can Murat Bey, TCO ve rakip karşılaştırma analizinizdeki ${topic} hakkında detaylı bilgi ve işletmemize özel filo tasarruf simülasyonu talep ediyorum.`;
       onDirectWhatsApp(msg);
     }
   };
