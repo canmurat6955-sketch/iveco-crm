@@ -33,7 +33,13 @@ const SYSTEM_IMAGE_URLS = {
   ustyapi_35: '/ustyapi/daily35-1.jpg',
   ustyapi_72: '/ustyapi/daily72-1.jpg',
   ustyapi_ec: '/ustyapi/eurocargo-1.jpg',
-  logo_iveco: '/logo-iveco-white.png'
+  logo_iveco: '/logo-iveco-white.png',
+  // Sinematik şablon: bayi önünde çekilmiş gerçek, yüksek çözünürlüklü fotoğraflar
+  hero_daily35_front: '/ustyapi/daily35-4.jpg',
+  hero_daily72_box: '/ustyapi/daily72-2.jpg',
+  hero_daily35_box: '/ustyapi/daily35-3.jpg',
+  // Kapanış kartındaki satış danışmanı fotoğrafı (yoksa baş harfli rozet çizilir)
+  sales_rep_photo: '/satis-danismani.jpg'
 };
 
 // ── 8 AKILCI & GERÇEK ARAÇ GÖRSELLİ WHATSAPP DURUM VİDEO SENARYOSU ──────────
@@ -438,6 +444,7 @@ const VIDEO_SCENARIOS = [
   {
     id: 'promo_canli_sistem',
     category: 'promo',
+    style: 'cinematic',
     dayLabel: '🔥 Sistem Tanıtım 1 • 30 Saniyede Canlı Teklif Turu',
     shortTitle: '🚀 Bayiye Gitmeden Canlı Sistemde Teklif Al',
     refCode: 'wa_promo_sistem',
@@ -655,6 +662,126 @@ function easeOutCubic(t) {
 function easeInOutQuad(t) {
   const x = Math.max(0, Math.min(1, t));
   return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+}
+
+// ── SİNEMATİK ŞABLON (WhatsApp Durum için: büyük yazı, tek mesaj, tam ekran foto, altyazı, yanıtla-CTA) ──
+const CINE_FONT = '"Segoe UI", Inter, Arial, sans-serif';
+const SALES_REP = {
+  name: 'Can Murat Onay',
+  title: 'IVECO ERC Samsun • Satış Danışmanı',
+  phone: '0544 622 59 31',
+  initials: 'CM'
+};
+
+function clamp01(t) {
+  return Math.max(0, Math.min(1, t));
+}
+
+function easeOutBack(t) {
+  const x = clamp01(t);
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+
+function setCineFont(ctx, weight, size) {
+  ctx.font = `${weight} ${size}px ${CINE_FONT}`;
+}
+
+// Metni verilen genişliğe sığana kadar küçültür (taşma/kesilme olmasın)
+function fitCineFont(ctx, text, weight, size, maxW, minSize = 28) {
+  let s = size;
+  setCineFont(ctx, weight, s);
+  while (s > minSize && ctx.measureText(text).width > maxW) {
+    s -= 2;
+    setCineFont(ctx, weight, s);
+  }
+  return s;
+}
+
+// Fotoğrafı kutuyu tamamen dolduracak şekilde (cover) çizer; scale ile Ken-Burns yakınlaşması
+function drawCoverImage(ctx, img, x, y, w, h, scale = 1, focusX = 0.5, focusY = 0.5) {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+  const s = Math.max(w / iw, h / ih) * scale;
+  const dw = iw * s;
+  const dh = ih * s;
+  ctx.drawImage(img, x + (w - dw) * focusX, y + (h - dh) * focusY, dw, dh);
+}
+
+// Ortalanmış, "pop" animasyonlu büyük başlık
+function drawPopText(ctx, text, cx, cy, { weight = 900, size = 120, maxW = 960, color = '#ffffff', progress = 1, shadow = true } = {}) {
+  if (progress <= 0) return;
+  const s = fitCineFont(ctx, text, weight, size, maxW);
+  const k = 0.6 + 0.4 * easeOutBack(progress);
+  ctx.save();
+  ctx.globalAlpha = clamp01(progress * 2.2);
+  ctx.translate(cx, cy);
+  ctx.scale(k, k);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'alphabetic';
+  if (shadow) {
+    ctx.shadowColor = 'rgba(0,0,0,0.55)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 6;
+  }
+  setCineFont(ctx, weight, s);
+  ctx.fillStyle = color;
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+// Spiker metnini kelime kelime vurgulayan alt altyazı (ses kapalı izleyen de mesajı alsın)
+function drawKaraokeCaption(ctx, text, localT, accent) {
+  if (!text) return;
+  const words = text.split(/\s+/).filter(Boolean);
+  const maxW = CANVAS_W - 160;
+  let size = 50;
+  let lines = [];
+  for (; size >= 36; size -= 2) {
+    setCineFont(ctx, 800, size);
+    lines = [];
+    let cur = [];
+    words.forEach((w, i) => {
+      const test = [...cur, w].map(x => x.w).join(' ');
+      if (cur.length && ctx.measureText(test).width > maxW) {
+        lines.push(cur);
+        cur = [{ w, i }];
+      } else {
+        cur.push({ w, i });
+      }
+    });
+    if (cur.length) lines.push(cur);
+    if (lines.length <= 3) break;
+  }
+  const lineH = Math.round(size * 1.28);
+  const boxH = lines.length * lineH + 44;
+  const boxY = CANVAS_H - 150 - boxH;
+  const appear = easeOutCubic(localT * 8);
+
+  ctx.save();
+  ctx.globalAlpha = appear;
+  drawRoundedRect(ctx, 50, boxY, CANVAS_W - 100, boxH, 28);
+  ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
+  ctx.fill();
+
+  // Konuşma sahnenin yaklaşık %6–%88'inde; aktif kelimeyi buna göre ilerlet
+  const speechP = clamp01((localT - 0.06) / 0.82);
+  const activeIdx = Math.min(words.length - 1, Math.floor(speechP * words.length));
+  setCineFont(ctx, 800, size);
+  ctx.textAlign = 'left';
+  lines.forEach((line, li) => {
+    const lineText = line.map(x => x.w).join(' ');
+    let x = (CANVAS_W - ctx.measureText(lineText).width) / 2;
+    const y = boxY + 22 + lineH * (li + 1) - Math.round(size * 0.3);
+    line.forEach(({ w, i }) => {
+      ctx.fillStyle = i === activeIdx ? accent : i < activeIdx ? '#ffffff' : 'rgba(255,255,255,0.45)';
+      ctx.fillText(w, x, y);
+      x += ctx.measureText(w + ' ').width;
+    });
+  });
+  ctx.restore();
 }
 
 export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
@@ -1564,7 +1691,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
       ctx.fillStyle = '#cbd5e1';
       ctx.font = '700 21px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(`Araç: €123.000  |  Peşinat: -€${chosenEurDp.toLocaleString('tr-TR')}  |  Euro Kredi: €${remEur.toLocaleString('tr-TR')}`, contentX + 66, calcY + 384);
+      ctx.fillText(`Araç: €123.000  |  Peşinat: -€${chosenEurDp.toLocaleString('tr-TR')}  |  Euro Kredi: €${remEur.toLocaleString('tr-TR')}`, contentX + 66, calcY + 384, contentW - 136);
 
       const estMonthlyEur = isGraceEur ? 4085 : activeEurIdx === 0 ? Math.round(remEur / 12) : Math.round(remEur / 36 + 150);
       ctx.fillStyle = '#4ade80';
@@ -1576,7 +1703,8 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
             ? `12 Ay (%0 Kâr Payı!): ~€${estMonthlyEur.toLocaleString('tr-TR')} / Ay`
             : `36 Ay (%0.31 Oran): ~€${estMonthlyEur.toLocaleString('tr-TR')} / Ay`,
         contentX + 66,
-        calcY + 442
+        calcY + 442,
+        contentW - 136
       );
 
       ctx.fillStyle = '#fde047';
@@ -2371,7 +2499,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.fillStyle = '#0f172a';
       ctx.font = '900 27px "Segoe UI", Inter, Arial, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('👆 Üstten resimli araç grubunu seçin, 3 adımda aracınızı bulun!', CANVAS_W / 2, phoneY + 1176);
+      ctx.fillText('👆 Üstten resimli araç grubunu seçin, 3 adımda aracınızı bulun!', CANVAS_W / 2, phoneY + 1176, contentW - 130);
       ctx.textAlign = 'left';
       return;
     }
@@ -2395,7 +2523,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Daily 3.5 Ton Çift Teker — Orta Şasi (Otomatik)', contentX + 26, cardY + 95);
+      ctx.fillText('Daily 3.5 Ton Çift Teker — Orta Şasi (Otomatik)', contentX + 26, cardY + 95, contentW - 280);
 
       ctx.fillStyle = '#86efac';
       ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
@@ -2406,7 +2534,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.fill();
       ctx.fillStyle = '#4ade80';
       ctx.font = '900 38px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Net Fiyat: 2.170.000 TL  (🧾 KDV: ~361.667 TL)', contentX + 44, cardY + 235);
+      ctx.fillText('Net Fiyat: 2.170.000 TL  (🧾 KDV: ~361.667 TL)', contentX + 44, cardY + 235, contentW - 90);
       ctx.fillStyle = '#fde047';
       ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
       ctx.fillText('🔥 Peşin, takaslı veya referanslı alıma özel son dip fiyatı yeşil tuşla sorun 👇', contentX + 44, cardY + 284);
@@ -2551,7 +2679,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '700 22px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('Araç: 2.360.000 TL  |  Takas/Peşinat: -1.360.000 TL  |  Kalan Kredi: 1.000.000 TL', contentX + 68, boxY + 416);
+    ctx.fillText('Araç: 2.360.000 TL  |  Takas/Peşinat: -1.360.000 TL  |  Kalan Kredi: 1.000.000 TL', contentX + 68, boxY + 416, contentW - 140);
 
     ctx.fillStyle = '#4ade80';
     ctx.font = '900 40px "Segoe UI", Inter, Arial, sans-serif';
@@ -2560,7 +2688,8 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         ? 'İlk 6 Ay: 0 TL  ➔  7. Aydan İtibaren: ~61.825 TL/Ay'
         : '12 Ay Aylık Taksit (%0 Faiz!): ~83.333 TL / Ay',
       contentX + 68,
-      boxY + 482
+      boxY + 482,
+      contentW - 140
     );
 
     ctx.fillStyle = '#fde047';
@@ -2602,7 +2731,404 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   };
 
   // Ana Canvas Çizim Motoru
+  // ── SİNEMATİK ŞABLON ÇİZİCİ (style: 'cinematic' olan senaryolar) ──────────
+  const renderCinematicFrame = (ctx, tSec, activeScenario) => {
+    const imgs = loadedImagesRef.current;
+    const clampedT = Math.max(0, Math.min(DURATION_SEC - 0.001, tSec));
+    const stepIdx = Math.min(3, Math.floor(clampedT / STEP_DURATION_SEC));
+    const lt = (clampedT % STEP_DURATION_SEC) / STEP_DURATION_SEC;
+    const sec = lt * STEP_DURATION_SEC;
+    const step = activeScenario.steps[stepIdx] || activeScenario.steps[0];
+    const accent = step.accent;
+    const W = CANVAS_W;
+    const H = CANVAS_H;
+    const pop = (delaySec, durSec = 0.55) => clamp01((sec - delaySec) / durSec);
+
+    ctx.save();
+    ctx.textBaseline = 'alphabetic';
+    const base = ctx.createLinearGradient(0, 0, 0, H);
+    base.addColorStop(0, '#050a15');
+    base.addColorStop(0.55, '#0a1426');
+    base.addColorStop(1, '#040810');
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, W, H);
+
+    const darkFade = (y0, y1, a0, a1) => {
+      const g = ctx.createLinearGradient(0, y0, 0, y1);
+      g.addColorStop(0, `rgba(5,10,21,${a0})`);
+      g.addColorStop(1, `rgba(5,10,21,${a1})`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, y0, W, y1 - y0);
+    };
+
+    if (stepIdx === 0) {
+      // SAHNE 1 — KANCA: tam ekran gerçek araç + dev yazı
+      // Fotoğraf üst ~%63'ü kaplar: aracın önü tamamen görünsün (tam ekran kırpma kapıya/aynaya düşüyordu)
+      const img = imgs.hero_daily35_front;
+      if (img) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, W, 1220);
+        ctx.clip();
+        drawCoverImage(ctx, img, 0, 0, W, 1220, 1.0 + 0.08 * lt, 0.1 + 0.05 * lt, 0.55);
+        ctx.restore();
+      }
+      darkFade(0, 380, 0.7, 0);
+      darkFade(800, 1222, 0, 0.96);
+      ctx.fillStyle = 'rgba(5,10,21,0.96)';
+      ctx.fillRect(0, 1220, W, H - 1220);
+
+      const chipP = pop(0.1, 0.4);
+      if (chipP > 0) {
+        ctx.save();
+        ctx.globalAlpha = chipP;
+        setCineFont(ctx, 800, 34);
+        const chip = '🔥 2026 IVECO DAILY • CANLI FİYAT';
+        const cw = ctx.measureText(chip).width + 64;
+        drawRoundedRect(ctx, (W - cw) / 2, 950, cw, 70, 35);
+        ctx.fillStyle = accent;
+        ctx.fill();
+        ctx.fillStyle = '#111827';
+        ctx.textAlign = 'center';
+        ctx.fillText(chip, W / 2, 997);
+        ctx.restore();
+      }
+      drawPopText(ctx, 'BAYİ BAYİ', W / 2, 1180, { size: 160, progress: pop(0.25) });
+      drawPopText(ctx, 'GEZMEYİN!', W / 2, 1345, { size: 160, color: accent, progress: pop(0.55) });
+      const subP = pop(1.0, 0.5);
+      if (subP > 0) {
+        ctx.save();
+        ctx.globalAlpha = subP;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#e2e8f0';
+        fitCineFont(ctx, 'Aracınızı telefondan seçin, net fiyatı anında görün', 700, 46, W - 140);
+        ctx.fillText('Aracınızı telefondan seçin, net fiyatı anında görün', W / 2, 1440);
+        ctx.restore();
+      }
+    } else if (stepIdx === 1) {
+      // SAHNE 2 — PEŞİNAT KAYDIR, TAKSİT ÇIKSIN
+      const img = imgs.hero_daily72_box;
+      if (img) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, W, 780);
+        ctx.clip();
+        drawCoverImage(ctx, img, 0, 0, W, 780, 1.05 + 0.1 * lt, 0.5, 0.45);
+        ctx.restore();
+      }
+      darkFade(0, 300, 0.65, 0);
+      darkFade(480, 790, 0, 1);
+
+      drawPopText(ctx, 'PEŞİNATI KAYDIR,', W / 2, 880, { size: 104, progress: pop(0.05) });
+      drawPopText(ctx, 'TAKSİT ANINDA ÇIKSIN', W / 2, 990, { size: 96, color: accent, progress: pop(0.3) });
+
+      const cardP = easeOutCubic(pop(0.45, 0.5));
+      ctx.save();
+      ctx.globalAlpha = cardP;
+      ctx.translate(0, (1 - cardP) * 60);
+      const cx = 70, cy = 1050, cwid = W - 140, ch = 470;
+      drawRoundedRect(ctx, cx, cy, cwid, ch, 36);
+      ctx.fillStyle = 'rgba(15,23,42,0.94)';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = accent;
+      ctx.stroke();
+
+      const slideP = easeInOutQuad((sec - 0.9) / 2.0);
+      const downPayment = Math.round((500000 + 500000 * slideP) / 10000) * 10000;
+      ctx.textAlign = 'left';
+      setCineFont(ctx, 700, 42);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('Peşinat', cx + 50, cy + 82);
+      ctx.textAlign = 'right';
+      setCineFont(ctx, 900, 60);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(`${downPayment.toLocaleString('tr-TR')} TL`, cx + cwid - 50, cy + 86);
+
+      const trackX = cx + 50, trackY = cy + 120, trackW = cwid - 100;
+      const knobX = trackX + trackW * (0.25 + 0.4 * slideP);
+      drawRoundedRect(ctx, trackX, trackY, trackW, 18, 9);
+      ctx.fillStyle = '#334155';
+      ctx.fill();
+      drawRoundedRect(ctx, trackX, trackY, knobX - trackX, 18, 9);
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(knobX, trackY + 9, 30, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = accent;
+      ctx.stroke();
+      if (sec > 0.7 && sec < 3.4) {
+        ctx.textAlign = 'center';
+        ctx.font = `72px "Segoe UI Emoji", ${CINE_FONT}`;
+        ctx.fillText('👆', knobX + 10, trackY + 110);
+      }
+
+      ctx.fillStyle = 'rgba(148,163,184,0.25)';
+      ctx.fillRect(cx + 50, cy + 205, cwid - 100, 2);
+
+      const resP = pop(3.0, 0.5);
+      ctx.textAlign = 'left';
+      setCineFont(ctx, 700, 46);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillText('İlk 6 ay', cx + 50, cy + 300);
+      if (resP > 0) {
+        ctx.save();
+        ctx.globalAlpha = clamp01(resP * 2);
+        ctx.textAlign = 'right';
+        const k = 0.6 + 0.4 * easeOutBack(resP);
+        ctx.translate(cx + cwid - 50, cy + 312);
+        ctx.scale(k, k);
+        setCineFont(ctx, 900, 120);
+        ctx.fillStyle = '#4ade80';
+        ctx.fillText('0 TL', 0, 0);
+        ctx.restore();
+      } else {
+        ctx.textAlign = 'right';
+        setCineFont(ctx, 900, 120);
+        ctx.fillStyle = 'rgba(74,222,128,0.25)';
+        ctx.fillText('…', cx + cwid - 50, cy + 312);
+      }
+      ctx.textAlign = 'left';
+      setCineFont(ctx, 700, 40);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('7. aydan itibaren', cx + 50, cy + 410);
+      ctx.textAlign = 'right';
+      setCineFont(ctx, 900, 56);
+      ctx.fillStyle = resP > 0 ? '#ffffff' : 'rgba(255,255,255,0.25)';
+      ctx.fillText('~61.825 TL/ay', cx + cwid - 50, cy + 414);
+      ctx.restore();
+    } else if (stepIdx === 2) {
+      // SAHNE 3 — %20 KDV + TEK TUŞLA MUHASEBECİYE
+      const glow = ctx.createRadialGradient(W / 2, 520, 40, W / 2, 520, 620);
+      glow.addColorStop(0, 'rgba(16,185,129,0.35)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, 1100);
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(74,222,128,0.65)';
+      ctx.shadowBlur = 60;
+      drawPopText(ctx, '%20', W / 2, 640, { size: 340, color: '#4ade80', progress: pop(0.05, 0.6), shadow: false });
+      ctx.restore();
+      drawPopText(ctx, 'KDV AVANTAJI', W / 2, 790, { size: 100, progress: pop(0.35) });
+
+      const rowP = easeOutCubic(pop(0.8, 0.5));
+      ctx.save();
+      ctx.globalAlpha = rowP;
+      const cx = 70, cy = 860, cwid = W - 140;
+      drawRoundedRect(ctx, cx, cy, cwid, 270, 32);
+      ctx.fillStyle = 'rgba(15,23,42,0.94)';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(74,222,128,0.6)';
+      ctx.stroke();
+      ctx.textAlign = 'left';
+      setCineFont(ctx, 700, 44);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('Net fiyat', cx + 50, cy + 95);
+      ctx.fillText('İndirilecek KDV', cx + 50, cy + 210);
+      ctx.textAlign = 'right';
+      setCineFont(ctx, 900, 62);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('2.170.000 TL', cx + cwid - 50, cy + 100);
+      ctx.fillStyle = '#4ade80';
+      ctx.fillText('~361.667 TL', cx + cwid - 50, cy + 215);
+      ctx.restore();
+
+      const btnP = easeOutCubic(pop(1.4, 0.5));
+      const pressed = sec > 2.7 && sec < 3.0;
+      ctx.save();
+      ctx.globalAlpha = btnP;
+      const bx = 110, by = 1200, bw = W - 220, bh = 150;
+      ctx.translate(W / 2, by + bh / 2);
+      const bk = pressed ? 0.95 : 1;
+      ctx.scale(bk, bk);
+      drawRoundedRect(ctx, -bw / 2, -bh / 2, bw, bh, 75);
+      ctx.fillStyle = '#25d366';
+      ctx.shadowColor = 'rgba(37,211,102,0.55)';
+      ctx.shadowBlur = 40;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff';
+      fitCineFont(ctx, '💬 Muhasebecime Gönder', 900, 56, bw - 80);
+      ctx.fillText('💬 Muhasebecime Gönder', 0, 20);
+      ctx.restore();
+
+      if (sec > 1.8 && sec < 3.3) {
+        const fp = easeInOutQuad((sec - 1.8) / 0.9);
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.font = `86px "Segoe UI Emoji", ${CINE_FONT}`;
+        ctx.fillText('👆', 760 - 120 * fp, 1560 - 250 * fp);
+        ctx.restore();
+      }
+      const okP = pop(3.0, 0.45);
+      if (okP > 0) {
+        ctx.save();
+        ctx.globalAlpha = clamp01(okP * 2);
+        setCineFont(ctx, 800, 42);
+        const okText = '✅ Hesap muhasebecinize gitti';
+        const ow = ctx.measureText(okText).width + 70;
+        drawRoundedRect(ctx, (W - ow) / 2, 1395, ow, 78, 39);
+        ctx.fillStyle = 'rgba(20,83,45,0.92)';
+        ctx.fill();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#bbf7d0';
+        ctx.fillText(okText, W / 2, 1448);
+        ctx.restore();
+      }
+    } else {
+      // SAHNE 4 — KAPANIŞ KARTI: yüz + isim + "FİYAT yazıp yanıtla"
+      const img = imgs.hero_daily35_box;
+      if (img) {
+        ctx.save();
+        ctx.filter = 'blur(14px)';
+        drawCoverImage(ctx, img, -40, -40, W + 80, H + 80, 1.08, 0.5, 0.5);
+        ctx.restore();
+      }
+      ctx.fillStyle = 'rgba(5,10,21,0.8)';
+      ctx.fillRect(0, 0, W, H);
+
+      const avP = easeOutBack(pop(0.05, 0.6));
+      ctx.save();
+      ctx.translate(W / 2, 350);
+      ctx.scale(0.5 + 0.5 * avP, 0.5 + 0.5 * avP);
+      ctx.globalAlpha = clamp01(avP * 1.5);
+      ctx.beginPath();
+      ctx.arc(0, 0, 140, 0, Math.PI * 2);
+      ctx.closePath();
+      const rep = imgs.sales_rep_photo;
+      if (rep) {
+        ctx.save();
+        ctx.clip();
+        drawCoverImage(ctx, rep, -140, -140, 280, 280, 1, 0.5, 0.35);
+        ctx.restore();
+      } else {
+        const g = ctx.createLinearGradient(-140, -140, 140, 140);
+        g.addColorStop(0, '#0ea5e9');
+        g.addColorStop(1, '#1d4ed8');
+        ctx.fillStyle = g;
+        ctx.fill();
+        ctx.textAlign = 'center';
+        setCineFont(ctx, 900, 120);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(SALES_REP.initials, 0, 42);
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, 146, 0, Math.PI * 2);
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = accent;
+      ctx.stroke();
+      ctx.restore();
+
+      const infoP = pop(0.35, 0.5);
+      ctx.save();
+      ctx.globalAlpha = infoP;
+      ctx.textAlign = 'center';
+      fitCineFont(ctx, SALES_REP.name, 900, 72, W - 140);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(SALES_REP.name, W / 2, 590);
+      fitCineFont(ctx, SALES_REP.title, 700, 40, W - 140);
+      ctx.fillStyle = '#93c5fd';
+      ctx.fillText(SALES_REP.title, W / 2, 650);
+      setCineFont(ctx, 800, 54);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(`📞 ${SALES_REP.phone}`, W / 2, 735);
+      ctx.restore();
+
+      const ctaP = easeOutCubic(pop(0.7, 0.5));
+      const pulse = 0.5 + 0.5 * Math.sin(sec * 5);
+      ctx.save();
+      ctx.globalAlpha = ctaP;
+      ctx.translate(0, (1 - ctaP) * 80);
+      const cx = 70, cy = 800, cwid = W - 140, ch = 560;
+      drawRoundedRect(ctx, cx, cy, cwid, ch, 44);
+      ctx.fillStyle = 'rgba(17,24,39,0.95)';
+      ctx.shadowColor = `rgba(250,204,21,${0.35 + 0.35 * pulse})`;
+      ctx.shadowBlur = 30 + 30 * pulse;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = '#facc15';
+      ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.font = `96px "Segoe UI Emoji", ${CINE_FONT}`;
+      ctx.fillText('↩️', W / 2, cy + 130 - 14 * Math.abs(Math.sin(sec * 4)));
+      setCineFont(ctx, 800, 60);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText('Bu duruma', W / 2, cy + 225);
+      ctx.restore();
+      drawPopText(ctx, '“FİYAT” YAZIN', W / 2, cy + 370 + (1 - ctaP) * 80, { size: 124, maxW: cwid - 100, color: '#facc15', progress: pop(1.0, 0.6) });
+      const subP = pop(1.4, 0.5);
+      if (subP > 0) {
+        ctx.save();
+        ctx.globalAlpha = subP;
+        ctx.textAlign = 'center';
+        fitCineFont(ctx, 'özel fiyatı hemen göndereyim', 700, 50, cwid - 80);
+        ctx.fillStyle = '#e5e7eb';
+        ctx.fillText('özel fiyatı hemen göndereyim', W / 2, cy + 470);
+        ctx.restore();
+      }
+      const linkP = pop(2.0, 0.5);
+      if (linkP > 0) {
+        ctx.save();
+        ctx.globalAlpha = linkP;
+        ctx.textAlign = 'center';
+        setCineFont(ctx, 700, 44);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText('veya alttaki linke dokunun 👇', W / 2, 1440);
+        ctx.restore();
+      }
+    }
+
+    // Sahne geçişi: kısa karartma ile yumuşak giriş
+    if (sec < 0.22 && stepIdx > 0) {
+      ctx.fillStyle = `rgba(0,0,0,${1 - sec / 0.22})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Üst marka bandı + WhatsApp durum ilerleme çubukları
+    const logo = imgs.logo_iveco;
+    if (logo && stepIdx !== 3) {
+      const lh = 40;
+      const lw = (logo.naturalWidth / logo.naturalHeight) * lh;
+      ctx.drawImage(logo, 50, 84, lw, lh);
+    }
+    if (stepIdx !== 3) {
+      ctx.textAlign = 'right';
+      setCineFont(ctx, 800, 30);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillText('ERC SAMSUN', W - 50, 116);
+    }
+    const barGap = 14;
+    const barW = (W - 100 - barGap * 3) / 4;
+    for (let i = 0; i < 4; i++) {
+      const bx = 50 + i * (barW + barGap);
+      drawRoundedRect(ctx, bx, 42, barW, 10, 5);
+      ctx.fillStyle = 'rgba(255,255,255,0.25)';
+      ctx.fill();
+      const fill = i < stepIdx ? 1 : i === stepIdx ? lt : 0;
+      if (fill > 0) {
+        drawRoundedRect(ctx, bx, 42, barW * fill, 10, 5);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+      }
+    }
+
+    drawKaraokeCaption(ctx, step.voiceover, lt, accent);
+    ctx.restore();
+    ctx.textAlign = 'left';
+  };
+
   const renderFrame = (ctx, tSec, activeScenario = currentScenario) => {
+    if (activeScenario.style === 'cinematic') {
+      renderCinematicFrame(ctx, tSec, activeScenario);
+      return;
+    }
     const clampedT = Math.max(0, Math.min(DURATION_SEC - 0.001, tSec));
     const stepIdx = Math.min(3, Math.floor(clampedT / STEP_DURATION_SEC));
     const stepLocalT = (clampedT % STEP_DURATION_SEC) / STEP_DURATION_SEC;
@@ -2651,7 +3177,10 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     ctx.translate(0, (1 - headerEnter) * 28);
     ctx.globalAlpha = headerEnter;
 
-    drawRoundedRect(ctx, 60, 82, 580, 54, 27);
+    // Etiket hapı yazı genişliğine göre büyür (sabit 580px'te uzun etiketler dışarı taşıyordu)
+    fitCineFont(ctx, `📲 ${stepMeta.badge}`, 800, 23, CANVAS_W - 176, 16);
+    const badgeW = Math.min(CANVAS_W - 120, ctx.measureText(`📲 ${stepMeta.badge}`).width + 56);
+    drawRoundedRect(ctx, 60, 82, badgeW, 54, 27);
     ctx.fillStyle = stepMeta.accentBg;
     ctx.fill();
     ctx.lineWidth = 2.5;
@@ -2659,16 +3188,15 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     ctx.stroke();
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 23px "Segoe UI", Inter, Arial, sans-serif';
     ctx.textAlign = 'left';
     ctx.fillText(`📲 ${stepMeta.badge}`, 88, 117);
 
     ctx.fillStyle = '#ffffff';
-    ctx.font = '900 41px "Segoe UI", Inter, Arial, sans-serif';
+    fitCineFont(ctx, stepMeta.title, 900, 41, CANVAS_W - 120, 26);
     ctx.fillText(stepMeta.title, 60, 198);
 
     ctx.fillStyle = '#cbd5e1';
-    ctx.font = '600 25px "Segoe UI", Inter, Arial, sans-serif';
+    fitCineFont(ctx, stepMeta.subtitle, 600, 25, CANVAS_W - 120, 18);
     ctx.fillText(stepMeta.subtitle, 60, 248);
     ctx.restore();
 
@@ -2697,13 +3225,43 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     ctx.font = '700 22px "Segoe UI", Inter, Arial, sans-serif';
     ctx.fillText(activeScenario.urlBar, phoneX + 46, phoneY + 61);
 
-    // Senaryo içeriğini çiz
-    renderPhoneScreenContent(ctx, activeScenario.id, stepIdx, stepLocalT, phoneX, phoneY, phoneW);
+    // Senaryo içeriğini çiz. Telefon ekranı içindeki her yazı ekran kenarını (veya verilen maxWidth'i)
+    // aşarsa yazı boyutu orantılı küçültülür; böylece hiçbir metin kesilmez/kutudan taşmaz.
+    const nativeFillText = ctx.fillText;
+    // İç kartlar telefon kenarından ~54px içeride; yazı kart iç boşluğunu da aşmasın
+    const innerLeft = phoneX + 64;
+    const innerRight = phoneX + phoneW - 64;
+    ctx.fillText = function fitFillText(text, x, y, maxWidth) {
+      const align = this.textAlign;
+      let avail;
+      if (align === 'center') avail = 2 * Math.min(x - innerLeft, innerRight - x);
+      else if (align === 'right' || align === 'end') avail = x - innerLeft;
+      else avail = innerRight - x;
+      if (typeof maxWidth === 'number') avail = Math.min(avail, maxWidth);
+      const w = this.measureText(text).width;
+      if (avail > 40 && w > avail) {
+        const font = this.font;
+        const m = font.match(/(\d+(?:\.\d+)?)px/);
+        if (m) {
+          const size = parseFloat(m[1]);
+          this.font = font.replace(m[0], `${Math.max(10, Math.floor((size * avail) / w))}px`);
+          nativeFillText.call(this, text, x, y);
+          this.font = font;
+          return;
+        }
+      }
+      nativeFillText.call(this, text, x, y);
+    };
+    try {
+      renderPhoneScreenContent(ctx, activeScenario.id, stepIdx, stepLocalT, phoneX, phoneY, phoneW);
+    } finally {
+      delete ctx.fillText;
+    }
 
     // 5. En Alt Kurumsal İmza Bandı
     ctx.textAlign = 'center';
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '700 24px "Segoe UI", Inter, Arial, sans-serif';
+    fitCineFont(ctx, 'IVECO ERC SAMSUN OTOMOTİV  •  AŞAĞIDAKİ LİNKE TIKLAYIP CANLI HESAPLAYIN 👇', 700, 24, CANVAS_W - 100, 16);
     ctx.fillText(
       'IVECO ERC SAMSUN OTOMOTİV  •  AŞAĞIDAKİ LİNKE TIKLAYIP CANLI HESAPLAYIN 👇',
       CANVAS_W / 2,
