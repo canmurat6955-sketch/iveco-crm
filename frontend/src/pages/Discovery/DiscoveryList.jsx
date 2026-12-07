@@ -548,7 +548,7 @@ export default function DiscoveryList() {
               flexShrink: 0
             }}
           >
-            {prov === 'Tümü' ? '🌐 Tümü (9 İl)' : prov}
+            {prov === 'Tümü' ? 'Tümü (9 İl)' : prov}
           </button>
         ))}
       </div>
@@ -781,7 +781,7 @@ export default function DiscoveryList() {
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
               >
                 {scrapingLiveTenders ? <FiLoader className="spin" size={16} /> : <FiRefreshCw size={16} />}
-                {scrapingLiveTenders ? 'İlanlar Taranıyor...' : '📡 İlan.gov.tr Canlı İhale Tara'}
+                {scrapingLiveTenders ? 'İlanlar Taranıyor...' : 'İlan.gov.tr Canlı İhale Tara'}
               </button>
               <button className="btn btn-primary btn-sm" onClick={() => setShowTenderModal(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <FiPlus size={16} /> + Yeni İhale Kaydet
@@ -1064,7 +1064,7 @@ export default function DiscoveryList() {
                         </div>
 
                         <div className="text-xs text-secondary mt-1">
-                          📍 {c.address || `${c.city} / ${c.district || ''}`} {c.phone && ` · 📞 ${c.phone}`}
+                          📍 {c.address || `${c.city} / ${c.district || ''}`} {c.phone && ` · ${c.phone}`}
                         </div>
 
                         {c.registration_date && (

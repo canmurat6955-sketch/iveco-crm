@@ -403,7 +403,7 @@ export default function VipOutreachPlanner() {
         status: 'sent',
         note: '[VIP Planlama] Daha önce gönderildi olarak manuel işaretlendi.',
       });
-      toast.success(`✓ ${cust.company_name} "VIP Atıldı" olarak işaretlendi`);
+      toast.success(`${cust.company_name} "VIP Atıldı" olarak işaretlendi`);
       loadPlan();
     } catch {
       toast.error('İşaretlenemedi');

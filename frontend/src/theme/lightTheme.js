@@ -89,13 +89,13 @@ function fromHsl({ h, s, l }) {
 }
 
 /* ── Eşleme kuralları ──────────────────────────────────────────── */
-/* Renk ailesini toparla: mor/eflatun ve camgöbeği/gök mavisi tonları IVECO mavisine
+/* Renk ailesini toparla: mor/eflatun/pembe ve camgöbeği/gök mavisi tonları IVECO mavisine
    çekilir. Yeşil (onay/WhatsApp), turuncu (uyarı), kırmızı (hata) anlamlı olduğu için kalır. */
 const BRAND_HUE = 213;
 function unifyHue(c) {
   if (!c || chroma(c) < 0.2) return c;
   const hsl = toHsl(c);
-  if ((hsl.h >= 185 && hsl.h <= 206) || (hsl.h >= 245 && hsl.h <= 320)) {
+  if ((hsl.h >= 185 && hsl.h <= 206) || (hsl.h >= 245 && hsl.h <= 344)) {
     return { ...fromHsl({ h: BRAND_HUE, s: Math.min(hsl.s, 0.75), l: hsl.l }), a: c.a };
   }
   return c;

@@ -84,7 +84,7 @@ export default class ErrorBoundary extends React.Component {
                   onClick={() => {
                     const txt = this.state.error?.stack || this.state.error?.toString() || 'Bilinmeyen Hata';
                     navigator.clipboard.writeText(txt);
-                    alert('Hata detayı panoya kopyalandı! 📋');
+                    alert('Hata detayı panoya kopyalandı! ');
                   }}
                   style={{
                     background: 'rgba(255, 255, 255, 0.1)',

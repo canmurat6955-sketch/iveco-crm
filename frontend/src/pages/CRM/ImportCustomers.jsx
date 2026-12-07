@@ -44,7 +44,7 @@ export default function ImportCustomers() {
             <input type="file" accept=".xlsx,.xls,.csv" className="form-input" onChange={e => setFile(e.target.files[0])} style={{ padding: '0.5rem' }} />
           </div>
           <button type="submit" className="btn btn-primary" disabled={loading || !file}>
-            {loading ? 'İşleniyor...' : '📥 İçe Aktar'}
+            {loading ? 'İşleniyor...' : 'İçe Aktar'}
           </button>
         </form>
 

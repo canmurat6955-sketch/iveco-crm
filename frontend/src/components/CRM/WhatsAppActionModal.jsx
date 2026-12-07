@@ -1106,7 +1106,7 @@ export default function WhatsAppActionModal({
                   }}
                 >
                   <FiSend size={15} />
-                  <span>{submitting ? 'Yönlendiriliyor...' : "WhatsApp'a Yönlendir & Pipeline'a Ekle 🚀"}</span>
+                  <span>{submitting ? 'Yönlendiriliyor...' : "WhatsApp'a Yönlendir & Pipeline'a Ekle "}</span>
                 </button>
               </div>
             </div>
@@ -1466,7 +1466,7 @@ export default function WhatsAppActionModal({
                       style={{ fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: 5 }}
                     >
                       <FiSave size={13} />
-                      <span>{savingCustomer ? 'Kaydediliyor...' : customerSaved ? 'Kaydedildi ✓' : 'Bilgileri Kaydet'}</span>
+                      <span>{savingCustomer ? 'Kaydediliyor...' : customerSaved ? 'Kaydedildi ' : 'Bilgileri Kaydet'}</span>
                     </button>
                   </div>
                 </form>

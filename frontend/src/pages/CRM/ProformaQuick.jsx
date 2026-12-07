@@ -695,7 +695,7 @@ export default function ProformaQuick() {
                       </div>
                       <div style={{ display: 'inline-block', fontSize: '11px', color: Number(selectedCatalogVehicle.cashDiscount || 0) > 0 ? '#10b981' : '#94a3b8', fontWeight: 700, background: Number(selectedCatalogVehicle.cashDiscount || 0) > 0 ? 'rgba(16,185,129,0.15)' : 'rgba(148,163,184,0.15)', padding: '1px 6px', borderRadius: '4px', marginTop: '2px' }}>
                         {Number(selectedCatalogVehicle.cashDiscount || 0) > 0
-                          ? `🎁 -${Number(selectedCatalogVehicle.cashDiscount || 0).toLocaleString('tr-TR')} TL Peşin İndirimi`
+                          ? `-${Number(selectedCatalogVehicle.cashDiscount || 0).toLocaleString('tr-TR')} TL Peşin İndirimi`
                           : 'Nakit İndirimi Yok (Kredili Fiyat Geçerli)'}
                       </div>
                     </div>
@@ -757,7 +757,7 @@ export default function ProformaQuick() {
                 onClick={() => setShowLegacyTsb(!showLegacyTsb)}
                 style={{ fontSize: '11px', padding: '3px 8px', opacity: 0.8 }}
               >
-                {showLegacyTsb ? 'Eski TSB Listesini Gizle' : '📁 Diğer / Eski Model TSB Kataloğu (4.000+ Araç)'}
+                {showLegacyTsb ? 'Eski TSB Listesini Gizle' : 'Diğer / Eski Model TSB Kataloğu (4.000+ Araç)'}
               </button>
               {showLegacyTsb && (
                 <div style={{ marginTop: '8px' }}>
@@ -877,7 +877,7 @@ export default function ProformaQuick() {
                 height: '52px', fontSize: '18px', fontWeight: 700, borderRadius: 'var(--radius-md)'
               }}
             >
-              <FiCheckCircle size={22} /> {saving ? 'İşleniyor...' : '📄 Proforma Oluştur & PDF Hazırla'}
+              <FiCheckCircle size={22} /> {saving ? 'İşleniyor...' : 'Proforma Oluştur & PDF Hazırla'}
             </button>
           </div>
           

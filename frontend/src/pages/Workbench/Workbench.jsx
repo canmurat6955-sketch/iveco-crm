@@ -348,7 +348,7 @@ export default function Workbench() {
                           cursor: 'pointer'
                         }}
                       >
-                        {serialVipOpen ? 'Seri Modu Gizle' : `⚡ Seri VIP Link Modunu Başlat (${vipQueue.length})`}
+                        {serialVipOpen ? 'Seri Modu Gizle' : `Seri VIP Link Modunu Başlat (${vipQueue.length})`}
                       </button>
                     </div>
 

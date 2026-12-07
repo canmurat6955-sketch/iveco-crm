@@ -172,7 +172,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                 Hızlı Saha Ziyareti Kaydı
               </h3>
               <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-                {location ? '📍 GPS Konumunuz Alındı' : 'GPS Alınıyor...'}
+                {location ? 'GPS Konumunuz Alındı' : 'GPS Alınıyor...'}
               </span>
             </div>
           </div>

@@ -138,7 +138,7 @@ export default function AgentHub() {
     try {
       await agentsApi.approveTask(task.id, waUrl ? { sent_via_whatsapp: true } : {});
       showToast(
-        waUrl ? `📲 #${task.id} WhatsApp'ta açıldı ve onaylandı.` : `✅ #${task.id} onaylandı (mesaj gönderilmedi).`,
+        waUrl ? `📲 #${task.id} WhatsApp'ta açıldı ve onaylandı.` : `#${task.id} onaylandı (mesaj gönderilmedi).`,
         'success'
       );
       await loadAll();
@@ -150,7 +150,7 @@ export default function AgentHub() {
   const handleReject = async (task) => {
     try {
       await agentsApi.rejectTask(task.id);
-      showToast(`❌ #${task.id} reddedildi.`, 'info');
+      showToast(`#${task.id} reddedildi.`, 'info');
       await loadAll();
     } catch {
       showToast('Red işlemi başarısız.', 'error');
@@ -174,7 +174,7 @@ export default function AgentHub() {
         sent_via_whatsapp: Boolean(waUrl),
       });
       setEditingTaskId(null);
-      showToast(waUrl ? `📲 #${task.id} düzenlendi, WhatsApp'ta açıldı ve onaylandı.` : `✏️ #${task.id} düzenlenerek onaylandı.`, 'success');
+      showToast(waUrl ? `📲 #${task.id} düzenlendi, WhatsApp'ta açıldı ve onaylandı.` : `#${task.id} düzenlenerek onaylandı.`, 'success');
       await loadAll();
     } catch {
       showToast('Düzenleme/onay hatası.', 'error');
@@ -194,8 +194,8 @@ export default function AgentHub() {
       setChainResult(res.data);
       showToast(
         res.data?.ok
-          ? `✅ Zincir tamamlandı (${res.data.total_tool_calls} tool, ${res.data.total_handoffs} devir).`
-          : '⚠️ Zincir kısmi uyarıyla tamamlandı.',
+          ? `Zincir tamamlandı (${res.data.total_tool_calls} tool, ${res.data.total_handoffs} devir).`
+          : 'Zincir kısmi uyarıyla tamamlandı.',
         res.data?.ok ? 'success' : 'error'
       );
       if (!chainDryRun) await loadAll();
@@ -306,7 +306,7 @@ export default function AgentHub() {
               cursor: 'pointer',
             }}
           >
-            {auto.enabled ? '🟢 Akıllı Zamanlayıcı: AÇIK' : '⚪ Akıllı Zamanlayıcı: KAPALI'}
+            {auto.enabled ? 'Akıllı Zamanlayıcı: AÇIK' : 'Akıllı Zamanlayıcı: KAPALI'}
           </button>
           <button
             onClick={() => handleRunAgent('all')}
@@ -322,7 +322,7 @@ export default function AgentHub() {
               cursor: runningScope ? 'wait' : 'pointer',
             }}
           >
-            {runningScope === 'all' ? '⏳ Ekip Çalışıyor...' : '⚡ Tüm Ajanları Çalıştır'}
+            {runningScope === 'all' ? 'Ekip Çalışıyor...' : 'Tüm Ajanları Çalıştır'}
           </button>
         </div>
       </div>
@@ -471,10 +471,10 @@ export default function AgentHub() {
       {/* 4 Sekme */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {[
-          { id: 'inbox', label: `✅ Onay Kutusu (${stats.pending_approval ?? 0})` },
+          { id: 'inbox', label: `Onay Kutusu (${stats.pending_approval ?? 0})` },
           { id: 'chain', label: 'Görev Zinciri (Hakan→Kaan→Selin→Emre→Deniz)' },
-          { id: 'test_center', label: `🧪 Agent Test Merkezi (DRY RUN • ${scenarios.length})` },
-          { id: 'scheduler', label: `⚙️ Zamanlayıcı & Handoff Akışı (${messages.length})` },
+          { id: 'test_center', label: `Agent Test Merkezi (DRY RUN • ${scenarios.length})` },
+          { id: 'scheduler', label: `Zamanlayıcı & Handoff Akışı (${messages.length})` },
         ].map((tb) => (
           <button
             key={tb.id}
@@ -671,7 +671,7 @@ export default function AgentHub() {
                               onClick={() => handleApprove(t)}
                               style={{ padding: '6px 12px', borderRadius: 6, border: waUrl ? '1px solid #16a34a' : 'none', background: waUrl ? 'transparent' : '#16a34a', color: waUrl ? '#86efac' : '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
-                              {waUrl ? '✅ ONAYLA (GÖNDERMEDEN)' : '✅ ONAYLA'}
+                              {waUrl ? '✅ ONAYLA (GÖNDERMEDEN)' : 'ONAYLA'}
                             </button>
                             <button
                               onClick={() => startEdit(t)}
@@ -754,14 +754,14 @@ export default function AgentHub() {
                 cursor: chainRunning ? 'wait' : 'pointer',
               }}
             >
-              {chainRunning ? '⏳ Zincir Çalışıyor...' : '▶ Zinciri Başlat'}
+              {chainRunning ? 'Zincir Çalışıyor...' : '▶ Zinciri Başlat'}
             </button>
           </div>
 
           {chainResult && (
             <div>
               <div style={{ padding: 10, borderRadius: 8, background: 'rgba(20,83,45,0.28)', border: '1px solid rgba(34,197,94,0.4)', marginBottom: 12, fontSize: 13 }}>
-                <strong>Sonuç:</strong> {chainResult.ok ? '✅ BAŞARILI' : '⚠️ KISMİ'} | Kök Görev ID: <strong>#{chainResult.root_task_id || 'DRY'}</strong> |{' '}
+                <strong>Sonuç:</strong> {chainResult.ok ? 'BAŞARILI' : 'KISMİ'} | Kök Görev ID: <strong>#{chainResult.root_task_id || 'DRY'}</strong> |{' '}
                 {chainResult.total_steps} Adım • {chainResult.total_tool_calls} Gerçek Tool • {chainResult.total_handoffs} Yapısal Devir • {chainResult.total_duration_ms}ms
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -828,7 +828,7 @@ export default function AgentHub() {
                   cursor: testRunning ? 'wait' : 'pointer',
                 }}
               >
-                {testRunning ? '⏳ Testler Çalışıyor...' : '▶ DRY-RUN Testleri Çalıştır'}
+                {testRunning ? 'Testler Çalışıyor...' : '▶ DRY-RUN Testleri Çalıştır'}
               </button>
             </div>
           </div>

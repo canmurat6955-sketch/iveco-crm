@@ -38,43 +38,43 @@ import WhatsAppGuideVideoModal from './components/WhatsAppGuideVideoModal';
 
 // Kaynak kanal etiket haritası
 const SOURCE_META = {
-  proforma_link: { label: 'Resmi Proforma Teklif Linki (/p/)', short: '📄 Proforma Teklif Linki', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.4)' },
-  whatsapp_link: { label: 'WhatsApp VIP / Akıllı Link', short: '👑 WhatsApp VIP Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  whatsapp_personalized_link: { label: 'WhatsApp Özel Müşteri Linki', short: '👑 Kişiye Özel Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  vip_portal_footprint: { label: 'WhatsApp Özel Müşteri Linki', short: '👑 Kişiye Özel Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  wa_durum: { label: 'WhatsApp Durum Paylaşımı', short: '📲 WhatsApp Durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
-  whatsapp_durum: { label: 'WhatsApp Durum Paylaşımı', short: '📲 WhatsApp Durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
-  wa_durum_kilavuz: { label: 'WA Durum (Çoktan Seçmeli Kılavuz)', short: '📲 WA Durum (Kılavuz)', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.16)', border: 'rgba(34, 197, 94, 0.35)' },
-  wa_durum_coktan: { label: 'WA Durum (3 Adımlı Kamyonet & 7T Seçici)', short: '📲 WA Durum (Çoktan Seçmeli)', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.35)' },
-  wa_durum_takas: { label: 'WA Durum (Takas & Kredi)', short: '📲 WA Durum (Takas)', color: '#fb923c', bg: 'rgba(249, 115, 22, 0.16)', border: 'rgba(249, 115, 22, 0.35)' },
-  wa_durum_odemesiz: { label: 'WA Durum (3-6 Ay Ödemesiz)', short: '📲 WA Durum (Ödemesiz)', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.35)' },
-  wa_durum_kdv: { label: 'WA Durum (%20 KDV & İndirim)', short: '📲 WA Durum (KDV)', color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.35)' },
-  wa_durum_kantar: { label: 'WA Durum (3.5T / 7T / Eurocargo)', short: '📲 WA Durum (35C/70C)', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.35)' },
-  wa_grup: { label: 'WhatsApp Nakliye / Esnaf Grubu', short: '👥 WhatsApp Grubu', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.15)', border: 'rgba(45, 212, 191, 0.35)' },
-  fb_grup: { label: 'Facebook Kamyoncu / Nakliye Grubu', short: '📘 Facebook Grubu', color: '#3b82f6', bg: 'rgba(24, 119, 242, 0.18)', border: 'rgba(59, 130, 246, 0.45)' },
-  facebook: { label: 'Facebook Paylaşım Linki', short: '📘 Facebook', color: '#3b82f6', bg: 'rgba(24, 119, 242, 0.18)', border: 'rgba(59, 130, 246, 0.45)' },
-  smmm_kanal: { label: 'Mali Müşavir / SMMM KDV Tablosu Linki', short: '👨‍💼 Mali Müşavir / SMMM', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
-  mail_kurumsal: { label: 'Kurumsal E-Posta / Mail Teklif Linki', short: '📧 Kurumsal E-Posta', color: '#c084fc', bg: 'rgba(168, 85, 247, 0.18)', border: 'rgba(168, 85, 247, 0.45)' },
-  banka_kanal: { label: 'Bankaya Özel Kredi Oranlı Link', short: '🏦 Banka Özel Linki', color: '#38bdf8', bg: 'rgba(2, 132, 199, 0.2)', border: 'rgba(56, 189, 248, 0.48)' },
-  kasaci_kanal: { label: 'Kasacı & Üstyapıcı Referans Linki', short: '🏗️ Kasacı / Üstyapıcı', color: '#fb923c', bg: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.45)' },
-  beton_agrega: { label: 'Hazır Beton, Hafriyat & Şantiye Özel Linki', short: '🧱 Beton & Hafriyat', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.45)' },
-  gida_toptan: { label: 'Market Zinciri, Hal & Gıda Dağıtım Linki', short: '🛒 Market & Gıda', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.18)', border: 'rgba(34, 197, 94, 0.45)' },
-  tarim_yem: { label: 'Un, Yem, Çeltik & Fındık Sektör Linki', short: '🌾 Un / Yem / Çeltik', color: '#fde047', bg: 'rgba(234, 179, 8, 0.18)', border: 'rgba(234, 179, 8, 0.45)' },
-  insaat_kereste: { label: 'Kereste, Demir & İnşaat Malzemesi Linki', short: '🪵 Kereste & İnşaat', color: '#f97316', bg: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.45)' },
-  mobilya_nakliyat: { label: 'Evden Eve Nakliyat & Mobilya Linki', short: '🛋️ Mobilya & Nakliyat', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.18)', border: 'rgba(56, 189, 248, 0.45)' },
-  catering_dagitim: { label: 'Yemek Fabrikası (Catering) & Dağıtım Linki', short: '🍱 Catering & Dağıtım', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.18)', border: 'rgba(45, 212, 191, 0.45)' },
-  ihracat_euro: { label: 'İhracatçı Euro (€) Kredili Özel Link', short: '💶 İhracatçı Euro Kredisi', color: '#60a5fa', bg: 'rgba(37, 99, 235, 0.22)', border: 'rgba(96, 165, 250, 0.5)' },
-  yilsonu_kdv_tarama: { label: 'Yıl Sonu %20 KDV & Şasi Faturası Taraması', short: '🧾 Yıl Sonu KDV Taraması', color: '#fde047', bg: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.45)' },
-  wa_muhasebe_paylasim: { label: 'Müşterinin Mali Müşavirine Gönderdiği KDV Özeti', short: '📤 Muhasebeciye İletilen KDV', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
-  instagram: { label: 'Instagram Biyografi / Hikaye / Reels', short: '📸 Instagram', color: '#f472b6', bg: 'rgba(236, 72, 153, 0.16)', border: 'rgba(236, 72, 153, 0.4)' },
-  linkedin: { label: 'LinkedIn Kurumsal Filo Paylaşımı', short: '💼 LinkedIn', color: '#38bdf8', bg: 'rgba(14, 165, 233, 0.16)', border: 'rgba(14, 165, 233, 0.4)' },
-  wa_musteri: { label: 'WhatsApp Müşteri Linki', short: '💬 WhatsApp Müşteri', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  wa_ozel: { label: 'WhatsApp Özel Teklif Linki', short: '👑 Özel Teklif Linki', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  public_pricing_catalog: { label: '2026 Dijital Fiyat Kataloğu', short: '📘 Fiyat Kataloğu Linki', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.15)', border: 'rgba(59, 130, 246, 0.35)' },
-  smart_action_hub: { label: 'Portal Hızlı Teklif / Takas / Kredi', short: '⚡ Hızlı İşlem Merkezi', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.35)' },
-  crm_existing_customer: { label: 'Kayıtlı CRM Müşterisi (Özel Link)', short: '👑 Kişiye Özel Link', color: '#a78bfa', bg: 'rgba(139, 92, 246, 0.15)', border: 'rgba(139, 92, 246, 0.35)' },
-  google_search: { label: 'Google Organik Arama', short: '🔍 Google Organik', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
-  google_ads: { label: 'Google Ads Kampanyası', short: '📢 Google Ads', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)', border: 'rgba(56, 189, 248, 0.35)' }
+  proforma_link: { label: 'Resmi Proforma Teklif Linki (/p/)', short: 'Proforma Teklif Linki', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.4)' },
+  whatsapp_link: { label: 'WhatsApp VIP / Akıllı Link', short: 'WhatsApp VIP Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  whatsapp_personalized_link: { label: 'WhatsApp Özel Müşteri Linki', short: 'Kişiye Özel Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  vip_portal_footprint: { label: 'WhatsApp Özel Müşteri Linki', short: 'Kişiye Özel Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  wa_durum: { label: 'WhatsApp Durum Paylaşımı', short: 'WhatsApp Durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
+  whatsapp_durum: { label: 'WhatsApp Durum Paylaşımı', short: 'WhatsApp Durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
+  wa_durum_kilavuz: { label: 'WA Durum (Çoktan Seçmeli Kılavuz)', short: 'WA Durum (Kılavuz)', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.16)', border: 'rgba(34, 197, 94, 0.35)' },
+  wa_durum_coktan: { label: 'WA Durum (3 Adımlı Kamyonet & 7T Seçici)', short: 'WA Durum (Çoktan Seçmeli)', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.35)' },
+  wa_durum_takas: { label: 'WA Durum (Takas & Kredi)', short: 'WA Durum (Takas)', color: '#fb923c', bg: 'rgba(249, 115, 22, 0.16)', border: 'rgba(249, 115, 22, 0.35)' },
+  wa_durum_odemesiz: { label: 'WA Durum (3-6 Ay Ödemesiz)', short: 'WA Durum (Ödemesiz)', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.35)' },
+  wa_durum_kdv: { label: 'WA Durum (%20 KDV & İndirim)', short: 'WA Durum (KDV)', color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.35)' },
+  wa_durum_kantar: { label: 'WA Durum (3.5T / 7T / Eurocargo)', short: 'WA Durum (35C/70C)', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.35)' },
+  wa_grup: { label: 'WhatsApp Nakliye / Esnaf Grubu', short: 'WhatsApp Grubu', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.15)', border: 'rgba(45, 212, 191, 0.35)' },
+  fb_grup: { label: 'Facebook Kamyoncu / Nakliye Grubu', short: 'Facebook Grubu', color: '#3b82f6', bg: 'rgba(24, 119, 242, 0.18)', border: 'rgba(59, 130, 246, 0.45)' },
+  facebook: { label: 'Facebook Paylaşım Linki', short: 'Facebook', color: '#3b82f6', bg: 'rgba(24, 119, 242, 0.18)', border: 'rgba(59, 130, 246, 0.45)' },
+  smmm_kanal: { label: 'Mali Müşavir / SMMM KDV Tablosu Linki', short: 'Mali Müşavir / SMMM', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
+  mail_kurumsal: { label: 'Kurumsal E-Posta / Mail Teklif Linki', short: 'Kurumsal E-Posta', color: '#c084fc', bg: 'rgba(168, 85, 247, 0.18)', border: 'rgba(168, 85, 247, 0.45)' },
+  banka_kanal: { label: 'Bankaya Özel Kredi Oranlı Link', short: 'Banka Özel Linki', color: '#38bdf8', bg: 'rgba(2, 132, 199, 0.2)', border: 'rgba(56, 189, 248, 0.48)' },
+  kasaci_kanal: { label: 'Kasacı & Üstyapıcı Referans Linki', short: 'Kasacı / Üstyapıcı', color: '#fb923c', bg: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.45)' },
+  beton_agrega: { label: 'Hazır Beton, Hafriyat & Şantiye Özel Linki', short: 'Beton & Hafriyat', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.45)' },
+  gida_toptan: { label: 'Market Zinciri, Hal & Gıda Dağıtım Linki', short: 'Market & Gıda', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.18)', border: 'rgba(34, 197, 94, 0.45)' },
+  tarim_yem: { label: 'Un, Yem, Çeltik & Fındık Sektör Linki', short: 'Un / Yem / Çeltik', color: '#fde047', bg: 'rgba(234, 179, 8, 0.18)', border: 'rgba(234, 179, 8, 0.45)' },
+  insaat_kereste: { label: 'Kereste, Demir & İnşaat Malzemesi Linki', short: 'Kereste & İnşaat', color: '#f97316', bg: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.45)' },
+  mobilya_nakliyat: { label: 'Evden Eve Nakliyat & Mobilya Linki', short: 'Mobilya & Nakliyat', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.18)', border: 'rgba(56, 189, 248, 0.45)' },
+  catering_dagitim: { label: 'Yemek Fabrikası (Catering) & Dağıtım Linki', short: 'Catering & Dağıtım', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.18)', border: 'rgba(45, 212, 191, 0.45)' },
+  ihracat_euro: { label: 'İhracatçı Euro (€) Kredili Özel Link', short: 'İhracatçı Euro Kredisi', color: '#60a5fa', bg: 'rgba(37, 99, 235, 0.22)', border: 'rgba(96, 165, 250, 0.5)' },
+  yilsonu_kdv_tarama: { label: 'Yıl Sonu %20 KDV & Şasi Faturası Taraması', short: 'Yıl Sonu KDV Taraması', color: '#fde047', bg: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.45)' },
+  wa_muhasebe_paylasim: { label: 'Müşterinin Mali Müşavirine Gönderdiği KDV Özeti', short: 'Muhasebeciye İletilen KDV', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
+  instagram: { label: 'Instagram Biyografi / Hikaye / Reels', short: 'Instagram', color: '#f472b6', bg: 'rgba(236, 72, 153, 0.16)', border: 'rgba(236, 72, 153, 0.4)' },
+  linkedin: { label: 'LinkedIn Kurumsal Filo Paylaşımı', short: 'LinkedIn', color: '#38bdf8', bg: 'rgba(14, 165, 233, 0.16)', border: 'rgba(14, 165, 233, 0.4)' },
+  wa_musteri: { label: 'WhatsApp Müşteri Linki', short: 'WhatsApp Müşteri', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  wa_ozel: { label: 'WhatsApp Özel Teklif Linki', short: 'Özel Teklif Linki', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  public_pricing_catalog: { label: '2026 Dijital Fiyat Kataloğu', short: 'Fiyat Kataloğu Linki', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.15)', border: 'rgba(59, 130, 246, 0.35)' },
+  smart_action_hub: { label: 'Portal Hızlı Teklif / Takas / Kredi', short: 'Hızlı İşlem Merkezi', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.35)' },
+  crm_existing_customer: { label: 'Kayıtlı CRM Müşterisi (Özel Link)', short: 'Kişiye Özel Link', color: '#a78bfa', bg: 'rgba(139, 92, 246, 0.15)', border: 'rgba(139, 92, 246, 0.35)' },
+  google_search: { label: 'Google Organik Arama', short: 'Google Organik', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
+  google_ads: { label: 'Google Ads Kampanyası', short: 'Google Ads', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)', border: 'rgba(56, 189, 248, 0.35)' }
 };
 
 function getSourceMeta(source, notesOrCampaign = '', pageUrl = '') {
@@ -122,7 +122,7 @@ function getSourceMeta(source, notesOrCampaign = '', pageUrl = '') {
     return SOURCE_META.wa_muhasebe_paylasim;
   }
   if (combined.includes('partner=') || combined.includes('protokol') || combined.includes('ziraat') || combined.includes('esob') || combined.includes('kooperatif') || combined.includes('odası') || combined.includes('odasi')) {
-    return { label: 'Özel Kampanya / Oda Protokol Linki', short: '🏛️ Özel Kampanya / Oda Linki', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.4)' };
+    return { label: 'Özel Kampanya / Oda Protokol Linki', short: 'Özel Kampanya / Oda Linki', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.4)' };
   }
   if (source && SOURCE_META[source]) return SOURCE_META[source];
   if (combined.includes('fb_grup') || combined.includes('facebook grubu') || combined.includes('facebook')) {
@@ -152,10 +152,10 @@ function getSourceMeta(source, notesOrCampaign = '', pageUrl = '') {
   if (combined.includes('müşteri linki') || source === 'wa_musteri' || source === 'whatsapp_link') {
     return SOURCE_META.wa_musteri;
   }
-  if (!source) return { label: 'Dijital Katalog', short: '📘 Fiyat Kataloğu Linki', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.12)', border: 'rgba(148, 163, 184, 0.3)' };
+  if (!source) return { label: 'Dijital Katalog', short: 'Fiyat Kataloğu Linki', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.12)', border: 'rgba(148, 163, 184, 0.3)' };
   return SOURCE_META[source] || {
     label: 'Doğrudan / VIP Katalog Linki',
-    short: '🔗 VIP Katalog Linki',
+    short: 'VIP Katalog Linki',
     color: '#60a5fa',
     bg: 'rgba(59, 130, 246, 0.15)',
     border: 'rgba(59, 130, 246, 0.35)'
@@ -240,63 +240,63 @@ function describeClickedLink(signal) {
   }
   if (lowerUrl.includes('loan=eur') || lowerUrl.includes('ihracat_euro')) {
     return {
-      linkTitle: companyInUrl ? `💶 İhracatçı Euro Kredisi (${companyInUrl})` : '💶 İhracatçı Euro (€) Kredisi Özel Linki',
+      linkTitle: companyInUrl ? `İhracatçı Euro Kredisi (${companyInUrl})` : 'İhracatçı Euro (€) Kredisi Özel Linki',
       linkSub: groupsLabel ? `Euro Kredisi • ${groupsLabel}` : '/fiyat-listesi?loan=eur',
       isPartner: true
     };
   }
   if (bankInUrl) {
     return {
-      linkTitle: companyInUrl ? `🏦 Banka Özel Linki (${companyInUrl})` : `🏦 Bankaya Özel Kredi Linki (${bankInUrl})`,
+      linkTitle: companyInUrl ? `Banka Özel Linki (${companyInUrl})` : `Bankaya Özel Kredi Linki (${bankInUrl})`,
       linkSub: `/fiyat-listesi?bank=${bankInUrl.toLowerCase()}`,
       isPartner: true
     };
   }
   if (lowerUrl.includes('ref=mail_kurumsal') || signal.source === 'mail_kurumsal') {
     return {
-      linkTitle: companyInUrl ? `📧 Kurumsal Mail Teklifi (${companyInUrl})` : '📧 Kurumsal E-Posta Teklif Linki',
+      linkTitle: companyInUrl ? `Kurumsal Mail Teklifi (${companyInUrl})` : 'Kurumsal E-Posta Teklif Linki',
       linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi?ref=mail_kurumsal',
       isPartner: false
     };
   }
   if (lowerUrl.includes('kasaci') || lowerUrl.includes('karoser')) {
     return {
-      linkTitle: companyInUrl ? `🏗️ Kasacı / Üstyapıcı: ${companyInUrl}` : '🏗️ Kasacı & Üstyapıcı Referans Linki',
+      linkTitle: companyInUrl ? `Kasacı / Üstyapıcı: ${companyInUrl}` : 'Kasacı & Üstyapıcı Referans Linki',
       linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi (Kasacı / Üstyapıcı)',
       isPartner: true
     };
   }
   if (lowerUrl.includes('beton_agrega') || lowerUrl.includes('ref=beton')) {
     return {
-      linkTitle: companyInUrl ? `🧱 Beton & Hafriyat: ${companyInUrl}` : '🧱 Beton Santrali & Hafriyat Özel Linki',
+      linkTitle: companyInUrl ? `Beton & Hafriyat: ${companyInUrl}` : 'Beton Santrali & Hafriyat Özel Linki',
       linkSub: groupsLabel ? `Sadece: ${groupsLabel}` : 'T-Way + S-Way + Daily',
       isPartner: false
     };
   }
   if (lowerUrl.includes('gida_toptan') || lowerUrl.includes('ref=gida') || lowerUrl.includes('ref=market')) {
     return {
-      linkTitle: companyInUrl ? `🛒 Market & Gıda: ${companyInUrl}` : '🛒 Market Zinciri & Gıda Dağıtım Linki',
+      linkTitle: companyInUrl ? `Market & Gıda: ${companyInUrl}` : 'Market Zinciri & Gıda Dağıtım Linki',
       linkSub: groupsLabel ? `Sadece: ${groupsLabel}` : 'Panelvan + 3.5T + 7T Kamyon',
       isPartner: false
     };
   }
   if (lowerUrl.includes('ref=yilsonu_kdv_tarama')) {
     return {
-      linkTitle: companyInUrl ? `🧾 Yıl Sonu KDV Taraması (${companyInUrl})` : '🧾 Yıl Sonu KDV & Şasi Faturası Taraması',
+      linkTitle: companyInUrl ? `Yıl Sonu KDV Taraması (${companyInUrl})` : 'Yıl Sonu KDV & Şasi Faturası Taraması',
       linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi?ref=yilsonu_kdv_tarama',
       isPartner: false
     };
   }
   if (lowerUrl.includes('ref=smmm_kanal') || lowerUrl.includes('partner=smmm') || lowerUrl.includes('protokol_smmm')) {
     return {
-      linkTitle: companyInUrl ? `👨‍💼 Mali Müşavir / SMMM: ${companyInUrl}` : '👨‍💼 Mali Müşavir & SMMM KDV Tablosu Linki',
+      linkTitle: companyInUrl ? `Mali Müşavir / SMMM: ${companyInUrl}` : 'Mali Müşavir & SMMM KDV Tablosu Linki',
       linkSub: '/fiyat-listesi (Mali Müşavir / KDV Tablosu)',
       isPartner: true
     };
   }
   if (lowerUrl.includes('ref=fb_grup') || signal.source === 'fb_grup') {
     return {
-      linkTitle: companyInUrl ? `📘 Facebook Grubu: ${companyInUrl}` : '📘 Facebook Kamyoncu / Nakliye Grubu Linki',
+      linkTitle: companyInUrl ? `Facebook Grubu: ${companyInUrl}` : 'Facebook Kamyoncu / Nakliye Grubu Linki',
       linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi?ref=fb_grup',
       isPartner: false
     };
@@ -324,7 +324,7 @@ function describeClickedLink(signal) {
   }
   if (groupsLabel) {
     return {
-      linkTitle: `🎯 Filtreli Araç Linki (${groupsLabel})`,
+      linkTitle: `Filtreli Araç Linki (${groupsLabel})`,
       linkSub: shortPath,
       isPartner: false
     };
@@ -359,7 +359,7 @@ function formatTurkishPhone(phone) {
   return `0${last10.slice(0, 3)} ${last10.slice(3, 6)} ${last10.slice(6, 8)} ${last10.slice(8, 10)}`;
 }
 
-// Müşteri adındaki "(👑 WhatsApp Özel Müşteri Ziyaretçisi)" gibi kanal eklerini ve emojileri temizler
+// Müşteri adındaki "(WhatsApp Özel Müşteri Ziyaretçisi)" gibi kanal eklerini ve emojileri temizler
 function cleanVisitorName(rawName) {
   if (!rawName) return '';
   return String(rawName)
@@ -445,49 +445,49 @@ function classifyVisitorSignals(events) {
     // 3. Net Türkçe Satış Aksiyonu Özeti
     const qLower = combinedText.toLowerCase();
     if (qLower.includes('whatsapp tıklandı') || qLower.includes('whatsapp görüşme') || qLower.includes('direkt mesaj') || qLower.includes('dip fiyat soruldu')) {
-      actionSummary.add('💬 WhatsApp ile Son Dip Fiyat / Teklif Sordu');
+      actionSummary.add('WhatsApp ile Son Dip Fiyat / Teklif Sordu');
     }
     if (qLower.includes('telefonla ara')) {
-      actionSummary.add('📞 Telefonla Arama Butonuna Bastı');
+      actionSummary.add('Telefonla Arama Butonuna Bastı');
     }
     if (qLower.includes('fiyat kartı teklif') || qLower.includes('teklif iste') || qLower.includes('üye teklif')) {
-      actionSummary.add('📝 Araç Teklifi / Proforma İstedi');
+      actionSummary.add('Araç Teklifi / Proforma İstedi');
     }
     if (qLower.includes('4 resimli') || qLower.includes('takas + kredi teklif')) {
-      actionSummary.add('📸 4 Resimli Takas + Kredi Talebi');
+      actionSummary.add('4 Resimli Takas + Kredi Talebi');
     } else if (qLower.includes('takas + kredi') || qLower.includes('takas peşinat') || qLower.includes('4 resimle takas')) {
-      actionSummary.add('🔄 Takas + Kredi Hesaplama Aracını Kullandı');
+      actionSummary.add('Takas + Kredi Hesaplama Aracını Kullandı');
     }
     if (qLower.includes('taksit & takas hesapla açıldı') || qLower.includes('kart içi taksit') || qLower.includes('kart içi peşinat') || qLower.includes('kart içi vade')) {
-      actionSummary.add('💳 Kart İçi Taksit & Peşinat Hesapladı');
+      actionSummary.add('Kart İçi Taksit & Peşinat Hesapladı');
     }
     if (qLower.includes('6 ay erteleme') || qLower.includes('6 ay ödemesiz')) {
-      actionSummary.add('⏳ 6 Ay Ertelemeli Kredi Planını Seçti');
+      actionSummary.add('6 Ay Ertelemeli Kredi Planını Seçti');
     }
     if (qLower.includes('kamyonet seçimi') || qLower.includes('kamyonet son seçimi') || qLower.includes('kamyonet şasi') || qLower.includes('daily 70c kamyon seçimi')) {
-      actionSummary.add('🛻 Çoktan Seçmeli Teker / Şasi Boyu Seçti');
+      actionSummary.add('Çoktan Seçmeli Teker / Şasi Boyu Seçti');
     } else if (qLower.includes('araç grubu seçildi')) {
-      actionSummary.add('🚛 Araç Grubu Kartına Tıklayıp İnceledi');
+      actionSummary.add('Araç Grubu Kartına Tıklayıp İnceledi');
     }
     if (qLower.includes('peşinat/takas sürgüsü') || qLower.includes('peşinat/takas seçildi')) {
-      actionSummary.add('💰 Canlı Peşinat / Takas Hesabı Yaptı');
+      actionSummary.add('Canlı Peşinat / Takas Hesabı Yaptı');
     }
     if (qLower.includes('kredi planı inceleme') || qLower.includes('banka kredi & taksit')) {
-      actionSummary.add('🏦 Kredi & Taksit Tablosunu İnceledi');
+      actionSummary.add('Kredi & Taksit Tablosunu İnceledi');
     }
     if (qLower.includes('ortağa / muhasebeye') || qLower.includes('mali müşavire')) {
-      actionSummary.add('📤 Araç & KDV Özetini Muhasebeye / Ortağına İletti');
+      actionSummary.add('Araç & KDV Özetini Muhasebeye / Ortağına İletti');
     }
     if (qLower.includes('filo iskonto') || qLower.includes('filo alımı')) {
-      actionSummary.add('🏢 Çoklu Filo İskontosu İnceledi');
+      actionSummary.add('Çoklu Filo İskontosu İnceledi');
     }
     if (qLower.includes('numarasını tanımladı')) {
-      actionSummary.add('📲 Numarasını Girerek Özel İndirimi Açtı');
+      actionSummary.add('Numarasını Girerek Özel İndirimi Açtı');
     }
   });
 
   if (actionSummary.size === 0) {
-    actionSummary.add('👀 2026 Fiyat & Kredi Kataloğunu İnceledi');
+    actionSummary.add('2026 Fiyat & Kredi Kataloğunu İnceledi');
   }
 
   const realModelsList = Array.from(realModels);
@@ -881,15 +881,15 @@ export default function IntentRadar() {
       const srcMeta = getSourceMeta(grp.source, `${Array.from(grp.campaignsSet).join(' ')} ${grp.notesList.join(' ')}`);
 
       // Öncelik Etiketi
-      let priorityBadge = '👀 Katalog İnceleme';
+      let priorityBadge = 'Katalog İnceleme';
       if (phonesList.length > 0 && hasHighAction) {
-        priorityBadge = '🔥 Çok Sıcak (Hemen Ara)';
+        priorityBadge = 'Çok Sıcak (Hemen Ara)';
       } else if (phonesList.length > 0) {
-        priorityBadge = '📞 Telefonu Belli Müşteri';
+        priorityBadge = 'Telefonu Belli Müşteri';
       } else if (isIdentified) {
-        priorityBadge = '🏢 İsim / Firma Belli';
+        priorityBadge = 'İsim / Firma Belli';
       } else if (hasMeaningfulAction) {
-        priorityBadge = '⚡ Numarasız Ama Ciddi İnceleme';
+        priorityBadge = 'Numarasız Ama Ciddi İnceleme';
       }
 
       return {
@@ -1027,7 +1027,7 @@ export default function IntentRadar() {
             channelLabel: srcMeta.short,
             channelMeta: srcMeta,
             clickedLinkInfo: linkInfo,
-            priorityBadge: s.phone ? '📞 Telefonu Belli' : (isId ? '🏢 Firma Belli' : '👀 Link Girişi'),
+            priorityBadge: s.phone ? 'Telefonu Belli' : (isId ? 'Firma Belli' : 'Link Girişi'),
             modelsList: classified.realModelsList.length > 0 ? classified.realModelsList : ['Genel Fiyat Listesi'],
             realModelsList: classified.realModelsList,
             displayModel: classified.displayModel,
@@ -1432,7 +1432,7 @@ export default function IntentRadar() {
         return {
           height: 22,
           cells: [
-            { v: v.hasMeaningfulAction ? '⚡ Ciddi İnceleme (Numarasız)' : '👀 Hızlı Katalog Bakışı', s: v.hasMeaningfulAction ? 9 : baseStyle },
+            { v: v.hasMeaningfulAction ? 'Ciddi İnceleme (Numarasız)' : 'Hızlı Katalog Bakışı', s: v.hasMeaningfulAction ? 9 : baseStyle },
             { v: v.channelLabel, s: 5 },
             { v: v.displayModel, s: v.realModelsList.length > 0 ? 7 : baseStyle },
             { v: v.displayBudget, s: v.campaignsList.length > 0 ? 8 : baseStyle },
@@ -1741,49 +1741,49 @@ export default function IntentRadar() {
             {[
               {
                 id: 'all_entries',
-                label: `🌐 Komple Tümü (${viewMode === 'raw' ? dateFilteredSignals.length : groupedVisitors.length})`,
+                label: `Komple Tümü (${viewMode === 'raw' ? dateFilteredSignals.length : groupedVisitors.length})`,
                 active: visitorSegment === 'all' && sourceFilter === 'all',
                 color: '#10b981',
                 onClick: () => { setVisitorSegment('all'); setSourceFilter('all'); setSelectedModelFilter(''); }
               },
               {
                 id: 'identified_only',
-                label: `📞 İsim / Telefonu Belli Olanlar (${reportAnalytics.identifiedCount} Kişi)`,
+                label: `İsim / Telefonu Belli Olanlar (${reportAnalytics.identifiedCount} Kişi)`,
                 active: visitorSegment === 'identified' && sourceFilter === 'all',
                 color: '#059669',
                 onClick: () => { setVisitorSegment('identified'); setSourceFilter('all'); }
               },
               {
                 id: 'tradein_photos_only',
-                label: `📸 Takas Resmi / Talebi Olanlar`,
+                label: `Takas Resmi / Talebi Olanlar`,
                 active: visitorSegment === 'with_tradein_photos',
                 color: '#ec4899',
                 onClick: () => { setVisitorSegment(visitorSegment === 'with_tradein_photos' ? 'all' : 'with_tradein_photos'); setSourceFilter('all'); }
               },
               {
                 id: 'partner_links',
-                label: `🏛️ Özel Kampanya / Oda Linkleri`,
+                label: `Özel Kampanya / Oda Linkleri`,
                 active: sourceFilter === 'partner_only',
                 color: '#f59e0b',
                 onClick: () => { setVisitorSegment('all'); setSourceFilter(sourceFilter === 'partner_only' ? 'all' : 'partner_only'); }
               },
               {
                 id: 'wa_durum_links',
-                label: `📲 WhatsApp Durum Girişleri`,
+                label: `WhatsApp Durum Girişleri`,
                 active: sourceFilter === 'wa_durum_only',
                 color: '#34d399',
                 onClick: () => { setVisitorSegment('all'); setSourceFilter(sourceFilter === 'wa_durum_only' ? 'all' : 'wa_durum_only'); }
               },
               {
                 id: 'personal_links',
-                label: `👑 Kişiye Özel / Proforma Linkler`,
+                label: `Kişiye Özel / Proforma Linkler`,
                 active: sourceFilter === 'personal_only',
                 color: '#38bdf8',
                 onClick: () => { setVisitorSegment('all'); setSourceFilter(sourceFilter === 'personal_only' ? 'all' : 'personal_only'); }
               },
               {
                 id: 'anonymous_only',
-                label: `🕵️ Numarasız (Anonim) Girişler`,
+                label: `Numarasız (Anonim) Girişler`,
                 active: visitorSegment === 'anonymous' && sourceFilter === 'all',
                 color: '#64748b',
                 onClick: () => { setVisitorSegment('anonymous'); setSourceFilter('all'); }
@@ -1851,7 +1851,7 @@ export default function IntentRadar() {
               }}
             >
               <FiBarChart2 size={13} />
-              {showReportPanel ? 'Grafikleri Gizle' : '📊 Kanal & Araç Grafikleri'}
+              {showReportPanel ? 'Grafikleri Gizle' : 'Kanal & Araç Grafikleri'}
             </button>
           </div>
         </div>
@@ -2806,7 +2806,7 @@ export default function IntentRadar() {
                         }}
                       >
                         {isExpanded ? <FiChevronUp size={13} /> : <FiChevronDown size={13} />}
-                        {isExpanded ? 'Geçmişi Gizle' : `🕒 Ziyaret Geçmişi (${signal.eventCount})`}
+                        {isExpanded ? 'Geçmişi Gizle' : `Ziyaret Geçmişi (${signal.eventCount})`}
                       </button>
                     )}
                   </div>
@@ -3466,8 +3466,8 @@ export default function IntentRadar() {
                 </div>
                 <div style={{ fontSize: '13px', color: '#cbd5e1', marginTop: '3px' }}>
                   <strong>{tradeInLightboxData.signal?.company_name || 'Müşteri'}</strong>
-                  {tradeInLightboxData.signal?.phone ? ` • 📞 ${tradeInLightboxData.signal.phone}` : ''}
-                  {tradeInLightboxData.signal?.displayModel ? ` • 🚛 Hedef: ${tradeInLightboxData.signal.displayModel}` : ''}
+                  {tradeInLightboxData.signal?.phone ? ` • ${tradeInLightboxData.signal.phone}` : ''}
+                  {tradeInLightboxData.signal?.displayModel ? ` • Hedef: ${tradeInLightboxData.signal.displayModel}` : ''}
                 </div>
               </div>
               <button

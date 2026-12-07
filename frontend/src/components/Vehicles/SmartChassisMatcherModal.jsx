@@ -119,8 +119,8 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
       await navigator.clipboard.writeText(shareUrl);
       toast.success(
         customer?.company_name 
-          ? `${customer.company_name} için özel bağlantı kopyalandı! 📋`
-          : 'Konfigürasyon bağlantısı kopyalandı! 📋'
+          ? `${customer.company_name} için özel bağlantı kopyalandı! `
+          : 'Konfigürasyon bağlantısı kopyalandı! '
       );
     } catch {
       toast.error('Bağlantı kopyalanamadı.');

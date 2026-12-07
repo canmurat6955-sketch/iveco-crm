@@ -589,7 +589,7 @@ export default function OfficeQuickAssistantDrawer() {
                         }}
                       >
                         {isListening ? <FiMicOff size={12} /> : <FiMic size={12} />}
-                        {isListening ? 'Dinleniyor...' : '🎙️ Sesle Yazdır'}
+                        {isListening ? 'Dinleniyor...' : 'Sesle Yazdır'}
                       </button>
                     </div>
                     <textarea
@@ -661,7 +661,7 @@ export default function OfficeQuickAssistantDrawer() {
                         cursor: 'pointer'
                       }}
                     >
-                      {saving ? 'Kaydediliyor...' : '💾 Görüşmeyi Kaydet & Takibe Al'}
+                      {saving ? 'Kaydediliyor...' : 'Görüşmeyi Kaydet & Takibe Al'}
                     </button>
                     <button
                       type="button"
@@ -844,7 +844,7 @@ export default function OfficeQuickAssistantDrawer() {
                       badge: '2B. Facebook Kamyoncu, Nakliyeci & Ticari Araç Grupları',
                       color: '#1877F2',
                       link: `${origin}/fiyat-listesi?ref=fb_grup`,
-                      desc: 'Facebook gruplarından tıklayanlar Niyet Radarına "📘 Facebook Grubu Ziyaretçisi" olarak düşer.',
+                      desc: 'Facebook gruplarından tıklayanlar Niyet Radarına "Facebook Grubu Ziyaretçisi" olarak düşer.',
                       text:
                         `🚛 Gruptaki tüm kamyoncu, nakliyeci, lojistikçi ve esnaf abilerime/kardeşlerime hayırlı işler, kazasız belasız seferler dilerim!\n\n` +
                         `IVECO ERC Samsun Otomotiv olarak kimseyi telefon trafiğiyle yormadan 10 saniyede kendi hesabınızı yapabileceğiniz 2026 Canlı Şasi Fiyat, Takas & Kredi Ekranımızı açtık:\n\n` +
@@ -894,7 +894,7 @@ export default function OfficeQuickAssistantDrawer() {
                       badge: '5. Instagram Biyografi, Hikaye (Story) & Reels',
                       color: '#ec4899',
                       link: `${origin}/fiyat-listesi?ref=instagram`,
-                      desc: 'Profilinden, Hikaye (Link Sticker) veya Reels’ten tıklayanlar "📸 Instagram Ziyaretçisi" olarak düşer.',
+                      desc: 'Profilinden, Hikaye (Link Sticker) veya Reels’ten tıklayanlar "Instagram Ziyaretçisi" olarak düşer.',
                       text:
                         `"Elimdeki aracı takasa versem 2026 sıfır IVECO bana ayda kaç TL'ye gelir?" diye düşünmeyin, 10 saniyede kendiniz hesaplayın! 🚛📊\n\n` +
                         `Yeni Dijital Showroom ekranımızda neler var?\n` +

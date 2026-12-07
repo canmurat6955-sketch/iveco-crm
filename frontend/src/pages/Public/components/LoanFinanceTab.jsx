@@ -150,8 +150,8 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             {lockedBank
               ? `${lockedBank.icon} ${lockedBank.name.toUpperCase()} TİCARİ PORTFÖY & KOBİ ÖZEL FİNANSMAN EKRANI`
               : currencyMode === 'EUR' 
-                ? '🇪🇺 İHRACATÇI & ULUSLARARASI NAKLİYEYE ÖZEL DÖVİZ KREDİSİ' 
-                : '🇹🇷 RESMİ ANLAŞMALI BANKALAR & %0 FAİZ'}
+                ? 'İHRACATÇI & ULUSLARARASI NAKLİYEYE ÖZEL DÖVİZ KREDİSİ' 
+                : 'RESMİ ANLAŞMALI BANKALAR & %0 FAİZ'}
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '4px 0 2px', color: '#fff' }}>
             {lockedBank
@@ -176,7 +176,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
           textAlign: 'right'
         }}>
           <div style={{ fontSize: '11px', color: currencyMode === 'EUR' ? '#38bdf8' : '#4ade80', fontWeight: 700 }}>
-            {lockedBank ? `🔒 SADECE ${lockedBank.shortName.toUpperCase()}` : (currencyMode === 'EUR' ? '🛡️ 32 SAYILI KARAR' : '⚡ 1 SAATTE ÖN ONAY')}
+            {lockedBank ? `SADECE ${lockedBank.shortName.toUpperCase()}` : (currencyMode === 'EUR' ? '32 SAYILI KARAR' : '1 SAATTE ÖN ONAY')}
           </div>
           <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>
             {lockedBank ? 'Aynı Gün Şasi Proforma' : (currencyMode === 'EUR' ? 'Döviz Gelirine Özel Düşük Faiz' : 'Kefilsiz & Hızlı Başvuru')}

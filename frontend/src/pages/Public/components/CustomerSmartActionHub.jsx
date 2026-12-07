@@ -236,7 +236,7 @@ export default function CustomerSmartActionHub({
     setSubmitting(true);
     const summary = `${apptType.badge} (${apptDay} • ${apptTime})`;
     await sendSignalToCrm({
-      tag: `📅 RANDEVU: ${apptType.title}`,
+      tag: `RANDEVU: ${apptType.title}`,
       model: activeModelTitle,
       campaign: summary,
       notes: `Müşteri Randevu Talebi Oluşturdu!\nTür: ${apptType.title}\nTarih/Saat: ${apptDay} (${apptTime})\nİncelenen Araç: ${activeModelTitle}\nNot/Adres: ${apptAddressOrNote || '-'}`
@@ -256,7 +256,7 @@ export default function CustomerSmartActionHub({
     setSubmitting(true);
     const code = `ERC-24S-${Math.floor(1000 + Math.random() * 9000)}`;
     await sendSignalToCrm({
-      tag: `🔒 24 SAAT ŞASİ OPSİYONU (${code})`,
+      tag: `24 SAAT ŞASİ OPSİYONU (${code})`,
       model: activeModelTitle,
       campaign: `24 Saat Fiyat & Kredi Opsiyonu #${code}`,
       notes: `Müşteri muhasebecisi/ortağıyla görüşene kadar "${activeModelTitle}" modelini 24 saat adına opsiyonladı. Opsiyon Kodu: ${code}`
@@ -291,7 +291,7 @@ export default function CustomerSmartActionHub({
         const count = Object.keys(photoPayload).length;
         if (count > 0) {
           sendSignalToCrm({
-            tag: `📸 4 RESİMLE TAKAS FİYAT TALEBİ (${count}/4 Resim)`,
+            tag: `4 RESİMLE TAKAS FİYAT TALEBİ (${count}/4 Resim)`,
             model: activeModelTitle,
             campaign: `Takas Ekspertizi (${count}/4 Resim Yüklendi)`,
             notes:
@@ -305,7 +305,7 @@ export default function CustomerSmartActionHub({
         return next;
       });
       const slotMeta = REQUIRED_TRADEIN_PHOTOS.find(s => s.id === slotId);
-      toast.success(`${slotMeta?.shortLabel || 'Resim'} eklendi ✓`);
+      toast.success(`${slotMeta?.shortLabel || 'Resim'} eklendi `);
     } catch {
       toast.error('Fotoğraf yüklenirken bir sorun oluştu, lütfen tekrar deneyin.');
     }
@@ -336,7 +336,7 @@ export default function CustomerSmartActionHub({
     const serializedPhotos = hasAnyPhoto ? `\n||TRADEIN_PHOTOS_JSON:${JSON.stringify(photoPayload)}` : '';
 
     const crmSaved = await sendSignalToCrm({
-      tag: `📸 4 RESİMLE TAKAS FİYAT TALEBİ (${uploadedTradeInCount}/4 Resim)`,
+      tag: `4 RESİMLE TAKAS FİYAT TALEBİ (${uploadedTradeInCount}/4 Resim)`,
       model: activeModelTitle,
       campaign: `Takas Ekspertizi (${uploadedTradeInCount}/4 Resim Yüklendi)`,
       notes:
@@ -363,8 +363,8 @@ export default function CustomerSmartActionHub({
 
     setSuccessMsg(
       crmSaved
-        ? `✅ 4 resimlik takas ön değerleme talebiniz Satış Sorumlusu Can Murat ekranına iletildi!`
-        : `📲 Lütfen açılan WhatsApp sohbetinden 4 fotoğrafı doğrudan Can Murat Bey'e gönderin.`
+        ? `4 resimlik takas ön değerleme talebiniz Satış Sorumlusu Can Murat ekranına iletildi!`
+        : `Lütfen açılan WhatsApp sohbetinden 4 fotoğrafı doğrudan Can Murat Bey'e gönderin.`
     );
 
     // Bilgisayar (WhatsApp Desktop) ve Mobil cihazlarda popup engelleyiciye takılmadan doğrudan aç
@@ -400,7 +400,7 @@ export default function CustomerSmartActionHub({
     }
     setSubmitting(true);
     await sendSignalToCrm({
-      tag: `📦 ÜSTYAPI DAHİL PAKET: ${selectedBodyPkg}`,
+      tag: `ÜSTYAPI DAHİL PAKET: ${selectedBodyPkg}`,
       model: activeModelTitle,
       campaign: selectedBodyPkg,
       notes: `Müşteri "${activeModelTitle}" şasisi + "${selectedBodyPkg}" üstyapı dahil anahtar teslim fiyat istedi.`
@@ -419,7 +419,7 @@ export default function CustomerSmartActionHub({
     }
     setSubmitting(true);
     await sendSignalToCrm({
-      tag: `🔔 2. EL TAKAS HABERCİSİ: ${selectedSecondHand}`,
+      tag: `2. EL TAKAS HABERCİSİ: ${selectedSecondHand}`,
       model: selectedSecondHand,
       campaign: `Bütçe: ${secondHandBudget}`,
       notes: `Müşteri sıfır araç bütçesini aştığı için takastan temiz 2. el araç düştüğünde ilk kendisine haber verilmesini istedi.\nAradığı: ${selectedSecondHand}\nBütçe: ${secondHandBudget}`,
@@ -652,7 +652,7 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              {submitting ? 'Kaydediliyor...' : `📅 Randevumu Oluştur (${apptDay} • ${apptTime})`}
+              {submitting ? 'Kaydediliyor...' : `Randevumu Oluştur (${apptDay} • ${apptTime})`}
             </button>
           </div>
         </form>
@@ -691,7 +691,7 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              {submitting ? 'Tanımlanıyor...' : '🔒 24 Saat Adıma Opsiyonla (Ücretsiz)'}
+              {submitting ? 'Tanımlanıyor...' : '24 Saat Adıma Opsiyonla (Ücretsiz)'}
             </button>
           </div>
           {optionCode && (
@@ -718,7 +718,7 @@ export default function CustomerSmartActionHub({
               padding: '4px 10px',
               borderRadius: '999px'
             }}>
-              {uploadedTradeInCount === 4 ? '✓ 4 / 4 Resim Hazır' : `📷 ${uploadedTradeInCount} / 4 Gerekli Resim Eklendi`}
+              {uploadedTradeInCount === 4 ? '4 / 4 Resim Hazır' : `${uploadedTradeInCount} / 4 Gerekli Resim Eklendi`}
             </span>
           </div>
 
@@ -884,8 +884,8 @@ export default function CustomerSmartActionHub({
             >
               <FiCamera size={17} />
               {uploadedTradeInCount === 4
-                ? '✅ 4 Resmi Gönder & 15 Dk’da Takas Fiyatı Al (Satış Sorumlusu Can Murat)'
-                : `📸 4 Resmi Tamamla & Takasla Fiyat Al (${uploadedTradeInCount}/4 Resim Eklendi)`}
+                ? '4 Resmi Gönder & 15 Dk’da Takas Fiyatı Al (Satış Sorumlusu Can Murat)'
+                : `4 Resmi Tamamla & Takasla Fiyat Al (${uploadedTradeInCount}/4 Resim Eklendi)`}
             </button>
 
             <button

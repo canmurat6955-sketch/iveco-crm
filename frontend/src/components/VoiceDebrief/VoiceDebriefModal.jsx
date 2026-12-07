@@ -306,7 +306,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
                     padding: '4px 10px', fontSize: '12px', fontWeight: '600', cursor: 'pointer'
                   }}
                 >
-                  {isParsing ? 'Ayrıştırılıyor...' : '⚡ Yapay Zekâ ile Ayrıştır'}
+                  {isParsing ? 'Ayrıştırılıyor...' : 'Yapay Zekâ ile Ayrıştır'}
                 </button>
               )}
             </div>
@@ -532,7 +532,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 2px 4px rgba(2, 132, 199, 0.2)'
             }}
           >
-            {isSaving ? 'Kaydediliyor...' : '💾 CRM\'e İşle & Kaydet'}
+            {isSaving ? 'Kaydediliyor...' : 'CRM\'e İşle & Kaydet'}
           </button>
         </div>
       </div>

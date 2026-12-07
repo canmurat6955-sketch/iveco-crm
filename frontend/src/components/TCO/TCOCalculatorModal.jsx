@@ -504,7 +504,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                   display: 'flex', alignItems: 'center', gap: '6px'
                 }}
               >
-                {copied ? '✅ Kopyalandı!' : '📋 WhatsApp Metnini Kopyala'}
+                {copied ? 'Kopyalandı!' : 'WhatsApp Metnini Kopyala'}
               </button>
             </div>
             <pre style={{

@@ -578,7 +578,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
         );
       }
       if (selectedChannelId === 'fb_grup') {
-        const groupPrefix = vipCompanyName.trim() ? `📘 ${vipCompanyName.trim()} ailesine ` : 'Gruptaki tüm kamyoncu, nakliyeci ve esnaf abilerime/kardeşlerime ';
+        const groupPrefix = vipCompanyName.trim() ? `${vipCompanyName.trim()} ailesine ` : 'Gruptaki tüm kamyoncu, nakliyeci ve esnaf abilerime/kardeşlerime ';
         return (
           `${groupPrefix}hayırlı işler, kazasız belasız seferler dilerim! 🚛🙏\n\n` +
           `Kimseyi aramadan 10 saniyede elinizdeki aracın takas değerini düşüp, 2026 model sıfır IVECO şasi (Daily 3.5T, Daily 7T, Eurocargo, S-Way) için 1.000.000 TL %0 Faizle (veya ihracatçıya özel Euro € kredisiyle) ayda kaç taksit çıkacağını ve 24 farklı gerçek üstyapı örneğini kendi ekranınızda görebileceğiniz canlı hesap cetvelimizi bıraktım${discountShortNote} 👇\n\n` +
@@ -709,7 +709,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     }
 
     if (selectedChannelId === 'fb_grup') {
-      const groupTitle = vipCompanyName.trim() ? `📘 ${vipCompanyName.trim()} üyelerine özel ` : '';
+      const groupTitle = vipCompanyName.trim() ? `${vipCompanyName.trim()} üyelerine özel ` : '';
       return (
         `🚛 Gruptaki tüm kamyoncu, nakliyeci, lojistikçi ve esnaf abilerime/kardeşlerime hayırlı işler, bol kazançlar dilerim!\n\n` +
         `${groupTitle}IVECO ERC Samsun Otomotiv olarak kimseyi telefon trafiğiyle yormadan 10 saniyede kendi hesabınızı yapabileceğiniz 2026 Canlı Şasi Fiyat, KDV Tablosu, Takas & Kredi Ekranımızı açtık:\n\n` +
@@ -796,7 +796,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
         groups: item.groups || [],
         category: item.category,
         sourceType: 'directory',
-        sourceBadge: `🎯 ${item.subGroup}`
+        sourceBadge: `${item.subGroup}`
       };
     });
 
@@ -837,7 +837,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 groups: [],
                 category: 'radar',
                 sourceType: 'radar',
-                sourceBadge: '📡 Niyet Radarı'
+                sourceBadge: 'Niyet Radarı'
               });
             }
           });
@@ -863,7 +863,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
               groups: [],
               category: 'crm',
               sourceType: existing ? 'both' : 'crm',
-              sourceBadge: existing ? '🔥 CRM + Radarda İnceledi' : '🗂️ CRM Kayıtlı Müşteri'
+              sourceBadge: existing ? 'CRM + Radarda İnceledi' : 'CRM Kayıtlı Müşteri'
             });
           });
         }
@@ -1527,9 +1527,9 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0, maxWidth: '100%' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 800, color: '#38bdf8', wordBreak: 'break-word', lineHeight: 1.35 }}>
                     {selectedChannelId === 'fb_grup'
-                      ? '📘 Paylaşılacak Facebook Grubu Adı (Opsiyonel - Hangi Gruptan Geldiğini Görmek İçin):'
+                      ? 'Paylaşılacak Facebook Grubu Adı (Opsiyonel - Hangi Gruptan Geldiğini Görmek İçin):'
                       : selectedChannelId === 'banka_kanal'
-                        ? `🏦 ${selectedBankObj.name} Şube veya Portföy Yöneticisi Adı (Opsiyonel):`
+                        ? `${selectedBankObj.name} Şube veya Portföy Yöneticisi Adı (Opsiyonel):`
                         : `👤 Müşteri / Firma Bilgisi ${selectedChannelId === 'wa_ozel' ? '(Müşteriye Özel Açılış Başlığı)' : '(Opsiyonel - Doğrudan WA Gönderimi İçin)'}:`}
                   </div>
 
@@ -1778,8 +1778,8 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       </label>
                       <span style={{ fontSize: '11px', color: selectedVehicleGroups.length > 0 ? '#4ade80' : '#94a3b8', fontWeight: 800 }}>
                         {selectedVehicleGroups.length === 0
-                          ? '🌟 Tüm Araç Grupları Açık'
-                          : `🔒 Sadece ${selectedVehicleGroups.length} Grup Gösterilecek`}
+                          ? 'Tüm Araç Grupları Açık'
+                          : `Sadece ${selectedVehicleGroups.length} Grup Gösterilecek`}
                       </span>
                     </div>
 
@@ -2230,7 +2230,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       gap: '6px'
                     }}
                   >
-                    <FiCopy size={14} /> {selectedChannelId === 'mail_kurumsal' ? '📋 Mail Metni + Linki Kopyala' : '📋 Hazır Metni + Linki Kopyala'}
+                    <FiCopy size={14} /> {selectedChannelId === 'mail_kurumsal' ? 'Mail Metni + Linki Kopyala' : 'Hazır Metni + Linki Kopyala'}
                   </button>
 
                   {selectedChannelId === 'mail_kurumsal' ? (
@@ -2334,8 +2334,8 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       }}
                     >
                       <FiSend size={14} /> {selectedChannelId === 'fb_grup'
-                        ? '📘 Kopyala & Facebook’ta Paylaş'
-                        : (vipPhone.replace(/\D/g, '').length >= 10 ? '💬 WhatsApp’tan Gönder' : '💬 Kopyala & Paylaş')}
+                        ? 'Kopyala & Facebook’ta Paylaş'
+                        : (vipPhone.replace(/\D/g, '').length >= 10 ? 'WhatsApp’tan Gönder' : 'Kopyala & Paylaş')}
                     </button>
                   )}
                 </div>
@@ -3009,7 +3009,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             <div style={{ fontSize: '11px', color: '#94a3b8', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                               {target.phone && (
                                 <span style={{ color: target.isGsm ? '#4ade80' : '#93c5fd', fontWeight: 800 }}>
-                                  {target.isGsm ? '📱 GSM:' : '☎️ Sabit:'} {target.phone}
+                                  {target.isGsm ? 'GSM:' : 'Sabit:'} {target.phone}
                                 </span>
                               )}
                               {target.email && (
@@ -3086,7 +3086,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                   gap: '5px'
                                 }}
                               >
-                                <FiSend size={12} /> {isSent ? 'Tekrar WA' : '💬 WhatsApp Gönder'}
+                                <FiSend size={12} /> {isSent ? 'Tekrar WA' : 'WhatsApp Gönder'}
                               </button>
                             )}
                           </div>

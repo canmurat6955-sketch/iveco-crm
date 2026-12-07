@@ -676,7 +676,7 @@ export default function ProformaDetail() {
               textDecoration: 'underline'
             }}
           >
-            {isFitToScreen ? '🔍 Büyüt' : '📱 Sığdır'}
+            {isFitToScreen ? 'Büyüt' : 'Sığdır'}
           </button>
         </div>
       )}

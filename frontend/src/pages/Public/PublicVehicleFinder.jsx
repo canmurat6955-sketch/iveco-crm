@@ -101,7 +101,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'panelvan_12',
     category: 'panelvan',
-    categoryLabel: '🚐 Panelvan',
+    categoryLabel: 'Panelvan',
     title: 'Daily 35S16 Panelvan 12 m³',
     fullTitle: 'IVECO Daily 35S16 Panelvan (3520 Şasi - 12 m³)',
     modelTitle: 'IVECO Daily 35S16 Panelvan (3520 Şasi - 12 m³)',
@@ -135,7 +135,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'panelvan_16',
     category: 'panelvan',
-    categoryLabel: '🚐 Panelvan',
+    categoryLabel: 'Panelvan',
     title: 'Daily 35S16 Panelvan 16 m³',
     fullTitle: 'IVECO Daily 35S16 Panelvan (4100 Şasi - 16 m³)',
     modelTitle: 'IVECO Daily 35S16 Panelvan (4100 Şasi - 16 m³)',
@@ -169,7 +169,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'panelvan_18',
     category: 'panelvan',
-    categoryLabel: '🚐 Panelvan',
+    categoryLabel: 'Panelvan',
     title: 'Daily 35C16 Panelvan 18 m³ (Çift Teker)',
     fullTitle: 'IVECO Daily 35C16 Panelvan (4100 Şasi - 18 m³ Çift Teker)',
     modelTitle: 'IVECO Daily 35C16 Panelvan (4100 Şasi - 18 m³ Çift Teker)',
@@ -205,7 +205,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'chassis_35s',
     category: 'kamyonet',
-    categoryLabel: '🚛 Kamyonet (B)',
+    categoryLabel: 'Kamyonet (B)',
     title: 'Daily 35S16 Tek Teker Şasi',
     fullTitle: 'IVECO Daily 35S16 Tek Teker Şasi (3450 / 3750 mm)',
     modelTitle: 'IVECO Daily 35S16 Tek Teker Şasi (3450 / 3750 mm)',
@@ -239,7 +239,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'chassis_35c',
     category: 'kamyonet',
-    categoryLabel: '🚛 Kamyonet (B)',
+    categoryLabel: 'Kamyonet (B)',
     title: 'Daily 35C16 Çift Teker Şasi',
     fullTitle: 'IVECO Daily 35C16 Çift Teker Şasi (3450 / 3750 / 4100 mm)',
     modelTitle: 'IVECO Daily 35C16 Çift Teker Şasi (3450 / 3750 / 4100 mm)',
@@ -276,7 +276,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'truck_72c',
     category: 'kamyon',
-    categoryLabel: '🚚 Kamyon (C)',
+    categoryLabel: 'Kamyon (C)',
     title: 'Daily 70C16 / 72C16 Şasi Kamyon',
     fullTitle: 'IVECO Daily 70C16 / 72C16 Şasi Kamyon (3750 / 4350 / 4750 mm)',
     modelTitle: 'IVECO Daily 70C16 / 72C16 Şasi Kamyon (3750 / 4350 / 4750 mm)',
@@ -310,7 +310,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'truck_100e',
     category: 'kamyon',
-    categoryLabel: '🚚 Kamyon (C)',
+    categoryLabel: 'Kamyon (C)',
     title: 'Eurocargo ML 100 E 19',
     fullTitle: 'IVECO Eurocargo ML 100 E 19 (3690 mm Şasi)',
     modelTitle: 'IVECO Eurocargo ML 100 E 19 (3690 mm Şasi)',
@@ -344,7 +344,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'truck_120e',
     category: 'kamyon',
-    categoryLabel: '🚚 Kamyon (C)',
+    categoryLabel: 'Kamyon (C)',
     title: 'Eurocargo ML 120 EL 19',
     fullTitle: 'IVECO Eurocargo ML 120 EL 19 (3690 / 4185 mm Şasi)',
     modelTitle: 'IVECO Eurocargo ML 120 EL 19 (3690 / 4185 mm Şasi)',
@@ -378,7 +378,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'truck_150e',
     category: 'kamyon',
-    categoryLabel: '🚚 Kamyon (C)',
+    categoryLabel: 'Kamyon (C)',
     title: 'Eurocargo ML 150 E 21 / 22',
     fullTitle: 'IVECO Eurocargo ML 150 E 21 / 22 (4185 / 4455 / 5175 mm Şasi)',
     modelTitle: 'IVECO Eurocargo ML 150 E 21 / 22 (4185 / 4455 / 5175 mm Şasi)',
@@ -412,7 +412,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'truck_160e',
     category: 'kamyon',
-    categoryLabel: '🚚 Kamyon (C)',
+    categoryLabel: 'Kamyon (C)',
     title: 'Eurocargo ML 160 E 32P',
     fullTitle: 'IVECO Eurocargo ML 160 E 32P (5670 mm Şasi)',
     modelTitle: 'IVECO Eurocargo ML 160 E 32P (5670 mm Şasi)',
@@ -446,7 +446,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'truck_10teker',
     category: 'kamyon',
-    categoryLabel: '🚚 10 Teker Kamyon (C)',
+    categoryLabel: '10 Teker Kamyon (C)',
     title: 'Eurocargo 10 Teker (16 Ton Net Yük)',
     fullTitle: 'IVECO Eurocargo ML 160/180/260 (6x2 - 10 Teker / 3 Dingil)',
     modelTitle: 'IVECO Eurocargo 10 Teker ML 160/180 (6x2 İlave Dingilli)',
@@ -482,7 +482,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'tway_10teker_540',
     category: 'hafriyat',
-    categoryLabel: '🚜 10 Teker Hafriyat (T-Way)',
+    categoryLabel: '10 Teker Hafriyat (T-Way)',
     title: 'T-Way 10 Teker Hafriyat 540 BG (6x4)',
     fullTitle: 'IVECO T-Way AD 380T 54 (6x4 - 10 Teker 540 BG Damper/Hafriyat)',
     modelTitle: 'IVECO T-Way AD 380T 54 6x4 (10 Teker 540 BG Hafriyat Damperi)',
@@ -515,7 +515,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'tway_10teker_460',
     category: 'hafriyat',
-    categoryLabel: '🚜 10 Teker Hafriyat (T-Way)',
+    categoryLabel: '10 Teker Hafriyat (T-Way)',
     title: 'T-Way 10 Teker Hafriyat 460 BG (6x4)',
     fullTitle: 'IVECO T-Way AD 380T 46 (6x4 - 10 Teker 460 BG Damper/Hafriyat)',
     modelTitle: 'IVECO T-Way AD 380T 46 6x4 (10 Teker 460 BG Hafriyat Damperi)',
@@ -548,7 +548,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'tway_12teker_540',
     category: 'hafriyat',
-    categoryLabel: '🚜 12 Teker Hafriyat (T-Way)',
+    categoryLabel: '12 Teker Hafriyat (T-Way)',
     title: 'T-Way 12 Teker Ağır Hafriyat 540 BG (8x4)',
     fullTitle: 'IVECO T-Way AD 410T 54 (8x4 - 12 Teker 540 BG Ağır Hafriyat Damperi)',
     modelTitle: 'IVECO T-Way AD 410T 54 8x4 (12 Teker 540 BG Ağır Hafriyat)',
@@ -584,7 +584,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'tway_12teker_460',
     category: 'hafriyat',
-    categoryLabel: '🔄 12 Teker Beton Mikseri (T-Way)',
+    categoryLabel: '12 Teker Beton Mikseri (T-Way)',
     title: 'T-Way 12 Teker Beton Mikseri 460 BG (8x4)',
     fullTitle: 'IVECO T-Way AD 410T 46 (8x4 - 12 Teker 460 BG Beton Mikseri Şasisi)',
     modelTitle: 'IVECO T-Way AD 410T 46 8x4 (12 Teker 460 BG Beton Mikseri Şasisi)',
@@ -622,7 +622,7 @@ const VEHICLE_CATALOG = [
   {
     key: 'tractor_sway',
     category: 'cekici',
-    categoryLabel: '🛣️ Çekici (CE)',
+    categoryLabel: 'Çekici (CE)',
     title: 'IVECO S-Way 500 / 580 Çekici',
     fullTitle: 'IVECO S-Way 500 / 580 Çekici (Cursor 13)',
     modelTitle: 'IVECO S-Way 500 / 580 Çekici (Cursor 13)',
@@ -814,7 +814,7 @@ export default function PublicVehicleFinder() {
     setVolumeM3(item.volumeM3);
     setSelectedBody(item.bodyType || 'kapali_kutu');
     setCustomDims(false);
-    toast.success(`${isObj && modelKeyOrObj.model ? modelKeyOrObj.model : item.title} seçildi! ✓`);
+    toast.success(`${isObj && modelKeyOrObj.model ? modelKeyOrObj.model : item.title} seçildi! `);
   };
 
   const handlePayloadChange = (val) => {
@@ -1543,25 +1543,25 @@ export default function PublicVehicleFinder() {
   const socialSourceLabel = React.useMemo(() => {
     const code = (refCode || '').toLowerCase();
     if (lockedBank) {
-      return `${lockedBank.icon || '🏦'} ${lockedBank.name} Özel Link Ziyaretçisi`;
+      return `${lockedBank.icon || ''} ${lockedBank.name} Özel Link Ziyaretçisi`;
     }
     if (activePartner && activePartner.id !== 'vip_ozel') {
-      return `${activePartner.icon || '🏛️'} ${activePartner.shortName} Üyesi Ziyaretçisi`;
+      return `${activePartner.icon || ''} ${activePartner.shortName} Üyesi Ziyaretçisi`;
     }
-    if (code.includes('mail') || code.includes('eposta')) return '📧 Kurumsal E-Posta Ziyaretçisi';
-    if (code.includes('smmm')) return '👨‍💼 Mali Müşavir / SMMM Linki Ziyaretçisi';
-    if (code.includes('fb_grup')) return '📘 Facebook Grubu Ziyaretçisi';
-    if (code.includes('face') || code.includes('fb')) return '📘 Facebook Ziyaretçisi';
-    if (code.includes('wa_grup') || code.includes('grup') || code.includes('nakliye')) return '🚚 Nakliye WhatsApp Grubu Ziyaretçisi';
-    if (code.includes('wa_ozel') || code.includes('ozel')) return '👑 WhatsApp Özel Müşteri Ziyaretçisi';
-    if (code.includes('wa_musteri') || code.includes('musteri')) return '💬 WhatsApp Müşteri Linki Ziyaretçisi';
-    if (code.includes('insta') || code.includes('reels')) return '📸 Instagram Ziyaretçisi';
-    if (code.includes('linkedin')) return '💼 LinkedIn Ziyaretçisi';
-    if (code.includes('wa_durum') || code.includes('durum')) return '🟢 WhatsApp Durum Ziyaretçisi';
-    if (code.includes('wa_tanitim')) return '💬 WhatsApp Tanıtım Ziyaretçisi';
-    if (code.includes('sosyal')) return '📱 Sosyal Medya Ziyaretçisi';
+    if (code.includes('mail') || code.includes('eposta')) return 'Kurumsal E-Posta Ziyaretçisi';
+    if (code.includes('smmm')) return 'Mali Müşavir / SMMM Linki Ziyaretçisi';
+    if (code.includes('fb_grup')) return 'Facebook Grubu Ziyaretçisi';
+    if (code.includes('face') || code.includes('fb')) return 'Facebook Ziyaretçisi';
+    if (code.includes('wa_grup') || code.includes('grup') || code.includes('nakliye')) return 'Nakliye WhatsApp Grubu Ziyaretçisi';
+    if (code.includes('wa_ozel') || code.includes('ozel')) return 'WhatsApp Özel Müşteri Ziyaretçisi';
+    if (code.includes('wa_musteri') || code.includes('musteri')) return 'WhatsApp Müşteri Linki Ziyaretçisi';
+    if (code.includes('insta') || code.includes('reels')) return 'Instagram Ziyaretçisi';
+    if (code.includes('linkedin')) return 'LinkedIn Ziyaretçisi';
+    if (code.includes('wa_durum') || code.includes('durum')) return 'WhatsApp Durum Ziyaretçisi';
+    if (code.includes('wa_tanitim')) return 'WhatsApp Tanıtım Ziyaretçisi';
+    if (code.includes('sosyal')) return 'Sosyal Medya Ziyaretçisi';
     if (activePartner) {
-      return `${activePartner.icon || '👑'} ${activePartner.shortName} Ziyaretçisi`;
+      return `${activePartner.icon || ''} ${activePartner.shortName} Ziyaretçisi`;
     }
     return '';
   }, [refCode, activePartner, lockedBank]);
@@ -1618,7 +1618,7 @@ export default function PublicVehicleFinder() {
   };
 
   // 📲 WhatsApp Durum / Grup ziyaretçisi 1 dokunuşla numarasını seçtiğinde anında bot bildirimi gönder ve cihaz hafızasına kaydet
-  const handleQuickPhoneIdentify = (rawPhone, rawName, triggerReason = '📲 Ziyaretçi Numarasını Tanımladı (Özel İndirim & Tablo Kilidi)') => {
+  const handleQuickPhoneIdentify = (rawPhone, rawName, triggerReason = 'Ziyaretçi Numarasını Tanımladı (Özel İndirim & Tablo Kilidi)') => {
     const digits = String(rawPhone || '').replace(/\D/g, '');
     if (digits.length < 10) {
       toast.error('Lütfen geçerli bir cep telefonu numarası girin (Örn: 05XX XXX XX XX)');
@@ -4022,7 +4022,7 @@ IVECO ERC Samsun Otomotiv
                         whiteSpace: 'nowrap'
                       }}
                     >
-                      {submitting ? 'İletiliyor...' : '📞 Beni Arayın'}
+                      {submitting ? 'İletiliyor...' : 'Beni Arayın'}
                     </button>
                   </div>
                 </form>
@@ -4521,7 +4521,7 @@ IVECO ERC Samsun Otomotiv
                       gap: '6px'
                     }}
                   >
-                    <FiSmartphone size={13} /> {showQrCode ? 'Karekodu Gizle' : '📱 Showroom / Yüzyüze Karekod (QR Kod) Aç'}
+                    <FiSmartphone size={13} /> {showQrCode ? 'Karekodu Gizle' : 'Showroom / Yüzyüze Karekod (QR Kod) Aç'}
                   </button>
 
                   {/* QR Kod Kutusu (Showroom için) */}

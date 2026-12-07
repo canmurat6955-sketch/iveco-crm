@@ -440,7 +440,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         [slotId]: { name: file.name, dataUrl }
       };
       const slotMeta = REQUIRED_TRADEIN_PHOTOS.find(s => s.id === slotId);
-      toast.success(`${slotMeta?.label || 'Resim'} eklendi ✓`);
+      toast.success(`${slotMeta?.label || 'Resim'} eklendi `);
 
       // Resimler yüklendikçe Canlı Müşteri Radarı'na (IntentRadar) kaydet ki satış temsilcisi anında görebilsin
       const photoPayload = {};
@@ -689,7 +689,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     const friendlyInfo = getFriendlyVehicleDisplay(vehicle);
     if (onTrackFootprint) {
       onTrackFootprint(
-        partnerProtocol ? `${partnerProtocol.shortName} Üye Son Fiyat İsteği` : '🔥 Son Oluru / Dip Fiyatı Sor Tıklandı',
+        partnerProtocol ? `${partnerProtocol.shortName} Üye Son Fiyat İsteği` : 'Son Oluru / Dip Fiyatı Sor Tıklandı',
         `${friendlyInfo.title} (${vehicle.model})`,
         partnerPricing
           ? `${(partnerPricing.finalCash || partnerPricing.finalEur || 0).toLocaleString('tr-TR')} ${vehicle.currency || 'TL'} (${partnerProtocol.shortName} İndirimli)`
@@ -698,9 +698,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     }
     if (onDirectWhatsApp) {
       const protocolPrefix = partnerProtocol
-        ? ` [🏛️ *${partnerProtocol.fullName}* — ${partnerProtocol.discountLabel}]`
+        ? ` [*${partnerProtocol.fullName}* — ${partnerProtocol.discountLabel}]`
         : lockedBank
-          ? ` [🏦 *${lockedBank.name}* Özel Finansman]`
+          ? ` [*${lockedBank.name}* Özel Finansman]`
           : '';
       if (vehicle.isCustomPrice) {
         const msg = `Merhaba ${salesRep?.name || 'Satış Sorumlusu Can Murat'}, 2026 Fiyat Listesindeki *${friendlyInfo.title}* (${vehicle.model})${protocolPrefix} için şantiye/proje ihtiyacımıza özel yapabileceğiniz son dip fiyat ve teslimat bilgisi nedir?`;
@@ -725,27 +725,27 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     const cat = (vehicle.category || '').toLowerCase();
     const seg = (vehicle.segment || '').toLowerCase();
     if (cat.includes('panelvan')) {
-      return '🪪 B Ehliyet • 🚫 Takograf Muafiyetli • 📦 Hazır Sac Kargo Gövde';
+      return 'B Ehliyet • Takograf Muafiyetli • Hazır Sac Kargo Gövde';
     }
     if (seg === 'daily 35' && (cat.includes('çift teker') || vehicle.model.toLowerCase().includes('35 c'))) {
-      return '🪪 B Ehliyet • 🛞 Çift Teker C-Şasi • 🏗️ Frigo / Tente / Sac / Kurtarıcı';
+      return 'B Ehliyet • Çift Teker C-Şasi • Frigo / Tente / Sac / Kurtarıcı';
     }
     if (seg === 'daily 35') {
-      return '🪪 B Ehliyet • 🚫 Takograf Muafiyetli • 🏗️ Kutu / Tente / Frigo Kasa';
+      return 'B Ehliyet • Takograf Muafiyetli • Kutu / Tente / Frigo Kasa';
     }
     if (seg.includes('70') || seg.includes('72')) {
-      return '⚖️ 4.8 Ton Net Yük • 📦 10–12 Euro Palet • 🏗️ Frigo / Kayar Kasa / Sac';
+      return '4.8 Ton Net Yük • 10–12 Euro Palet • Frigo / Kayar Kasa / Sac';
     }
     if (seg === 'eurocargo') {
-      return '⚖️ 6.5–16 Ton Net Yük • 📦 14–20 Palet • 🏗️ Frigo / Tente / Damper';
+      return '6.5–16 Ton Net Yük • 14–20 Palet • Frigo / Tente / Damper';
     }
     if (seg === 's-way') {
-      return '🛣️ 40 Ton Katar • 💶 İhracatçı Euro & TL Kredi • ⛽ Yakıt Tasarruflu';
+      return '40 Ton Katar • İhracatçı Euro & TL Kredi • Yakıt Tasarruflu';
     }
     if (seg === 't-way') {
-      return '🚜 10mm Ağır Şasi • ⚖️ 26T (6x4) & 32T (8x4) Kantar • 🏗️ Damper & Mikser';
+      return '10mm Ağır Şasi • 26T (6x4) & 32T (8x4) Kantar • Damper & Mikser';
     }
-    return `🚛 Resmi Kantar Uyumlu • 🏦 ${lockedBank ? `${lockedBank.name} Özel` : 'Anlaşmalı Banka & Katılım'} Finansmanı`;
+    return `Resmi Kantar Uyumlu • ${lockedBank ? `${lockedBank.name} Özel` : 'Anlaşmalı Banka & Katılım'} Finansmanı`;
   };
 
   const handleShareWithPartner = (
@@ -788,7 +788,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
     let priceBlock = '';
     if (vehicle.isCustomPrice) {
-      priceBlock = `💰 *Fiyat:* Özel Şantiye / Proje Teklifi`;
+      priceBlock = `*Fiyat:* Özel Şantiye / Proje Teklifi`;
     } else if (vehicle.currency === 'EUR') {
       const eurBase = vehicle.eurPrice || vehicle.cashPrice || 0;
       priceBlock =
@@ -799,7 +799,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         `💵 *Nakit / Peşin Alım Fiyatı (KDV Dahil):* *${cashPriceVal.toLocaleString('tr-TR')} TL*\n` +
         (fullLoanPrice !== cashPriceVal
           ? `💳 *Kredili / Kampanyalı Liste Fiyatı:* ${fullLoanPrice.toLocaleString('tr-TR')} TL (Nakit İndirimi: ${(fullLoanPrice - cashPriceVal).toLocaleString('tr-TR')} TL)`
-          : `💳 *Kredili / Kampanyalı Fiyat:* ${fullLoanPrice.toLocaleString('tr-TR')} TL`);
+          : `*Kredili / Kampanyalı Fiyat:* ${fullLoanPrice.toLocaleString('tr-TR')} TL`);
     }
 
     let loanBlock = '';
@@ -1115,7 +1115,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       border: inlineGraceMonths === 6 ? '1.5px solid #f59e0b' : '1px solid rgba(255,255,255,0.18)'
                     }}
                   >
-                    {inlineGraceMonths === 6 ? '⏳ 6 Ay Ertelemeli (İlk 6 Ay 0 TL) ✓' : '⏳ 6 Ay Erteleme Ekle'}
+                    {inlineGraceMonths === 6 ? '6 Ay Ertelemeli (İlk 6 Ay 0 TL) ' : '6 Ay Erteleme Ekle'}
                   </button>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
@@ -1162,7 +1162,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   color: uploadedPhotoCount === 4 ? '#34d399' : '#fde68a',
                   border: uploadedPhotoCount === 4 ? '1px solid #10b981' : '1px solid rgba(245, 158, 11, 0.45)'
                 }}>
-                  {uploadedPhotoCount === 4 ? '✓ 4 / 4 Resim Eklendi' : `${uploadedPhotoCount} / 4 Resim Eklendi (4 Resim Zorunlu)`}
+                  {uploadedPhotoCount === 4 ? '4 / 4 Resim Eklendi' : `${uploadedPhotoCount} / 4 Resim Eklendi (4 Resim Zorunlu)`}
                 </span>
               </div>
 
@@ -1522,7 +1522,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 cursor: 'pointer'
               }}
             >
-              {selectedCategory === 'all' ? '✓ Tümü Açık' : 'Tümünü Listele'}
+              {selectedCategory === 'all' ? 'Tümü Açık' : 'Tümünü Listele'}
             </button>
           </div>
 
@@ -1761,7 +1761,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   cursor: 'pointer'
                 }}
               >
-                {showAllKamyonetList ? '🎯 Adım Adım Seçime Dön' : '📋 Tümünü Listele (10 Model)'}
+                {showAllKamyonetList ? '🎯 Adım Adım Seçime Dön' : 'Tümünü Listele (10 Model)'}
               </button>
             </div>
           </div>
@@ -1854,7 +1854,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             background: active ? '#22c55e' : 'rgba(56, 189, 248, 0.18)',
                             color: active ? '#052e16' : '#7dd3fc'
                           }}>
-                            {active ? '✓ Seçildi' : opt.badge}
+                            {active ? 'Seçildi' : opt.badge}
                           </span>
                         </div>
                         <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 600 }}>
@@ -1915,7 +1915,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               if (onTrackFootprint) {
                                 onTrackFootprint('Kamyonet Şasi Seçimi Yapıldı', '35C Çift Teker Uzun Şasi (4100mm)', sOpt.kasa);
                               }
-                              toast.success('4.5–4.8m Uzun Şasi 35C Çift Teker modelimizde üretilmektedir; 35C Uzun Şasi seçildi ✓');
+                              toast.success('4.5–4.8m Uzun Şasi 35C Çift Teker modelimizde üretilmektedir; 35C Uzun Şasi seçildi ');
                               return;
                             }
                             setKamyonetChassisLen(sOpt.len);
@@ -2025,7 +2025,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               setKamyonetWheelType('cift_teker');
                               setKamyonetChassisLen('3750');
                               setKamyonetGearType('otomatik');
-                              toast.success('Orta Şasi Otomatik vites 35C Çift Teker modelimizde mevcuttur; otomatik seçildi ✓');
+                              toast.success('Orta Şasi Otomatik vites 35C Çift Teker modelimizde mevcuttur; otomatik seçildi ');
                             } else {
                               setKamyonetGearType(gOpt.id);
                             }
@@ -2139,7 +2139,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   cursor: 'pointer'
                 }}
               >
-                {showAllDaily70List ? '🎯 Adım Adım Seçime Dön' : '📋 Tümünü Listele (8 Model)'}
+                {showAllDaily70List ? '🎯 Adım Adım Seçime Dön' : 'Tümünü Listele (8 Model)'}
               </button>
             </div>
           </div>
@@ -2226,7 +2226,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             background: active ? '#fde047' : 'rgba(56, 189, 248, 0.18)',
                             color: active ? '#0f172a' : '#7dd3fc'
                           }}>
-                            {active ? '✓ Seçildi' : sOpt.badge}
+                            {active ? 'Seçildi' : sOpt.badge}
                           </span>
                         </div>
                         <div style={{ fontSize: '12px', color: '#86efac', fontWeight: 800 }}>
@@ -2856,8 +2856,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '12px', fontWeight: 900, color: inlineCalcCurrency === 'EUR' ? '#93c5fd' : '#38bdf8' }}>
                       {inlineCalcCurrency === 'EUR'
-                        ? '🇪🇺 İhracatçı Euro (€) Kredi & Takas Hesaplayıcı'
-                        : `💳 ${lockedBank ? `${lockedBank.shortName} Kredi` : 'Taksit & Takas'} Hesaplayıcı`}
+                        ? 'İhracatçı Euro (€) Kredi & Takas Hesaplayıcı'
+                        : `${lockedBank ? `${lockedBank.shortName} Kredi` : 'Taksit & Takas'} Hesaplayıcı`}
                     </span>
                     <button
                       type="button"

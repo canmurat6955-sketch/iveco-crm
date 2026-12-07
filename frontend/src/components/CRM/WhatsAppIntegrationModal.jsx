@@ -407,7 +407,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   cursor: 'pointer'
                 }}
               >
-                {savingKey ? 'Kaydediliyor...' : '💾 Kaydet'}
+                {savingKey ? 'Kaydediliyor...' : 'Kaydet'}
               </button>
             </div>
           </div>
@@ -523,7 +523,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   gap: '6px'
                 }}
               >
-                <FiSend size={13} /> {testingSend ? 'İletiliyor...' : '📲 Cep Bildirimi Test Gönder'}
+                <FiSend size={13} /> {testingSend ? 'İletiliyor...' : 'Cep Bildirimi Test Gönder'}
               </button>
             </div>
           </div>

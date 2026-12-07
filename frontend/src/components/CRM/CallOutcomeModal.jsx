@@ -231,7 +231,7 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
                 title="Mikrofonla konuşarak notu otomatik yazdırın"
               >
                 {isListening ? <FiMicOff size={13} /> : <FiMic size={13} />}
-                {isListening ? '🔴 Dinleniyor... (Durdur)' : '🎙️ Sesle Yazdır'}
+                {isListening ? 'Dinleniyor... (Durdur)' : 'Sesle Yazdır'}
               </button>
             </div>
             <textarea

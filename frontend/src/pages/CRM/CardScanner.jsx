@@ -496,7 +496,7 @@ export default function CardScanner() {
             }}
           >
             <FiCamera size={18} /> 
-            <span>{preview ? 'Yeniden Çek' : '📸 Fotoğraf Çek (Kamera)'}</span>
+            <span>{preview ? 'Yeniden Çek' : 'Fotoğraf Çek (Kamera)'}</span>
           </button>
 
           {/* Dosya / Galeri Yükle Butonu */}
@@ -885,7 +885,7 @@ export default function CardScanner() {
                 }}
               >
                 <FiSend size={16} />
-                <span>{routingInProgress && actionType === 'whatsapp' ? 'Açılıyor...' : "WhatsApp'a Yönlendir & Pipeline'a At 🚀"}</span>
+                <span>{routingInProgress && actionType === 'whatsapp' ? 'Açılıyor...' : "WhatsApp'a Yönlendir & Pipeline'a At "}</span>
               </button>
 
               {/* 2. Satış Pipeline'ında Gör */}

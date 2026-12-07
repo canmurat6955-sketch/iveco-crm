@@ -255,7 +255,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', marginTop: 3 }}>
-                Merkez: <strong style={{ color: '#38bdf8' }}>{selectedCity === 'GPS' ? '📍 Canlı Konumunuz' : `${selectedCity} Bayi`}</strong> · Yarıçap: <strong style={{ color: '#f8fafc' }}>{radius} km</strong>
+                Merkez: <strong style={{ color: '#38bdf8' }}>{selectedCity === 'GPS' ? 'Canlı Konumunuz' : `${selectedCity} Bayi`}</strong> · Yarıçap: <strong style={{ color: '#f8fafc' }}>{radius} km</strong>
               </p>
             </div>
           </div>
@@ -343,7 +343,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
             }}
           >
             <FiNavigation size={12} className={locating ? 'animate-spin' : ''} />
-            {locating ? 'GPS Aranıyor...' : '📍 Canlı GPS Konumum'}
+            {locating ? 'GPS Aranıyor...' : 'Canlı GPS Konumum'}
           </button>
 
           {/* Şehir Merkezleri */}

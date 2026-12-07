@@ -401,7 +401,7 @@ export default function CustomerDetail() {
   const handleToggleReminder = async (reminder) => {
     try {
       const updated = await crmApi.updateReminder(reminder.id, { is_completed: !reminder.is_completed });
-      toast.success(!reminder.is_completed ? 'Hatırlatıcı tamamlandı olarak işaretlendi ✅' : 'Hatırlatıcı aktif hale getirildi');
+      toast.success(!reminder.is_completed ? 'Hatırlatıcı tamamlandı olarak işaretlendi ' : 'Hatırlatıcı aktif hale getirildi');
       setReminders(prev => prev.map(r => r.id === reminder.id ? updated.data : r));
     } catch { toast.error('Güncelleme hatası'); }
   };
@@ -1007,7 +1007,7 @@ export default function CustomerDetail() {
                 onClick={() => { setEditingInterest(null); setShowVehicleModal(true); }}
                 style={{ fontSize: '0.75rem', padding: '4px 10px', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
               >
-                <FiPlus size={13} /> {vehicleInterests.length > 0 ? '+ Farklı Araç Ekle' : '🎯 İlgilendiği Aracı Seç'}
+                <FiPlus size={13} /> {vehicleInterests.length > 0 ? '+ Farklı Araç Ekle' : 'İlgilendiği Aracı Seç'}
               </button>
             </div>
 

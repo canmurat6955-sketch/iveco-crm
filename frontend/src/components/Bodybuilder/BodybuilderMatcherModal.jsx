@@ -8,7 +8,7 @@ const BODY_BUILDERS_DIRECTORY = [
     specialty: 'Kapalı Kasa, Açık Sac Kasa, Kayar Perde',
     phone: '0362 266 00 11',
     contact: 'Mustafa Usta',
-    rating: '⭐⭐⭐⭐⭐ Yetkili Referanslı',
+    rating: 'Yetkili Referanslı',
   },
   {
     city: 'Samsun',
@@ -17,7 +17,7 @@ const BODY_BUILDERS_DIRECTORY = [
     specialty: 'Hafriyat Damperi, Hardox Taban Damper',
     phone: '0362 238 44 22',
     contact: 'Ali Bey',
-    rating: '⭐⭐⭐⭐⭐ IVECO T-Way / Daily Uyumlu',
+    rating: 'IVECO T-Way / Daily Uyumlu',
   },
   {
     city: 'Trabzon',
@@ -26,7 +26,7 @@ const BODY_BUILDERS_DIRECTORY = [
     specialty: 'Frigorifik Kasa (-20°C / +4°C Soğutuculu)',
     phone: '0462 325 77 88',
     contact: 'Hasan Usta',
-    rating: '⭐⭐⭐⭐⭐ ATP / Gıda Sertifikalı',
+    rating: 'ATP / Gıda Sertifikalı',
   },
   {
     city: 'Çorum',
@@ -35,7 +35,7 @@ const BODY_BUILDERS_DIRECTORY = [
     specialty: 'Ağır Hizmet Damper, Çift Kabin Kasa',
     phone: '0364 254 90 00',
     contact: 'Ahmet Usta',
-    rating: '⭐⭐⭐⭐⭐ Ağır Vasıta Şantiye',
+    rating: 'Ağır Vasıta Şantiye',
   },
   {
     city: 'Ordu',
@@ -44,7 +44,7 @@ const BODY_BUILDERS_DIRECTORY = [
     specialty: 'Mobilya Kasası, Kuru Yük, Açık Ahşap Kasa',
     phone: '0452 323 15 50',
     contact: 'Recep Usta',
-    rating: '⭐⭐⭐⭐ KOBİ Dağıtım',
+    rating: 'KOBİ Dağıtım',
   },
 ];
 
@@ -340,7 +340,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                   padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: '700', cursor: 'pointer'
                 }}
               >
-                {copied ? '✅ Kopyalandı!' : '📋 WhatsApp Metnini Kopyala'}
+                {copied ? 'Kopyalandı!' : 'WhatsApp Metnini Kopyala'}
               </button>
             </div>
             <pre style={{
