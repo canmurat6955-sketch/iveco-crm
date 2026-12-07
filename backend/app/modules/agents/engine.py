@@ -156,7 +156,7 @@ def _has_tr_word(haystack: str, words: List[str]) -> bool:
 
 def generate_ai_whatsapp_message(prompt: str, fallback: str) -> str:
     """
-    GEMINI_API_KEY tanımlıysa Gemini 2.5 Flash ile firmaya özel, şablon kokmayan
+    GEMINI_API_KEY tanımlıysa Gemini (settings.GEMINI_MODEL_ID) ile firmaya özel, şablon kokmayan
     doğal Türkçe WhatsApp mesajı üretir; anahtar yoksa veya hata olursa fallback döner.
     """
     api_key = (getattr(settings, "GEMINI_API_KEY", "") or "").strip()
@@ -164,7 +164,8 @@ def generate_ai_whatsapp_message(prompt: str, fallback: str) -> str:
         return fallback
     try:
         import httpx
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+        model_id = (getattr(settings, "GEMINI_MODEL_ID", "") or "gemini-3.5-flash-lite").strip()
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
         resp = httpx.post(
             url,
             json={

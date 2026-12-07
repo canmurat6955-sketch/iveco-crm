@@ -280,7 +280,7 @@ export default function AgentHub() {
           </h1>
           <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <span>
-              Model: <strong style={{ color: '#38bdf8' }}>{auto.model_id || 'gemini-2.5-flash'}</strong>
+              Model: <strong style={{ color: '#38bdf8' }}>{auto.model_id || 'gemini-3.5-flash-lite'}</strong>
             </span>
             <span>
               Gemini API:{' '}

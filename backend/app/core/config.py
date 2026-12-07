@@ -45,7 +45,7 @@ class Settings(BaseSettings):
 
     # Gemini AI (Gemini Neon / Function Calling & Agent Orchestration)
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL_ID: str = "gemini-2.5-flash"
+    GEMINI_MODEL_ID: str = "gemini-3.5-flash-lite"
     AGENT_DAILY_COST_LIMIT_USD: float = 2.0
 
 

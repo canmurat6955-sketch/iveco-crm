@@ -493,7 +493,7 @@ def run_agent_with_gemini(
         }
 
     api_key = (settings.GEMINI_API_KEY or "").strip()
-    model_id = (settings.GEMINI_MODEL_ID or "gemini-2.5-flash").strip()
+    model_id = (settings.GEMINI_MODEL_ID or "gemini-3.5-flash-lite").strip()
     inp = input_data or {}
 
     if not api_key:
