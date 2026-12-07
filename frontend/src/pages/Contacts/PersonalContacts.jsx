@@ -73,7 +73,7 @@ export default function PersonalContacts() {
     <div className="animate-in">
       <div className="flex items-center justify-between mb-4" style={{ flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800 }}>📇 Kişilerim</h2>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 800 }}>Kişilerim</h2>
           <p className="text-muted" style={{ fontSize: '0.82rem' }}>
             Telefon rehberinden gelen kişiler. Firma listesini ve Pipeline'ı etkilemez. Gerektiğinde tek tıkla firmaya dönüştürebilirsiniz.
           </p>

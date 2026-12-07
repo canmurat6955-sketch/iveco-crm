@@ -67,7 +67,7 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
           .trim();
         if (transcript) {
           setNotes(prev => (prev ? `${prev.trim()} ${transcript}` : transcript));
-          toast.success('🎙️ Sesli not eklendi');
+          toast.success('Sesli not eklendi');
         }
       };
 

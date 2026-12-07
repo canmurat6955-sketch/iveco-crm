@@ -40,7 +40,7 @@ export default function SystemStatusBanner() {
     <div>
       {waking && (
         <div style={{ ...base, background: 'rgba(59,130,246,0.18)', color: '#93c5fd', borderBottom: '1px solid rgba(59,130,246,0.35)' }}>
-          <span>⏳ Sunucu uyanıyor, işleminiz birkaç saniye içinde tamamlanacak… (ilk açılış 30-60 sn sürebilir)</span>
+          <span>Sunucu uyanıyor, işleminiz birkaç saniye içinde tamamlanacak… (ilk açılış 30-60 sn sürebilir)</span>
         </div>
       )}
       {notPersistent && !dismissed && (

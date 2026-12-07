@@ -912,7 +912,7 @@ export default function PublicVehicleFinder() {
           text: detail.text,
           title: detail.title || 'IVECO 2026 Hesap Özeti'
         });
-        toast.success('📋 Tüm hesap özeti hazırlandı ve panoya kopyalandı!');
+        toast.success('Tüm hesap özeti hazırlandı ve panoya kopyalandı!');
       }
     };
     window.addEventListener('iveco:open-partner-share', onOpenPartnerShare);
@@ -1649,7 +1649,7 @@ export default function PublicVehicleFinder() {
       cleanPhone,
       cleanName
     );
-    toast.success('✅ Numaranız tanımlandı! Size özel nakit ve kredi avantajları aktif edildi.');
+    toast.success('Numaranız tanımlandı! Size özel nakit ve kredi avantajları aktif edildi.');
     return true;
   };
 
@@ -1758,7 +1758,7 @@ export default function PublicVehicleFinder() {
         ...leadPayload,
         timestamp: new Date().toLocaleTimeString('tr-TR')
       });
-      toast.success('🛠️ VIP TEST: Simülasyon çalıştırıldı! CRM Pipeline kaydı aşağıda gösterilmektedir.', { duration: 5000 });
+      toast.success('VIP TEST: Simülasyon çalıştırıldı! CRM Pipeline kaydı aşağıda gösterilmektedir.', { duration: 5000 });
       return;
     }
 
@@ -1782,7 +1782,7 @@ export default function PublicVehicleFinder() {
       return;
     }
     recordCustomerFootprint('Üst Bar WhatsApp Tıklandı', matched?.modelTitle || 'Genel Katalog', 'WhatsApp Direkt Mesaj');
-    toast.success('💬 WhatsApp açılıyor... Mesajınız hazırlandı!', { duration: 3000 });
+    toast.success('WhatsApp açılıyor... Mesajınız hazırlandı!', { duration: 3000 });
     const clientGreeting = (customerCompany || customerName)
       ? `Merhaba Can Bey, ben ${customerCompany || customerName}. Paylaştığınız IVECO 2026 Model Fiyat ve Şasi Kataloğu üzerinden inceleme yaptım.\n\n`
       : `Merhaba Can Bey, paylaştığınız IVECO 2026 Model Fiyat ve Şasi Kataloğu üzerinden inceleme yaptım.\n\n`;
@@ -1846,7 +1846,7 @@ END:VCARD`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    toast.success('📇 Satış Sorumlusu Can Murat dijital kartviziti indirildi! Telefon rehberinize kaydedebilirsiniz.', { duration: 4000 });
+    toast.success('Satış Sorumlusu Can Murat dijital kartviziti indirildi! Telefon rehberinize kaydedebilirsiniz.', { duration: 4000 });
   };
 
   // Doğrudan E-Posta Gönderme
@@ -1880,7 +1880,7 @@ END:VCARD`;
 
     try {
       await navigator.clipboard.writeText(shareUrl);
-      toast.success('Konfigürasyon bağlantısı kopyalandı! 📋');
+      toast.success('Konfigürasyon bağlantısı kopyalandı!');
     } catch {
       toast.error('Bağlantı kopyalanamadı.');
     }
@@ -1936,7 +1936,7 @@ END:VCARD`;
     const link = getGeneratedVipLink(false);
     if (navigator.clipboard) {
       navigator.clipboard.writeText(link);
-      toast.success('📋 Müşteri VIP Linki Kopyalandı!');
+      toast.success('Müşteri VIP Linki Kopyalandı!');
     } else {
       prompt('Müşteri VIP Linki:', link);
     }
@@ -1948,7 +1948,7 @@ END:VCARD`;
     const text = `Sayın ${cleanCompany} Yetkilisi,\n\nIVECO ERC Samsun Otomotiv olarak filonuza ve taşıma operasyonunuza özel hazırladığımız dijital şasi, kasa boyutu ve 2026 güncel anlaşmalı banka kredi simülatörünü (%0 Faiz ve Yüksek Limitli Ticari Kredi Seçenekleri) incelemeniz için aşağıdaki bağlantıyı hazırladık:\n\n🔗 ${link}\n\nİnceledikten sonra dilediğiniz şasi konfigürasyonunu doğrudan bana iletebilirsiniz.\n\nSaygılarımla,\nSatış Sorumlusu Can Murat\nIVECO ERC Samsun Otomotiv\n📞 0544 622 59 31\n✉️ murat.onay@ercsamsunotomotiv.com`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
-      toast.success('📲 VIP WhatsApp Metni & Linki Kopyalandı!');
+      toast.success('VIP WhatsApp Metni & Linki Kopyalandı!');
     } else {
       prompt('WhatsApp Metni:', text);
     }
@@ -1979,7 +1979,7 @@ IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş.
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(postText);
-      toast.success('💼 LinkedIn Gönderi Metni & Linki Kopyalandı!');
+      toast.success('LinkedIn Gönderi Metni & Linki Kopyalandı!');
     } else {
       prompt('LinkedIn Gönderi Metni:', postText);
     }
@@ -2101,7 +2101,7 @@ IVECO ERC Samsun Otomotiv
       url = `https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`;
     }
     window.open(url, '_blank');
-    toast.success('WhatsApp sohbeti açıldı! 📲');
+    toast.success('WhatsApp sohbeti açıldı!');
   };
 
   // Müşteriye Hazır E-Posta Taslağı Aç (Outlook / Webmail)
@@ -2113,14 +2113,14 @@ IVECO ERC Samsun Otomotiv
       ? `mailto:${cleanMail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
       : `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     window.location.href = mailtoUrl;
-    toast.success('E-posta taslağı hazırlandı! ✉️');
+    toast.success('E-posta taslağı hazırlandı!');
   };
 
   const handleCopyMessage = () => {
     const text = getFormattedMessage();
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text);
-      toast.success('📋 Mesaj metni kopyalandı!');
+      toast.success('Mesaj metni kopyalandı!');
     } else {
       prompt('Mesaj Metni:', text);
     }
@@ -2129,7 +2129,7 @@ IVECO ERC Samsun Otomotiv
   const handleCopyOnlyLink = () => {
     if (navigator.clipboard) {
       navigator.clipboard.writeText(currentClientLink);
-      toast.success('🔗 Müşteri bağlantısı kopyalandı!');
+      toast.success('Müşteri bağlantısı kopyalandı!');
     } else {
       prompt('Müşteri Linki:', currentClientLink);
     }
@@ -2212,7 +2212,7 @@ IVECO ERC Samsun Otomotiv
                   cursor: 'pointer'
                 }}
               >
-                Kapat ✕
+                Kapat 
               </button>
             </div>
 
@@ -2223,19 +2223,19 @@ IVECO ERC Samsun Otomotiv
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '6px' }}>
                 {[
-                  { id: 'panelvan_12', label: '🚐 35S16 12 m³', desc: '3520 Şasi (3.5 Ton B Ehliyet)' },
-                  { id: 'panelvan_16', label: '🚐 35S16 16 m³', desc: '4100 Şasi (3.5 Ton B Ehliyet)' },
-                  { id: 'panelvan_18', label: '🚐 35C16 18 m³', desc: 'Çift Teker H3 (3.5 Ton B Ehliyet)' },
+                  { id: 'panelvan_12', label: '35S16 12 m³', desc: '3520 Şasi (3.5 Ton B Ehliyet)' },
+                  { id: 'panelvan_16', label: '35S16 16 m³', desc: '4100 Şasi (3.5 Ton B Ehliyet)' },
+                  { id: 'panelvan_18', label: '35C16 18 m³', desc: 'Çift Teker H3 (3.5 Ton B Ehliyet)' },
                   { id: '35s', label: 'Daily 35S Tek Teker', desc: '1.5t / 16 m³ (B Ehliyet)' },
                   { id: '35c', label: 'Daily 35C Çift Teker', desc: '3.5t / B Ehliyet Çift Teker' },
                   { id: '72c', label: 'Daily 72C Kamyon', desc: '4.8t / 7.970 kg Kantar' },
                   { id: '100e', label: 'Eurocargo 100E', desc: '6.5t / 10.875 kg Kantar' },
                   { id: '120e', label: 'Eurocargo 120E', desc: '8t / 12.950 kg Kantar' },
                   { id: '10teker', label: 'Eurocargo 10 Teker', desc: '16 Ton / 26.000 kg Kantar' },
-                  { id: 'tway_10_540', label: '🚜 T-Way 10T 540 BG', desc: '6x4 / 10 Teker / Cursor 13' },
-                  { id: 'tway_10_460', label: '🚜 T-Way 10T 460 BG', desc: '6x4 / 10 Teker Hafriyat' },
-                  { id: 'tway_12_540', label: '🚜 T-Way 12T 540 BG', desc: '8x4 / 12 Teker / 32-50t GVW' },
-                  { id: 'tway_12_460', label: '🚜 T-Way 12T 460 BG', desc: '8x4 / 12 Teker Hafriyat' },
+                  { id: 'tway_10_540', label: 'T-Way 10T 540 BG', desc: '6x4 / 10 Teker / Cursor 13' },
+                  { id: 'tway_10_460', label: 'T-Way 10T 460 BG', desc: '6x4 / 10 Teker Hafriyat' },
+                  { id: 'tway_12_540', label: 'T-Way 12T 540 BG', desc: '8x4 / 12 Teker / 32-50t GVW' },
+                  { id: 'tway_12_460', label: 'T-Way 12T 460 BG', desc: '8x4 / 12 Teker Hafriyat' },
                   { id: 'sway', label: 'IVECO S-Way', desc: '25t+ / 40 Ton Katar' }
                 ].map(item => (
                   <button
@@ -2378,7 +2378,7 @@ IVECO ERC Samsun Otomotiv
                   }}
                   title="LinkedIn'de paylaşılacak hazır profesyonel gönderi metnini kopyala"
                 >
-                  <FiShare2 size={12} /> 💼 LinkedIn Gönderisini Kopyala
+                  <FiShare2 size={12} />  LinkedIn Gönderisini Kopyala
                 </button>
                 <button
                   type="button"
@@ -2394,7 +2394,7 @@ IVECO ERC Samsun Otomotiv
                     cursor: 'pointer'
                   }}
                 >
-                  🚀 Yeni Sekmede Test Et
+                  Yeni Sekmede Test Et
                 </button>
               </div>
             </div>
@@ -2416,7 +2416,7 @@ IVECO ERC Samsun Otomotiv
             textAlign: 'left'
           }}>
             <div style={{ fontSize: '0.74rem', color: '#fbbf24', fontWeight: 700 }}>
-              🛠️ Can Murat Onay Test Modu Aktif (Satış Sorumlusu)
+              Can Murat Onay Test Modu Aktif (Satış Sorumlusu)
             </div>
             <button
               type="button"
@@ -2521,7 +2521,7 @@ IVECO ERC Samsun Otomotiv
                 color: '#f8fafc',
                 textAlign: 'left'
               }}>
-                ✨ Hoş Geldiniz, <strong style={{ color: '#38bdf8' }}>{customerCompany || customerName}</strong>
+                Hoş Geldiniz, <strong style={{ color: '#38bdf8' }}>{customerCompany || customerName}</strong>
               </div>
             )}
             <div style={{
@@ -2739,7 +2739,7 @@ IVECO ERC Samsun Otomotiv
                     }}
                     title="Müşteriye özel yakışıklı WhatsApp teklif linki ve QR kod hazırla"
                   >
-                    <FiShare2 size={13} /> 📤 Müşteriye Gönder
+                    <FiShare2 size={13} />  Müşteriye Gönder
                   </button>
 
                   <button
@@ -2902,7 +2902,7 @@ IVECO ERC Samsun Otomotiv
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px'
               }}>
-                🤝 RESMİ KURUMSAL PROTOKOL & ÜYE İNDİRİM EKRANI
+                RESMİ KURUMSAL PROTOKOL & ÜYE İNDİRİM EKRANI
               </div>
               <div style={{ fontSize: isMobileView ? '1.02rem' : '1.16rem', fontWeight: 900, color: '#ffffff', lineHeight: 1.25 }}>
                 {activePartner.fullName} Üyelerine Hoş Geldiniz!
@@ -2911,7 +2911,7 @@ IVECO ERC Samsun Otomotiv
                 {activePartner.extraPerk} — <strong>Aşağıdaki tüm 2026 model şasi fiyatlarında {activePartner.shortName} üye indiriminiz otomatik olarak düşülmüştür.</strong>
               </div>
               <div style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 800, marginTop: '5px' }}>
-                👤 Yetkili: Satış Sorumlusu Can Murat • 📞 0544 622 59 31 (IVECO ERC Samsun Otomotiv)
+                Yetkili: Satış Sorumlusu Can Murat • 0544 622 59 31 (IVECO ERC Samsun Otomotiv)
               </div>
             </div>
           </div>
@@ -3190,8 +3190,8 @@ IVECO ERC Samsun Otomotiv
             image: '/vehicles/daily-35s-sasi.jpg',
             defaultKey: 'chassis_35c',
             options: [
-              { key: 'chassis_35c', label: '🛞 Çift Teker (Ağır Yük • 35C16)', sub: '2.065.000 TL’den' },
-              { key: 'chassis_35s', label: '🛞 Tek Teker (Hafif Yük • 35S16)', sub: '1.905.000 TL’den' }
+              { key: 'chassis_35c', label: 'Çift Teker (Ağır Yük • 35C16)', sub: '2.065.000 TL’den' },
+              { key: 'chassis_35s', label: 'Tek Teker (Hafif Yük • 35S16)', sub: '1.905.000 TL’den' }
             ]
           },
           {
@@ -3203,9 +3203,9 @@ IVECO ERC Samsun Otomotiv
             image: '/vehicles/daily-panelvan.jpg',
             defaultKey: 'panelvan_16',
             options: [
-              { key: 'panelvan_12', label: '🚐 Orta Boy (12 m³ • Tek Teker)', sub: '1.925.000 TL Peşin' },
-              { key: 'panelvan_16', label: '🚐 Uzun Boy (16 m³ • Tek Teker)', sub: '2.050.000 TL Peşin' },
-              { key: 'panelvan_18', label: '🚐 En Büyük Boy (18 m³ • Çift Teker)', sub: '2.320.000 TL Peşin' }
+              { key: 'panelvan_12', label: 'Orta Boy (12 m³ • Tek Teker)', sub: '1.925.000 TL Peşin' },
+              { key: 'panelvan_16', label: 'Uzun Boy (16 m³ • Tek Teker)', sub: '2.050.000 TL Peşin' },
+              { key: 'panelvan_18', label: 'En Büyük Boy (18 m³ • Çift Teker)', sub: '2.320.000 TL Peşin' }
             ]
           },
           {
@@ -3217,7 +3217,7 @@ IVECO ERC Samsun Otomotiv
             image: '/vehicles/daily-35c-72c.jpg',
             defaultKey: 'truck_72c',
             options: [
-              { key: 'truck_72c', label: '🚛 Daily 70C / 72C Şasi Kamyon (4.8 Ton Yük)', sub: '2.390.000 TL Peşin' }
+              { key: 'truck_72c', label: 'Daily 70C / 72C Şasi Kamyon (4.8 Ton Yük)', sub: '2.390.000 TL Peşin' }
             ]
           },
           {
@@ -3229,11 +3229,11 @@ IVECO ERC Samsun Otomotiv
             image: '/vehicles/eurocargo-100-120.jpg',
             defaultKey: 'truck_150e',
             options: [
-              { key: 'truck_100e', label: '🚚 6.5 Ton Yük (Eurocargo 100E)', sub: '3.330.000 TL Peşin' },
-              { key: 'truck_120e', label: '🚚 8 Ton Yük (Eurocargo 120E)', sub: '3.820.000 TL Peşin' },
-              { key: 'truck_150e', label: '🚚 10.5 Ton Yük (Eurocargo 150E)', sub: '4.450.000 TL Peşin' },
-              { key: 'truck_160e', label: '🚚 11 Ton Yük (Eurocargo 160E)', sub: '5.100.000 TL Peşin' },
-              { key: 'truck_10teker', label: '🚚 16 Ton Yük (10 Teker Eurocargo)', sub: '5.350.000 TL Peşin' }
+              { key: 'truck_100e', label: '6.5 Ton Yük (Eurocargo 100E)', sub: '3.330.000 TL Peşin' },
+              { key: 'truck_120e', label: '8 Ton Yük (Eurocargo 120E)', sub: '3.820.000 TL Peşin' },
+              { key: 'truck_150e', label: '10.5 Ton Yük (Eurocargo 150E)', sub: '4.450.000 TL Peşin' },
+              { key: 'truck_160e', label: '11 Ton Yük (Eurocargo 160E)', sub: '5.100.000 TL Peşin' },
+              { key: 'truck_10teker', label: '16 Ton Yük (10 Teker Eurocargo)', sub: '5.350.000 TL Peşin' }
             ]
           },
           {
@@ -3245,7 +3245,7 @@ IVECO ERC Samsun Otomotiv
             image: '/vehicles/sway-cekici.jpg?v=2',
             defaultKey: 'tractor_sway',
             options: [
-              { key: 'tractor_sway', label: '🛣️ S-Way 500 / 530 / 580 Çekici', sub: '123.000 €’dan' }
+              { key: 'tractor_sway', label: 'S-Way 500 / 530 / 580 Çekici', sub: '123.000 €’dan' }
             ]
           },
           {
@@ -3257,10 +3257,10 @@ IVECO ERC Samsun Otomotiv
             image: '/vehicles/tway-damper.jpg',
             defaultKey: 'tway_12teker_460',
             options: [
-              { key: 'tway_12teker_460', label: '🔄 12 Teker Beton Mikseri 460 BG (8x4)', sub: '5.750.000 TL Nakit / 6.075.000 TL Liste' },
-              { key: 'tway_12teker_540', label: '🚜 12 Teker Ağır Hafriyat 540 BG (8x4)', sub: '5.850.000 TL Nakit / 6.175.000 TL Liste' },
-              { key: 'tway_10teker_540', label: '🚜 10 Teker Hafriyat 540 BG (6x4)', sub: '26 Ton Kantar (Özel Proje)' },
-              { key: 'tway_10teker_460', label: '🚜 10 Teker Hafriyat 460 BG (6x4)', sub: '26 Ton Kantar (Özel Proje)' }
+              { key: 'tway_12teker_460', label: '12 Teker Beton Mikseri 460 BG (8x4)', sub: '5.750.000 TL Nakit / 6.075.000 TL Liste' },
+              { key: 'tway_12teker_540', label: '12 Teker Ağır Hafriyat 540 BG (8x4)', sub: '5.850.000 TL Nakit / 6.175.000 TL Liste' },
+              { key: 'tway_10teker_540', label: '10 Teker Hafriyat 540 BG (6x4)', sub: '26 Ton Kantar (Özel Proje)' },
+              { key: 'tway_10teker_460', label: '10 Teker Hafriyat 460 BG (6x4)', sub: '26 Ton Kantar (Özel Proje)' }
             ]
           }
         ];
@@ -3289,7 +3289,7 @@ IVECO ERC Samsun Otomotiv
             }}>
               <div style={{ marginBottom: '10px', textAlign: 'left' }}>
                 <div style={{ fontSize: isMobileView ? '1rem' : '1.12rem', fontWeight: 900, color: '#ffffff' }}>
-                  👇 1. Hangi Tip Araç Bakıyorsunuz? (Üzerine Dokunun)
+                  1. Hangi Tip Araç Bakıyorsunuz? (Üzerine Dokunun)
                 </div>
                 <div style={{ fontSize: '0.76rem', color: '#bae6fd', marginTop: '2px' }}>
                   Karmaşık ayarlarla uğraşmayın; sadece baktığınız araç tipine dokunun, fiyatı ve kredi taksiti hemen aşağıda açılsın:
@@ -3378,7 +3378,7 @@ IVECO ERC Samsun Otomotiv
                           padding: '2px 8px',
                           borderRadius: '999px'
                         }}>
-                          ✓ SEÇİLİ
+                         ✓ SEÇİLİ
                         </span>
                       )}
                     </button>
@@ -3468,7 +3468,7 @@ IVECO ERC Samsun Otomotiv
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: 6 }}>
                   <span style={{ background: '#10b981', color: '#0f172a', fontWeight: 900, fontSize: '0.72rem', padding: '3px 9px', borderRadius: '12px' }}>
-                    ✓ SEÇTİĞİNİZ ARAÇ ÖZETİ & FİYATI
+                   ✓ SEÇTİĞİNİZ ARAÇ ÖZETİ & FİYATI
                   </span>
                   <span style={{ fontSize: '0.75rem', color: '#38bdf8', fontWeight: 800 }}>
                     {matched.badge}
@@ -3553,7 +3553,7 @@ IVECO ERC Samsun Otomotiv
                   }}>
                     <div>
                       <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#fcd34d', textTransform: 'uppercase' }}>
-                        🚜 T-WAY ŞANTİYE & HAFRİYAT ÖZEL FİYATLANDIRMA
+                        T-WAY ŞANTİYE & HAFRİYAT ÖZEL FİYATLANDIRMA
                       </div>
                       <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#fef08a', marginTop: '3px' }}>
                         Proje & Filo Fiyatı İçin Satış Sorumlusu Can Murat ile Görüşün
@@ -3637,7 +3637,7 @@ IVECO ERC Samsun Otomotiv
                     cursor: 'pointer'
                   }}
                 >
-                  <span>📐 Detaylı Kasa Ölçüleri, Kantar & Teknik Broşür (PDF)</span>
+                  <span>Detaylı Kasa Ölçüleri, Kantar & Teknik Broşür (PDF)</span>
                   <span>{showTechDetailsMobile ? 'Gizle ▴' : 'Göster ▾'}</span>
                 </button>
 
@@ -3647,9 +3647,9 @@ IVECO ERC Samsun Otomotiv
                       <strong>⚖️ {matched.kantarTitle}:</strong> {matched.kantarDesc}
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '0.73rem', color: '#cbd5e1', marginBottom: '10px' }}>
-                      <span>📦 Kasa Boyu: <strong style={{ color: '#38bdf8' }}>{matched.dims?.length}</strong></span>
-                      <span>📏 Kasa Eni: <strong style={{ color: '#38bdf8' }}>{matched.dims?.width}</strong></span>
-                      <span>🧱 Palet: <strong style={{ color: '#4ade80' }}>{matched.dims?.pallets}</strong></span>
+                      <span>Kasa Boyu: <strong style={{ color: '#38bdf8' }}>{matched.dims?.length}</strong></span>
+                      <span>Kasa Eni: <strong style={{ color: '#38bdf8' }}>{matched.dims?.width}</strong></span>
+                      <span>Palet: <strong style={{ color: '#4ade80' }}>{matched.dims?.pallets}</strong></span>
                     </div>
                     <a
                       href={matched.pdfUrl}
@@ -3685,7 +3685,7 @@ IVECO ERC Samsun Otomotiv
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '6px' }}>
                   <div style={{ fontSize: '0.92rem', fontWeight: 900, color: '#f8fafc' }}>
-                    💳 2. Bu Aracın Kredi & Taksit Seçenekleri
+                    2. Bu Aracın Kredi & Taksit Seçenekleri
                   </div>
                   {(!lockedBank || lockedBank.hasEurCampaigns) && (
                     <div style={{ display: 'flex', gap: '4px', background: 'rgba(2, 6, 23, 0.7)', padding: '3px', borderRadius: '8px' }}>
@@ -3703,7 +3703,7 @@ IVECO ERC Samsun Otomotiv
                           cursor: 'pointer'
                         }}
                       >
-                        🇹🇷 TL Kredi
+                        TL Kredi
                       </button>
                       <button
                         type="button"
@@ -3719,7 +3719,7 @@ IVECO ERC Samsun Otomotiv
                           cursor: 'pointer'
                         }}
                       >
-                        💶 Euro Kredisi
+                        Euro Kredisi
                       </button>
                     </div>
                   )}
@@ -3963,7 +3963,7 @@ IVECO ERC Samsun Otomotiv
                   marginBottom: '12px'
                 }}
               >
-                📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
+                Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
               </button>
 
               {!submitted ? (
@@ -4094,12 +4094,12 @@ IVECO ERC Samsun Otomotiv
                   fontWeight: 700
                 }}
               >
-                ✕ Kapat
+                Kapat
               </button>
             </div>
 
             <div style={{ background: 'rgba(0, 0, 0, 0.4)', borderRadius: '10px', padding: '12px', marginBottom: '12px', fontSize: '0.78rem', lineHeight: 1.6 }}>
-              <div style={{ color: '#38bdf8', fontWeight: 800, marginBottom: '6px' }}>📋 CRM Lead Verisi:</div>
+              <div style={{ color: '#38bdf8', fontWeight: 800, marginBottom: '6px' }}>CRM Lead Verisi:</div>
               <div><strong>Firma / İsim:</strong> {testSimulationResult.company_name}</div>
               <div><strong>Telefon:</strong> {testSimulationResult.phone} ({testSimulationResult.city})</div>
               <div><strong>Model & Şasi:</strong> {testSimulationResult.target_model}</div>
@@ -4410,7 +4410,7 @@ IVECO ERC Samsun Otomotiv
                       boxShadow: '0 4px 16px rgba(34, 197, 94, 0.4)'
                     }}
                   >
-                    <FiMessageSquare size={16} /> 📲 WhatsApp'tan Hemen Gönder
+                    <FiMessageSquare size={16} />  WhatsApp'tan Hemen Gönder
                   </button>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -4433,7 +4433,7 @@ IVECO ERC Samsun Otomotiv
                       }}
                       title="Müşteriye gitmek üzere Outlook veya varsayılan e-posta istemcisini açar"
                     >
-                      <FiMail size={13} /> ✉️ E-Posta Aç
+                      <FiMail size={13} />  E-Posta Aç
                     </button>
 
                     <button
@@ -4455,7 +4455,7 @@ IVECO ERC Samsun Otomotiv
                       }}
                       title="Can Murat Onay iletişim kartvizitini (.vcf) indirir"
                     >
-                      <FiDownload size={13} /> 📇 vCard İndir
+                      <FiDownload size={13} />  vCard İndir
                     </button>
                   </div>
 
@@ -4655,7 +4655,7 @@ IVECO ERC Samsun Otomotiv
                   </div>
 
                   <div style={{ textAlign: 'center', fontSize: '0.65rem', color: '#8696a0', marginTop: '4px' }}>
-                    ✨ Müşteriniz linke tıkladığında adıyla karşılanır ve seçtiğiniz araç hazır açılır.
+                    Müşteriniz linke tıkladığında adıyla karşılanır ve seçtiğiniz araç hazır açılır.
                   </div>
                 </div>
 
@@ -4687,7 +4687,7 @@ IVECO ERC Samsun Otomotiv
               fontWeight: 800
             }}
           >
-            <span>📸 Şasi Üzeri Yapılmış 24 Örnek Kasa Fotoğrafı</span>
+            <span>Şasi Üzeri Yapılmış 24 Örnek Kasa Fotoğrafı</span>
             <span style={{ color: '#38bdf8' }}>{showBodyworkGallery ? 'Gizle ▴' : 'Fotoğrafları Aç ▾'}</span>
           </button>
 
@@ -4709,7 +4709,7 @@ IVECO ERC Samsun Otomotiv
               fontWeight: 800
             }}
           >
-            <span>🛠️ 4 Resimle Takas & 24 Saat Fiyat Kilitleme</span>
+            <span>4 Resimle Takas & 24 Saat Fiyat Kilitleme</span>
             <span style={{ color: '#fbbf24' }}>{showSmartHub ? 'Gizle ▴' : 'Aç ▾'}</span>
           </button>
         </div>
@@ -4794,7 +4794,7 @@ IVECO ERC Samsun Otomotiv
             overflow: 'hidden',
             textOverflow: 'ellipsis'
           }}>
-            🔥 Peşin, takaslı veya referanslı alıma özel ekstra bayi iskontosu (son dip fiyat) tanımlıdır
+            Peşin, takaslı veya referanslı alıma özel ekstra bayi iskontosu (son dip fiyat) tanımlıdır
           </div>
 
           <div style={{
@@ -4894,7 +4894,7 @@ IVECO ERC Samsun Otomotiv
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
               <div>
                 <div style={{ fontSize: '0.72rem', fontWeight: 900, color: '#4ade80', textTransform: 'uppercase' }}>
-                  📤 ORTAĞA / MALİ MÜŞAVİRE WHATSAPP HESAP AKTARIMI
+                  ORTAĞA / MALİ MÜŞAVİRE WHATSAPP HESAP AKTARIMI
                 </div>
                 <h3 style={{ margin: '2px 0 0', fontSize: isMobileView ? '1rem' : '1.08rem', fontWeight: 900, color: '#ffffff' }}>
                   {partnerShareModal.title}
@@ -4930,7 +4930,7 @@ IVECO ERC Samsun Otomotiv
                 try {
                   window.localStorage.setItem('iveco_partner_share_phone_v1', partnerTargetPhone.trim());
                 } catch {}
-                toast.success('📲 WhatsApp açılıyor, tüm hesap mesaj kutusuna aktarıldı!');
+                toast.success('WhatsApp açılıyor, tüm hesap mesaj kutusuna aktarıldı!');
                 openWhatsAppChat(partnerTargetPhone.trim(), partnerShareModal.text);
               }}
               style={{
@@ -4983,11 +4983,11 @@ IVECO ERC Samsun Otomotiv
                     boxShadow: '0 4px 14px rgba(34, 197, 94, 0.4)'
                   }}
                 >
-                  📲 Numaraya WhatsApp'tan Gönder
+                  Numaraya WhatsApp'tan Gönder
                 </button>
               </div>
               <div style={{ fontSize: '0.68rem', color: '#a7f3d0' }}>
-                💡 Bilgisayarda (WhatsApp Masaüstü) ve telefonda numaraya doğrudan tüm hesap dökümüyle sohbet açar.
+                Bilgisayarda (WhatsApp Masaüstü) ve telefonda numaraya doğrudan tüm hesap dökümüyle sohbet açar.
               </div>
             </form>
 
@@ -5030,7 +5030,7 @@ IVECO ERC Samsun Otomotiv
                 onClick={() => {
                   try {
                     navigator.clipboard.writeText(partnerShareModal.text);
-                    toast.success('✅ Tüm hesap kopyalandı! WhatsApp sohbetine yapıştırabilirsiniz (Ctrl+V).');
+                    toast.success('Tüm hesap kopyalandı! WhatsApp sohbetine yapıştırabilirsiniz (Ctrl+V).');
                   } catch {
                     toast.error('Kopyalanamadı, aşağıdaki kutudan seçip kopyalayabilirsiniz.');
                   }
@@ -5050,14 +5050,14 @@ IVECO ERC Samsun Otomotiv
                   gap: '6px'
                 }}
               >
-                📋 Tüm Hesabı Kopyala (Yapıştır)
+                Tüm Hesabı Kopyala (Yapıştır)
               </button>
             </div>
 
             {/* 3. Tam Hesap Dökümü Önizlemesi */}
             <div>
               <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#94a3b8', marginBottom: '4px', display: 'flex', justifyContent: 'space-between' }}>
-                <span>📋 GÖNDERİLECEK TAM HESAP DÖKÜMÜ:</span>
+                <span>GÖNDERİLECEK TAM HESAP DÖKÜMÜ:</span>
                 <span style={{ color: '#4ade80' }}>✓ Otomatik Kopyalandı</span>
               </div>
               <textarea

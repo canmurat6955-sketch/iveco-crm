@@ -636,7 +636,7 @@ export default function ProformaQuick() {
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                   <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent-blue-light)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    🎯 2026 FİYATLANDIRMA SEÇENEĞİ
+                    2026 FİYATLANDIRMA SEÇENEĞİ
                   </span>
                   <span style={{ fontSize: '11px', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '10px', color: '#cbd5e1' }}>
                     {selIsCustom ? 'Projeye Özel Fiyat' : selectedCatalogVehicle.currency === 'EUR' ? `EUR: ${Number(selectedCatalogVehicle.eurPrice || 0).toLocaleString('tr-TR')} €` : (selectedCatalogVehicle.dealerCost ? `Bayi Maliyeti: ${selectedCatalogVehicle.dealerCost.toLocaleString('tr-TR')} TL` : `Peşin Fiyat: ${Number(selectedCatalogVehicle.cashPrice || 0).toLocaleString('tr-TR')} TL`)}
@@ -660,7 +660,7 @@ export default function ProformaQuick() {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <span style={{ fontSize: '12px', fontWeight: 700, color: paymentType === 'campaign' ? '#38bdf8' : 'var(--text-secondary)' }}>
-                          💳 Kampanyalı / Kredili
+                          Kampanyalı / Kredili
                         </span>
                         {paymentType === 'campaign' && <FiCheck color="#38bdf8" />}
                       </div>
@@ -686,7 +686,7 @@ export default function ProformaQuick() {
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <span style={{ fontSize: '12px', fontWeight: 700, color: paymentType === 'cash' ? '#34d399' : 'var(--text-secondary)' }}>
-                          💵 Peşin / Nakit Alım
+                          Peşin / Nakit Alım
                         </span>
                         {paymentType === 'cash' && <FiCheck color="#34d399" />}
                       </div>
@@ -742,7 +742,7 @@ export default function ProformaQuick() {
                         onChange={e => handleAutoTransmissionToggle(e.target.checked)}
                         style={{ width: '16px', height: '16px', accentColor: '#0284c7' }}
                       />
-                      <span style={{ fontWeight: 600 }}>⚙️ Eurocargo Otomatik Şanzıman Farkı Ekle (+220.000 TL Vergiler Dahil)</span>
+                      <span style={{ fontWeight: 600 }}>Eurocargo Otomatik Şanzıman Farkı Ekle (+220.000 TL Vergiler Dahil)</span>
                     </label>
                   </div>
                 )}
@@ -817,7 +817,7 @@ export default function ProformaQuick() {
                 </label>
                 {selectedCatalogVehicle && (
                   <span style={{ fontSize: '11px', color: '#10b981', fontWeight: 600 }}>
-                    ✓ 2026 Matrisinden Otomatik Aktarıldı
+                   ✓ 2026 Matrisinden Otomatik Aktarıldı
                   </span>
                 )}
               </div>

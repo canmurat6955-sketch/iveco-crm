@@ -329,13 +329,13 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               display: 'flex', flexDirection: 'column', gap: '14px'
             }}>
               <div style={{ fontSize: '14px', fontWeight: '700', color: '#0f172a', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
-                🧠 Ayrıştırılan Bilgiler (CRM Önizleme)
+                Ayrıştırılan Bilgiler (CRM Önizleme)
               </div>
 
               {/* Customer Selector */}
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                  🏢 Müşteri Firma:
+                  Müşteri Firma:
                 </label>
                 {parsedData?.candidate_customers && parsedData.candidate_customers.length > 0 && !selectedCustomerId && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
@@ -391,7 +391,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1.5fr', gap: '10px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                    🚛 İlgilenilen Araç:
+                    İlgilenilen Araç:
                   </label>
                   <input
                     type="text"
@@ -431,7 +431,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               <div style={{ background: '#fff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '10px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <label style={{ fontSize: '13px', fontWeight: '600', color: '#334155', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    🔄 Takas (Trade-In) Talebi Var mı?
+                    Takas (Trade-In) Talebi Var mı?
                   </label>
                   <input
                     type="checkbox"
@@ -464,7 +464,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.5fr', gap: '10px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                    📅 Takip Tarihi:
+                    Takip Tarihi:
                   </label>
                   <input
                     type="date"
@@ -475,7 +475,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                    📊 Pipeline Aşaması:
+                    Pipeline Aşaması:
                   </label>
                   <select
                     value={pipelineStage}
@@ -494,7 +494,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               {/* Cleaned Summary Note */}
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                  📝 CRM Aktivite & Ziyaret Notu:
+                  CRM Aktivite & Ziyaret Notu:
                 </label>
                 <textarea
                   rows={2}

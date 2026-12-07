@@ -271,7 +271,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: '800', color: '#92400e', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  🎯 EN UYGUN IVECO ŞASİ VE TEKNİK KONFİGÜRASYON
+                  EN UYGUN IVECO ŞASİ VE TEKNİK KONFİGÜRASYON
                 </span>
                 <h4 style={{ margin: '4px 0', fontSize: '20px', fontWeight: '800', color: '#78350f' }}>
                   {recommendation.model}
@@ -330,7 +330,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
           <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <span style={{ fontSize: '13px', fontWeight: '700', color: '#334155' }}>
-                💬 Müşteriye Gönderilecek Üst Yapı Danışmanlık Metni:
+                Müşteriye Gönderilecek Üst Yapı Danışmanlık Metni:
               </span>
               <button
                 type="button"

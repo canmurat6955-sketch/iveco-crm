@@ -19,37 +19,37 @@ import {
 import toast from 'react-hot-toast';
 
 const SECTOR_OPTIONS = [
-  { id: 'all', label: '🏢 Tüm 2026 Modeller (Genel Vitrin)' },
-  { id: 'insaat_malzeme', label: '🏗️ İnşaat, Nalbur & Müteahhitlik' },
-  { id: 'tarim_yem', label: '🌾 Tarım, Arıcılık & Yem' },
-  { id: 'kargo_dagitim', label: '🚛 Nakliye, Kargo & Dağıtım' },
-  { id: 'gida_frigo', label: '❄️ Gıda & Soğuk Zincir' },
-  { id: 'hafriyat_santiye', label: '🚜 Hafriyat & Şantiye' },
-  { id: 'oto_kurtarma', label: '🛞 Oto Kurtarma & Yol Yardım' },
-  { id: 'agir_nakliye', label: '🛣️ Uzun Yol & Uluslararası Tır' }
+  { id: 'all', label: 'Tüm 2026 Modeller (Genel Vitrin)' },
+  { id: 'insaat_malzeme', label: 'İnşaat, Nalbur & Müteahhitlik' },
+  { id: 'tarim_yem', label: 'Tarım, Arıcılık & Yem' },
+  { id: 'kargo_dagitim', label: 'Nakliye, Kargo & Dağıtım' },
+  { id: 'gida_frigo', label: 'Gıda & Soğuk Zincir' },
+  { id: 'hafriyat_santiye', label: 'Hafriyat & Şantiye' },
+  { id: 'oto_kurtarma', label: 'Oto Kurtarma & Yol Yardım' },
+  { id: 'agir_nakliye', label: 'Uzun Yol & Uluslararası Tır' }
 ];
 
 const VEHICLE_GROUP_OPTIONS = [
-  { id: 'daily35_chassis', label: '🛻 Daily 3.5T Şasi' },
-  { id: 'daily35_van', label: '🚐 Daily Panelvan' },
-  { id: 'daily70', label: '🚛 Daily 70C (7 Ton)' },
-  { id: 'eurocargo', label: '🚚 Eurocargo (10–18T)' },
-  { id: 'sway', label: '🛣️ S-Way Çekici' },
-  { id: 'tway', label: '🚜 T-Way (Mikser/Hafriyat)' }
+  { id: 'daily35_chassis', label: 'Daily 3.5T Şasi' },
+  { id: 'daily35_van', label: 'Daily Panelvan' },
+  { id: 'daily70', label: 'Daily 70C (7 Ton)' },
+  { id: 'eurocargo', label: 'Eurocargo (10–18T)' },
+  { id: 'sway', label: 'S-Way Çekici' },
+  { id: 'tway', label: 'T-Way (Mikser/Hafriyat)' }
 ];
 
 const VEHICLE_GROUP_PRESETS = [
-  { id: 'all', label: '🌟 Tümü Açık', groups: [] },
-  { id: 'beton_insaat', label: '🏗️ Beton Santrali & İnşaat (S-Way + T-Way + Daily)', groups: ['tway', 'sway', 'daily35_chassis'] },
-  { id: 'santiye', label: '🚜 Sadece Şantiye (T-Way + S-Way)', groups: ['tway', 'sway'] },
-  { id: 'lojistik', label: '🛣️ Lojistik Filo (S-Way + Eurocargo + 70C)', groups: ['sway', 'eurocargo', 'daily70'] },
-  { id: 'esnaf', label: '📦 Şehir İçi Dağıtım (Daily Şasi + Panelvan + 70C)', groups: ['daily35_chassis', 'daily35_van', 'daily70'] }
+  { id: 'all', label: 'Tümü Açık', groups: [] },
+  { id: 'beton_insaat', label: 'Beton Santrali & İnşaat (S-Way + T-Way + Daily)', groups: ['tway', 'sway', 'daily35_chassis'] },
+  { id: 'santiye', label: 'Sadece Şantiye (T-Way + S-Way)', groups: ['tway', 'sway'] },
+  { id: 'lojistik', label: 'Lojistik Filo (S-Way + Eurocargo + 70C)', groups: ['sway', 'eurocargo', 'daily70'] },
+  { id: 'esnaf', label: 'Şehir İçi Dağıtım (Daily Şasi + Panelvan + 70C)', groups: ['daily35_chassis', 'daily35_van', 'daily70'] }
 ];
 
 const SOCIAL_CHANNELS = [
   {
     id: 'wa_durum',
-    label: '🟢 WhatsApp Durum',
+    label: 'WhatsApp Durum',
     shortDesc: 'WhatsApp Durum (Status) hikayesi için takip linki',
     refCode: 'wa_durum',
     badgeText: '🟢 WhatsApp Durum Ziyaretçisi',
@@ -57,7 +57,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'wa_musteri',
-    label: '💬 WhatsApp Müşteri',
+    label: 'WhatsApp Müşteri',
     shortDesc: 'Fiyat soran müşteriye anında atılacak genel katalog & kredi linki',
     refCode: 'wa_musteri',
     badgeText: '💬 WhatsApp Müşteri Linki Ziyaretçisi',
@@ -65,7 +65,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'wa_ozel',
-    label: '👑 WhatsApp Özel Müşteriler (VIP)',
+    label: 'WhatsApp Özel Müşteriler (VIP)',
     shortDesc: 'Müşterinin ismine/firmasına ve isteğe bağlı özel indirime sahip VIP link',
     refCode: 'wa_ozel',
     badgeText: '👑 WhatsApp Özel Müşteri Ziyaretçisi',
@@ -73,7 +73,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'mail_kurumsal',
-    label: '📧 E-Posta / Kurumsal Mail',
+    label: 'E-Posta / Kurumsal Mail',
     shortDesc: 'Satın alma, filo ve muhasebe birimlerine hazır konu başlığı + kurumsal mail metni + takip linki',
     refCode: 'mail_kurumsal',
     badgeText: '📧 Kurumsal E-Posta Ziyaretçisi',
@@ -81,7 +81,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'banka_kanal',
-    label: '🏦 Bankacılara Özel (Tek Banka Linki)',
+    label: 'Bankacılara Özel (Tek Banka Linki)',
     shortDesc: 'Sadece seçilen bankanın (Garanti, DenizBank vb.) kredi oranlarını gösterir',
     refCode: 'banka_garanti',
     badgeText: '🏦 Banka Özel Link Ziyaretçisi',
@@ -89,7 +89,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'smmm_kanal',
-    label: '👨‍💼 Mali Müşavir / Muhasebeci',
+    label: 'Mali Müşavir / Muhasebeci',
     shortDesc: 'Mali müşavirlere ve mükelleflerine özel %20 KDV + Kampanya Tablosu linki',
     refCode: 'smmm_kanal',
     badgeText: '👨‍💼 Mali Müşavir / SMMM Linki Ziyaretçisi',
@@ -97,7 +97,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'wa_grup',
-    label: '🚚 Nakliye WA Grupları',
+    label: 'Nakliye WA Grupları',
     shortDesc: 'Kamyoncu, nakliyeci ve lojistik WhatsApp grupları için duyuru linki',
     refCode: 'wa_grup',
     badgeText: '🚚 Nakliye WhatsApp Grubu Ziyaretçisi',
@@ -105,7 +105,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'fb_grup',
-    label: '📘 Facebook Grupları',
+    label: 'Facebook Grupları',
     shortDesc: 'Facebook kamyoncu, nakliyeci, esnaf ve alım-satım grupları için paylaşım linki',
     refCode: 'fb_grup',
     badgeText: '📘 Facebook Grubu Ziyaretçisi',
@@ -113,7 +113,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'instagram',
-    label: '📸 Instagram',
+    label: 'Instagram',
     shortDesc: 'Biyografi (Bio), Hikaye (Link Etiketi) ve Reels paylaşım linki',
     refCode: 'instagram',
     badgeText: '📸 Instagram Ziyaretçisi',
@@ -121,7 +121,7 @@ const SOCIAL_CHANNELS = [
   },
   {
     id: 'linkedin',
-    label: '💼 LinkedIn',
+    label: 'LinkedIn',
     shortDesc: 'Kurumsal filo yöneticileri ve şirket sahipleri için paylaşım linki',
     refCode: 'linkedin',
     badgeText: '💼 LinkedIn Ziyaretçisi',
@@ -984,7 +984,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       names: [target.name].filter(Boolean),
       note: '[Dashboard Vergi Radarı] VIP link WhatsApp ile gönderildi.'
     }).catch(() => {});
-    toast.success(`💬 ${target.name} için özel mesaj WhatsApp'ta açıldı!`);
+    toast.success(`${target.name} için özel mesaj WhatsApp'ta açıldı!`);
   };
 
   const handleSendMailToTarget = (target) => {
@@ -1008,7 +1008,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     try {
       window.localStorage.setItem(TAX_OUTREACH_SENT_KEY, JSON.stringify(updated));
     } catch {}
-    toast.success(`📧 ${target.name} için hazır kurumsal E-Posta açılıyor...`);
+    toast.success(`${target.name} için hazır kurumsal E-Posta açılıyor...`);
   };
 
   const filteredTaxRadarTargets = useMemo(() => {
@@ -1136,12 +1136,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(generatedLink);
-    toast.success(`🔗 ${currentConfig.shortName} indirimli takip linki kopyalandı!`);
+    toast.success(`${currentConfig.shortName} indirimli takip linki kopyalandı!`);
   };
 
   const handleCopyAnnouncement = () => {
     navigator.clipboard.writeText(generatedAnnouncement);
-    toast.success(`📋 ${currentConfig.shortName} hazır WhatsApp grup duyuru metni ve linki kopyalandı!`);
+    toast.success(`${currentConfig.shortName} hazır WhatsApp grup duyuru metni ve linki kopyalandı!`);
   };
 
   const handleSaveAsPreset = () => {
@@ -1154,7 +1154,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     if (updated.length > 0) {
       setSelectedId(updated[0].id);
     }
-    toast.success(`💾 "${shortName}" hızlı dernek/birlik listene kaydedildi!`);
+    toast.success(`"${shortName}" hızlı dernek/birlik listene kaydedildi!`);
   };
 
   const handleDeleteCustom = (e, id) => {
@@ -1174,7 +1174,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       return;
     }
     openWhatsAppChat(clean, generatedAnnouncement);
-    toast.success(`💬 WhatsApp açılıyor...`);
+    toast.success(`WhatsApp açılıyor...`);
   };
 
   return (
@@ -1222,7 +1222,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <h3 style={{ margin: 0, fontSize: isMobile ? '0.95rem' : '1.06rem', fontWeight: 900, color: '#f8fafc' }}>
-                🚀 Canlı Link, Sosyal Medya, Mali Müşavir & Yıl Sonu KDV Tarama Üretici
+                Canlı Link, Sosyal Medya, Mali Müşavir & Yıl Sonu KDV Tarama Üretici
               </h3>
               <span style={{
                 background: 'rgba(16, 185, 129, 0.2)',
@@ -1294,7 +1294,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 gap: '6px'
               }}
             >
-              📲 1. WhatsApp • Mali Müşavir • FB Grupları • Sosyal
+              1. WhatsApp • Mali Müşavir • FB Grupları • Sosyal
             </button>
             <button
               type="button"
@@ -1316,7 +1316,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 gap: '6px'
               }}
             >
-              🏛️ 2. Dernek, Oda & SMMM İndirimli Linkler
+              2. Dernek, Oda & SMMM İndirimli Linkler
             </button>
             <button
               type="button"
@@ -1338,7 +1338,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 gap: '6px'
               }}
             >
-              🧾 3. Yıl Sonu KDV & Eski Müşteri Taraması (CRM+Radar)
+              3. Yıl Sonu KDV & Eski Müşteri Taraması (CRM+Radar)
             </button>
           </div>
 
@@ -1416,7 +1416,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                     <div>
                       <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#fff' }}>
-                        🏦 Hangi Bankanın Portföy Yöneticisine / Müşterisine Link Göndereceksin?
+                        Hangi Bankanın Portföy Yöneticisine / Müşterisine Link Göndereceksin?
                       </div>
                       <div style={{ fontSize: '0.7rem', color: '#cbd5e1', marginTop: '2px' }}>
                         Seçtiğin bankanın linkini gönderdiğinde müşterinin ve bankacının ekranında <strong style={{ color: '#4ade80' }}>SADECE {selectedBankObj.name}</strong> oranları, vade paketleri ve logosu görünür; diğer bankalar gizlenir!
@@ -1597,7 +1597,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         type="text"
                         value={vipCustomerSearch}
                         onChange={(e) => setVipCustomerSearch(e.target.value)}
-                        placeholder="🔍 Kayıtlı müşterilerden ara (Örn: Yılmaz, 0532...)"
+                        placeholder="Kayıtlı müşterilerden ara (Örn: Yılmaz, 0532...)"
                         style={{
                           width: '100%',
                           minWidth: 0,
@@ -1630,7 +1630,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                 if (c.email) setVipEmail(c.email);
                                 setVipCustomerSearch('');
                                 setVipMatchedCustomers([]);
-                                toast.success(`✅ ${c.company_name} seçildi!`);
+                                toast.success(`${c.company_name} seçildi!`);
                               }}
                               style={{
                                 padding: '6px 8px',
@@ -1742,9 +1742,9 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   {selectedChannelId === 'wa_ozel' && (
                     <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                       {[
-                        { id: 'friendly', label: '🤝 Samimi Esnaf ("Abi merhaba")' },
-                        { id: 'new_lead', label: '✨ Standart Kurumsal' },
-                        { id: 'corporate', label: '🏢 Filo & Vergi Kalkanı' }
+                        { id: 'friendly', label: 'Samimi Esnaf ("Abi merhaba")' },
+                        { id: 'new_lead', label: 'Standart Kurumsal' },
+                        { id: 'corporate', label: 'Filo & Vergi Kalkanı' }
                       ].map(t => (
                         <button
                           key={t.id}
@@ -1774,7 +1774,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   <div style={{ minWidth: 0, maxWidth: '100%' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', flexWrap: 'wrap', gap: '4px' }}>
                       <label style={{ fontSize: '0.74rem', fontWeight: 900, color: '#38bdf8' }}>
-                        🚛 Linkte Hangi Araç Grupları Gözüksün?
+                        Linkte Hangi Araç Grupları Gözüksün?
                       </label>
                       <span style={{ fontSize: '0.66rem', color: selectedVehicleGroups.length > 0 ? '#4ade80' : '#94a3b8', fontWeight: 800 }}>
                         {selectedVehicleGroups.length === 0
@@ -1883,7 +1883,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     maxWidth: '100%'
                   }}>
                     <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'pointer', fontSize: '0.73rem', fontWeight: 900, color: enableExporterEurLoan ? '#93c5fd' : '#cbd5e1' }}>
-                      <span style={{ minWidth: 0, wordBreak: 'break-word', lineHeight: 1.3 }}>🇪🇺 İhracatçı Müşteri: Euro (€) Kredisi Seçeneğini Öne Çıkar (?loan=eur)</span>
+                      <span style={{ minWidth: 0, wordBreak: 'break-word', lineHeight: 1.3 }}>İhracatçı Müşteri: Euro (€) Kredisi Seçeneğini Öne Çıkar (?loan=eur)</span>
                       <input
                         type="checkbox"
                         checked={enableExporterEurLoan}
@@ -1893,7 +1893,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     </label>
                     {enableExporterEurLoan && (
                       <div style={{ fontSize: '0.67rem', color: '#bfdbfe', marginTop: '4px', lineHeight: 1.3 }}>
-                        ✓ Müşteri linki açtığında Kuveyt Türk (%0 Kâr Payı / 6 Ay Ödemesiz), Garanti BBVA & Albaraka Türk & DenizBank <strong>Euro (€) Kredi Hesaplayıcısı</strong> otomatik seçili gelir ve mesaja Euro kredisi bilgisi eklenir.
+                       ✓ Müşteri linki açtığında Kuveyt Türk (%0 Kâr Payı / 6 Ay Ödemesiz), Garanti BBVA & Albaraka Türk & DenizBank <strong>Euro (€) Kredi Hesaplayıcısı</strong> otomatik seçili gelir ve mesaja Euro kredisi bilgisi eklenir.
                       </div>
                     )}
                   </div>
@@ -1908,7 +1908,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     maxWidth: '100%'
                   }}>
                     <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'pointer', fontSize: '0.74rem', fontWeight: 800, color: enableChannelDiscount ? '#4ade80' : '#cbd5e1' }}>
-                      <span style={{ minWidth: 0, wordBreak: 'break-word', lineHeight: 1.3 }}>🏷️ Bu Linke Özel Araç Başı İndirim / Oran Uygula</span>
+                      <span style={{ minWidth: 0, wordBreak: 'break-word', lineHeight: 1.3 }}>Bu Linke Özel Araç Başı İndirim / Oran Uygula</span>
                       <input
                         type="checkbox"
                         checked={enableChannelDiscount}
@@ -2023,7 +2023,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       gap: '4px'
                     }}
                   >
-                    👁️ Linki Yeni Sekmede Aç <FiExternalLink size={12} />
+                    Linki Yeni Sekmede Aç <FiExternalLink size={12} />
                   </a>
                 </div>
 
@@ -2045,15 +2045,15 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <div>
                       <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#d8b4fe', marginBottom: '5px' }}>
-                        📧 Hazır Kurumsal E-Posta Şablonu & Konusu Seç:
+                        Hazır Kurumsal E-Posta Şablonu & Konusu Seç:
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(5, 1fr)', gap: '6px' }}>
                         {[
-                          { id: 'kurumsal_filo', label: '🏢 Kurumsal Satın Alma & Filo' },
-                          { id: 'ihracat_euro', label: '💶 İhracatçı Euro (€) Kredisi & Filo' },
-                          { id: 'beton_santiye', label: '🏗️ Beton Santrali & Hafriyat (12 Teker)' },
-                          { id: 'kdv_muhasebe', label: '🧾 Muhasebe / %20 KDV & Amortisman' },
-                          { id: 'takas_yenileme', label: '🔄 Filo Yenileme, Takas & %0 Faiz' }
+                          { id: 'kurumsal_filo', label: 'Kurumsal Satın Alma & Filo' },
+                          { id: 'ihracat_euro', label: 'İhracatçı Euro (€) Kredisi & Filo' },
+                          { id: 'beton_santiye', label: 'Beton Santrali & Hafriyat (12 Teker)' },
+                          { id: 'kdv_muhasebe', label: 'Muhasebe / %20 KDV & Amortisman' },
+                          { id: 'takas_yenileme', label: 'Filo Yenileme, Takas & %0 Faiz' }
                         ].map(tpl => {
                           const active = mailTemplate === tpl.id;
                           return (
@@ -2097,14 +2097,14 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       flexWrap: 'wrap'
                     }}>
                       <div style={{ fontSize: '0.74rem', color: '#f3e8ff', fontWeight: 800, flex: 1 }}>
-                        <span style={{ color: '#c084fc', marginRight: '6px' }}>📌 E-Posta Konusu:</span>
+                        <span style={{ color: '#c084fc', marginRight: '6px' }}>E-Posta Konusu:</span>
                         {mailSubject}
                       </div>
                       <button
                         type="button"
                         onClick={() => {
                           navigator.clipboard.writeText(mailSubject);
-                          toast.success('📌 E-Posta konu başlığı kopyalandı!');
+                          toast.success('E-Posta konu başlığı kopyalandı!');
                         }}
                         style={{
                           padding: '4px 9px',
@@ -2118,22 +2118,22 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           whiteSpace: 'nowrap'
                         }}
                       >
-                        📋 Konuyu Kopyala
+                        Konuyu Kopyala
                       </button>
                     </div>
                   </div>
                 ) : (
                   <div>
                     <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fbbf24', marginBottom: '5px' }}>
-                      🎯 Müşteriyi Sıkmadan Tıklatan Mesaj Kancası Seç:
+                      Müşteriyi Sıkmadan Tıklatan Mesaj Kancası Seç:
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(5, 1fr)', gap: '6px' }}>
                       {[
-                        { id: 'curiosity_short', label: '⚡ 2 Cümle Merak (Sıfır Reklam)' },
-                        { id: 'exporter_eur', label: '💶 İhracatçı Euro (€) Kredisi' },
-                        { id: 'tradein_hook', label: '🔄 "Aracım Kaç Para Eder?" Kancası' },
-                        { id: 'tax_hook', label: '🧾 "%20 KDV Vergi Kalkanı" Kancası' },
-                        { id: 'detailed', label: '📋 Detaylı Tanıtım Metni' }
+                        { id: 'curiosity_short', label: '2 Cümle Merak (Sıfır Reklam)' },
+                        { id: 'exporter_eur', label: 'İhracatçı Euro (€) Kredisi' },
+                        { id: 'tradein_hook', label: '"Aracım Kaç Para Eder?" Kancası' },
+                        { id: 'tax_hook', label: '"%20 KDV Vergi Kalkanı" Kancası' },
+                        { id: 'detailed', label: 'Detaylı Tanıtım Metni' }
                       ].map(h => {
                         const active = hookStyle === h.id;
                         return (
@@ -2189,7 +2189,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(channelGeneratedLink);
-                      toast.success(`🔗 ${activeChannel.label} linki kopyalandı!`);
+                      toast.success(`${activeChannel.label} linki kopyalandı!`);
                     }}
                     style={{
                       padding: '10px 12px',
@@ -2206,14 +2206,14 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       gap: '6px'
                     }}
                   >
-                    <FiCopy size={14} /> 🔗 Sadece Linki Kopyala
+                    <FiCopy size={14} />  Sadece Linki Kopyala
                   </button>
 
                   <button
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(channelGeneratedMessage);
-                      toast.success(`📋 ${activeChannel.label} hazır metni + linki kopyalandı!`);
+                      toast.success(`${activeChannel.label} hazır metni + linki kopyalandı!`);
                     }}
                     style={{
                       padding: '10px 12px',
@@ -2241,7 +2241,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           const toAddr = vipEmail.trim();
                           const mailtoUrl = `mailto:${encodeURIComponent(toAddr)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(channelGeneratedMessage)}`;
                           window.location.href = mailtoUrl;
-                          toast.success('📧 Varsayılan E-Posta uygulamanız (Outlook / Mail) konu ve metin hazır olarak açılıyor...');
+                          toast.success('Varsayılan E-Posta uygulamanız (Outlook / Mail) konu ve metin hazır olarak açılıyor...');
                         }}
                         style={{
                           padding: '10px 12px',
@@ -2258,7 +2258,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           gap: '6px'
                         }}
                       >
-                        <FiSend size={14} /> 📧 Mail Uygulamasında Aç
+                        <FiSend size={14} />  Mail Uygulamasında Aç
                       </button>
 
                       <button
@@ -2267,7 +2267,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           const toAddr = vipEmail.trim();
                           const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toAddr)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(channelGeneratedMessage)}`;
                           window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-                          toast.success('📨 Gmail yeni mesaj ekranı konu + metin + link hazır olarak açıldı!');
+                          toast.success('Gmail yeni mesaj ekranı konu + metin + link hazır olarak açıldı!');
                         }}
                         style={{
                           padding: '10px 12px',
@@ -2284,7 +2284,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           gap: '6px'
                         }}
                       >
-                        📨 Gmail’de Hazır Aç
+                        Gmail’de Hazır Aç
                       </button>
                     </>
                   ) : (
@@ -2293,7 +2293,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       onClick={() => {
                         if (selectedChannelId === 'fb_grup') {
                           navigator.clipboard.writeText(channelGeneratedMessage);
-                          toast.success('📋 Gönderi metni kopyalandı! Facebook grubunda "Ctrl+V / Yapıştır" yapabilirsiniz.');
+                          toast.success('Gönderi metni kopyalandı! Facebook grubunda "Ctrl+V / Yapıştır" yapabilirsiniz.');
                           window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(channelGeneratedLink)}`, '_blank', 'noopener,noreferrer');
                           return;
                         }
@@ -2312,10 +2312,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               note: '[Dashboard VIP Link Üretici] Özel VIP link WhatsApp ile gönderildi.'
                             }).catch(() => {});
                           }
-                          toast.success('💬 WhatsApp açılıyor ve CRM\'de "VIP Atıldı" işaretlendi...');
+                          toast.success('WhatsApp açılıyor ve CRM\'de "VIP Atıldı" işaretlendi...');
                         } else {
                           navigator.clipboard.writeText(channelGeneratedMessage);
-                          toast.success('📋 Metin kopyalandı! (Doğrudan kişiye açmak için yukarıya telefon numarası yazabilirsin)');
+                          toast.success('Metin kopyalandı! (Doğrudan kişiye açmak için yukarıya telefon numarası yazabilirsin)');
                         }
                       }}
                       style={{
@@ -2682,7 +2682,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       gap: '4px'
                     }}
                   >
-                    👁️ İndirimli Sayfayı Yeni Sekmede Gör <FiExternalLink size={12} />
+                    İndirimli Sayfayı Yeni Sekmede Gör <FiExternalLink size={12} />
                   </a>
                 </div>
 
@@ -2718,7 +2718,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       gap: '6px'
                     }}
                   >
-                    <FiCopy size={14} /> 🔗 Sadece İndirimli Linki Kopyala
+                    <FiCopy size={14} />  Sadece İndirimli Linki Kopyala
                   </button>
 
                   <button
@@ -2739,7 +2739,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       gap: '6px'
                     }}
                   >
-                    <FiCopy size={14} /> 📋 Dernek Duyuru Metni + Linki Kopyala
+                    <FiCopy size={14} />  Dernek Duyuru Metni + Linki Kopyala
                   </button>
 
                   <div style={{ display: 'flex', gap: '6px' }}>
@@ -2801,7 +2801,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                   <div>
                     <div style={{ fontSize: '0.82rem', fontWeight: 900, color: '#4ade80' }}>
-                      🧾 Yıl Sonu KDV & Şasi Faturası Uyarısı — Eski Müşteri & Radar Taraması
+                      Yıl Sonu KDV & Şasi Faturası Uyarısı — Eski Müşteri & Radar Taraması
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>
                       Sistemde daha önce fiyat sormuş, teklif almış veya Niyet Radarı'na düşmüş müşterilere <strong>"Üstyapıyı beklemeden şasi faturanızı hemen kesip %20 KDV + tam yıl amortismanı vergiden düşün"</strong> mesajını ismine özel takip linkiyle tek tıkla gönderin!
@@ -2851,10 +2851,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(4, 1fr)', gap: '6px' }}>
                     {[
-                      { id: 'esnaf_kdv', label: '🤝 Samimi Esnaf (%20 KDV + Hemen Şasi Faturası + 1M %0 Faiz)' },
-                      { id: 'kurumsal_vergi', label: '🏢 Kurumsal Filo (%20 KDV + Kıst Amortisman Yok + Kredi)' },
-                      { id: 'ihracat_euro', label: '💶 İhracatçı Euro (€) Kredisi (%0 Kâr Payı / 6 Ay Ödemesiz + %20 KDV)' },
-                      { id: 'smmm_muhasebe', label: '👨‍💼 Muhasebe / Mali Müşavir KDV & Kampanya Tablosu Özeti' }
+                      { id: 'esnaf_kdv', label: 'Samimi Esnaf (%20 KDV + Hemen Şasi Faturası + 1M %0 Faiz)' },
+                      { id: 'kurumsal_vergi', label: 'Kurumsal Filo (%20 KDV + Kıst Amortisman Yok + Kredi)' },
+                      { id: 'ihracat_euro', label: 'İhracatçı Euro (€) Kredisi (%0 Kâr Payı / 6 Ay Ödemesiz + %20 KDV)' },
+                      { id: 'smmm_muhasebe', label: 'Muhasebe / Mali Müşavir KDV & Kampanya Tablosu Özeti' }
                     ].map(tpl => {
                       const active = taxRadarTemplate === tpl.id;
                       return (
@@ -2885,11 +2885,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
                   <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
                     {[
-                      { id: 'unsent', label: '⏳ Gönderilmeyenler' },
-                      { id: 'all', label: '📋 Tümü' },
+                      { id: 'unsent', label: 'Gönderilmeyenler' },
+                      { id: 'all', label: 'Tümü' },
                       ...PROSPECT_CATEGORY_TABS,
-                      { id: 'crm', label: '🗂️ CRM Kayıtları' },
-                      { id: 'radar', label: '📡 Niyet Radarı' }
+                      { id: 'crm', label: 'CRM Kayıtları' },
+                      { id: 'radar', label: 'Niyet Radarı' }
                     ].map(f => (
                       <button
                         key={f.id}
@@ -2942,11 +2942,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 }}>
                   {taxRadarLoading && filteredTaxRadarTargets.length === 0 ? (
                     <div style={{ padding: '24px', textAlign: 'center', color: '#94a3b8', fontSize: '0.78rem' }}>
-                      ⏳ Müşteri kayıtları taranıyor...
+                      Müşteri kayıtları taranıyor...
                     </div>
                   ) : filteredTaxRadarTargets.length === 0 ? (
                     <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '0.76rem' }}>
-                      Bu filtrede görüntülenecek müşteri kalmadı. "📋 Tümü" sekmesine geçebilirsiniz.
+                      Bu filtrede görüntülenecek müşteri kalmadı. "Tümü" sekmesine geçebilirsiniz.
                     </div>
                   ) : (
                     filteredTaxRadarTargets.slice(0, 120).map(target => {
@@ -3002,7 +3002,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                   padding: '1px 6px',
                                   borderRadius: '999px'
                                 }}>
-                                  ✓ Gönderildi
+                                 ✓ Gönderildi
                                 </span>
                               )}
                             </div>
@@ -3027,7 +3027,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               type="button"
                               onClick={() => {
                                 navigator.clipboard.writeText(buildTaxRadarCustomerMessage(target));
-                                toast.success(`📋 ${target.name} için mesaj + özel takip linki kopyalandı!`);
+                                toast.success(`${target.name} için mesaj + özel takip linki kopyalandı!`);
                               }}
                               style={{
                                 padding: '7px 10px',
@@ -3064,7 +3064,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                   gap: '5px'
                                 }}
                               >
-                                📧 Mail Gönder
+                                Mail Gönder
                               </button>
                             )}
 

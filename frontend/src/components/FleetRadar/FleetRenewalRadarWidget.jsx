@@ -160,7 +160,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
                         fontSize: '11px', fontWeight: '700', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px'
                       }}
                     >
-                      💬 WhatsApp
+                      WhatsApp
                     </a>
                   </div>
                 </div>

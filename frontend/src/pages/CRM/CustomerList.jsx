@@ -154,7 +154,7 @@ export default function CustomerList() {
           purchase_timeframe: purchaseTimeframe,
           estimated_quantity: estQty
         });
-        toast.success('Müşteri ve araç ilgisi başarıyla eklendi 🎉');
+        toast.success('Müşteri ve araç ilgisi başarıyla eklendi');
       } else {
         toast.success('Müşteri eklendi');
       }
@@ -189,7 +189,7 @@ export default function CustomerList() {
           longitude: longitude.toString()
         }));
 
-        toast.success("Konum alındı! 📍", { id: 'gps_load' });
+        toast.success("Konum alındı!", { id: 'gps_load' });
 
         // Adres, şehir ve ilçeyi otomatik doldurmak için reverse geocoding yap
         try {
@@ -265,7 +265,7 @@ export default function CustomerList() {
           onClick={() => { setCity('target_9'); setPage(1); }}
           style={{ borderRadius: 14, fontWeight: city === 'target_9' ? 700 : 500, fontSize: '0.75rem' }}
         >
-          🎯 Hedef 9 İl (Tümü)
+          Hedef 9 İl (Tümü)
         </button>
         {TARGET_PROVINCES.map(p => (
           <button
@@ -284,7 +284,7 @@ export default function CustomerList() {
           onClick={() => { setCity('all'); setPage(1); }}
           style={{ borderRadius: 14, fontWeight: city === 'all' ? 700 : 500, fontSize: '0.75rem' }}
         >
-          🌐 Tüm İller
+          Tüm İller
         </button>
       </div>
 
@@ -293,7 +293,7 @@ export default function CustomerList() {
         <div className="flex gap-3 customer-toolbar-filters" style={{ flex: 1, maxWidth: 740, flexWrap: 'wrap' }}>
           <input className="form-input" placeholder="Firma adı, telefon veya e-posta ile ara..." value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} style={{ minWidth: 200, flex: 1 }} />
           <select className="form-select" style={{ width: 175 }} value={city} onChange={e => { setCity(e.target.value); setPage(1); }}>
-            <option value="target_9">🎯 Hedef 9 İl (Tümü)</option>
+            <option value="target_9">Hedef 9 İl (Tümü)</option>
             <option value="Samsun">Samsun</option>
             <option value="Ordu">Ordu</option>
             <option value="Sivas">Sivas</option>
@@ -303,8 +303,8 @@ export default function CustomerList() {
             <option value="Sinop">Sinop</option>
             <option value="Tokat">Tokat</option>
             <option value="Kastamonu">Kastamonu</option>
-            <option value="all">🌐 Tüm İller (Filtresiz)</option>
-            <option value="Bilinmiyor">❓ Şehir Belirtilmemiş</option>
+            <option value="all">Tüm İller (Filtresiz)</option>
+            <option value="Bilinmiyor">Şehir Belirtilmemiş</option>
           </select>
           <select className="form-select" style={{ width: 180 }} value={sector} onChange={e => { setSector(e.target.value); setPage(1); }}>
             <option value="">Tüm Sektörler</option>
@@ -334,15 +334,15 @@ export default function CustomerList() {
           </select>
           <select className="form-select" style={{ width: 150 }} value={interestLevel} onChange={e => { setInterestLevel(e.target.value); setPage(1); }}>
             <option value="">Tüm İlgiler</option>
-            <option value="purchase_ready">🔥 Satın Almada</option>
+            <option value="purchase_ready">Satın Almada</option>
             <option value="high">Yüksek İlgi</option>
             <option value="medium">Orta İlgi</option>
             <option value="low">Düşük İlgi</option>
           </select>
           <select className="form-select" style={{ width: 175 }} value={pipelineFilter} onChange={e => { setPipelineFilter(e.target.value); setPage(1); }}>
             <option value="">Tüm Kayıtlar (5.800+)</option>
-            <option value="active">🔥 Aktif Pipeline (Fırsatlar)</option>
-            <option value="pool">📁 Yalnızca Havuz (İşlenmemişler)</option>
+            <option value="active">Aktif Pipeline (Fırsatlar)</option>
+            <option value="pool">Yalnızca Havuz (İşlenmemişler)</option>
           </select>
           <button
             type="button"
@@ -406,7 +406,7 @@ export default function CustomerList() {
           <div className="card text-center py-8 text-muted">Müşteriler yükleniyor...</div>
         ) : loadError ? (
           <div className="card text-center py-8" style={{ color: '#f87171' }}>
-            ⚠️ Sunucuya bağlanılamadı.
+            Sunucuya bağlanılamadı.
             <div style={{ marginTop: 8 }}>
               <button className="btn btn-sm btn-primary" onClick={load}>Tekrar Dene</button>
             </div>
@@ -451,7 +451,7 @@ export default function CustomerList() {
                             padding: '1px 5px',
                             borderRadius: 4
                           }}>
-                            ✓✓ Kampanya Okundu
+                           ✓✓ Kampanya Okundu
                           </span>
                         )}
                       </div>
@@ -471,11 +471,11 @@ export default function CustomerList() {
                         </span>
                       )}
                       {c.pipeline_stage === 'proposal' ? (
-                        <span className="badge badge-amber" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>📋 Teklif</span>
+                        <span className="badge badge-amber" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>Teklif</span>
                       ) : c.pipeline_stage === 'contact' ? (
-                        <span className="badge badge-blue" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>📞 Görüşme</span>
+                        <span className="badge badge-blue" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>Görüşme</span>
                       ) : c.pipeline_stage === 'lead' ? (
-                        <span className="badge badge-purple" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>🎯 Lead</span>
+                        <span className="badge badge-purple" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>Lead</span>
                       ) : null}
                     </div>
                     <span style={{ fontSize: '0.7rem', fontWeight: 700, color: c.potential_score >= 50 ? '#10b981' : '#f59e0b' }}>
@@ -638,7 +638,7 @@ export default function CustomerList() {
             ) : loadError ? (
               <tr>
                 <td colSpan={10} className="empty-state py-8" style={{ color: '#f87171' }}>
-                  ⚠️ Sunucuya bağlanılamadı. Lütfen CRM backend servisinin (port 8000) açık olduğunu kontrol edin.
+                  Sunucuya bağlanılamadı. Lütfen CRM backend servisinin (port 8000) açık olduğunu kontrol edin.
                   <div style={{ marginTop: '0.6rem' }}>
                     <button className="btn btn-sm btn-primary" onClick={load}>Tekrar Dene</button>
                   </div>
@@ -663,7 +663,7 @@ export default function CustomerList() {
                         borderRadius: 4,
                         whiteSpace: 'nowrap'
                       }} title={c.pipeline_note}>
-                        ✓✓ Kampanya Okundu
+                       ✓✓ Kampanya Okundu
                       </span>
                     )}
                   </div>
@@ -690,17 +690,17 @@ export default function CustomerList() {
                 </td>
                 <td>
                   {c.pipeline_stage === 'proposal' ? (
-                    <span className="badge badge-amber" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>📋 Teklif</span>
+                    <span className="badge badge-amber" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>Teklif</span>
                   ) : c.pipeline_stage === 'contact' ? (
-                    <span className="badge badge-blue" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>📞 Görüşme</span>
+                    <span className="badge badge-blue" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>Görüşme</span>
                   ) : c.pipeline_stage === 'lead' ? (
-                    <span className="badge badge-purple" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>🎯 Lead</span>
+                    <span className="badge badge-purple" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>Lead</span>
                   ) : c.pipeline_stage === 'negotiation' ? (
-                    <span className="badge" style={{ background: 'rgba(249, 115, 22, 0.15)', color: '#f97316', fontSize: '0.72rem', padding: '2px 8px' }}>🤝 Pazarlık</span>
+                    <span className="badge" style={{ background: 'rgba(249, 115, 22, 0.15)', color: '#f97316', fontSize: '0.72rem', padding: '2px 8px' }}>Pazarlık</span>
                   ) : c.pipeline_stage === 'won' ? (
-                    <span className="badge badge-green" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>✅ Kazanıldı</span>
+                    <span className="badge badge-green" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>Kazanıldı</span>
                   ) : (
-                    <span className="badge" style={{ background: 'rgba(148, 163, 184, 0.12)', color: '#94a3b8', fontSize: '0.7rem', padding: '2px 6px' }}>📁 Havuz</span>
+                    <span className="badge" style={{ background: 'rgba(148, 163, 184, 0.12)', color: '#94a3b8', fontSize: '0.7rem', padding: '2px 6px' }}>Havuz</span>
                   )}
                 </td>
                 <td className="hide-on-mobile">
@@ -862,7 +862,7 @@ export default function CustomerList() {
                   onClick={handleGetLocation}
                   style={{ background: 'rgba(59, 130, 246, 0.12)', borderColor: 'rgba(59, 130, 246, 0.25)', color: '#60a5fa', fontWeight: 'bold', height: 38 }}
                 >
-                  📍 Bulunduğum Noktayı Al (GPS Konumu)
+                  Bulunduğum Noktayı Al (GPS Konumu)
                 </button>
                 {form.latitude && form.longitude ? (
                   <div style={{ fontSize: 11, color: '#34d399', marginTop: 8, textAlign: 'center', fontWeight: '600' }}>
@@ -981,7 +981,7 @@ export default function CustomerList() {
                         value={form.interest_level || 'high'}
                         onChange={e => setForm(prev => ({ ...prev, interest_level: e.target.value }))}
                       >
-                        <option value="purchase_ready">Satın Alma Aşamasında 🔥</option>
+                        <option value="purchase_ready">Satın Alma Aşamasında </option>
                         <option value="high">Yüksek İlgi</option>
                         <option value="medium">Orta İlgi</option>
                         <option value="low">Düşük İlgi</option>
@@ -1057,7 +1057,7 @@ export default function CustomerList() {
                     </div>
                   </div>
                   <span className="badge" style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', fontSize: '0.7rem' }}>
-                    🏢 Ana Firma Yap
+                    Ana Firma Yap
                   </span>
                 </div>
               ))}

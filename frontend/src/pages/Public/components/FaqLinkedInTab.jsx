@@ -130,7 +130,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
       }}>
         <div>
           <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-            💡 IVECO ERC SAMSUN — MÜŞTERİ BİLGİ & DANIŞMA MERKEZİ
+            IVECO ERC SAMSUN — MÜŞTERİ BİLGİ & DANIŞMA MERKEZİ
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '4px 0 2px', color: '#fff' }}>
             Ticari Araç Alıcılarının En Çok Merak Ettiği 10 Soru & Yanıtları
@@ -146,7 +146,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
           padding: '8px 14px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 700 }}>🔍 ŞEFFAF DANIŞMANLIK</div>
+          <div style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 700 }}>ŞEFFAF DANIŞMANLIK</div>
           <div style={{ fontSize: '0.85rem', color: '#fff', fontWeight: 800 }}>Satış Sorumlusu Can Murat</div>
         </div>
       </div>

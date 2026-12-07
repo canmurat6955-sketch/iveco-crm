@@ -418,10 +418,10 @@ export default function MapPage() {
         <div style={{ display: 'flex', gap: 6, overflowX: 'auto', scrollbarWidth: 'none', paddingBottom: 2 }}>
           {[
             { key: 'ALL', label: 'Tümü', count: customers.length, color: '#94a3b8' },
-            { key: 'A', label: '🟢 A Segment', count: aCount, color: '#10b981' },
-            { key: 'B', label: '🔵 B Segment', count: bCount, color: '#3b82f6' },
-            { key: 'OVERDUE', label: '🔴 30+ Gün Ziyaretsiz', count: overdueCount, color: '#ef4444' },
-            { key: 'DISCOVERY', label: '🟣 Yeni Keşifler', count: discoveryCount, color: '#a855f7' },
+            { key: 'A', label: 'A Segment', count: aCount, color: '#10b981' },
+            { key: 'B', label: 'B Segment', count: bCount, color: '#3b82f6' },
+            { key: 'OVERDUE', label: '30+ Gün Ziyaretsiz', count: overdueCount, color: '#ef4444' },
+            { key: 'DISCOVERY', label: 'Yeni Keşifler', count: discoveryCount, color: '#a855f7' },
           ].map(tab => {
             const active = segmentFilter === tab.key;
             return (
@@ -632,7 +632,7 @@ export default function MapPage() {
               onClick={() => navigate(`/customers/${selectedCustomer.id}`)}
               style={{ marginTop: 2, fontSize: '0.76rem', borderRadius: 8, textAlign: 'center' }}
             >
-              🏢 Müşteri Kartını Detaylı İncele <FiArrowRight size={12} style={{ display: 'inline' }} />
+              Müşteri Kartını Detaylı İncele <FiArrowRight size={12} style={{ display: 'inline' }} />
             </button>
           </div>
         )}

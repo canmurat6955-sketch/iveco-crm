@@ -348,7 +348,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                 )}
                 {searchResponse.parsed_filters.has_stock_match && (
                   <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#34d399' }}>
-                    ✓ Stokla Eşleşenler
+                   ✓ Stokla Eşleşenler
                   </span>
                 )}
               </div>
@@ -396,12 +396,12 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                     <div style={{ display: 'flex', gap: 6 }}>
                       {c.stock_matched && (
                         <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', border: '1px solid #10b981' }}>
-                          📦 Stokta Var
+                          Stokta Var
                         </span>
                       )}
                       {c.has_campaign && (
                         <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid #ef4444' }}>
-                          🔥 Kampanya
+                          Kampanya
                         </span>
                       )}
                     </div>

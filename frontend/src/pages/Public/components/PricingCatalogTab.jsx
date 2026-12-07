@@ -223,14 +223,14 @@ function getFriendlyVehicleDisplay(vehicle) {
 }
 
 const SECTOR_FILTERS = [
-  { id: 'all', label: '🏢 Tüm İş Kolları', desc: 'Tüm IVECO ürün gamı' },
-  { id: 'gida_frigo', label: '🥩 Gıda & Soğuk Zincir', desc: 'Et, süt, dondurma, sebze-meyve ve market dağıtımına uygun şasi ve panelvanlar' },
-  { id: 'kargo_dagitim', label: '📦 Kargo, Dağıtım & Nakliye', desc: 'Şehir içi koli, e-ticaret, mobilya ve evden eve nakliyat araçları' },
-  { id: 'insaat_malzeme', label: '🏗️ İnşaat, Nalbur & Sanayi', desc: 'Demir, çimento, kereste, profil ve ağır yük taşımaya uygun çift teker şasiler' },
-  { id: 'tarim_yem', label: '🌾 Tarım, Yem & Tonajlı Yük', desc: 'Çeltik, fındık, un, gübre ve yüksek tonajlı bölge nakliyesi araçları' },
-  { id: 'oto_kurtarma', label: '🛞 Oto Kurtarma & Yol Yardım', desc: 'Kayar kasa ve vinç uygulamalarına uygun C-profil kamyon şasileri' },
-  { id: 'hafriyat_santiye', label: '🚜 Hafriyat & Şantiye', desc: '10 ve 12 teker damper, mikser ve ağır şantiye kamyonları' },
-  { id: 'agir_nakliye', label: '🛣️ Uzun Yol & Uluslararası Tır', desc: 'Uluslararası ve şehirlerarası dorse çekici filoları' }
+  { id: 'all', label: 'Tüm İş Kolları', desc: 'Tüm IVECO ürün gamı' },
+  { id: 'gida_frigo', label: 'Gıda & Soğuk Zincir', desc: 'Et, süt, dondurma, sebze-meyve ve market dağıtımına uygun şasi ve panelvanlar' },
+  { id: 'kargo_dagitim', label: 'Kargo, Dağıtım & Nakliye', desc: 'Şehir içi koli, e-ticaret, mobilya ve evden eve nakliyat araçları' },
+  { id: 'insaat_malzeme', label: 'İnşaat, Nalbur & Sanayi', desc: 'Demir, çimento, kereste, profil ve ağır yük taşımaya uygun çift teker şasiler' },
+  { id: 'tarim_yem', label: 'Tarım, Yem & Tonajlı Yük', desc: 'Çeltik, fındık, un, gübre ve yüksek tonajlı bölge nakliyesi araçları' },
+  { id: 'oto_kurtarma', label: 'Oto Kurtarma & Yol Yardım', desc: 'Kayar kasa ve vinç uygulamalarına uygun C-profil kamyon şasileri' },
+  { id: 'hafriyat_santiye', label: 'Hafriyat & Şantiye', desc: '10 ve 12 teker damper, mikser ve ağır şantiye kamyonları' },
+  { id: 'agir_nakliye', label: 'Uzun Yol & Uluslararası Tır', desc: 'Uluslararası ve şehirlerarası dorse çekici filoları' }
 ];
 
 function normalizeSectorId(rawSector) {
@@ -338,34 +338,34 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
     if (loanParam === 'eur' || loanParam === 'euro' || ref.includes('ihracat') || ref.includes('euro')) {
       return {
-        badge: '🇪🇺 İHRACATÇI & DÖVİZ GELİRLİ FİRMALARA ÖZEL EURO (€) KREDİSİ AKTİF',
+        badge: 'İHRACATÇI & DÖVİZ GELİRLİ FİRMALARA ÖZEL EURO (€) KREDİSİ AKTİF',
         title: `${company ? `${company} — ` : ''}Euro (€) Bazlı Ticari Kredi & Özel Filo İskontosu Tanımlandı!`,
         desc: '32 Sayılı Karar kapsamında ihracatçı ve döviz gelirli firmalarımıza özel Kuveyt Türk (%0 Kâr Payı / 6 Ay Ödemesiz), Albaraka Türk, Garanti BBVA ve DenizBank Euro (€) taksitlerini her araç kartındaki "Taksit & Takas Hesapla" tuşuyla Euro bazında hesaplayabilirsiniz.'
       };
     }
     if (ref.includes('kasaci') || ref.includes('karoser') || ref.includes('servis')) {
       return {
-        badge: '🎟️ ÜSTYAPICI & KASACI REFERANS İNDİRİMİ AKTİF',
+        badge: 'ÜSTYAPICI & KASACI REFERANS İNDİRİMİ AKTİF',
         title: `${company ? `${company} — ` : ''}Şasi + Üstyapı Özel Referans İskontosu Tanımlandı!`,
         desc: 'Ekrandaki standart fiyatlara ek olarak kasacı/üstyapıcı referansına özel "Son Dip Fiyat" hakkınızı her aracın altındaki yeşil tuşla Can Murat’a sorabilirsiniz.'
       };
     }
     if (ref.includes('smmm') || ref.includes('kdv') || ref.includes('muhasebe') || ref.includes('vergi')) {
       return {
-        badge: '🎟️ MALİ MÜŞAVİR & VERGİ KALKANI ÖZEL İSKONTOSU AKTİF',
+        badge: 'MALİ MÜŞAVİR & VERGİ KALKANI ÖZEL İSKONTOSU AKTİF',
         title: `${company ? `${company} — ` : ''}%20 KDV Mahsubu + Ekstra Bayi İskontosu Tanımlandı!`,
         desc: 'Üstyapıyı beklemeden hemen şasi faturası kesim avantajı ve mükelleflere özel "Son Dip Fiyat" iskontosunu kartlardaki yeşil tuşla isteyebilirsiniz.'
       };
     }
     if (ref.includes('koop') || ref.includes('nakliye') || ref.includes('beton') || ref.includes('gida') || ref.includes('garaj')) {
       return {
-        badge: '🎟️ SEKTÖR & KOOPERATİF ÖZEL FİLO İSKONTOSU AKTİF',
+        badge: 'SEKTÖR & KOOPERATİF ÖZEL FİLO İSKONTOSU AKTİF',
         title: `${company ? `${company} — ` : ''}Sektörünüze Özel Ekstra Şasi İndirimi Tanımlandı!`,
         desc: 'Ekrandaki standart liste/kampanya fiyatlarının altındaki "Sektör Özel Son Olur Fiyatı"nı her araç kartındaki yeşil tuşla Can Murat’a sorabilirsiniz.'
       };
     }
     return {
-      badge: '🤫 IVECO SAMSUN ÖZEL BAYİ İSKONTOSU & TAKAS DESTEĞİ',
+      badge: 'IVECO SAMSUN ÖZEL BAYİ İSKONTOSU & TAKAS DESTEĞİ',
       title: `${company ? `${company} — ` : ''}Liste Fiyatının Altındaki "Özel Dip Fiyatı" Öğrenin!`,
       desc: 'Ekrandaki rakamlar standart kampanya fiyatlarıdır. Peşin, kredili (TL veya İhracatçı Euro Kredisi) veya takaslı alımda size özel ekstra bayi indirimini karttaki yeşil "Son Oluru / Dip Fiyatı Sor" tuşuyla anında öğrenin.'
     };
@@ -932,7 +932,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       onTrackFootprint('Çoklu Filo İskonto Talebi', fleetTargetModel, `${fleetQuantity} Filo Alımı`);
     }
     const msg = `Merhaba ${salesRep?.name || 'Can Bey'}, şirketimiz bünyesinde *${fleetQuantity}* *IVECO ${fleetTargetModel}* çoklu filo alımı planlıyoruz. Kurumsal filo özel iskontonuz, teslimat kotası ve finansman koşullarınız hakkında teklif rica ederiz.`;
-    toast.success(`🏢 ${fleetQuantity} ${fleetTargetModel} için Filo Özel İskonto talebiniz hazırlandı, WhatsApp açılıyor...`, { duration: 3500 });
+    toast.success(`${fleetQuantity} ${fleetTargetModel} için Filo Özel İskonto talebiniz hazırlandı, WhatsApp açılıyor...`, { duration: 3500 });
     if (onDirectWhatsApp) {
       onDirectWhatsApp(msg);
     } else {
@@ -958,7 +958,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
           <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#fde68a' }}>
-            🔄 Takas + Kredi Hesaplayıcı
+            Takas + Kredi Hesaplayıcı
           </div>
           <button
             type="button"
@@ -974,7 +974,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               cursor: 'pointer'
             }}
           >
-            ✕ Kapat
+            Kapat
           </button>
         </div>
 
@@ -1326,7 +1326,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     gap: '6px'
                   }}
                 >
-                  📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WA)
+                  Tüm Hesabı Ortağıma / Muhasebecime Gönder (WA)
                 </button>
 
                 <button
@@ -1506,7 +1506,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             gap: '6px'
           }}>
             <div style={{ fontSize: isMobileView ? '0.78rem' : '0.9rem', fontWeight: 900, color: '#fde047' }}>
-              👇 Hangi Araç Grubuna Bakıyorsunuz?
+              Hangi Araç Grubuna Bakıyorsunuz?
             </div>
             <button
               type="button"
@@ -1718,7 +1718,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div>
               <div style={{ fontSize: isMobileView ? '0.84rem' : '0.95rem', fontWeight: 900, color: '#fde047' }}>
-                🛻 3.5 Ton Kamyonet — 3 Adımda Aracınızı Seçin
+                3.5 Ton Kamyonet — 3 Adımda Aracınızı Seçin
               </div>
               <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>
                 Önce teker tipini, sonra şasi boyunu, en son vites tipini seçin; aradığınız aracın net fiyatı ve taksiti anında açılsın.
@@ -1744,7 +1744,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     cursor: 'pointer'
                   }}
                 >
-                  ↺ Seçimi Sıfırla
+                  Seçimi Sıfırla
                 </button>
               )}
               <button
@@ -1883,19 +1883,19 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     {[
                       {
                         len: '3450',
-                        title: '📏 Kısa Şasi',
+                        title: 'Kısa Şasi',
                         kasa: '3.5 – 3.8 Metre Kasa Uygun',
                         sub: '3450 mm Dingil Mesafesi • Şehir İçi Manevra'
                       },
                       {
                         len: '3750',
-                        title: '📐 Orta Şasi',
+                        title: 'Orta Şasi',
                         kasa: '4.1 – 4.3 Metre Kasa Uygun',
                         sub: '3750 mm Dingil Mesafesi • Standart 8 Palet'
                       },
                       {
                         len: '4100',
-                        title: '🚛 Uzun Şasi',
+                        title: 'Uzun Şasi',
                         kasa: '4.5 – 4.8 Metre Kasa Uygun',
                         sub: kamyonetWheelType === 'tek_teker'
                           ? '4100 mm Uzun Şasi (35C Çift Teker Modelinde Mevcut)'
@@ -1962,7 +1962,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             </span>
                             {active && (
                               <span style={{ fontSize: '0.63rem', background: '#fde047', color: '#0f172a', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
-                                ✓ Seçildi
+                               ✓ Seçildi
                               </span>
                             )}
                           </div>
@@ -2063,7 +2063,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             </span>
                             {active && (
                               <span style={{ fontSize: '0.63rem', background: '#22c55e', color: '#052e16', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
-                                ✓ Seçildi
+                               ✓ Seçildi
                               </span>
                             )}
                           </div>
@@ -2097,7 +2097,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div>
               <div style={{ fontSize: isMobileView ? '0.84rem' : '0.95rem', fontWeight: 900, color: '#fde047' }}>
-                🚛 Daily 7 Ton Kamyon (70C) — Şasi Boyu ve Vites Seçin
+                Daily 7 Ton Kamyon (70C) — Şasi Boyu ve Vites Seçin
               </div>
               <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>
                 Önce Kısa / Orta / Uzun şasi boyunu (veya 19.6 m³ Panelvanı), ardından vites tipini seçin; aradığınız aracın net fiyatı ve taksiti anında açılsın.
@@ -2122,7 +2122,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     cursor: 'pointer'
                   }}
                 >
-                  ↺ Seçimi Sıfırla
+                  Seçimi Sıfırla
                 </button>
               )}
               <button
@@ -2159,28 +2159,28 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   {[
                     {
                       len: '3750',
-                      title: '📏 Kısa Şasi',
+                      title: 'Kısa Şasi',
                       kasa: '4.1 – 4.3 Metre Kasa Uygun',
                       sub: '3750 mm Dingil • ~4.8 Ton Yük • Klimalı',
                       badge: 'Manevra & Oto Kurtarma'
                     },
                     {
                       len: '4350',
-                      title: '📐 Orta Şasi',
+                      title: 'Orta Şasi',
                       kasa: '5.1 – 5.3 Metre Kasa (10 Palet)',
                       sub: '4350 mm Dingil • ~4.8 Ton Yük • Klimalı',
                       badge: 'En Çok Tercih Edilen'
                     },
                     {
                       len: '4750',
-                      title: '🚛 Uzun Şasi',
+                      title: 'Uzun Şasi',
                       kasa: '5.6 – 5.9 Metre Kasa (12 Palet)',
                       sub: '4750 mm Dingil • ~4.7 Ton Yük • Klimalı',
                       badge: '-260.000 TL Nakit İndirimli'
                     },
                     {
                       len: 'van',
-                      title: '🚐 7 Ton Dev Panelvan',
+                      title: '7 Ton Dev Panelvan',
                       kasa: '19.6 m³ Kapalı Sac Gövde',
                       sub: '5.12m İç Uzunluk • 180 BG Büyük Motor',
                       badge: '19.6 m³ Hazır Van'
@@ -2316,7 +2316,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             </span>
                             {active && (
                               <span style={{ fontSize: '0.63rem', background: '#22c55e', color: '#052e16', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
-                                ✓ Seçildi
+                               ✓ Seçildi
                               </span>
                             )}
                           </div>
@@ -2355,7 +2355,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         }}>
           <span>✅ Seçiminize Uygun {selectedCategory === 'daily70' ? 'Daily 7 Ton Kamyon' : 'Kamyonet'} Modeli Aşağıda Hazır:</span>
           <span style={{ fontSize: '0.7rem', color: '#fde047' }}>
-            👇 Taksit hesaplayabilir veya Can Murat’a son dip fiyatı sorabilirsiniz
+            Taksit hesaplayabilir veya Can Murat’a son dip fiyatı sorabilirsiniz
           </span>
         </div>
       )}
@@ -2563,7 +2563,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     borderRadius: '6px',
                     border: '1px solid rgba(245, 158, 11, 0.4)'
                   }}>
-                    ⭐ Özel Proje Fiyatı
+                    Özel Proje Fiyatı
                   </span>
                 ) : null}
               </div>
@@ -2628,7 +2628,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 {vehicle.isCustomPrice ? (
                   <div style={{ textAlign: 'center', padding: '4px 0' }}>
                     <div style={{ fontSize: '0.68rem', color: '#fbbf24', fontWeight: 800, textTransform: 'uppercase' }}>
-                      ⭐ 10 TEKER PROJEYE ÖZEL ŞANTİYE FİYATI
+                      10 TEKER PROJEYE ÖZEL ŞANTİYE FİYATI
                     </div>
                     <div style={{ fontSize: isMobileView ? '1.04rem' : '0.98rem', fontWeight: 900, color: '#fef08a', marginTop: '2px' }}>
                       Satış Sorumlusu Can Murat ile Görüşün
@@ -2752,7 +2752,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         lineHeight: 1.3
                       }}
                     >
-                      🔥 Peşin, takaslı veya referanslı alıma özel ekstra bayi iskontosu (son dip fiyat) için yeşil tuşa dokunun 👇
+                      Peşin, takaslı veya referanslı alıma özel ekstra bayi iskontosu (son dip fiyat) için yeşil tuşa dokunun 
                     </div>
                   </div>
                 )}
@@ -2815,7 +2815,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               cursor: 'pointer'
                             }}
                           >
-                            📊 KDV Tablosunu Aç
+                            KDV Tablosunu Aç
                           </button>
                           <button
                             type="button"
@@ -2832,7 +2832,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               cursor: 'pointer'
                             }}
                           >
-                            📤 Muhasebeye Gönder
+                            Muhasebeye Gönder
                           </button>
                         </div>
                       </div>
@@ -2873,7 +2873,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         cursor: 'pointer'
                       }}
                     >
-                      ✕ Kapat
+                      Kapat
                     </button>
                   </div>
 
@@ -2901,7 +2901,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         cursor: 'pointer'
                       }}
                     >
-                      🇹🇷 TL Ticari Kredi
+                      TL Ticari Kredi
                     </button>
                     <button
                       type="button"
@@ -2919,7 +2919,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         cursor: 'pointer'
                       }}
                     >
-                      💶 İhracatçı Euro (€) Kredisi
+                      İhracatçı Euro (€) Kredisi
                     </button>
                   </div>
 
@@ -2991,7 +2991,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               border: inlineEurGraceMonths === 0 ? '1.5px solid #60a5fa' : '1px solid rgba(255,255,255,0.12)'
                             }}
                           >
-                            ⚡ Hemen Eşit Taksit (12-24 Ay %0)
+                            Hemen Eşit Taksit (12-24 Ay %0)
                           </button>
                           <button
                             type="button"
@@ -3010,7 +3010,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               border: inlineEurGraceMonths === 6 ? '1.5px solid #f59e0b' : '1px solid rgba(255,255,255,0.12)'
                             }}
                           >
-                            ⏳ 6 Ay Erteleme (İlk 6 Ay 0 €)
+                            6 Ay Erteleme (İlk 6 Ay 0 €)
                           </button>
                         </div>
                       </div>
@@ -3095,7 +3095,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             fontWeight: 800,
                             marginTop: '2px'
                           }}>
-                            ⏳ 1. – 6. Ay Arası: <strong>0 € Ödeme</strong> • 7. Aydan İtibaren {activeEurTerm} Eşit Taksit (Toplam {activeEurTerm + 6} Ay)
+                            1. – 6. Ay Arası: <strong>0 € Ödeme</strong> • 7. Aydan İtibaren {activeEurTerm} Eşit Taksit (Toplam {activeEurTerm + 6} Ay)
                           </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2px' }}>
@@ -3138,7 +3138,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             cursor: 'pointer'
                           }}
                         >
-                          📸 Takas Resmi Yükle
+                          Takas Resmi Yükle
                         </button>
                         <button
                           type="button"
@@ -3174,7 +3174,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             cursor: 'pointer'
                           }}
                         >
-                          💬 Euro Kredi & Dip Fiyatı Sor
+                          Euro Kredi & Dip Fiyatı Sor
                         </button>
                       </div>
 
@@ -3217,7 +3217,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           gap: '5px'
                         }}
                       >
-                        📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
+                        Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
                       </button>
                     </>
                   ) : (
@@ -3297,7 +3297,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               border: inlineGraceMonths === 0 ? '1.5px solid #38bdf8' : '1px solid rgba(255,255,255,0.12)'
                             }}
                           >
-                            ⚡ Hemen Başlasın (%0 Faiz Avantajı)
+                            Hemen Başlasın (%0 Faiz Avantajı)
                           </button>
                           <button
                             type="button"
@@ -3323,7 +3323,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               border: inlineGraceMonths === 6 ? '1.5px solid #f59e0b' : '1px solid rgba(255,255,255,0.12)'
                             }}
                           >
-                            ⏳ 6 Ay Erteleme (İlk 6 Ay 0 TL)
+                            6 Ay Erteleme (İlk 6 Ay 0 TL)
                           </button>
                         </div>
                       </div>
@@ -3419,7 +3419,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             fontWeight: 800,
                             marginTop: '2px'
                           }}>
-                            ⏳ 1. – 6. Ay Arası: <strong>0 TL Taksit</strong> (Aracı hemen teslim alıp çalıştırın, taksit 7. ayda başlasın • Toplam {activeTerm + 6} Ay)
+                            1. – 6. Ay Arası: <strong>0 TL Taksit</strong> (Aracı hemen teslim alıp çalıştırın, taksit 7. ayda başlasın • Toplam {activeTerm + 6} Ay)
                           </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2px' }}>
@@ -3464,7 +3464,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             cursor: 'pointer'
                           }}
                         >
-                          📸 Takas Resmi Yükle
+                          Takas Resmi Yükle
                         </button>
                         <button
                           type="button"
@@ -3500,7 +3500,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             cursor: 'pointer'
                           }}
                         >
-                          💬 Son Dip Fiyat & Taksiti Sor
+                          Son Dip Fiyat & Taksiti Sor
                         </button>
                       </div>
 
@@ -3540,7 +3540,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           gap: '5px'
                         }}
                       >
-                        📤 Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
+                        Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
                       </button>
                     </>
                   )}
@@ -3667,7 +3667,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   }}
                   title="Bu aracın fiyat, kredi/takas ve %20 KDV & amortisman hesabını WhatsApp'tan ortağına veya muhasebecine gönder"
                 >
-                  📤 Tüm Hesabı & KDV Özetini Ortağıma / Muhasebecime Gönder
+                  Tüm Hesabı & KDV Özetini Ortağıma / Muhasebecime Gönder
                 </button>
               )}
             </div>
@@ -3704,7 +3704,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         }}>
           <div style={{ flex: 1, minWidth: '200px' }}>
             <div style={{ fontSize: '0.73rem', fontWeight: 900, color: '#4ade80' }}>
-              👋 Can Murat — IVECO ERC Samsun (0544 622 59 31)
+              Can Murat — IVECO ERC Samsun (0544 622 59 31)
             </div>
             <div style={{ fontSize: isMobileView ? '0.75rem' : '0.8rem', color: '#f8fafc', fontWeight: 700, marginTop: '2px', lineHeight: 1.3 }}>
               İncelediğiniz araçta liste fiyatının altında <strong>ekstra bayi iskontosu</strong> veya <strong>takas desteği</strong> tanımlayabilirim.
@@ -3735,7 +3735,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 whiteSpace: 'nowrap'
               }}
             >
-              <FiMessageSquare size={14} /> 💬 Son Oluru / Dip Fiyatı Sor
+              <FiMessageSquare size={14} />  Son Oluru / Dip Fiyatı Sor
             </button>
 
             <button
@@ -3868,10 +3868,10 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     borderRadius: '999px',
                     marginBottom: '4px'
                   }}>
-                    👨‍💼 MALİ MÜŞAVİR & İŞLETME VERGİ KALKANI REHBERİ
+                    MALİ MÜŞAVİR & İŞLETME VERGİ KALKANI REHBERİ
                   </span>
                   <h3 style={{ margin: 0, fontSize: isMobileView ? '1rem' : '1.18rem', fontWeight: 900, color: '#ffffff' }}>
-                    🧾 Yıl Sonu %20 KDV Hesaplama & 2026 Kampanya Tablosu
+                    Yıl Sonu %20 KDV Hesaplama & 2026 Kampanya Tablosu
                   </h3>
                 </div>
                 <button
@@ -3888,7 +3888,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     cursor: 'pointer'
                   }}
                 >
-                  ✕ Kapat
+                  Kapat
                 </button>
               </div>
 
@@ -3928,7 +3928,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 marginBottom: '14px'
               }}>
                 <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#7dd3fc', marginBottom: '8px' }}>
-                  🧮 Canlı Model & Fatura KDV / Amortisman Hesaplayıcı
+                  Canlı Model & Fatura KDV / Amortisman Hesaplayıcı
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: isMobileView ? '1fr' : '1.3fr 1fr 1fr', gap: '8px', marginBottom: '10px' }}>
@@ -4028,19 +4028,19 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     </div>
                   </div>
                   <div style={{ background: 'rgba(245, 158, 11, 0.14)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(245,158,11,0.45)' }}>
-                    <div style={{ fontSize: '0.65rem', color: '#fde047', fontWeight: 800 }}>🧾 İndirilecek %20 KDV</div>
+                    <div style={{ fontSize: '0.65rem', color: '#fde047', fontWeight: 800 }}>İndirilecek %20 KDV</div>
                     <div style={{ fontSize: '0.96rem', color: '#fde047', fontWeight: 900, marginTop: '2px' }}>
                       {kdvAmountTl.toLocaleString('tr-TR')} ₺
                     </div>
                   </div>
                   <div style={{ background: 'rgba(56, 189, 248, 0.14)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(56,189,248,0.4)' }}>
-                    <div style={{ fontSize: '0.65rem', color: '#7dd3fc', fontWeight: 800 }}>📉 1. Yıl Tam Amortisman (%20)</div>
+                    <div style={{ fontSize: '0.65rem', color: '#7dd3fc', fontWeight: 800 }}>1. Yıl Tam Amortisman (%20)</div>
                     <div style={{ fontSize: '0.92rem', color: '#38bdf8', fontWeight: 900, marginTop: '2px' }}>
                       {firstYearDepTl.toLocaleString('tr-TR')} ₺
                     </div>
                   </div>
                   <div style={{ background: 'rgba(16, 185, 129, 0.18)', padding: '8px 10px', borderRadius: '8px', border: '1.5px solid #10b981' }}>
-                    <div style={{ fontSize: '0.65rem', color: '#6ee7b7', fontWeight: 800 }}>✅ 1. Yıl Toplam KDV + Vergi Kalkanı</div>
+                    <div style={{ fontSize: '0.65rem', color: '#6ee7b7', fontWeight: 800 }}>1. Yıl Toplam KDV + Vergi Kalkanı</div>
                     <div style={{ fontSize: '0.98rem', color: '#4ade80', fontWeight: 900, marginTop: '2px' }}>
                       ~{totalFirstYearGainTl.toLocaleString('tr-TR')} ₺
                     </div>
@@ -4051,7 +4051,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               {/* 2026 Kampanya & KDV Özet Tablosu */}
               <div style={{ marginBottom: '14px' }}>
                 <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#f8fafc', marginBottom: '6px' }}>
-                  📊 2026 IVECO Ana Segmentler KDV, Amortisman & Kredi Kampanya Tablosu
+                  2026 IVECO Ana Segmentler KDV, Amortisman & Kredi Kampanya Tablosu
                 </div>
                 <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid rgba(148, 163, 184, 0.25)' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: isMobileView ? '0.68rem' : '0.73rem', textAlign: 'left' }}>
@@ -4104,7 +4104,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     gap: '6px'
                   }}
                 >
-                  👨‍💼 Bu KDV & Kampanya Tablosunu Mali Müşavirime / Muhasebecime Gönder
+                  Bu KDV & Kampanya Tablosunu Mali Müşavirime / Muhasebecime Gönder
                 </button>
 
                 <button
@@ -4128,7 +4128,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     gap: '6px'
                   }}
                 >
-                  ⚡ Yıl Bitmeden Şasi Faturası & Proforma İste (Can Murat)
+                  Yıl Bitmeden Şasi Faturası & Proforma İste (Can Murat)
                 </button>
               </div>
             </div>

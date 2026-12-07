@@ -312,7 +312,7 @@ export default function PipelineOpportunityModal({
         }
       }
 
-      toast.success(`"${finalCompanyName}" Pipeline'a başarıyla kaydedildi! 🎉`, { id: toastId });
+      toast.success(`"${finalCompanyName}" Pipeline'a başarıyla kaydedildi!`, { id: toastId });
       if (onSuccess) onSuccess({ id: customerId, company_name: finalCompanyName, pipeline_stage: pipelineStage });
       onClose();
     } catch (err) {

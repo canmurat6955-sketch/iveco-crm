@@ -172,7 +172,7 @@ export default function CampaignList() {
         tiers_json: JSON.stringify(matrixForm.tiers),
         is_active: true
       });
-      toast.success('Yeni çatı kampanya matrisi kaydedildi! 🎉');
+      toast.success('Yeni çatı kampanya matrisi kaydedildi!');
       setShowAddMatrix(false);
       loadFinancing();
     } catch {
@@ -270,13 +270,13 @@ export default function CampaignList() {
                 className={`btn btn-sm ${financingGroupFilter === 'light_medium' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setFinancingGroupFilter('light_medium')}
               >
-                🚚 L&M (Daily 35, 70C & Eurocargo)
+                L&M (Daily 35, 70C & Eurocargo)
               </button>
               <button
                 className={`btn btn-sm ${financingGroupFilter === 'heavy' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setFinancingGroupFilter('heavy')}
               >
-                🚛 HEAVY (S-Way, T-Way, X-Way)
+                HEAVY (S-Way, T-Way, X-Way)
               </button>
             </div>
             <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
@@ -307,7 +307,7 @@ export default function CampaignList() {
                       alignItems: 'center',
                       gap: 4
                     }}>
-                      ✓✓ %100 OKUNDU
+                     ✓✓ %100 OKUNDU
                     </span>
                     <span style={{
                       background: 'rgba(59, 130, 246, 0.15)',
@@ -647,7 +647,7 @@ export default function CampaignList() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      📥 İndir
+                      İndir
                     </a>
                   )}
                   <button className="btn btn-danger btn-sm" onClick={() => handleDeleteCatalog(c.id)}>Sil</button>
@@ -734,8 +734,8 @@ export default function CampaignList() {
                     value={matrixForm.vehicle_group}
                     onChange={e => setMatrixForm({ ...matrixForm, vehicle_group: e.target.value })}
                   >
-                    <option value="light_medium">🚚 L&M (Daily & Eurocargo)</option>
-                    <option value="heavy">🚛 HEAVY (S-Way, T-Way, X-Way)</option>
+                    <option value="light_medium">L&M (Daily & Eurocargo)</option>
+                    <option value="heavy">HEAVY (S-Way, T-Way, X-Way)</option>
                   </select>
                 </div>
               </div>
@@ -817,7 +817,7 @@ export default function CampaignList() {
           }} onClick={e => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
               <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-heading)' }}>
-                📊 Kuveyt Türk 6 Ay Ödemesiz - Bayi Katkılı Kampanya Tablosu
+                Kuveyt Türk 6 Ay Ödemesiz - Bayi Katkılı Kampanya Tablosu
               </div>
               <button
                 type="button"

@@ -515,7 +515,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                     border: '1px solid rgba(255, 255, 255, 0.08)'
                   }}>
                     <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8', display: 'block', marginBottom: 8, textTransform: 'uppercase' }}>
-                      📐 ŞASİYE UYGUN DIŞTAN KASA ÖLÇÜLERİ:
+                      ŞASİYE UYGUN DIŞTAN KASA ÖLÇÜLERİ:
                     </span>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, textAlign: 'center' }}>
                       <div style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: 8, padding: '6px 4px' }}>
@@ -772,7 +772,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
           fontSize: '0.72rem',
           color: '#cbd5e1'
         }}>
-          <span>⚡ IVECO ERC Otomotiv — Satış Mühendisliği & Şasi Atama Sistemi</span>
+          <span>IVECO ERC Otomotiv — Satış Mühendisliği & Şasi Atama Sistemi</span>
           <span>Boş ağırlıklar şoför ve yakıt dahil resmi teknik föy verileridir.</span>
         </div>
       </div>

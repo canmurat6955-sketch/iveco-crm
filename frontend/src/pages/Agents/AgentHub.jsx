@@ -276,7 +276,7 @@ export default function AgentHub() {
       >
         <div>
           <h1 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>
-            🤖 IVECO ERC Otonom AI Satış Ekibi (Merkezi Orchestrator)
+            IVECO ERC Otonom AI Satış Ekibi (Merkezi Orchestrator)
           </h1>
           <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <span>
@@ -472,7 +472,7 @@ export default function AgentHub() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {[
           { id: 'inbox', label: `✅ Onay Kutusu (${stats.pending_approval ?? 0})` },
-          { id: 'chain', label: '🚀 Görev Zinciri (Hakan→Kaan→Selin→Emre→Deniz)' },
+          { id: 'chain', label: 'Görev Zinciri (Hakan→Kaan→Selin→Emre→Deniz)' },
           { id: 'test_center', label: `🧪 Agent Test Merkezi (DRY RUN • ${scenarios.length})` },
           { id: 'scheduler', label: `⚙️ Zamanlayıcı & Handoff Akışı (${messages.length})` },
         ].map((tb) => (
@@ -596,7 +596,7 @@ export default function AgentHub() {
 
                     {t.company_name && (
                       <div style={{ fontSize: 12, color: '#93c5fd', marginTop: 4 }}>
-                        🏢 Müşteri: <strong>{t.company_name}</strong> {t.city ? `(${t.city})` : ''} {t.phone ? `• ${t.phone}` : ''}{' '}
+                        Müşteri: <strong>{t.company_name}</strong> {t.city ? `(${t.city})` : ''} {t.phone ? `• ${t.phone}` : ''}{' '}
                         {t.customer_id && (
                           <Link to={`/customers/${t.customer_id}`} style={{ color: '#38bdf8', marginLeft: 6 }}>
                             Kartı Aç ↗
@@ -638,14 +638,14 @@ export default function AgentHub() {
                               onClick={() => handleSaveEditApprove(t, waPhone)}
                               style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#15803d', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
                             >
-                              📲 Kaydet, WhatsApp'ta Gönder & Onayla
+                              Kaydet, WhatsApp'ta Gönder & Onayla
                             </button>
                           )}
                           <button
                             onClick={() => handleSaveEditApprove(t)}
                             style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #16a34a', background: 'transparent', color: '#86efac', fontWeight: 700, cursor: 'pointer' }}
                           >
-                            💾 Kaydet & Onayla (göndermeden)
+                            Kaydet & Onayla (göndermeden)
                           </button>
                           <button
                             onClick={() => setEditingTaskId(null)}
@@ -664,7 +664,7 @@ export default function AgentHub() {
                                 onClick={() => handleApprove(t, waUrl)}
                                 style={{ padding: '6px 12px', borderRadius: 7, border: 'none', background: '#15803d', color: '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                               >
-                                📲 WHATSAPP'TA GÖNDER & ONAYLA
+                                WHATSAPP'TA GÖNDER & ONAYLA
                               </button>
                             )}
                             <button
@@ -677,13 +677,13 @@ export default function AgentHub() {
                               onClick={() => startEdit(t)}
                               style={{ padding: '6px 12px', borderRadius: 7, border: '1px solid #38bdf8', background: 'rgba(56,189,248,0.12)', color: '#7dd3fc', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
-                              ✏️ DÜZENLE
+                              DÜZENLE
                             </button>
                             <button
                               onClick={() => handleReject(t)}
                               style={{ padding: '6px 12px', borderRadius: 7, border: '1px solid #ef4444', background: 'rgba(239,68,68,0.12)', color: '#fca5a5', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
-                              ❌ REDDET
+                              REDDET
                             </button>
                           </>
                         )}
@@ -694,7 +694,7 @@ export default function AgentHub() {
                             rel="noreferrer"
                             style={{ padding: '6px 12px', borderRadius: 7, background: '#15803d', color: '#fff', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}
                           >
-                            💬 WhatsApp Taslağını Aç
+                            WhatsApp Taslağını Aç
                           </a>
                         )}
                       </div>
@@ -717,7 +717,7 @@ export default function AgentHub() {
             border: '1px solid rgba(56,189,248,0.25)',
           }}
         >
-          <h3 style={{ marginTop: 0 }}>🚀 Uçtan Uca Satış Hattı Zinciri (Hakan → Kaan → Selin → Emre → Deniz → Hakan)</h3>
+          <h3 style={{ marginTop: 0 }}>Uçtan Uca Satış Hattı Zinciri (Hakan → Kaan → Selin → Emre → Deniz → Hakan)</h3>
           <textarea
             rows={2}
             value={chainGoal}
@@ -797,7 +797,7 @@ export default function AgentHub() {
         >
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 14 }}>
             <div>
-              <h3 style={{ margin: 0 }}>🧪 Agent Test Merkezi (DRY RUN — 8 Ajan × 5 Senaryo = 40 Test)</h3>
+              <h3 style={{ margin: 0 }}>Agent Test Merkezi (DRY RUN — 8 Ajan × 5 Senaryo = 40 Test)</h3>
               <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 3 }}>
                 Gerçek DB verisini okur, tool allowlist & deterministik matematik & güvenlik kurallarını doğrular; canlı müşteriye yazmaz veya mesaj göndermez.
               </div>
@@ -893,7 +893,7 @@ export default function AgentHub() {
       {activeTab === 'scheduler' && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))', gap: 14 }}>
           <div style={{ padding: 14, borderRadius: 12, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(148,163,184,0.2)' }}>
-            <h3 style={{ marginTop: 0 }}>⚙️ Ajan Bazlı Akıllı Zamanlayıcı</h3>
+            <h3 style={{ marginTop: 0 }}>Ajan Bazlı Akıllı Zamanlayıcı</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {schedules.map((sc) => (
                 <div
@@ -951,7 +951,7 @@ export default function AgentHub() {
           </div>
 
           <div style={{ padding: 14, borderRadius: 12, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(148,163,184,0.2)' }}>
-            <h3 style={{ marginTop: 0 }}>🔀 Yapısal Görev Devirleri (Structured Handoffs)</h3>
+            <h3 style={{ marginTop: 0 }}>Yapısal Görev Devirleri (Structured Handoffs)</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 420, overflowY: 'auto' }}>
               {messages.map((m) => (
                 <div key={m.id} style={{ padding: 8, borderRadius: 8, background: 'rgba(30,41,59,0.7)', fontSize: 12 }}>

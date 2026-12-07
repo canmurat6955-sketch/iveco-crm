@@ -11,28 +11,28 @@ import { IVECO_PRICING_CATALOG } from '../../data/ivecoPricingCatalog';
 import toast from 'react-hot-toast';
 
 const QUICK_OUTCOMES = [
-  { id: 'interested', label: '🔥 Ulaşıldı — İlgili / Sıcak', note: 'Müşteriyle görüşüldü, araçlarla ilgileniyor.' },
-  { id: 'quote', label: '📄 Fiyat / Teklif İstedi', note: 'Fiyat ve kredi/proforma teklifi talep etti.' },
-  { id: 'tradein', label: '🔄 Takas Aracı Var', note: 'Mevcut aracını takasa verip yenilemek istiyor.' },
-  { id: 'busy', label: '⏳ Meşgul / Tekrar Aranacak', note: 'Şu an müsait değil, tekrar aranacak.' },
-  { id: 'no_need', label: '❄️ Şu An İhtiyacı Yok', note: 'Şu an alım planı yok, ileride takip edilecek.' }
+  { id: 'interested', label: 'Ulaşıldı — İlgili / Sıcak', note: 'Müşteriyle görüşüldü, araçlarla ilgileniyor.' },
+  { id: 'quote', label: 'Fiyat / Teklif İstedi', note: 'Fiyat ve kredi/proforma teklifi talep etti.' },
+  { id: 'tradein', label: 'Takas Aracı Var', note: 'Mevcut aracını takasa verip yenilemek istiyor.' },
+  { id: 'busy', label: 'Meşgul / Tekrar Aranacak', note: 'Şu an müsait değil, tekrar aranacak.' },
+  { id: 'no_need', label: 'Şu An İhtiyacı Yok', note: 'Şu an alım planı yok, ileride takip edilecek.' }
 ];
 
 const OBJECTION_SCRIPTS = [
   {
-    title: '💬 "Fiyatlar yüksek / Nakit sıkışık" diyen müşteriye:',
+    title: '"Fiyatlar yüksek / Nakit sıkışık" diyen müşteriye:',
     script: 'Aracın fatura bedelinin içerisindeki %20 KDV tutarını doğrudan vergiden düşüyorsunuz. Ayrıca elinizdeki mevcut aracı takas peşinatına sayıp üstüne 1.000.000 TL için 12 Ay %0 Faiz (aylık 83.333 TL) kredi kullandığınızda nakdinize dokunmadan aracı filoya katabiliyorsunuz.'
   },
   {
-    title: '💬 "Rakip marka (F. / M.) bakıyoruz" diyen müşteriye:',
+    title: '"Rakip marka (F. / M.) bakıyoruz" diyen müşteriye:',
     script: 'Daily ve S-Way serimizde C-kesitli gerçek kamyon şasisi ve Hi-Matic 8 ileri tam otomatik şanzıman var. Uzun yolda ve dağıtımda muadil rakiplere göre 100 km’de ortalama 1.5 - 2.5 litre yakıt avantajı ve baskı-balata masrafını sıfırlayan tork konvertörlü yapı sunuyoruz.'
   },
   {
-    title: '💬 "Şu an araç ihtiyacım yok" diyen müşteriye:',
+    title: '"Şu an araç ihtiyacım yok" diyen müşteriye:',
     script: 'Hiç sorun değil, ben size WhatsApp’tan 2026 şasi fiyatlarımızı ve Takas + Kredi hesaplayıcımızı içeren özel katalog linkimizi bırakıyorum; dilediğiniz zaman kendi aracınızın takas değerini girip aylık taksitleri inceleyebilirsiniz.'
   },
   {
-    title: '💬 "7 tonluk veya şehir içi dağıtım aracı arıyorum" diyene:',
+    title: '"7 tonluk veya şehir içi dağıtım aracı arıyorum" diyene:',
     script: 'Kamyon yasağına takılmadan ve dar sokaklarda manevra kaybetmeden 4 - 4.5 ton net yük taşıyabilen sınıfındaki tek gerçek kamyon şasili araç IVECO Daily 70C serisidir.'
   }
 ];
@@ -164,7 +164,7 @@ export default function OfficeQuickAssistantDrawer() {
           sales_notes: notes.trim() || 'Ofis hızlı görüşme kaydı ile eklendi.'
         });
         targetCustomer = createRes.data;
-        toast.success(`🆕 "${companyTitle}" yeni müşteri olarak eklendi!`);
+        toast.success(`"${companyTitle}" yeni müşteri olarak eklendi!`);
       }
 
       const nextDate = new Date(Date.now() + followUpDays * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
@@ -177,7 +177,7 @@ export default function OfficeQuickAssistantDrawer() {
         next_action_date: nextDate
       });
 
-      toast.success(`✅ ${targetCustomer.company_name} görüşmesi kaydedildi ve ${followUpDays} gün sonraya takip kuruldu!`);
+      toast.success(`${targetCustomer.company_name} görüşmesi kaydedildi ve ${followUpDays} gün sonraya takip kuruldu!`);
 
       if (alsoSendVip && (targetCustomer.phone || rawInput.replace(/\D/g, '').length >= 10)) {
         sendCustomerVipPortalWhatsApp(
@@ -239,7 +239,7 @@ export default function OfficeQuickAssistantDrawer() {
           }}
         >
           <FiPhoneCall size={16} color="#38bdf8" />
-          <span>📞 Hızlı Görüşme Kaydı & Kopya Kağıdı</span>
+          <span>Hızlı Görüşme Kaydı & Kopya Kağıdı</span>
           <span style={{
             background: 'rgba(56, 189, 248, 0.2)',
             color: '#7dd3fc',
@@ -293,7 +293,7 @@ export default function OfficeQuickAssistantDrawer() {
             }}>
               <div>
                 <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>
-                  ⚡ Ofis Satış Asistanı (Satış Sorumlusu Can Murat)
+                  Ofis Satış Asistanı (Satış Sorumlusu Can Murat)
                 </div>
                 <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '2px' }}>
                   Telefon/WhatsApp kaydı gir veya konuşurken fiyat/argüman oku
@@ -407,7 +407,7 @@ export default function OfficeQuickAssistantDrawer() {
                         cursor: 'pointer'
                       }}
                     >
-                      📞 Telefonla Görüştüm
+                      Telefonla Görüştüm
                     </button>
                     <button
                       type="button"
@@ -424,7 +424,7 @@ export default function OfficeQuickAssistantDrawer() {
                         cursor: 'pointer'
                       }}
                     >
-                      💬 WhatsApp'tan Yazıştım
+                      WhatsApp'tan Yazıştım
                     </button>
                   </div>
 
@@ -698,7 +698,7 @@ export default function OfficeQuickAssistantDrawer() {
                     padding: '12px'
                   }}>
                     <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#34d399', marginBottom: '6px' }}>
-                      💳 1.000.000 TL Ticari Kredi Hazır Taksit Tablosu
+                      1.000.000 TL Ticari Kredi Hazır Taksit Tablosu
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', textAlign: 'center' }}>
                       <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '7px' }}>
@@ -719,7 +719,7 @@ export default function OfficeQuickAssistantDrawer() {
                   {/* Hızlı 2026 Fiyat Arama */}
                   <div>
                     <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px' }}>
-                      🚛 2026 Model Hızlı Fiyat & %20 KDV Kalkanı Bak:
+                      2026 Model Hızlı Fiyat & %20 KDV Kalkanı Bak:
                     </div>
                     <input
                       type="text"
@@ -776,7 +776,7 @@ export default function OfficeQuickAssistantDrawer() {
                   {/* Telefonda Birebir Okunacak Hazır Argümanlar */}
                   <div>
                     <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px' }}>
-                      🎯 Telefonda Müşteriye Birebir Okunacak İtiraz Cevapları:
+                      Telefonda Müşteriye Birebir Okunacak İtiraz Cevapları:
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {OBJECTION_SCRIPTS.map((obj, i) => (
@@ -808,7 +808,7 @@ export default function OfficeQuickAssistantDrawer() {
                   const socialCards = [
                     {
                       id: 'wa_ozel',
-                      badge: '💬 1. WhatsApp Özelden Müşterilerle Paylaşım (Birebir Davet)',
+                      badge: '1. WhatsApp Özelden Müşterilerle Paylaşım (Birebir Davet)',
                       color: '#10b981',
                       link: `${origin}/fiyat-listesi?ref=wa_ozel`,
                       desc: 'Özelden gönderdiğin müşteriler tıkladığında "💬 WhatsApp Özel Davet Ziyaretçisi" olarak düşer. (CRM içinden gönderirsen müşterinin adı ve firmasıyla düşer!)',
@@ -824,7 +824,7 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'wa_grup',
-                      badge: '🚚 2. Nakliye & Lojistik WhatsApp Grupları',
+                      badge: '2. Nakliye & Lojistik WhatsApp Grupları',
                       color: '#f59e0b',
                       link: `${origin}/fiyat-listesi?ref=wa_grup`,
                       desc: 'Nakliyeci, kamyoncu ve lojistik WhatsApp gruplarından tıklayanlar "🚚 Nakliye WhatsApp Grubu Ziyaretçisi" olarak düşer.',
@@ -841,7 +841,7 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'fb_grup',
-                      badge: '📘 2B. Facebook Kamyoncu, Nakliyeci & Ticari Araç Grupları',
+                      badge: '2B. Facebook Kamyoncu, Nakliyeci & Ticari Araç Grupları',
                       color: '#1877F2',
                       link: `${origin}/fiyat-listesi?ref=fb_grup`,
                       desc: 'Facebook gruplarından tıklayanlar Niyet Radarına "📘 Facebook Grubu Ziyaretçisi" olarak düşer.',
@@ -858,10 +858,10 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'wa_durum',
-                      badge: '🟢 3. WhatsApp Durum (Status) — En Güçlü Kanca',
+                      badge: '3. WhatsApp Durum (Status) — En Güçlü Kanca',
                       color: '#22c55e',
                       link: `${origin}/fiyat-listesi?ref=wa_durum`,
-                      desc: 'Durumdan tıklayanlar Dashboard’a "🟢 WhatsApp Durum Ziyaretçisi" olarak düşer.',
+                      desc: 'Durumdan tıklayanlar Dashboard’a "WhatsApp Durum Ziyaretçisi" olarak düşer.',
                       text:
                         `🚛 2026 IVECO Canlı Fiyat, Takas & Kredi Hesaplama Ekranımız Açıldı!\n\n` +
                         `Kimseyi aramanıza gerek kalmadan tek tıkla:\n` +
@@ -874,10 +874,10 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'linkedin',
-                      badge: '💼 4. LinkedIn Kurumsal Filo & Lojistik Lansmanı',
+                      badge: '4. LinkedIn Kurumsal Filo & Lojistik Lansmanı',
                       color: '#38bdf8',
                       link: `${origin}/fiyat-listesi?ref=linkedin`,
-                      desc: 'LinkedIn’den tıklayan filo yöneticileri "💼 LinkedIn Ziyaretçisi" olarak düşer.',
+                      desc: 'LinkedIn’den tıklayan filo yöneticileri "LinkedIn Ziyaretçisi" olarak düşer.',
                       text:
                         `Ticari araç ve filo yatırımlarında telefon trafiğine girmeden, 30 saniyede şeffaf fizibilite çıkarabileceğiniz "IVECO ERC Dijital Showroom & Finansman Merkezi" yayında. 🚛📈\n\n` +
                         `Platform üzerinden doğrudan:\n` +
@@ -891,7 +891,7 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'instagram',
-                      badge: '📸 5. Instagram Biyografi, Hikaye (Story) & Reels',
+                      badge: '5. Instagram Biyografi, Hikaye (Story) & Reels',
                       color: '#ec4899',
                       link: `${origin}/fiyat-listesi?ref=instagram`,
                       desc: 'Profilinden, Hikaye (Link Sticker) veya Reels’ten tıklayanlar "📸 Instagram Ziyaretçisi" olarak düşer.',
@@ -910,7 +910,7 @@ export default function OfficeQuickAssistantDrawer() {
 
                   const copyToClipboard = (val, label) => {
                     navigator.clipboard.writeText(val);
-                    toast.success(`✅ ${label} panoya kopyalandı!`);
+                    toast.success(`${label} panoya kopyalandı!`);
                   };
 
                   return (
@@ -924,7 +924,7 @@ export default function OfficeQuickAssistantDrawer() {
                         color: '#a7f3d0',
                         lineHeight: 1.45
                       }}>
-                        📡 Aşağıdaki özel takip linklerinden birini paylaştığında, tıklayan kişi form doldurmasa bile Gösterge Panelindeki <strong>Canlı Müşteri Ayak İzi</strong> kutuna hangi sosyal medyadan geldiğiyle birlikte düşer ve zil çalar!
+                        Aşağıdaki özel takip linklerinden birini paylaştığında, tıklayan kişi form doldurmasa bile Gösterge Panelindeki <strong>Canlı Müşteri Ayak İzi</strong> kutuna hangi sosyal medyadan geldiğiyle birlikte düşer ve zil çalar!
                       </div>
 
                       {socialCards.map(card => (
@@ -974,7 +974,7 @@ export default function OfficeQuickAssistantDrawer() {
                                 cursor: 'pointer'
                               }}
                             >
-                              🔗 Sadece Linki Kopyala
+                              Sadece Linki Kopyala
                             </button>
                             <button
                               type="button"
@@ -991,7 +991,7 @@ export default function OfficeQuickAssistantDrawer() {
                                 cursor: 'pointer'
                               }}
                             >
-                              📋 Hazır Metni + Linki Kopyala
+                              Hazır Metni + Linki Kopyala
                             </button>
                           </div>
                         </div>

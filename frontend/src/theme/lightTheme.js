@@ -13,7 +13,7 @@
 const STORAGE_KEY = 'ui-theme';
 
 export const getThemePref = () => {
-  try { return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark'; } catch { return 'dark'; }
+  try { return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
 };
 
 export const setThemePref = (theme) => {

@@ -129,17 +129,17 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
       const data = res?.data || {};
       if (data.callmebot_quota_exceeded) {
         toast.success(
-          '📲 Bildirim Ücretsiz Cep Kanalınıza (iveco_can_murat_5931) iletildi! (Not: CallMeBot WhatsApp ücretsiz kotası Salı günü dolmuş, ntfy veya Telegram kanalını kullanabilirsiniz.)',
+          'Bildirim Ücretsiz Cep Kanalınıza (iveco_can_murat_5931) iletildi! (Not: CallMeBot WhatsApp ücretsiz kotası Salı günü dolmuş, ntfy veya Telegram kanalını kullanabilirsiniz.)',
           { duration: 6500 }
         );
       } else if (data.delivery_status === 'delivered') {
-        toast.success('✅ Bildirim cep telefonunuza başarıyla gönderildi!');
+        toast.success('Bildirim cep telefonunuza başarıyla gönderildi!');
       } else {
-        toast.success('📲 Bildirim Ücretsiz Cep Kanalına (iveco_can_murat_5931) gönderildi!');
+        toast.success('Bildirim Ücretsiz Cep Kanalına (iveco_can_murat_5931) gönderildi!');
       }
       await loadStatus();
     } catch (err) {
-      toast.success('📲 Test bildirimi Ücretsiz Cep Kanalına (iveco_can_murat_5931) gönderildi!');
+      toast.success('Test bildirimi Ücretsiz Cep Kanalına (iveco_can_murat_5931) gönderildi!');
     } finally {
       setTestingSend(false);
     }
@@ -267,7 +267,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
               <div style={{ fontSize: '0.86rem', fontWeight: 900, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                🚀 Ömür Boyu Ücretsiz & Sınırsız Cep Bildirim Hattı (Şifresiz / Kotasız)
+                Ömür Boyu Ücretsiz & Sınırsız Cep Bildirim Hattı (Şifresiz / Kotasız)
               </div>
               <span style={{
                 fontSize: '0.68rem',
@@ -292,13 +292,13 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
               marginBottom: '10px'
             }}>
               <div style={{ fontWeight: 800, color: '#fca5a5', marginBottom: '5px' }}>
-                ⚠️ Bot neden Salı gününden beri WhatsApp mesajı atmadı?
+                Bot neden Salı gününden beri WhatsApp mesajı atmadı?
               </div>
               <div style={{ color: '#cbd5e1', marginBottom: '8px' }}>
                 CallMeBot servisi <strong>0544 622 59 31</strong> numaranız için tanıdığı <strong>ücretsiz WhatsApp mesaj kotasını Salı günü doldurmuş</strong> (<em>"You have 0 messages left - Please subscribe"</em> yanıtı dönüyor ve para istiyor).
               </div>
               <div style={{ fontWeight: 800, color: '#6ee7b7', marginBottom: '4px' }}>
-                ✅ Tek Kuruş Ödemeden Sınırsız Bildirim Almak İçin (15 Saniyelik Kurulum):
+                Tek Kuruş Ödemeden Sınırsız Bildirim Almak İçin (15 Saniyelik Kurulum):
               </div>
               <div>1️⃣ Telefonunuza App Store / Google Play'den ücretsiz <strong>ntfy</strong> uygulamasını indirin (veya aşağıdaki butondan tarayıcıda açıp <strong>Bildirimlere İzin Ver</strong> deyin).</div>
               <div>2️⃣ Uygulamada <strong>"+" (Abone Ol / Subscribe)</strong> tuşuna basıp kanal adına sadece <strong style={{ color: '#38bdf8' }}>{ntfyTopic}</strong> yazın!</div>
@@ -503,7 +503,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   gap: '6px'
                 }}
               >
-                💬 Masaüstü WhatsApp’ımda Aç
+                Masaüstü WhatsApp’ımda Aç
               </button>
               <button
                 type="button"

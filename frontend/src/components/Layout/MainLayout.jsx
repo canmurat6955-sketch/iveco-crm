@@ -112,7 +112,7 @@ export default function MainLayout() {
               }}
               title="Hızlı Görüşme Kaydı & Kopya Kağıdı"
             >
-              📞 Kayıt
+              Kayıt
             </button>
           </div>
         </div>

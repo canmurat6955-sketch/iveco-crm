@@ -8,7 +8,7 @@ const INTEREST_LEVELS = [
   { value: 'low', label: 'Düşük', color: '#3b82f6' },
   { value: 'medium', label: 'Orta', color: '#f59e0b' },
   { value: 'high', label: 'Yüksek', color: '#f97316' },
-  { value: 'purchase_ready', label: 'Satın Alma Aşamasında 🔥', color: '#ef4444' },
+  { value: 'purchase_ready', label: 'Satın Alma Aşamasında', color: '#ef4444' },
 ];
 
 const PURCHASE_TIMEFRAMES = [
@@ -151,10 +151,10 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
 
       if (existingInterest) {
         await vehiclesApi.updateCustomerInterest(existingInterest.id, payload);
-        toast.success('Araç ilgisi başarıyla güncellendi 🚚');
+        toast.success('Araç ilgisi başarıyla güncellendi');
       } else {
         await vehiclesApi.createCustomerInterest(customerId, payload);
-        toast.success('Araç ilgisi başarıyla eklendi 🎉');
+        toast.success('Araç ilgisi başarıyla eklendi');
       }
 
       onSuccess();

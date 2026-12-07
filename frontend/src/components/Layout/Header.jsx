@@ -171,8 +171,10 @@ export default function Header() {
               padding: '1px 5px',
               fontSize: '10px',
               fontWeight: 700,
-              color: '#f1f5f9'
-            }}>⌘K</kbd>
+              color: '#f1f5f9',
+              whiteSpace: 'nowrap',
+              fontFamily: 'inherit'
+            }}>Ctrl K</kbd>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', marginLeft: '8px' }}>

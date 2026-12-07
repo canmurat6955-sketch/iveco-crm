@@ -1468,7 +1468,7 @@ export default function IntentRadar() {
       }
     ]);
 
-    toast.success(`📊 Akıllı Excel Raporu (.xlsx) 3 ayrı sekme ve düzenlenmiş sütunlarla indirildi!`);
+    toast.success(`Akıllı Excel Raporu (.xlsx) 3 ayrı sekme ve düzenlenmiş sütunlarla indirildi!`);
   };
 
   const toggleExpandVisitor = (key) => {
@@ -1538,7 +1538,7 @@ export default function IntentRadar() {
             title="3 Ayrı Sekmeli (1-Aranacak Müşteriler, 2-Yönetici Özeti, 3-Anonim Ziyaretçiler) Düzenli Excel (.xlsx) İndir"
           >
             <FiDownload size={16} />
-            📊 Excel İndir (.xlsx)
+            Excel İndir (.xlsx)
           </button>
 
           <button
@@ -1584,7 +1584,7 @@ export default function IntentRadar() {
             title="WhatsApp Durum için 16 saniyelik geçişli Dijital Katalog Kullanım Kılavuzu Videosu üret ve indir"
           >
             <FiVideo size={15} />
-            🎬 WA Kılavuz Videosu
+            WA Kılavuz Videosu
           </button>
 
           <button
@@ -1946,7 +1946,7 @@ export default function IntentRadar() {
                     cursor: 'pointer'
                   }}
                 >
-                  Filtreyi Kaldır ✕
+                  Filtreyi Kaldır 
                 </button>
               )}
             </div>
@@ -2022,7 +2022,7 @@ export default function IntentRadar() {
                     cursor: 'pointer'
                   }}
                 >
-                  Tüm Kanallar ✕
+                  Tüm Kanallar 
                 </button>
               )}
             </div>
@@ -2072,7 +2072,7 @@ export default function IntentRadar() {
             {reportAnalytics.cityBreakdown.length > 0 && (
               <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border-color)' }}>
                 <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '8px' }}>
-                  📍 İL / BÖLGE DAĞILIMI:
+                  İL / BÖLGE DAĞILIMI:
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {reportAnalytics.cityBreakdown.map(cb => (
@@ -2341,7 +2341,7 @@ export default function IntentRadar() {
                         ) && (
                           <div style={{ marginTop: '6px', padding: '6px 8px', background: 'rgba(245, 158, 11, 0.12)', border: '1px dashed rgba(245, 158, 11, 0.45)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                             <span style={{ fontSize: '0.7rem', color: '#fde68a', fontWeight: 700 }}>
-                              📸 Müşteri cihazında 4 resmi seçip WhatsApp'a geçti
+                              Müşteri cihazında 4 resmi seçip WhatsApp'a geçti
                             </span>
                             {signal.phone && (
                               <button
@@ -2367,7 +2367,7 @@ export default function IntentRadar() {
                                   cursor: 'pointer'
                                 }}
                               >
-                                💬 4 Resmi WhatsApp'tan İste
+                                4 Resmi WhatsApp'tan İste
                               </button>
                             )}
                           </div>
@@ -2396,7 +2396,7 @@ export default function IntentRadar() {
                                   cursor: 'pointer'
                                 }}
                               >
-                                🔍 Büyüt / İncele
+                                Büyüt / İncele
                               </button>
                             </div>
                             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -2455,7 +2455,7 @@ export default function IntentRadar() {
                                 }}
                                 title="Hemen Ara"
                               >
-                                📞 Ara
+                                Ara
                               </a>
                               <button
                                 onClick={() => handleOpenWhatsApp(signal)}
@@ -2471,7 +2471,7 @@ export default function IntentRadar() {
                                 }}
                                 title="WhatsApp Mesajı Gönder"
                               >
-                                💬 WA
+                                WA
                               </button>
                             </>
                           )}
@@ -2590,7 +2590,7 @@ export default function IntentRadar() {
                           fontSize: '11px',
                           fontWeight: 700
                         }}>
-                          ✓ CRM Kayıtlı
+                         ✓ CRM Kayıtlı
                         </span>
                       )}
                     </div>
@@ -2878,7 +2878,7 @@ export default function IntentRadar() {
                           }}
                           title="Üstyapıyı beklemeden şasi faturası + %20 KDV + 1M TL %0 faiz kampanya tablosu linkini WhatsApp'tan gönder"
                         >
-                          🧾 Yıl Sonu KDV & Şasi Faturası Linki
+                          Yıl Sonu KDV & Şasi Faturası Linki
                         </button>
                       </div>
                     ) : (
@@ -3284,23 +3284,23 @@ export default function IntentRadar() {
             {(() => {
               const statusTemplates = [
                 {
-                  label: '📲 1. Senaryo: Canlı Kılavuz',
+                  label: '1. Senaryo: Canlı Kılavuz',
                   text: `📲 Peşinatınızı seçip 5 bankada 2026 IVECO taksit ve KDV planınızı canlı hesaplayın 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kilavuz`
                 },
                 {
-                  label: '🔄 2. Senaryo: Takas + Kredi',
+                  label: '2. Senaryo: Takas + Kredi',
                   text: `🔄 Aracınızı takasa verince sıfır IVECO ayda kaç TL'ye gelir? 1M TL %0 Faizle hesaplayın 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_takas`
                 },
                 {
-                  label: '⏳ 3. Senaryo: 3-6 Ay Ödemesiz',
+                  label: '3. Senaryo: 3-6 Ay Ödemesiz',
                   text: `⏳ Şimdi alın, ilk taksiti 3-6 ay sonra ödeyin: 5 bankada %0 faizli kredi tablosu 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_odemesiz`
                 },
                 {
-                  label: '🧾 4. Senaryo: %20 KDV & İndirim',
+                  label: '4. Senaryo: %20 KDV & İndirim',
                   text: `🧾 Vergi ödemek yerine filoyu yenileyin: %20 KDV avantajı ve 260 Bin TL nakit indirimi 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kdv`
                 },
                 {
-                  label: '⚖️ 5. Senaryo: 35C vs 70C Kantar',
+                  label: '5. Senaryo: 35C vs 70C Kantar',
                   text: `⚖️ B ehliyetli 35C mi, 4.8 tonluk 70C mi? Şasi ve net peşin fiyatları karşılaştırın 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kantar`
                 }
               ];
@@ -3403,7 +3403,7 @@ export default function IntentRadar() {
                         gap: '6px'
                       }}
                     >
-                      <FiVideo size={16} /> 🎬 Kullanım Kılavuzu Videosu İndir
+                      <FiVideo size={16} />  Kullanım Kılavuzu Videosu İndir
                     </button>
 
                     <button
@@ -3483,7 +3483,7 @@ export default function IntentRadar() {
                   cursor: 'pointer'
                 }}
               >
-                ✕ Kapat
+                Kapat
               </button>
             </div>
 
@@ -3519,7 +3519,7 @@ export default function IntentRadar() {
                         textDecoration: 'none'
                       }}
                     >
-                      ⬇ İndir
+                      İndir
                     </a>
                   </div>
                   <img

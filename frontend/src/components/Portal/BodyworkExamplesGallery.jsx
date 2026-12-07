@@ -114,7 +114,7 @@ export default function BodyworkExamplesGallery({
               marginBottom: '6px',
             }}
           >
-            📸 ŞASİ ÜZERİ ÖRNEK ÜSTYAPI (KASA) UYGULAMALARI — FİKİR REHBERİ
+            ŞASİ ÜZERİ ÖRNEK ÜSTYAPI (KASA) UYGULAMALARI — FİKİR REHBERİ
           </div>
           <h3
             style={{
@@ -341,7 +341,7 @@ export default function BodyworkExamplesGallery({
                     borderRadius: '6px',
                   }}
                 >
-                  🔍 Büyüt
+                  Büyüt
                 </span>
               </div>
 
@@ -448,7 +448,7 @@ export default function BodyworkExamplesGallery({
             >
               <div>
                 <div style={{ fontSize: '0.72rem', color: '#fde68a', fontWeight: 800 }}>
-                  📌 ŞASİ ÜZERİ ÖRNEK UYGULAMA (Araçlarımız Şasi Olarak Satılmaktadır)
+                  ŞASİ ÜZERİ ÖRNEK UYGULAMA (Araçlarımız Şasi Olarak Satılmaktadır)
                 </div>
                 <div style={{ fontSize: '0.98rem', color: '#f8fafc', fontWeight: 900 }}>
                   {lightboxItem.title}
@@ -468,7 +468,7 @@ export default function BodyworkExamplesGallery({
                   cursor: 'pointer',
                 }}
               >
-                ✕ Kapat
+                Kapat
               </button>
             </div>
 
@@ -626,7 +626,7 @@ export default function BodyworkExamplesGallery({
                     cursor: 'pointer',
                   }}
                 >
-                  💬 Bu Şasi İçin Satış Sorumlusu Can Murat'tan Fiyat Sor
+                  Bu Şasi İçin Satış Sorumlusu Can Murat'tan Fiyat Sor
                 </button>
 
                 <button

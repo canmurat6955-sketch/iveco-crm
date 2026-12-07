@@ -111,7 +111,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
         // Hata verse bile ziyareti engelleme
       }
 
-      toast.success('Hızlı ziyaret kaydı başarıyla tamamlandı! 🚀', { id: 'save_visit' });
+      toast.success('Hızlı ziyaret kaydı başarıyla tamamlandı!', { id: 'save_visit' });
       if (onSuccess) onSuccess();
       onClose();
     } catch (err) {
@@ -221,7 +221,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
             {showNearbyPick && !selectedCustomer && nearbyCustomers.length > 0 && (
               <div style={{ marginBottom: 10, background: 'rgba(2, 132, 199, 0.08)', border: '1px solid rgba(2, 132, 199, 0.25)', borderRadius: 10, padding: '8px 10px' }}>
                 <span style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700, display: 'block', marginBottom: 6 }}>
-                  📍 Yakınınızdaki Müşteriler (Tek Tıkla Seçin):
+                  Yakınınızdaki Müşteriler (Tek Tıkla Seçin):
                 </span>
                 <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2, scrollbarWidth: 'none' }}>
                   {nearbyCustomers.slice(0, 8).map(nc => (
@@ -382,10 +382,10 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
               {[
-                { key: 'S-Way', label: '🚛 S-Way' },
-                { key: 'Eurocargo', label: '🚚 Eurocargo' },
-                { key: 'Daily', label: '🚐 Daily' },
-                { key: 'T-Way', label: '🚜 T-Way' },
+                { key: 'S-Way', label: 'S-Way' },
+                { key: 'Eurocargo', label: 'Eurocargo' },
+                { key: 'Daily', label: 'Daily' },
+                { key: 'T-Way', label: 'T-Way' },
               ].map(veh => {
                 const isSel = selectedVehicle === veh.key;
                 return (

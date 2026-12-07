@@ -322,7 +322,7 @@ export default function Workbench() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                       <div>
                         <div style={{ fontSize: '14px', fontWeight: 800, color: '#34d399', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span>⚡ Ofis Hızlandırıcı: Seri VIP Link Kuyruğu</span>
+                          <span>Ofis Hızlandırıcı: Seri VIP Link Kuyruğu</span>
                           <span style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#a7f3d0', padding: '2px 8px', borderRadius: '999px', fontSize: '11px' }}>
                             Kuyrukta {vipQueue.length} Firma • Bugün Gönderilen: {sentVipIds.length}
                           </span>
@@ -374,13 +374,13 @@ export default function Workbench() {
                             borderBottom: '1px solid rgba(255,255,255,0.08)'
                           }}>
                             <span style={{ fontSize: '12px', color: '#a7f3d0', fontWeight: 800 }}>
-                              🗣️ Mesaj Konuşma Dili:
+                              Mesaj Konuşma Dili:
                             </span>
                             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                               {[
-                                { id: 'friendly', label: '🤝 Samimi / Tanıdık Esnaf ("Abi merhaba...")' },
-                                { id: 'new_lead', label: '🎯 Yeni Müşteri (İlk Temas)' },
-                                { id: 'corporate_fleet', label: '🏢 Kurumsal Filo (%20 KDV & Çoklu Alım)' }
+                                { id: 'friendly', label: 'Samimi / Tanıdık Esnaf ("Abi merhaba...")' },
+                                { id: 'new_lead', label: 'Yeni Müşteri (İlk Temas)' },
+                                { id: 'corporate_fleet', label: 'Kurumsal Filo (%20 KDV & Çoklu Alım)' }
                               ].map((t) => (
                                 <button
                                   key={t.id}
@@ -444,7 +444,7 @@ export default function Workbench() {
                                   boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)'
                                 }}
                               >
-                                <FiSend size={14} /> 💬 VIP Link Gönder & Sıradakine Geç →
+                                <FiSend size={14} />  VIP Link Gönder & Sıradakine Geç →
                               </button>
                               <button
                                 type="button"
@@ -467,7 +467,7 @@ export default function Workbench() {
                         </div>
                       ) : (
                         <div style={{ fontSize: '13px', color: '#a7f3d0', fontWeight: 700 }}>
-                          🎉 Harika! Kuyruktaki tüm telefonlu firmalara VIP Katalog linkini gönderdin. Şimdi Gösterge Panelindeki Canlı Ayak İzinden tıklayanları takip edebilirsin.
+                          Harika! Kuyruktaki tüm telefonlu firmalara VIP Katalog linkini gönderdin. Şimdi Gösterge Panelindeki Canlı Ayak İzinden tıklayanları takip edebilirsin.
                         </div>
                       )
                     )}

@@ -136,7 +136,7 @@ export default function CardScanner() {
         setLongitude(data.longitude.toString());
       }
       
-      toast.success("Kartvizit başarıyla tarandı! Lütfen bilgileri kontrol edip yönlendirme seçin. ✨", { id: 'ocr_load' });
+      toast.success("Kartvizit başarıyla tarandı! Lütfen bilgileri kontrol edip yönlendirme seçin.", { id: 'ocr_load' });
     } catch (err) {
       toast.error(err.response?.data?.detail || "Tarama sırasında bir hata oluştu.", { id: 'ocr_load' });
     } finally {
@@ -155,7 +155,7 @@ export default function CardScanner() {
         const { latitude: lat, longitude: lng } = position.coords;
         setLatitude(lat.toString());
         setLongitude(lng.toString());
-        toast.success("GPS Konumu alındı! 📍", { id: 'gps_load' });
+        toast.success("GPS Konumu alındı!", { id: 'gps_load' });
 
         try {
           const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
@@ -197,9 +197,9 @@ export default function CardScanner() {
       if (results && results.length > 0) {
         setLatitude(results[0].lat);
         setLongitude(results[0].lon);
-        toast.success(`Adres konumu haritada işaretlendi! 📍`, { id: 'addr_load' });
+        toast.success(`Adres konumu haritada işaretlendi!`, { id: 'addr_load' });
       } else {
-        toast.success(`Varsayılan bölge (${resolvedCity}) konumu atandı. 📍`, { id: 'addr_load' });
+        toast.success(`Varsayılan bölge (${resolvedCity}) konumu atandı.`, { id: 'addr_load' });
       }
     } catch {
       toast.error("Adres arama servisine ulaşılamadı.", { id: 'addr_load' });
@@ -291,7 +291,7 @@ export default function CardScanner() {
         return;
       }
 
-      toast.success("Müşteri kaydedildi ve WhatsApp Bilgi Kartı açılıyor! 🎯", { id: 'route_load' });
+      toast.success("Müşteri kaydedildi ve WhatsApp Bilgi Kartı açılıyor!", { id: 'route_load' });
 
       const defaultMsg = `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı IVECO ${selectedVehicle || 'Daily Şasi'} kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`;
 
@@ -330,7 +330,7 @@ export default function CardScanner() {
         return;
       }
 
-      toast.success(`Firma Satış Pipeline'ına (${pipelineStage.toUpperCase()}) aktarıldı! 🎯`, { id: 'route_load' });
+      toast.success(`Firma Satış Pipeline'ına (${pipelineStage.toUpperCase()}) aktarıldı!`, { id: 'route_load' });
       navigate('/pipeline');
     } finally {
       setRoutingInProgress(false);
@@ -351,7 +351,7 @@ export default function CardScanner() {
         return;
       }
 
-      toast.success("Müşteri bilgileri Proforma ekranına yüklendi! 📄", { id: 'route_load' });
+      toast.success("Müşteri bilgileri Proforma ekranına yüklendi!", { id: 'route_load' });
       navigate('/proforma/quick', {
         state: {
           customer: {
@@ -386,7 +386,7 @@ export default function CardScanner() {
         return;
       }
 
-      toast.success("Müşteri kartı açılıyor! 👤", { id: 'route_load' });
+      toast.success("Müşteri kartı açılıyor!", { id: 'route_load' });
       navigate(`/customers/${record.customerId}`);
     } finally {
       setRoutingInProgress(false);
@@ -413,7 +413,7 @@ export default function CardScanner() {
             className="btn btn-secondary btn-sm"
             style={{ fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}
           >
-            <span>📊 Pipeline'a Git</span>
+            <span>Pipeline'a Git</span>
           </button>
         </div>
       </div>
@@ -556,7 +556,7 @@ export default function CardScanner() {
                 flexWrap: 'wrap',
                 gap: 8
               }}>
-                <span>⚠️ Bu firma veya telefon CRM'de zaten mevcut olabilir: <strong>{duplicate.company_name}</strong></span>
+                <span>Bu firma veya telefon CRM'de zaten mevcut olabilir: <strong>{duplicate.company_name}</strong></span>
                 <button 
                   type="button" 
                   className="btn btn-secondary btn-sm" 
@@ -675,7 +675,7 @@ export default function CardScanner() {
 
             <div className="form-group" style={{ margin: 0 }}>
               <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
-                🌐 Web Sitesi
+                Web Sitesi
               </label>
               <input 
                 className="form-input" 
@@ -727,7 +727,7 @@ export default function CardScanner() {
           {/* Konum Tespiti (GPS / Adres) */}
           <div style={{ background: 'rgba(99, 102, 241, 0.05)', padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(99, 102, 241, 0.2)', marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)' }}>📍 Harita & Konum Belirleme:</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)' }}>Harita & Konum Belirleme:</span>
               <div style={{ display: 'flex', gap: 6 }}>
                 <button 
                   type="button"
@@ -773,7 +773,7 @@ export default function CardScanner() {
               </div>
               <div>
                 <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#f8fafc' }}>
-                  🎯 Akıllı Satış Yönlendirme Merkezi
+                  Akıllı Satış Yönlendirme Merkezi
                 </h4>
                 <p style={{ margin: 0, fontSize: '0.74rem', color: '#94a3b8' }}>
                   Kartviziti kaydederken doğrudan dilediğiniz satış sürecine aktarın:
@@ -784,7 +784,7 @@ export default function CardScanner() {
             {/* A. Hedef Pipeline Aşaması Seçimi */}
             <div style={{ marginBottom: 12 }}>
               <label className="form-label" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
-                📊 Eklenecek Pipeline Aşaması:
+                Eklenecek Pipeline Aşaması:
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
                 {PIPELINE_STAGES.map(st => (
@@ -818,7 +818,7 @@ export default function CardScanner() {
             {/* B. İlgilenilen IVECO Modeli */}
             <div style={{ marginBottom: 12 }}>
               <label className="form-label" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
-                🚛 İlgilenilen IVECO Modeli (Hızlı Seçim):
+                İlgilenilen IVECO Modeli (Hızlı Seçim):
               </label>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {COMMON_VEHICLES.map(v => (
@@ -846,7 +846,7 @@ export default function CardScanner() {
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
                 <label className="form-label" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#cbd5e1', margin: 0 }}>
-                  📝 Satış / Ziyaret Görüşme Notu:
+                  Satış / Ziyaret Görüşme Notu:
                 </label>
                 <VoiceInputButton 
                   onTranscript={t => setSalesNote(prev => (prev ? prev + ' ' + t : t))}
@@ -906,7 +906,7 @@ export default function CardScanner() {
                   boxShadow: '0 4px 14px rgba(79, 70, 229, 0.35)'
                 }}
               >
-                <span>🎯 Satış Pipeline'ına Aktar</span>
+                <span>Satış Pipeline'ına Aktar</span>
                 <FiArrowRight size={15} />
               </button>
 
@@ -930,7 +930,7 @@ export default function CardScanner() {
                 }}
               >
                 <FiFileText size={15} />
-                <span>📄 Hızlı Proforma / Teklif Çıkar</span>
+                <span>Hızlı Proforma / Teklif Çıkar</span>
               </button>
 
               {/* 4. Müşteri Kartını Aç */}
@@ -950,7 +950,7 @@ export default function CardScanner() {
                 }}
               >
                 <FiUser size={15} />
-                <span>👤 Müşteri Kartını Aç</span>
+                <span>Müşteri Kartını Aç</span>
               </button>
             </div>
           </div>

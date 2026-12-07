@@ -96,7 +96,7 @@ export default class ErrorBoundary extends React.Component {
                     cursor: 'pointer'
                   }}
                 >
-                  📋 Hatayı Kopyala
+                  Hatayı Kopyala
                 </button>
               </details>
             )}

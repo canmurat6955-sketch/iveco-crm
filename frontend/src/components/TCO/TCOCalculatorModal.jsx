@@ -254,7 +254,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                   background: segment === 'daily' ? '#059669' : '#e2e8f0', color: segment === 'daily' ? '#fff' : '#334155'
                 }}
               >
-                🚐 Hafif Ticari: Daily (25.000 km Bakım)
+                Hafif Ticari: Daily (25.000 km Bakım)
               </button>
               <button
                 type="button"
@@ -264,7 +264,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                   background: segment === 'eurocargo' ? '#059669' : '#e2e8f0', color: segment === 'eurocargo' ? '#fff' : '#334155'
                 }}
               >
-                🚚 Orta Kamyon: Eurocargo (40.000 km Bakım)
+                Orta Kamyon: Eurocargo (40.000 km Bakım)
               </button>
               <button
                 type="button"
@@ -274,7 +274,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                   background: segment === 'sway' ? '#059669' : '#e2e8f0', color: segment === 'sway' ? '#fff' : '#334155'
                 }}
               >
-                🚛 Çekici: S-Way vs F-MAX & Actros
+                Çekici: S-Way vs F-MAX & Actros
               </button>
             </div>
 
@@ -493,7 +493,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
           <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <span style={{ fontSize: '13px', fontWeight: '700', color: '#166534' }}>
-                💬 Müşteriye Gönderilmeye Hazır WhatsApp Tasarruf Özeti:
+                Müşteriye Gönderilmeye Hazır WhatsApp Tasarruf Özeti:
               </span>
               <button
                 type="button"

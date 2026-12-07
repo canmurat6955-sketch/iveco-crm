@@ -215,7 +215,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
           padding: '8px 14px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 700 }}>✅ ANAHTAR TESLİM</div>
+          <div style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 700 }}>ANAHTAR TESLİM</div>
           <div style={{ fontSize: '0.85rem', color: '#fff', fontWeight: 800 }}>Ruhsata İşli & Garantili</div>
         </div>
       </div>
@@ -295,7 +295,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
         {/* Suitable Sectors */}
         <div style={{ marginBottom: '18px' }}>
           <div style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
-            🎯 EN ÇOK TERCİH EDİLEN SEKTÖRLER
+            EN ÇOK TERCİH EDİLEN SEKTÖRLER
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {activeBody.sectors.map((sec, idx) => (
@@ -329,19 +329,19 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
           marginBottom: '20px'
         }}>
           <div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>📏 Önerilen Kasa Boyu:</div>
+            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Önerilen Kasa Boyu:</div>
             <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>{activeBody.specs.length}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>📐 Kasa Genişliği:</div>
+            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Kasa Genişliği:</div>
             <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>{activeBody.specs.width}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>📦 Palet / Hacim Kapasitesi:</div>
+            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Palet / Hacim Kapasitesi:</div>
             <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#38bdf8', marginTop: '2px' }}>{activeBody.specs.pallets}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>⚖️ Kasa Dara Ağırlığı:</div>
+            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Kasa Dara Ağırlığı:</div>
             <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#fbbf24', marginTop: '2px' }}>{activeBody.specs.tareWeight}</div>
           </div>
         </div>
@@ -349,7 +349,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
         {/* Recommended IVECO Chassis Models */}
         <div style={{ marginBottom: '18px' }}>
           <div style={{ fontSize: '0.74rem', color: '#4ade80', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
-            🚛 BU KASA İÇİN EN UYUMLU IVECO ŞASİLERİ
+            BU KASA İÇİN EN UYUMLU IVECO ŞASİLERİ
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '10px' }}>
             {activeBody.recommendedChassis.map((rc, idx) => (
@@ -376,7 +376,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
         {/* Key Features Bullet points */}
         <div>
           <div style={{ fontSize: '0.74rem', color: '#cbd5e1', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
-            🛡️ ÖNE ÇIKAN DONANIM VE KALİTE STANDARTLARI
+            ÖNE ÇIKAN DONANIM VE KALİTE STANDARTLARI
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '6px' }}>
             {activeBody.features.map((feat, idx) => (

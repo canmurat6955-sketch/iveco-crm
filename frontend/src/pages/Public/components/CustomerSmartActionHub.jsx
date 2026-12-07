@@ -377,7 +377,7 @@ export default function CustomerSmartActionHub({
     const kdvAmount = Math.round(basePrice - basePrice / 1.2);
     const yearlyDepreciation = Math.round((basePrice / 1.2) * 0.2);
     await sendSignalToCrm({
-      tag: '🧾 MALİ MÜŞAVİR VERGİ KALKANI ÖZETİ',
+      tag: 'MALİ MÜŞAVİR VERGİ KALKANI ÖZETİ',
       model: activeModelTitle,
       campaign: `%20 KDV (${kdvAmount.toLocaleString('tr-TR')} TL) İndirim Özeti`,
       notes: `Müşteri mali müşavirine göndermek üzere %20 KDV ve Amortisman vergi özeti talep etti.`
@@ -462,7 +462,7 @@ export default function CustomerSmartActionHub({
             borderRadius: '999px',
             marginBottom: '6px'
           }}>
-            💡 SİZE ÖZEL HIZLI ÇÖZÜM MERKEZİ • SATIŞ SORUMLUSU CAN M.
+            SİZE ÖZEL HIZLI ÇÖZÜM MERKEZİ • SATIŞ SORUMLUSU CAN M.
           </span>
           <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 900, color: '#f8fafc' }}>
             Nasıl İlerlemek İstersiniz? (10 Saniyede Seçin)
@@ -662,7 +662,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'option24h' && (
         <form onSubmit={handleLock24Hours} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(245, 158, 11, 0.35)' }}>
           <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#fbbf24', marginBottom: '6px' }}>
-            🔒 Ortağınızla veya Muhasebecinizle Görüşene Kadar Bu Fiyatı 24 Saat Adınıza Ayıralım
+            Ortağınızla veya Muhasebecinizle Görüşene Kadar Bu Fiyatı 24 Saat Adınıza Ayıralım
           </div>
           <p style={{ fontSize: '0.78rem', color: '#cbd5e1', margin: '0 0 12px', lineHeight: 1.45 }}>
             İncelediğiniz <strong>{activeModelTitle}</strong> modelinin mevcut kampanya fiyatını ve <strong>1.000.000 TL %0 Faiz</strong> kredi kontenjanını hiçbir kapora ödemeden <strong>24 saat boyunca</strong> rezerve etmek için sadece numaranızı yazın:
@@ -707,7 +707,7 @@ export default function CustomerSmartActionHub({
         <div style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
             <div style={{ fontSize: '0.94rem', fontWeight: 900, color: '#34d399' }}>
-              📸 Sanayiye veya Plazaya Gelmeden 4 Resimle 15 Dakikada Takasla Fiyat Alın
+              Sanayiye veya Plazaya Gelmeden 4 Resimle 15 Dakikada Takasla Fiyat Alın
             </div>
             <span style={{
               background: uploadedTradeInCount === 4 ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.2)',
@@ -814,7 +814,7 @@ export default function CustomerSmartActionHub({
                             cursor: 'pointer'
                           }}
                         >
-                          ✕ Kaldır
+                          Kaldır
                         </button>
                       </div>
                     </div>
@@ -904,7 +904,7 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              💬 4 Resmi (Dıştan, İçten, KM, Ruhsat) Doğrudan WhatsApp Sohbetinden Göndermek İstiyorum
+              4 Resmi (Dıştan, İçten, KM, Ruhsat) Doğrudan WhatsApp Sohbetinden Göndermek İstiyorum
             </button>
           </div>
         </div>
@@ -954,7 +954,7 @@ export default function CustomerSmartActionHub({
               cursor: 'pointer'
             }}
           >
-            🧾 Muhasebecime İletmek İçin Bu Vergi & Proforma Tablosunu WhatsApp'ıma Gönderin
+            Muhasebecime İletmek İçin Bu Vergi & Proforma Tablosunu WhatsApp'ıma Gönderin
           </button>
         </div>
       )}
@@ -1020,7 +1020,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'second_hand' && (
         <form onSubmit={handleSecondHandAlert} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(168, 85, 247, 0.4)' }}>
           <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#c084fc', marginBottom: '6px' }}>
-            🔔 Sıfır Araç Bütçenizi Aşıyorsa: Takasa Temiz 2. El IVECO Geldiğinde İlk Size Haber Verelim!
+            Sıfır Araç Bütçenizi Aşıyorsa: Takasa Temiz 2. El IVECO Geldiğinde İlk Size Haber Verelim!
           </div>
           <p style={{ fontSize: '0.76rem', color: '#cbd5e1', margin: '0 0 10px' }}>
             Aradığınız modeli seçip sadece telefon numaranızı bırakın; yetkili servis ekspertizli temiz takas aracı geldiği gün ilk sizi arayalım:
@@ -1070,7 +1070,7 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              🔔 Temiz Araç Geldiğinde Haber Verin
+              Temiz Araç Geldiğinde Haber Verin
             </button>
           </div>
         </form>

@@ -215,14 +215,14 @@ export default function ProformaDetail() {
       if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
         try {
           await navigator.share({ files: [pdfFile], text: shareText });
-          toast.success('📄 Proforma paylaşıldı!', { id: 'pdf-share' });
+          toast.success('Proforma paylaşıldı!', { id: 'pdf-share' });
         } catch (shareErr) {
           if (shareErr?.name === 'AbortError') {
             toast('Paylaşım iptal edildi.', { id: 'pdf-share' });
           } else {
             // iPhone, PDF hazırlanırken geçen süre yüzünden ilk denemeyi engelleyebilir → tek dokunuşla paylaş butonu
             setPendingShare({ file: pdfFile, text: shareText });
-            toast.success('📄 PDF hazır! Alttaki "WhatsApp\'ta Paylaş" butonuna dokunun.', { id: 'pdf-share', duration: 6000 });
+            toast.success('PDF hazır! Alttaki "WhatsApp\'ta Paylaş" butonuna dokunun.', { id: 'pdf-share', duration: 6000 });
           }
         }
         return;
@@ -242,7 +242,7 @@ export default function ProformaDetail() {
         ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(shareText)}`
         : `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
-      toast.success('📄 PDF indirildi! WhatsApp açıldı. Sohbete Ataş (📎) > Belge ile ekleyiniz.', { id: 'pdf-share', duration: 9000 });
+      toast.success('PDF indirildi! WhatsApp açıldı. Sohbete Ataş (ek) > Belge ile ekleyiniz.', { id: 'pdf-share', duration: 9000 });
 
       setTimeout(() => {
         openExternal(wpUrl);
@@ -347,7 +347,7 @@ export default function ProformaDetail() {
               const ps = pendingShare;
               try {
                 await navigator.share({ files: [ps.file], text: ps.text });
-                toast.success('📄 Proforma paylaşıldı!');
+                toast.success('Proforma paylaşıldı!');
               } catch (e) {
                 if (e?.name !== 'AbortError') toast.error('Paylaşım açılamadı, tekrar deneyin.');
               } finally {
@@ -356,7 +356,7 @@ export default function ProformaDetail() {
             }}
             style={{ flex: 1, padding: '16px', borderRadius: 14, border: 'none', background: '#25D366', color: '#fff', fontWeight: 800, fontSize: '1rem', boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }}
           >
-            📤 PDF'i WhatsApp'ta Paylaş
+            PDF'i WhatsApp'ta Paylaş
           </button>
           <button
             type="button"
@@ -406,10 +406,10 @@ export default function ProformaDetail() {
                 cursor: 'pointer'
               }}
             >
-              <FiMessageCircle size={20} /> 📲 PDF Olarak WhatsApp'tan Gönder
+              <FiMessageCircle size={20} />  PDF Olarak WhatsApp'tan Gönder
             </button>
             <div style={{ fontSize: '10.5px', color: '#94a3b8', textAlign: 'center', margin: '4px 0 6px 0' }}>
-              💡 PDF cihazınıza iner. WhatsApp'ta <strong>Ataş (📎) &gt; Belge</strong>'den ekleyiniz.
+              PDF cihazınıza iner. WhatsApp'ta <strong>Ataş (ek) &gt; Belge</strong>'den ekleyiniz.
             </div>
 
             {/* 2. İkincil Butonlar Izgarası */}
@@ -480,7 +480,7 @@ export default function ProformaDetail() {
                 className="btn btn-success btn-sm" 
                 style={{ padding: '8px 14px', display: 'flex', alignItems: 'center', gap: 6, background: '#10b981', borderColor: '#10b981', fontWeight: 800 }}
               >
-                <FiMessageCircle size={16} /> 📲 PDF Olarak WhatsApp'tan Gönder
+                <FiMessageCircle size={16} />  PDF Olarak WhatsApp'tan Gönder
               </button>
               <button onClick={handleDownloadPDF} className="btn btn-primary btn-sm" style={{ padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 6, background: '#1e40af', borderColor: '#1e40af' }}>
                 <FiDownload size={16} /> PDF İndir

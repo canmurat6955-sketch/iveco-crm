@@ -74,37 +74,37 @@ const OSB_OPTIONS = [
 const SECTOR_PRESETS = [
   { 
     id: 'soguk_zincir', 
-    label: '🥩 Soğuk Zincir & Frigo', 
+    label: 'Soğuk Zincir & Frigo', 
     desc: 'Et, Balık, Tavuk, Süt & Dondurma',
     targetVehicle: 'Iveco Daily 35C16 / 50C18 Frigorifik' 
   },
   { 
     id: 'lojistik_ambar', 
-    label: '📦 Nakliyat & Kargo Ambarı', 
+    label: 'Nakliyat & Kargo Ambarı', 
     desc: 'Şehir İçi Dağıtım & Koli Nakliyesi',
     targetVehicle: 'Iveco Daily 35S16 Kapalı Sac / Eurocargo' 
   },
   { 
     id: 'insaat_nalbur', 
-    label: '🏗️ İnşaat, Hafriyat & Nalbur', 
+    label: 'İnşaat, Hafriyat & Nalbur', 
     desc: 'Kereste, Mermer, Hırdavat & Agrega',
     targetVehicle: 'Iveco Daily 35C16 Sac Kasa / 70C18 Damper' 
   },
   { 
     id: 'oto_kurtarma', 
-    label: '🚚 Oto Kurtarma & Çekici', 
+    label: 'Oto Kurtarma & Çekici', 
     desc: '7/24 Yol Yardım & Ağır Kurtarıcı',
     targetVehicle: 'Iveco Daily 70C18 Kayar Kasa Platform' 
   },
   { 
     id: 'firin_unlu', 
-    label: '🍞 Fırın & Ekmek Dağıtımı', 
+    label: 'Fırın & Ekmek Dağıtımı', 
     desc: 'Toplu Ekmek & Unlu Mamul İmalatçıları',
     targetVehicle: 'Iveco Daily 35S14 Panelvan / 35C15 Kasa' 
   },
   { 
     id: 'toptan_gida', 
-    label: '🥫 Toptan Gıda & Meşrubat', 
+    label: 'Toptan Gıda & Meşrubat', 
     desc: 'Su, Meşrubat & Bakliyat Dağıtıcıları',
     targetVehicle: 'Iveco Daily 35C16 / 70C18 Kasa' 
   },
@@ -473,7 +473,7 @@ export default function DiscoveryList() {
           onClick={() => setActiveTab('osb_radar')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          <FiTarget size={15} /> 🎯 OSB & Sektörel Radar
+          <FiTarget size={15} />  OSB & Sektörel Radar
         </button>
         <button 
           className={`btn btn-sm ${activeTab === 'tenders' ? 'btn-primary' : 'btn-secondary'}`}
@@ -496,21 +496,21 @@ export default function DiscoveryList() {
           onClick={() => setActiveTab('new_registrations')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          <FiBriefcase size={15} /> 🏢 Yeni Kurulan Şirketler
+          <FiBriefcase size={15} />  Yeni Kurulan Şirketler
         </button>
         <button 
           className={`btn btn-sm ${activeTab === 'live_search' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('live_search')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          <FiSearch size={15} /> 🔎 Serbest Canlı Arama
+          <FiSearch size={15} />  Serbest Canlı Arama
         </button>
         <button 
           className="btn btn-sm btn-secondary"
           onClick={() => navigate('/intent-radar')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0, borderColor: 'rgba(245, 158, 11, 0.5)', color: '#f59e0b' }}
         >
-          <FiZap size={15} /> 🛰️ Google Arama & Niyet Radarı
+          <FiZap size={15} />  Google Arama & Niyet Radarı
         </button>
       </div>
 
@@ -682,7 +682,7 @@ export default function DiscoveryList() {
                           {biz.phone && <span>📞 {biz.phone}</span>}
                           {biz.google_maps_url && (
                             <a href={biz.google_maps_url} target="_blank" rel="noopener noreferrer" className="ml-3 text-xs" style={{ color: 'var(--accent-blue-light)' }}>
-                              🗺️ Haritada Aç ↗
+                              Haritada Aç ↗
                             </a>
                           )}
                         </div>
@@ -870,7 +870,7 @@ export default function DiscoveryList() {
                             onClick={() => navigate(`/customers/${t.matched_customer_id}`)}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
                           >
-                            ✅ CRM'de Açık Teklif <FiArrowRight size={14} />
+                            CRM'de Açık Teklif <FiArrowRight size={14} />
                           </button>
                         ) : t.contractor_name ? (
                           <button 
@@ -878,7 +878,7 @@ export default function DiscoveryList() {
                             onClick={() => convertTenderToLead(t.id)}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
                           >
-                            🚀 Kazananı CRM'e Aktar
+                            Kazananı CRM'e Aktar
                           </button>
                         ) : null}
                       </div>
@@ -889,7 +889,7 @@ export default function DiscoveryList() {
             ) : (
               <div className="empty-state">
                 <FiInfo size={24} style={{ marginBottom: 8 }} />
-                <p>Seçili il için kayıtlı ihale bulunmuyor. İlan.gov.tr'den canlı kamu ihalelerini taramak için yukarıdaki "📡 İlan.gov.tr Canlı İhale Tara" butonuna tıklayabilirsiniz.</p>
+                <p>Seçili il için kayıtlı ihale bulunmuyor. İlan.gov.tr'den canlı kamu ihalelerini taramak için yukarıdaki " İlan.gov.tr Canlı İhale Tara" butonuna tıklayabilirsiniz.</p>
               </div>
             )}
           </div>
@@ -970,7 +970,7 @@ export default function DiscoveryList() {
                               className="btn btn-primary btn-sm" 
                               onClick={() => convertReferralToLead(r.id)}
                             >
-                              ➕ CRM\'e Aktar
+                              CRM\'e Aktar
                             </button>
                           )}
                         </div>
@@ -1106,7 +1106,7 @@ export default function DiscoveryList() {
                           </button>
                         ) : (
                           <button className="btn btn-primary btn-sm" onClick={() => convertNewCompanyToLead(c.id)}>
-                            ➕ CRM'e Aday Ekle
+                            CRM'e Aday Ekle
                           </button>
                         )}
                       </div>
@@ -1208,8 +1208,8 @@ export default function DiscoveryList() {
             {/* Hızlı Örnek Aramalar - Mobil Uyumlu Yatay Kaydırılabilir Çipler */}
             <div style={{ marginTop: 14 }}>
               <div style={{ fontSize: 11, color: '#94a3b8', fontWeight: 600, marginBottom: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span>⚡ Popüler Sektörel Aramalar (Tek Tıkla Tara):</span>
-                <span className="text-[10px] text-blue-400 sm:hidden">👈 Kaydırın 👉</span>
+                <span>Popüler Sektörel Aramalar (Tek Tıkla Tara):</span>
+                <span className="text-[10px] text-blue-400 sm:hidden">Kaydırın </span>
               </div>
               <div style={{ 
                 display: 'flex', 

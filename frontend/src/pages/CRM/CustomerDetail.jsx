@@ -160,7 +160,7 @@ export default function CustomerDetail() {
     if (!customer) return;
     const link = buildCustomerVipLink();
     navigator.clipboard.writeText(link).then(() => {
-      toast.success(`${customer.company_name} için Sektöre Özel VIP Fiyat & Kredi bağlantısı kopyalandı! 📋`);
+      toast.success(`${customer.company_name} için Sektöre Özel VIP Fiyat & Kredi bağlantısı kopyalandı!`);
     }).catch(() => toast.error('Link kopyalanamadı'));
   };
 
@@ -235,7 +235,7 @@ export default function CustomerDetail() {
         notes: callForm.notes,
         source: 'manual'
       });
-      toast.success('Telefon görüşmesi kaydedildi 📞');
+      toast.success('Telefon görüşmesi kaydedildi');
       setShowCallModal(false);
       setCallForm({ phone_number: customer?.phone || '', direction: 'outbound', duration_minutes: 2, duration_seconds: 30, outcome: 'Olumlu', notes: '' });
       loadCommunications();
@@ -340,7 +340,7 @@ export default function CustomerDetail() {
         toast.success('Filo aracı güncellendi');
       } else {
         await crmApi.addFleetVehicle(id, data);
-        toast.success('Araç filoya eklendi 🎉');
+        toast.success('Araç filoya eklendi');
       }
       setShowAddFleet(false);
       setEditingFleet(null);
@@ -389,7 +389,7 @@ export default function CustomerDetail() {
         toast.success('Hatırlatıcı güncellendi');
       } else {
         await crmApi.addReminder(id, data);
-        toast.success('Hatırlatıcı oluşturuldu ⏰');
+        toast.success('Hatırlatıcı oluşturuldu');
       }
       setShowAddReminder(false);
       setEditingReminder(null);
@@ -710,14 +710,14 @@ export default function CustomerDetail() {
                   title="Müşteriye gidecek VIP portal linkinde hangi sektör araçlarının süzüleceğini seçin"
                 >
                   <option value="auto">🎯 Otomatik Sektör ({detectCustomerSectorKey(customer) === 'all' ? 'Tümü' : detectCustomerSectorKey(customer)})</option>
-                  <option value="all">🏢 Tüm İş Kolları</option>
-                  <option value="gida_frigo">🥩 Gıda & Soğuk Zincir</option>
-                  <option value="kargo_dagitim">📦 Kargo, Dağıtım & Nakliye</option>
-                  <option value="insaat_malzeme">🏗️ İnşaat, Nalbur & Sanayi</option>
-                  <option value="tarim_yem">🌾 Tarım, Yem & Tonajlı Yük</option>
-                  <option value="oto_kurtarma">🛞 Oto Kurtarma & Yol Yardım</option>
-                  <option value="hafriyat_santiye">🚜 Hafriyat & Şantiye</option>
-                  <option value="agir_nakliye">🛣️ Uzun Yol & Çekici</option>
+                  <option value="all">Tüm İş Kolları</option>
+                  <option value="gida_frigo">Gıda & Soğuk Zincir</option>
+                  <option value="kargo_dagitim">Kargo, Dağıtım & Nakliye</option>
+                  <option value="insaat_malzeme">İnşaat, Nalbur & Sanayi</option>
+                  <option value="tarim_yem">Tarım, Yem & Tonajlı Yük</option>
+                  <option value="oto_kurtarma">Oto Kurtarma & Yol Yardım</option>
+                  <option value="hafriyat_santiye">Hafriyat & Şantiye</option>
+                  <option value="agir_nakliye">Uzun Yol & Çekici</option>
                 </select>
 
                 <button
@@ -734,7 +734,7 @@ export default function CustomerDetail() {
                   }}
                   title="Müşterinin sektörüne göre filtrelenmiş VIP Portal linkini WhatsApp'tan gönder"
                 >
-                  <FiMessageSquare size={14} /> 📲 Sektöre Özel VIP Link
+                  <FiMessageSquare size={14} />  Sektöre Özel VIP Link
                 </button>
 
                 <button
@@ -839,10 +839,10 @@ export default function CustomerDetail() {
               Segment:
             </span>
             {[
-              { key: 'A', label: '⭐ A-Segment (Öncelikli)', color: '#f87171' },
-              { key: 'B', label: '🔹 B-Segment (Aktif)', color: '#60a5fa' },
-              { key: 'C', label: '🔸 C-Segment (Standart)', color: '#fbbf24' },
-              { key: 'D', label: '⚪ D-Segment (Düşük)', color: '#e2e8f0' },
+              { key: 'A', label: 'A-Segment (Öncelikli)', color: '#f87171' },
+              { key: 'B', label: 'B-Segment (Aktif)', color: '#60a5fa' },
+              { key: 'C', label: 'C-Segment (Standart)', color: '#fbbf24' },
+              { key: 'D', label: 'D-Segment (Düşük)', color: '#e2e8f0' },
               { key: null, label: 'Belirlenmedi', color: '#cbd5e1' }
             ].map(seg => {
               const active = customer.segment === seg.key || (!customer.segment && seg.key === null);
@@ -902,7 +902,7 @@ export default function CustomerDetail() {
                   alignItems: 'center',
                   gap: 4
                 }}>
-                  ✓✓ KAMPANYA OKUNDU
+                 ✓✓ KAMPANYA OKUNDU
                 </span>
                 <div>
                   <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#10b981' }}>
@@ -1021,7 +1021,7 @@ export default function CustomerDetail() {
                   const icon = isHeavy ? '🚜' : isMed ? '🚛' : '🚚';
                   
                   const levelConfig = {
-                    purchase_ready: { bg: 'rgba(239, 68, 68, 0.2)', border: '#ef4444', text: '#f87171', label: '🔥 Satın Alma' },
+                    purchase_ready: { bg: 'rgba(239, 68, 68, 0.2)', border: '#ef4444', text: '#f87171', label: 'Satın Alma' },
                     high: { bg: 'rgba(249, 115, 22, 0.2)', border: '#f97316', text: '#fb923c', label: 'Yüksek İlgi' },
                     medium: { bg: 'rgba(245, 158, 11, 0.2)', border: '#f59e0b', text: '#fbbf24', label: 'Orta İlgi' },
                     low: { bg: 'rgba(59, 130, 246, 0.2)', border: '#3b82f6', text: '#60a5fa', label: 'Düşük İlgi' },
@@ -1087,7 +1087,7 @@ export default function CustomerDetail() {
                           )}
                           {inter.has_active_campaign && (
                             <span style={{ fontSize: '0.7rem', color: '#f87171', fontWeight: 700 }}>
-                              🔥 Kampanyalı
+                              Kampanyalı
                             </span>
                           )}
                         </div>
@@ -1123,7 +1123,7 @@ export default function CustomerDetail() {
                   onClick={() => { setEditingInterest(null); setShowVehicleModal(true); }}
                   style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}
                 >
-                  <FiPlus size={14} /> 🎯 İlgilenebileceği Aracı Seç
+                  <FiPlus size={14} />  İlgilenebileceği Aracı Seç
                 </button>
               </div>
             )}
@@ -1214,13 +1214,13 @@ export default function CustomerDetail() {
                   boxShadow: '0 2px 6px rgba(59, 130, 246, 0.3)'
                 }}
               >
-                <FiTruck size={15} /> 🚚 İlgilendiği Aracı Seç / Yönet
+                <FiTruck size={15} />  İlgilendiği Aracı Seç / Yönet
               </button>
               <button className="btn btn-primary btn-sm w-full" onClick={() => setShowCallModal(true)} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
-                <FiPhone size={14} /> 📞 Arama Kaydı Ekle
+                <FiPhone size={14} />  Arama Kaydı Ekle
               </button>
               <button className="btn btn-success btn-sm w-full" onClick={() => setShowWhatsAppModal(true)} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center', background: '#25d366', borderColor: '#25d366' }}>
-                <FiMessageSquare size={14} /> 💬 WhatsApp Gönder
+                <FiMessageSquare size={14} />  WhatsApp Gönder
               </button>
               <button className="btn btn-secondary btn-sm w-full" onClick={() => startVisit(customer.id, customer.company_name)} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
                 <FiMapPin size={14} /> Ziyaret Başlat
@@ -1375,7 +1375,7 @@ export default function CustomerDetail() {
                               </span>
                               {item.status === 'read' && (
                                 <span className="badge" style={{ fontSize: '0.7rem', background: '#dcfce7', color: '#166534', fontWeight: 800 }}>
-                                  ✓✓ Okundu
+                                 ✓✓ Okundu
                                 </span>
                               )}
                             </>
@@ -1403,7 +1403,7 @@ export default function CustomerDetail() {
                       {item.media_url && (
                         <div style={{ marginTop: 8 }}>
                           <a href={item.media_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.75rem', color: '#10b981', textDecoration: 'none', background: 'rgba(16, 185, 129, 0.1)', padding: '4px 8px', borderRadius: 4, border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                            🖼️ Eklenen Kampanya Görselini Görüntüle ↗
+                            Eklenen Kampanya Görselini Görüntüle ↗
                           </a>
                         </div>
                       )}
@@ -1639,7 +1639,7 @@ export default function CustomerDetail() {
                   {c.phone && <span className="text-sm" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-secondary)' }}><FiPhone size={12} /> {c.phone}</span>}
                   {c.email && <span className="text-sm" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-secondary)' }}><FiMail size={12} /> {c.email}</span>}
                   {c.notes && c.notes !== 'Rehberden otomatik aktarım' && <span className="text-xs text-muted">{c.notes}</span>}
-                  {c.is_primary && <span className="badge badge-green" style={{ fontSize: '0.65rem', width: 'fit-content' }}>⭐ Birincil</span>}
+                  {c.is_primary && <span className="badge badge-green" style={{ fontSize: '0.65rem', width: 'fit-content' }}>Birincil</span>}
                 </div>
               );
             })}
@@ -1694,7 +1694,7 @@ export default function CustomerDetail() {
             )}
             {vehicleInterests.some(i => i.has_active_campaign) && (
               <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid #ef4444', display: 'flex', alignItems: 'center', gap: 4 }}>
-                🔥 Aktif Kampanya Fırsatı
+                Aktif Kampanya Fırsatı
               </span>
             )}
           </div>
@@ -1718,7 +1718,7 @@ export default function CustomerDetail() {
               const vehIcon = isHeavy ? '🚜' : isMedium ? '🚛' : '🚚';
 
               const levelStyles = {
-                purchase_ready: { bg: 'rgba(239, 68, 68, 0.15)', border: '#ef4444', text: '#f87171', label: 'Satın Alma Aşamasında 🔥' },
+                purchase_ready: { bg: 'rgba(239, 68, 68, 0.15)', border: '#ef4444', text: '#f87171', label: 'Satın Alma Aşamasında' },
                 high: { bg: 'rgba(249, 115, 22, 0.15)', border: '#f97316', text: '#fb923c', label: 'Yüksek İlgi' },
                 medium: { bg: 'rgba(245, 158, 11, 0.15)', border: '#f59e0b', text: '#fbbf24', label: 'Orta İlgi' },
                 low: { bg: 'rgba(59, 130, 246, 0.15)', border: '#3b82f6', text: '#60a5fa', label: 'Düşük İlgi' },
@@ -2010,11 +2010,11 @@ export default function CustomerDetail() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {reminders.map(rem => {
               const typeLabels = {
-                filo_yenileme: { label: '🚚 Filo Yenileme', color: '#f59e0b' },
-                kampanya: { label: '📢 Kampanya Bilgilendirme', color: '#3b82f6' },
-                ziyaret: { label: '☕ Periyodik Ziyaret / Hatır Sorma', color: '#10b981' },
-                servis_kasko: { label: '🛠️ Servis / Kasko', color: '#8b5cf6' },
-                takip: { label: '📝 Genel Takip', color: '#06b6d4' }
+                filo_yenileme: { label: 'Filo Yenileme', color: '#f59e0b' },
+                kampanya: { label: 'Kampanya Bilgilendirme', color: '#3b82f6' },
+                ziyaret: { label: 'Periyodik Ziyaret / Hatır Sorma', color: '#10b981' },
+                servis_kasko: { label: 'Servis / Kasko', color: '#8b5cf6' },
+                takip: { label: 'Genel Takip', color: '#06b6d4' }
               };
               const typeCfg = typeLabels[rem.reminder_type] || typeLabels.takip;
               const isPast = new Date(rem.reminder_date) < new Date(new Date().toISOString().split('T')[0]);
@@ -2469,15 +2469,15 @@ export default function CustomerDetail() {
                   </div>
                 </div>
                 <div className="form-group" style={{ marginTop: 8 }}>
-                  <label className="form-label" style={{ fontWeight: 700, color: '#fbbf24' }}>🎯 Satış Pipeline Aşaması</label>
+                  <label className="form-label" style={{ fontWeight: 700, color: '#fbbf24' }}>Satış Pipeline Aşaması</label>
                   <select className="form-select" value={editForm.pipeline_stage || ''} onChange={e => handleEditChange('pipeline_stage', e.target.value)}>
-                    <option value="">📁 Havuzda (Pipeline Dışı / Ham Kayıt)</option>
-                    <option value="lead">🎯 Lead (Sıcak Fırsat / Takip)</option>
-                    <option value="contact">📞 İlk Görüşme Yapıldı</option>
-                    <option value="proposal">📋 Teklif İletildi</option>
-                    <option value="negotiation">🤝 Pazarlık Aşamasında</option>
-                    <option value="won">✅ Satış Kazanıldı</option>
-                    <option value="lost">❌ Kaybedildi</option>
+                    <option value="">Havuzda (Pipeline Dışı / Ham Kayıt)</option>
+                    <option value="lead">Lead (Sıcak Fırsat / Takip)</option>
+                    <option value="contact">İlk Görüşme Yapıldı</option>
+                    <option value="proposal">Teklif İletildi</option>
+                    <option value="negotiation">Pazarlık Aşamasında</option>
+                    <option value="won">Satış Kazanıldı</option>
+                    <option value="lost">Kaybedildi</option>
                   </select>
                 </div>
               </div>
@@ -2494,7 +2494,7 @@ export default function CustomerDetail() {
                     onClick={() => { setShowEdit(false); setEditingInterest(null); setShowVehicleModal(true); }}
                     style={{ fontSize: '0.72rem', padding: '3px 8px', color: '#60a5fa', borderColor: 'rgba(59, 130, 246, 0.4)' }}
                   >
-                    🔍 Detaylı Sihirbaz
+                    Detaylı Sihirbaz
                   </button>
                 </div>
 
@@ -2560,7 +2560,7 @@ export default function CustomerDetail() {
                         value={editForm.interest_level || 'high'}
                         onChange={e => handleEditChange('interest_level', e.target.value)}
                       >
-                        <option value="purchase_ready">Satın Alma Aşamasında 🔥</option>
+                        <option value="purchase_ready">Satın Alma Aşamasında </option>
                         <option value="high">Yüksek İlgi</option>
                         <option value="medium">Orta İlgi</option>
                         <option value="low">Düşük İlgi</option>
@@ -2788,11 +2788,11 @@ export default function CustomerDetail() {
                 <div className="form-group">
                   <label className="form-label">Hatırlatıcı Türü</label>
                   <select className="form-select" value={reminderForm.reminder_type} onChange={e => setReminderForm({ ...reminderForm, reminder_type: e.target.value })}>
-                    <option value="filo_yenileme">🚚 Filo Yenileme</option>
-                    <option value="kampanya">📢 Kampanya Bilgilendirme</option>
-                    <option value="ziyaret">☕ Periyodik Ziyaret / Hatır Sorma</option>
-                    <option value="servis_kasko">🛠️ Servis & Kasko</option>
-                    <option value="takip">📝 Genel Takip</option>
+                    <option value="filo_yenileme">Filo Yenileme</option>
+                    <option value="kampanya">Kampanya Bilgilendirme</option>
+                    <option value="ziyaret">Periyodik Ziyaret / Hatır Sorma</option>
+                    <option value="servis_kasko">Servis & Kasko</option>
+                    <option value="takip">Genel Takip</option>
                   </select>
                 </div>
               </div>
@@ -2845,9 +2845,9 @@ export default function CustomerDetail() {
                     value={callForm.direction}
                     onChange={e => setCallForm({ ...callForm, direction: e.target.value })}
                   >
-                    <option value="outbound">↗️ Giden Arama</option>
-                    <option value="inbound">↙️ Gelen Arama</option>
-                    <option value="missed">❌ Cevapsız Arama</option>
+                    <option value="outbound">Giden Arama</option>
+                    <option value="inbound">Gelen Arama</option>
+                    <option value="missed">Cevapsız Arama</option>
                   </select>
                 </div>
                 <div className="form-group">
@@ -2857,12 +2857,12 @@ export default function CustomerDetail() {
                     value={callForm.outcome}
                     onChange={e => setCallForm({ ...callForm, outcome: e.target.value })}
                   >
-                    <option value="Olumlu">✅ Olumlu / İlgili</option>
-                    <option value="Teklif İstendi">📋 Teklif / Fiyat İstendi</option>
-                    <option value="Randevu Alındı">📅 Randevu Alındı</option>
-                    <option value="Daha Sonra Aranacak">⏰ Daha Sonra Aranacak</option>
-                    <option value="Ulaşılamadı">📵 Ulaşılamadı / Meşgul</option>
-                    <option value="İlgilenmiyor">⛔ İlgilenmiyor</option>
+                    <option value="Olumlu">Olumlu / İlgili</option>
+                    <option value="Teklif İstendi">Teklif / Fiyat İstendi</option>
+                    <option value="Randevu Alındı">Randevu Alındı</option>
+                    <option value="Daha Sonra Aranacak">Daha Sonra Aranacak</option>
+                    <option value="Ulaşılamadı">Ulaşılamadı / Meşgul</option>
+                    <option value="İlgilenmiyor">İlgilenmiyor</option>
                   </select>
                 </div>
               </div>

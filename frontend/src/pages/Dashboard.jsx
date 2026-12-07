@@ -164,7 +164,7 @@ export default function Dashboard() {
             const newest = list[0];
             playFootprintChime();
             toast.success(
-              `🔥 CANLI MÜŞTERİ PORTALDA: ${newest.company_name || 'Ziyaretçi'} şu an ${newest.target_model || '2026 Katalog'} inceliyor!`,
+              `CANLI MÜŞTERİ PORTALDA: ${newest.company_name || 'Ziyaretçi'} şu an ${newest.target_model || '2026 Katalog'} inceliyor!`,
               { duration: 8000 }
             );
             if (typeof document !== 'undefined') {
@@ -434,14 +434,14 @@ export default function Dashboard() {
         {liveFootprints.length > 0 && (
           <section className="mobile-section mb-6">
             <div className="flex justify-between items-center mb-3">
-              <div className="section-title" style={{ margin: 0, color: '#38bdf8' }}>📡 CANLI MÜŞTERİ AYAK İZİ (PORTAL)</div>
+              <div className="section-title" style={{ margin: 0, color: '#38bdf8' }}>CANLI MÜŞTERİ AYAK İZİ (PORTAL)</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <button
                   type="button"
                   onClick={refreshLiveFootprints}
                   style={{ background: 'rgba(56, 189, 248, 0.14)', border: '1px solid rgba(56, 189, 248, 0.3)', color: '#38bdf8', borderRadius: 6, padding: '2px 7px', fontSize: '0.68rem', fontWeight: 700 }}
                 >
-                  🔄 Canlı
+                  Canlı
                 </button>
                 <span className="badge badge-blue">{liveFootprints.length}</span>
               </div>
@@ -462,7 +462,7 @@ export default function Dashboard() {
                       <span>{fp.company_name || 'Portal Ziyaretçisi'}</span>
                       {isFreshFootprint(fp.created_at) && (
                         <span style={{ background: '#10b981', color: '#052e16', fontSize: '0.62rem', fontWeight: 900, padding: '1px 5px', borderRadius: 4 }}>
-                          🔥 YENİ
+                          YENİ
                         </span>
                       )}
                     </div>
@@ -655,7 +655,7 @@ export default function Dashboard() {
                 boxShadow: '0 0 10px #10b981', display: 'inline-block'
               }} />
               <h3 className="card-title" style={{ margin: 0, color: '#f8fafc', fontSize: '0.96rem' }}>
-                📡 Canlı Müşteri Ayak İzi (Portalda Ne İncelediler?)
+                Canlı Müşteri Ayak İzi (Portalda Ne İncelediler?)
               </h3>
               <span className="badge badge-blue" style={{ fontSize: '0.72rem' }}>
                 Son {liveFootprints.length} Sinyal
@@ -680,7 +680,7 @@ export default function Dashboard() {
                 }}
                 title="Şimdi Yenile"
               >
-                🔄 Şimdi Yenile
+                Şimdi Yenile
               </button>
               <button
                 type="button"
@@ -729,7 +729,7 @@ export default function Dashboard() {
                       <span>{fp.company_name || 'Portal Ziyaretçisi'}</span>
                       {isFreshFootprint(fp.created_at) && (
                         <span style={{ background: '#10b981', color: '#052e16', fontSize: '0.64rem', fontWeight: 900, padding: '1px 6px', borderRadius: 4 }}>
-                          🔥 YENİ
+                          YENİ
                         </span>
                       )}
                     </div>

@@ -99,11 +99,11 @@ export default function ActiveVisitBanner() {
                 <div className="form-group">
                   <label className="form-label">Ziyaret Sonucu</label>
                   <select className="form-select" value={outcome} onChange={e => setOutcome(e.target.value)}>
-                    <option value="Görüşüldü">🎯 Sadece Görüşüldü / Tanışma</option>
-                    <option value="Teklif Verildi">📋 Teklif Sunuldu</option>
-                    <option value="Satışa Yakın">🔥 Sıcak Fırsat / Pazarlık</option>
-                    <option value="Satış Gerçekleşti">✅ Satış Gerçekleşti</option>
-                    <option value="Olumsuz">❌ İlgilenmiyor / Olumsuz</option>
+                    <option value="Görüşüldü">Sadece Görüşüldü / Tanışma</option>
+                    <option value="Teklif Verildi">Teklif Sunuldu</option>
+                    <option value="Satışa Yakın">Sıcak Fırsat / Pazarlık</option>
+                    <option value="Satış Gerçekleşti">Satış Gerçekleşti</option>
+                    <option value="Olumsuz">İlgilenmiyor / Olumsuz</option>
                   </select>
                 </div>
               </div>

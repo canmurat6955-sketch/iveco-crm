@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useState, useEffect, useLayoutEffect } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { startLightTheme, stopLightTheme } from '../../theme/lightTheme';
 import { crmApi } from '../../api/client';
 import { openWhatsAppChat } from '../../utils/openExternal';
 import BodyworkExamplesGallery from '../../components/Portal/BodyworkExamplesGallery';
@@ -10,6 +11,14 @@ import {
 
 export default function PublicProposalView() {
   const { token } = useParams();
+  // Teklif sayfası da varsayılan açık tema; ?tema=koyu eski görünüm
+  const [searchParams] = useSearchParams();
+  const proposalLight = searchParams.get('tema') !== 'koyu';
+  useLayoutEffect(() => {
+    if (!proposalLight) return undefined;
+    startLightTheme();
+    return () => stopLightTheme();
+  }, [proposalLight]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [proposal, setProposal] = useState(null);

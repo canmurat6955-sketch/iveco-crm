@@ -736,7 +736,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
           fontSize: '0.72rem',
           color: '#cbd5e1'
         }}>
-          <span>⚡ IVECO PRIEST OS Saha İstihbarat Radarı</span>
+          <span>IVECO PRIEST OS Saha İstihbarat Radarı</span>
           <span>Haritada görüntülemek için <button type="button" onClick={() => { onClose(); navigate('/map'); }} style={{ color: '#38bdf8', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}>Harita Ekranı</button></span>
         </div>
       </div>

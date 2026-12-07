@@ -470,7 +470,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
           {!lockedBank && (
             <div style={{ marginBottom: '22px' }}>
               <div style={{ fontSize: '0.76rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
-                🏛️ ANLAŞMALI RESMİ FİNANSMAN KURUMLARI
+                ANLAŞMALI RESMİ FİNANSMAN KURUMLARI
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))', gap: '10px' }}>
                 {visibleBanks.map(bank => {
@@ -557,14 +557,14 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             {/* Vehicle Segment & Campaign Type Filters */}
             <div style={{ marginBottom: '18px' }}>
               <div style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>🎯 ARAÇ SEGMENTİ SEÇİN:</span>
+                <span>ARAÇ SEGMENTİ SEÇİN:</span>
               </div>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
                 {[
-                  { id: 'daily35', label: '🚚 Daily 35 (Maks 2M TL)' },
-                  { id: 'daily70', label: '🚛 72C / Daily 70 (Maks 4M TL)' },
-                  { id: 'eurocargo', label: '📦 Eurocargo (Maks 4M TL)' },
-                  { id: 'heavy', label: '🏗️ S-Way & T-Way (6M TL Filo)' }
+                  { id: 'daily35', label: 'Daily 35 (Maks 2M TL)' },
+                  { id: 'daily70', label: '72C / Daily 70 (Maks 4M TL)' },
+                  { id: 'eurocargo', label: 'Eurocargo (Maks 4M TL)' },
+                  { id: 'heavy', label: 'S-Way & T-Way (6M TL Filo)' }
                 ].map(cat => {
                   const isSel = selectedVehicleCategory === cat.id;
                   return (
@@ -593,9 +593,9 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               {/* Campaign Type Pills */}
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
                 {[
-                  { id: 'all', label: '📋 Tüm Kampanyalar' },
-                  { id: 'zero', label: '💎 Sadece %0 Faizli Paketler' },
-                  { id: 'grace', label: '⏳ Şimdi Al, 6 Ay Sonra Öde (Ödemesiz Dönem)' }
+                  { id: 'all', label: 'Tüm Kampanyalar' },
+                  { id: 'zero', label: 'Sadece %0 Faizli Paketler' },
+                  { id: 'grace', label: 'Şimdi Al, 6 Ay Sonra Öde (Ödemesiz Dönem)' }
                 ].map(f => {
                   const isSel = campaignTypeFilter === f.id;
                   return (
@@ -662,7 +662,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                     whiteSpace: 'nowrap'
                   }}
                 >
-                  🔄 4 Resimle Takas + Kredi İste
+                  4 Resimle Takas + Kredi İste
                 </button>
               </div>
             </div>
@@ -733,7 +733,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                             </div>
                           </div>
                           <div style={{ fontSize: '0.67rem', color: '#7dd3fc', fontWeight: 700, marginTop: '6px' }}>
-                            👤 Not: Satış Sorumlusu Can Murat • 0544 622 59 31
+                            Not: Satış Sorumlusu Can Murat • 0544 622 59 31
                           </div>
                         </div>
 
@@ -788,7 +788,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
         padding: '20px'
       }}>
         <div style={{ fontSize: '0.78rem', color: '#fbbf24', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>
-          💼 ŞİRKETLER & KOBİ'LER İÇİN VERGİ VE AMORTİSMAN REHBERİ
+          ŞİRKETLER & KOBİ'LER İÇİN VERGİ VE AMORTİSMAN REHBERİ
         </div>
         <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 14px' }}>
           Ticari Araç Alımında Şirketinizin Elde Ettiği Nakit & Vergi Avantajları
@@ -797,7 +797,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '14px' }}>
           <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#38bdf8', marginBottom: '4px' }}>
-              💰 1. %20 KDV'nin Tamamını İndirim Konusu Yapma
+              1. %20 KDV'nin Tamamını İndirim Konusu Yapma
             </div>
             <p style={{ fontSize: '0.74rem', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
               Binek araçların aksine, IVECO ticari araç (kamyonet, kamyon, çekici) faturasında yer alan KDV'nin tamamı, şirketinizin o ayki KDV beyannamesinde ödenecek KDV'den doğrudan mahsup edilir. Şirketinize anında net nakit avantajı sağlar.
@@ -806,7 +806,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
           <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#4ade80', marginBottom: '4px' }}>
-              📉 2. 5 Yıl Boyunca %20 Yıllık Amortisman (Gider Yazma)
+              2. 5 Yıl Boyunca %20 Yıllık Amortisman (Gider Yazma)
             </div>
             <p style={{ fontSize: '0.74rem', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
               Aracın KDV hariç bedelinin tamamı 5 yıl boyunca amortismana tabi tutularak şirket bilançonuzda gider gösterilir. Böylece kurumlar vergisi (veya gelir vergisi) matrahınız ciddi oranda düşer.
@@ -815,7 +815,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
           <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#fbbf24', marginBottom: '4px' }}>
-              💳 3. Kredi Faizleri ve Masrafların Gider Gösterilmesi
+              3. Kredi Faizleri ve Masrafların Gider Gösterilmesi
             </div>
             <p style={{ fontSize: '0.74rem', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
               Ticari taşıt kredisinde ödenen faiz tutarları ve finansman giderleri şirketin finansman gideri olarak kaydedilir ve vergi matrahından düşülür.
@@ -824,7 +824,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
           <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#a78bfa', marginBottom: '4px' }}>
-              🌿 4. 6 Aya Varan Ödemesiz Dönem (Katılım Finansmanı)
+              4. 6 Aya Varan Ödemesiz Dönem (Katılım Finansmanı)
             </div>
             <p style={{ fontSize: '0.74rem', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
               Kuveyt Türk ve Vakıf Katılım anlaşmalarımızla aracınızı hemen teslim alıp işe başlatabilir, ilk 6 ay taksit ödemeden aracın kendi gelirini üretmesini sağlayabilirsiniz.
@@ -833,7 +833,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
           <div style={{ background: 'rgba(16, 185, 129, 0.06)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
             <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#34d399', marginBottom: '4px' }}>
-              🇪🇺 5. İhracatçılar İçin Düşük Faizli Euro Kredisi & Kur Koruması
+              5. İhracatçılar İçin Düşük Faizli Euro Kredisi & Kur Koruması
             </div>
             <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.45 }}>
               Döviz kazandırıcı faaliyeti olan lojistik ve ihracat şirketleri, 32 Sayılı Karar kapsamında yıllık %4.50 - %6.00 arası çok düşük Euro faiziyle kredi kullanarak navlun gelirleriyle taksitlerini döviz olarak kur riski olmadan doğrudan ödeyebilir.
