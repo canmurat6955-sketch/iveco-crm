@@ -12,6 +12,7 @@ Destekler:
 from datetime import datetime
 import json
 import re
+import time
 from typing import Dict, Any, List, Optional, Tuple
 
 import httpx
@@ -77,6 +78,24 @@ def _classify_http_error(status_code: int, body_text: str) -> GeminiAPIError:
     if "token" in low and ("limit" in low or "exceed" in low or "too long" in low):
         return GeminiAPIError("token_limit", f"Gemini token limiti aşıldı (HTTP {status_code}).", status_code)
     return GeminiAPIError("invalid_response", f"Gemini API beklenmeyen yanıt (HTTP {status_code}): {body_text[:180]}", status_code)
+
+
+# Geçici Google tarafı hatalarında (yoğunluk 503, hız 429, 5xx) aynı isteği yeniden dene.
+RETRYABLE_HTTP_STATUSES = (429, 500, 502, 503, 504)
+RETRY_BACKOFF_SEC = (2.0, 5.0)
+
+
+def _post_with_retry(client: "httpx.Client", url: str, body: Dict[str, Any]) -> "httpx.Response":
+    resp = client.post(url, json=body)
+    for wait in RETRY_BACKOFF_SEC:
+        if resp.status_code not in RETRYABLE_HTTP_STATUSES:
+            break
+        # Kalıcı kota bitişi (429 quota) yeniden denemeyle düzelmez
+        if resp.status_code == 429 and "quota" in (resp.text or "").lower() and "exceeded your current quota" in (resp.text or "").lower():
+            break
+        time.sleep(wait)
+        resp = client.post(url, json=body)
+    return resp
 
 
 def _extract_json_block(text: str) -> Optional[Dict[str, Any]]:
@@ -544,7 +563,7 @@ def run_agent_with_gemini(
                         "maxOutputTokens": 2048,
                     },
                 }
-                resp = client.post(url, json=req_body)
+                resp = _post_with_retry(client, url, req_body)
                 if resp.status_code != 200:
                     raise _classify_http_error(resp.status_code, resp.text)
 
@@ -615,6 +634,37 @@ def run_agent_with_gemini(
                 break
 
         parsed = _extract_json_block(final_text)
+        if parsed is None and tool_calls_log:
+            # Tool'lar çalıştı ama son metin geçerli JSON değil: tool'suz, JSON modunda tek onarım çağrısı.
+            try:
+                repair_contents = contents + [
+                    {"role": "model", "parts": [{"text": final_text or "(boş yanıt)"}]},
+                    {"role": "user", "parts": [{"text": (
+                        "Önceki yanıtın geçerli bir JSON nesnesi değildi. Tool sonuçlarına dayanarak, "
+                        "zorunlu çıktı şemasındaki alanlarla YALNIZCA tek bir geçerli JSON nesnesi döndür; "
+                        "açıklama, markdown veya kod bloğu ekleme."
+                    )}]},
+                ]
+                with httpx.Client(timeout=timeout_sec) as client:
+                    rresp = _post_with_retry(client, url, {
+                        "systemInstruction": {"parts": [{"text": prof["system_prompt"]}]},
+                        "contents": repair_contents,
+                        "generationConfig": {
+                            "temperature": 0.0,
+                            "maxOutputTokens": 2048,
+                            "responseMimeType": "application/json",
+                        },
+                    })
+                if rresp.status_code == 200:
+                    rdata = rresp.json()
+                    rusage = rdata.get("usageMetadata") or {}
+                    total_in_tokens += int(rusage.get("promptTokenCount") or 0)
+                    total_out_tokens += int(rusage.get("candidatesTokenCount") or 0)
+                    rparts = (((rdata.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+                    rtext = "\n".join(p.get("text", "") for p in rparts if isinstance(p, dict) and p.get("text")).strip()
+                    parsed = _extract_json_block(rtext)
+            except Exception:
+                parsed = None
         valid, structured, val_errs = validate_structured_output(parsed, task_id, agent_key, tool_calls_log)
         cost = estimate_cost_usd(model_id, total_in_tokens, total_out_tokens)
 
