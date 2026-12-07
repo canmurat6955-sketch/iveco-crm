@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useLayoutEffect } from 'react';
+import { startLightTheme, stopLightTheme } from '../../theme/lightTheme';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import { discoveryApi, fetchTcmbEurRate } from '../../api/client';
 import toast, { Toaster } from 'react-hot-toast';
@@ -659,6 +660,13 @@ export default function PublicVehicleFinder() {
   const [searchParams] = useSearchParams();
   const activePartner = useMemo(() => resolvePartnerFromSearchParams(searchParams), [searchParams]);
   const lockedBank = useMemo(() => resolveBankFromSearchParams(searchParams), [searchParams]);
+  // Portal varsayılan açık tema; eski koyu görünüm ?tema=koyu ile açılabilir
+  const portalLight = searchParams.get('tema') !== 'koyu';
+  useLayoutEffect(() => {
+    if (!portalLight) return undefined;
+    startLightTheme();
+    return () => stopLightTheme();
+  }, [portalLight]);
   const detectedReferrerChannel = useMemo(() => {
     if (typeof document === 'undefined' || !document.referrer) return '';
     const r = document.referrer.toLowerCase();

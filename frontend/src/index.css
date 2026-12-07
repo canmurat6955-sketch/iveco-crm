@@ -2274,3 +2274,15 @@ html[data-theme="light"] .finish-visit-btn { box-shadow: none; }
 .theme-toggle:hover { border-color: var(--border-hover); color: var(--text-primary); }
 /* Tema açılırken eski koyu renkten geçiş animasyonu görünmesin */
 html[data-theme="light"].lt-init *, html[data-theme="light"].lt-init *::before { transition: none !important; }
+
+/* ── Mobil: sağdan kesilen buton/sekme satırları (Aralık 2026) ─────────
+   Yatay kaydırma için tasarlanmış satırlar (inline overflow verilenler) hariç,
+   sığmayan flex satırları alta geçsin. Sığan satırlar hiç değişmez. */
+@media (max-width: 768px) {
+  .main-content-mobile [style*="display: flex"]:not([style*="overflow"]):not([style*="nowrap"]):not([style*="flex-direction: column"]),
+  .main-content-mobile [style*="display: inline-flex"]:not([style*="overflow"]):not([style*="nowrap"]),
+  .main-content-mobile .flex:not([style*="overflow"]):not(.flex-col) {
+    flex-wrap: wrap;
+  }
+  .main-content-mobile .btn { max-width: 100%; white-space: normal; text-align: left; }
+}

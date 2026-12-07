@@ -683,6 +683,8 @@ export default function CustomerDetail() {
               <div style={{
                 display: 'inline-flex',
                 alignItems: 'center',
+                flexWrap: 'wrap',
+                maxWidth: '100%',
                 gap: 4,
                 background: 'rgba(16, 185, 129, 0.08)',
                 border: '1px solid rgba(16, 185, 129, 0.35)',
@@ -701,7 +703,9 @@ export default function CustomerDetail() {
                     fontWeight: 600,
                     padding: '4px 6px',
                     outline: 'none',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    maxWidth: '100%',
+                    minWidth: 0
                   }}
                   title="Müşteriye gidecek VIP portal linkinde hangi sektör araçlarının süzüleceğini seçin"
                 >
