@@ -266,9 +266,18 @@ def _to_naive_utc(value: Any) -> Optional[datetime]:
     return value
 
 
-def is_personal_vip_link_url(page_url: Optional[str]) -> bool:
-    """Kişiye özel VIP link (buildCustomerVipPortalLink) her zaman ?cid=<müşteri id> taşır."""
-    return bool(page_url) and re.search(r"[?&]cid=\d+", page_url) is not None
+# Kişiye özel gönderilen (grup / durum / banka yayını OLMAYAN) VIP link ref kodları.
+# CRM'de kaydı olmayan numaraya atılan linkte cid bulunmaz; ziyaretçi numarasını girince otomatik müşteri olur.
+PERSONAL_VIP_REFS = ("wa_ozel", "wa_musteri", "partner_vip_ozel")
+_PERSONAL_REF_RE = re.compile(r"[?&]ref=(" + "|".join(PERSONAL_VIP_REFS) + r")(?:&|$)")
+
+
+def is_personal_vip_signal(source: Optional[str], page_url: Optional[str]) -> bool:
+    """Sinyal kişiye özel bir VIP linkten mi geldi? (?cid=<id> veya kişiye özel ref kodu)"""
+    url = page_url or ""
+    if re.search(r"[?&]cid=\d+", url):
+        return True
+    return (source or "") in PERSONAL_VIP_REFS or _PERSONAL_REF_RE.search(url) is not None
 
 
 def mark_vip_link_opened(db: Session, customer_id: int, opened_at: Optional[datetime] = None) -> bool:
@@ -291,7 +300,7 @@ def mark_vip_link_opened(db: Session, customer_id: int, opened_at: Optional[date
 def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
     """
     Geçmiş kayıtlardan VIP link durumunu eşitler (sadece yükseltir, hiçbir durumu düşürmez):
-    - 'opened': müşterinin kişiye özel (?cid=) VIP linkinden gelen portal sinyali varsa.
+    - 'opened': müşterinin kişiye özel VIP linkinden (?cid= veya wa_ozel/wa_musteri/partner_vip_ozel) gelen portal sinyali varsa.
       Telefon / firma adı benzerliği ile tahmini eşleştirme YAPILMAZ.
     - 'sent': notunda VIP link gönderim işareti olan WhatsApp etkileşimi veya satış aktivitesi varsa.
     Açılma zamanı vip_link_opened_at'e yazılır; vip_link_sent_at sadece boşsa gönderim kaydının zamanıyla doldurulur.
@@ -312,11 +321,11 @@ def sync_existing_vip_links(db: Session) -> Dict[str, Any]:
     try:
         with db.begin_nested():
             rows = db.execute(text(
-                "SELECT matched_customer_id, page_url, created_at "
+                "SELECT matched_customer_id, source, page_url, created_at "
                 "FROM web_intent_signals WHERE matched_customer_id IS NOT NULL"
             )).fetchall()
-        for mcid, page_url, created_at in rows:
-            if mcid not in by_id or not is_personal_vip_link_url(page_url):
+        for mcid, source, page_url, created_at in rows:
+            if mcid not in by_id or not is_personal_vip_signal(source, page_url):
                 continue
             mark_vip_link_opened(db, mcid, created_at)
             opened_ids.add(mcid)

@@ -1173,13 +1173,13 @@ class DiscoveryService:
             data.phone = None
             data.matched_customer_id = None
 
-        # Kişiye özel VIP link (?cid=) açıldıysa müşteriyi anında "VIP Linki İnceledi" yap.
+        # Kişiye özel VIP link açıldıysa müşteriyi anında "VIP Linki İnceledi" yap.
         # Commit aşağıdaki kayıt/güncelleme adımlarında yapılır.
-        if not is_heartbeat and data.matched_customer_id:
+        from app.modules.crm.vip_outreach_service import is_personal_vip_signal, mark_vip_link_opened
+        is_personal_vip = is_personal_vip_signal(data.source, data.page_url)
+        if not is_heartbeat and data.matched_customer_id and is_personal_vip:
             try:
-                from app.modules.crm.vip_outreach_service import is_personal_vip_link_url, mark_vip_link_opened
-                if is_personal_vip_link_url(data.page_url):
-                    mark_vip_link_opened(self.db, data.matched_customer_id)
+                mark_vip_link_opened(self.db, data.matched_customer_id)
             except Exception as exc:
                 print(f"[VIP open] Müşteri durumu güncellenemedi: {exc}")
 
@@ -1403,6 +1403,9 @@ class DiscoveryService:
 
                 signal.matched_customer_id = customer.id
                 signal.status = "converted"
+                # cid'siz kişiye özel VIP linkten gelip numarasını bırakan ziyaretçi -> "inceledi"
+                if is_personal_vip:
+                    mark_vip_link_opened(self.db, customer.id)
                 self.db.commit()
             except Exception as e:
                 # Log error and continue
