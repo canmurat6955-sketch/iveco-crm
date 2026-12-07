@@ -8,31 +8,31 @@ export const AMOUNT_TIERS = [
     "id": "all",
     "label": "Tüm Tutarlar",
     "range": "Tüm Seçenekler",
-    "icon": "📋",
+    "icon": "",
     "min": 0,
     "max": 99999999
   },
   {
     "id": "zero_interest",
-    "label": "💎 %0 Faiz",
+    "label": "%0 Faiz",
     "range": "715K - 2.18M TL",
-    "icon": "💎",
+    "icon": "",
     "min": 400000,
     "max": 2200000
   },
   {
     "id": "high_credit",
-    "label": "🚀 Yüksek Kredi",
+    "label": "Yüksek Kredi",
     "range": "1.2M - 2.5M TL",
-    "icon": "🚀",
+    "icon": "",
     "min": 1100000,
     "max": 2500000
   },
   {
     "id": "fleet",
-    "label": "🏢 Kamyon & Filo",
+    "label": "Kamyon & Filo",
     "range": "2.6M - 6M TL",
-    "icon": "🏢",
+    "icon": "",
     "min": 2600000,
     "max": 10000000
   }
@@ -41,23 +41,23 @@ export const AMOUNT_TIERS = [
 export function getAmountTiersForCategory(category = 'daily35') {
   if (category === 'daily35') {
     return [
-      { id: 'all', label: 'Tüm Tutarlar', range: '715K - 2M TL', icon: '📋', min: 0, max: 2000000 },
-      { id: 'zero_interest', label: '💎 %0 Faiz', range: '715K - 1.24M TL', icon: '💎', min: 400000, max: 1250000 },
-      { id: 'high_credit', label: '🚀 Yüksek Kredi', range: '1.2M - 2M TL', icon: '🚀', min: 1100000, max: 2000000 }
+      { id: 'all', label: 'Tüm Tutarlar', range: '715K - 2M TL', icon: '', min: 0, max: 2000000 },
+      { id: 'zero_interest', label: '%0 Faiz', range: '715K - 1.24M TL', icon: '', min: 400000, max: 1250000 },
+      { id: 'high_credit', label: 'Yüksek Kredi', range: '1.2M - 2M TL', icon: '', min: 1100000, max: 2000000 }
     ];
   } else if (category === 'daily70' || category === 'eurocargo') {
     return [
-      { id: 'all', label: 'Tüm Tutarlar', range: '593K - 4M TL', icon: '📋', min: 0, max: 4000000 },
-      { id: 'zero_interest', label: '💎 %0 Faiz', range: '593K - 1.5M TL', icon: '💎', min: 400000, max: 1500000 },
-      { id: 'high_credit', label: '🚀 Yüksek Kredi', range: '1.2M - 2.5M TL', icon: '🚀', min: 1100000, max: 2500000 },
-      { id: 'fleet', label: '🏢 Kamyon & Filo', range: '2.6M - 4M TL', icon: '🏢', min: 2600000, max: 4000000 }
+      { id: 'all', label: 'Tüm Tutarlar', range: '593K - 4M TL', icon: '', min: 0, max: 4000000 },
+      { id: 'zero_interest', label: '%0 Faiz', range: '593K - 1.5M TL', icon: '', min: 400000, max: 1500000 },
+      { id: 'high_credit', label: 'Yüksek Kredi', range: '1.2M - 2.5M TL', icon: '', min: 1100000, max: 2500000 },
+      { id: 'fleet', label: 'Kamyon & Filo', range: '2.6M - 4M TL', icon: '', min: 2600000, max: 4000000 }
     ];
   } else {
     return [
-      { id: 'all', label: 'Tüm Tutarlar', range: '1M - 6M TL', icon: '📋', min: 0, max: 6000000 },
-      { id: 'zero_interest', label: '💎 %0 Faiz', range: '1M - 2.18M TL', icon: '💎', min: 400000, max: 2200000 },
-      { id: 'high_credit', label: '🚀 Ağır Ticari', range: '2M - 4.5M TL', icon: '🚀', min: 2000000, max: 4500000 },
-      { id: 'fleet', label: '🏗️ Büyük Filo & Çekici', range: '4.6M - 6M TL', icon: '🏗️', min: 4600000, max: 6000000 }
+      { id: 'all', label: 'Tüm Tutarlar', range: '1M - 6M TL', icon: '', min: 0, max: 6000000 },
+      { id: 'zero_interest', label: '%0 Faiz', range: '1M - 2.18M TL', icon: '', min: 400000, max: 2200000 },
+      { id: 'high_credit', label: 'Ağır Ticari', range: '2M - 4.5M TL', icon: '', min: 2000000, max: 4500000 },
+      { id: 'fleet', label: 'Büyük Filo & Çekici', range: '4.6M - 6M TL', icon: '', min: 4600000, max: 6000000 }
     ];
   }
 }
@@ -71,7 +71,7 @@ export const BANK_LIST = [
     "color": "#0284c7",
     "bg": "rgba(2, 132, 199, 0.15)",
     "border": "rgba(56, 189, 248, 0.4)",
-    "icon": "🏛️",
+    "icon": "",
     "description": "800K-1M TL %0 faiz (TEB), %0.07-%0.08 (Cetelem) ve 4M TL'ye kadar Daily/Eurocargo Kasım 2026 kampanya tablosu"
   },
   {
@@ -82,7 +82,7 @@ export const BANK_LIST = [
     "color": "#10b981",
     "bg": "rgba(16, 185, 129, 0.15)",
     "border": "rgba(52, 211, 153, 0.4)",
-    "icon": "🌿",
+    "icon": "",
     "description": "800K-1.5M TL %0 kâr payı, €50K-€110K 12-24 ay %0 Euro ve 6 ay ödemesiz Kasım 2026 seçenekleri"
   },
   {
@@ -93,7 +93,7 @@ export const BANK_LIST = [
     "color": "#f97316",
     "bg": "rgba(249, 115, 22, 0.15)",
     "border": "rgba(251, 146, 60, 0.4)",
-    "icon": "🕌",
+    "icon": "",
     "description": "800K-2M TL %0 kâr payı, €100K 12 ay %0 Euro finansman ve 6 ay ödemesiz Kasım 2026 seçenekleri"
   },
   {
@@ -104,7 +104,7 @@ export const BANK_LIST = [
     "color": "#22c55e",
     "bg": "rgba(34, 197, 94, 0.15)",
     "border": "rgba(74, 222, 128, 0.4)",
-    "icon": "🍀",
+    "icon": "",
     "description": "800K-1.1M TL %0 faiz, €100K-€110K Euro ve 60 aya varan Kasım 2026 ticari finansman"
   },
   {
@@ -115,7 +115,7 @@ export const BANK_LIST = [
     "color": "#ef4444",
     "bg": "rgba(239, 68, 68, 0.15)",
     "border": "rgba(248, 113, 113, 0.4)",
-    "icon": "🦁",
+    "icon": "",
     "description": "800K (Daily 35), 1M TL (Daily 70 & Eurocargo) ve 2.18M TL'ye kadar (Heavy) %0 faiz"
   },
   {
@@ -126,7 +126,7 @@ export const BANK_LIST = [
     "color": "#2563eb",
     "bg": "rgba(37, 99, 235, 0.15)",
     "border": "rgba(96, 165, 250, 0.4)",
-    "icon": "🏦",
+    "icon": "",
     "description": "Heavy 1M TL %0 faiz, Daily 70C/Eurocargo %0.11'den başlayan 6M TL'ye kadar Kasım 2026 kredileri"
   },
   {
@@ -137,7 +137,7 @@ export const BANK_LIST = [
     "color": "#3b82f6",
     "bg": "rgba(59, 130, 246, 0.15)",
     "border": "rgba(96, 165, 250, 0.4)",
-    "icon": "🦅",
+    "icon": "",
     "description": "Daily 35'te 1.24M TL 6 ay / 715K TL 12 ay %0, 70C'de 593K TL 24 ay %0 ve 4M TL'ye kadar Kasım tablosu"
   },
   {
@@ -148,7 +148,7 @@ export const BANK_LIST = [
     "color": "#f59e0b",
     "bg": "rgba(245, 158, 11, 0.15)",
     "border": "rgba(251, 191, 36, 0.4)",
-    "icon": "⭐",
+    "icon": "",
     "description": "800K TL 8 ay (Daily 35) ve 1M TL 12 ay (Daily 70 & Eurocargo) %0 kâr payı"
   },
   {
@@ -159,7 +159,7 @@ export const BANK_LIST = [
     "color": "#0ea5e9",
     "bg": "rgba(14, 165, 233, 0.15)",
     "border": "rgba(56, 189, 248, 0.4)",
-    "icon": "⚓",
+    "icon": "",
     "description": "S-Way & T-Way 1M-5M TL ve €100K-€120K 60 ay vadeli ağır vasıta ticari finansmanı"
   },
   {
@@ -170,7 +170,7 @@ export const BANK_LIST = [
     "color": "#8b5cf6",
     "bg": "rgba(139, 92, 246, 0.15)",
     "border": "rgba(167, 139, 250, 0.4)",
-    "icon": "🤝",
+    "icon": "",
     "description": "Herhangi bir banka ile çalışmıyorsanız resmi finansman ortağımız TEB Cetelem ile anında kredi tahsisi sağlanır"
   }
 ];
@@ -3087,7 +3087,7 @@ export const EUR_PARTNER_BANKS = [
     "name": "Kuveyt Türk",
     "shortName": "Kuveyt Türk",
     "badge": "€50K-€110K %0 Kâr Payı & 6 Ay Ödemesiz",
-    "icon": "🌿",
+    "icon": "",
     "color": "#10b981",
     "bg": "rgba(16, 185, 129, 0.15)",
     "border": "rgba(52, 211, 153, 0.4)",
@@ -3098,7 +3098,7 @@ export const EUR_PARTNER_BANKS = [
     "name": "Garanti BBVA",
     "shortName": "Garanti",
     "badge": "60 Ay Vade & 36+6 Ay Ödemesiz",
-    "icon": "🍀",
+    "icon": "",
     "color": "#22c55e",
     "bg": "rgba(34, 197, 94, 0.15)",
     "border": "rgba(74, 222, 128, 0.4)",
@@ -3109,7 +3109,7 @@ export const EUR_PARTNER_BANKS = [
     "name": "Albaraka Türk",
     "shortName": "Albaraka",
     "badge": "€100K 12 Ay %0 Kâr Payı",
-    "icon": "🕌",
+    "icon": "",
     "color": "#f97316",
     "bg": "rgba(249, 115, 22, 0.15)",
     "border": "rgba(251, 146, 60, 0.4)",
@@ -3120,7 +3120,7 @@ export const EUR_PARTNER_BANKS = [
     "name": "DenizBank",
     "shortName": "DenizBank",
     "badge": "€100K-€120K 60 Ay Sabit Taksit",
-    "icon": "⚓",
+    "icon": "",
     "color": "#0ea5e9",
     "bg": "rgba(14, 165, 233, 0.15)",
     "border": "rgba(56, 189, 248, 0.4)",

@@ -2,18 +2,18 @@
 // Not: Araçlar ŞASİ olarak satılmaktadır; görseller müşterilere fikir vermesi amacıyla örnek uygulama olarak sunulmaktadır.
 
 export const BODYWORK_SERIES_TABS = [
-  { id: 'all', label: '🚛 Tüm Şasi Örnekleri (24)', shortLabel: 'Tümü (24)' },
-  { id: 'daily35', label: '🚐 Daily 35S / 35C Şasi (9 Örnek)', shortLabel: 'Daily 35 Şasi (9)' },
-  { id: 'daily72', label: '🚚 Daily 70C / 72C Şasi (7 Örnek)', shortLabel: 'Daily 70C Şasi (7)' },
-  { id: 'eurocargo', label: '🚛 Eurocargo Şasi (8 Örnek)', shortLabel: 'Eurocargo Şasi (8)' },
+  { id: 'all', label: 'Tüm Şasi Örnekleri (24)', shortLabel: 'Tümü (24)' },
+  { id: 'daily35', label: 'Daily 35S / 35C Şasi (9 Örnek)', shortLabel: 'Daily 35 Şasi (9)' },
+  { id: 'daily72', label: 'Daily 70C / 72C Şasi (7 Örnek)', shortLabel: 'Daily 70C Şasi (7)' },
+  { id: 'eurocargo', label: 'Eurocargo Şasi (8 Örnek)', shortLabel: 'Eurocargo Şasi (8)' },
 ];
 
 export const BODYWORK_TYPE_FILTERS = [
   { id: 'all', label: 'Tüm Kasa Tipleri' },
-  { id: 'kapali_kutu', label: '📦 Kapalı Kutu & Mobilya' },
-  { id: 'tenteli', label: '⛺ Tenteli & Kayar Perde' },
-  { id: 'frigo', label: '❄️ Frigorifik (Soğutuculu)' },
-  { id: 'acik_kasa', label: '🪵 Açık Sac & Alüminyum Kasa' },
+  { id: 'kapali_kutu', label: 'Kapalı Kutu & Mobilya' },
+  { id: 'tenteli', label: 'Tenteli & Kayar Perde' },
+  { id: 'frigo', label: 'Frigorifik (Soğutuculu)' },
+  { id: 'acik_kasa', label: 'Açık Sac & Alüminyum Kasa' },
 ];
 
 export const BODYWORK_EXAMPLES = [

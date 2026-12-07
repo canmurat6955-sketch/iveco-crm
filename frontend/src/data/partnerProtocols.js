@@ -14,7 +14,7 @@ export const DEFAULT_PARTNER_PROTOCOLS = [
     shortName: 'SİMDER',
     fullName: 'SİMDER (Samsun İnşaatçılar ve Müteahhitler Derneği)',
     logoUrl: '/partners/simder-logo.png',
-    icon: '🏗️',
+    icon: '',
     discountType: 'amount', // 'amount' (TL) | 'percent' (%)
     discountValue: 50000,
     defaultSector: 'insaat_malzeme',
@@ -26,7 +26,7 @@ export const DEFAULT_PARTNER_PROTOCOLS = [
     shortName: 'Arıcılar Birliği',
     fullName: 'Samsun & Karadeniz Arıcılar Birliği Üyeleri',
     logoUrl: '',
-    icon: '🐝',
+    icon: '',
     discountType: 'amount',
     discountValue: 50000,
     defaultSector: 'tarim_yem',
@@ -38,7 +38,7 @@ export const DEFAULT_PARTNER_PROTOCOLS = [
     shortName: 'Şoförler & Nakliyeciler Odası',
     fullName: 'Samsun Şoförler Odası & Nakliyeciler Kooperatifi',
     logoUrl: '',
-    icon: '🚛',
+    icon: '',
     discountType: 'amount',
     discountValue: 50000,
     defaultSector: 'kargo_dagitim',
@@ -50,7 +50,7 @@ export const DEFAULT_PARTNER_PROTOCOLS = [
     shortName: 'Ziraat Odası',
     fullName: 'Samsun, Bafra & Çarşamba Ziraat Odası Üyeleri',
     logoUrl: '',
-    icon: '🌾',
+    icon: '',
     discountType: 'amount',
     discountValue: 50000,
     defaultSector: 'tarim_yem',
@@ -62,7 +62,7 @@ export const DEFAULT_PARTNER_PROTOCOLS = [
     shortName: 'Gıda Toptancıları & Hal Derneği',
     fullName: 'Samsun Gıda Toptancıları & Sebze Meyve Hali Derneği',
     logoUrl: '',
-    icon: '❄️',
+    icon: '',
     discountType: 'amount',
     discountValue: 50000,
     defaultSector: 'gida_frigo',
@@ -74,7 +74,7 @@ export const DEFAULT_PARTNER_PROTOCOLS = [
     shortName: 'Samsun TSO & OSB Sanayi',
     fullName: 'Samsun TSO & Organize Sanayi Bölgesi İşletmeleri',
     logoUrl: '',
-    icon: '🏭',
+    icon: '',
     discountType: 'percent',
     discountValue: 3,
     defaultSector: 'all',
@@ -86,7 +86,7 @@ export const DEFAULT_PARTNER_PROTOCOLS = [
     shortName: 'SMMM & Mali Müşavirler',
     fullName: 'SMMM Odası & Mali Müşavir Mükelleflerine Özel Yıl Sonu Vergi Kalkanı Protokolü',
     logoUrl: '',
-    icon: '👨‍💼',
+    icon: '',
     discountType: 'amount',
     discountValue: 50000,
     defaultSector: 'all',
@@ -116,7 +116,7 @@ export function saveCustomPartner(partnerObj) {
     shortName: partnerObj.shortName.trim(),
     fullName: (partnerObj.fullName || partnerObj.shortName).trim(),
     logoUrl: partnerObj.logoUrl || '',
-    icon: partnerObj.icon || '🏛️',
+    icon: partnerObj.icon || '',
     discountType: partnerObj.discountType === 'percent' ? 'percent' : 'amount',
     discountValue: Number(partnerObj.discountValue) || 50000,
     defaultSector: partnerObj.defaultSector || 'all',
@@ -197,9 +197,9 @@ export function resolvePartnerFromSearchParams(searchParams) {
     ? shortName
     : (customName || matchedPreset?.fullName || shortName);
   const logoUrl = matchedPreset?.logoUrl || (lowerCode.includes('simder') ? '/partners/simder-logo.png' : '');
-  const rawIcon = iconParam || matchedPreset?.icon || '🏛️';
-  const icon = (isStaleCustomName || (rawIcon === '🐝' && !shortLower.includes('arı') && !shortLower.includes('ari')))
-    ? (isTransportCoop ? '🚛' : '🏛️')
+  const rawIcon = iconParam || matchedPreset?.icon || '';
+  const icon = (isStaleCustomName || (rawIcon === '' && !shortLower.includes('arı') && !shortLower.includes('ari')))
+    ? (isTransportCoop ? '' : '')
     : rawIcon;
   const rawSector = sectorParam || matchedPreset?.defaultSector || 'all';
   const defaultSector = (isStaleCustomName || (rawSector === 'tarim_yem' && isTransportCoop))

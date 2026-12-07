@@ -5,7 +5,7 @@ const BODY_STRUCTURE_LIST = [
   {
     id: 'frigo',
     title: 'Frigorifik Soğutuculu Kasa (-18°C / +4°C)',
-    icon: '❄️',
+    icon: '',
     badge: 'Soğuk Zincir & ATP Sertifikalı',
     sectors: ['Et & Tavuk Entegre', 'Süt & Peynir Ürünleri', 'Dondurma & Donuk Gıda', 'İlaç & Medikal Dağıtım', 'Yaş Sebze & Meyve'],
     desc: 'CTP kaplı yüksek yoğunluklu poliüretan sandviç paneller ile mükemmel ısı yalıtımı. İsteğe göre çift rejimli (-18°C / +4°C bölmeli) ve et kancalı tavan takviyeli imalat.',
@@ -33,7 +33,7 @@ const BODY_STRUCTURE_LIST = [
   {
     id: 'damper',
     title: 'Damper Kasa (Hardox Hafriyat & Şantiye)',
-    icon: '🚜',
+    icon: '',
     badge: 'Ağır Hizmet & Yüksek Mukavemet',
     sectors: ['Hafriyat & Yıkım', 'Kaya & Taş Ocakları', 'Kum, Çakıl & Agrega', 'Asfalt & Yol İnşaatı', 'Madencilik'],
     desc: 'Zorlu arazi ve dökme malzeme taşımacılığı için Hardox 450/500 aşınmaya dayanıklı çelik sac gövde. Ağır hizmet hidrolik piston ve pnömatik kilitli arka kapak.',
@@ -60,7 +60,7 @@ const BODY_STRUCTURE_LIST = [
   {
     id: 'kapali_kutu',
     title: 'Kapalı Kutu & Kargo Kasası (Alüminyum / Sac)',
-    icon: '📦',
+    icon: '',
     badge: 'Kargo, Mobilya & E-Ticaret',
     sectors: ['Kargo & Dağıtım', 'Mobilya & Beyaz Eşya', 'Tekstil & Konfeksiyon', 'Kuru Gıda & Toptan Dağıtım', 'Elektronik & Ambalaj'],
     desc: 'Hafif alüminyum veya dayanıklı sac gövde. Şehir içi ve şehirlerarası taşımacılıkta yüksek yük hacmi ve tam kapalı güvenlik sağlar.',
@@ -88,7 +88,7 @@ const BODY_STRUCTURE_LIST = [
   {
     id: 'kayar_perde',
     title: 'Kayar Perde & Tente Kasa (Hızlı Yükleme)',
-    icon: '🚛',
+    icon: '',
     badge: 'Çift Taraflı Forklift Yükleme',
     sectors: ['İçecek & Meşrubat', 'Paletli Ürün Lojistiği', 'Çimento & Alçı Çuvalları', 'Oluklu Mukavva & Koli', 'Tarımsal Gübre & Tohum'],
     desc: 'İki yandan ve tavandan saniyeler içinde forklift ile yükleme imkanı. Gerdirme cırcırlı dayanıklı PVC branda ve alüminyum yan çıtalar.',
@@ -116,7 +116,7 @@ const BODY_STRUCTURE_LIST = [
   {
     id: 'acik_sac',
     title: 'Açık Sac & Ahşap İlave Kasa',
-    icon: '🪵',
+    icon: '',
     badge: 'İnşaat, Profil & Tarım',
     sectors: ['Demir & Profil Satıcıları', 'İnşaat Malzemeleri & Nalbur', 'Çeltik, Buğday & Tarım', 'Kereste & Ahşap Malzeme', 'Tuğla & Briket Dağıtım'],
     desc: 'Açılabilir yan ve arka sac kapaklar, demonte babalar ve isteğe bağlı ahşap/sac ilaveler. Vinçli veya açık yüklemelere uygun esnek yapı.',
@@ -144,7 +144,7 @@ const BODY_STRUCTURE_LIST = [
   {
     id: 'oto_kurtarma',
     title: 'Kayar Kasa Platform (Oto Kurtarma / Çekici)',
-    icon: '🛞',
+    icon: '',
     badge: '7/24 Yol Yardım & Araç Nakliyesi',
     sectors: ['Oto Çekici & Kurtarma', 'Yetkili Servis Filoları', 'Rent a Car Taşıma', 'Sıfır Araç Bayi Sevkiyatı', 'Trafik & Otopark İşletmeleri'],
     desc: 'Hidrolik kayar platform gövde, güçlü elektrikli/hidrolik çeki vinci, açılır rampa ve isteğe bağlı çiftli taşıma için gözlük aparatı.',
@@ -199,7 +199,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
       }}>
         <div>
           <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-            TSE & SANAYİ BAKANLIĞI PROJELİ ÜST YAPI
+            TSE & sanayi bakanlığı projeli üst yapı
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '4px 0 2px', color: '#fff' }}>
             IVECO Kasa & Üst Yapı Çözümleri Rehberi
@@ -215,7 +215,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
           padding: '8px 14px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>ANAHTAR TESLİM</div>
+          <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>Anahtar teslim</div>
           <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Ruhsata İşli & Garantili</div>
         </div>
       </div>
@@ -295,7 +295,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
         {/* Suitable Sectors */}
         <div style={{ marginBottom: '18px' }}>
           <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
-            EN ÇOK TERCİH EDİLEN SEKTÖRLER
+            En çok tercih edilen sektörler
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
             {activeBody.sectors.map((sec, idx) => (
@@ -311,7 +311,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
                   fontWeight: 600
                 }}
               >
-                ✓ {sec}
+                {sec}
               </span>
             ))}
           </div>
@@ -349,7 +349,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
         {/* Recommended IVECO Chassis Models */}
         <div style={{ marginBottom: '18px' }}>
           <div style={{ fontSize: '12px', color: '#4ade80', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
-            BU KASA İÇİN EN UYUMLU IVECO ŞASİLERİ
+            Bu kasa için en uyumlu IVECO şasileri
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '10px' }}>
             {activeBody.recommendedChassis.map((rc, idx) => (
@@ -376,7 +376,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
         {/* Key Features Bullet points */}
         <div>
           <div style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
-            ÖNE ÇIKAN DONANIM VE KALİTE STANDARTLARI
+            Öne çıkan donanım ve kalite standartları
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '6px' }}>
             {activeBody.features.map((feat, idx) => (

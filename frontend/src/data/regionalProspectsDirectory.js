@@ -1,12 +1,12 @@
 // Samsun, Çorum, Ordu, Amasya, Sinop, Tokat — Yeni Müşteri & İş Ortağı Hedef Listesi (GSM & E-Posta Rehberi)
 
 export const PROSPECT_CATEGORY_TABS = [
-  { id: 'all_new', label: '🌟 Tüm Yeni Hedef Listesi' },
-  { id: 'karoser_servis', label: '🏗️ Karoser, Kasa, Servis & Kurtarıcı' },
-  { id: 'beton_hafriyat', label: '🚜 Hazır Beton, Hafriyat & Maden' },
-  { id: 'hal_gida_soguk', label: '🥬 Hal Komisyoncusu, Gıda & Soğuk Hava' },
-  { id: 'nakliye_ambar', label: '🚚 Kamyon Garajı, Ambar & Nakliyat' },
-  { id: 'smmm_odalar', label: '👨‍💼 Mali Müşavirler (SMMM) & Odalar' }
+  { id: 'all_new', label: 'Tüm Yeni Hedef Listesi' },
+  { id: 'karoser_servis', label: 'Karoser, Kasa, Servis & Kurtarıcı' },
+  { id: 'beton_hafriyat', label: 'Hazır Beton, Hafriyat & Maden' },
+  { id: 'hal_gida_soguk', label: 'Hal Komisyoncusu, Gıda & Soğuk Hava' },
+  { id: 'nakliye_ambar', label: 'Kamyon Garajı, Ambar & Nakliyat' },
+  { id: 'smmm_odalar', label: 'Mali Müşavirler (SMMM) & Odalar' }
 ];
 
 export const REGIONAL_PROSPECTS_DIRECTORY = [

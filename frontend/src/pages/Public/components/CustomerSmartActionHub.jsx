@@ -10,28 +10,28 @@ import toast from 'react-hot-toast';
 const APPOINTMENT_TYPES = [
   {
     id: 'showroom_coffee',
-    icon: '☕',
+    icon: '',
     title: "Showroom'da Kahve & Araç İnceleme",
     sub: 'ERC Samsun Plaza’da aracı yakından inceleyin, kahvemizi için',
     badge: 'Showroom VIP Davet'
   },
   {
     id: 'tradein_appraisal',
-    icon: '🔄',
+    icon: '',
     title: 'Takas Aracımla Ekspertize Gelmek İstiyorum',
     sub: 'Mevcut aracınızı getirin, 15 dk’da değerleyip net farkı çıkaralım',
     badge: 'Takas & Ekspertiz'
   },
   {
     id: 'video_tour',
-    icon: '📹',
+    icon: '',
     title: 'Uzaktayım — WhatsApp Görüntülü Araç Turu',
     sub: 'Showroom’a gelemiyorsanız kabini ve şasiyi canlı görüntülü gösterelim',
     badge: 'Canlı Görüntülü Tur'
   },
   {
     id: 'workplace_or_call',
-    icon: '🏢',
+    icon: '',
     title: 'İş Yerimde Ziyaret / Saatli Telefon Randevusu',
     sub: 'İş yerinizde ziyaret edelim veya tam seçtiğiniz saatte sizi arayalım',
     badge: 'İş Yeri Ziyareti / Çağrı'
@@ -42,11 +42,11 @@ const DAY_SLOTS = ['Bugün', 'Yarın', 'Bu Hafta İçi', 'Cumartesi'];
 const TIME_SLOTS = ['09:30 - 11:30', '12:00 - 14:00', '14:30 - 16:30', '16:30 - 18:00'];
 
 const BODY_PACKAGES = [
-  '❄️ Frigorifik (Soğutuculu) Kasa Dahil',
-  '🚛 Kayar Perde / Tenteli Kasa Dahil',
-  '📦 Kapalı Sac / Kompozit Kutu Kasa Dahil',
-  '🛟 Kayar Kasa Oto Kurtarıcı Dahil',
-  '🏗️ Hardox Damper / Ahşap Damper Dahil'
+  'Frigorifik (Soğutuculu) Kasa Dahil',
+  'Kayar Perde / Tenteli Kasa Dahil',
+  'Kapalı Sac / Kompozit Kutu Kasa Dahil',
+  'Kayar Kasa Oto Kurtarıcı Dahil',
+  'Hardox Damper / Ahşap Damper Dahil'
 ];
 
 const SECOND_HAND_SEGMENTS = [
@@ -61,28 +61,28 @@ const REQUIRED_TRADEIN_PHOTOS = [
     id: 'dis_gorunum',
     label: '1. Dışarıdan Görünüm Resmi',
     shortLabel: 'Dıştan Resim',
-    icon: '📸',
+    icon: '',
     desc: 'Aracın dışarıdan genel görünümü ve kasa durumu (1 adet)'
   },
   {
     id: 'ic_gorunum',
     label: '2. İçeriden Kabin Resmi',
     shortLabel: 'İçten Resim',
-    icon: '💺',
+    icon: '',
     desc: 'Kabin içi, direksiyon, koltuk ve göğüs durumu (1 adet)'
   },
   {
     id: 'km_saati',
     label: '3. Kilometre (KM) Resmi',
     shortLabel: 'KM Resmi',
-    icon: '⏲️',
+    icon: '',
     desc: 'Güncel kilometreyi net gösteren kadran resmi (1 adet)'
   },
   {
     id: 'ruhsat',
     label: '4. Araç Ruhsat Resmi',
     shortLabel: 'Ruhsat Resmi',
-    icon: '📄',
+    icon: '',
     desc: 'Model yılı, motor/şasi ve tescil yaprağı resmi (1 adet)'
   }
 ];
@@ -239,10 +239,10 @@ export default function CustomerSmartActionHub({
       tag: `RANDEVU: ${apptType.title}`,
       model: activeModelTitle,
       campaign: summary,
-      notes: `Müşteri Randevu Talebi Oluşturdu!\nTür: ${apptType.title}\nTarih/Saat: ${apptDay} (${apptTime})\nİncelenen Araç: ${activeModelTitle}\nNot/Adres: ${apptAddressOrNote || '-'}`
+      notes: `Müşteri Randevu Talebi Oluşturdu\nTür: ${apptType.title}\nTarih/Saat: ${apptDay} (${apptTime})\nİncelenen Araç: ${activeModelTitle}\nNot/Adres: ${apptAddressOrNote || '-'}`
     });
     setSubmitting(false);
-    setSuccessMsg(`✅ "${apptType.title}" randevu talebiniz (${apptDay}, ${apptTime}) Satış Sorumlusu Can Murat ekranına iletildi!`);
+    setSuccessMsg(`"${apptType.title}" randevu talebiniz (${apptDay}, ${apptTime}) Satış Sorumlusu Can Murat ekranına iletildi`);
     toast.success('Randevu talebiniz alındı');
   };
 
@@ -256,14 +256,14 @@ export default function CustomerSmartActionHub({
     setSubmitting(true);
     const code = `ERC-24S-${Math.floor(1000 + Math.random() * 9000)}`;
     await sendSignalToCrm({
-      tag: `24 SAAT ŞASİ OPSİYONU (${code})`,
+      tag: `24 saat şasi opsiyonu (${code})`,
       model: activeModelTitle,
       campaign: `24 Saat Fiyat & Kredi Opsiyonu #${code}`,
       notes: `Müşteri muhasebecisi/ortağıyla görüşene kadar "${activeModelTitle}" modelini 24 saat adına opsiyonladı. Opsiyon Kodu: ${code}`
     });
     setOptionCode(code);
     setSubmitting(false);
-    setSuccessMsg(`🔒 ${activeModelTitle} için 24 saatlik ücretsiz fiyat & kredi opsiyonunuz tanımlandı! Opsiyon Kodunuz: #${code}`);
+    setSuccessMsg(`${activeModelTitle} için 24 saatlik ücretsiz fiyat & kredi opsiyonunuz tanımlandı. Opsiyon Kodunuz: #${code}`);
     toast.success(`24 Saatlik Opsiyon Kodunuz: #${code}`);
   };
 
@@ -291,11 +291,11 @@ export default function CustomerSmartActionHub({
         const count = Object.keys(photoPayload).length;
         if (count > 0) {
           sendSignalToCrm({
-            tag: `4 RESİMLE TAKAS FİYAT TALEBİ (${count}/4 Resim)`,
+            tag: `4 resimle takas fiyat talebi (${count}/4 Resim)`,
             model: activeModelTitle,
             campaign: `Takas Ekspertizi (${count}/4 Resim Yüklendi)`,
             notes:
-              `Müşteri Takas Fotoğrafı Yükledi (${count}/4)!\n` +
+              `Müşteri Takas Fotoğrafı Yükledi (${count}/4)\n` +
               `• Hedef Sıfır Araç: ${activeModelTitle}\n` +
               `• Mevcut Takas Aracı: ${tradeInCarInfo.trim() || 'Belirtilmedi'}\n` +
               `• Mevcut KM: ${tradeInKmInput.trim() || 'KM Resminde'}\n` +
@@ -336,11 +336,11 @@ export default function CustomerSmartActionHub({
     const serializedPhotos = hasAnyPhoto ? `\n||TRADEIN_PHOTOS_JSON:${JSON.stringify(photoPayload)}` : '';
 
     const crmSaved = await sendSignalToCrm({
-      tag: `4 RESİMLE TAKAS FİYAT TALEBİ (${uploadedTradeInCount}/4 Resim)`,
+      tag: `4 resimle takas fiyat talebi (${uploadedTradeInCount}/4 Resim)`,
       model: activeModelTitle,
       campaign: `Takas Ekspertizi (${uploadedTradeInCount}/4 Resim Yüklendi)`,
       notes:
-        `Müşteri 4 Resimle Takas Ön Fiyat Talebi Gönderdi!\n` +
+        `Müşteri 4 Resimle Takas Ön Fiyat Talebi Gönderdi\n` +
         `• Hedef Sıfır Araç: ${activeModelTitle}\n` +
         `• Mevcut Takas Aracı: ${tradeInCarInfo.trim() || 'Belirtilmedi'}\n` +
         `• Mevcut KM: ${tradeInKmInput.trim() || 'KM Resminde'}\n` +
@@ -363,7 +363,7 @@ export default function CustomerSmartActionHub({
 
     setSuccessMsg(
       crmSaved
-        ? `4 resimlik takas ön değerleme talebiniz Satış Sorumlusu Can Murat ekranına iletildi!`
+        ? `4 resimlik takas ön değerleme talebiniz Satış Sorumlusu Can Murat ekranına iletildi`
         : `Lütfen açılan WhatsApp sohbetinden 4 fotoğrafı doğrudan Can Murat Bey'e gönderin.`
     );
 
@@ -377,7 +377,7 @@ export default function CustomerSmartActionHub({
     const kdvAmount = Math.round(basePrice - basePrice / 1.2);
     const yearlyDepreciation = Math.round((basePrice / 1.2) * 0.2);
     await sendSignalToCrm({
-      tag: 'MALİ MÜŞAVİR VERGİ KALKANI ÖZETİ',
+      tag: 'Mali müşavir vergi kalkanı özeti',
       model: activeModelTitle,
       campaign: `%20 KDV (${kdvAmount.toLocaleString('tr-TR')} TL) İndirim Özeti`,
       notes: `Müşteri mali müşavirine göndermek üzere %20 KDV ve Amortisman vergi özeti talep etti.`
@@ -400,13 +400,13 @@ export default function CustomerSmartActionHub({
     }
     setSubmitting(true);
     await sendSignalToCrm({
-      tag: `ÜSTYAPI DAHİL PAKET: ${selectedBodyPkg}`,
+      tag: `Üstyapı dahil paket: ${selectedBodyPkg}`,
       model: activeModelTitle,
       campaign: selectedBodyPkg,
       notes: `Müşteri "${activeModelTitle}" şasisi + "${selectedBodyPkg}" üstyapı dahil anahtar teslim fiyat istedi.`
     });
     setSubmitting(false);
-    setSuccessMsg(`📦 "${activeModelTitle} + ${selectedBodyPkg}" anahtar teslim paket talebiniz Satış Sorumlusu Can Murat ekranına iletildi!`);
+    setSuccessMsg(`"${activeModelTitle} + ${selectedBodyPkg}" anahtar teslim paket talebiniz Satış Sorumlusu Can Murat ekranına iletildi`);
     toast.success('Üstyapı dahil paket talebiniz alındı');
   };
 
@@ -419,14 +419,14 @@ export default function CustomerSmartActionHub({
     }
     setSubmitting(true);
     await sendSignalToCrm({
-      tag: `2. EL TAKAS HABERCİSİ: ${selectedSecondHand}`,
+      tag: `2. el takas habercisi: ${selectedSecondHand}`,
       model: selectedSecondHand,
       campaign: `Bütçe: ${secondHandBudget}`,
       notes: `Müşteri sıfır araç bütçesini aştığı için takastan temiz 2. el araç düştüğünde ilk kendisine haber verilmesini istedi.\nAradığı: ${selectedSecondHand}\nBütçe: ${secondHandBudget}`,
       score: 90
     });
     setSubmitting(false);
-    setSuccessMsg(`🔔 Kaydınız alındı! Takastan temiz "${selectedSecondHand}" geldiği anda ilk size haber vereceğiz.`);
+    setSuccessMsg(`Kaydınız alındı. Takastan temiz "${selectedSecondHand}" geldiği anda ilk size haber vereceğiz.`);
     toast.success('2. El Takas Habercisi kaydınız oluşturuldu');
   };
 
@@ -462,7 +462,7 @@ export default function CustomerSmartActionHub({
             borderRadius: '999px',
             marginBottom: '6px'
           }}>
-            SİZE ÖZEL HIZLI ÇÖZÜM MERKEZİ • SATIŞ SORUMLUSU CAN M.
+            Size özel hızlı işlemler • Can Murat
           </span>
           <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 900, color: '#f8fafc' }}>
             Nasıl İlerlemek İstersiniz? (10 Saniyede Seçin)
@@ -481,12 +481,12 @@ export default function CustomerSmartActionHub({
         marginBottom: '16px'
       }}>
         {[
-          { id: 'appointment', icon: '📅', title: 'Randevu / Ziyaret İste', sub: 'Showroom, İş Yeri veya Görüntülü' },
-          { id: 'option24h', icon: '🔒', title: '24 Saat Adıma Ayır', sub: 'Ortağıma/Muhasebeye Soracağım' },
-          { id: 'tradein_photo', icon: '📸', title: '4 Resimle Takasla Fiyat Al', sub: 'Dıştan, İçten, KM & Ruhsat (15 Dk)' },
-          { id: 'tax_summary', icon: '🧾', title: 'Muhasebecime Vergi Özeti', sub: '%20 KDV & Amortisman Tablosu' },
-          { id: 'body_pkg', icon: '📦', title: 'Kasa + Şasi Anahtar Teslim', sub: 'Frigo, Tenteli, Damper, Kurtarıcı' },
-          { id: 'second_hand', icon: '🔔', title: 'Takastan 2. El Habercisi', sub: 'Sıfır Bütçemi Aşıyor Diyenlere' }
+          { id: 'appointment', icon: '', title: 'Randevu / Ziyaret İste', sub: 'Showroom, İş Yeri veya Görüntülü' },
+          { id: 'option24h', icon: '', title: '24 Saat Adıma Ayır', sub: 'Ortağıma/Muhasebeye Soracağım' },
+          { id: 'tradein_photo', icon: '', title: '4 Resimle Takasla Fiyat Al', sub: 'Dıştan, İçten, KM & Ruhsat (15 Dk)' },
+          { id: 'tax_summary', icon: '', title: 'Muhasebecime Vergi Özeti', sub: '%20 KDV & Amortisman Tablosu' },
+          { id: 'body_pkg', icon: '', title: 'Kasa + Şasi Anahtar Teslim', sub: 'Frigo, Tenteli, Damper, Kurtarıcı' },
+          { id: 'second_hand', icon: '', title: 'Takastan 2. El Habercisi', sub: 'Sıfır Bütçemi Aşıyor Diyenlere' }
         ].map(tab => {
           const active = selectedAction === tab.id;
           return (
@@ -757,7 +757,7 @@ export default function CustomerSmartActionHub({
                         {slot.icon} {slot.label}
                       </span>
                       {uploaded && (
-                        <span style={{ fontSize: '11px', fontWeight: 900, color: '#10b981' }}>✓ Yüklendi</span>
+                        <span style={{ fontSize: '11px', fontWeight: 900, color: '#10b981' }}>Yüklendi</span>
                       )}
                     </div>
                     <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '3px', lineHeight: 1.35 }}>
@@ -914,7 +914,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'tax_summary' && (
         <div style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
           <div style={{ fontSize: '14px', fontWeight: 900, color: '#38bdf8', marginBottom: '8px' }}>
-            🧾 Mali Müşavirinize Gönderebileceğiniz Resmi Vergi Avantajı Özeti ({activeModelTitle})
+            Mali Müşavirinize Gönderebileceğiniz Resmi Vergi Avantajı Özeti ({activeModelTitle})
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px', marginBottom: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
@@ -963,7 +963,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'body_pkg' && (
         <form onSubmit={handleBodyPackageRequest} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
           <div style={{ fontSize: '14px', fontWeight: 900, color: '#38bdf8', marginBottom: '8px' }}>
-            📦 Şasi + Üstyapı (Kasa) Dahil Anahtar Teslim Teklif İste ({activeModelTitle})
+            Şasi + Üstyapı (Kasa) Dahil Anahtar Teslim Teklif İste ({activeModelTitle})
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
             {BODY_PACKAGES.map(pkg => (
@@ -1010,7 +1010,7 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              📦 {selectedBodyPkg} Fiyatı Gönderin
+              {selectedBodyPkg} Fiyatı Gönderin
             </button>
           </div>
         </form>
@@ -1020,7 +1020,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'second_hand' && (
         <form onSubmit={handleSecondHandAlert} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(168, 85, 247, 0.4)' }}>
           <div style={{ fontSize: '14px', fontWeight: 900, color: '#c084fc', marginBottom: '6px' }}>
-            Sıfır Araç Bütçenizi Aşıyorsa: Takasa Temiz 2. El IVECO Geldiğinde İlk Size Haber Verelim!
+            Sıfır Araç Bütçenizi Aşıyorsa: Takasa Temiz 2. El IVECO Geldiğinde İlk Size Haber Verelim
           </div>
           <p style={{ fontSize: '12px', color: '#cbd5e1', margin: '0 0 10px' }}>
             Aradığınız modeli seçip sadece telefon numaranızı bırakın; yetkili servis ekspertizli temiz takas aracı geldiği gün ilk sizi arayalım:

@@ -60,13 +60,13 @@ const SALES_REP = {
 
 // Sektör Seçenekleri
 const SECTORS = [
-  { id: 'hafriyat_santiye', icon: '🚜', label: 'Hafriyat, Damper & Şantiye', desc: 'T-Way 10 & 12 teker, kaya, maden, agrega ve hazır beton' },
-  { id: 'gida_frigo', icon: '🥩', label: 'Soğuk Zincir & Gıda', desc: 'Et, süt, tavuk, dondurma, peynir ve medikal' },
-  { id: 'kargo_dagitim', icon: '📦', label: 'Kargo & Dağıtım', desc: 'Şehir içi koli, e-ticaret, mobilya, beyaz eşya' },
-  { id: 'insaat_malzeme', icon: '🏗️', label: 'İnşaat & Nalbur', desc: 'Demir, çimento, kereste, hırdavat, agrega' },
-  { id: 'tarim_yem', icon: '🌾', label: 'Tarım, Un & Yem', desc: 'Çeltik, un çuvalı, fındık, tohum ve gübre' },
-  { id: 'oto_kurtarma', icon: '🚚', label: 'Oto Kurtarma', desc: '7/24 kayar kasa araç taşıma ve yol yardım' },
-  { id: 'agir_nakliye', icon: '🛣️', label: 'Ağır Vasıta & Çekici', desc: 'Şehirlerarası ve uluslararası tır taşımacılığı' }
+  { id: 'hafriyat_santiye', icon: '', label: 'Hafriyat, Damper & Şantiye', desc: 'T-Way 10 & 12 teker, kaya, maden, agrega ve hazır beton' },
+  { id: 'gida_frigo', icon: '', label: 'Soğuk Zincir & Gıda', desc: 'Et, süt, tavuk, dondurma, peynir ve medikal' },
+  { id: 'kargo_dagitim', icon: '', label: 'Kargo & Dağıtım', desc: 'Şehir içi koli, e-ticaret, mobilya, beyaz eşya' },
+  { id: 'insaat_malzeme', icon: '', label: 'İnşaat & Nalbur', desc: 'Demir, çimento, kereste, hırdavat, agrega' },
+  { id: 'tarim_yem', icon: '', label: 'Tarım, Un & Yem', desc: 'Çeltik, un çuvalı, fındık, tohum ve gübre' },
+  { id: 'oto_kurtarma', icon: '', label: 'Oto Kurtarma', desc: '7/24 kayar kasa araç taşıma ve yol yardım' },
+  { id: 'agir_nakliye', icon: '', label: 'Ağır Vasıta & Çekici', desc: 'Şehirlerarası ve uluslararası tır taşımacılığı' }
 ];
 
 // Hızlı Tonaj Seçenekleri
@@ -86,13 +86,13 @@ const QUICK_TONNAGES = [
 
 // Kasa Seçenekleri ve Dara Ağırlıkları
 const BODY_TYPES = [
-  { id: 'panelvan', icon: '🚐', name: 'Fabrika Orijinal Sac Panelvan', tare: 0, desc: '12 m³, 16 m³ ve 18 m³ orijinal sac kargo gövde (Ek kasa maliyetsiz)' },
-  { id: 'damper', icon: '🚜', name: 'Damper Kasa (Hardox Hafriyat)', tare: 2500, desc: 'Kum, çakıl, hafriyat, kaya, agrega ve dökme malzeme' },
-  { id: 'frigo', icon: '❄️', name: 'Frigorifik Soğutuculu Kasa', tare: 1100, desc: '-18°C dondurucu veya +4°C taze gıda taşımacılığı' },
-  { id: 'kapali_kutu', icon: '📦', name: 'Kapalı Kutu / Kargo Kasası', tare: 650, desc: 'Mobilya, tekstil, koli ve kuru gıda taşımacılığı' },
-  { id: 'acik_sac', icon: '🪵', name: 'Açık Sac / Ahşap İlave Kasa', tare: 500, desc: 'Demir, profil, inşaat malzemesi ve paletli yük' },
-  { id: 'kayar_perde', icon: '🚛', name: 'Kayar Perde / Tente Kasa', tare: 750, desc: 'Hızlı yan yükleme, paletli kargo ve içecek sevkiyatı' },
-  { id: 'oto_kurtarma', icon: '🛞', name: 'Kayar Kasa Platform', tare: 1200, desc: 'Araç taşıma, vinç ve oto çekici üstyapısı' }
+  { id: 'panelvan', icon: '', name: 'Fabrika Orijinal Sac Panelvan', tare: 0, desc: '12 m³, 16 m³ ve 18 m³ orijinal sac kargo gövde (Ek kasa maliyetsiz)' },
+  { id: 'damper', icon: '', name: 'Damper Kasa (Hardox Hafriyat)', tare: 2500, desc: 'Kum, çakıl, hafriyat, kaya, agrega ve dökme malzeme' },
+  { id: 'frigo', icon: '', name: 'Frigorifik Soğutuculu Kasa', tare: 1100, desc: '-18°C dondurucu veya +4°C taze gıda taşımacılığı' },
+  { id: 'kapali_kutu', icon: '', name: 'Kapalı Kutu / Kargo Kasası', tare: 650, desc: 'Mobilya, tekstil, koli ve kuru gıda taşımacılığı' },
+  { id: 'acik_sac', icon: '', name: 'Açık Sac / Ahşap İlave Kasa', tare: 500, desc: 'Demir, profil, inşaat malzemesi ve paletli yük' },
+  { id: 'kayar_perde', icon: '', name: 'Kayar Perde / Tente Kasa', tare: 750, desc: 'Hızlı yan yükleme, paletli kargo ve içecek sevkiyatı' },
+  { id: 'oto_kurtarma', icon: '', name: 'Kayar Kasa Platform', tare: 1200, desc: 'Araç taşıma, vinç ve oto çekici üstyapısı' }
 ];
 
 // IVECO Resmi Araç Kataloğu (Doğrudan Seçim ve Çoklu Öneriler İçin)
@@ -990,7 +990,7 @@ export default function PublicVehicleFinder() {
               title: 'Daily 35C16 Çift Teker Kamyonet',
               badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker',
               reason: 'Kamyonet statüsünde olup B sınıfı ehliyetle kullanılır, takograf muafiyeti vardır. Çift tekerlekli C-şasisiyle yüksek yük dayanımına sahiptir.',
-              icon: '🚛'
+              icon: ''
             });
           }
           if (item.category !== 'panelvan') {
@@ -999,7 +999,7 @@ export default function PublicVehicleFinder() {
               title: 'Daily Panelvan (12 m³ / 16 m³ / 18 m³ Çift Teker)',
               badge: 'Fabrika Sac Kasa • 3.5 Ton Kamyonet • Hemen Teslim',
               reason: 'Harici kasa yaptırma masrafı ve süresi olmadan anahtar teslim. Şehir içi dağıtım, kargo ve lojistikte 18 m³e varan dev iç hacim.',
-              icon: '🚐'
+              icon: ''
             });
           } else {
             if (item.key !== 'panelvan_18') {
@@ -1008,7 +1008,7 @@ export default function PublicVehicleFinder() {
                 title: 'Daily 35C16 Panelvan 18 m³ (Çift Teker)',
                 badge: '18 m³ Dev Hacim • H3 Yüksek Tavan • B Ehliyet',
                 reason: 'Süper yüksek tavan (2.10m), çift tekerlekli ağır hizmet yürüyen aksamı ve 18 m³ maksimum yükleme alanı.',
-                icon: '🚐'
+                icon: ''
               });
             }
             if (item.key !== 'panelvan_12') {
@@ -1017,7 +1017,7 @@ export default function PublicVehicleFinder() {
                 title: 'Daily 35S16 Panelvan 12 m³ (3520 Şasi)',
                 badge: '12 m³ Şehir İçi • B Ehliyet • Kıvrak Gövde',
                 reason: 'Kompakt 3520 mm şasi, dar sokaklarda üstün manevra kabiliyeti ve 12 m³ pratik sac kargo alanı.',
-                icon: '🚐'
+                icon: ''
               });
             }
           }
@@ -1027,7 +1027,7 @@ export default function PublicVehicleFinder() {
               title: 'Daily 72C16 Şasi Kamyon (7.970 kg Kantar)',
               badge: '7.970 kg Kantar • 4.8 Ton Net Yük',
               reason: 'Resmi kantar tescili ile 4.8 ton net yük taşımak ve 6.20 metreye kadar kasa koymak isteyenler için sınıfının lideri.',
-              icon: '🚚'
+              icon: ''
             });
           }
         }
@@ -1040,14 +1040,14 @@ export default function PublicVehicleFinder() {
               title: 'T-Way 10 Teker Hafriyat 460 BG (6x4)',
               badge: 'Ekonomik 460 BG • 6x4 Çift Çeker',
               reason: 'Aynı 26.000 kg karayolları kantar geçeri ve çift çeker gücü, daha optimize yakıt tüketimli Cursor 11/13 460 BG motor seçeneği.',
-              icon: '🚜'
+              icon: ''
             });
             multiRecs.push({
               key: 'tway_12teker_540',
               title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
               badge: '32.000 kg Kantar • 50 Ton GVW • 8x4 Zirve',
               reason: '4 aks (ön çift dümen, arka çift tandem çeker) ile 32 ton yasal kantar ve 50 ton şantiye taşıma kapasitesi.',
-              icon: '🚜'
+              icon: ''
             });
           } else if (item.key === 'tway_10teker_460') {
             multiRecs.push({
@@ -1055,14 +1055,14 @@ export default function PublicVehicleFinder() {
               title: 'T-Way 10 Teker Hafriyat 540 BG (6x4)',
               badge: '540 BG Cursor 13 • 2.500 Nm Zirve Tork',
               reason: 'Zorlu rampa, derin çamur ve ağır ocak şartları için sınıfının en yüksek motor gücü ve tork kapasitesi.',
-              icon: '🚜'
+              icon: ''
             });
             multiRecs.push({
               key: 'tway_12teker_460',
               title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
               badge: '32.000 kg Kantar • 8x4 12 Teker',
               reason: 'Daha yüksek kasa hacmi (20-24 m³) ve 32 ton yasal kantar için 4 akslı 8x4 şantiye şasisi.',
-              icon: '🚜'
+              icon: ''
             });
           } else if (item.key === 'tway_12teker_540') {
             multiRecs.push({
@@ -1070,14 +1070,14 @@ export default function PublicVehicleFinder() {
               title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
               badge: 'Ekonomik 460 BG • 8x4 12 Teker',
               reason: '32 ton yasal kantar geçeri ve 12 teker dengesiyle hafriyat ve hazır beton mikseri için optimize motor.',
-              icon: '🚜'
+              icon: ''
             });
             multiRecs.push({
               key: 'tway_10teker_540',
               title: 'T-Way 10 Teker Hafriyat 540 BG (6x4)',
               badge: 'Kıvrak 6x4 Şasi • 540 BG Cursor 13',
               reason: 'Daha kısa dingil mesafesi, dar şantiye yollarında üstün manevra ve 540 BG güç.',
-              icon: '🚜'
+              icon: ''
             });
           } else if (item.key === 'tway_12teker_460') {
             multiRecs.push({
@@ -1085,14 +1085,14 @@ export default function PublicVehicleFinder() {
               title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
               badge: '540 BG Cursor 13 • 8x4 En Güçlü Şantiye',
               reason: 'En dik ocak rampalarında ve ağır madencilik şartlarında maksimum çekiş gücü ve dayanım.',
-              icon: '🚜'
+              icon: ''
             });
             multiRecs.push({
               key: 'tway_10teker_460',
               title: 'T-Way 10 Teker Hafriyat 460 BG (6x4)',
               badge: '6x4 Çift Çeker • 26.000 kg Kantar',
               reason: '3 akslı kompakt şasi ile hafriyat döküm sahalarında daha pratik dönüş açısı.',
-              icon: '🚜'
+              icon: ''
             });
           }
         }
@@ -1138,20 +1138,20 @@ export default function PublicVehicleFinder() {
           title: 'Daily 35C16 Çift Teker Kamyonet',
           badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker',
           reason: 'Kamyonet statüsünde olup B sınıfı ehliyetle kullanılır, takograf muafiyeti vardır. Çift tekerlekli C-şasisiyle yüksek yük dayanımına sahiptir.',
-          icon: '🚛'
+          icon: ''
         },
         chosenKey !== 'panelvan_18' ? {
           key: 'panelvan_18',
           title: 'Daily 35C16 Panelvan 18 m³ Çift Teker',
           badge: '18 m³ Dev Hacim • H3 Yüksek Tavan • B Ehliyet',
           reason: 'Çift teker dayanımı ve 2.10m iç tavan yüksekliğiyle 18 m³ dev yükleme hacmi.',
-          icon: '🚐'
+          icon: ''
         } : {
           key: 'panelvan_16',
           title: 'Daily 35S16 Panelvan 16 m³',
           badge: '16 m³ Kargo • B Ehliyet • Şehir İçi Dağıtım',
           reason: '4.68 m iç yükleme boyu ile uzun koli ve paletli yük dağıtımı.',
-          icon: '🚐'
+          icon: ''
         }
       ];
       return {
@@ -1177,14 +1177,14 @@ export default function PublicVehicleFinder() {
               title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
               badge: 'Ekonomik 460 BG • 8x4 12 Teker',
               reason: '32 ton yasal kantar geçeri ve 12 teker dengesiyle hafriyat ve hazır beton mikseri için optimize motor.',
-              icon: '🚜'
+              icon: ''
             },
             {
               key: 'tway_10teker_540',
               title: 'T-Way 10 Teker Hafriyat 540 BG (6x4)',
               badge: 'Kıvrak 6x4 Şasi • 540 BG Cursor 13',
               reason: 'Daha kısa dingil mesafesi, dar şantiye yollarında üstün manevra ve 540 BG güç.',
-              icon: '🚜'
+              icon: ''
             }
           ]
         };
@@ -1201,14 +1201,14 @@ export default function PublicVehicleFinder() {
               title: 'T-Way 10 Teker Hafriyat 460 BG (6x4)',
               badge: 'Ekonomik 460 BG • 6x4 Çift Çeker',
               reason: 'Aynı 26.000 kg karayolları kantar geçeri ve çift çeker gücü, daha optimize yakıt tüketimli Cursor 11/13 460 BG motor seçeneği.',
-              icon: '🚜'
+              icon: ''
             },
             {
               key: 'tway_12teker_540',
               title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
               badge: '32.000 kg Kantar • 50 Ton GVW • 8x4 Zirve',
               reason: '4 aks (ön çift dümen, arka çift tandem çeker) ile 32 ton yasal kantar ve 50 ton şantiye taşıma kapasitesi.',
-              icon: '🚜'
+              icon: ''
             }
           ]
         };
@@ -1228,14 +1228,14 @@ export default function PublicVehicleFinder() {
             title: 'Eurocargo 10 Teker (16 Ton Net Yük)',
             badge: '26.000 kg Kantar • 3 Dingil 10 Teker',
             reason: 'Dorse takmadan rijit şasi ile 16 ton net yük taşımak için ekonomik filo alternatifi.',
-            icon: '🚚'
+            icon: ''
           },
           {
             key: 'tway_12teker_540',
             title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
             badge: '32.000 kg Kantar • 50 Ton GVW • 8x4 Damper',
             reason: 'Şantiye ve dökme malzeme taşımacılığı için 8x4 çift çeker ağır hizmet şasisi.',
-            icon: '🚜'
+            icon: ''
           }
         ]
       };
@@ -1255,14 +1255,14 @@ export default function PublicVehicleFinder() {
             title: 'Eurocargo ML 160 E 32P (Dingilsiz 4x2)',
             badge: '17.080 kg Kantar • 11.0 Ton Net Yük',
             reason: 'Daha kısa dingil mesafesi ve dar alanlarda manevra kabiliyeti arayanlar için dingilsiz 4x2 seçeneği.',
-            icon: '🚚'
+            icon: ''
           },
           {
             key: 'tractor_sway',
             title: 'IVECO S-Way 500 Çekici (40 Ton Katar)',
             badge: '40.000+ kg Uluslararası Tır',
             reason: '13.60 dorse ile 25 ton ve 90 m³ üzeri ağır yükler için uluslararası çekici.',
-            icon: '🛣️'
+            icon: ''
           }
         ]
       };
@@ -1282,7 +1282,7 @@ export default function PublicVehicleFinder() {
             title: 'Eurocargo 10 Teker (16 Ton Net Yük)',
             badge: '26.000 kg Kantar • İlave Dingilli 10 Teker',
             reason: '11 ton yerine 16 tona kadar resmi kantar kapasitesi ve 8.40m dev kasa hacmi.',
-            icon: '🚚'
+            icon: ''
           }
         ]
       };
@@ -1302,7 +1302,7 @@ export default function PublicVehicleFinder() {
             title: 'Eurocargo ML 160 E 32P (17.080 kg Kantar)',
             badge: '17.080 kg Kantar • 320 BG',
             reason: 'Daha yüksek motor gücü ve 17 ton kantar kapasitesi.',
-            icon: '🚚'
+            icon: ''
           }
         ]
       };
@@ -1322,7 +1322,7 @@ export default function PublicVehicleFinder() {
             title: 'Eurocargo ML 100 E 19 (10.875 kg Kantar)',
             badge: '10.875 kg Kantar • 6.5 Ton Net Yük',
             reason: 'Bölge ve şehirlerarası orta tonaj dağıtımda daha ekonomik işletme maliyeti.',
-            icon: '🚚'
+            icon: ''
           }
         ]
       };
@@ -1342,14 +1342,14 @@ export default function PublicVehicleFinder() {
             title: 'Daily 72C16 Şasi Kamyon (7.970 kg Kantar)',
             badge: '7.970 kg Kantar • 4.8 Ton Net Yük',
             reason: 'Daily şasi hafifliği ve esnekliği ile 4.8 ton net yük taşıma avantajı.',
-            icon: '🚚'
+            icon: ''
           },
           {
             key: 'chassis_35c',
             title: 'Daily 35C16 Çift Teker Kamyonet (B Sınıfı Kamyonet)',
             badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker',
             reason: '3.5 Ton kamyonet ruhsatlı, takograf muafiyetli, B sınıfı ehliyet ve şehir içine 7/24 serbest dağıtım.',
-            icon: '🚛'
+            icon: ''
           }
         ]
       };
@@ -1370,14 +1370,14 @@ export default function PublicVehicleFinder() {
             title: 'Daily 35C16 Çift Teker Kamyonet (3.5 Ton Kamyonet)',
             badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker Dayanımı',
             reason: 'Kamyonet statüsünde olup takograf zorunluluğu yoktur, B sınıfı otomobil ehliyetiyle kullanılır ve şehir içine 7/24 serbest girer. Çift tekerlekli C-kesit ağır şasisi sayesinde yüksek taşıma mukavemetine sahiptir.',
-            icon: '🚛'
+            icon: ''
           },
           {
             key: 'panelvan_18',
             title: 'Daily 35C16 Panelvan (18 m³ Çift Teker)',
             badge: '18 m³ Dev Hacim • Fabrika Sac Kasa • B Ehliyet',
             reason: 'Kasa yaptırma masrafı ve bekleme süresi olmadan hazır sac kargo gövde. 18 m³ dev yükleme alanı.',
-            icon: '🚐'
+            icon: ''
           }
         ]
       };
@@ -1396,21 +1396,21 @@ export default function PublicVehicleFinder() {
             title: 'Daily 35C16 Panelvan 18 m³ (Çift Teker)',
             badge: '18 m³ Dev Panelvan • 3.5 Ton Kamyonet • Hazır Teslim',
             reason: 'Kasa yaptırma masrafı olmadan 18 m³ orijinal sac kargo gövde, 3.5 ton hafif ticari statüsü, B sınıfı ehliyet.',
-            icon: '🚐'
+            icon: ''
           },
           {
             key: 'panelvan_16',
             title: 'Daily 35S16 Panelvan 16 m³',
             badge: '16 m³ Kargo • B Ehliyet • Tek Teker',
             reason: 'Daha düşük yakıt tüketimi ve tek tekerlekli hafif yürüyen aksam ile 16 m³ hacim.',
-            icon: '🚐'
+            icon: ''
           },
           {
             key: 'truck_72c',
             title: 'Daily 72C16 Şasi Kamyon (7.970 kg Kantar)',
             badge: '7.970 kg Kantar • 4.8 Ton Net Yük',
             reason: 'Resmi kantar tescilli daha yüksek tonaj ve 6.20 metreye varan kasa boyu arayanlara.',
-            icon: '🚚'
+            icon: ''
           }
         ]
       };
@@ -1428,21 +1428,21 @@ export default function PublicVehicleFinder() {
           title: 'Daily 35S16 Panelvan 12 m³ (3520 Şasi)',
           badge: '12 m³ Sac Gövde • 3.5 Ton Kamyonet • B Ehliyet',
           reason: 'Kasa beklemeden fabrika orijinal sac gövde, şehir içi dar sokaklarda maksimum kıvraklık.',
-          icon: '🚐'
+          icon: ''
         },
         {
           key: 'panelvan_16',
           title: 'Daily 35S16 Panelvan 16 m³ (4100 Şasi)',
           badge: '16 m³ Geniş Hacim • B Ehliyet • Şehir İçi Dağıtım',
           reason: '4.68 m iç yükleme boyu ile mobilya, koli ve e-ticaret dağıtımında ideal çözüm.',
-          icon: '🚐'
+          icon: ''
         },
         {
           key: 'chassis_35c',
           title: 'Daily 35C16 Çift Teker Kamyonet',
           badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker Dayanımı',
           reason: 'Ağır yük ihtimaline karşı çift tekerlekli C-profil dayanımı, 3.5 ton kamyonet ruhsatı.',
-          icon: '🚛'
+          icon: ''
         }
       ]
     };
@@ -1566,7 +1566,7 @@ export default function PublicVehicleFinder() {
     return '';
   }, [refCode, activePartner, lockedBank]);
 
-  // 📡 CANLI MÜŞTERİ AYAK İZİ (Sessiz Sinyal Kaydedici — Müşteri Form Doldurmasa Bile Ne İncelediğini CRM'e ve WhatsApp Botuna İletir)
+  // CANLI MÜŞTERİ AYAK İZİ (Sessiz Sinyal Kaydedici — Müşteri Form Doldurmasa Bile Ne İncelediğini CRM'e ve WhatsApp Botuna İletir)
   const sentFootprintsRef = React.useRef(new Set());
   const isBotVisitor = React.useMemo(() => {
     if (typeof navigator === 'undefined') return false;
@@ -1611,13 +1611,13 @@ export default function PublicVehicleFinder() {
       intent_score: (effectiveName || customerIdParam || effectivePhone || extraNotes) ? 95 : 90,
       intent_level: 'very_high',
       matched_customer_id: !isNaN(parsedCid) ? parsedCid : undefined,
-      notes: `📡 Canlı Portal Hareketi: ${actionLabel}\nKaynak: ${socialSourceLabel || 'Doğrudan / VIP Link'}\nNumara: ${effectivePhone || 'Henüz Tanımlanmadı'}\nİncelenen Araç: ${modelOverride || matched?.modelTitle || '-'}\nDetay: ${campaignOverride || '-'}${extraNotes ? `\n${extraNotes}` : ''}`
+      notes: `Canlı Portal Hareketi: ${actionLabel}\nKaynak: ${socialSourceLabel || 'Doğrudan / VIP Link'}\nNumara: ${effectivePhone || 'Henüz Tanımlanmadı'}\nİncelenen Araç: ${modelOverride || matched?.modelTitle || '-'}\nDetay: ${campaignOverride || '-'}${extraNotes ? `\n${extraNotes}` : ''}`
     }).catch(() => {
       // KVKK gereği tarayıcıdan herkese açık ntfy kanalına müşteri telefonu gönderilmez
     });
   };
 
-  // 📲 WhatsApp Durum / Grup ziyaretçisi 1 dokunuşla numarasını seçtiğinde anında bot bildirimi gönder ve cihaz hafızasına kaydet
+  // WhatsApp Durum / Grup ziyaretçisi 1 dokunuşla numarasını seçtiğinde anında bot bildirimi gönder ve cihaz hafızasına kaydet
   const handleQuickPhoneIdentify = (rawPhone, rawName, triggerReason = 'Ziyaretçi Numarasını Tanımladı (Özel İndirim & Tablo Kilidi)') => {
     const digits = String(rawPhone || '').replace(/\D/g, '');
     if (digits.length < 10) {
@@ -1667,7 +1667,7 @@ export default function PublicVehicleFinder() {
     }
   }, [customerIdParam, socialSourceLabel, refCode, isBotVisitor]);
 
-  // ⏱️ GERÇEK KALMA SÜRESİ GÜNCELLEYİCİ (Herkesin "5 sn" kalmasını önler; müşteri sayfada kaldıkça gerçek süresini günceller)
+  // GERÇEK KALMA SÜRESİ GÜNCELLEYİCİ (Herkesin "5 sn" kalmasını önler; müşteri sayfada kaldıkça gerçek süresini günceller)
   useEffect(() => {
     if (isAdminMode || isPreviewMode || isBotVisitor) return;
     const sendDurationHeartbeat = () => {
@@ -2183,10 +2183,10 @@ ${sig}`
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', borderBottom: '1px solid rgba(245, 158, 11, 0.25)', paddingBottom: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '20px' }}>🛠️</span>
+                <span style={{ fontSize: '20px' }}></span>
                 <div>
                   <div style={{ fontSize: '14px', fontWeight: 900, color: '#fbbf24', letterSpacing: '0.5px' }}>
-                    CAN MURAT ONAY — VIP TEST & SİMÜLASYON DOCK'U
+                    Can Murat – test paneli
                   </div>
                   <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                     Şasi kantar geçişlerini, yüksek kredi tutarlarını ve prestijli müşteri linklerini buradan test edin.
@@ -2213,7 +2213,7 @@ ${sig}`
             {/* 1. Hızlı Şasi Simülasyonu */}
             <div style={{ marginBottom: '12px' }}>
               <div style={{ fontSize: '12px', fontWeight: 700, color: '#f59e0b', marginBottom: '6px' }}>
-                1. HIZLI ŞASİ & KASA ÖLÇÜSÜ TESTİ (TEK TIKLA YÜKLE):
+                1. Hızlı şasi ve kasa ölçüsü testi (tek tıkla yükle):
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '6px' }}>
                 {[
@@ -2258,7 +2258,7 @@ ${sig}`
             {/* 2. Müşteri İçin Prestijli Link Üretici */}
             <div style={{ background: 'rgba(0, 0, 0, 0.45)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
               <div style={{ fontSize: '12px', fontWeight: 700, color: '#38bdf8', marginBottom: '8px' }}>
-                2. MÜŞTERİYE ÖZEL PRESTİJLİ LİNK ÜRETİCİ (/ozel-teklif):
+                2. Müşteriye özel link üretici (/ozel-teklif):
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                 <div>
@@ -2455,21 +2455,20 @@ ${sig}`
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                fontSize: '1.25rem',
-                flexShrink: 0,
-                boxShadow: '0 0 14px rgba(2, 132, 199, 0.5)'
+                fontSize: '15px', fontWeight: 800, color: '#ffffff',
+                flexShrink: 0
               }}>
-                ✨
+                CM
               </div>
               <div>
                 <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                  FİRMANIZA ÖZEL HAZIRLANDI
+                  Firmanıza özel hazırlandı
                 </div>
                 <div style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', lineHeight: 1.25 }}>
-                  Sayın {customerCompany || customerName || 'Değerli Müşterimiz'}, Hoş Geldiniz!
+                  Hoş geldiniz, {customerCompany || customerName || 'değerli müşterimiz'}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '3px' }}>
-                  <strong style={{ color: '#e2e8f0' }}>{SALES_REP.name}</strong> operasyonunuza özel teknik şasi ve kantar simülasyonunu hazırladı.
+                  Size uygun şasileri, fiyatları ve kredi seçeneklerini <strong style={{ color: '#e2e8f0' }}>Can Murat</strong> hazırladı.
                 </div>
               </div>
             </div>
@@ -2515,7 +2514,7 @@ ${sig}`
                 color: '#f8fafc',
                 textAlign: 'left'
               }}>
-                Hoş Geldiniz, <strong style={{ color: '#38bdf8' }}>{customerCompany || customerName}</strong>
+                Hoş geldiniz, <strong style={{ color: '#38bdf8' }}>{customerCompany || customerName}</strong>
               </div>
             )}
             <div style={{
@@ -2596,10 +2595,10 @@ ${sig}`
             </div>
 
             <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#ffffff', lineHeight: 1.3, margin: '0 0 6px' }}>
-              IVECO 2026 Model Şasi Kataloğu, Fiyat Listesi & Finansman Portalı
+              IVECO 2026 fiyat listesi ve kredi seçenekleri
             </h1>
             <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0 }}>
-              Daily 35, Daily 70C, Eurocargo ve S-Way şasi modellerimizin güncel bayi fiyatlarını, yasal istiap kapasitelerini ve <strong>anlaşmalı banka resmi sübvansiyonlu kredi kampanyalarını</strong> inceleyebilirsiniz.
+              Daily 35, Daily 70C, Eurocargo ve S-Way şasilerin güncel fiyatlarını, taşıma kapasitelerini ve <strong>banka kredi kampanyalarını</strong> burada bulabilirsiniz.
             </p>
 
             {/* Satış Sorumlusu Can Murat Temsilci Rozeti & Hızlı İletişim Butonları */}
@@ -2624,7 +2623,7 @@ ${sig}`
                 <span style={{ color: '#38bdf8', fontWeight: 600 }}>{SALES_REP.title} • {SALES_REP.phoneDisplay}</span>
               </div>
 
-              {/* 📞 Hemen Ara */}
+              {/* Hemen Ara */}
               <a
                 href={`tel:${SALES_REP.phoneClean}`}
                 style={{
@@ -2644,7 +2643,7 @@ ${sig}`
                 <FiPhone size={12} /> Ara
               </a>
 
-              {/* 💬 WhatsApp */}
+              {/* WhatsApp */}
               <button
                 type="button"
                 onClick={handleDirectWhatsApp}
@@ -2666,7 +2665,7 @@ ${sig}`
                 <FiMessageSquare size={12} /> WhatsApp
               </button>
 
-              {/* ✉️ E-Posta */}
+              {/* E-Posta */}
               <button
                 type="button"
                 onClick={handleDirectEmail}
@@ -2688,7 +2687,7 @@ ${sig}`
                 <FiMail size={12} /> E-Posta
               </button>
 
-              {/* 📇 Rehbere Kaydet (vCard) */}
+              {/* Rehbere Kaydet (vCard) */}
               <button
                 type="button"
                 onClick={handleDownloadVCard}
@@ -2713,7 +2712,7 @@ ${sig}`
               {/* Yalnızca ?admin=true parametresiyle açtığında görünen dahili araçlar */}
               {isAdminMode && (
                 <>
-                  {/* 📤 Müşteriye Gönder */}
+                  {/* Müşteriye Gönder */}
                   <button
                     type="button"
                     onClick={() => setShowSendModal(true)}
@@ -2773,7 +2772,7 @@ ${sig}`
                     }}
                     title="Satış Sorumlusu Can Murat VIP Test Paneli ve Müşteri Link Üreticisini Aç/Kapat"
                   >
-                    <span>🛠️</span> {showTestPanel ? 'Test Paneli Açık' : 'Test Paneli'}
+                    {showTestPanel ? 'Test Paneli Açık' : 'Test Paneli'}
                   </button>
                 </>
               )}
@@ -2810,24 +2809,24 @@ ${sig}`
               fontSize: '20px',
               flexShrink: 0
             }}>
-              💼
+              
             </div>
             <div>
               <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                LINKEDIN BAĞLANTISINDAN HOŞ GELDİNİZ
+                LinkedIn bağlantısından hoş geldiniz
               </div>
               <div style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', lineHeight: 1.25 }}>
-                IVECO ERC Samsun Otomotiv Müşteri & Bilgi Merkezine Hoş Geldiniz!
+                IVECO ERC Samsun müşteri bilgi sayfasına hoş geldiniz
               </div>
               <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '3px' }}>
-                <strong>{SALES_REP.name}</strong> tarafından hazırlanan güncel araç fiyatlarını, kasa çözümlerini, kredi simülatörünü ve merak ettiğiniz soruların yanıtlarını aşağıdaki sekmelerden inceleyebilirsiniz.
+                Güncel fiyatlar, kasa seçenekleri, kredi hesabı ve sık sorulan soruların cevapları aşağıdaki sekmelerde.
               </div>
             </div>
           </div>
         </div>
       )}
 
-      {/* ── 🏛️ DERNEK / ODA / BİRLİK ÖZEL PROTOKOL BANNER'I (SİMDER, Arıcılar Birliği vb.) ── */}
+      {/* ── DERNEK / ODA / BİRLİK ÖZEL PROTOKOL BANNER'I (SİMDER, Arıcılar Birliği vb.) ── */}
       {activePartner && (
         <div style={{
           maxWidth: '1080px',
@@ -2876,7 +2875,7 @@ ${sig}`
                 fontSize: isMobileView ? '1.5rem' : '1.75rem',
                 flexShrink: 0
               }}>
-                {activePartner.icon || '🏛️'}
+                {activePartner.icon || ''}
               </div>
             )}
 
@@ -2896,10 +2895,10 @@ ${sig}`
                 textTransform: 'uppercase',
                 letterSpacing: '0.5px'
               }}>
-                RESMİ KURUMSAL PROTOKOL & ÜYE İNDİRİM EKRANI
+                Resmi kurumsal protokol & üye indirim ekranı
               </div>
               <div style={{ fontSize: isMobileView ? '1.02rem' : '1.16rem', fontWeight: 900, color: '#ffffff', lineHeight: 1.25 }}>
-                {activePartner.fullName} Üyelerine Hoş Geldiniz!
+                {activePartner.fullName} üyelerine hoş geldiniz
               </div>
               <div style={{ fontSize: isMobileView ? '0.78rem' : '0.82rem', color: '#cbd5e1', marginTop: '4px', lineHeight: 1.4 }}>
                 {activePartner.extraPerk} — <strong>Aşağıdaki tüm 2026 model şasi fiyatlarında {activePartner.shortName} üye indiriminiz otomatik olarak düşülmüştür.</strong>
@@ -2923,18 +2922,18 @@ ${sig}`
               AKTİF {activePartner.shortName} AVANTAJI
             </div>
             <div style={{ fontSize: isMobileView ? '1.08rem' : '1.15rem', fontWeight: 900, color: '#4ade80', marginTop: '2px' }}>
-              🏷️ {activePartner.discountType === 'percent'
+              {activePartner.discountType === 'percent'
                 ? `%${activePartner.discountValue} Özel İskonto`
                 : `-${activePartner.discountValue.toLocaleString('tr-TR')} ₺ / Araç`}
             </div>
             <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
-              Satış Sorumlusu Can Murat Notu ✓
+              Satış Sorumlusu Can Murat Notu 
             </div>
           </div>
         </div>
       )}
 
-      {/* ── 🏦 BANKAYA ÖZEL KURUMSAL FİNANSMAN & PORTFÖY BANNER'I (Sadece Seçilen Bankanın Oranları Görünür) ── */}
+      {/* ── BANKAYA ÖZEL KURUMSAL FİNANSMAN & PORTFÖY BANNER'I (Sadece Seçilen Bankanın Oranları Görünür) ── */}
       {lockedBank && (
         <div style={{
           maxWidth: '1080px',
@@ -2965,7 +2964,7 @@ ${sig}`
               fontSize: isMobileView ? '1.15rem' : '1.45rem',
               flexShrink: 0
             }}>
-              {lockedBank.icon || '🏦'}
+              {lockedBank.icon || ''}
             </div>
             <div style={{ minWidth: 0 }}>
               <div style={{
@@ -2975,7 +2974,7 @@ ${sig}`
                 textTransform: 'uppercase',
                 letterSpacing: '0.4px'
               }}>
-                🔒 {lockedBank.name.toUpperCase()} {lockedBank.branchName ? `(${lockedBank.branchName}) ` : ''}ÖZEL TİCARİ FİNANSMAN EKRANI
+                {lockedBank.name} {lockedBank.branchName ? `(${lockedBank.branchName}) ` : ''}ticari finansman sayfası
               </div>
               <div style={{
                 fontSize: isMobileView ? '0.82rem' : '0.98rem',
@@ -3014,12 +3013,12 @@ ${sig}`
               flexShrink: 0
             }}
           >
-            {lockedBank.icon} {lockedBank.shortName} Oran Tablosu →
+            {lockedBank.icon} {lockedBank.shortName} Oran Tablosu 
           </button>
         </div>
       )}
 
-      {/* 🚀 ULTRA SADE 2'Lİ SEÇİM BARI: ARAÇ FİYATLARI VEYA BANKA KREDİ TABLOSU */}
+      {/* ULTRA SADE 2'Lİ SEÇİM BARI: ARAÇ FİYATLARI VEYA BANKA KREDİ TABLOSU */}
       <div style={{
         maxWidth: '1080px',
         margin: '0 auto 12px',
@@ -3054,8 +3053,8 @@ ${sig}`
             gap: '6px'
           }}
         >
-          <span>🚛</span>
-          <span>Araç Fiyatları & Taksit</span>
+          
+          <span>Fiyatlar ve taksit</span>
         </button>
 
         <button
@@ -3081,8 +3080,8 @@ ${sig}`
             gap: '6px'
           }}
         >
-          <span>{lockedBank ? lockedBank.icon : '💳'}</span>
-          <span>{lockedBank ? `${lockedBank.shortName} Kredi Oranları` : 'Banka Kredi Oranları'}</span>
+          <span>{lockedBank ? lockedBank.icon : ''}</span>
+          <span>{lockedBank ? `${lockedBank.shortName} kredi oranları` : 'Banka kredileri'}</span>
         </button>
       </div>
 
@@ -3123,7 +3122,7 @@ ${sig}`
             selectedBodyHint={selectedBody}
             onInspectExample={(item) =>
               recordCustomerFootprint(
-                `📸 Örnek Üstyapı İnceledi: ${item.title}`,
+                `Örnek Üstyapı İnceledi: ${item.title}`,
                 item.seriesLabel,
                 item.bodyTypeLabel
               )
@@ -3372,7 +3371,7 @@ ${sig}`
                           padding: '2px 8px',
                           borderRadius: '999px'
                         }}>
-                         ✓ SEÇİLİ
+                         SEÇİLİ
                         </span>
                       )}
                     </button>
@@ -3389,7 +3388,7 @@ ${sig}`
                   textAlign: 'left'
                 }}>
                   <div style={{ fontSize: '12px', fontWeight: 900, color: '#fde047', marginBottom: '7px' }}>
-                    👉 {activeGroup.title} İçinden Hangisi Size Uygun?
+                    {activeGroup.title} İçinden Hangisi Size Uygun?
                   </div>
                   <div style={{
                     display: 'grid',
@@ -3423,7 +3422,7 @@ ${sig}`
                           }}
                         >
                           <span style={{ fontSize: '13px', fontWeight: 800 }}>
-                            {isOptSel ? '✅ ' : ''}{opt.label}
+                            {isOptSel ? '' : ''}{opt.label}
                           </span>
                           <span style={{
                             fontSize: '12px',
@@ -3462,7 +3461,7 @@ ${sig}`
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: 6 }}>
                   <span style={{ background: '#10b981', color: '#0f172a', fontWeight: 900, fontSize: '12px', padding: '3px 9px', borderRadius: '12px' }}>
-                   ✓ SEÇTİĞİNİZ ARAÇ ÖZETİ & FİYATI
+                   Seçtiğiniz araç özeti & fiyatı
                   </span>
                   <span style={{ fontSize: '0.75rem', color: '#38bdf8', fontWeight: 800 }}>
                     {matched.badge}
@@ -3485,15 +3484,15 @@ ${sig}`
                       textAlign: 'center'
                     }}>
                       <div>
-                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>TAŞIMA KAPASİTESİ</span>
+                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>Taşıma kapasitesi</span>
                         <strong style={{ fontSize: isMobileView ? '0.82rem' : '0.9rem', color: '#4ade80' }}>~{(matched.payloadKg / 1000).toFixed(1)} Ton Yük</strong>
                       </div>
                       <div>
-                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>EHLİYET SINIFI</span>
+                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>Ehliyet sınıfı</span>
                         <strong style={{ fontSize: isMobileView ? '0.82rem' : '0.9rem', color: '#ffffff' }}>{matched.license.split(' ')[0]} Ehliyet</strong>
                       </div>
                       <div>
-                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>KASA BOYU</span>
+                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>Kasa boyu</span>
                         <strong style={{ fontSize: isMobileView ? '0.78rem' : '0.86rem', color: '#38bdf8' }}>
                           {matched.dims?.length ? matched.dims.length.split(' (')[0] : matched.wheelbase}
                         </strong>
@@ -3531,7 +3530,7 @@ ${sig}`
                   })()}
                 </div>
 
-                {/* 🏷️ 2026 RESMİ SATIŞ FİYATI & PEŞİN İNDİRİMİ */}
+                {/* 2026 RESMİ SATIŞ FİYATI & PEŞİN İNDİRİMİ */}
                 {matched.isTway ? (
                   <div style={{
                     background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(180, 83, 9, 0.28) 100%)',
@@ -3547,7 +3546,7 @@ ${sig}`
                   }}>
                     <div>
                       <div style={{ fontSize: '11px', fontWeight: 800, color: '#fcd34d', textTransform: 'uppercase' }}>
-                        T-WAY ŞANTİYE & HAFRİYAT ÖZEL FİYATLANDIRMA
+                        T-Way şantiye & hafriyat özel fiyatlandırma
                       </div>
                       <div style={{ fontSize: '16px', fontWeight: 900, color: '#fef08a', marginTop: '3px' }}>
                         Proje & Filo Fiyatı İçin Satış Sorumlusu Can Murat ile Görüşün
@@ -3582,7 +3581,7 @@ ${sig}`
                     marginBottom: '12px'
                   }}>
                     <div style={{ fontSize: '11px', fontWeight: 800, color: '#93c5fd', textTransform: 'uppercase' }}>
-                      🛣️ 2026 S-WAY ÇEKİCİ RESMİ LİSTE FİYATLARI (1 € = {tcmbEurRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL)
+                      2026 S-Way çekici liste fiyatları (1 € = {tcmbEurRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL)
                     </div>
                     <div style={{ fontSize: '18px', fontWeight: 900, color: '#60a5fa', marginTop: '3px' }}>
                       {matched.displayPrice || '123.000 € – 131.000 €'}{' '}
@@ -3601,18 +3600,18 @@ ${sig}`
                   }}>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
                       <div style={{ background: 'rgba(16, 185, 129, 0.18)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(16, 185, 129, 0.45)' }}>
-                        <span style={{ fontSize: '11px', color: '#6ee7b7', display: 'block', fontWeight: 800 }}>PEŞİN ALIM FİYATI (KDV DAHİL)</span>
+                        <span style={{ fontSize: '11px', color: '#6ee7b7', display: 'block', fontWeight: 800 }}>Peşin alım fiyatı (KDV dahil)</span>
                         <strong style={{ fontSize: '20px', color: '#4ade80', fontWeight: 900 }}>{matched.cashPriceText}</strong>
                       </div>
                       <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(255,255,255,0.1)' }}>
-                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block', fontWeight: 700 }}>KAMPANYALI / KREDİLİ FİYAT</span>
+                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block', fontWeight: 700 }}>Kampanyalı / kredili fiyat</span>
                         <strong style={{ fontSize: '16px', color: '#f8fafc' }}>{matched.campaignPriceText}</strong>
                       </div>
                     </div>
                   </div>
                 ) : null}
 
-                {/* 📐 İsteğe Bağlı Teknik Detaylar & PDF */}
+                {/* İsteğe Bağlı Teknik Detaylar & PDF */}
                 <button
                   type="button"
                   onClick={() => setShowTechDetailsMobile(prev => !prev)}
@@ -3638,7 +3637,7 @@ ${sig}`
                 {showTechDetailsMobile && (
                   <div style={{ marginTop: '10px', background: 'rgba(10, 18, 36, 0.85)', borderRadius: '8px', padding: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
                     <div style={{ fontSize: '0.75rem', color: '#e2e8f0', marginBottom: '8px', lineHeight: 1.45 }}>
-                      <strong>⚖️ {matched.kantarTitle}:</strong> {matched.kantarDesc}
+                      <strong>{matched.kantarTitle}:</strong> {matched.kantarDesc}
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '12px', color: '#cbd5e1', marginBottom: '10px' }}>
                       <span>Kasa Boyu: <strong style={{ color: '#38bdf8' }}>{matched.dims?.length}</strong></span>
@@ -3819,7 +3818,7 @@ ${sig}`
                                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                   {bank.icon} {bank.shortName}
                                 </span>
-                                {isSelected && <span style={{ color: '#4ade80' }}>✓</span>}
+                                {isSelected && <span style={{ color: '#4ade80' }}></span>}
                               </button>
                             );
                           })}
@@ -4030,7 +4029,7 @@ ${sig}`
                 }}>
                   <FiCheckCircle size={28} style={{ color: '#10b981', marginBottom: '4px' }} />
                   <div style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc' }}>
-                    Numaranız Satış Sorumlusu Can Murat'a Ulaştı!
+                    Numaranız Satış Sorumlusu Can Murat'a Ulaştı
                   </div>
                 </div>
               )}
@@ -4065,10 +4064,10 @@ ${sig}`
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', borderBottom: '1px solid rgba(245, 158, 11, 0.3)', paddingBottom: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '24px' }}>🛠️</span>
+                <span style={{ fontSize: '24px' }}></span>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 900, color: '#fbbf24' }}>
-                    CRM PIPELINE SİMÜLASYONU BAŞARILI
+                    CRM pipeline simülasyonu başarılı
                   </h3>
                   <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                     Satış Sorumlusu Can Murat Test Önizleme Raporu ({testSimulationResult.timestamp})
@@ -4200,11 +4199,11 @@ ${sig}`
                   <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     Müşteriye Prestijli Teklif & Link Gönder
                     <span style={{ fontSize: '11px', background: '#f59e0b', color: '#0f172a', padding: '2px 8px', borderRadius: '12px', fontWeight: 800 }}>
-                      CANLI WHATSAPP SİMÜLASYONU
+                      Canlı WhatsApp simülasyonu
                     </span>
                   </h3>
                   <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '3px' }}>
-                    <strong style={{ color: '#e2e8f0' }}>{SALES_REP.name}</strong> • {SALES_REP.dealership} (📞 {SALES_REP.phoneDisplay} • ✉️ {SALES_REP.email})
+                    <strong style={{ color: '#e2e8f0' }}>{SALES_REP.name}</strong> • {SALES_REP.dealership} ({SALES_REP.phoneDisplay} • {SALES_REP.email})
                   </div>
                 </div>
               </div>
@@ -4225,7 +4224,7 @@ ${sig}`
                   fontSize: '18px'
                 }}
               >
-                ✕
+                
               </button>
             </div>
 
@@ -4332,9 +4331,9 @@ ${sig}`
                   </label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
                     {[
-                      { id: 'vip', icon: '🌟', label: 'VIP Prestij', desc: 'Kapsamlı Sunum' },
-                      { id: 'quick', icon: '⚡', label: 'Hızlı Özet', desc: 'Net 3 Madde' },
-                      { id: 'heavy', icon: '🚜', label: 'Ağır Şantiye', desc: 'T-Way & Damper' }
+                      { id: 'vip', icon: '', label: 'VIP Prestij', desc: 'Kapsamlı Sunum' },
+                      { id: 'quick', icon: '', label: 'Hızlı Özet', desc: 'Net 3 Madde' },
+                      { id: 'heavy', icon: '', label: 'Ağır Şantiye', desc: 'T-Way & Damper' }
                     ].map(tpl => (
                       <button
                         key={tpl.id}
@@ -4368,7 +4367,7 @@ ${sig}`
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                     <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>Müşteriye Gidecek Özel Link:</span>
-                    <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 700 }}>✓ Aktif Araç: {matched.title}</span>
+                    <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 700 }}>Aktif Araç: {matched.title}</span>
                   </div>
                   <div style={{
                     fontSize: '12px',
@@ -4575,7 +4574,7 @@ ${sig}`
                     fontWeight: 700,
                     fontSize: '12px'
                   }}>
-                    🏢
+                    
                   </div>
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 700, color: '#e9edef' }}>
@@ -4644,7 +4643,7 @@ ${sig}`
                     {/* WhatsApp Saati & Mavi Tık */}
                     <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '3px', marginTop: '4px', fontSize: '11px', color: '#8696a0' }}>
                       <span>20:25</span>
-                      <span style={{ color: '#53bdeb', fontWeight: 800 }}>✓✓</span>
+                      <span style={{ color: '#53bdeb', fontWeight: 800 }}></span>
                     </div>
                   </div>
 
@@ -4660,7 +4659,7 @@ ${sig}`
         </div>
       )}
 
-      {/* 📸 İSTEĞE BAĞLI: ÖRNEK KASA FOTOĞRAFLARI & EKSTRA HİZMETLER (Varsayılan Kapalı, Sayfayı Uzatmaz) */}
+      {/* İSTEĞE BAĞLI: ÖRNEK KASA FOTOĞRAFLARI & EKSTRA HİZMETLER (Varsayılan Kapalı, Sayfayı Uzatmaz) */}
       <div style={{ maxWidth: '1080px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div style={{ display: 'grid', gridTemplateColumns: isMobileView ? '1fr' : '1fr 1fr', gap: '8px' }}>
           <button
@@ -4715,7 +4714,7 @@ ${sig}`
               selectedBodyHint={selectedBody}
               onInspectExample={(item) =>
                 recordCustomerFootprint(
-                  `📸 Örnek Üstyapı İnceledi: ${item.title}`,
+                  `Örnek Üstyapı İnceledi: ${item.title}`,
                   item.seriesLabel,
                   item.bodyTypeLabel
                 )
@@ -4761,7 +4760,7 @@ ${sig}`
         </p>
       </div>
 
-      {/* ── 📱 MOBİL SABİT HIZLI İLETİŞİM BARI (TEK BAR: ÜST ÜSTE BİNMEZ, NET 2 BUTON) ── */}
+      {/* ── MOBİL SABİT HIZLI İLETİŞİM BARI (TEK BAR: ÜST ÜSTE BİNMEZ, NET 2 BUTON) ── */}
       {isMobileView && !showSendModal && (
         <div style={{
           position: 'fixed',
@@ -4788,7 +4787,7 @@ ${sig}`
             overflow: 'hidden',
             textOverflow: 'ellipsis'
           }}>
-            Peşin, takaslı veya referanslı alıma özel ekstra bayi iskontosu (son dip fiyat) tanımlıdır
+            Peşin, takaslı ya da referanslı alımda ek indirim var, sormanız yeterli
           </div>
 
           <div style={{
@@ -4815,7 +4814,7 @@ ${sig}`
                 whiteSpace: 'nowrap'
               }}
             >
-              <FiPhone size={14} /> Hemen Ara
+              <FiPhone size={14} /> Ara
             </a>
 
             <button
@@ -4843,13 +4842,13 @@ ${sig}`
                 boxShadow: '0 3px 10px rgba(34, 197, 94, 0.35)'
               }}
             >
-              <FiMessageSquare size={14} /> Son Dip Fiyatı Sor (WA)
+              <FiMessageSquare size={14} /> WhatsApp'tan fiyat sor
             </button>
           </div>
         </div>
       )}
 
-      {/* ── 📤 ORTAĞA / MUHASEBECİYE TÜM HESABI WHATSAPP'TAN GÖNDERME PENCERESİ ── */}
+      {/* ── ORTAĞA / MUHASEBECİYE TÜM HESABI WHATSAPP'TAN GÖNDERME PENCERESİ ── */}
       {partnerShareModal && (
         <div
           onClick={() => setPartnerShareModal(null)}
@@ -4888,7 +4887,7 @@ ${sig}`
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
               <div>
                 <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', textTransform: 'uppercase' }}>
-                  ORTAĞA / MALİ MÜŞAVİRE WHATSAPP HESAP AKTARIMI
+                  Ortağa / mali müşavire WhatsApp hesap aktarımı
                 </div>
                 <h3 style={{ margin: '2px 0 0', fontSize: isMobileView ? '1rem' : '1.08rem', fontWeight: 900, color: '#ffffff' }}>
                   {partnerShareModal.title}
@@ -4908,7 +4907,7 @@ ${sig}`
                   cursor: 'pointer'
                 }}
               >
-                ✕
+                
               </button>
             </div>
 
@@ -4938,7 +4937,7 @@ ${sig}`
               }}
             >
               <label style={{ fontSize: '12px', fontWeight: 900, color: '#6ee7b7' }}>
-                1️⃣ Ortağınızın veya Muhasebecinizin WhatsApp Numarasını Yazıp Direkt Gönderin:
+                Ortağınızın veya Muhasebecinizin WhatsApp Numarasını Yazıp Direkt Gönderin:
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 <input
@@ -5016,7 +5015,7 @@ ${sig}`
                   gap: '6px'
                 }}
               >
-                📱 {isMobileView ? 'Rehberden Kişi Seçerek Gönder' : 'WhatsApp Web’den Kişi Seç'}
+                {isMobileView ? 'Rehberden Kişi Seçerek Gönder' : 'WhatsApp Web’den Kişi Seç'}
               </button>
 
               <button
@@ -5051,8 +5050,8 @@ ${sig}`
             {/* 3. Tam Hesap Dökümü Önizlemesi */}
             <div>
               <div style={{ fontSize: '11px', fontWeight: 800, color: '#94a3b8', marginBottom: '4px', display: 'flex', justifyContent: 'space-between' }}>
-                <span>GÖNDERİLECEK TAM HESAP DÖKÜMÜ:</span>
-                <span style={{ color: '#4ade80' }}>✓ Otomatik Kopyalandı</span>
+                <span>Gönderilecek tam hesap dökümü:</span>
+                <span style={{ color: '#4ade80' }}>Otomatik Kopyalandı</span>
               </div>
               <textarea
                 readOnly

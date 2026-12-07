@@ -32,7 +32,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
       }}>
         <div>
           <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-            RESMİ KATALOG VERİLERİ & TOPLAM SAHİP OLMA MALİYETİ (TCO)
+            Katalog verileri ve toplam sahip olma maliyeti (TCO)
           </div>
           <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '4px 0 3px', color: '#fff' }}>
             Neden IVECO? Rakip Karşılaştırma & TCO Analizi
@@ -48,7 +48,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           padding: '10px 16px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '11px', color: '#4ade80', fontWeight: 700 }}>5 YILLIK TCO AVANTAJI</div>
+          <div style={{ fontSize: '11px', color: '#4ade80', fontWeight: 700 }}>5 yıllık TCO avantajı</div>
           <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Doğrulanmış Resmi Verilerle Tasarruf</div>
         </div>
       </div>
@@ -65,10 +65,10 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
         border: '1px solid rgba(255, 255, 255, 0.1)'
       }}>
         {[
-          { id: 'daily_my26', label: 'Hafif Ticari (Daily vs Rakip F. & M.)', icon: '🚐' },
-          { id: 'eurocargo_15t', label: '15T Orta Ağır (Eurocargo vs Rakip M. 1518)', icon: '🚛' },
-          { id: 'eurocargo_10t', label: '10T Dağıtım (Eurocargo vs 10T Rakip)', icon: '🚚' },
-          { id: 'sway_heavy', label: 'Çekici & Ağır Vasıta (S-Way vs Rakip F. & M.)', icon: '🛣️' }
+          { id: 'daily_my26', label: 'Hafif Ticari (Daily vs Rakip F. & M.)', icon: '' },
+          { id: 'eurocargo_15t', label: '15T Orta Ağır (Eurocargo vs Rakip M. 1518)', icon: '' },
+          { id: 'eurocargo_10t', label: '10T Dağıtım (Eurocargo vs 10T Rakip)', icon: '' },
+          { id: 'sway_heavy', label: 'Çekici & Ağır Vasıta (S-Way vs Rakip F. & M.)', icon: '' }
         ].map((sub) => {
           const isActive = activeSubTab === sub.id;
           return (
@@ -106,7 +106,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           {/* Highlight Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>ŞANZIMAN & BASKI-BALATA</div>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>Şanzıman & baskı-balata</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>ZF 8AP Tam Otomatik</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Tork konvertörlüdür, kuru kavrama baskı-balata <strong>YOKTUR</strong>. Rakip M. 1518'in 6 ileri robotize şanzımanındaki gibi balata aşınması ve 65.000 TL+ değişim maliyeti sıfırdır.
@@ -114,7 +114,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>NET YÜK KAPASİTESİ</div>
+              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>Net yük kapasitesi</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>+163 kg Daha Fazla İstiap</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 4.519 kg boş ağırlığı ile Rakip M. 1518'den (4.682 kg) 163 kg daha hafiftir. Her seferde 10.481 kg net yük taşıyarak karayolları kantarında kazandırır.
@@ -122,7 +122,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>ŞEHİR İÇİ MANEVRA</div>
+              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>Şehir içi manevra</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>88 cm Daha Dar Dönüş</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Daha uzun dingil mesafesine (4.185 mm) sahip olmasına rağmen 14.72 m dönüş çapı ile Rakip M.'den (15.60 m) dar sokaklarda çok daha kıvraktır.
@@ -130,7 +130,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>HI-SCR (EGR'SİZ) & 210 HP</div>
+              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>HI-SCR (EGR'siz) & 210 HP</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>210 HP • 750 Nm • 40.000 km Bakım</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 4.5L Tector 5 motor 210 HP üretirken Rakip M. 5.1L 177 HP'de kalır. EGR valfi içermeyen HI-SCR teknolojisi ile kurum tıkanması yaşatmaz.
@@ -156,7 +156,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG VERİLERİ (PTC 2026 MDT)</span>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>Resmi katalog verileri (PTC 2026 MDT)</span>
                 <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
                   15T Eurocargo MLC 150 E 21 vs Rakip M. (1518 / 42)
                 </h3>
@@ -204,7 +204,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       feature: 'Şanzıman Tipi',
                       iveco: 'Full Otomatik (8 İleri ZF 8AP Tork Konvertörlü)',
                       competitor: 'Otomatikleştirilmiş / Robotize (6 İleri)',
-                      advantage: 'Kuru kavrama baskı-balata yok! Balata aşınması ve 65.000 TL+ değişim maliyeti sıfır.',
+                      advantage: 'Kuru kavrama baskı-balata yok. Balata aşınması ve 65.000 TL+ değişim maliyeti sıfır.',
                       highlight: true
                     },
                     {
@@ -328,15 +328,15 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           {/* Highlight Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.4)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>PERİYODİK BAKIM ARALIĞI</div>
+              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>Periyodik bakım aralığı</div>
               <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>40.000 km vs 20.000 km</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
-                10T rakip kamyonlar her 20.000 km'de servise girmek zorundayken, Eurocargo 40.000 km veya 800 saatte bir servise girer. <strong>Servis ziyareti yarı yarıya düşer!</strong>
+                10T rakip kamyonlar her 20.000 km'de servise girmek zorundayken, Eurocargo 40.000 km veya 800 saatte bir servise girer. <strong>Servis ziyareti yarı yarıya düşer</strong>
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>TORK & ÇEKİŞ GÜCÜ</div>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>Tork & çekiş gücü</div>
               <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>680 Nm Tork (+170 Nm Fark)</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Rakibin 5.2L motordan ürettiği 510 Nm torka karşılık Eurocargo 4.5L FPT motorla 680 Nm tork üretir. Yüklüyken dik rampalarda bayılmaz ve daha az yakar.
@@ -344,7 +344,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>DİFERANSİYEL & OTOYOL SEYRİ</div>
+              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>Diferansiyel & otoyol seyri</div>
               <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.73 Seri Arka Aks Oranı</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Rakibin 4.78 oranına kıyasla Eurocargo seri diferansiyeli sayesinde 90 km/s hızda düşük devirde akar, motor bağırmaz, yakıt tasarrufu sağlar.
@@ -352,7 +352,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>KIVRAKLIK & DÖNÜŞ ÇAPI</div>
+              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>Kıvraklık & dönüş çapı</div>
               <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>1.07 Metre Daha Dar Dönüş</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 14.20 m duvardan duvara dönüş çapı ile dar sokak aralarında rakip kamyonların geri manevra yapmak zorunda kaldığı yerlerden tek hamlede döner.
@@ -378,7 +378,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG VERİLERİ (PTC 2026 MDT)</span>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>Resmi katalog verileri (PTC 2026 MDT)</span>
                 <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
                   10T Eurocargo MLC 100 E 19 vs 10T Rakip Kamyon
                 </h3>
@@ -426,7 +426,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       feature: 'Periyodik Bakım Aralığı',
                       iveco: '40.000 km veya 800 Saat',
                       competitor: '20.000 km / 1 Yıl',
-                      advantage: '%50 daha az servis ziyareti. Servis ve iş kaybı maliyetleri yarı yarıya düşer!',
+                      advantage: '%50 daha az servis ziyareti. Servis ve iş kaybı maliyetleri yarı yarıya düşer',
                       highlight: true
                     },
                     {
@@ -536,7 +536,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           {/* Highlight Cards for Daily MY26 */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.4)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>RESMİ BAKIM ARALIĞI</div>
+              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>Resmi bakım aralığı</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>25.000 km / 1 Yıl Periyot</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Hem IVECO Daily'de hem tüm rakiplerde (Rakip F., M., Ft., R.) resmi bakım aralığı <strong>25.000 km / 1 Yıl</strong>'dır. Daily, ekonomik filtre/servis faturası ve sıfır sürpriz arıza ile TCO'da öne geçer.
@@ -544,7 +544,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>ÇELİK ZİNCİRLİ FPT MOTOR</div>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>Çelik zincirli FPT motor</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>2.3L (400 Nm) & 3.0L (430 Nm)</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Çift sıra çelik zincirli FPT motor triger değişimi gerektirmez. Rakip F. 2.0L motorlardaki <strong>yağ içi ıslak triger kayışı (wet belt)</strong> kopma riski ve ağır revizyon masrafı yoktur.
@@ -552,7 +552,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>ZF 8 İLERİ HI-MATIC OTOMATİK</div>
+              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>ZF 8 ileri HI-MATIC otomatik</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>Tork Konvertörlü Tam Otomatik</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Kuru kavrama baskı-balata yoktur. Dur-kalk şehir içi dağıtımda ve dik rampalarda debriyaj ısınması veya balata bitme masrafı sıfırdır.
@@ -560,7 +560,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>3 PARÇA TAMPON & C-ŞASİ</div>
+              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>3 parça tampon & c-şasi</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.5T - 7.2T Kamyon Şasisi</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Gerçek C-kesit kamyon şasisi ağır yükte esnemez. 3 parçalı modüler ön tampon sayesinde köşe darbesinde komple tampon yerine sadece ilgili köşe düşük maliyetle değişir.
@@ -577,7 +577,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
               <div>
-                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG & REKABET VERİLERİ (DAILY MY26)</span>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>Resmi katalog & rekabet verileri (Daily MY26)</span>
                 <h3 style={{ margin: '2px 0 0', fontSize: '18px', fontWeight: 800, color: '#fff' }}>
                   Daily MY26 Hafif Ticari Segment Rekabet Analizi
                 </h3>
@@ -717,7 +717,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       {/* IVECO */}
                       <td style={{ padding: '12px 14px', background: 'rgba(2, 132, 199, 0.12)' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: '#38bdf8', fontWeight: 800 }}>
-                          <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✓</span>
+                          <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '18px', height: '18px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}></span>
                           <span>{row.iveco.text}</span>
                         </div>
                       </td>
@@ -778,7 +778,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '16px',
               flexWrap: 'wrap'
             }}>
-              <div style={{ fontSize: '2rem' }}>💡</div>
+              <div style={{ fontSize: '2rem' }}></div>
               <div style={{ flex: 1, minWidth: 'min(100%, 280px)' }}>
                 <div style={{ fontSize: '14px', fontWeight: 800, color: '#fbbf24', marginBottom: '3px' }}>
                   Filo Yöneticileri İçin 25.000 km Bakım, Çelik Zincir ve 3 Parça Tamponun Gerçek TCO Etkisi
@@ -798,7 +798,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           {/* Highlight Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>HI-SCR (EGR'SİZ MOTOR)</div>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>HI-SCR (EGR'siz motor)</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>EGR Valfi & Soğutucusu Yok</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 S-Way 12.9L Cursor 13 motor egzoz gazını silindire geri basmaz. Rakip F. ve Rakip M. çekicilerde görülen EGR valfi/soğutucusu arızası ve kurum birikimi S-Way'de sıfırdır.
@@ -806,7 +806,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>YAKIT & AERODİNAMİK</div>
+              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>Yakıt & aerodinamik</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>100 km'de 1.5 - 2.0 L Tasarruf</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Düşük sürtünmeli kabin aerodinamiği, 12 ileri ZF HI-TRONIX şanzıman ve saf yanma teknolojisiyle uluslararası uzun yolda yılda yüz binlerce TL mazot tasarrufu sağlar.
@@ -814,7 +814,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>BAKIM PERİYODU</div>
+              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>Bakım periyodu</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>60.000 - 80.000 km Bakım</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Türkiye uzun yol koşullarında tüm ağır vasıta çekicilerde olduğu gibi 60.000 - 80.000 km periyodik bakım aralığına ve çok daha ekonomik filtre/parça maliyetine sahiptir.
@@ -822,7 +822,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>GÜÇ & TORK SEÇENEKLERİ</div>
+              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>Güç & tork seçenekleri</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>490 / 530 / 570 / 580 HP</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 2.500 Nm'den 2.800 Nm'ye uzanan devasa tork bandı ve yüksek güçlü motor/retarder kombinasyonuyla ağır tonajlı rampalarda vites düşürmeden tırmanır.
@@ -848,7 +848,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>AĞIR VASITA ÇEKİCİ SEGMENTİ DOĞRULANMIŞ VERİLER</span>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>Ağır vasıta çekici segmenti doğrulanmış veriler</span>
                 <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
                   IVECO S-Way (AS440S500 / 530) vs Rakip F. (500 PS) vs Rakip M. (1848 / 1851)
                 </h3>

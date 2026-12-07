@@ -7,7 +7,7 @@ const FAQ_ITEMS = [
     category: 'ehliyet',
     categoryLabel: 'Ehliyet & Kantar',
     question: 'Daily 35 kamyoneti B sınıfı (otomobil) ehliyetiyle kullanabilir miyim? Takograf ve şehir içi yasağı var mı?',
-    answer: 'EVET, KESİNLİKLE. IVECO Daily 35 serisi (35S ve 35C) 3.500 kg azami yüklü ağırlığa sahip olduğu için Karayolları Trafik Yönetmeliği uyarınca KAMYONET statüsündedir.\n\n• Ehliyet: Standart B sınıfı (binek otomobil) ehliyeti olan herkes kullanabilir.\n• Takograf: Kamyonet statüsünde olduğu için takograf cihazı taktırma veya kullanma zorunluluğu yoktur.\n• Şehir İçi Giriş: Kamyonlara uygulanan saatlik şehir içi giriş yasaklarından muaftır; günün 24 saati şehir merkezlerinde, caddelerde ve dar sokaklarda serbestçe dağıtım yapabilirsiniz.'
+    answer: 'Evet, kesinlikle. IVECO Daily 35 serisi (35S ve 35C) 3.500 kg azami yüklü ağırlığa sahip olduğu için Karayolları Trafik Yönetmeliği uyarınca kamyonet statüsündedir.\n\n• Ehliyet: Standart B sınıfı (binek otomobil) ehliyeti olan herkes kullanabilir.\n• Takograf: Kamyonet statüsünde olduğu için takograf cihazı taktırma veya kullanma zorunluluğu yoktur.\n• Şehir İçi Giriş: Kamyonlara uygulanan saatlik şehir içi giriş yasaklarından muaftır; günün 24 saati şehir merkezlerinde, caddelerde ve dar sokaklarda serbestçe dağıtım yapabilirsiniz.'
   },
   {
     id: 'tek_vs_cift_teker',
@@ -28,7 +28,7 @@ const FAQ_ITEMS = [
     category: 'ust_yapi',
     categoryLabel: 'Üst Yapı & Kasa',
     question: 'Aracı yalnızca şasi olarak mı almalıyım, yoksa kasası (üst yapısı) yapılmış anahtar teslim alabilir miyim?',
-    answer: 'HER İKİ SEÇENEK DE MEVCUTTUR.\n\nIVECO ERC Samsun Otomotiv olarak Sanayi ve Teknoloji Bakanlığı ile TSE onaylı projelendirme yetkisine sahibiz. İhtiyacınıza göre:\n1. Şasi Teslimat: Aracı sıfır şasi olarak fatura edip dilediğiniz üst yapıcıda kasa yaptırabilirsiniz.\n2. Anahtar Teslim Üst Yapılı Teslimat: Frigorifik soğutuculu, damperli, kapalı sac kutu, kayar perde tente veya oto kurtarma platformunuzu ERC Samsun garantili üst yapı partnerlerimize yaptırıp, TSE onayı ve ruhsata işletme işlemleri tamamlanmış halde doğrudan plakalı & anahtar teslim alabilirsiniz.'
+    answer: 'Her iki seçenek de mevcuttur.\n\nIVECO ERC Samsun Otomotiv olarak Sanayi ve Teknoloji Bakanlığı ile TSE onaylı projelendirme yetkisine sahibiz. İhtiyacınıza göre:\n1. Şasi Teslimat: Aracı sıfır şasi olarak fatura edip dilediğiniz üst yapıcıda kasa yaptırabilirsiniz.\n2. Anahtar Teslim Üst Yapılı Teslimat: Frigorifik soğutuculu, damperli, kapalı sac kutu, kayar perde tente veya oto kurtarma platformunuzu ERC Samsun garantili üst yapı partnerlerimize yaptırıp, TSE onayı ve ruhsata işletme işlemleri tamamlanmış halde doğrudan plakalı & anahtar teslim alabilirsiniz.'
   },
   {
     id: 'kredi_kampanyalari',
@@ -42,14 +42,14 @@ const FAQ_ITEMS = [
     category: 'teslimat',
     categoryLabel: 'Takas & Teslimat',
     question: 'Eski ticari aracımı takasa verebilir miyim? Ekspertiz süreci nasıl işler?',
-    answer: 'EVET, ESKİ ARACINIZI DEĞERİNDE TAKASA ALIYORUZ.\n\nMarkası veya modeli ne olursa olsun mevcut ticari aracınızı (Ford Transit, Mercedes Sprinter/Atego, Isuzu, Renault Master vb.) uzman ekspertiz ekibimizle piyasa rayiç bedelinde değerlendiriyoruz. Plazaya gelmeden 15 dakikada ön fiyat almak için aracınızın 4 resmini (1 adet dışarıdan, 1 adet içeriden, 1 adet KM kadranı ve 1 adet ruhsat resmi) sistemden yüklemeniz veya WhatsApp\'tan iletmeniz yeterlidir. Takas bedelini yeni IVECO aracınızın peşinatı olarak sayıyor, kalan tutara %0 faizli veya düşük oranlı kredi tanımlayabiliyoruz.'
+    answer: 'Evet, eski aracınızı değerinde takasa alıyoruz.\n\nMarkası veya modeli ne olursa olsun mevcut ticari aracınızı (Ford Transit, Mercedes Sprinter/Atego, Isuzu, Renault Master vb.) uzman ekspertiz ekibimizle piyasa rayiç bedelinde değerlendiriyoruz. Plazaya gelmeden 15 dakikada ön fiyat almak için aracınızın 4 resmini (1 adet dışarıdan, 1 adet içeriden, 1 adet KM kadranı ve 1 adet ruhsat resmi) sistemden yüklemeniz veya WhatsApp\'tan iletmeniz yeterlidir. Takas bedelini yeni IVECO aracınızın peşinatı olarak sayıyor, kalan tutara %0 faizli veya düşük oranlı kredi tanımlayabiliyoruz.'
   },
   {
     id: 'turkiye_teslimat',
     category: 'teslimat',
     categoryLabel: 'Takas & Teslimat',
     question: 'Samsun ERC Otomotiv\'den Türkiye\'nin her yerine teslimat yapıyor musunuz? Teslimat süresi ne kadardır?',
-    answer: 'EVET, TÜRKİYE\'NİN 81 İLİNE RESMİ TESLİMAT YAPIYORUZ.\n\n• Hazır Stoktaki Araçlar: Şasi araçlarımız tescil, plaka ve sigorta işlemlerinin tamamlanmasını takiben 2-3 iş günü içerisinde teslime hazır hale gelir.\n• Üst Yapılı Araçlar: Seçilen kasa tipine (frigo, damper, kutu) bağlı olarak üst yapı imalat süresi ortalama 10-18 iş günüdür.\n• Sevkiyat: Aracınızı Samsun tesislerimizden anahtar teslim alabileceğiniz gibi, profesyonel araç nakliye filomuzla Türkiye\'nin istediğiniz ilindeki adresinize veya şirketinize de teslim edebiliyoruz.'
+    answer: 'Evet, Türkiye\'nin 81 iline resmi teslimat yapıyoruz.\n\n• Hazır Stoktaki Araçlar: Şasi araçlarımız tescil, plaka ve sigorta işlemlerinin tamamlanmasını takiben 2-3 iş günü içerisinde teslime hazır hale gelir.\n• Üst Yapılı Araçlar: Seçilen kasa tipine (frigo, damper, kutu) bağlı olarak üst yapı imalat süresi ortalama 10-18 iş günüdür.\n• Sevkiyat: Aracınızı Samsun tesislerimizden anahtar teslim alabileceğiniz gibi, profesyonel araç nakliye filomuzla Türkiye\'nin istediğiniz ilindeki adresinize veya şirketinize de teslim edebiliyoruz.'
   },
   {
     id: 'motor_omru_yakit',
@@ -63,7 +63,7 @@ const FAQ_ITEMS = [
     category: 'teknik',
     categoryLabel: 'Teknik & Motor',
     question: 'Hi-Matic 8 ileri tam otomatik vites ticari araçta nasıldır, arıza yapar mı?',
-    answer: 'IVECO Hi-Matic şanzıman, dünyanın 1 numaralı şanzıman üreticisi ZF tarafından tasarlanan 8 İleri Tork Konvertörlü tam otomatik şanzımandır.\n\n• Robotize veya çift kavramalı (kuru kavrama) DEĞİLDİR; gerçek yağlı tork konvertörlüdür.\n• Dur-kalk trafikte veya dik rampalarda debriyaj balatası yanması ya da ısınma riski KESİNLİKLE YOKTUR.\n• 200 milisaniyeden kısa sürede pürüzsüz vites geçişi sağlar; sürücü yorgunluğunu sıfıra indirir ve debriyaj masrafını tamamen ortadan kaldırır.'
+    answer: 'IVECO Hi-Matic şanzıman, dünyanın 1 numaralı şanzıman üreticisi ZF tarafından tasarlanan 8 İleri Tork Konvertörlü tam otomatik şanzımandır.\n\n• Robotize veya çift kavramalı (kuru kavrama) DEĞİLDİR; gerçek yağlı tork konvertörlüdür.\n• Dur-kalk trafikte veya dik rampalarda debriyaj balatası yanması ya da ısınma riski kesinlikle yoktur.\n• 200 milisaniyeden kısa sürede pürüzsüz vites geçişi sağlar; sürücü yorgunluğunu sıfıra indirir ve debriyaj masrafını tamamen ortadan kaldırır.'
   },
   {
     id: 'vergi_avantajlari',
@@ -130,7 +130,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
       }}>
         <div>
           <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-            IVECO ERC SAMSUN — MÜŞTERİ BİLGİ & DANIŞMA MERKEZİ
+            IVECO ERC Samsun — müşteri bilgi & danışma merkezi
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '4px 0 2px', color: '#fff' }}>
             Ticari Araç Alıcılarının En Çok Merak Ettiği 10 Soru & Yanıtları
@@ -146,7 +146,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
           padding: '8px 14px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>ŞEFFAF DANIŞMANLIK</div>
+          <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>Şeffaf danışmanlık</div>
           <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Satış Sorumlusu Can Murat</div>
         </div>
       </div>
@@ -311,7 +311,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
         padding: '20px',
         textAlign: 'center'
       }}>
-        <div style={{ fontSize: '1.5rem', marginBottom: '4px' }}>💬</div>
+        <div style={{ fontSize: '1.5rem', marginBottom: '4px' }}></div>
         <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#f8fafc', margin: '0 0 6px' }}>
           Aklınıza Takılan Başka Bir Soru mu Var?
         </h3>
