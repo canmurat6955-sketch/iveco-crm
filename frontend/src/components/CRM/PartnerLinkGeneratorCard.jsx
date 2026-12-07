@@ -335,23 +335,23 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
   ]);
 
   const mailSubject = useMemo(() => {
-    const compPrefix = vipCompanyName.trim() ? `${vipCompanyName.trim()} — ` : '';
+    const compPrefix = vipCompanyName.trim() ? `${vipCompanyName.trim()} – ` : '';
     const discNote = enableChannelDiscount && Number(channelDiscountValue) > 0
-      ? (channelDiscountType === 'percent' ? ` (%${channelDiscountValue} Özel İskonto)` : ` (-${Number(channelDiscountValue).toLocaleString('tr-TR')} TL Özel İndirim)`)
+      ? (channelDiscountType === 'percent' ? ` (%${channelDiscountValue} iskonto)` : ` (${Number(channelDiscountValue).toLocaleString('tr-TR')} TL indirim)`)
       : '';
     if (mailTemplate === 'ihracat_euro' || enableExporterEurLoan) {
-      return `${compPrefix}2026 IVECO İhracatçı Euro (€) Kredisi (%0 Kâr Payı / 6 Ay Ödemesiz) & Filo Teklifi${discNote}`;
+      return `${compPrefix}IVECO 2026 fiyatları ve Euro kredisi seçenekleri${discNote}`;
     }
     if (mailTemplate === 'beton_santiye' || (selectedVehicleGroups.includes('tway') && selectedVehicleGroups.length <= 3)) {
-      return `${compPrefix}2026 IVECO 12 Teker Beton Mikseri, Ağır Hafriyat Damperi & Çekici Özel Fiyat Teklifi${discNote}`;
+      return `${compPrefix}IVECO T-Way mikser, damper ve çekici fiyatları${discNote}`;
     }
     if (mailTemplate === 'kdv_muhasebe') {
-      return `${compPrefix}2026 IVECO Yıl Sonu %20 KDV Mahsubu, Tam Amortisman & Şasi Faturası Tablosu${discNote}`;
+      return `${compPrefix}Yıl sonu KDV ve amortisman için IVECO şasi faturası${discNote}`;
     }
     if (mailTemplate === 'takas_yenileme') {
-      return `${compPrefix}Filo Yenileme, Takas Değerleme & 1.000.000 TL %0 Faizli 2026 IVECO Teklifi${discNote}`;
+      return `${compPrefix}Filo yenileme: takas ve %0 faizli kredi hesabı${discNote}`;
     }
-    return `${compPrefix}2026 Model IVECO Ticari Araç Fiyat Listesi, Filo İskontosu & Kredi Simülasyonu${discNote}`;
+    return `${compPrefix}IVECO 2026 fiyat listesi ve finansman seçenekleri${discNote}`;
   }, [vipCompanyName, mailTemplate, selectedVehicleGroups, enableExporterEurLoan, enableChannelDiscount, channelDiscountValue, channelDiscountType]);
 
   // Sekme 1 için üretilen Hazır Paylaşım Mesajı
@@ -375,37 +375,39 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
     // 📧 KURUMSAL E-POSTA / MAİL ŞABLONLARI (Düz Metin, Resmi Hitap, İmza Bloğu ve Özel Link)
     if (selectedChannelId === 'mail_kurumsal') {
-      const targetCompany = vipCompanyName.trim() ? `Sayın ${vipCompanyName.trim()} Yönetimi / Satın Alma ve Finans Müdürlüğü,` : 'Sayın Yetkili,';
+      const targetCompany = vipCompanyName.trim() ? `Sayın ${vipCompanyName.trim()} yetkilisi,` : 'Merhaba,';
       const plainDiscountLine = enableChannelDiscount && Number(channelDiscountValue) > 0
         ? (channelDiscountType === 'percent'
-            ? `\n• FİRMANIZA ÖZEL TANIMLI İSKONTO: Aşağıdaki bağlantıda tüm 2026 model araçlarımızda firmanıza özel %${channelDiscountValue} kurumsal filo iskontosu fiyatlardan otomatik olarak düşülmüştür.\n`
-            : `\n• FİRMANIZA ÖZEL TANIMLI İNDİRİM: Aşağıdaki bağlantıda tüm 2026 model araçlarımızda firmanıza özel araç başı ${Number(channelDiscountValue).toLocaleString('tr-TR')} TL kurumsal indirim fiyatlardan otomatik olarak düşülmüştür.\n`)
+            ? `Firmanıza özel %${channelDiscountValue} iskonto sayfadaki fiyatlara yansıtıldı.\n\n`
+            : `Firmanıza özel araç başı ${Number(channelDiscountValue).toLocaleString('tr-TR')} TL indirim sayfadaki fiyatlara yansıtıldı.\n\n`)
         : '';
       const plainEurBonusLine = isEurLoanActive
-        ? `\n• İHRACATÇI EURO (€) KREDİSİ AVANTAJI (32 Sayılı Karar): İhracatçı / döviz gelirli firmanıza özel Kuveyt Türk (%0 Kâr Payı / 6 Ay Ödemesiz), Garanti BBVA ve Albaraka Türk & DenizBank Euro (€) kredi taksitlerini bağlantıdaki her araç kartı içinde doğrudan Euro bazında simüle edebilirsiniz.\n`
+        ? `Döviz geliri olan firmalar için Euro kredisi seçenekleri (Kuveyt Türk, Garanti BBVA, Albaraka, DenizBank) de sayfada araç bazında hesaplanabiliyor.\n\n`
         : '';
 
       const groupLabels = selectedVehicleGroups.length > 0
         ? VEHICLE_GROUP_OPTIONS.filter(g => selectedVehicleGroups.includes(g.id)).map(g => g.label.replace(/^[^\s]+\s/, '')).join(', ')
-        : 'Daily (3.5T - 7T), Eurocargo (10T - 18T), S-Way Çekici ve T-Way (Mikser / Hafriyat)';
+        : 'Daily (3,5–7 ton), Eurocargo (10–18 ton), S-Way çekici ve T-Way';
 
+      const intro = `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n`;
       const signatureBlock =
-        `\nSaygılarımla,\n\n` +
+        `Saygılarımla,\n\n` +
         `Can Murat\n` +
-        `Ticari Araç Satış Sorumlusu\n` +
-        `IVECO ERC Samsun Otomotiv Yetkili Bayii\n` +
-        `GSM / WhatsApp: 0544 622 59 31`;
+        `Satış Sorumlusu\n` +
+        `IVECO ERC Samsun Otomotiv\n` +
+        `0544 622 59 31`;
 
       if (mailTemplate === 'ihracat_euro') {
         return (
           `${targetCompany}\n\n` +
-          `İhracat ve uluslararası lojistik operasyonlarınız kapsamında; 32 Sayılı Karar uyarınca döviz gelirli firmalarımıza özel hazırladığımız "2026 Model IVECO İhracatçı Euro (€) Kredisi, %20 KDV Kalkanı & Filo Teklifimizi" bilgilerinize sunarız:\n` +
+          intro +
+          `Döviz geliri olan firmalar 32 sayılı karar kapsamında ticari aracı Euro kredisiyle alabiliyor. Bu konuda kısa bir bilgi paylaşmak istedim:\n\n` +
+          `- Kuveyt Türk'te %0 kâr payı veya 6 ay ödemesiz seçenek var; Garanti BBVA, Albaraka ve DenizBank'ta 12–60 ay Euro paketleri mevcut.\n` +
+          `- Kapsanan araçlar: ${groupLabels}.\n` +
+          `- Faturadaki %20 KDV'nin tamamı mahsup ediliyor, 1. yıl %20 amortisman gider yazılabiliyor. Üstyapıyı beklemeden şasi faturasını hemen kesebiliyoruz.\n\n` +
           plainDiscountLine +
-          `\n1. İhracatçıya Özel Euro (€) Finansmanı: Yüksek TL kredi maliyetlerine girmeden; Kuveyt Türk (%0 Kâr Payı veya 6 Ay Ödemesiz Dönem), Garanti BBVA ve Albaraka Türk & DenizBank anlaşmalı Euro (€) kredi paketlerimizle 12 aydan 60 aya varan Euro bazlı taksit imkanı sunuyoruz.\n` +
-          `2. Kapsanan Araç Grupları: ${groupLabels} (S-Way Çekici, Eurocargo, Daily 70C ve 3.5T serisi dahil tüm ticari modellerimiz).\n` +
-          `3. %20 KDV Mahsubu & Tam Amortisman: Fatura içindeki %20 KDV'nin tamamı doğrudan mahsup edilir ve kıst amortisman sınırı olmaksızın 1. yıl %20 tam amortisman gider yazılır. Üstyapıyı beklemeden hemen şasi faturası kesebilmekteyiz.\n\n` +
-          `Firmanıza özel Euro (€) kredi taksit hesaplayıcısı açık olarak hazırlanan dijital katalog bağlantımız:\n\n` +
-          `${link}\n` +
+          `Euro taksitlerini araç bazında görebileceğiniz sayfa:\n\n` +
+          `${link}\n\n` +
           signatureBlock
         );
       }
@@ -413,18 +415,15 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       if (mailTemplate === 'beton_santiye') {
         return (
           `${targetCompany}\n\n` +
-          `2026 yılı hazır beton, inşaat, maden ve şantiye yatırımlarınız kapsamında; IVECO ERC Samsun Otomotiv olarak hazırladığımız güncel 12 Teker (8x4) T-Way, S-Way Çekici ve Daily şasi fiyatlarımızı bilgilerinize sunarız:\n` +
+          intro +
+          `Beton, maden ve şantiye işleriniz için güncel T-Way, S-Way ve Daily fiyatlarını paylaşmak istedim. Örnek olarak:\n\n` +
+          `- T-Way AD410T46 (460 BG) 8x4 mikser şasisi: liste 6.075.000 TL, peşin 5.750.000 TL (KDV dahil)\n` +
+          `- T-Way AD410T54 (540 BG) 8x4 hafriyat / kaya damperi şasisi: liste 6.175.000 TL, peşin 5.850.000 TL (KDV dahil)\n\n` +
+          `Faturadaki %20 KDV'nin tamamı mahsup ediliyor ve ticari araçta kıst amortisman olmadığı için 1. yıl %20 amortisman gider yazılabiliyor. Üstyapıyı beklemeden şasi faturasını hemen kesebiliyoruz.\n\n` +
           plainDiscountLine +
           plainEurBonusLine +
-          `\n• 12 Teker (8x4) T-Way AD410T46 (460 BG) Beton Mikseri Şasisi:\n` +
-          `  - Kampanyalı Liste Fiyatı: 6.075.000 TL (KDV Dahil)\n` +
-          `  - Nakit / Peşin Alım Özel Fiyatı: 5.750.000 TL (-325.000 TL Nakit İndirimi)\n` +
-          `• 12 Teker (8x4) T-Way AD410T54 (540 BG) Ağır Hafriyat / Kaya Damperi Şasisi:\n` +
-          `  - Kampanyalı Liste Fiyatı: 6.175.000 TL (KDV Dahil)\n` +
-          `  - Nakit / Peşin Alım Özel Fiyatı: 5.850.000 TL (-325.000 TL Nakit İndirimi)\n` +
-          `• Vergi & Amortisman Avantajı: Fatura içindeki %20 KDV'nin tamamı doğrudan ödenecek KDV'den mahsup edilir ve binek araçlardaki kıst amortisman sınırı olmaksızın 1. yıl %20 tam amortisman gider yazılır. Üstyapı imalatını beklemeden hemen şasi faturası kesebilmekteyiz.\n\n` +
-          `Firmanız için filtrelenmiş canlı fiyat listesini, %20 KDV & amortisman tablosunu ve ticari kredi simülasyonunu aşağıdaki kurumsal bağlantımızdan inceleyebilirsiniz:\n\n` +
-          `${link}\n` +
+          `Tüm fiyatlar, KDV ve amortisman tablosu ile kredi hesabı bu sayfada:\n\n` +
+          `${link}\n\n` +
           signatureBlock
         );
       }
@@ -432,15 +431,16 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       if (mailTemplate === 'kdv_muhasebe') {
         return (
           `${targetCompany}\n\n` +
-          `Vergi ve nakit akışı planlaması döneminde yüksek KDV veya Kurumlar/Gelir Vergisi ödemek yerine ticari araç filonuzu yenileyebilmeniz adına hazırladığımız "2026 IVECO %20 KDV Mahsubu, Tam Amortisman & Kampanya Tablomuzu" bilgilerinize sunarız:\n` +
+          intro +
+          `Yıl sonunda yüksek KDV ya da kurumlar/gelir vergisi ödemek yerine filonuzu yenilemeyi düşünürseniz diye kısa bir bilgi paylaşmak istedim:\n\n` +
+          `- Ticari araç faturasındaki %20 KDV'nin tamamı ödenecek KDV'den tek seferde mahsup ediliyor.\n` +
+          `- Ticari araçta kıst amortisman yok; fatura yılın hangi ayında kesilirse kesilsin 1. yıl %20 amortisman gider yazılabiliyor.\n` +
+          `- Kasa, frigo, damper veya mikser imalatını beklemeden şasi faturasını hemen kesiyoruz.\n` +
+          `- Finansman: 1.000.000 TL 12 ay %0 faiz (aylık 83.333 TL), Euro kredisi veya banka ticari kredi paketleri.\n\n` +
           plainDiscountLine +
           plainEurBonusLine +
-          `\n1. %20 İndirilecek KDV Kalkanı: Ticari şasi, panelvan, kamyon ve çekici faturalarımızdaki %20 KDV'nin tamamı tek seferde ödenecek KDV'nizden mahsup edilir.\n` +
-          `2. Kıst Amortisman Muafiyeti: Binek araçların aksine ticari araçlarımızda kıst amortisman kısıtlaması yoktur; yılın hangi ayında fatura kesilirse kesilsin 1. yıl %20 tam amortisman doğrudan gider yazılır.\n` +
-          `3. Üstyapıyı Beklemeden Hemen Şasi Faturası: Kasa, frigo, damper veya mikser imalat sırasını beklemeden ŞASİ faturanızı hemen keserek vergi avantajını anında kullanmanızı sağlıyoruz.\n` +
-          `4. Finansman Desteği: 1.000.000 TL 12 Ay %0 Faiz (Aylık 83.333 TL), İhracatçı Euro (€) Kredisi veya anlaşmalı banka ticari kredi paketleri.\n\n` +
-          `Mali müşaviriniz ve finans departmanınızla birlikte model bazlı KDV matrahlarını ve aylık ödeme tablosunu aşağıdaki canlı bağlantımızdan inceleyebilirsiniz:\n\n` +
-          `${link}\n` +
+          `Model bazında KDV tutarlarını ve aylık ödeme tablosunu mali müşavirinizle birlikte bu sayfadan inceleyebilirsiniz:\n\n` +
+          `${link}\n\n` +
           signatureBlock
         );
       }
@@ -448,14 +448,14 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       if (mailTemplate === 'takas_yenileme') {
         return (
           `${targetCompany}\n\n` +
-          `Filonuzda bulunan mevcut ticari araçlarınızı değerinde takasa vererek 2026 model sıfır kilometre IVECO (${groupLabels}) araçlarla yenileyebilmeniz için hazırladığımız dijital hesaplama ekranımızı bilgilerinize sunarız:\n` +
+          intro +
+          `Filonuzdaki araçları takasa verip 2026 model IVECO (${groupLabels}) ile yenilemeyi düşünürseniz, hesabı kolayca yapabileceğiniz bir sayfa hazırladım:\n\n` +
+          `- Aracınızın takas değerini peşinat sayıp kalan tutar için 1.000.000 TL 12 ay %0 faiz, Euro kredisi veya banka taksitlerini görebilirsiniz.\n` +
+          `- Aracı getirmeden 4 fotoğraf (dış, iç, KM, ruhsat) yüklerseniz 15 dakika içinde takas ön teklifi gönderiyoruz.\n` +
+          `- Onay süreciniz boyunca seçtiğiniz aracı 24 saat ücretsiz firmanız adına ayırabilirsiniz.\n\n` +
           plainDiscountLine +
           plainEurBonusLine +
-          `\n• Canlı Takas + Kredi Simülasyonu: Mevcut aracınızın tahmini takas bedelini peşinata sayarak, kalan tutar için 1.000.000 TL 12 Ay %0 Faiz, İhracatçı Euro (€) Kredisi ve anlaşmalı banka ticari kredi taksitlerini anında hesaplayabilirsiniz.\n` +
-          `• 4 Fotoğrafla 15 Dakikada Takas Ön Değerleme: Aracınızı bayimize getirmeden ekran üzerinden 4 fotoğraf (dıştan, içten, KM ve ruhsat) yükleyerek 15 dakika içinde resmi takas ön teklifimizi alabilirsiniz.\n` +
-          `• 24 Saat Ücretsiz Şasi & Fiyat Blokajı: Yönetim ve muhasebe onay süreciniz boyunca seçtiğiniz aracı 24 saat ücretsiz olarak firmanız adına opsiyonlayabilirsiniz.\n\n` +
-          `Firmanıza özel hazırlanan dijital katalog ve takas/kredi simülasyon bağlantısı:\n\n` +
-          `${link}\n` +
+          `${link}\n\n` +
           signatureBlock
         );
       }
@@ -463,15 +463,16 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       // Default: 'kurumsal_filo'
       return (
         `${targetCompany}\n\n` +
-        `2026 yılı ticari araç ve filo yatırımlarınız kapsamında; IVECO ERC Samsun Otomotiv olarak firmanız için hazırladığımız güncel dijital fiyat listemizi, %20 KDV vergi kalkanı & amortisman tablomuzu ve ticari kredi simülasyon bağlantımızı bilgilerinize sunarız:\n` +
+        intro +
+        `2026 araç yatırımlarınız için güncel fiyat listemizi, %20 KDV ve amortisman tablosunu ve kredi hesabını içeren bir sayfa hazırladım:\n\n` +
+        `- Araçlar: ${groupLabels}\n` +
+        `- Takas ve kredi hesabı: 1.000.000 TL 12 ay %0 faiz, Euro kredisi ve banka ticari kredi oranlarıyla aylık ödeme planı\n` +
+        `- Üstyapıyı beklemeden şasi faturası, %20 KDV mahsubu ve 1. yıl amortisman dökümü (muhasebenize iletebilirsiniz)\n` +
+        `- İlgilendiğiniz model için aynı gün proforma ya da 24 saat ücretsiz fiyat sabitleme\n\n` +
         plainDiscountLine +
         plainEurBonusLine +
-        `\n• Kapsanan Araç Grupları: ${groupLabels}\n` +
-        `• Canlı Finansman & Takas Hesaplayıcı: 1.000.000 TL 12 Ay %0 Faiz kampanyamız, İhracatçı Euro (€) Kredisi ve anlaşmalı banka ticari kredi oranlarıyla aylık ödeme planınızı ekran üzerinden anında oluşturabilirsiniz.\n` +
-        `• %20 KDV & Tam Amortisman Tablosu: Üstyapı imalatını beklemeden hemen şasi faturası kesim imkanı, %20 KDV mahsubu ve 1. yıl tam amortisman dökümünü tek tıkla muhasebe biriminize aktarabilirsiniz.\n` +
-        `• Resmi Proforma & 24 Saat Fiyat Blokajı: İlgilendiğiniz modeller için aynı gün resmi banka proforması oluşturabilir veya fiyatı 24 saat ücretsiz sabitleyebilirsiniz.\n\n` +
-        `Firmanıza özel hazırlanan canlı katalog ve hesaplama bağlantısı:\n\n` +
-        `${link}\n` +
+        `${link}\n\n` +
+        `Sorularınız için bu maile ya da telefonla dönebilirsiniz.\n\n` +
         signatureBlock
       );
     }
@@ -983,7 +984,8 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     mailParams.set('ref', 'mail_kurumsal');
     const link = `${baseOrigin}/fiyat-listesi?${mailParams.toString()}`;
     const cleanBody = buildTaxRadarCustomerMessage(target).replace(/\*/g, '').replace(buildTaxRadarCustomerLink(target), link);
-    const subject = `${target.name} — 2026 Model IVECO Özel Fiyat Listesi, %20 KDV Avantajı & Finansman Teklifi`;
+    const hasRealName = target.name && !target.name.includes('Ziyaretçisi') && !target.name.includes('Kayıtlı Müşteri');
+    const subject = `${hasRealName ? `${target.name} – ` : ''}IVECO 2026 fiyatları, KDV avantajı ve finansman`;
     const mailtoUrl = `mailto:${encodeURIComponent(target.email || '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(cleanBody)}`;
     window.location.href = mailtoUrl;
     const updated = { ...sentTaxPhones, [target.phoneKey]: new Date().toISOString() };

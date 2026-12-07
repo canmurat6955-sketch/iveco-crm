@@ -2105,7 +2105,7 @@ ${sig}`
   // Müşteriye Hazır E-Posta Taslağı Aç (Outlook / Webmail)
   const handleSendViaEmail = () => {
     const cleanMail = (sendEmail || '').trim();
-    const subject = `IVECO ERC Samsun Otomotiv — ${sendCompany || 'Firmanıza Özel'} Şasi ve Finansman Teklifi`;
+    const subject = `${sendCompany ? `${sendCompany} – ` : ''}IVECO şasi ve finansman teklifi`;
     const body = getFormattedMessage();
     const mailtoUrl = cleanMail
       ? `mailto:${cleanMail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
