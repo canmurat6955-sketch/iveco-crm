@@ -2020,73 +2020,71 @@ IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş.
 
   // Prestijli WhatsApp & E-Posta Mesaj Formatlayıcı (3 Farklı Profesyonel Şablon)
   const getFormattedMessage = (templateKey = sendTemplate) => {
-    const targetCompany = (sendCompany || sendContactName || 'Değerli İş Ortağımız').trim();
+    const companyName = (sendCompany || '').trim();
+    const contactName = (sendContactName || '').trim();
+    const greeting = contactName
+      ? `Merhaba ${contactName},`
+      : (companyName ? `Sayın ${companyName} yetkilisi, merhaba.` : 'Merhaba,');
     const targetModel = matched.fullTitle || matched.title;
     const targetKantar = matched.kantarTitle || '26.000 kg Kantar Uygun';
     const targetPayload = (matched.payloadKg / 1000).toFixed(1);
     const link = currentClientLink;
+    const sig = `Can Murat
+IVECO ERC Samsun – Satış Sorumlusu
+0544 622 59 31
+murat.onay@ercsamsunotomotiv.com`;
 
     if (templateKey === 'quick') {
       return (
-`Sayın ${targetCompany} Yetkilisi,
+`${greeting}
 
-İşletmeniz için belirlediğimiz *${targetModel}* aracına ait teknik şasi detaylarını ve 2026 güncel %0 faizli kredi simülatörünü aşağıdaki bağlantıdan tek tıkla inceleyebilirsiniz:
+İşiniz için önerdiğim ${targetModel} aracının teknik bilgileri ve 2026 kredi hesabı aşağıdaki sayfada:
 
-👉 ${link}
+${link}
 
-• Net Taşıma: ~${targetPayload} Ton
-• Kantar Güvencesi: ${targetKantar}
-• Kredi: 12-48 Ay Resmi Banka Taksit Seçenekleri
-• İletişim: Satış Sorumlusu Can Murat | 0544 622 59 31
-• E-Posta: murat.onay@ercsamsunotomotiv.com`
+- Net taşıma: yaklaşık ${targetPayload} ton
+- Kantar: ${targetKantar}
+- Kredi: 12–48 ay banka taksit seçenekleri
+
+${sig}`
       );
     }
 
     if (templateKey === 'heavy') {
       return (
-`🚜 *AĞIR VASITA & ŞANTİYE TEKLİFİ — ${targetCompany.toUpperCase()}*
+`${greeting}
 
-Sayın Yetkili,
-Ağır hafriyat, maden ve şantiye operasyonunuz için yapılandırdığımız *${targetModel}* aracımıza ait karayolları yasal kantar sınırları, brüt GVW kapasitesi ve 2026 güncel resmi ticari kredi imkanları hazırlanmıştır:
+Hafriyat, maden ve şantiye işleriniz için ${targetModel} aracının kantar sınırları, brüt ağırlık kapasitesi ve 2026 kredi seçeneklerini hazırladım:
 
-📌 *Araç:* ${targetModel}
-⚖️ *Kantar / GVW:* ${targetKantar}
-🛠️ *Damper / Kasa:* Ağır Hizmet Hardox Uyumu
-💰 *Ticari Finansman:* 3.000.000 TL - 5.000.000 TL Özel Filo Desteği
+- Araç: ${targetModel}
+- Kantar / GVW: ${targetKantar}
+- Damper / kasa: ağır hizmet Hardox uyumlu
+- Finansman: 3.000.000 – 5.000.000 TL filo kredisi
 
-Detaylı teknik föyü ve banka ödeme planını buradan anında görüntüleyebilirsiniz:
-🔗 ${link}
+Teknik föy ve banka ödeme planı bu sayfada:
+${link}
 
 Saygılarımla,
-*Satış Sorumlusu Can Murat*
-IVECO ERC Samsun Otomotiv
-📞 0544 622 59 31
-✉️ murat.onay@ercsamsunotomotiv.com`
+${sig}`
       );
     }
 
     // Default: 'vip'
     return (
-`🌟 *SAYIN ${targetCompany.toUpperCase()} YETKİLİSİ,*
+`${greeting}
 
-IVECO ERC Samsun Otomotiv olarak, firmanızın taşımacılık operasyonuna özel hazırladığımız dijital şasi konfigürasyonunu ve 2026 güncel anlaşmalı banka kredi simülatörünü (%0 Faiz ve Yüksek Limitli Ticari Kredi Seçenekleri) bilgilerinize sunarım.
+IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Firmanız için önerdiğim aracın şasi bilgilerini ve 2026 banka kredi hesabını (%0 faiz ve 5.000.000 TL'ye kadar vadeli kredi seçenekleri) bir sayfada topladım:
 
-🚛 *Önerilen Model:* ${targetModel}
-⚖️ *Kantar Sınırı:* ${targetKantar}
-💎 *Finansman:* %0 Faiz & 5.000.000 TL'ye Varan Esnek Vadeli Kredi
+- Önerilen model: ${targetModel}
+- Kantar sınırı: ${targetKantar}
 
-Aşağıdaki firmanıza özel güvenli bağlantıdan kasa boyutlarını, kantar analizini ve banka taksit tablolarını doğrudan inceleyebilirsiniz:
-
-🔗 *Size Özel Teklif Portalı:*
+Kasa ölçüleri, kantar analizi ve taksit tabloları:
 ${link}
 
-Seçtiğiniz şasinin stok ve fabrika teslim tarihleri için bu mesaja yanıt vermeniz yeterlidir.
+Stok ve fabrika teslim tarihleri için bu mesaja yanıt vermeniz yeterli.
 
 Saygılarımla,
-*Satış Sorumlusu Can Murat*
-IVECO ERC Samsun Otomotiv
-📞 0544 622 59 31
-✉️ murat.onay@ercsamsunotomotiv.com`
+${sig}`
     );
   };
 

@@ -151,7 +151,11 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
                     </span>
                     <a
                       href={`https://wa.me/90${(item.phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-                        `Ben IVECO ERC Samsun Otomotiv Satış Sorumlusu Can Murat Onay. Sizin için hazırladığımız avantajlı IVECO filo yenileme ve takas kampanyamızı paylaşmak istedim. Düşünürseniz detayları görüşmekten memnuniyet duyarım.`
+                        `Merhaba,
+
+IVECO ERC Samsun'dan Satış Sorumlusu Can Murat. Filonuzu yenilemeyi düşünürseniz takas ve kredi seçenekleriyle birlikte güncel kampanyamızı paylaşmak isterim. Uygun olduğunuzda konuşabiliriz.
+
+Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

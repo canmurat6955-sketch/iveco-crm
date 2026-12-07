@@ -180,16 +180,16 @@ export default function CustomerDetail() {
       hafriyat_santiye: 'Hafriyat & Şantiye',
       agir_nakliye: 'Uzun Yol & Uluslararası Lojistik'
     };
-    const secLabel = sectorTitles[secKey] ? `*${sectorTitles[secKey]}* operasyonunuza özel süzülmüş ` : 'işletmenize özel ';
+    const secLabel = sectorTitles[secKey] ? `${sectorTitles[secKey].toLocaleLowerCase('tr-TR')} işinize uygun ` : '';
     const vipLink = buildCustomerVipLink(secKey);
 
     const msg = (
-      `Sayın *${contactName}*,\n\n` +
-      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-      `Firmanız için hazırladığım ${secLabel}2026 model IVECO şasi fiyat listesini, %20 KDV vergi kalkanı hesabını, takas peşinat desteğini ve %0 faizli banka kredi seçeneklerini aşağıdaki size özel bağlantıdan inceleyebilirsiniz:\n\n` +
-      `👉 ${vipLink}\n\n` +
-      `Beğendiğiniz model veya takas/kredi hesaplaması için bu mesaj üzerinden bana doğrudan ulaşabilirsiniz.\n\n` +
-      `İyi çalışmalar dilerim.\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`
+      `Sayın ${contactName}, merhaba.\n\n` +
+      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+      `Firmanız için ${secLabel}2026 model IVECO fiyatlarını, %20 KDV hesabını, takas desteğini ve %0 faizli kredi seçeneklerini içeren bir sayfa hazırladım:\n\n` +
+      `${vipLink}\n\n` +
+      `Beğendiğiniz model ya da takas ve kredi hesabı için bu mesajdan bana yazabilirsiniz.\n\n` +
+      `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`
     );
 
     openWhatsApp(customer.phone, msg, { customer });
@@ -272,11 +272,11 @@ export default function CustomerDetail() {
 
   const selectWhatsAppTemplate = (tmplKey) => {
     const templates = {
-      kampanya: `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı IVECO ticari araç kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`,
-      teklif: `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı IVECO ticari araç kampanyamızı ve özel fiyat teklifimizi sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`,
-      tanisma: `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Ticari araç ve filo ihtiyaçlarınıza yönelik avantajlı IVECO çözümlerimizi sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`,
-      katalog: `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. IVECO Daily ve Ağır Vasıta modellerimizin güncel ürün kataloğunu ve avantajlı bayi finansman koşullarımızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`,
-      proforma: `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız resmi IVECO proforma teklif detaylarını paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`
+      kampanya: `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. Bu ay geçerli IVECO ticari araç kampanyamızı paylaşmak istedim. İlgilenirseniz detayları konuşalım.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`,
+      teklif: `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız fiyat teklifini paylaşmak istedim. Uygun olduğunuzda detayları konuşabiliriz; takas ve kredi seçeneklerine de birlikte bakabiliriz.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`,
+      tanisma: `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. Ticari araç ya da filo ihtiyacınız olursa yardımcı olmak isterim. Daily'den çekiciye kadar güncel fiyat ve finansman seçeneklerini paylaşabilirim.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`,
+      katalog: `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. IVECO Daily ve ağır vasıta modellerinin güncel kataloğunu ve finansman koşullarımızı paylaşıyorum. Sorunuz olursa buradan yazabilirsiniz.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`,
+      proforma: `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız proforma teklifin detaylarını paylaşıyorum. Aklınıza takılan bir şey olursa yazmanız yeterli.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`
     };
     if (templates[tmplKey]) {
       setWhatsAppForm({ message: templates[tmplKey], template_name: tmplKey });
@@ -420,7 +420,7 @@ export default function CustomerDetail() {
       toast.error('Müşterinin telefon numarası kayıtlı değil');
       return;
     }
-    const msg = `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. ${rem.title}${rem.notes ? ' - ' + rem.notes : ''}. İyi çalışmalar dilerim.`;
+    const msg = `Merhaba, IVECO ERC Samsun'dan ${salesRepName}. ${rem.title}${rem.notes ? ' - ' + rem.notes : ''}.\n\nİyi çalışmalar.`;
     openWhatsApp(customer.phone, msg, { customer });
   };
 
@@ -1442,7 +1442,7 @@ export default function CustomerDetail() {
                 const cleanPhone = customer?.phone ? customer.phone.replace(/\D/g, '') : '';
                 const recipientPhone = cleanPhone ? (cleanPhone.startsWith('90') ? cleanPhone : `90${cleanPhone.replace(/^0/, '')}`) : '';
                 const catalogUrl = `${getPublicOrigin()}/fiyat-listesi?company=${encodeURIComponent(customer.company_name || '')}&phone=${cleanPhone}&ref=muratonay`;
-                const msg = `Sayın Yetkili (${customer?.company_name || ''}),\n\nIVECO ERC Samsun Otomotiv bünyesindeki 2026 model Daily, Eurocargo ve S-Way şasi modellerimizin güncel bayi fiyat listesini ve anlaşmalı banka kredi olanaklarını aşağıdaki resmi portalımızdan inceleyebilirsiniz:\n\n${catalogUrl}\n\nİhtiyacınız olan şasi modeli, hazır stok teslim süreleri ve özel filo iskontoları için dilediğiniz an iletişime geçebilirsiniz.\n\nBilgilerinize sunar, iyi çalışmalar dileriz.\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş.*`;
+                const msg = `${customer?.company_name ? `Sayın ${customer.company_name} yetkilisi, merhaba.` : 'Merhaba,'}\n\nIVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. 2026 model Daily, Eurocargo ve S-Way fiyat listesi ile banka kredi seçenekleri aşağıdaki sayfada:\n\n${catalogUrl}\n\nStoktaki araçlar, teslim süreleri ve filo iskontosu için yazmanız yeterli.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
                 const wp = recipientPhone
                   ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(msg)}`
                   : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;
@@ -1556,7 +1556,7 @@ export default function CustomerDetail() {
                         className="btn btn-sm"
                         onClick={() => {
                           const cleanPhone = customer?.phone ? customer.phone.replace(/\D/g, '') : '';
-                          const msg = `Sayın Yetkili (${customer?.company_name || ''}),\n\nIVECO ERC Samsun Otomotiv adına firmanız için hazırlanan ${p.invoice_number} referans numaralı ${p.vehicle_model} resmi teklifinizi aşağıdaki güvenli bağlantı üzerinden canlı olarak inceleyebilirsiniz:\n\n${trackingUrl}\n\nTeklif içeriğinde anahtar teslim bedel, net peşin alım indirimi, teknik şasi verileri ve resmi banka kredi ödeme planı yer almaktadır.\n\nBilgilerinize sunar, iyi çalışmalar dileriz.\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş.*`;
+                          const msg = `${customer?.company_name ? `Sayın ${customer.company_name} yetkilisi, merhaba.` : 'Merhaba,'}\n\n${p.vehicle_model} için hazırladığım ${p.invoice_number} numaralı teklifi aşağıdaki bağlantıdan inceleyebilirsiniz:\n\n${trackingUrl}\n\nTeklifte anahtar teslim fiyat, peşin indirim, teknik bilgiler ve banka kredi ödeme planı yer alıyor. Sorunuz olursa yazabilirsiniz.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
                           const wp = recipientPhone
                             ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(msg)}`
                             : `https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`;

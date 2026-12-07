@@ -309,7 +309,7 @@ export default function Dashboard() {
             type="button"
             onClick={() => {
               const url = `${getPublicOrigin()}/fiyat-listesi?ref=muratonay`;
-              const text = `Merhaba,\n\nIVECO 2026 model Daily, Eurocargo ve S-Way araçlarımızın güncel fiyat listesi ve banka kredi kampanyalarını aşağıdaki bağlantıdan inceleyebilirsiniz:\n\n${url}\n\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`;
+              const text = `Merhaba,\n\nIVECO 2026 model Daily, Eurocargo ve S-Way fiyat listesi ile banka kredi kampanyaları aşağıdaki sayfada:\n\n${url}\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
               openExternal(buildWhatsAppUrl(text));
             }}
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', borderRadius: '12px', border: '1px solid rgba(37,211,102,0.45)', background: 'rgba(37,211,102,0.14)', color: '#4ade80', fontWeight: 800, fontSize: '14px' }}

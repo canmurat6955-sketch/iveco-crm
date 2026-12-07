@@ -52,6 +52,12 @@ export default function WhatsAppActionModal({
   const navigate = useNavigate();
   const { user } = useAuth();
   const salesRepName = 'Can Murat';
+  const salesSig = `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
+  const intro = `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}.`;
+  const msgOffer = (v) => `${intro} ${v} için hazırladığımız fiyat teklifini paylaşmak istedim. Uygun olduğunuzda detayları konuşabiliriz; takas ve kredi seçeneklerine de birlikte bakabiliriz.\n\n${salesSig}`;
+  const msgCampaign = (v) => `${intro} ${v} için bu ay geçerli kampanyamızı paylaşmak istedim. İlgilenirseniz detayları konuşalım.\n\n${salesSig}`;
+  const msgCatalog = (v) => `${intro} ${v} broşürünü, teknik özelliklerini ve güncel finansman koşullarımızı paylaşıyorum. Sorunuz olursa buradan yazabilirsiniz.\n\n${salesSig}`;
+  const msgFollowUp = (v) => `Merhaba,\n\nDaha önce ${v} için paylaştığım teklifle ilgili düşüncenizi merak ettim. Aklınıza takılan bir şey varsa yardımcı olayım.\n\n${salesSig}`;
 
   // Adım kontrolü: 'compose' (WhatsApp Mesajı & Hazırlık) | 'post_action' (Bilgi Kartı & Pipeline Onayı)
   const [step, setStep] = useState('compose');
@@ -133,7 +139,7 @@ export default function WhatsAppActionModal({
         setMessage(defaultMessage);
       } else {
         setMessage(
-          `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı ${vText} kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`
+          msgCampaign(vText)
         );
       }
 
@@ -202,9 +208,9 @@ export default function WhatsAppActionModal({
     setInternalNote(`${model} aracı için WhatsApp üzerinden görüşme/teklif yönlendirildi.`);
     const vText = model.startsWith('IVECO') ? model : `IVECO ${model}`;
     if (pipelineStage === 'proposal') {
-      setMessage(`Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı ${vText} kampanyamızı ve özel fiyat teklifimizi sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`);
+      setMessage(msgOffer(vText));
     } else {
-      setMessage(`Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı ${vText} kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`);
+      setMessage(msgCampaign(vText));
     }
   };
 
@@ -215,34 +221,34 @@ export default function WhatsAppActionModal({
     if (type === 'teklif') {
       setStatus('offer_given');
       setPipelineStage('proposal');
-      setMessage(`Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı ${vText} kampanyamızı ve özel fiyat teklifimizi sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`);
+      setMessage(msgOffer(vText));
       setInternalNote(`${vText} için fiyat teklifi iletildi, karar bekleniyor.`);
     } else if (type === 'katalog') {
       setStatus('sent');
       setPipelineStage('contact');
-      setMessage(`Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. ${vText} güncel ürün broşürünü, teknik özelliklerini ve avantajlı bayi finansman koşullarımızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`);
+      setMessage(msgCatalog(vText));
       setInternalNote(`${vText} ürün kataloğu ve teknik verileri gönderildi.`);
     } else if (type === 'kampanya') {
       setStatus('sent');
       setPipelineStage('contact');
-      setMessage(`Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı ${vText} kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`);
+      setMessage(msgCampaign(vText));
       setInternalNote('Özel finansman ve takas kampanyası bilgisi paylaşıldı.');
     } else if (type === 'takip') {
       setStatus('follow_up');
-      setMessage(`Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Daha önce paylaşmış olduğumuz ${vText} kampanyamız hakkındaki değerlendirmenizi öğrenmek istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`);
+      setMessage(msgFollowUp(vText));
       setInternalNote('Önceki teklif sonrası takip mesajı gönderildi.');
     } else if (type === 'arac_secici' || type === 'sasi_katalog') {
       setStatus('sent');
       setPipelineStage('proposal');
       const comp = customerForm.company_name || customer.company_name || '';
-      const greeting = comp ? `Sayın ${comp} Yetkilisi,\n\n` : 'Sayın Yetkili,\n\n';
+      const greeting = comp ? `Sayın ${comp} yetkilisi, merhaba.\n\n` : 'Merhaba,\n\n';
       const catalogUrl = `${getPublicOrigin()}/fiyat-listesi?company=${encodeURIComponent(comp)}&ref=muratonay`;
       setMessage(
-        `${greeting}Ben IVECO ERC Samsun Otomotiv Satış Sorumlusu ${salesRepName} (0544 622 59 31).\n\n` +
-        `Taşımacılık operasyonunuza uygun 2026 model IVECO şasilerimizin güncel bayi fiyat listesi, resmi banka sübvansiyonlu kredi kampanyaları ve teknik istiap verileri aşağıdaki resmi portalımızda yer almaktadır:\n\n` +
+        `${greeting}IVECO ERC Samsun Otomotiv'den Satış Sorumlusu ${salesRepName}.\n\n` +
+        `2026 model IVECO şasilerin güncel fiyat listesi, banka kredi kampanyaları ve istiap bilgileri aşağıdaki sayfada:\n\n` +
         `${catalogUrl}\n\n` +
-        `Firmanıza özel resmi bayi proforma teklifimiz ve hazır şasi teslim durumları hakkında bilgi almak için dilediğiniz an iletişime geçebilirsiniz.\n\n` +
-        `Bilgilerinize sunar, iyi çalışmalar dileriz.\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş.*`
+        `Firmanıza özel proforma ya da stoktaki araçlar hakkında bilgi isterseniz yazmanız yeterli.\n\n` +
+        `İyi çalışmalar,\n${salesSig}`
       );
       setInternalNote('Müşteriye 2026 şasi fiyat listesi ve finansman teklif bilgilendirmesi iletildi.');
     }
@@ -271,8 +277,14 @@ export default function WhatsAppActionModal({
     }
     const graceText = activeTerm.grace_months ? `ilk ${activeTerm.grace_months} ay ödemesiz, ` : '';
     const rateText = activeTerm.rate ? ` (${activeTerm.rate} oran)` : '';
-    const financeSnippet = `\n\n📌 ${activeMatrix.bank_name} Çatı Kampanyası (${activeMatrix.campaign_name}):\n${activeTier.formatted_principal} kredi için ${graceText}${activeTerm.months} ay boyunca aylık ${Number(activeTerm.monthly_payment).toLocaleString('tr-TR')} TL taksit fırsatıyla hemen teslim.${rateText}\n👤 *Satış Sorumlusu Can Murat — 0544 622 59 31*`;
-    setMessage(prev => prev.trim() + financeSnippet);
+    const financeSnippet = `${activeMatrix.bank_name} kampanyası (${activeMatrix.campaign_name}): ${activeTier.formatted_principal} kredi için ${graceText}${activeTerm.months} ay boyunca aylık ${Number(activeTerm.monthly_payment).toLocaleString('tr-TR')} TL taksit.${rateText}`;
+    // Taksit satırını imzanın üstüne ekle
+    setMessage(prev => {
+      const base = prev.trim();
+      return base.includes(salesSig)
+        ? base.replace(salesSig, `${financeSnippet}\n\n${salesSig}`)
+        : `${base}\n\n${financeSnippet}`;
+    });
     toast.success(`${activeMatrix.bank_name} taksit teklifi mesaja eklendi!`);
   };
 

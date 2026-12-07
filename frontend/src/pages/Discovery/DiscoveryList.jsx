@@ -704,7 +704,7 @@ export default function DiscoveryList() {
                           <button 
                             type="button"
                             className="btn btn-secondary btn-sm"
-                            onClick={() => openWhatsApp(biz.phone, `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı IVECO ${biz.recommended_iveco || 'Daily Şasi'} kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`, {
+                            onClick={() => openWhatsApp(biz.phone, `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. İşinize uygun olabilecek IVECO ${biz.recommended_iveco || 'Daily'} için bu ay geçerli kampanyamızı paylaşmak istedim. İlgilenirseniz detayları konuşalım.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`, {
                               customer: {
                                 id: biz.existing_customer_id,
                                 company_name: biz.company_name,
@@ -842,7 +842,7 @@ export default function DiscoveryList() {
                           <button
                             type="button"
                             className="btn btn-secondary btn-sm"
-                            onClick={() => openWhatsApp(t.contractor_phone, `Sayın ${t.contractor_name || 'Yetkili'}, ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. ${t.organization} tarafından ihalesi sonuçlanan "${t.title}" projeniz için tebrik ederiz. İhale şartnamesine uygun avantajlı IVECO ${t.suggested_iveco_model || 'Şasi'} kampanyamızı ve özel filo teklifimizi sizinle paylaşmak istedim. Düşünürseniz detayları görüşmekten memnuniyet duyarım.`, {
+                            onClick={() => openWhatsApp(t.contractor_phone, `${t.contractor_name ? `Sayın ${t.contractor_name}, merhaba.` : 'Merhaba,'}\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. ${t.organization} tarafından sonuçlanan "${t.title}" ihalesini aldığınızı gördüm, hayırlı olsun. Şartnameye uygun IVECO ${t.suggested_iveco_model || 'şasi'} için filo teklifi hazırlayabilirim; uygun olduğunuzda konuşalım.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`, {
                               customer: {
                                 id: t.matched_customer_id,
                                 company_name: t.contractor_name,
@@ -940,7 +940,7 @@ export default function DiscoveryList() {
                           {r.customer_phone && (
                             <button 
                               type="button"
-                              onClick={() => openWhatsApp(r.customer_phone, `Merhaba ${r.customer_name ? `Sayın ${r.customer_name}` : 'Yetkili'}, ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. ${r.bodybuilder_name} referansıyla iletişime geçiyorum. Aradığınız IVECO ${r.requested_chassis || 'şasi'} için hazırladığımız kampanyayı ve özel bayi teklifimizi paylaşmak isterim. Düşünürseniz detayları görüşebilir miyiz?`, {
+                              onClick={() => openWhatsApp(r.customer_phone, `${r.customer_name ? `Merhaba ${r.customer_name},` : 'Merhaba,'}\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. ${r.bodybuilder_name} sizi yönlendirdi. Aradığınız IVECO ${r.requested_chassis || 'şasi'} için güncel fiyat ve kampanyayı paylaşmak isterim; uygun olduğunuzda konuşabilir miyiz?\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`, {
                                 customer: {
                                   id: r.crm_customer_id,
                                   company_name: r.customer_name,
@@ -1380,7 +1380,7 @@ export default function DiscoveryList() {
                             </a>
                             <button
                               type="button"
-                              onClick={() => openWhatsApp(biz.phone, `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı IVECO ticari araç kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`, {
+                              onClick={() => openWhatsApp(biz.phone, `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. Bu ay geçerli IVECO ticari araç kampanyamızı paylaşmak istedim. İlgilenirseniz detayları konuşalım.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`, {
                                 customer: {
                                   company_name: biz.name || biz.company_name || 'İşletme',
                                   phone: biz.phone,

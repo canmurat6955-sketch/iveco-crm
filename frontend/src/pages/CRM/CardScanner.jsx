@@ -293,7 +293,7 @@ export default function CardScanner() {
 
       toast.success("Müşteri kaydedildi ve WhatsApp Bilgi Kartı açılıyor!", { id: 'route_load' });
 
-      const defaultMsg = `Ben IVECO ERC Otomotiv Satış Sorumlusu ${salesRepName}. Sizin için hazırladığımız avantajlı IVECO ${selectedVehicle || 'Daily Şasi'} kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım.`;
+      const defaultMsg = `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. Tanıştığımıza memnun oldum. IVECO ${selectedVehicle || 'Daily'} için bu ay geçerli kampanyamızı paylaşmak istedim. İlgilenirseniz detayları konuşalım.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
 
       // WhatsApp modali ve yönlendirmesini tetikle
       openWhatsApp(phone, defaultMsg, {

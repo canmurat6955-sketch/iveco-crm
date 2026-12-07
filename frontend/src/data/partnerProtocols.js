@@ -343,21 +343,22 @@ export function buildPartnerShareUrl(origin, config) {
 export function buildPartnerAnnouncementText(origin, config) {
   const link = buildPartnerShareUrl(origin, config);
   const discText = config.discountType === 'percent'
-    ? `*%${config.discountValue} Kurumsal Protokol İskontosu*`
-    : `*Araç Başına ${Number(config.discountValue).toLocaleString('tr-TR')} TL Özel Protokol İndirimi*`;
+    ? `%${config.discountValue} protokol iskontosu`
+    : `araç başına ${Number(config.discountValue).toLocaleString('tr-TR')} TL protokol indirimi`;
+  const sig = `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
 
   const lowerId = `${config.id || ''} ${config.shortName || ''}`.toLowerCase();
   if (lowerId.includes('smmm') || lowerId.includes('müşavir') || lowerId.includes('musavir') || lowerId.includes('muhasebe')) {
     return (
-      `👨‍💼 *Değerli Mali Müşavirimiz / SMMM Meslek Mensubumuz,*\n\n` +
-      `Yıl sonu vergi planlaması döneminde yüksek *KDV* veya *Gelir/Kurumlar Vergisi* çıkacak mükellefleriniz için IVECO ERC Samsun Otomotiv olarak hazırladığımız *2026 Ticari Araç Vergi Kalkanı & Kampanya Tablomuzu* bilgilerinize sunarız:\n\n` +
-      `🧾 *1. %20 İndirilecek KDV Avantajı:* Ticari şasi kamyon, panelvan ve çekici faturalarımızdaki *%20 KDV (~410.000 TL - 1.150.000 TL)* binek araç kısıtlamasına takılmadan tek seferde mükellefinizin ödenecek KDV'sinden düşülebilir.\n` +
-      `📉 *2. Kıst Amortisman Yok — 1. Yıl Tam Amortisman:* Binek araçların aksine ticari araçlarımızda kıst amortisman sınırı yoktur; Aralık ayında kesilen faturada dahi *1. yıl tam (%20) amortisman* doğrudan gider yazılabilir.\n` +
-      `⚡ *3. Üstyapıyı Beklemeden "Hemen Şasi Faturası" İmkanı:* Kasa, frigo veya tente üstyapısının tamamlanmasını beklemeden *ŞASİ faturasını yıl bitmeden hemen kesiyoruz*; mükellefiniz vergi avantajını bu yıl kullanırken üstyapısını dilediği zaman yaptırabiliyor.\n` +
-      `💳 *4. Mükellefinize Özel İndirim & %0 Faiz:* Referansınızla gelen mükelleflerinize ${discText} ve *1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay)* kredi imkanı tanımlanmıştır.\n\n` +
-      `📞 *Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv*\n` +
-      `👇 *Model bazlı net KDV matrahı, indirilecek KDV ve kampanya tablosunu incelemek veya mükellefinizle paylaşmak için tıklayın:*\n\n` +
-      `${link}`
+      `Değerli meslek mensubumuz, merhaba.\n\n` +
+      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Yıl sonunda yüksek KDV ya da gelir/kurumlar vergisi çıkacak mükellefleriniz için kısa bir bilgi paylaşmak istedim:\n\n` +
+      `- Ticari araç faturasındaki %20 KDV (yaklaşık 410.000 – 1.150.000 TL) binek araç kısıtına takılmadan tek seferde indirilebiliyor.\n` +
+      `- Ticari araçta kıst amortisman yok; Aralık'ta kesilen faturada bile 1. yıl %20 amortisman gider yazılabiliyor.\n` +
+      `- Kasa, frigo veya tente imalatını beklemeden şasi faturasını yıl bitmeden kesiyoruz.\n` +
+      `- Sizin referansınızla gelen mükelleflere ${discText} ve 1.000.000 TL 12 ay %0 faiz (aylık 83.333 TL) uygulanıyor.\n\n` +
+      `Model bazında KDV matrahı, indirilecek KDV ve kampanya tablosu aşağıdaki sayfada; mükellefinizle de paylaşabilirsiniz:\n\n` +
+      `${link}\n\n` +
+      sig
     );
   }
 
@@ -370,14 +371,10 @@ export function buildPartnerAnnouncementText(origin, config) {
   const cleanTitle = (isMismatchedFull ? rawShort : rawFull).replace(/\s+Üyeleri$/i, '').trim();
 
   return (
-    `${config.icon || '🚛'} *${cleanTitle} — Değerli Üyelerimize Özel IVECO 2026 Kampanyası!*\n\n` +
-    `IVECO ERC Samsun Otomotiv ile yapılan özel iş birliği kapsamında, tüm *${rawShort}* üyelerimize 2026 model sıfır IVECO ticari araç alımlarında ${discText} tanımlanmıştır! 🚛\n\n` +
-    `*${rawShort} Üyelerine Özel Dijital Ekranımızda Neler Var?*\n` +
-    `✅ Tüm araçlarda *${rawShort} Üye İndirimi düşülmüş* net protokol fiyatlarını ve *%20 İndirilecek KDV* tutarlarını anında görün,\n` +
-    `🔄 Elinizdeki mevcut aracın takas değerini düşüp *1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay)* veya *6 Ay Ödemesiz* banka oranlarıyla kalan taksitinizi 10 saniyede hesaplayın,\n` +
-    `📸 Takasa vereceğiniz aracın *4 resmini (1 dıştan, 1 içten, KM ve ruhsat)* yükleyip 15 dakikada takas ön fiyatı alın,\n` +
-    `🔒 Beğendiğiniz şasiyi ve üye indirimini 24 saat ücretsiz adınıza opsiyonlayın 👇\n\n` +
-    `📞 *Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv*\n\n` +
-    `${link}`
+    `${cleanTitle} üyelerine merhaba.\n\n` +
+    `IVECO ERC Samsun Otomotiv ile yapılan iş birliği kapsamında ${rawShort} üyelerine 2026 model sıfır IVECO ticari araçlarda ${discText} tanımlandı.\n\n` +
+    `Aşağıdaki sayfada üye indirimi düşülmüş fiyatları ve %20 KDV tutarlarını görebilir, elinizdeki aracın takas değerini düşüp 1.000.000 TL 12 ay %0 faiz (aylık 83.333 TL) ya da 6 ay ödemesiz seçeneklerle kalan taksiti hesaplayabilirsiniz. Takas için aracın 4 fotoğrafını (dış, iç, KM, ruhsat) yüklerseniz 15 dakikada ön fiyat veriyoruz; beğendiğiniz aracı indirimle birlikte 24 saat ücretsiz ayırabilirsiniz.\n\n` +
+    `${link}\n\n` +
+    sig
   );
 }

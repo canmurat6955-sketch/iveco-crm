@@ -173,24 +173,27 @@ export default function TCOCalculatorModal({ isOpen, onClose, customerName = '',
 
   // Formatted WhatsApp pitch text
   const whatsappPitch = useMemo(() => {
-    const greeting = customerName ? `Sayın ${customerName} Yetkilisi,` : 'Sayın Yetkili,';
+    const greeting = customerName ? `Sayın ${customerName} yetkilisi, merhaba.` : 'Merhaba,';
     const highlights = (metrics.keyHighlights || []).map(h => `• ${h}`).join('\n');
     return `${greeting}
 
-IVECO ERC Samsun Otomotiv olarak filonuz için hazırladığımız ${years} Yıllık (${totalKm.toLocaleString('tr-TR')} km) Toplam Sahip Olma Maliyeti (TCO) Karşılaştırmamız:
+Filonuz için hazırladığım ${years} yıllık (${totalKm.toLocaleString('tr-TR')} km) toplam sahip olma maliyeti karşılaştırması:
 
-🚛 ${metrics.vehicleName} Avantajı:
+${metrics.vehicleName} avantajları:
 • Periyodik Bakım Aralığı: ${metrics.ivecoInterval}
 ${highlights}
 
-📊 ${years} Yıllık Net Filo Tasarrufunuz:
-💰 ${metrics.competitor1}'a Göre Net Tasarruf: ${Math.round(metrics.savingsVsFord).toLocaleString('tr-TR')} TL
-💰 ${metrics.competitor2}'e Göre Net Tasarruf: ${Math.round(metrics.savingsVsMerc).toLocaleString('tr-TR')} TL
+${years} yıllık net tasarruf:
+• ${metrics.competitor1}'a göre: ${Math.round(metrics.savingsVsFord).toLocaleString('tr-TR')} TL
+• ${metrics.competitor2}'e göre: ${Math.round(metrics.savingsVsMerc).toLocaleString('tr-TR')} TL
 
 IVECO, yüksek torklu zincirli FPT motoru, HI-MATIC / HI-TRONIX ZF şanzıman teknolojisi ve düşük parça/bakım maliyetiyle ilk alım yatırımını hızla amorti eder.
 
-Detaylı filo maliyet raporumuzu ve takas teklifimizi görüşmekten memnuniyet duyarım.
-IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
+Detaylı raporu ve takas teklifini konuşmak isterseniz yazmanız yeterli.
+
+Can Murat
+IVECO ERC Samsun – Satış Sorumlusu
+0544 622 59 31`;
   }, [customerName, years, totalKm, metrics]);
 
   const handleCopyPitch = () => {

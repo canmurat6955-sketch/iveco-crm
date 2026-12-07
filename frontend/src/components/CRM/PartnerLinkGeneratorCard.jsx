@@ -365,12 +365,13 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       : '';
     const discountLine = enableChannelDiscount && Number(channelDiscountValue) > 0
       ? (channelDiscountType === 'percent'
-          ? `🎁 *Size Özel Tanımlanan İndirim:* Tüm 2026 modellerde *%${channelDiscountValue} Özel İskonto* fiyatlardan otomatik düşülmüştür!\n`
-          : `🎁 *Size Özel Tanımlanan İndirim:* Tüm 2026 modellerde *Araç Başı ${Number(channelDiscountValue).toLocaleString('tr-TR')} TL Özel İndirim* fiyatlardan otomatik düşülmüştür!\n`)
+          ? `Size özel %${channelDiscountValue} iskonto sayfadaki fiyatlara yansıtıldı.\n\n`
+          : `Size özel araç başı ${Number(channelDiscountValue).toLocaleString('tr-TR')} TL indirim sayfadaki fiyatlara yansıtıldı.\n\n`)
       : '';
     const eurBonusLine = isEurLoanActive
-      ? `💶 *İhracatçı Euro (€) Kredisi Avantajı:* 32 Sayılı Karar kapsamında ihracatçı firmalarımıza özel *Kuveyt Türk (%0 Kâr Payı / 6 Ay Ödemesiz), Garanti BBVA ve Albaraka Türk & DenizBank Euro (€) Kredi* taksitlerini ekranınızda doğrudan Euro bazında hesaplayabilirsiniz!\n`
+      ? `İhracatçı firmalar için Euro kredisi seçenekleri (Kuveyt Türk, Garanti BBVA, Albaraka, DenizBank) de sayfada hesaplanabiliyor.\n\n`
       : '';
+    const sig = `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
 
     // 📧 KURUMSAL E-POSTA / MAİL ŞABLONLARI (Düz Metin, Resmi Hitap, İmza Bloğu ve Özel Link)
     if (selectedChannelId === 'mail_kurumsal') {
@@ -475,183 +476,171 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       );
     }
 
-    // 🏦 BANKACILARA ÖZEL (SADECE SEÇİLEN BANKANIN ORANLARI GÖRÜNEN TEK BANKA LİNKİ)
+    // BANKACILARA ÖZEL (SADECE SEÇİLEN BANKANIN ORANLARI GÖRÜNEN TEK BANKA LİNKİ)
     if (selectedChannelId === 'banka_kanal') {
       const bankerGreeting = vipCompanyName.trim()
-        ? `Sayın *${vipCompanyName.trim()}* (${selectedBankObj.name}),`
-        : `${selectedBankObj.icon} *Değerli ${selectedBankObj.name} Ticari / KOBİ Portföy Yöneticimiz,*`;
+        ? `Sayın ${vipCompanyName.trim()} (${selectedBankObj.name}),`
+        : `Merhaba,`;
       const isParticipation = selectedBankObj.type === 'Katılım';
       const rateTermLabel = isParticipation ? 'kâr payı ve finansman' : 'faiz ve ticari kredi';
       if (hookStyle === 'curiosity_short') {
         return (
-          `${bankerGreeting} merhabalar, kolay gelsin. 🙏\n\n` +
-          `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-          `Şubenizde ticari araç (kamyonet, panelvan, kamyon veya çekici) yatırımı ya da yıl sonu KDV/vergi mahsubu için kredi limiti kullanan müşterileriniz olduğunda, *sadece ${selectedBankObj.name} ${rateTermLabel} oranlarının* ve 2026 IVECO proforma fiyatlarımızın yer aldığı *${selectedBankObj.shortName} Özel Dijital Ekranımızı* aşağıya bıraktım${discountShortNote}.\n\n` +
+          `${bankerGreeting} kolay gelsin.\n\n` +
+          `IVECO ERC Samsun'dan Satış Sorumlusu Can Murat. Ticari araç almak isteyen müşterileriniz için yalnızca ${selectedBankObj.name} ${rateTermLabel} oranlarının göründüğü bir fiyat ve taksit sayfası hazırladım${discountShortNote}. Müşterinizle doğrudan paylaşabilirsiniz; proformayı aynı gün hazırlıyoruz.\n\n` +
           eurBonusLine +
-          `Müşterinizle doğrudan paylaşabilirsiniz; ekranda yalnızca *${selectedBankObj.name}* paketleri görünür ve şasi proformasını aynı gün hazırlarız 👇\n\n` +
-          `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-          `${link}`
+          `${link}\n\n` +
+          sig
         );
       }
       return (
         `${bankerGreeting}\n\n` +
-        `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-        `Portföyünüzde ticari araç alımı, filo yenileme veya yıl sonu vergi/KDV planlaması yapan müşterileriniz için *yalnızca ${selectedBankObj.name} ${rateTermLabel} oranlarının ve vade paketlerinin* yer aldığı özel hesaplama bağlantımızı bilgilerinize sunarım${discountShortNote}:\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+        `Ticari araç alımı veya filo yenileme düşünen müşterileriniz için yalnızca ${selectedBankObj.name} ${rateTermLabel} paketlerinin göründüğü bir hesaplama sayfası hazırladım${discountShortNote}; diğer bankalar bu sayfada yer almıyor. Kredi onayı çıkan müşterileriniz için üstyapıyı beklemeden aynı gün şasi proforması ve faturası kesebiliyoruz.\n\n` +
         discountLine +
         eurBonusLine +
-        `${selectedBankObj.icon} *Sadece ${selectedBankObj.name} Oranları:* Bu bağlantıda diğer bankalar yer almaz; yalnızca *${selectedBankObj.name}* ticari finansman paketleri ve taksit tablosu açılır.\n` +
-        `⚡ *Aynı Gün Proforma & Şasi Faturası:* Kredi/finansman onayı çıkan müşterilerinize üstyapıyı beklemeden *aynı gün resmi şasi proforması ve faturası* kesiyoruz.\n` +
-        `🧾 *%20 KDV & Tam Amortisman Tablosu:* Müşteriniz araç kartından %20 KDV mahsubu ve 1. yıl tam amortisman hesabını tek tuşla görebilir.\n\n` +
-        `📞 *Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv*\n` +
-        `👇 *${selectedBankObj.name} özel kredi ve 2026 IVECO fiyat ekranı:*\n\n` +
-        `${link}`
+        `${link}\n\n` +
+        `İyi çalışmalar,\n` +
+        sig
       );
     }
 
-    // WHATSAPP DURUM (STATUS) ÖZEL KURALI:
+    // WHATSAPP DURUM (STATUS): kısa tek cümle + link
     if (selectedChannelId === 'wa_durum') {
       if (hookStyle === 'exporter_eur' || enableExporterEurLoan) {
         return (
-          `🇪🇺 İhracatçı firmalarımıza özel Kuveyt Türk %0 Kâr Payı & 6 Ay Ödemesiz Euro (€) Kredisiyle 2026 IVECO taksitinizi hesaplayın${discountShortNote} 👇\n\n` +
+          `İhracatçı firmalar için Euro kredili 2026 IVECO taksitleri, Kuveyt Türk 6 ay ödemesiz seçeneği dahil${discountShortNote}:\n\n` +
           `${link}`
         );
       }
       if (hookStyle === 'tradein_hook') {
         return (
-          `🔄 Aracınızı takasa verince 2026 IVECO ayda kaç TL'ye gelir? 1M TL %0 Faizle hemen hesaplayın${discountShortNote} 👇\n\n` +
+          `Aracınızı takasa verirseniz 2026 IVECO ayda ne kadara gelir? 1 milyon TL'ye 12 ay %0 faizle hesaplayabilirsiniz${discountShortNote}:\n\n` +
           `${link}`
         );
       }
       if (hookStyle === 'tax_hook') {
         return (
-          `🧾 Vergi ödemek yerine filoyu yenileyin: %20 KDV vergi indirimi ve 1M TL %0 Faiz tablosu${discountShortNote} 👇\n\n` +
+          `Yıl sonu vergi planlaması yapanlar için ticari araçta %20 KDV indirimi ve 12 ay %0 faiz tablosu${discountShortNote}:\n\n` +
           `${link}`
         );
       }
       if (hookStyle === 'detailed') {
         return (
-          `🚛 2026 IVECO Canlı Fiyat, Takas & 1M TL %0 Faiz Kredi Hesaplama Ekranımız Açıldı${discountShortNote} 👇\n\n` +
+          `2026 IVECO fiyat listesi, takas ve kredi hesaplama sayfamız${discountShortNote}:\n\n` +
           `${link}`
         );
       }
       return (
-        `Kimseyi aramadan 10 saniyede elinizdeki aracın takasını düşüp 2026 IVECO kredi taksitinizi hesaplayın${discountShortNote} 👇\n\n` +
+        `2026 IVECO fiyatları ve takaslı taksit hesabı${discountShortNote}:\n\n` +
         `${link}`
       );
     }
 
-    // 💶 İHRACATÇI EURO (€) KREDİSİ ÖZEL KANCASI
+    // İHRACATÇI EURO (€) KREDİSİ
     if (hookStyle === 'exporter_eur') {
-      const prefix = vipCompanyName.trim() ? `Sayın *${vipCompanyName.trim()}* Yönetimi, ` : '';
+      const greet = vipCompanyName.trim() ? `Sayın ${vipCompanyName.trim()} yönetimi, merhaba.` : 'Merhaba, hayırlı işler.';
       return (
-        `${prefix}merhabalar, hayırlı işler ve bol ihracatlar dilerim. 🙏\n\n` +
-        `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-        `İhracatçı ve döviz gelirli firmalarımızın yüksek TL faiz maliyetine girmeden *32 Sayılı Karar kapsamında Euro (€) Kredisiyle* ticari araç alabilmesi için hazırladığımız *İhracatçı Özel Euro (€) Finansman & Fiyat Ekranımızı* aşağıya bıraktım${discountShortNote}:\n\n` +
+        `${greet}\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+        `Döviz geliri olan firmalar 32 sayılı karar kapsamında ticari aracı Euro kredisiyle alabiliyor. Kuveyt Türk'te %0 kâr payı veya 6 ay ödemesiz seçenek var; Garanti BBVA, Albaraka ve DenizBank'ta 12-60 ay Euro paketleri mevcut${discountShortNote}. Model bazında Euro taksitlerini aşağıdaki sayfada görebilirsiniz. Üstyapıyı beklemeden şasi faturası da kesebiliyoruz.\n\n` +
         discountLine +
-        `🇪🇺 *Kuveyt Türk %0 Kâr Payı & 6 Ay Ödemesiz Euro Kredisi:* Aracınızı bugün teslim alın, ilk Euro taksitini 6 ay sonra ödeyin veya 12 Ay %0 kâr payı avantajından yararlanın.\n` +
-        `💶 *Garanti BBVA & Albaraka Türk & DenizBank 12-60 Ay Euro Paketleri:* S-Way Çekici, Eurocargo, T-Way ve Daily serisi tüm araçlarımızda kart içindeki *"Taksit & Takas Hesapla"* tuşuyla aylık Euro (€) taksitinizi anında görebilirsiniz.\n` +
-        `🧾 *%20 KDV Mahsubu & Hemen Şasi Faturası:* Üstyapıyı beklemeden şasi faturanızı hemen kesip %20 KDV ve tam amortisman avantajını kullanabilirsiniz 👇\n\n` +
-        `📞 *Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-        `${link}`
+        `${link}\n\n` +
+        sig
       );
     }
 
-    // 1. SIKMAYAN 2 CÜMLELİK MERAK KANCASI (REKLAM KOKMAYAN / EN YÜKSEK TIKLAMA)
+    // KISA MERAK MESAJI (reklam kokmayan, 2-3 cümle)
     if (hookStyle === 'curiosity_short') {
       if (selectedChannelId === 'wa_ozel' || selectedChannelId === 'wa_musteri') {
-        const prefix = vipCompanyName.trim() ? `*${vipCompanyName.trim()}* — ` : '';
+        const prefix = vipCompanyName.trim() ? `${vipCompanyName.trim()} — ` : '';
         return (
-          `${prefix}Abi selamlar, hayırlı işler dilerim. 🙏\n\n` +
-          `Seni hiç telefonla bölmeyeyim dedim; beni aramana bile gerek kalmadan elindeki aracın takasını düşüp kalan kredi taksitini${isEurLoanActive ? ' (veya İhracatçı Euro € kredisini)' : ''} ve 2026 şasi fiyatlarını kendi başına görebileceğin bir hesap makinesi hazırladım${discountShortNote}. Lazım oldukça elinin altında bulunsun 👇\n\n` +
-          eurBonusLine +
-          `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-          `${link}`
+          `${prefix}Selamlar abi, hayırlı işler.\n\n` +
+          `Telefonla bölmek istemedim. Elindeki aracı takasa düşüp kalan taksiti${isEurLoanActive ? ' (istersen Euro krediyle)' : ''} ve 2026 fiyatlarını kendin görebileceğin bir sayfa hazırladım${discountShortNote}. Lazım olunca bakarsın:\n\n` +
+          `${link}\n\n` +
+          sig
         );
       }
       if (selectedChannelId === 'wa_grup') {
         return (
-          `Cümleten hayırlı işler, kazasız belasız seferler abilerim. 🙏\n\n` +
-          `Grubu reklamla meşgul etmek için değil, işinize yarayacak canlı bir hesap cetveli bırakmak için yazıyorum: Kimseyi aramadan hangi ehliyetle hangi tonaj taşınır, elinizdeki aracın takasını düşünce ayda kaç TL (veya ihracatçıya kaç €) taksit çıkar 10 saniyede kendiniz bakabilirsiniz${discountShortNote} 👇\n\n` +
+          `Gruptaki herkese hayırlı işler, kazasız seferler.\n\n` +
+          `Reklam için değil, işinize yarar diye paylaşıyorum: hangi ehliyetle hangi tonajı taşıyabileceğinizi ve elinizdeki aracı takasa verince ayda ne kadar taksit çıkacağını aşağıdaki sayfadan kendiniz hesaplayabilirsiniz${discountShortNote}.\n\n` +
           eurBonusLine +
-          `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-          `${link}`
+          `${link}\n\n` +
+          sig
         );
       }
       if (selectedChannelId === 'fb_grup') {
-        const groupPrefix = vipCompanyName.trim() ? `${vipCompanyName.trim()} ailesine ` : 'Gruptaki tüm kamyoncu, nakliyeci ve esnaf abilerime/kardeşlerime ';
+        const groupPrefix = vipCompanyName.trim() ? `${vipCompanyName.trim()} üyelerine ` : 'Gruptaki tüm abilerime ve kardeşlerime ';
         return (
-          `${groupPrefix}hayırlı işler, kazasız belasız seferler dilerim! 🚛🙏\n\n` +
-          `Kimseyi aramadan 10 saniyede elinizdeki aracın takas değerini düşüp, 2026 model sıfır IVECO şasi (Daily 3.5T, Daily 7T, Eurocargo, S-Way) için 1.000.000 TL %0 Faizle (veya ihracatçıya özel Euro € kredisiyle) ayda kaç taksit çıkacağını ve 24 farklı gerçek üstyapı örneğini kendi ekranınızda görebileceğiniz canlı hesap cetvelimizi bıraktım${discountShortNote} 👇\n\n` +
-          `📞 Satış Sorumlusu Can Murat — 0544 622 59 31 (IVECO ERC Samsun)\n\n` +
-          `${link}`
+          `${groupPrefix}hayırlı işler, kazasız seferler.\n\n` +
+          `Daily 3.5 ton, Daily 7 ton, Eurocargo ve S-Way için 2026 fiyatlarını, takaslı taksit hesabını (1 milyon TL 12 ay %0 faiz) ve 24 farklı üstyapı örneğini bir sayfada topladım${discountShortNote}:\n\n` +
+          `${link}\n\n` +
+          `Can Murat – IVECO ERC Samsun, 0544 622 59 31`
         );
       }
       if (selectedChannelId === 'instagram') {
         return (
-          `"Elimdeki aracı takasa versem 2026 sıfır IVECO bana ayda kaç TL'ye gelir?" diye kimseye sormayın, 10 saniyede kendiniz hesaplayın! 🚛👇\n\n` +
-          `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-          `${link}`
+          `Aracınızı takasa verirseniz 2026 IVECO ayda kaça gelir? Kimseye sormadan kendiniz hesaplayabilirsiniz:\n\n` +
+          `${link}\n\n` +
+          `Can Murat – IVECO ERC Samsun, 0544 622 59 31`
         );
       }
       return (
-        `Ticari araç yatırımlarında telefon trafiğine girmeden; tonaj/kasa uyumu, %20 KDV vergi kalkanı, İhracatçı Euro (€) kredisi ve takas + kredi nakit akışını 30 saniyede kendi ekranınızda simüle edebileceğiniz dijital hesaplama aracımız${discountShortNote} 👇\n\n` +
-        `*Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv*\n\n` +
-        `${link}`
+        `Ticari araç yatırımı planlayanlar için: tonaj ve kasa uyumu, %20 KDV avantajı, Euro kredisi ve takaslı taksit hesabını tek sayfada görebileceğiniz bir araç hazırladık${discountShortNote}.\n\n` +
+        `${link}\n\n` +
+        `Can Murat – IVECO ERC Samsun Otomotiv, 0544 622 59 31`
       );
     }
 
-    // 2. TAKAS & 4 RESİM KANCASI ("ARACIM KAÇ PARA EDER?")
+    // TAKAS ("ARACIM KAÇ PARA EDER?")
     if (hookStyle === 'tradein_hook') {
       return (
-        `🔄 *"Elimdeki aracı takasa versem ne kadar sayarlar, üstüne ayda kaç TL öderim?"* diye merak edenler için canlı ekran açtık!${discountShortNote}\n\n` +
+        `Elinizdeki aracı takasa verseniz kaç para sayılır, üstüne ayda ne kadar ödersiniz? Bunu merak edenler için bir hesaplama sayfası hazırladık${discountShortNote}.\n\n` +
         eurBonusLine +
-        `İster araç kartındaki *"💳 Taksit & Takas Hesapla"* tuşundan aracınızın takas değerini düşüp *1.000.000 TL %0 Faizle (veya İhracatçı Euro € Kredisiyle)* kalan taksitinizi görün, isterseniz *"💬 Son Oluru / Dip Fiyatı Sor"* tuşuyla 15 dakikada takas ön fiyatınızı cebinize gönderelim 👇\n\n` +
-        `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-        `${link}`
+        `Araç kartındaki "Taksit & Takas Hesapla" ile takası düşüp 1 milyon TL'ye 12 ay %0 faizle kalan taksiti görebilirsiniz. Aracınızın 4 fotoğrafını gönderirseniz 15 dakika içinde takas ön fiyatı iletiyoruz.\n\n` +
+        `${link}\n\n` +
+        sig
       );
     }
 
-    // 3. %20 KDV VERGİ KALKANI, KAMPANYA TABLOSU & ŞASİ FATURASI KANCASI
+    // %20 KDV, AMORTİSMAN & ŞASİ FATURASI
     if (hookStyle === 'tax_hook' || selectedChannelId === 'smmm_kanal') {
       if (selectedChannelId === 'smmm_kanal') {
-        const prefix = vipCompanyName.trim() ? `Sayın *${vipCompanyName.trim()}*,\n\n` : `👨‍💼 *Değerli Mali Müşavirimiz / SMMM Meslek Mensubumuz,*\n\n`;
+        const greet = vipCompanyName.trim() ? `Sayın ${vipCompanyName.trim()},` : 'Değerli mali müşavirimiz,';
         return (
-          `${prefix}` +
-          `Yıl sonu vergi planlamasında yüksek *KDV* veya *Gelir/Kurumlar Vergisi* çıkacak mükellefleriniz için hazırladığımız *2026 IVECO KDV, Tam Amortisman & Kampanya Tablomuzu* bilgilerinize sunarız${discountShortNote}:\n\n` +
-          `🧾 *1. %20 İndirilecek KDV:* Ticari şasi/panelvan/çekici faturasındaki *%20 KDV (~308.000 TL - 1.150.000 TL)* tek seferde ödenecek KDV'den mahsup edilir.\n` +
-          `📉 *2. Kıst Amortisman Yok:* Binek araçların aksine ticari araçlarımızda kıst amortisman sınırı yoktur; yılın son ayında kesilen faturada bile *1. yıl %20 tam amortisman* gider yazılır.\n` +
-          `⚡ *3. Üstyapıyı Beklemeden Hemen Şasi Faturası:* Kasa/frigo imalatını beklemeden *ŞASİ faturasını hemen kesiyoruz*; mükellefiniz 2026 vergi avantajını kaçırmadan üstyapısını yaptırabiliyor.\n` +
-          `💳 *4. Kampanya Özeti:* *1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay)* ve ihracatçı mükelleflere özel *Euro (€) Kredisi*\n\n` +
-          `📞 *Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv*\n` +
-          `👇 *Canlı KDV & Kampanya Tablosunu incelemek veya mükellefinizle paylaşmak için tıklayın:*\n\n` +
-          `${link}`
+          `${greet}\n\n` +
+          `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Yıl sonunda yüksek KDV veya gelir/kurumlar vergisi çıkacak mükellefleriniz için ticari araç tarafındaki avantajları kısaca paylaşmak istedim${discountShortNote}:\n\n` +
+          `1. Faturadaki %20 KDV'nin tamamı indirilecek KDV olarak tek seferde mahsup edilir.\n` +
+          `2. Ticari araçta kıst amortisman sınırı yok; yılın son ayında kesilen faturada da 1. yıl %20 amortisman gider yazılır.\n` +
+          `3. Kasa veya frigo imalatını beklemeden şasi faturasını hemen kesebiliyoruz.\n` +
+          `4. Kampanya: 1.000.000 TL 12 ay %0 faiz (aylık 83.333 TL), ihracatçılar için Euro kredisi.\n\n` +
+          `Model bazında KDV tutarlarını aşağıdaki sayfadan inceleyebilir, mükellefinizle paylaşabilirsiniz:\n\n` +
+          `${link}\n\n` +
+          `Saygılarımla,\n` +
+          sig
         );
       }
       return (
-        `🧾 *Yıl Sonu Vergi & KDV Ödemek Yerine Filoyu Yenilemek İsteyen İşletmelerimize Not:*\n\n` +
-        `2026 model IVECO şasi, panelvan ve çekici alımlarında:\n` +
-        `✅ Fatura içindeki *%20 KDV'nin tamamını* doğrudan ödenecek KDV'nizden düşebilir,\n` +
-        `✅ Binek araçtaki kıst amortisman cezasına takılmadan *1. yıl %20 tam amortisman* gider yazabilir,\n` +
-        `✅ Kasa/üstyapı sırasını beklemeden *ŞASİ faturanızı hemen kestirip* *1.000.000 TL 12 Ay %0 Faiz* (veya ihracatçıya özel Euro € kredisi) avantajından yararlanabilirsiniz${discountShortNote}!\n\n` +
+        `Yıl sonunda vergi ödemek yerine filosunu yenilemeyi düşünen işletmeler için kısa bir not${discountShortNote}:\n\n` +
+        `- 2026 model IVECO alımlarında faturadaki %20 KDV'nin tamamı ödenecek KDV'den düşülebiliyor.\n` +
+        `- Ticari araçta kıst amortisman sınırı olmadığı için 1. yıl %20 amortisman gider yazılabiliyor.\n` +
+        `- Üstyapıyı beklemeden şasi faturası kesiyoruz; 1.000.000 TL 12 ay %0 faiz kampanyası da geçerli.\n\n` +
         eurBonusLine +
-        `📊 Her araç kartındaki *"Teknik & KDV Detayı"* bölümünden kendi faturanızı hesaplayıp mali müşavirinize tek tuşla gönderebilirsiniz 👇\n\n` +
-        `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-        `${link}`
+        `Araç kartlarındaki "Teknik & KDV Detayı" bölümünden kendi hesabınızı görüp mali müşavirinize iletebilirsiniz:\n\n` +
+        `${link}\n\n` +
+        sig
       );
     }
 
     if (selectedChannelId === 'wa_musteri') {
       return (
-        `Merhaba, hayırlı işler dilerim. 🙏\n\n` +
-        `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-        `2026 model IVECO Daily (B ve C Ehliyet), Eurocargo, S-Way ve T-Way güncel fiyat listemizi, anlaşmalı banka kredi oranlarımızı ve takas hesaplama ekranımızı aşağıdaki bağlantıdan inceleyebilirsiniz:\n\n` +
+        `Merhaba, hayırlı işler.\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. 2026 model Daily, Eurocargo, S-Way ve T-Way fiyat listemizi, banka kredi oranlarını ve takas hesaplamasını aşağıdaki sayfada bulabilirsiniz.\n\n` +
         discountLine +
         eurBonusLine +
-        `✅ *Canlı Takas + Kredi Hesabı:* Elinizdeki aracın takas değerini düşüp 1.000.000 TL 12 Ay %0 Faiz, İhracatçı Euro (€) Kredisi veya vadeli banka oranlarıyla aylık taksitinizi anında görün,\n` +
-        `🧾 *%20 KDV & Kampanya Tablosu:* Model bazlı indirilecek KDV ve tam yıl amortisman tablosunu tek tıkla muhasebecinize iletin,\n` +
-        `📸 *4 Resimle 15 Dk'da Takas:* Mevcut aracınızın 1 dıştan, 1 içten, KM ve ruhsat resmini yükleyip 15 dakikada takas ön fiyatı alın 👇\n\n` +
-        `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-        `${link}`
+        `Elinizdeki aracı takasa düşüp 1 milyon TL 12 ay %0 faizle kalan taksiti görebilir, isterseniz aracınızın 4 fotoğrafını gönderip 15 dakikada takas ön fiyatı alabilirsiniz.\n\n` +
+        `${link}\n\n` +
+        sig
       );
     }
 
@@ -659,103 +648,99 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       const targetTitle = vipCompanyName.trim() || 'Değerli Müşterimiz';
       if (vipTone === 'friendly') {
         return (
-          `${vipCompanyName.trim() ? `*${vipCompanyName.trim()}* — ` : ''}Abi merhaba, hayırlı işler, bol kazançlar dilerim. 🙏\n\n` +
-          `IVECO ERC Samsun'da *Satış Sorumlusu Can Murat* olarak senin için özel bir canlı katalog ve hesaplama bağlantısı hazırladım. Artık 2026 şasi fiyatlarına bakmak veya takas/kredi hesabı yapmak için beni aramana bile gerek yok:\n\n` +
+          `${vipCompanyName.trim() ? `${vipCompanyName.trim()} — ` : ''}Abi merhaba, hayırlı işler.\n\n` +
+          `Senin için bir fiyat ve hesaplama sayfası hazırladım; 2026 fiyatlarına bakmak ya da takas/kredi hesabı yapmak için beni aramana gerek kalmasın diye.\n\n` +
           discountLine +
           eurBonusLine +
-          `🔄 Elindeki aracın takas değerini düşüp *1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay)* ile kalan taksitini 10 saniyede kendin hesaplayabilirsin,\n` +
-          `🧾 Yıl sonu *%20 KDV İndirimi + Tam Amortisman* tablosunu tek tuşla muhasebecine gönderebilirsin,\n` +
-          `📸 Mevcut aracının *4 resmini (1 dıştan, 1 içten, KM ve ruhsat)* yükleyip 15 dakikada takasla fiyat alabilirsin 👇\n\n` +
-          `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-          `${link}`
+          `Elindeki aracı takasa düşüp 1 milyon TL 12 ay %0 faizle (aylık 83.333 TL) kalan taksiti görebilirsin. Aracının 4 fotoğrafını (dış, iç, KM, ruhsat) atarsan 15 dakikada takas fiyatı veririm.\n\n` +
+          `${link}\n\n` +
+          sig
         );
       }
       if (vipTone === 'corporate') {
         return (
-          `Sayın *${targetTitle}* Yönetimi,\n\n` +
-          `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-          `2026 yılı filo yenileme ve ticari araç yatırımlarınız kapsamında firmanıza özel hazırladığım dijital katalog, %20 KDV vergi kalkanı & tam yıl amortisman özeti (üstyapıyı beklemeden şasi faturası kesim imkanı) ve ticari kredi simülasyon bağlantınızı bilgilerinize sunarım:\n\n` +
+          `Sayın ${targetTitle} yönetimi,\n\n` +
+          `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+          `2026 filo yenileme planınız için firmanıza özel fiyat listesi, %20 KDV ve amortisman özeti ile kredi hesaplama sayfasını hazırladım. Üstyapıyı beklemeden şasi faturası kesebildiğimizi de belirtmek isterim.\n\n` +
           discountLine +
           eurBonusLine +
-          `*Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv*\n\n` +
-          `${link}`
+          `${link}\n\n` +
+          `Saygılarımla,\n` +
+          sig
         );
       }
       return (
-        `Sayın *${targetTitle}*,\n\n` +
-        `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-        `Firmanız için hazırladığım 2026 model IVECO şasi fiyat listesini, %20 KDV + kampanya tablosunu, takas + %0 faizli kredi hesaplayıcısını ve 4 resimle (1 dıştan, 1 içten, KM ve ruhsat) 15 dakikada takas ön değerleme ekranımızı aşağıdaki size özel bağlantıdan inceleyebilirsiniz 👇\n\n` +
+        `Sayın ${targetTitle},\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+        `Firmanız için 2026 model fiyat listesini, KDV ve kampanya tablosunu ve takaslı kredi hesaplamasını içeren sayfayı aşağıya bırakıyorum. Mevcut aracınızın 4 fotoğrafını gönderirseniz 15 dakika içinde takas ön değerlemesi yapabiliriz.\n\n` +
         discountLine +
         eurBonusLine +
-        `*Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv*\n\n` +
-        `${link}`
+        `${link}\n\n` +
+        sig
       );
     }
 
     if (selectedChannelId === 'wa_grup') {
       return (
-        `🚛 *Gruptaki tüm nakliyeci, lojistikçi ve esnaf abilerime/kardeşlerime hayırlı işler, kazasız belasız seferler dilerim!*\n\n` +
-        `IVECO ERC Samsun Otomotiv olarak kimseyi telefon trafiğiyle yormadan 10 saniyede kendi hesabınızı yapabileceğiniz *2026 Canlı Fiyat, KDV Tablosu, Takas & Kredi Ekranımızı* açtık:\n\n` +
+        `Gruptaki herkese hayırlı işler, kazasız seferler.\n\n` +
+        `IVECO ERC Samsun'dan Can Murat. 2026 fiyatlarını, takas ve kredi hesaplamasını tek sayfada topladım; ihtiyacı olan bakabilir.\n\n` +
         discountLine +
         eurBonusLine +
-        `✅ *Ehliyet & Tonaja Göre Seçim:* Daily 3.5 Ton (B Ehliyet), Daily 7 Ton (C1/C Ehliyet), Eurocargo (C Ehliyet), S-Way Çekici (CE Ehliyet) ve T-Way Damper/Mikser,\n` +
-        `🔄 *Canlı Takas + Kredi Hesabı:* Elinizdeki aracın takas değerini düşüp 1M TL %0 Faiz, İhracatçı Euro (€) Kredisi veya anlaşmalı banka oranlarıyla aylık taksitinizi anında görün,\n` +
-        `🧾 *Yıl Sonu %20 KDV & Şasi Faturası Avantajı:* Üstyapıyı beklemeden şasi faturanızı hemen kesip %20 KDV'yi verginizden düşün,\n` +
-        `📸 *4 Resimle 15 Dk'da Takas:* Aracınızın 1 dıştan, 1 içten, KM ve ruhsat resmini yükleyin, 15 dakikada takasla net fiyatınızı çıkaralım!\n\n` +
-        `📞 *Satış Sorumlusu Can Murat — 0544 622 59 31*\n` +
-        `👇 *Hemen incelemek ve hesap yapmak için tıklayın:*\n\n` +
-        `${link}`
+        `- Ehliyete göre araçlar: Daily 3.5 ton (B), Daily 7 ton (C1/C), Eurocargo (C), S-Way çekici (CE), T-Way damper/mikser\n` +
+        `- Takaslı taksit: 1 milyon TL 12 ay %0 faiz veya banka oranları\n` +
+        `- Yıl sonu: şasi faturası hemen kesilir, %20 KDV indirilebilir\n` +
+        `- Takas: aracınızın 4 fotoğrafıyla 15 dakikada ön fiyat\n\n` +
+        `${link}\n\n` +
+        sig
       );
     }
 
     if (selectedChannelId === 'fb_grup') {
-      const groupTitle = vipCompanyName.trim() ? `${vipCompanyName.trim()} üyelerine özel ` : '';
+      const groupTitle = vipCompanyName.trim() ? `${vipCompanyName.trim()} üyeleri için ` : '';
       return (
-        `🚛 Gruptaki tüm kamyoncu, nakliyeci, lojistikçi ve esnaf abilerime/kardeşlerime hayırlı işler, bol kazançlar dilerim!\n\n` +
-        `${groupTitle}IVECO ERC Samsun Otomotiv olarak kimseyi telefon trafiğiyle yormadan 10 saniyede kendi hesabınızı yapabileceğiniz 2026 Canlı Şasi Fiyat, KDV Tablosu, Takas & Kredi Ekranımızı açtık:\n\n` +
+        `Gruptaki tüm abilerime ve kardeşlerime hayırlı işler, bol kazançlar.\n\n` +
+        `${groupTitle}IVECO ERC Samsun Otomotiv olarak 2026 şasi fiyatlarını, takas ve kredi hesaplamasını tek sayfada topladık.\n\n` +
         discountLine +
         eurBonusLine +
-        `✅ Ehliyet & Tonaja Göre Şasi Seçimi: Daily 3.5 Ton (B Ehliyet), Daily 7 Ton (C1/C Ehliyet), Eurocargo (C Ehliyet), S-Way Çekici ve T-Way,\n` +
-        `🏗️ 24 Gerçek Üstyapı Örneği Galerisi: Şasi üzerine tente, kapalı kasa, frigo, damper, vinç ve oto kurtarıcı uygulama örnekleri,\n` +
-        `🧾 %20 KDV & Tam Amortisman Tablosu: Üstyapıyı beklemeden şasi faturası kesip %20 KDV'yi vergiden düşme hesabı,\n` +
-        `🔄 Canlı Takas + Kredi Hesabı: Elinizdeki aracın takas değerini düşüp 1.000.000 TL 12 Ay %0 Faiz, İhracatçı Euro (€) Kredisi veya banka oranlarıyla aylık taksitinizi anında görün,\n` +
-        `📸 4 Resimle 15 Dk'da Takas: Aracınızın 1 dıştan, 1 içten, KM ve ruhsat resmini yükleyin, 15 dakikada takasla net fiyatınızı çıkaralım!\n\n` +
-        `📞 Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv\n` +
-        `👇 Hemen incelemek ve kendi hesabınızı yapmak için tıklayın:\n\n` +
-        `${link}`
+        `- Ehliyete göre araçlar: Daily 3.5 ton (B), Daily 7 ton (C1/C), Eurocargo (C), S-Way çekici ve T-Way\n` +
+        `- 24 gerçek üstyapı örneği: tente, kapalı kasa, frigo, damper, vinç, oto kurtarıcı\n` +
+        `- %20 KDV ve amortisman tablosu, üstyapıyı beklemeden şasi faturası\n` +
+        `- Takaslı taksit: 1.000.000 TL 12 ay %0 faiz, ihracatçılar için Euro kredisi\n` +
+        `- Takas: aracınızın 4 fotoğrafıyla 15 dakikada ön fiyat\n\n` +
+        `${link}\n\n` +
+        `Can Murat – IVECO ERC Samsun Otomotiv, 0544 622 59 31`
       );
     }
 
     if (selectedChannelId === 'instagram') {
       return (
-        `"Elimdeki aracı takasa versem 2026 sıfır IVECO bana ayda kaç TL'ye gelir?" diye düşünmeyin, 10 saniyede kendiniz hesaplayın! 🚛📊\n\n` +
+        `Aracınızı takasa verirseniz 2026 IVECO ayda kaça gelir? Kendiniz hesaplayabilirsiniz.\n\n` +
         discountLine +
         eurBonusLine +
-        `Yeni Dijital Showroom ekranımızda neler var?\n` +
-        `✅ Canlı Takas + Kredi Hesaplayıcı (1.000.000 TL 12 Ay %0 Faiz & İhracatçı Euro Kredisi),\n` +
-        `🧾 Yıl Sonu %20 KDV & Mali Müşavir Kampanya Tablosu,\n` +
-        `📸 4 Resimle (1 Dıştan, 1 İçten, KM, Ruhsat) 15 Dakikada Takas Ekspertizi,\n` +
-        `🔒 Muhasebecinizle görüşene kadar Fiyatı 24 Saat Ücretsiz Opsiyonlama,\n` +
-        `🔔 Sıfır bütçesini aşanlar için: Takastan Temiz 2. El IVECO Habercisi!\n\n` +
-        `📞 Satış Sorumlusu Can Murat — 0544 622 59 31\n` +
-        `👇 Hemen denemek için profilimdeki / hikayemdeki linke tıklayın:\n\n` +
-        `${link}`
+        `Sayfada neler var:\n` +
+        `- Takaslı kredi hesabı (1.000.000 TL 12 ay %0 faiz, ihracatçılar için Euro kredisi)\n` +
+        `- Yıl sonu %20 KDV ve amortisman tablosu\n` +
+        `- 4 fotoğrafla 15 dakikada takas ön değerlemesi\n` +
+        `- Fiyatı 24 saat ücretsiz sabitleme\n\n` +
+        `Link profilde ve hikayede:\n` +
+        `${link}\n\n` +
+        `Can Murat – IVECO ERC Samsun, 0544 622 59 31`
       );
     }
 
     // linkedin
     return (
-      `Ticari araç ve filo yatırımlarında telefon trafiğine girmeden, 30 saniyede şeffaf fizibilite çıkarabileceğiniz "IVECO ERC Dijital Showroom & Finansman Merkezi" yayında. 🚛📈\n\n` +
+      `Ticari araç ve filo yatırımı planlayan firmalar için hazırladığımız fiyat ve finansman sayfası yayında.\n\n` +
       discountLine +
       eurBonusLine +
-      `Platform üzerinden doğrudan:\n` +
-      `1️⃣ Tonaj, üstyapı ve ehliyet sınıfına göre 2026 Daily (3.5T - 7T), Eurocargo, S-Way Çekici ve T-Way şasi eşleştirmesi,\n` +
-      `2️⃣ Takas peşinatı + %0 faizli TL ve İhracatçı Euro (€) ticari kredi nakit akış simülasyonu,\n` +
-      `3️⃣ Mali müşavirinize tek tıkla iletebileceğiniz %20 KDV Vergi Kalkanı, Kıst Amortisman Muafiyeti & Üstyapıyı Beklemeden Hemen Şasi Faturası Özeti,\n` +
-      `4️⃣ 4 fotoğrafla (dıştan, içten, KM, ruhsat) 15 dakikada takas değerleme ve 24 saatlik ücretsiz şasi/fiyat blokajı oluşturabilirsiniz 👇\n\n` +
-      `📞 Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv\n\n` +
+      `Sayfada:\n` +
+      `1. Tonaj, üstyapı ve ehliyete göre 2026 Daily (3.5-7 ton), Eurocargo, S-Way ve T-Way eşleştirmesi\n` +
+      `2. Takas peşinatıyla %0 faizli TL kredisi ve ihracatçılar için Euro kredisi hesabı\n` +
+      `3. Mali müşavirinize iletebileceğiniz %20 KDV, amortisman ve şasi faturası özeti\n` +
+      `4. 4 fotoğrafla 15 dakikada takas değerlemesi ve 24 saat ücretsiz fiyat sabitleme\n\n` +
       `${link}\n\n` +
-      `#IVECO #Lojistik #FiloYönetimi #TicariAraç #Nakliye #SWay #Daily #Samsun`
+      `Can Murat – IVECO ERC Samsun Otomotiv, 0544 622 59 31\n\n` +
+      `#IVECO #Lojistik #FiloYönetimi #TicariAraç #Samsun`
     );
   }, [
     selectedChannelId,
@@ -900,74 +885,72 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
   const buildTaxRadarCustomerMessage = (target) => {
     const link = buildTaxRadarCustomerLink(target);
     const hasRealName = target.name && !target.name.includes('Ziyaretçisi') && !target.name.includes('Kayıtlı Müşteri');
-    const titlePrefix = hasRealName ? `*${target.name}* — ` : '';
-    const modelNote = target.model && target.model !== 'Genel Fiyat Listesi' ? `*${target.model}* ve ` : '';
+    const titlePrefix = hasRealName ? `${target.name} — ` : '';
+    const modelNote = target.model && target.model !== 'Genel Fiyat Listesi' ? `${target.model} dahil ` : '';
+    const sig = `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
 
     if (taxRadarTemplate === 'ihracat_euro') {
       return (
-        `${titlePrefix}Merhabalar, hayırlı işler ve bol ihracatlar dilerim. 🙏\n\n` +
-        `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-        `İhracatçı ve döviz gelirli firmalarımızın yüksek TL faiz maliyetine girmeden *32 Sayılı Karar kapsamında Euro (€) Kredisiyle* ticari araç alabilmesi için firmanıza özel hazırladığımız *İhracatçı Euro (€) Finansman & %20 KDV Ekranımızı* bilgilerinize sunarım:\n\n` +
-        `🇪🇺 *Kuveyt Türk %0 Kâr Payı & 6 Ay Ödemesiz Euro Kredisi:* Aracınızı bugün teslim alın, ilk Euro taksitini 6 ay sonra ödeyin veya 12 Ay %0 kâr payı avantajından yararlanın.\n` +
-        `💶 *Garanti BBVA & Albaraka Türk & DenizBank 12-60 Ay Euro Paketleri:* ${modelNote}tüm 2026 modellerimizde kart içindeki *"Taksit & Takas Hesapla"* tuşuyla aylık Euro (€) taksitinizi anında görebilirsiniz.\n` +
-        `🧾 *%20 KDV & Hemen Şasi Faturası:* Üstyapıyı beklemeden şasi faturanızı hemen kesip %20 KDV ve tam amortisman avantajını kullanabilirsiniz 👇\n\n` +
-        `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-        `${link}`
+        `${titlePrefix}Merhaba, hayırlı işler.\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+        `Döviz geliri olan firmalar 32 sayılı karar kapsamında ticari aracı Euro kredisiyle alabiliyor. Kuveyt Türk'te %0 kâr payı veya 6 ay ödemesiz seçenek var; Garanti BBVA, Albaraka ve DenizBank'ta 12-60 ay Euro paketleri mevcut. ${modelNote}2026 modellerin Euro taksitlerini aşağıdaki sayfada görebilirsiniz. Üstyapıyı beklemeden şasi faturası kesip %20 KDV avantajını bu dönem kullanmanız da mümkün.\n\n` +
+        `${link}\n\n` +
+        sig
       );
     }
 
     if (target.category === 'beton_hafriyat') {
       return (
-        `${titlePrefix}Merhabalar, hayırlı işler, bol kazançlar dilerim. 🙏\n\n` +
-        `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-        `Hazır beton, hafriyat ve şantiye yatırımlarınız için sadece *T-Way (12 Teker Mikser: 5.750.000 TL Nakit / 6.075.000 TL Liste — 12 Teker Hafriyat: 5.850.000 TL Nakit / 6.175.000 TL Liste), S-Way Çekici ve Daily Şasi* modellerimizin açık olduğu firmanıza özel fiyat ve %20 KDV mahsup ekranımızı aşağıya bıraktım 👇\n\n` +
-        `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-        `${link}`
+        `${titlePrefix}Merhaba, hayırlı işler.\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+        `Beton, hafriyat ve şantiye işleriniz için T-Way, S-Way ve Daily fiyatlarını içeren bir sayfa hazırladım. Örnek olarak 12 teker T-Way mikser şasisi nakit 5.750.000 TL (liste 6.075.000 TL), 12 teker hafriyat şasisi nakit 5.850.000 TL (liste 6.175.000 TL). %20 KDV mahsubu tablosu da sayfada var.\n\n` +
+        `${link}\n\n` +
+        sig
       );
     }
 
     if (target.category === 'karoser_servis') {
       return (
-        `${titlePrefix}Ustam selamlar, hayırlı işler, kolay gelsin. 🙏\n\n` +
-        `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-        `Sanayide yanına kasa/üstyapı yaptırmaya gelen veya elindeki eski aracına ağır masraf çıkıp takasla sıfıra geçmek isteyen müşterilerin olduğunda beraber paslaşalım. Güncel 2026 şasi ölçüleri, net peşin/kredili fiyatlarımız ve takas ekranımız aşağıda elinin altında bulunsun 👇\n\n` +
-        `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-        `${link}`
+        `${titlePrefix}Ustam selamlar, kolay gelsin.\n\n` +
+        `IVECO ERC Samsun'dan Can Murat. Kasa yaptırmaya gelen ya da eski aracına masraf çıkıp sıfıra geçmek isteyen müşterin olursa beraber çalışalım. 2026 şasi ölçüleri, peşin ve kredili fiyatlar ile takas hesabı aşağıdaki sayfada, elinin altında dursun.\n\n` +
+        `${link}\n\n` +
+        sig
       );
     }
 
     if (taxRadarTemplate === 'kurumsal_vergi') {
       return (
-        `Sayın ${hasRealName ? `*${target.name}* Yönetimi` : 'Değerli İş Ortağımız'},\n\n` +
-        `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-        `Yıl sonu vergi planlaması döneminde yüksek KDV veya Kurumlar/Gelir Vergisi ödemek yerine filonuzu yenileyebilmeniz için firmanıza özel *2026 KDV, Tam Amortisman & Kampanya Tablomuzu* hazırladım:\n\n` +
-        `🧾 *%20 İndirilecek KDV:* Ticari şasi/çekici faturasındaki %20 KDV'nin tamamı tek seferde ödenecek KDV'den mahsup edilir.\n` +
-        `📉 *Kıst Amortisman Yok:* Binek araçların aksine ticari araçlarımızda kıst amortisman sınırı yoktur; *1. yıl %20 tam amortisman* doğrudan gider yazılır.\n` +
-        `⚡ *Üstyapıyı Beklemeden Hemen Şasi Faturası:* Kasa/frigo imalatının bitmesini beklemeden *ŞASİ faturanızı hemen kesiyoruz*; vergi avantajını bu yıl kullanıp üstyapıyı dilediğiniz zaman yaptırabilirsiniz.\n` +
-        `💳 *Finansman:* *1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay)* veya İhracatçı Euro (€) Kredisi\n\n` +
-        `👇 *Firmanıza özel canlı KDV & Kampanya Tablosunu incelemek ve mali müşavirinize iletmek için tıklayın:*\n\n` +
-        `${link}`
+        `Sayın ${hasRealName ? `${target.name} yönetimi` : 'yetkili'},\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+        `Yıl sonunda yüksek KDV veya kurumlar/gelir vergisi ödemek yerine filonuzu yenilemeyi düşünürseniz diye kısa bir bilgi paylaşmak istedim:\n\n` +
+        `- Ticari araç faturasındaki %20 KDV'nin tamamı ödenecek KDV'den tek seferde mahsup edilir.\n` +
+        `- Ticari araçta kıst amortisman sınırı yok; 1. yıl %20 amortisman gider yazılır.\n` +
+        `- Kasa veya frigo imalatını beklemeden şasi faturasını hemen kesiyoruz, vergi avantajını bu yıl kullanabilirsiniz.\n` +
+        `- Finansman: 1.000.000 TL 12 ay %0 faiz (aylık 83.333 TL) veya ihracatçılar için Euro kredisi.\n\n` +
+        `Firmanıza göre hazırlanmış KDV ve kampanya tablosunu aşağıdaki sayfadan inceleyip mali müşavirinize iletebilirsiniz:\n\n` +
+        `${link}\n\n` +
+        `Saygılarımla,\n` +
+        sig
       );
     }
 
     if (taxRadarTemplate === 'smmm_muhasebe' || target.category === 'smmm_odalar') {
       return (
-        `${titlePrefix}Merhaba, hayırlı işler dilerim. 🙏\n\n` +
-        `Mali müşavirinizle yıl sonu KDV ve vergi mahsubu hesabınızı kolayca yapabilmeniz için ${modelNote}2026 model IVECO ticari araçlarımızın *KDV Hariç Net Matrah, %20 İndirilecek KDV, 1. Yıl Tam Amortisman (Kıst Amortisman Yok) ve 1M TL %0 Faiz Kampanya Tablosunu* aşağıdaki bağlantıya yükledim.\n\n` +
-        `⚡ Üstyapının (kasa/frigo/tente) bitmesini beklemeden *ŞASİ faturanızı hemen kesip* 2026 vergisinden düşebiliyoruz.\n\n` +
-        `📞 *Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun*\n` +
-        `👇 *KDV & Kampanya Tablosunu açmak veya muhasebecinize iletmek için tıklayın:*\n\n` +
-        `${link}`
+        `${titlePrefix}Merhaba, hayırlı işler.\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Yıl sonu KDV ve vergi hesabını mali müşavirinizle kolayca yapabilmeniz için ${modelNote}2026 model ticari araçlarımızın KDV hariç tutarlarını, %20 indirilecek KDV'yi, 1. yıl amortismanı ve 1 milyon TL %0 faiz kampanyasını bir tabloda topladım.\n\n` +
+        `Kasa, frigo veya tente imalatını beklemeden şasi faturasını hemen kesip bu yılın vergisinden düşebiliyoruz.\n\n` +
+        `${link}\n\n` +
+        sig
       );
     }
 
-    // Default: 'esnaf_kdv' (Samimi Esnaf Yıl Sonu KDV & Şasi Faturası Uyarısı)
+    // Default: 'esnaf_kdv' (Samimi esnaf, yıl sonu KDV & şasi faturası)
     return (
-      `${titlePrefix}Abi selamlar, hayırlı işler, bol kazançlar dilerim. 🙏\n\n` +
-      `Sene sonu yaklaşırken yüksek KDV veya vergi ödemek yerine aracı yenilemek istersen diye önemli bir avantajı haber vermek istedim: Kasa/üstyapı sırasını hiç beklemeden *ŞASİ faturanı hemen kesebiliyoruz*; böylece aracın içindeki *%20 KDV'nin tamamını (~310.000 TL - 650.000 TL)* ve *1. yıl tam amortismanı* doğrudan verginden düşebiliyorsun.\n\n` +
-      `Üstelik elindeki aracın takasını düşüp *1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay)* ile kalan taksitini ve *KDV & Kampanya Tablosunu* 10 saniyede görebileceğin sana özel ekranı aşağıya bıraktım 👇\n\n` +
-      `*Satış Sorumlusu Can Murat — 0544 622 59 31*\n\n` +
-      `${link}`
+      `${titlePrefix}Abi selamlar, hayırlı işler.\n\n` +
+      `Sene sonu yaklaşıyor; vergi ödemek yerine aracı yenilemeyi düşünürsen diye haber vereyim dedim. Kasa sırasını beklemeden şasi faturanı hemen kesebiliyoruz. Böylece aracın %20 KDV'sinin tamamını ve 1. yıl amortismanını bu yılın vergisinden düşebiliyorsun.\n\n` +
+      `Elindeki aracı takasa düşüp 1 milyon TL 12 ay %0 faizle (aylık 83.333 TL) kalan taksiti ve KDV tablosunu aşağıdaki sayfada görebilirsin.\n\n` +
+      `${link}\n\n` +
+      sig
     );
   };
 

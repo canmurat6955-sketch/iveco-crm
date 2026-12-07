@@ -813,14 +813,11 @@ export default function OfficeQuickAssistantDrawer() {
                       link: `${origin}/fiyat-listesi?ref=wa_ozel`,
                       desc: 'Özelden gönderdiğin müşteriler tıkladığında "💬 WhatsApp Özel Davet Ziyaretçisi" olarak düşer. (CRM içinden gönderirsen müşterinin adı ve firmasıyla düşer!)',
                       text:
-                        `Abi merhaba, hayırlı işler, bol kazançlar dilerim. 🙏\n\n` +
-                        `IVECO ERC Samsun Otomotiv’de işini çok kolaylaştıracak yeni bir canlı ekran açtık. Artık 2026 model şasi fiyatlarına bakmak veya takas/kredi hesabı yapmak için beni aramana bile gerek yok:\n\n` +
-                        `🔄 Elindeki aracın takas değerini düşüp *1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay)* veya diğer banka oranlarıyla kalan taksitini 10 saniyede kendin hesaplayabilirsin,\n` +
-                        `📸 Mevcut aracının *4 resmini (1 dıştan, 1 içten, KM ve ruhsat)* yükleyip 15 dakikada takas ön fiyatı alabilirsin,\n` +
-                        `🔒 Beğendiğin şasiyi 24 saat ücretsiz adına opsiyonlayabilir veya çay/kahve randevusu seçebilirsin:\n\n` +
-                        `👉 ${origin}/fiyat-listesi?ref=wa_ozel\n\n` +
-                        `Kafana yatan bir model olursa ekrandaki tek tuşla doğrudan bana düşüyor. Selamlar!\n` +
-                        `*Satış Sorumlusu Can Murat | IVECO ERC Samsun Otomotiv*\n📞 *0544 622 59 31*`
+                        `Abi merhaba, hayırlı işler.\n\n` +
+                        `IVECO ERC Samsun'dan Can Murat. 2026 şasi fiyatlarını, takas hesabını ve 1 milyon TL 12 ay %0 faizli (aylık 83.333 TL) taksit tablosunu tek sayfada topladım. Aracının 4 fotoğrafını (dış, iç, KM, ruhsat) yüklersen 15 dakikada takas ön fiyatı da veriyoruz. Beğendiğin aracı 24 saat ücretsiz adına ayırabiliyorsun.\n\n` +
+                        `${origin}/fiyat-listesi?ref=wa_ozel\n\n` +
+                        `Kafana yatan bir model olursa sayfadan bana yazman yeterli.\n\n` +
+                        `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`
                     },
                     {
                       id: 'wa_grup',
@@ -829,15 +826,14 @@ export default function OfficeQuickAssistantDrawer() {
                       link: `${origin}/fiyat-listesi?ref=wa_grup`,
                       desc: 'Nakliyeci, kamyoncu ve lojistik WhatsApp gruplarından tıklayanlar "🚚 Nakliye WhatsApp Grubu Ziyaretçisi" olarak düşer.',
                       text:
-                        `🚛 *Gruptaki tüm nakliyeci, lojistikçi ve esnaf abilerime/kardeşlerime hayırlı işler, kazasız belasız seferler dilerim!*\n\n` +
-                        `IVECO ERC Samsun Otomotiv olarak kimseyi telefon trafiğiyle yormadan 10 saniyede kendi hesabınızı yapabileceğiniz *2026 Canlı Fiyat, Takas & Kredi Ekranımızı* açtık:\n\n` +
-                        `✅ *Ehliyet & Tonaja Göre Seçim:* Daily 3.5 Ton (B Ehliyet), Daily 7 Ton (C1/C Ehliyet), Eurocargo (C Ehliyet), S-Way Çekici (CE Ehliyet) ve T-Way Damper/Mikser,\n` +
-                        `🔄 *Canlı Takas + Kredi Hesabı:* Elinizdeki aracın takas değerini düşüp 1M TL %0 Faiz veya anlaşmalı banka oranlarıyla aylık taksitinizi anında görün,\n` +
-                        `📸 *4 Resimle 15 Dk'da Takas:* Aracınızın 1 dıştan, 1 içten, KM ve ruhsat resmini yükleyin, 15 dakikada takasla net fiyatınızı çıkaralım,\n` +
-                        `🔔 *Takastan Temiz 2. El Habercisi:* Sıfır bütçesini aşanlar kaydolsun, takasa temiz araç düştüğü an ilk size haber verelim!\n\n` +
-                        `👇 *Hemen incelemek ve hesap yapmak için tıklayın:*\n` +
-                        `👉 ${origin}/fiyat-listesi?ref=wa_grup\n\n` +
-                        `*Satış Sorumlusu Can Murat — IVECO ERC Samsun Otomotiv*\n📞 *0544 622 59 31*`
+                        `Gruptaki tüm nakliyeci ve esnaf arkadaşlara hayırlı işler, kazasız seferler.\n\n` +
+                        `IVECO ERC Samsun olarak 2026 fiyatlarını, takas ve kredi hesabını tek sayfada topladık. Kimseyi aramadan kendi hesabınızı yapabilirsiniz:\n\n` +
+                        `- Ehliyete göre seçim: Daily 3,5 ton (B), Daily 7 ton (C1/C), Eurocargo (C), S-Way çekici (CE), T-Way damper ve mikser\n` +
+                        `- Elinizdeki aracın takas değerini düşüp 1 milyon TL %0 faiz veya banka oranlarıyla aylık taksit\n` +
+                        `- 4 fotoğrafla (dış, iç, KM, ruhsat) 15 dakikada takas ön fiyatı\n` +
+                        `- Bütçesi sıfıra yetmeyenler için takastan gelen temiz 2. el araç bildirimi\n\n` +
+                        `${origin}/fiyat-listesi?ref=wa_grup\n\n` +
+                        `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`
                     },
                     {
                       id: 'fb_grup',
@@ -846,14 +842,13 @@ export default function OfficeQuickAssistantDrawer() {
                       link: `${origin}/fiyat-listesi?ref=fb_grup`,
                       desc: 'Facebook gruplarından tıklayanlar Niyet Radarına "Facebook Grubu Ziyaretçisi" olarak düşer.',
                       text:
-                        `🚛 Gruptaki tüm kamyoncu, nakliyeci, lojistikçi ve esnaf abilerime/kardeşlerime hayırlı işler, kazasız belasız seferler dilerim!\n\n` +
-                        `IVECO ERC Samsun Otomotiv olarak kimseyi telefon trafiğiyle yormadan 10 saniyede kendi hesabınızı yapabileceğiniz 2026 Canlı Şasi Fiyat, Takas & Kredi Ekranımızı açtık:\n\n` +
-                        `✅ Ehliyet & Tonaja Göre Şasi Seçimi: Daily 3.5 Ton (B Ehliyet), Daily 7 Ton (C1/C Ehliyet), Eurocargo (C Ehliyet), S-Way Çekici ve T-Way,\n` +
-                        `🏗️ 24 Gerçek Üstyapı Örneği Galerisi: Şasi üzerine tente, kapalı kasa, frigo, damper, vinç ve oto kurtarıcı uygulama örnekleri,\n` +
-                        `🔄 Canlı Takas + Kredi Hesabı: Elinizdeki aracın takas değerini düşüp 1.000.000 TL 12 Ay %0 Faiz ile aylık taksitinizi anında görün,\n` +
-                        `📸 4 Resimle 15 Dk'da Takas: Aracınızın 1 dıştan, 1 içten, KM ve ruhsat resmini yükleyin, 15 dakikada takasla net fiyatınızı çıkaralım!\n\n` +
-                        `📞 Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv\n` +
-                        `👇 Hemen incelemek ve kendi hesabınızı yapmak için tıklayın:\n\n` +
+                        `Gruptaki tüm kamyoncu, nakliyeci ve esnaf arkadaşlara hayırlı işler, kazasız seferler.\n\n` +
+                        `IVECO ERC Samsun olarak 2026 şasi fiyatlarını, takas ve kredi hesabını tek sayfada topladık:\n\n` +
+                        `- Ehliyete ve tonaja göre seçim: Daily 3,5 ton (B), Daily 7 ton (C1/C), Eurocargo (C), S-Way çekici ve T-Way\n` +
+                        `- Tente, kapalı kasa, frigo, damper, vinç ve kurtarıcı olarak 24 gerçek üstyapı örneği\n` +
+                        `- Takas değerini düşüp 1.000.000 TL 12 ay %0 faizle aylık taksit hesabı\n` +
+                        `- 4 fotoğrafla (dış, iç, KM, ruhsat) 15 dakikada takas ön fiyatı\n\n` +
+                        `Can Murat – IVECO ERC Samsun Satış Sorumlusu, 0544 622 59 31\n\n` +
                         `${origin}/fiyat-listesi?ref=fb_grup`
                     },
                     {
@@ -863,14 +858,10 @@ export default function OfficeQuickAssistantDrawer() {
                       link: `${origin}/fiyat-listesi?ref=wa_durum`,
                       desc: 'Durumdan tıklayanlar Dashboard’a "WhatsApp Durum Ziyaretçisi" olarak düşer.',
                       text:
-                        `🚛 2026 IVECO Canlı Fiyat, Takas & Kredi Hesaplama Ekranımız Açıldı!\n\n` +
-                        `Kimseyi aramanıza gerek kalmadan tek tıkla:\n` +
-                        `🔄 Elinizdeki aracın takas değerini düşüp 1M TL %0 Faiz (83.333 TL/Ay) ile kalan taksitinizi hesaplayın,\n` +
-                        `📸 Mevcut aracınızın 4 resmini (1 dıştan, 1 içten, KM ve ruhsat) gönderip 15 dk'da takas ön fiyatı alın,\n` +
-                        `🔒 Beğendiğiniz şasiyi 24 saat ücretsiz adınıza opsiyonlayın veya\n` +
-                        `☕ Showroom kahve / görüntülü araç turu randevunuzu seçin:\n\n` +
-                        `👉 ${origin}/fiyat-listesi?ref=wa_durum\n\n` +
-                        `Satış Sorumlusu Can Murat | IVECO ERC Samsun Otomotiv\n📞 0544 622 59 31`
+                        `2026 IVECO fiyatları, takas ve kredi hesabı tek sayfada.\n\n` +
+                        `Aracınızın takas değerini düşüp 1 milyon TL %0 faizle (aylık 83.333 TL) kalan taksiti görebilir, 4 fotoğraf göndererek 15 dakikada takas ön fiyatı alabilirsiniz. Beğendiğiniz aracı 24 saat ücretsiz ayırabilir ya da showroom veya görüntülü görüşme randevusu seçebilirsiniz.\n\n` +
+                        `${origin}/fiyat-listesi?ref=wa_durum\n\n` +
+                        `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`
                     },
                     {
                       id: 'linkedin',
@@ -879,14 +870,13 @@ export default function OfficeQuickAssistantDrawer() {
                       link: `${origin}/fiyat-listesi?ref=linkedin`,
                       desc: 'LinkedIn’den tıklayan filo yöneticileri "LinkedIn Ziyaretçisi" olarak düşer.',
                       text:
-                        `Ticari araç ve filo yatırımlarında telefon trafiğine girmeden, 30 saniyede şeffaf fizibilite çıkarabileceğiniz "IVECO ERC Dijital Showroom & Finansman Merkezi" yayında. 🚛📈\n\n` +
-                        `Platform üzerinden doğrudan:\n` +
-                        `1️⃣ Tonaj, üstyapı ve ehliyet sınıfına göre 2026 Daily (3.5T - 7T), Eurocargo, S-Way Çekici ve T-Way şasi eşleştirmesi,\n` +
-                        `2️⃣ Takas peşinatı + %0 faizli TL ve EUR ticari kredi nakit akış simülasyonu,\n` +
-                        `3️⃣ Mali müşavirinize tek tıkla iletebileceğiniz %20 KDV Vergi Kalkanı, 5 Yıllık TCO Yakıt Avantajı & Amortisman özeti,\n` +
-                        `4️⃣ 4 fotoğrafla (dıştan, içten, KM, ruhsat) 15 dakikada takas değerleme ve 24 saatlik ücretsiz şasi/fiyat blokajı oluşturabilirsiniz:\n\n` +
-                        `🔗 ${origin}/fiyat-listesi?ref=linkedin\n\n` +
-                        `Satış Sorumlusu Can Murat | IVECO ERC Samsun Otomotiv | 📞 0544 622 59 31\n\n` +
+                        `Ticari araç ve filo yatırımı planlayanlar için IVECO ERC Samsun'un fiyat ve finansman sayfasını paylaşıyorum. Sayfada:\n\n` +
+                        `- Tonaj, üstyapı ve ehliyet sınıfına göre 2026 Daily (3,5–7 ton), Eurocargo, S-Way ve T-Way seçimi\n` +
+                        `- Takas peşinatı ile %0 faizli TL ve Euro ticari kredi hesabı\n` +
+                        `- Mali müşavirle paylaşılabilecek %20 KDV, amortisman ve 5 yıllık işletme maliyeti özeti\n` +
+                        `- 4 fotoğrafla 15 dakikada takas değerlemesi ve 24 saatlik ücretsiz fiyat ayırma\n\n` +
+                        `${origin}/fiyat-listesi?ref=linkedin\n\n` +
+                        `Can Murat – IVECO ERC Samsun Satış Sorumlusu, 0544 622 59 31\n\n` +
                         `#IVECO #Lojistik #FiloYönetimi #TicariAraç #Nakliye #SWay #Daily #Samsun`
                     },
                     {
@@ -896,15 +886,10 @@ export default function OfficeQuickAssistantDrawer() {
                       link: `${origin}/fiyat-listesi?ref=instagram`,
                       desc: 'Profilinden, Hikaye (Link Sticker) veya Reels’ten tıklayanlar "Instagram Ziyaretçisi" olarak düşer.',
                       text:
-                        `"Elimdeki aracı takasa versem 2026 sıfır IVECO bana ayda kaç TL'ye gelir?" diye düşünmeyin, 10 saniyede kendiniz hesaplayın! 🚛📊\n\n` +
-                        `Yeni Dijital Showroom ekranımızda neler var?\n` +
-                        `✅ Canlı Takas + Kredi Hesaplayıcı (1.000.000 TL 12 Ay %0 Faiz),\n` +
-                        `📸 4 Resimle (1 Dıştan, 1 İçten, KM, Ruhsat) 15 Dakikada Takas Ekspertizi,\n` +
-                        `🔒 Muhasebecinizle görüşene kadar Fiyatı 24 Saat Ücretsiz Opsiyonlama,\n` +
-                        `☕ Showroom Kahve, İş Yeri Ziyareti veya Canlı Görüntülü Araç Turu Randevusu,\n` +
-                        `🔔 Sıfır bütçesini aşanlar için: Takastan Temiz 2. El IVECO Habercisi!\n\n` +
-                        `👉 Hemen denemek için profilimdeki / hikayemdeki linke tıklayın:\n${origin}/fiyat-listesi?ref=instagram\n\n` +
-                        `📞 Satış Sorumlusu Can Murat — 0544 622 59 31 | IVECO ERC Samsun Otomotiv`
+                        `"Elimdeki aracı takasa versem 2026 sıfır IVECO ayda kaça gelir?" sorusunun cevabını artık kendiniz hesaplayabilirsiniz.\n\n` +
+                        `Sayfada takas ve kredi hesabı (1.000.000 TL 12 ay %0 faiz), 4 fotoğrafla 15 dakikada takas ön fiyatı, fiyatı 24 saat ücretsiz ayırma ve showroom, iş yeri ya da görüntülü görüşme randevusu var. Bütçesi sıfıra yetmeyenler takastan gelen temiz 2. el araçlar için kayıt bırakabilir.\n\n` +
+                        `Link profilde ve hikayede:\n${origin}/fiyat-listesi?ref=instagram\n\n` +
+                        `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`
                     }
                   ];
 

@@ -69,91 +69,89 @@ const OPEN_TAB_OPTIONS = [
 ];
 
 function buildConfiguredMessage(cust, cfg, link) {
-  const companyName = (cfg.companyName || cust?.company_name || 'Değerli İş Ortağımız').trim();
+  const companyName = (cfg.companyName || cust?.company_name || '').trim();
   const contactName = (cfg.contactName || '').trim();
   const greeting = contactName
-    ? `Sayın *${contactName}* (${companyName})`
-    : `Sayın *${companyName}* Yetkilisi`;
+    ? `Merhaba ${contactName}`
+    : (companyName ? `Sayın ${companyName} yetkilisi, merhaba` : 'Merhaba');
 
   const resolvedSector = cfg.sector === 'auto' ? detectCustomerSectorKey(cust) : cfg.sector;
   const sectorObj = SECTOR_PROFILES.find((s) => s.id === resolvedSector);
   const customJob = (cfg.customJobDesc || '').trim();
-  const jobDesc = customJob
-    ? `*${customJob}*`
-    : (sectorObj?.desc ? `*${sectorObj.desc}*` : 'ticari araç ve filo');
+  const jobDesc = customJob || (resolvedSector !== 'all' ? sectorObj?.desc : '') || '';
 
   const selectedGroupLabels = (cfg.groups || [])
     .map((gid) => VEHICLE_GROUPS.find((g) => g.id === gid)?.short)
     .filter(Boolean);
   const vehicleFocusText = selectedGroupLabels.length > 0
-    ? `*${selectedGroupLabels.join(', ')}*`
-    : '2026 model IVECO ticari araç';
+    ? selectedGroupLabels.join(', ')
+    : 'IVECO ticari araç';
 
   const discountLine = cfg.enableDiscount && Number(cfg.discountValue) > 0
-    ? `\n🎁 *Size Özel VIP İndirim:* ${cfg.discountType === 'percent' ? `%${cfg.discountValue}` : `${Number(cfg.discountValue).toLocaleString('tr-TR')} TL`} (${cfg.discountTitle || 'Özel Müşteri İskontosu'}) linkinizde otomatik tanımlıdır.`
+    ? `\nSize özel ${cfg.discountType === 'percent' ? `%${cfg.discountValue} iskonto` : `${Number(cfg.discountValue).toLocaleString('tr-TR')} TL indirim`} linkteki fiyatlara yansıtıldı.`
     : '';
-
   const eurLine = cfg.eurLoan
-    ? `\n🇪🇺 *İhracatçıya Özel Euro (€) Kredisi* seçenekleri de ekranınızda aktif edilmiştir.`
+    ? `\nİhracatçı firmalar için Euro kredisi seçenekleri de sayfada açık.`
     : '';
+  const extra = discountLine || eurLine ? `${discountLine}${eurLine}\n` : '';
+  const sig = `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
+  const forJob = jobDesc ? `${jobDesc} işiniz için ` : '';
 
   if (cfg.scenario === 'tax_kdv') {
     return (
       `${greeting},\n\n` +
-      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-      `${jobDesc} operasyonunuzda yıl sonu yüksek KDV ve vergi ödemek yerine ${vehicleFocusText} ile filonuzu yenileyebilmeniz için firmanıza özel canlı ekranı hazırladım:\n\n` +
-      `🧾 *%20 İndirilecek KDV:* Ticari araç faturasındaki KDV'nin tamamı tek seferde mahsup edilir.\n` +
-      `⚡ *Üstyapıyı Beklemeden Hemen Şasi Faturası:* Kasa/frigo imalatını beklemeden şasi faturanızı hemen kesip vergi avantajını bu dönem kullanabilirsiniz.\n` +
-      `💳 *Finansman:* 1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay) + takas imkanı.${discountLine}${eurLine}\n\n` +
-      `👇 *Firmanıza özel fiyat, KDV ve taksit tablosunu incelemek (isterseniz tek tuşla muhasebecinize iletmek) için tıklayın:*\n` +
+      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+      `Yıl sonunda yüksek KDV ödemek yerine filonuzu yenilemeyi düşünürseniz diye yazıyorum. Ticari araç faturasındaki %20 KDV'nin tamamı tek seferde mahsup ediliyor ve kasa/frigo imalatını beklemeden şasi faturasını hemen kesebiliyoruz. 1.000.000 TL 12 ay %0 faiz (aylık 83.333 TL) ve takas imkanı da var.\n` +
+      `${extra}\n` +
+      `${forJob}${vehicleFocusText} fiyatlarını ve KDV tablosunu içeren sayfa (isterseniz mali müşavirinize de iletebilirsiniz):\n` +
       `${link}\n\n` +
-      `İyi çalışmalar dilerim.\n*Can Murat — 0544 622 59 31 | IVECO ERC Samsun*`
+      sig
     );
   }
 
   if (cfg.scenario === 'tradein') {
     return (
       `${greeting},\n\n` +
-      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-      `Mevcut aracınızı takasa verip ${vehicleFocusText} grubundan sıfır 2026 modele geçmek isterseniz, telefon trafiğine girmeden 10 saniyede hesap yapabileceğiniz size özel ekranı hazırladım:\n\n` +
-      `🔄 Elinizdeki aracın takas değerini düşüp *1.000.000 TL %0 Faizle* kalan taksitinizi anında görün.\n` +
-      `📸 Dilerseniz aracınızın 4 resmini (dıştan, içten, KM, ruhsat) ekrandan yükleyin, 15 dakikada net takas ön fiyatınızı iletelim.${discountLine}${eurLine}\n\n` +
-      `👇 *Size özel canlı fiyat ve takas ekranınız:*\n` +
+      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+      `Mevcut aracınızı takasa verip ${vehicleFocusText} grubundan 2026 modele geçmeyi düşünürseniz, takas değerini düşüp 1 milyon TL 12 ay %0 faizle kalan taksiti görebileceğiniz bir sayfa hazırladım. Aracınızın 4 fotoğrafını (dış, iç, KM, ruhsat) gönderirseniz 15 dakika içinde takas ön fiyatı iletiriz.\n` +
+      `${extra}\n` +
       `${link}\n\n` +
-      `*Satış Sorumlusu Can Murat — 0544 622 59 31*`
+      sig
     );
   }
 
   if (cfg.scenario === 'friendly') {
-    const friendlyGreet = contactName ? `${contactName} abi selamlar` : `Merhaba, hayırlı işler`;
+    const friendlyGreet = contactName ? `${contactName} abi selamlar` : `Selamlar abi`;
     return (
-      `${friendlyGreet}, bol kazançlar dilerim. 🙏\n\n` +
-      `Ben IVECO ERC Samsun'dan *Can Murat* (0544 622 59 31). ${jobDesc} işinize uygun ${vehicleFocusText} 2026 güncel fiyatları, takas düşümü ve 1M TL %0 faiz taksit tablosunu tek ekranda topladım.${discountLine}${eurLine}\n\n` +
-      `Kimseyi aramadan 10 saniyede kendiniz bakabilir, kafanıza yatan model olursa tek tuşla bana düşürebilirsiniz:\n` +
-      `👉 ${link}\n\n` +
-      `Hayırlı işler, selamlar!\n*Can Murat — 0544 622 59 31*`
+      `${friendlyGreet}, hayırlı işler.\n\n` +
+      `IVECO ERC Samsun'dan Can Murat. ${forJob}uygun ${vehicleFocusText} 2026 fiyatlarını, takas hesabını ve 1 milyon TL %0 faizli taksit tablosunu bir sayfada topladım. Kafana yatan bir model olursa sayfadan bana yazman yeterli.\n` +
+      `${extra}\n` +
+      `${link}\n\n` +
+      sig
     );
   }
 
   if (cfg.scenario === 'exporter_eur') {
     return (
       `${greeting},\n\n` +
-      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-      `İhracatçı ve döviz geliri olan firmalarımıza özel *Euro (€) bazlı ticari araç finansmanı* ve ${vehicleFocusText} grubundaki 2026 model güncel fiyat / %20 KDV avantaj tablomuzu firmanız adına hazırladım.${discountLine}\n\n` +
-      `👇 *Euro (€) kredi simülasyonu ve firmanıza özel teklif ekranını açmak için tıklayın:*\n` +
+      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+      `Döviz geliri olan firmalar için Euro bazlı ticari araç finansmanı ve ${vehicleFocusText} grubundaki 2026 fiyatlarla %20 KDV tablosunu firmanız için hazırladım. Kuveyt Türk'te %0 kâr payı veya 6 ay ödemesiz seçenek de mevcut.\n` +
+      `${discountLine ? `${discountLine}\n` : ''}\n` +
       `${link}\n\n` +
-      `Saygılarımla,\n*Satış Sorumlusu Can Murat — 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`
+      `Saygılarımla,\n` +
+      sig
     );
   }
 
   // Default: 'job_specific' (İş Özelinde Kurumsal)
   return (
     `${greeting},\n\n` +
-    `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-    `Firmanızın ${jobDesc} operasyonuna uygun olarak süzdüğüm ${vehicleFocusText} 2026 güncel fiyat listesi, takas + %0 faizli kredi hesaplayıcısı ve tek tuşla mali müşavirinize iletebileceğiniz %20 KDV / amortisman özetini içeren size özel bağlantıyı paylaşıyorum:${discountLine}${eurLine}\n\n` +
-    `👉 ${link}\n\n` +
-    `İhtiyacınıza özel proforma çalışması veya yerinizde görüşme için bu mesajdan ya da bağlantı üzerinden doğrudan dönüş yapabilirsiniz.\n\n` +
-    `İyi çalışmalar dilerim.\n*Satış Sorumlusu Can Murat — 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`
+    `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+    `${forJob ? forJob.charAt(0).toUpperCase() + forJob.slice(1) : ''}${vehicleFocusText} 2026 fiyat listesini, takas ve %0 faizli kredi hesabını ve mali müşavirinize iletebileceğiniz %20 KDV özetini içeren bir sayfa hazırladım.\n` +
+    `${extra}\n` +
+    `${link}\n\n` +
+    `Proforma veya yüz yüze görüşme isterseniz bu mesaja yazmanız yeterli.\n\n` +
+    sig
   );
 }
 

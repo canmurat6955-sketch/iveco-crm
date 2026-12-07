@@ -1153,7 +1153,7 @@ export default function IntentRadar() {
     }
     const cleanPhone = signal.phone.replace(/\D/g, '');
     const model = (signal.realModelsList && signal.realModelsList[0]) || 'IVECO 2026 Ticari Araç';
-    const message = `Merhaba, IVECO ERC Samsun Otomotiv Satış Sorumlusu Can Murat olarak ulaşıyorum (0544 622 59 31). Dijital kataloğumuzda incelediğiniz ${model} ve 2026 dönemine özel %0 faizli / ödemesiz ticari finansman seçeneklerimiz hakkında firmanıza özel ödeme tablosunu paylaşmak isterim.`;
+    const message = `Merhaba,\n\nIVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Sayfamızda ${model} modeline baktığınızı gördüm. 2026 için %0 faizli ve ödemesiz finansman seçeneklerimiz var; isterseniz firmanıza özel ödeme tablosunu hazırlayıp göndereyim.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
     const url = `https://wa.me/90${cleanPhone.startsWith('0') ? cleanPhone.slice(1) : cleanPhone}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   };
@@ -1175,13 +1175,14 @@ export default function IntentRadar() {
     params.set('ref', 'yilsonu_kdv_tarama');
     const trackLink = `${baseOrigin}/fiyat-listesi?${params.toString()}`;
     const hasName = signal.company_name && !isGenericVisitorName(signal.company_name);
-    const prefix = hasName ? `*${signal.company_name}* — ` : '';
+    const prefix = hasName ? `${signal.company_name} — ` : '';
     const message =
-      `${prefix}Merhaba, hayırlı işler dilerim. 🙏\n\n` +
-      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-      `Dijital ekranımızda incelediğiniz *${model}* için yıl sonu vergi/KDV kapanışı öncesi önemli bir avantajı paylaşmak istedim: Üstyapının (kasa/frigo/tente) tamamlanmasını beklemeden *ŞASİ faturanızı hemen kesebiliyoruz*; böylece fatura içindeki *%20 KDV'nin tamamını* ve *1. yıl %20 tam amortismanı (kıst amortisman olmadan)* doğrudan 2026 verginizden düşebiliyorsunuz.\n\n` +
-      `📊 Size özel hazırladığım *KDV, Amortisman & 1.000.000 TL %0 Faiz Kampanya Tablosunu* aşağıdan inceleyip tek tuşla mali müşavirinize iletebilirsiniz 👇\n\n` +
-      `${trackLink}`;
+      `${prefix}Merhaba, hayırlı işler.\n\n` +
+      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+      `Sayfamızda baktığınız ${model} için yıl sonu öncesi bir bilgi paylaşmak istedim: Kasa, frigo veya tente imalatını beklemeden şasi faturasını hemen kesebiliyoruz. Böylece faturadaki %20 KDV'nin tamamını ve 1. yıl %20 amortismanı bu yılın vergisinden düşebiliyorsunuz.\n\n` +
+      `KDV, amortisman ve 1.000.000 TL %0 faiz kampanyasını içeren tabloyu aşağıdaki sayfada inceleyip mali müşavirinize iletebilirsiniz:\n\n` +
+      `${trackLink}\n\n` +
+      `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
     const url = `https://wa.me/90${last10}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank');
   };
@@ -2350,7 +2351,7 @@ export default function IntentRadar() {
                                   const cleanPh = signal.phone.replace(/\D/g, '');
                                   const waPh = cleanPh.startsWith('0') ? `9${cleanPh}` : (cleanPh.startsWith('90') ? cleanPh : `90${cleanPh}`);
                                   const text = encodeURIComponent(
-                                    `Merhaba ${signal.company_name || ''} 👋\n\n` +
+                                    `Merhaba ${signal.company_name || ''},\n\n` +
                                     `2026 IVECO *${signal.displayModel || 'Ticari Araç'}* için yaptığınız *${signal.displayBudget || 'Takas + Kredi'}* hesabınızı ve 4 resimlik takas talebinizi sistemimizde gördüm.\n\n` +
                                     `Ekspertiz için seçtiğiniz 4 fotoğrafı (Dış, İç, KM, Ruhsat) bu sohbetten doğrudan gönderebilirsiniz, hemen net takas fiyatınızı çıkaralım.`
                                   );

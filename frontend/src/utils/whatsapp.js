@@ -170,39 +170,40 @@ const SECTOR_TITLES = {
 export function buildVipPortalMessageByTone(cust, tone = 'new_lead', sectorOverride) {
   const companyName = cust?.company_name || cust?.customer_name || 'Yetkili';
   const secKey = sectorOverride || detectCustomerSectorKey(cust);
-  const secLabel = SECTOR_TITLES[secKey] ? `*${SECTOR_TITLES[secKey]}* operasyonunuza özel süzülmüş ` : 'işletmenize özel ';
+  const secLabel = SECTOR_TITLES[secKey] ? `${SECTOR_TITLES[secKey].toLocaleLowerCase('tr-TR')} işinize uygun ` : '';
+  const sig = `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
   const vipLink = buildCustomerVipPortalLink(cust, secKey);
 
   if (tone === 'friendly') {
     return (
-      `Abi merhaba, hayırlı işler dilerim.\n\n` +
-      `IVECO ERC Samsun'da işini çok kolaylaştıracak yeni bir canlı ekran açtık. Artık 2026 model şasi fiyatlarına bakmak veya elindeki aracın takas değerini düşüp kalan kredi taksitini görmek için beni aramana bile gerek yok :)\n\n` +
-      `Aşağıdaki sana özel linkten elindeki aracın takasını seçip 1M TL %0 faizle kalan ödemeyi 10 saniyede kendin hesaplayabilir, istersen 4 resim (dıştan, içten, KM ve ruhsat) yükleyip 15 dk'da takasla fiyat alabilirsin:\n\n` +
-      `👉 ${vipLink}\n\n` +
-      `Kafana yatan bir model olursa ekrandaki tek tuşla bana düşüyor zaten. Bol kazançlar!\n` +
-      `*Satış Sorumlusu Can Murat - 0544 622 59 31*`
+      `Abi merhaba, hayırlı işler.\n\n` +
+      `IVECO ERC Samsun'dan Can Murat. 2026 şasi fiyatlarını ve takas hesabını senin için bir sayfada topladım. Elindeki aracın takasını seçip 1 milyon TL %0 faizle kalan ödemeyi kendin görebilirsin; 4 fotoğraf (dış, iç, KM, ruhsat) yüklersen 15 dakikada takas ön fiyatı da veriyoruz.\n\n` +
+      `${vipLink}\n\n` +
+      `Kafana yatan bir model olursa sayfadan bana yazman yeterli.\n\n` +
+      sig
     );
   }
 
   if (tone === 'corporate_fleet') {
     return (
-      `Sayın *${companyName}* Yönetimi,\n\n` +
-      `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-      `Çoklu araç yatırımlarınız ve 2026 filo yenileme planlarınız kapsamında; ${secLabel}filo iskontosu, mali müşavirinize tek tıkla iletebileceğiniz %20 KDV vergi kalkanı & amortisman özeti, 5 yıllık yakıt (TCO) analizi ve takas + ticari kredi simülasyonunu içeren kurumsal bağlantınızı bilgilerinize sunarım:\n\n` +
-      `👉 ${vipLink}\n\n` +
-      `İhtiyacınıza özel proforma çalışması veya iş yerinizde/online görüşme randevusu için bağlantı üzerinden doğrudan talep oluşturabilirsiniz.\n\n` +
-      `Saygılarımla,\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`
+      `Sayın ${companyName} yönetimi, merhaba.\n\n` +
+      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+      `2026 filo yenileme planınız için ${secLabel}araçların filo fiyatlarını, mali müşavirinize iletebileceğiniz %20 KDV ve amortisman özetini, 5 yıllık yakıt ve işletme maliyeti karşılaştırmasını ve takas ile ticari kredi hesabını içeren bir sayfa hazırladım:\n\n` +
+      `${vipLink}\n\n` +
+      `Proforma ya da iş yerinizde veya online bir görüşme isterseniz sayfadan ya da bu mesajdan iletebilirsiniz.\n\n` +
+      `Saygılarımla,\n` +
+      sig
     );
   }
 
   // Varsayılan: 'new_lead' (Yeni Müşteri / İlk Temas)
   return (
-    `Sayın *${companyName}*,\n\n` +
-    `Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n` +
-    `Firmanız için hazırladığım ${secLabel}2026 model IVECO şasi fiyat listesini, takas + %0 faizli kredi hesaplayıcısını ve 4 resimle (dıştan, içten, KM ve ruhsat) 15 dakikada takas ön değerleme ekranımızı aşağıdaki size özel bağlantıdan inceleyebilirsiniz:\n\n` +
-    `👉 ${vipLink}\n\n` +
-    `Beğendiğiniz modeli 24 saat ücretsiz adınıza opsiyonlayabilir veya bu mesaj üzerinden bana doğrudan ulaşabilirsiniz.\n\n` +
-    `İyi çalışmalar dilerim.\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`
+    `Sayın ${companyName}, merhaba.\n\n` +
+    `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+    `Firmanız için ${secLabel}2026 model IVECO fiyatlarını, takas ve %0 faizli kredi hesabını içeren bir sayfa hazırladım. Aracınızın 4 fotoğrafını (dış, iç, KM, ruhsat) yüklerseniz 15 dakikada takas ön fiyatı da veriyoruz.\n\n` +
+    `${vipLink}\n\n` +
+    `Beğendiğiniz modeli 24 saat ücretsiz ayırabilir ya da bu mesajdan bana yazabilirsiniz.\n\n` +
+    sig
   );
 }
 

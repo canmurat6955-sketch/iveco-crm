@@ -120,23 +120,25 @@ export default function BodybuilderMatcherModal({ isOpen, onClose, customerName 
 
   // Formatted WhatsApp consultation text
   const whatsappConsultation = useMemo(() => {
-    const greeting = customerName ? `Sayın ${customerName} Yetkilisi,` : 'Sayın Yetkili,';
+    const greeting = customerName ? `Sayın ${customerName} yetkilisi, merhaba.` : 'Merhaba,';
     return `${greeting}
 
-Taşıma ihtiyacınız (${palletCount} Palet / ${recommendation.maxPayload}) doğrultusunda en ideal şasi ve üst yapı konfigürasyonumuz:
+${palletCount} palet / ${recommendation.maxPayload} taşıma ihtiyacınız için önerdiğim şasi ve kasa:
 
-🚛 Önerilen Şasi: ${recommendation.model}
+Önerilen şasi: ${recommendation.model}
 • Dingil Mesafesi: ${recommendation.wheelbase}
 • Kasa Tipi: ${recommendation.bodyLabel}
 • İç Kasa Ölçüleri: ${recommendation.innerDimensions}
 • Azami Yüklü / Ehliyet: ${recommendation.gvw}
 • Neden Bu Model? ${recommendation.highlight}
 
-🛠️ Bölgesel Anlaşmalı Üst Yapı Çözüm Ortaklarımız:
-Samsun, Trabzon ve Çorum'daki anlaşmalı yetkili karoser imalatçılarımız ile anahtar teslim kasa montajı ve garanti koordinasyonunu ERC Otomotiv olarak sağlıyoruz.
+Üstyapı: Samsun, Trabzon ve Çorum'daki anlaşmalı karoser firmalarımızla anahtar teslim kasa montajını ve garanti takibini biz yapıyoruz.
 
-Aracın şasi ve hazır üst yapılı teslimat sürelerini görüşmek üzere memnuniyetle yardımcı olmak isterim.
-IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
+Şasi ve kasalı teslim sürelerini konuşmak isterseniz yazmanız yeterli.
+
+Can Murat
+IVECO ERC Samsun – Satış Sorumlusu
+0544 622 59 31`;
   }, [customerName, palletCount, recommendation]);
 
   const handleCopy = () => {

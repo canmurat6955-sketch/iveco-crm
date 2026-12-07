@@ -208,7 +208,7 @@ export default function ProformaDetail() {
       const recipientPhone = cleanPhone ? (cleanPhone.startsWith('90') ? cleanPhone : `90${cleanPhone.replace(/^0/, '')}`) : '';
 
       // KESİNLİKLE SIFIR LİNK: Sadece saygın, kurumsal bir mesaj
-      const shareText = `Sayın Yetkili,\n\nIVECO ERC Samsun Otomotiv olarak firmanız (${customer?.company_name || 'Değerli Müşterimiz'}) için hazırladığımız ${proforma.vehicle_model} resmi bayi proforma faturamız ekte bilgilerinize sunulmuştur.\n\nİyi çalışmalar dileriz.\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv A.Ş.*`;
+      const shareText = `${customer?.company_name ? `Sayın ${customer.company_name} yetkilisi, merhaba.` : 'Merhaba,'}\n\n${proforma.vehicle_model} için hazırladığımız proforma faturayı ekte gönderiyorum.\n\nİyi çalışmalar,\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
 
       // 1. Telefonda: PDF dosyasını doğrudan paylaş menüsüyle gönder (link YOK, sadece dosya + mesaj)
       const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
@@ -272,7 +272,7 @@ export default function ProformaDetail() {
     const cleanPhone = customer?.phone ? customer.phone.replace(/\D/g, '') : '';
     const recipientPhone = cleanPhone ? (cleanPhone.startsWith('90') ? cleanPhone : `90${cleanPhone.replace(/^0/, '')}`) : '';
 
-    const shareText = `Sayın Yetkili (${customer?.company_name || 'Değerli Müşterimiz'}),\n\nIVECO ERC Samsun Otomotiv adına firmanız için hazırlanan ${proforma.invoice_number} referans numaralı ${proforma.vehicle_model} resmi teklifinizi aşağıdaki güvenli bağlantı üzerinden inceleyebilirsiniz:\n\n${trackingUrl}\n\nTeklif içeriğinde anahtar teslim bedel, net peşin alım indirimi, teknik şasi verileri ve resmi banka kredi ödeme planı yer almaktadır.\n\nBilgilerinize sunar, iyi çalışmalar dileriz.\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş.*`;
+    const shareText = `${customer?.company_name ? `Sayın ${customer.company_name} yetkilisi, merhaba.` : 'Merhaba,'}\n\n${proforma.vehicle_model} için hazırladığım ${proforma.invoice_number} numaralı teklifi aşağıdaki bağlantıdan inceleyebilirsiniz:\n\n${trackingUrl}\n\nTeklifte anahtar teslim fiyat, peşin indirim, teknik bilgiler ve banka kredi ödeme planı yer alıyor. Sorunuz olursa yazabilirsiniz.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
 
     const wpUrl = recipientPhone
       ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(shareText)}`
