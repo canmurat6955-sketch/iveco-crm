@@ -219,15 +219,18 @@ def _run_deterministic_tool_plan(
         r = _call("deduplicate_and_standardize_records", args)
         if r.get("ok"):
             data = r["result"]
-            records_found = int(data.get("records_found") or 0)
-            dup_count = len(data.get("duplicate_merge_proposals") or data.get("merge_proposals") or [])
-            clean_count = len(data.get("clean_records") or data.get("clean_ready_records") or [])
+            # Tool çıktısı: scanned_count, duplicate_proposals, clean_verified_records
+            scanned = int(data.get("scanned_count") or 0)
+            dup_count = len(data.get("duplicate_proposals") or [])
+            clean_count = len(data.get("clean_verified_records") or [])
+            records_found = scanned
             extra_payload = data
             next_agent = "emre"
-            approval_required = dup_count > 0
+            # Onaylamak birleştirme yapmadığı için onay kutusuna düşürülmez; rapor olarak kalır.
+            approval_required = False
             summary = (
-                f"Veri kalite & duplicate analizi tamamlandı: {records_found} kayıt tarandı, "
-                f"{clean_count} temiz kayıt ayrıldı, {dup_count} birleştirme önerisi onaya hazırlandı (otomatik silme yapılmadı)."
+                f"Veri kalite & mükerrer analizi tamamlandı: {scanned} kayıt tarandı, "
+                f"{clean_count} temiz GSM'li kayıt, {dup_count} olası mükerrer çift bulundu (otomatik birleştirme yapılmadı)."
             )
     elif agent_key == "emre":
         args = {
@@ -392,6 +395,54 @@ def _run_deterministic_tool_plan(
     }
 
 
+# Ajanın "ana" tool'u: deterministik modla aynı payload şeklini üretmek için kullanılır
+AGENT_PRIMARY_TOOL = {
+    "kaan": "search_discovery_sources",
+    "selin": "deduplicate_and_standardize_records",
+    "emre": "score_sales_opportunities",
+    "kerem": "calculate_financing_deterministic",
+    "buse": "build_proforma_and_bodywork_draft",
+    "merve": "scan_fleet_renewal_candidates",
+    "hakan": "audit_task_chain_db",
+}
+
+
+def _build_gemini_payload(agent_key: str, tool_results: Dict[str, List[Dict[str, Any]]]) -> Dict[str, Any]:
+    """Gemini modunda tool sonuçlarını deterministik modun payload biçimine çevirir
+    (orkestratör zinciri ve onay ekranı aynı alanları okur: candidates, vip_drafts, ...)."""
+    if agent_key == "deniz":
+        return {"vip_drafts": list(tool_results.get("prepare_vip_link_draft") or [])}
+    primary = AGENT_PRIMARY_TOOL.get(agent_key)
+    if primary and tool_results.get(primary):
+        return dict(tool_results[primary][-1])
+    return {}
+
+
+def _fail_without_rerun(agent_key: str, task_id: str, model_id: str, code: str, msg: str,
+                        tool_calls_log: List[Dict[str, Any]], tool_results: Dict[str, List[Dict[str, Any]]],
+                        in_tok: int, out_tok: int) -> Dict[str, Any]:
+    """Tool'lar zaten çalıştıysa deterministik motoru TEKRAR çalıştırma (mükerrer yan etki olmasın)."""
+    return {
+        "ok": False,
+        "mode": "gemini_function_calling",
+        "llm_error_code": code,
+        "llm_error_message": msg,
+        "model_id": model_id,
+        "input_tokens": in_tok,
+        "output_tokens": out_tok,
+        "cost_usd": estimate_cost_usd(model_id, in_tok, out_tok),
+        "tool_calls_log": tool_calls_log,
+        "structured_output": {
+            "task_id": str(task_id), "agent_id": agent_key, "status": "failed",
+            "summary": f"Gemini hatası ({code}); tool'lar çalıştı ama görev tamamlanamadı.",
+            "records_found": 0, "records_created": 0, "records_updated": 0,
+            "evidence": [], "source_references": [], "confidence": 0.0,
+            "next_agent": None, "approval_required": False, "errors": [msg],
+        },
+        "payload": _build_gemini_payload(agent_key, tool_results),
+    }
+
+
 def run_agent_with_gemini(
     db: Session,
     agent_key: str,
@@ -478,7 +529,7 @@ def run_agent_with_gemini(
     total_in_tokens = 0
     total_out_tokens = 0
     tool_calls_log: List[Dict[str, Any]] = []
-    last_tool_payload: Dict[str, Any] = {}
+    tool_results: Dict[str, List[Dict[str, Any]]] = {}
     final_text = ""
 
     try:
@@ -544,7 +595,7 @@ def run_agent_with_gemini(
                             "error": exec_res.get("error"),
                         })
                         if exec_res.get("ok") and isinstance(exec_res.get("result"), dict):
-                            last_tool_payload[fn_name] = exec_res["result"]
+                            tool_results.setdefault(fn_name, []).append(exec_res["result"])
                         fn_response_parts.append({
                             "functionResponse": {
                                 "name": fn_name,
@@ -597,7 +648,7 @@ def run_agent_with_gemini(
                 "cost_usd": cost,
                 "tool_calls_log": tool_calls_log,
                 "structured_output": structured,
-                "payload": last_tool_payload,
+                "payload": _build_gemini_payload(agent_key, tool_results),
             }
 
         return {
@@ -611,10 +662,16 @@ def run_agent_with_gemini(
             "cost_usd": cost,
             "tool_calls_log": tool_calls_log,
             "structured_output": structured,
-            "payload": last_tool_payload,
+            "payload": _build_gemini_payload(agent_key, tool_results),
         }
 
     except httpx.TimeoutException:
+        if any(t.get("ok") for t in tool_calls_log):
+            return _fail_without_rerun(
+                agent_key, task_id, model_id, "timeout",
+                "Gemini zaman aşımı (tool çağrılarından sonra).",
+                tool_calls_log, tool_results, total_in_tokens, total_out_tokens,
+            )
         fb = _run_deterministic_tool_plan(
             db=db,
             agent_key=agent_key,
@@ -626,6 +683,12 @@ def run_agent_with_gemini(
         )
         return fb
     except GeminiAPIError as exc:
+        if any(t.get("ok") for t in tool_calls_log):
+            return _fail_without_rerun(
+                agent_key, task_id, model_id, exc.error_code,
+                exc.message,
+                tool_calls_log, tool_results, total_in_tokens, total_out_tokens,
+            )
         fb = _run_deterministic_tool_plan(
             db=db,
             agent_key=agent_key,
@@ -637,6 +700,12 @@ def run_agent_with_gemini(
         )
         return fb
     except Exception as exc:
+        if any(t.get("ok") for t in tool_calls_log):
+            return _fail_without_rerun(
+                agent_key, task_id, model_id, "invalid_response",
+                str(exc)[:200],
+                tool_calls_log, tool_results, total_in_tokens, total_out_tokens,
+            )
         fb = _run_deterministic_tool_plan(
             db=db,
             agent_key=agent_key,

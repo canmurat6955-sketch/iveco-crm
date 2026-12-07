@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { agentsApi } from '../../api/client';
+import { openExternal } from '../../utils/openExternal';
 
 const STATE_META = {
   IDLE: { label: 'HAZIR', bg: 'rgba(148,163,184,0.14)', border: 'rgba(148,163,184,0.35)', color: '#cbd5e1' },
@@ -130,10 +131,16 @@ export default function AgentHub() {
     }
   };
 
-  const handleApprove = async (task) => {
+  // waUrl verilirse WhatsApp tıklamayla AYNI anda açılır (await'ten önce: mobil popup engeline takılmaz);
+  // müşteri ancak bu durumda "gönderildi" işaretlenir.
+  const handleApprove = async (task, waUrl = null) => {
+    if (waUrl) openExternal(waUrl);
     try {
-      await agentsApi.approveTask(task.id);
-      showToast(`✅ #${task.id} onaylandı ve işleme alındı.`, 'success');
+      await agentsApi.approveTask(task.id, waUrl ? { sent_via_whatsapp: true } : {});
+      showToast(
+        waUrl ? `📲 #${task.id} WhatsApp'ta açıldı ve onaylandı.` : `✅ #${task.id} onaylandı (mesaj gönderilmedi).`,
+        'success'
+      );
       await loadAll();
     } catch {
       showToast('Onay işlemi başarısız.', 'error');
@@ -153,18 +160,21 @@ export default function AgentHub() {
   const startEdit = (task) => {
     setEditingTaskId(task.id);
     setEditSummary(task.summary || '');
-    const wa = task.payload?.whatsapp_message || task.payload?.vip_drafts?.[0]?.whatsapp_message || '';
+    const wa = task.payload?.whatsapp_message || task.payload?.wa_message || task.payload?.vip_drafts?.[0]?.whatsapp_message || '';
     setEditMessage(wa);
   };
 
-  const handleSaveEditApprove = async (task) => {
+  const handleSaveEditApprove = async (task, sendPhone = null) => {
+    const waUrl = sendPhone ? buildWaLink(sendPhone, editMessage) : null;
+    if (waUrl) openExternal(waUrl);
     try {
       await agentsApi.editApproveTask(task.id, {
         summary: editSummary,
         whatsapp_message: editMessage,
+        sent_via_whatsapp: Boolean(waUrl),
       });
       setEditingTaskId(null);
-      showToast(`✏️ #${task.id} düzenlenerek onaylandı.`, 'success');
+      showToast(waUrl ? `📲 #${task.id} düzenlendi, WhatsApp'ta açıldı ve onaylandı.` : `✏️ #${task.id} düzenlenerek onaylandı.`, 'success');
       await loadAll();
     } catch {
       showToast('Düzenleme/onay hatası.', 'error');
@@ -330,10 +340,10 @@ export default function AgentHub() {
           { label: 'Bugün Tamamlanan', value: stats.completed_today ?? 0, color: '#4ade80' },
           { label: 'Onay Bekleyen', value: stats.pending_approval ?? 0, color: '#c084fc' },
           { label: 'Hatalı Görev', value: stats.failed_count ?? 0, color: '#f87171' },
-          { label: 'Keşif Görevi', value: stats.new_discoveries ?? 0, color: '#38bdf8' },
-          { label: 'Dedup Kontrol', value: stats.dedup_proposals ?? 0, color: '#a78bfa' },
-          { label: 'VIP Taslağı', value: stats.vip_drafts ?? 0, color: '#22c55e' },
-          { label: 'Fırsat / Proforma', value: `${stats.opportunities_found ?? 0} / ${stats.proforma_drafts ?? 0}`, color: '#fbbf24' },
+          { label: 'Yeni Keşif (7 gün)', value: stats.new_discoveries ?? 0, color: '#38bdf8' },
+          { label: 'Olası Mükerrer', value: stats.dedup_proposals ?? 0, color: '#a78bfa' },
+          { label: 'Bekleyen VIP Paketi', value: stats.vip_drafts ?? 0, color: '#22c55e' },
+          { label: 'Sıcak Fırsat / Proforma', value: `${stats.opportunities_found ?? 0} / ${stats.proforma_drafts ?? 0}`, color: '#fbbf24' },
           {
             label: 'Bugün AI Maliyet',
             value: `$${Number(stats.today_cost_usd || 0).toFixed(4)} / $${Number(stats.cost_limit_usd || 2).toFixed(1)}`,
@@ -541,8 +551,9 @@ export default function AgentHub() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               {tasks.map((t) => {
                 const risk = RISK_META[t.risk_level] || RISK_META.low;
-                const waText = t.payload?.whatsapp_message || t.payload?.vip_drafts?.[0]?.whatsapp_message || '';
-                const waUrl = buildWaLink(t.phone || t.payload?.vip_drafts?.[0]?.phone, waText);
+                const waText = t.payload?.whatsapp_message || t.payload?.wa_message || t.payload?.vip_drafts?.[0]?.whatsapp_message || '';
+                const waPhone = t.phone || t.payload?.vip_drafts?.[0]?.phone;
+                const waUrl = waText ? buildWaLink(waPhone, waText) : null;
                 const isWaiting = t.status === 'WAITING_FOR_APPROVAL' || t.status === 'pending_approval';
                 const isEditing = editingTaskId === t.id;
 
@@ -622,11 +633,19 @@ export default function AgentHub() {
                           style={{ padding: 8, borderRadius: 6, background: '#0f172a', color: '#fff', border: '1px solid #475569' }}
                         />
                         <div style={{ display: 'flex', gap: 8 }}>
+                          {buildWaLink(waPhone, 'x') && (
+                            <button
+                              onClick={() => handleSaveEditApprove(t, waPhone)}
+                              style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#15803d', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
+                            >
+                              📲 Kaydet, WhatsApp'ta Gönder & Onayla
+                            </button>
+                          )}
                           <button
                             onClick={() => handleSaveEditApprove(t)}
-                            style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#16a34a', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
+                            style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #16a34a', background: 'transparent', color: '#86efac', fontWeight: 700, cursor: 'pointer' }}
                           >
-                            💾 Kaydet & Onayla
+                            💾 Kaydet & Onayla (göndermeden)
                           </button>
                           <button
                             onClick={() => setEditingTaskId(null)}
@@ -640,11 +659,19 @@ export default function AgentHub() {
                       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 10 }}>
                         {isWaiting && (
                           <>
+                            {waUrl && (
+                              <button
+                                onClick={() => handleApprove(t, waUrl)}
+                                style={{ padding: '6px 12px', borderRadius: 7, border: 'none', background: '#15803d', color: '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                              >
+                                📲 WHATSAPP'TA GÖNDER & ONAYLA
+                              </button>
+                            )}
                             <button
                               onClick={() => handleApprove(t)}
-                              style={{ padding: '6px 12px', borderRadius: 7, border: 'none', background: '#16a34a', color: '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                              style={{ padding: '6px 12px', borderRadius: 7, border: waUrl ? '1px solid #16a34a' : 'none', background: waUrl ? 'transparent' : '#16a34a', color: waUrl ? '#86efac' : '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
-                              ✅ ONAYLA
+                              {waUrl ? '✅ ONAYLA (GÖNDERMEDEN)' : '✅ ONAYLA'}
                             </button>
                             <button
                               onClick={() => startEdit(t)}
@@ -660,7 +687,7 @@ export default function AgentHub() {
                             </button>
                           </>
                         )}
-                        {waUrl && (
+                        {waUrl && !isWaiting && (
                           <a
                             href={waUrl}
                             target="_blank"

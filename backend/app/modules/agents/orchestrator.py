@@ -204,6 +204,9 @@ class CentralAgentOrchestrator:
             )
             if run_res.get("ok"):
                 break
+            # Tool'lar zaten çalıştıysa yeniden deneme mükerrer kayıt/taslak üretir: deneme yapma
+            if any(tc.get("ok") for tc in (run_res.get("tool_calls_log") or [])):
+                break
             attempt += 1
             if task_row and attempt <= max_retries:
                 task_row.status = "RETRYING"
@@ -422,7 +425,7 @@ class CentralAgentOrchestrator:
         )
         steps.append({"step": 2, "agent": "selin", "role": "Veri Kalite & Dedup", **selin_res})
 
-        clean_cnt = len((selin_res.get("payload") or {}).get("clean_records") or [])
+        clean_cnt = len((selin_res.get("payload") or {}).get("clean_verified_records") or [])
         handoffs.append(
             cls.handoff_task(
                 db=db,
@@ -573,6 +576,35 @@ class CentralAgentOrchestrator:
 
 # ── 3. AKILLI ZAMANLAYICI (SMART PER-AGENT SCHEDULER) ────────────────────────
 
+# Kaan her gün farklı bir il/sektör ikilisini tarar (hep aynı "Amasya nakliye" yerine).
+KAAN_ROTATION_CITIES = ("Samsun", "Ordu", "Amasya", "Tokat", "Çorum", "Sinop", "Giresun")
+KAAN_ROTATION_SECTORS = ("nakliye", "lojistik", "hafriyat", "inşaat", "gıda", "tarım", "sanayi")
+
+
+def kaan_rotation_target(now: datetime) -> Dict[str, str]:
+    i = now.date().toordinal()
+    city = KAAN_ROTATION_CITIES[i % len(KAAN_ROTATION_CITIES)]
+    # Sektör, il döngüsü her tamamlandığında kayar -> 49 günde tüm ikililer taranır
+    sector = KAAN_ROTATION_SECTORS[(i // len(KAAN_ROTATION_CITIES)) % len(KAAN_ROTATION_SECTORS)]
+    return {"city": city, "sector": sector}
+
+
+def _real_data_runners() -> Dict[str, Any]:
+    """Örnek (demo) girdi yerine gerçek CRM / sinyal verisiyle görev üreten kurallar."""
+    from app.modules.agents.engine import run_deniz, run_kerem, run_buse
+    return {"deniz": run_deniz, "kerem": run_kerem, "buse": run_buse}
+
+
+def _followup_runners() -> Dict[str, Any]:
+    """Rapor görevine EK olarak çalışan gerçek iş kuralları."""
+    from app.modules.agents.engine import run_emre, run_merve, run_hakan
+    return {
+        "emre": run_emre,    # sıcak portal hareketlerinden takip görevi (anlık tetiklemeyi kaçıranlar için)
+        "merve": run_merve,  # 48 saat açılmayan VIP linklere takip mesajı
+        "hakan": run_hakan,  # 7 günü geçen bekleyenleri arşivle + çift VIP gönderimini engelle
+    }
+
+
 def run_smart_scheduler_tick(db: Session, force_scope: Optional[str] = None) -> Dict[str, Any]:
     """
     Her 15 dakikada tüm 8 ajanı körü körüne çalıştırmak YERİNE:
@@ -597,8 +629,9 @@ def run_smart_scheduler_tick(db: Session, force_scope: Optional[str] = None) -> 
     ran_agents: List[Dict[str, Any]] = []
     skipped_agents: List[Dict[str, str]] = []
 
+    kaan_t = kaan_rotation_target(now)
     default_agent_tasks: Dict[str, Dict[str, Any]] = {
-        "kaan": {"task_type": "scheduled_discovery", "title": "Kaan Günlük Pazar Taraması", "instruction": "Samsun ve Amasya nakliye adaylarını tara.", "input_data": {"city": "Amasya", "sector": "nakliye", "limit": 6}},
+        "kaan": {"task_type": "scheduled_discovery", "title": f"Kaan Günlük Pazar Taraması: {kaan_t['city']} / {kaan_t['sector']}", "instruction": f"{kaan_t['city']} ilindeki {kaan_t['sector']} adaylarını tara.", "input_data": {**kaan_t, "limit": 10}},
         "selin": {"task_type": "scheduled_dedup", "title": "Selin Günlük Veri Kalite Kontrolü", "instruction": "CRM duplicate ve telefon standardizasyonunu denetle.", "input_data": {"limit": 20}},
         "emre": {"task_type": "scheduled_opportunity", "title": "Emre Saatlik Satış & Niyet Taraması", "instruction": "Canlı niyet sinyalleri ve inaktif A segment müşterilerini puanla.", "input_data": {"inactive_days": 30, "limit": 8}},
         "deniz": {"task_type": "scheduled_vip_draft", "title": "Deniz VIP Kampanya Taslağı", "instruction": "Aktif kampanyayla uygun müşteriye VIP link taslağı hazırla.", "input_data": {"model": "sway"}},
@@ -635,6 +668,25 @@ def run_smart_scheduler_tick(db: Session, force_scope: Optional[str] = None) -> 
                     skipped_agents.append({"agent": key, "reason": "veri_degismedi"})
                     continue
 
+        real_runner = _real_data_runners().get(key)
+        if real_runner:
+            # Deniz / Kerem / Buse: sadece gerçek müşteri tetikleyicisi varsa görev açar (örnek veri yok)
+            try:
+                r = real_runner(db)
+                db.commit()
+                n_new = int(r.get("tasks") or 0)
+                ran_agents.append({
+                    "agent": key, "task_id": None, "status": "COMPLETED",
+                    "summary": f"{n_new} yeni görev (gerçek CRM verisiyle)" if n_new else "Uygun gerçek müşteri yok, görev açılmadı",
+                })
+            except Exception as exc:
+                db.rollback()
+                ran_agents.append({"agent": key, "task_id": None, "status": "FAILED", "summary": f"Hata: {str(exc)[:160]}"})
+            cfg.last_run_at = now
+            cfg.last_data_fingerprint = fingerprint
+            db.commit()
+            continue
+
         spec = default_agent_tasks[key]
         day_bucket = now.strftime("%Y%m%d%H") if not force_scope else now.strftime("%Y%m%d%H%M%S")
         idem = f"sched:{key}:{day_bucket}:{fingerprint}"
@@ -649,10 +701,23 @@ def run_smart_scheduler_tick(db: Session, force_scope: Optional[str] = None) -> 
             priority="medium",
             dry_run=False,
         )
+        extra_summary = ""
+        followup = _followup_runners().get(key)
+        if followup:
+            try:
+                fr = followup(db)
+                db.commit()
+                if fr.get("tasks"):
+                    extra_summary = f" + {fr['tasks']} takip görevi"
+                elif key == "hakan" and (fr.get("audited_block") or 0):
+                    extra_summary = f" + {fr['audited_block']} bayat/mükerrer görev kapatıldı"
+            except Exception as exc:
+                db.rollback()
+                extra_summary = f" (ek kural hatası: {str(exc)[:120]})"
         cfg.last_run_at = now
         cfg.last_data_fingerprint = fingerprint
         db.commit()
-        ran_agents.append({"agent": key, "task_id": res.get("task_id"), "status": res.get("status"), "summary": res.get("summary")})
+        ran_agents.append({"agent": key, "task_id": res.get("task_id"), "status": res.get("status"), "summary": (res.get("summary") or "") + extra_summary})
 
     if ran_agents:
         log = AgentRunLog(

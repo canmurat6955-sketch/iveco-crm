@@ -4,7 +4,7 @@ Tüm 8 agent gerçek PostgreSQL / SQLite CRM verileriyle çalışır, birbirine 
 Can Murat'ın onay kutusuna hazır aksiyonlar bırakır.
 """
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import json
 import re
 from urllib.parse import urlencode
@@ -63,6 +63,10 @@ KAAN_DISCOVERY_QUERIES = [
 ]
 
 PUBLIC_PORTAL_BASE = "https://iveco-crm.onrender.com/fiyat-listesi"
+
+# Onay bekleyen görev durumu (yeni orkestratörle aynı). Eski kayıtlarda 'pending_approval' de olabilir.
+WAITING = "WAITING_FOR_APPROVAL"
+OPEN_STATUSES = ("WAITING_FOR_APPROVAL", "pending_approval")
 
 # Global runtime state for autonomous background loop
 AUTONOMOUS_STATE = {
@@ -182,15 +186,16 @@ def generate_ai_whatsapp_message(prompt: str, fallback: str) -> str:
     return fallback
 
 
-def trigger_instant_signal_agents_async(signal_id: Optional[int] = None) -> None:
-    """
-    Müşteri linke tıkladığı veya 4 takas resmi yüklediği SANİYEDE 15 dk beklemeden
-    arka planda Emre -> Kerem -> Hakan zincirini tetikler.
-    """
-    import threading
+import threading as _threading
 
-    def _worker():
-        from app.core.database import SessionLocal
+_INSTANT_LOCK = _threading.Lock()
+_INSTANT_STATE = {"rerun": False}
+
+
+def _instant_worker() -> None:
+    from app.core.database import SessionLocal
+    while True:
+        _INSTANT_STATE["rerun"] = False
         db = SessionLocal()
         try:
             run_emre(db)
@@ -202,8 +207,30 @@ def trigger_instant_signal_agents_async(signal_id: Optional[int] = None) -> None
             print(f"[Instant Agent Trigger] Hata: {exc}")
         finally:
             db.close()
+        if not _INSTANT_STATE["rerun"]:
+            break
 
-    threading.Thread(target=_worker, daemon=True).start()
+
+def _instant_runner() -> None:
+    try:
+        _instant_worker()
+    finally:
+        _INSTANT_LOCK.release()
+        # Kilit bırakılırken yeni sinyal geldiyse kaçırma
+        if _INSTANT_STATE["rerun"] and _INSTANT_LOCK.acquire(blocking=False):
+            _threading.Thread(target=_instant_runner, daemon=True).start()
+
+
+def trigger_instant_signal_agents_async(signal_id: Optional[int] = None) -> None:
+    """
+    Müşteri portalda sıcak bir hareket yaptığında 15 dk beklemeden arka planda
+    Emre -> Kerem -> Hakan zincirini tetikler. Aynı anda yalnızca TEK zincir çalışır;
+    o sırada gelen sinyaller tek bir ek turda toplanır (mükerrer görev oluşmaz).
+    """
+    _INSTANT_STATE["rerun"] = True
+    if not _INSTANT_LOCK.acquire(blocking=False):
+        return  # zaten çalışıyor; tur bitince rerun bayrağı sayesinde yeniden taranır
+    _threading.Thread(target=_instant_runner, daemon=True).start()
 
 
 def classify_business_profile(company_name: str, sector: Optional[str] = None) -> Dict[str, Any]:
@@ -320,7 +347,7 @@ def _log_msg(db: Session, from_a: str, to_a: str, text_msg: str, msg_type: str =
 def _has_open_task(db: Session, task_type: str, customer_id: Optional[int] = None, phone: Optional[str] = None) -> bool:
     q = db.query(AgentTask).filter(
         AgentTask.task_type == task_type,
-        AgentTask.status.in_(["pending_approval", "approved"]),
+        AgentTask.status.in_(OPEN_STATUSES),
     )
     if customer_id:
         if q.filter(AgentTask.customer_id == customer_id).first():
@@ -347,7 +374,7 @@ def run_kaan(db: Session) -> Dict[str, int]:
 
     existing_pending = db.query(AgentTask).filter(
         AgentTask.task_type == "lead_discovery",
-        AgentTask.status == "pending_approval",
+        AgentTask.status.in_(OPEN_STATUSES),
     ).count()
     if existing_pending >= 12:
         return {"tasks": 0, "messages": 0}
@@ -444,7 +471,7 @@ def run_kaan(db: Session) -> Dict[str, int]:
                     phone=fmt_p,
                     task_type="lead_discovery",
                     priority="high" if is_gsm_10(d10) else "medium",
-                    status="pending_approval",
+                    status=WAITING,
                     title=f"🔍 Yeni Firma Bulundu: {cname}",
                     summary=f"{phone_type}: {fmt_p} • {q_city} • Önerilen Araç: {prof['vehicle_label']} • Arama: {q_text}",
                     payload_json=json.dumps({
@@ -518,7 +545,7 @@ def run_kaan(db: Session) -> Dict[str, int]:
                         phone=fmt_p,
                         task_type="lead_discovery",
                         priority="high" if is_gsm_10(d10) else "medium",
-                        status="pending_approval",
+                        status=WAITING,
                         title=f"🔍 Yeni Firma Bulundu: {cname}",
                         summary=f"{phone_type}: {fmt_p} • {q_city} • Önerilen Araç: {prof['vehicle_label']}",
                         payload_json=json.dumps({
@@ -573,7 +600,7 @@ def run_kaan(db: Session) -> Dict[str, int]:
                         phone=fmt_p,
                         task_type="lead_discovery",
                         priority="high" if is_gsm_10(d10) else "medium",
-                        status="pending_approval",
+                        status=WAITING,
                         title=f"🔍 Yeni Firma Bulundu: {cname}",
                         summary=f"{phone_type}: {fmt_p} • {norm_city_tr(ccity)} • Kaynak: {kind_lbl} • Araç: {prof['vehicle_label']}",
                         payload_json=json.dumps({
@@ -649,7 +676,7 @@ def run_kaan(db: Session) -> Dict[str, int]:
                         phone=fmt_p,
                         task_type="lead_discovery",
                         priority="high" if is_gsm_10(d10) else "medium",
-                        status="pending_approval",
+                        status=WAITING,
                         title=f"🔍 Yeni Firma Bulundu: {cname}",
                         summary=f"{phone_type}: {fmt_p} • {o_city} • Tür: {kind or 'işletme'} • Önerilen Araç: {prof['vehicle_label']}",
                         payload_json=json.dumps({
@@ -726,7 +753,7 @@ def run_deniz(db: Session, batch_limit: int = 8) -> Dict[str, int]:
     """
     existing_pending = db.query(AgentTask).filter(
         AgentTask.task_type == "vip_outreach_ready",
-        AgentTask.status == "pending_approval",
+        AgentTask.status.in_(OPEN_STATUSES),
     ).count()
     if existing_pending >= 15:
         return {"tasks": 0, "messages": 0}
@@ -798,7 +825,7 @@ def run_deniz(db: Session, batch_limit: int = 8) -> Dict[str, int]:
             phone=c.phone,
             task_type="vip_outreach_ready",
             priority="medium",
-            status="pending_approval",
+            status=WAITING,
             title=f"VIP Paket Hazır: {c.company_name} ({c.city})",
             summary=f"Önerilen Araç: {prof['vehicle_label']} • Kampanya: {prof['campaign']}",
             payload_json=json.dumps({
@@ -827,6 +854,62 @@ def run_deniz(db: Session, batch_limit: int = 8) -> Dict[str, int]:
 
 
 # ── 4. EMRE: Aktif Satış & Niyet Radarı Sorumlusu ────────────────────────────
+# Sıcaklık, portalın her ziyarete verdiği intent_score'a (neredeyse hep 90+) veya notlardaki
+# "kredi" kelimesine (portal adı "Fiyat & Kredi Portalı") göre DEĞİL, ziyaretçinin yaptığı
+# gerçek hareketlere göre belirlenir. Etiketler search_query'de "[Canlı Ayak İzi - ...]" olarak gelir.
+HOT_ACTION_MARKERS = (
+    "dip fiyat", "son oluru", "teklif iste", "teklif isteği", "whatsapp tıklandı", "whatsapp görüşme",
+    "telefonla ara", "randevu", "iskonto talebi", "numarasını tanımladı", "resimle takas",
+    "muhasebecime", "anahtar teslim", "proforma teklifi açıldı",
+)
+CALC_ACTION_MARKERS = (
+    "kredi planı inceleme", "taksit & takas hesapla", "takas + kredi hesap", "peşinat/takas sürgüsü",
+    "vade seçildi", "peşinat seçildi",
+)
+
+
+def classify_signal_heat(search_query: Optional[str], notes: Optional[str], duration_seconds: Optional[int]) -> Optional[str]:
+    """
+    'critical' : takas fotoğrafı yükledi
+    'high'     : doğrudan temas/teklif hareketi (dip fiyat sordu, teklif istedi, numarasını bıraktı...)
+    'medium'   : kredi/takas hesabı yaptı VE en az 60 sn kaldı
+    None       : sıcak değil (sadece linke tıkladı / gezindi)
+    """
+    # Türkçe güvenli küçük harf: Python'da "İ".lower() noktalı "i̇" üretir ("Teklif İste" eşleşmezdi)
+    q = (search_query or "").replace("İ", "i").replace("I", "ı").lower()
+    n = notes or ""
+    if "TRADEIN_PHOTOS_JSON" in n or "Resimli Takas" in n:
+        return "critical"
+    if any(m in q for m in HOT_ACTION_MARKERS):
+        return "high"
+    if any(m in q for m in CALC_ACTION_MARKERS) and (duration_seconds or 0) >= 60:
+        return "medium"
+    return None
+
+
+def _has_task_since(db: Session, task_type: str, since: Any, customer_id: Optional[int] = None, phone: Optional[str] = None) -> bool:
+    """Bu kişi için, verilen andan SONRA (durumu ne olursa olsun) aynı türde görev açılmış mı?
+    Onaylanan/reddedilen eski sinyal için tekrar tekrar görev açılmasını engeller."""
+    if since is None:
+        return False
+    if isinstance(since, str):
+        try:
+            since = datetime.fromisoformat(since.replace("Z", "+00:00"))
+        except ValueError:
+            return False
+    if getattr(since, "tzinfo", None) is not None:
+        since = since.astimezone(timezone.utc).replace(tzinfo=None)
+    q = db.query(AgentTask).filter(AgentTask.task_type == task_type, AgentTask.created_at >= since)
+    if customer_id and q.filter(AgentTask.customer_id == customer_id).first():
+        return True
+    d = clean_phone_10(phone) if phone else ""
+    if d:
+        for t in q.order_by(desc(AgentTask.id)).limit(200).all():
+            if clean_phone_10(t.phone) == d:
+                return True
+    return False
+
+
 def run_emre(db: Session) -> Dict[str, int]:
     """
     Son 7 gündeki sıcak Canlı Niyet Radarı sinyallerini tarar;
@@ -841,7 +924,7 @@ def run_emre(db: Session) -> Dict[str, int]:
         with db.begin_nested():
             rows = db.execute(text(
                 "SELECT id, source, company_name, city, phone, target_model, duration_seconds, "
-                "intent_score, matched_customer_id, notes, created_at "
+                "intent_score, matched_customer_id, notes, created_at, search_query "
                 "FROM web_intent_signals "
                 "WHERE created_at >= :since "
                 "ORDER BY id DESC LIMIT 60"
@@ -851,15 +934,15 @@ def run_emre(db: Session) -> Dict[str, int]:
 
     seen_keys = set()
     for r in rows:
-        sid, src, cname, ccity, cphone, model, dur, score, mcid, notes, cat = r
+        sid, src, cname, ccity, cphone, model, dur, score, mcid, notes, cat, squery = r
         notes_str = notes or ""
-        has_tradein_photos = "TRADEIN_PHOTOS_JSON" in notes_str or "Resimli Takas" in notes_str
-        has_calc = any(k in notes_str.lower() for k in ("takas", "kredi", "taksit", "teklif", "proforma"))
-        is_hot = has_tradein_photos or has_calc or (dur or 0) >= 60 or (score or 0) >= 90
+        heat = classify_signal_heat(squery, notes_str, dur)
+        if not heat:
+            continue
+        has_tradein_photos = heat == "critical"
+        has_calc = heat == "medium"
 
         d10 = clean_phone_10(cphone)
-        if not is_hot:
-            continue
         if not d10 and not mcid:
             continue
 
@@ -870,11 +953,14 @@ def run_emre(db: Session) -> Dict[str, int]:
 
         if _has_open_task(db, "hot_intent_followup", customer_id=mcid, phone=d10):
             continue
+        if _has_task_since(db, "hot_intent_followup", cat, customer_id=mcid, phone=d10):
+            continue  # bu sinyal zaten işlendi (onaylandı/reddedildi)
 
         clean_cname = re.sub(r"\s*\([^)]*WhatsApp[^)]*\)\s*", "", cname or "").strip() or "Sıcak Ziyaretçi"
-        prio = "critical" if has_tradein_photos else "high"
-        reason = "📸 4 Resimli Takas + Kredi Talebi" if has_tradein_photos else (
-            "💳 Kredi / Takas Hesaplaması Yaptı" if has_calc else f"🔥 Sayfada {dur or 0} sn İnceleme"
+        prio = heat if heat in ("critical", "high") else "medium"
+        last_action = (squery or "").split(" • ")[-1].replace("[Canlı Ayak İzi - ", "").rstrip("]").strip()
+        reason = "📸 Resimli Takas Talebi" if has_tradein_photos else (
+            f"💳 Kredi / Takas Hesabı ({dur or 0} sn)" if has_calc else (last_action or "🔥 Teklif / temas hareketi")
         )
 
         fallback_reply = (
@@ -901,7 +987,7 @@ def run_emre(db: Session) -> Dict[str, int]:
             phone=cphone,
             task_type="hot_intent_followup",
             priority=prio,
-            status="pending_approval",
+            status=WAITING,
             title=f"🔥 Sıcak Sinyal: {clean_cname}",
             summary=f"{reason} • Model: {model or 'Genel Katalog'} • Kaynak: {src}",
             payload_json=json.dumps({
@@ -938,7 +1024,7 @@ def run_kerem(db: Session) -> Dict[str, int]:
     msgs = 0
     hot_tasks = db.query(AgentTask).filter(
         AgentTask.task_type == "hot_intent_followup",
-        AgentTask.status == "pending_approval",
+        AgentTask.status.in_(OPEN_STATUSES),
         AgentTask.priority == "critical",
     ).order_by(desc(AgentTask.id)).limit(5).all()
 
@@ -973,7 +1059,7 @@ def run_kerem(db: Session) -> Dict[str, int]:
             phone=ht.phone,
             task_type="tradein_finance_pack",
             priority="critical",
-            status="pending_approval",
+            status=WAITING,
             title=f"💰 Takas + KDV Konuşma Notu: {ht.company_name}",
             summary=(
                 f"4 takas resmi geldi! Ararken kullanılacak özet: {model} için ~{kdv_shield:,} TL %20 KDV + "
@@ -1028,7 +1114,7 @@ def run_buse(db: Session) -> Dict[str, int]:
             phone=c.phone,
             task_type="proforma_draft",
             priority="high",
-            status="pending_approval",
+            status=WAITING,
             title=f"📋 Proforma Hazır (Teklif Aşaması): {c.company_name}",
             summary=f"Müşteri '{c.pipeline_stage}' aşamasında • Önerilen: {prof['vehicle_label']} + {prof['bodywork']}.",
             payload_json=json.dumps({
@@ -1085,7 +1171,7 @@ def run_merve(db: Session) -> Dict[str, int]:
             phone=c.phone,
             task_type="fleet_renewal",
             priority="medium",
-            status="pending_approval",
+            status=WAITING,
             title=f"🔄 48 Saat VIP Takibi: {c.company_name}",
             summary="VIP link 48+ saat önce gönderildi, henüz tıklama yok. Nazik hatırlatma mesajı hazır.",
             payload_json=json.dumps({"wa_message": wa_followup, "reason": "48h_vip_followup"}, ensure_ascii=False),
@@ -1118,7 +1204,7 @@ def run_hakan(db: Session) -> Dict[str, Any]:
     # 7 günden eski onaylanmamış bayat görevleri otomatik kapat (onay kutusu şişmesin)
     stale_cutoff = datetime.utcnow() - timedelta(days=7)
     stale_tasks = db.query(AgentTask).filter(
-        AgentTask.status == "pending_approval",
+        AgentTask.status.in_(OPEN_STATUSES),
         AgentTask.created_at < stale_cutoff,
     ).all()
     for st in stale_tasks:
@@ -1129,7 +1215,7 @@ def run_hakan(db: Session) -> Dict[str, Any]:
 
     # Önce konuşma kuralı: Daha konuşulmamış soğuk ziyaretçilere açılmış eski proforma/finans taslaklarını temizle
     premature = db.query(AgentTask).filter(
-        AgentTask.status == "pending_approval",
+        AgentTask.status.in_(OPEN_STATUSES),
         AgentTask.task_type.in_(["proforma_draft", "tradein_finance_pack"]),
     ).all()
     for pt in premature:
@@ -1152,7 +1238,7 @@ def run_hakan(db: Session) -> Dict[str, Any]:
                 audited_block += 1
 
     unaudited = db.query(AgentTask).filter(
-        AgentTask.status == "pending_approval",
+        AgentTask.status.in_(OPEN_STATUSES),
         AgentTask.audited_by_manager == False,
     ).all()
 
@@ -1180,13 +1266,13 @@ def run_hakan(db: Session) -> Dict[str, Any]:
     # Canlı Yönetici Özeti hesapla
     total_cust = db.query(Customer).filter(Customer.is_active == True).count()
     vip_sent = db.query(Customer).filter(Customer.is_active == True, Customer.vip_link_status.in_(["sent", "opened"])).count()
-    pending_total = db.query(AgentTask).filter(AgentTask.status == "pending_approval").count()
+    pending_total = db.query(AgentTask).filter(AgentTask.status.in_(OPEN_STATUSES)).count()
     hot_pending = db.query(AgentTask).filter(
-        AgentTask.status == "pending_approval",
+        AgentTask.status.in_(OPEN_STATUSES),
         AgentTask.task_type.in_(["hot_intent_followup", "tradein_finance_pack", "proforma_draft"]),
     ).count()
     vip_ready_pending = db.query(AgentTask).filter(
-        AgentTask.status == "pending_approval",
+        AgentTask.status.in_(OPEN_STATUSES),
         AgentTask.task_type == "vip_outreach_ready",
     ).count()
 

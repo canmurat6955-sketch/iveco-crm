@@ -2,7 +2,7 @@
 8 Agentlık IVECO ERC AI Satış Ekibi REST API (Merkezi Orchestrator, Zincir, Zamanlayıcı, Onay & DRY-RUN Test Merkezi).
 """
 
-from datetime import datetime
+from datetime import datetime, date
 import json
 from typing import Optional
 
@@ -24,7 +24,7 @@ from app.modules.agents.orchestrator import (
     run_dry_run_tests,
     run_smart_scheduler_tick,
 )
-from app.modules.crm.models import Customer
+from app.modules.crm.models import Customer, CustomerInteraction
 from app.modules.crm.vip_outreach_service import mark_vip_link_sent, clean_phone_10, is_gsm_10, format_phone_tr
 
 router = APIRouter(prefix="/api/agents", tags=["AI Satış Ekibi (8 Agent)"])
@@ -41,6 +41,23 @@ def _parse_json_safe(raw: Optional[str], default):
         return json.loads(raw)
     except Exception:
         return default
+
+
+VIP_LINK_TASK_TYPES = ("vip_outreach_ready", "vip_link_campaign_draft", "scheduled_vip_draft")
+WA_MESSAGE_TASK_LABELS = {
+    "hot_intent_followup": "Sıcak sinyal dönüş mesajı",
+    "fleet_renewal": "48 saat takip mesajı",
+}
+
+
+def _normalize_payload(pl: dict) -> dict:
+    """Eski motor mesajı 'wa_message', yeni motor 'whatsapp_message' / vip_drafts altında tutar: tek alana topla."""
+    if not isinstance(pl, dict):
+        return {}
+    if not pl.get("whatsapp_message"):
+        drafts = pl.get("vip_drafts") if isinstance(pl.get("vip_drafts"), list) else []
+        pl["whatsapp_message"] = pl.get("wa_message") or (drafts[0].get("whatsapp_message") if drafts and isinstance(drafts[0], dict) else None)
+    return pl
 
 
 def _compute_agent_live_state(tasks: list) -> str:
@@ -89,12 +106,19 @@ def get_agents_overview(
         or 0
     )
 
-    # Görev türü KPI'ları
-    new_discoveries = sum(1 for t in all_recent_tasks if t.agent_key == "kaan" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
-    dedup_proposals = sum(1 for t in all_recent_tasks if t.agent_key == "selin" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
-    vip_drafts = sum(1 for t in all_recent_tasks if t.agent_key == "deniz" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
-    opportunities_found = sum(1 for t in all_recent_tasks if t.agent_key == "emre" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
-    proforma_drafts = sum(1 for t in all_recent_tasks if t.agent_key == "buse" and t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES))
+    # İş KPI'ları (görev sayısı değil, gerçek iş çıktısı)
+    from datetime import timedelta
+    from app.modules.discovery.models import DiscoveredCompany
+    new_discoveries = (
+        db.query(func.count(DiscoveredCompany.id))
+        .filter(DiscoveredCompany.discovered_at >= datetime.utcnow() - timedelta(days=7))
+        .scalar() or 0
+    )  # son 7 günde keşif havuzuna giren yeni firma
+    last_selin = next((t for t in all_recent_tasks if t.agent_key == "selin" and t.status in COMPLETED_STATUSES), None)
+    dedup_proposals = int((_parse_json_safe(last_selin.payload_json, {}) if last_selin else {}).get("duplicate_proposals_count") or 0)
+    vip_drafts = sum(1 for t in pending_tasks if t.task_type in VIP_LINK_TASK_TYPES)  # onay bekleyen VIP paketi
+    opportunities_found = sum(1 for t in pending_tasks if t.task_type == "hot_intent_followup")  # bekleyen sıcak fırsat
+    proforma_drafts = sum(1 for t in pending_tasks if t.task_type in ("proforma_draft", "scheduled_proforma"))
 
     durations = [int(t.duration_ms) for t in all_recent_tasks if (t.duration_ms or 0) > 0]
     avg_duration_ms = int(sum(durations) / len(durations)) if durations else 0
@@ -242,7 +266,7 @@ def list_agent_tasks(
             "audit_note": t.audit_note,
             "title": t.title,
             "summary": t.summary,
-            "payload": _parse_json_safe(t.payload_json, {}),
+            "payload": _normalize_payload(_parse_json_safe(t.payload_json, {})),
             "structured_output": _parse_json_safe(t.output_data_json, {}),
             "evidence": _parse_json_safe(t.evidence_json, []),
             "tool_calls": _parse_json_safe(t.tool_calls_json, []),
@@ -445,9 +469,12 @@ def edit_and_approve_agent_task(
         raise HTTPException(status_code=404, detail="Görev bulunamadı")
     pl = _parse_json_safe(task.payload_json, {})
     if payload.get("whatsapp_message") is not None:
-        pl["whatsapp_message"] = str(payload["whatsapp_message"])
+        msg = str(payload["whatsapp_message"])
+        pl["whatsapp_message"] = msg
+        if "wa_message" in pl:
+            pl["wa_message"] = msg
         if isinstance(pl.get("vip_drafts"), list) and pl["vip_drafts"]:
-            pl["vip_drafts"][0]["whatsapp_message"] = str(payload["whatsapp_message"])
+            pl["vip_drafts"][0]["whatsapp_message"] = msg
     if payload.get("summary") is not None:
         task.summary = str(payload["summary"])
     task.payload_json = json.dumps(pl, ensure_ascii=False)
@@ -495,14 +522,29 @@ def approve_agent_task(
         task.customer_id = new_cust.id
         created_customer_id = new_cust.id
 
-    if task.task_type in ("vip_outreach_ready", "vip_link_campaign_draft", "fleet_renewal") and task.customer_id:
-        mark_vip_link_sent(
-            db,
-            task.customer_id,
-            getattr(current_user, "id", None),
-            note=f"[AI Ekip - {task.agent_key.title()}] Onaylandı ve işleme alındı.",
-            status="sent",
-        )
+    # Onay tek başına mesaj GÖNDERMEZ. Ön yüz WhatsApp'ı gerçekten açtıysa sent_via_whatsapp=true gelir;
+    # müşteri yalnızca o durumda "VIP link gönderildi" işaretlenir / etkileşim kaydı açılır.
+    sent_via_whatsapp = bool((payload or {}).get("sent_via_whatsapp"))
+    if sent_via_whatsapp and task.customer_id:
+        if task.task_type in VIP_LINK_TASK_TYPES:
+            mark_vip_link_sent(
+                db,
+                task.customer_id,
+                getattr(current_user, "id", None),
+                note=f"[AI Ekip - {task.agent_key.title()}] Onaylandı; VIP link WhatsApp ile gönderildi.",
+                status="sent",
+            )
+        elif task.task_type in WA_MESSAGE_TASK_LABELS:
+            # VIP gönderim tarihini sıfırlamadan sadece temas kaydı aç
+            db.add(CustomerInteraction(
+                customer_id=task.customer_id,
+                user_id=getattr(current_user, "id", None),
+                interaction_type="whatsapp",
+                notes=f"[AI Ekip - {task.agent_key.title()}] {WA_MESSAGE_TASK_LABELS[task.task_type]} WhatsApp ile gönderildi.",
+            ))
+            cust = db.query(Customer).filter(Customer.id == task.customer_id).first()
+            if cust:
+                cust.last_contact_date = date.today()
 
     db.add(AgentMessage(
         from_agent="hakan",
