@@ -53,7 +53,7 @@ export default function BodyworkExamplesGallery({
   };
 
   const handleAskChassisOnWhatsApp = (item) => {
-    const text = `Merhaba Can Murat Bey, portalınızdaki "${item.title}" (${item.seriesLabel}) örnek üstyapı görselini inceledim. Bu IVECO şasi aracın güncel şasi fiyatı ve kredi kampanyası hakkında bilgi alabilir miyim?`;
+    const text = `Merhaba Can Murat Bey, sayfanızdaki "${item.title}" (${item.seriesLabel}) kasa örneğine baktım. Bu şasinin güncel fiyatı ve kredi seçenekleri hakkında bilgi alabilir miyim?`;
     openWhatsAppChat('905446225931', text);
   };
 
@@ -114,7 +114,7 @@ export default function BodyworkExamplesGallery({
               marginBottom: '6px',
             }}
           >
-            ŞASİ ÜZERİ ÖRNEK ÜSTYAPI (KASA) UYGULAMALARI — FİKİR REHBERİ
+            Örnek kasa uygulamaları
           </div>
           <h3
             style={{
@@ -125,7 +125,7 @@ export default function BodyworkExamplesGallery({
               letterSpacing: '-0.01em',
             }}
           >
-            IVECO Şasi Üzerine Nasıl Kasa Yaptırabilirsiniz? (Gerçek Örnekler)
+            IVECO şasi üzerine yapılmış gerçek kasa örnekleri
           </h3>
         </div>
 
@@ -141,7 +141,7 @@ export default function BodyworkExamplesGallery({
             whiteSpace: 'nowrap',
           }}
         >
-          🔍 Fotoğraflara Tıklayarak Büyütebilirsiniz ({filteredItems.length} Örnek)
+          {filteredItems.length} örnek – büyütmek için fotoğrafa dokunun
         </span>
       </div>
 
@@ -158,10 +158,7 @@ export default function BodyworkExamplesGallery({
           marginBottom: '14px',
         }}
       >
-        📌 <strong>Önemli Bilgilendirme:</strong> Yetkili bayimizden araçlarımız fabrikasyon{' '}
-        <strong style={{ color: '#38bdf8', textDecoration: 'underline' }}>ŞASİ KAMYON / KAMYONET</strong>{' '}
-        olarak satılmaktadır. Aşağıdaki görsellerde yer alan kasalar satışa dahil olmayıp, satın alacağınız IVECO şasisi üzerine kendi iş kolunuza göre yaptırabileceğiniz{' '}
-        <strong>örnek üstyapı uygulamalarını</strong> fikir vermesi amacıyla göstermektedir.
+        <strong>Not:</strong> Araçlarımız fabrikadan <strong>şasi</strong> olarak satılır. Fotoğraflardaki kasalar fiyata dahil değildir; şasinin üzerine işinize göre yaptırabileceğiniz örnekleri gösterir.
       </div>
 
       {/* Şasi Modeli Sekmeleri */}
@@ -266,7 +263,7 @@ export default function BodyworkExamplesGallery({
               fontWeight: 700,
             }}
           >
-            Tüm Örnekleri Göster
+            Tüm örnekleri göster
           </button>
         </div>
       ) : (
@@ -326,7 +323,7 @@ export default function BodyworkExamplesGallery({
                     borderRadius: '6px',
                   }}
                 >
-                  ÖRNEK ÜSTYAPI
+                  Örnek kasa
                 </span>
                 <span
                   style={{
@@ -398,7 +395,7 @@ export default function BodyworkExamplesGallery({
                     fontWeight: 700,
                   }}
                 >
-                  📐 {item.sampleDims}
+                  {item.sampleDims}
                 </div>
               </div>
             </div>
@@ -562,7 +559,7 @@ export default function BodyworkExamplesGallery({
                     fontWeight: 800,
                   }}
                 >
-                  🚛 {lightboxItem.seriesLabel}
+                  {lightboxItem.seriesLabel}
                 </span>
                 <span
                   style={{
@@ -574,7 +571,7 @@ export default function BodyworkExamplesGallery({
                     fontWeight: 800,
                   }}
                 >
-                  📐 {lightboxItem.sampleDims}
+                  {lightboxItem.sampleDims}
                 </span>
               </div>
 
@@ -600,7 +597,7 @@ export default function BodyworkExamplesGallery({
                   marginBottom: '14px',
                 }}
               >
-                ⚠️ <strong>Not:</strong> Araçlarımız <strong>ŞASİ</strong> olarak satılmaktadır. Görseldeki üstyapı/kasa, bu şasi üzerine yaptırabileceğiniz örnek bir uygulamadır.
+                <strong>Not:</strong> Araçlarımız şasi olarak satılır. Fotoğraftaki kasa, bu şasinin üzerine yaptırılabilecek bir örnektir.
               </div>
 
               <div
@@ -626,7 +623,7 @@ export default function BodyworkExamplesGallery({
                     cursor: 'pointer',
                   }}
                 >
-                  Bu Şasi İçin Satış Sorumlusu Can Murat'tan Fiyat Sor
+                  Bu şasi için fiyat sor
                 </button>
 
                 <button
@@ -643,7 +640,7 @@ export default function BodyworkExamplesGallery({
                     cursor: 'pointer',
                   }}
                 >
-                  Galeride Diğer Örneklere Bak
+                  Diğer örneklere bak
                 </button>
               </div>
             </div>

@@ -32,7 +32,7 @@ export default function PublicProposalView() {
         setProposal(res.data);
       } catch (err) {
         console.error(err);
-        setError('Teklif bağlantısı bulunamadı veya süresi dolmuş olabilir.');
+        setError('Bu teklif bağlantısı bulunamadı ya da süresi dolmuş.');
       } finally {
         setLoading(false);
       }
@@ -46,10 +46,10 @@ export default function PublicProposalView() {
         <div style={{ textAlign: 'center' }}>
           <div className="loading-pulse" style={{ margin: '0 auto 16px auto', width: 36, height: 36 }}></div>
           <div style={{ color: '#38bdf8', fontWeight: '700', fontSize: '16px', letterSpacing: '0.02em' }}>
-            IVECO Resmi Teklif Dosyası Yükleniyor...
+            Teklif yükleniyor...
           </div>
           <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: 4 }}>
-            ERC Samsun Otomotiv Yetkili Satıcı & Servis
+            IVECO ERC Samsun Otomotiv
           </div>
         </div>
       </div>
@@ -63,8 +63,8 @@ export default function PublicProposalView() {
           <div style={{ width: 52, height: 52, borderRadius: '50%', background: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.35)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto', color: '#f87171' }}>
             <FiAlertCircle size={28} />
           </div>
-          <h2 style={{ fontSize: '20px', color: '#ffffff', marginBottom: '8px', fontWeight: 800 }}>Bağlantı Geçersiz veya Süresi Dolmuş</h2>
-          <p style={{ color: '#e2e8f0', fontSize: '14px', lineHeight: 1.6 }}>{error || 'Teklif detaylarına ulaşılamadı. Lütfen satış temsilciniz ile iletişime geçiniz.'}</p>
+          <h2 style={{ fontSize: '20px', color: '#ffffff', marginBottom: '8px', fontWeight: 800 }}>Teklif açılamadı</h2>
+          <p style={{ color: '#e2e8f0', fontSize: '14px', lineHeight: 1.6 }}>{error || 'Teklif detaylarına ulaşılamadı.'} Güncel teklif için 0544 622 59 31'den ulaşabilirsiniz.</p>
           <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid rgba(148, 163, 184, 0.25)', fontSize: '12px', color: '#cbd5e1' }}>
             IVECO ERC Samsun Otomotiv • 0544 622 59 31
           </div>
@@ -99,20 +99,20 @@ export default function PublicProposalView() {
               alignItems: 'center',
               gap: 6
             }}>
-              <FiShield size={12} /> YETKİLİ SATICI & SERVİS
+              <FiShield size={12} /> Yetkili satıcı ve servis
             </div>
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(255,255,255,0.12)', padding: '3px 10px', borderRadius: '4px', fontSize: '11px', fontWeight: '700', letterSpacing: '0.05em', marginBottom: '8px' }}>
-                <FiFileText size={12} /> RESMİ DİJİTAL PROFORMA
+                <FiFileText size={12} /> Fiyat teklifi
               </div>
               <h1 style={{ margin: 0, fontSize: 'clamp(19px, 4.5vw, 24px)', fontWeight: '800', letterSpacing: '-0.02em' }}>{proposal.dealer_title}</h1>
               <p style={{ margin: '4px 0 0 0', opacity: 0.9, fontSize: '13px', color: '#f1f5f9' }}>{proposal.dealer_address}</p>
             </div>
             <div style={{ textAlign: 'right', background: 'rgba(15, 23, 42, 0.5)', padding: '10px 16px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.18)' }}>
-              <div style={{ fontSize: '11px', color: '#e2e8f0', fontWeight: 700 }}>Teklif Referansı</div>
+              <div style={{ fontSize: '11px', color: '#e2e8f0', fontWeight: 700 }}>Teklif no</div>
               <div style={{ fontSize: '16px', fontWeight: '800', letterSpacing: '0.5px', color: '#ffffff' }}>{proposal.invoice_number}</div>
               <div style={{ fontSize: '11px', color: '#e2e8f0', marginTop: '3px', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 4 }}>
                 <FiCalendar size={11} /> {proposal.date}
@@ -127,7 +127,7 @@ export default function PublicProposalView() {
           {/* Müşteri Ünvan Kutusu */}
           <div style={{ background: '#243b61', border: '1px solid rgba(148, 163, 184, 0.3)', borderRadius: '8px', padding: '16px', marginBottom: '20px' }}>
             <div style={{ fontSize: '11px', fontWeight: '800', color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '4px' }}>
-              Sayın Yetkili / Firma
+              Teklif verilen firma
             </div>
             <div style={{ fontSize: '18px', fontWeight: '800', color: '#ffffff' }}>
               {proposal.company_name}
@@ -142,20 +142,20 @@ export default function PublicProposalView() {
           {/* Araç ve Teknik Veriler */}
           <div style={{ marginBottom: '22px' }}>
             <div style={{ fontSize: '13px', fontWeight: '800', color: '#e2e8f0', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-              <FiTruck size={14} style={{ color: '#38bdf8' }} /> Teklif Edilen Araç & Teknik Donanım
+              <FiTruck size={14} style={{ color: '#38bdf8' }} /> Araç bilgileri
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '10px' }}>
               <div style={{ background: '#243b61', border: '1px solid rgba(148, 163, 184, 0.28)', padding: '12px 14px', borderRadius: '8px' }}>
-                <span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1', fontWeight: 700 }}>Araç Modeli</span>
+                <span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1', fontWeight: 700 }}>Model</span>
                 <strong style={{ fontSize: '14px', color: '#ffffff' }}>{proposal.vehicle_model}</strong>
               </div>
               <div style={{ background: '#243b61', border: '1px solid rgba(148, 163, 184, 0.28)', padding: '12px 14px', borderRadius: '8px' }}>
-                <span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1', fontWeight: 700 }}>Model Yılı / Motor</span>
+                <span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1', fontWeight: 700 }}>Model yılı / motor</span>
                 <strong style={{ fontSize: '14px', color: '#ffffff' }}>{proposal.model_year || '2026'} • {proposal.motor_power || 'Standard'}</strong>
               </div>
               <div style={{ background: '#243b61', border: '1px solid rgba(148, 163, 184, 0.28)', padding: '12px 14px', borderRadius: '8px' }}>
-                <span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1', fontWeight: 700 }}>Renk & Teslim Noktası</span>
-                <strong style={{ fontSize: '14px', color: '#ffffff' }}>{proposal.color || 'BEYAZ'} • {proposal.delivery_place || 'ERC Samsun'}</strong>
+                <span style={{ display: 'block', fontSize: '11px', color: '#cbd5e1', fontWeight: 700 }}>Renk / teslim yeri</span>
+                <strong style={{ fontSize: '14px', color: '#ffffff' }}>{proposal.color || 'Beyaz'} • {proposal.delivery_place || 'ERC Samsun'}</strong>
               </div>
             </div>
           </div>
@@ -175,20 +175,20 @@ export default function PublicProposalView() {
           }}>
             <div>
               <span style={{ fontSize: '12px', fontWeight: '800', color: '#34d399', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                Anahtar Teslim Net Fiyat (KDV Dahil)
+                Anahtar teslim fiyat (KDV dahil)
               </span>
               <div style={{ fontSize: 'clamp(24px, 5.5vw, 32px)', fontWeight: '900', color: '#ffffff', marginTop: '3px' }}>
                 {Number(proposal.grand_total).toLocaleString('tr-TR')} TL
               </div>
               {proposal.notes && proposal.notes.toLowerCase().includes('peşin alım indirimi') && (
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'rgba(16, 185, 129, 0.22)', color: '#6ee7b7', fontSize: '12px', fontWeight: 700, padding: '3px 9px', borderRadius: '6px', border: '1px solid rgba(16, 185, 129, 0.45)', marginTop: '8px' }}>
-                  <FiCheckCircle size={12} /> Özel Peşin Alım İndirimi Uygulanmıştır
+                  <FiCheckCircle size={12} /> Peşin alım indirimi uygulandı
                 </div>
               )}
             </div>
             {proposal.payment_terms && (
               <div style={{ background: '#172844', padding: '10px 14px', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.3)', maxWidth: '340px' }}>
-                <span style={{ fontSize: '11px', fontWeight: '800', color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.04em' }}>ÖDEME & FİNANSMAN SEÇENEĞİ</span>
+                <span style={{ fontSize: '11px', fontWeight: '800', color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Ödeme / finansman</span>
                 <div style={{ fontSize: '13px', color: '#ffffff', fontWeight: '600', marginTop: '3px', lineHeight: 1.4 }}>{proposal.payment_terms}</div>
               </div>
             )}
@@ -197,7 +197,7 @@ export default function PublicProposalView() {
           {/* Notlar & Satış Koşulları */}
           {proposal.notes && (
             <div style={{ background: '#172844', border: '1px solid rgba(148, 163, 184, 0.28)', borderRadius: '8px', padding: '14px', marginBottom: '24px' }}>
-              <span style={{ fontSize: '12px', fontWeight: '800', color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Önemli Notlar & Satış Koşulları:</span>
+              <span style={{ fontSize: '12px', fontWeight: '800', color: '#7dd3fc', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Notlar ve satış koşulları</span>
               <p style={{ margin: '5px 0 0 0', fontSize: '13px', color: '#f1f5f9', lineHeight: 1.6 }}>{proposal.notes}</p>
             </div>
           )}
@@ -219,8 +219,8 @@ export default function PublicProposalView() {
                 <FiUser size={20} />
               </div>
               <div>
-                <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 700 }}>Satış & Filo Danışmanınız</div>
-                <div style={{ fontSize: '16px', fontWeight: '800', color: '#ffffff' }}>{proposal.sales_rep_name ? proposal.sales_rep_name.replace(/Can Murat\s*ONAY/i, 'Satış Sorumlusu Can Murat') : 'Satış Sorumlusu Can Murat'}</div>
+                <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 700 }}>Satış sorumlunuz</div>
+                <div style={{ fontSize: '16px', fontWeight: '800', color: '#ffffff' }}>{proposal.sales_rep_name ? proposal.sales_rep_name.replace(/Can Murat\s*ONAY/i, 'Can Murat') : 'Can Murat'}</div>
                 <div style={{ fontSize: '12px', color: '#7dd3fc', fontWeight: 600, marginTop: 1 }}>IVECO ERC Samsun Otomotiv • 0544 622 59 31</div>
               </div>
             </div>
@@ -228,7 +228,7 @@ export default function PublicProposalView() {
             <div style={{ display: 'flex', gap: '10px', flex: '1 1 240px' }}>
               <button
                 type="button"
-                onClick={() => openWhatsAppChat('905446225931', `Merhaba Can Murat Bey, ${proposal.invoice_number} numaralı ${proposal.vehicle_model} teklifinizi inceledim. Detayları görüşmek isterim.`)}
+                onClick={() => openWhatsAppChat('905446225931', `Merhaba Can Murat Bey, ${proposal.invoice_number} numaralı ${proposal.vehicle_model} teklifinizi inceledim. Detayları konuşmak isterim.`)}
                 style={{
                   display: 'inline-flex', 
                   alignItems: 'center', 
@@ -246,7 +246,7 @@ export default function PublicProposalView() {
                   width: '100%'
                 }}
               >
-                <FiMessageSquare size={16} /> Satış Sorumlusu Can Murat ile WhatsApp'tan Görüş
+                <FiMessageSquare size={16} /> WhatsApp'tan yazın
               </button>
             </div>
           </div>
@@ -261,10 +261,10 @@ export default function PublicProposalView() {
         {/* Kurumsal Alt Bilgi */}
         <div style={{ background: '#172844', padding: '16px 24px', borderTop: '1px solid rgba(148, 163, 184, 0.25)', textAlign: 'center', fontSize: '11px', color: '#cbd5e1', lineHeight: 1.5 }}>
           <div style={{ fontWeight: 700, color: '#f1f5f9', marginBottom: '3px' }}>
-            IVECO Yetkili Satıcısı ERC Samsun Otomotiv San. ve Tic. A.Ş. • Dijital Satış Sistemi
+            ERC Samsun Otomotiv San. ve Tic. A.Ş. – IVECO yetkili satıcısı
           </div>
           <div>
-            * Bu teklif bilgilendirme amaçlı olup kesin satış taahhüdü teşkil etmez. Nihai araç fiyatı, teslim tarihi ve resmi banka kredi onay şartları IVECO ERC Samsun Otomotiv ile düzenlenecek resmi satış sözleşmesiyle kesinleşir.
+            Bu teklif bilgilendirme amaçlıdır, kesin satış taahhüdü değildir. Son fiyat, teslim tarihi ve banka kredi onayı satış sözleşmesiyle kesinleşir.
           </div>
         </div>
       </div>
