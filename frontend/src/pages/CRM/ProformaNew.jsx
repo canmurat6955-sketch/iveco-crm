@@ -260,7 +260,7 @@ export default function ProformaNew() {
               borderRadius: 'var(--radius-md)', 
               padding: '1rem', 
               fontWeight: 'bold',
-              fontSize: '1.2rem',
+              fontSize: '20px',
               color: '#10b981'
             }}>
               <span>Genel Toplam:</span>

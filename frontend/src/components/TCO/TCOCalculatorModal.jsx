@@ -209,7 +209,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
     }}>
       <div style={{
         background: '#ffffff', color: '#0f172a',
-        width: '100%', maxWidth: '860px', maxHeight: '92vh', borderRadius: '16px',
+        width: '100%', maxWidth: '860px', maxHeight: '92vh', borderRadius: '12px',
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', overflow: 'hidden',
         display: 'flex', flexDirection: 'column', border: '1px solid #e2e8f0'
       }}>
@@ -219,7 +219,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
           color: '#ffffff', padding: '18px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px' }}>
+            <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>
               📊
             </div>
             <div>
@@ -250,7 +250,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                 type="button"
                 onClick={() => setSegment('daily')}
                 style={{
-                  flex: '1 1 200px', padding: '8px 12px', borderRadius: '8px', border: 'none', fontWeight: '700', fontSize: '12.5px', cursor: 'pointer',
+                  flex: '1 1 200px', padding: '8px 12px', borderRadius: '8px', border: 'none', fontWeight: '700', fontSize: '13px', cursor: 'pointer',
                   background: segment === 'daily' ? '#059669' : '#e2e8f0', color: segment === 'daily' ? '#fff' : '#334155'
                 }}
               >
@@ -260,7 +260,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                 type="button"
                 onClick={() => setSegment('eurocargo')}
                 style={{
-                  flex: '1 1 200px', padding: '8px 12px', borderRadius: '8px', border: 'none', fontWeight: '700', fontSize: '12.5px', cursor: 'pointer',
+                  flex: '1 1 200px', padding: '8px 12px', borderRadius: '8px', border: 'none', fontWeight: '700', fontSize: '13px', cursor: 'pointer',
                   background: segment === 'eurocargo' ? '#059669' : '#e2e8f0', color: segment === 'eurocargo' ? '#fff' : '#334155'
                 }}
               >
@@ -270,7 +270,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                 type="button"
                 onClick={() => setSegment('sway')}
                 style={{
-                  flex: '1 1 200px', padding: '8px 12px', borderRadius: '8px', border: 'none', fontWeight: '700', fontSize: '12.5px', cursor: 'pointer',
+                  flex: '1 1 200px', padding: '8px 12px', borderRadius: '8px', border: 'none', fontWeight: '700', fontSize: '13px', cursor: 'pointer',
                   background: segment === 'sway' ? '#059669' : '#e2e8f0', color: segment === 'sway' ? '#fff' : '#334155'
                 }}
               >
@@ -342,7 +342,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
             <div style={{
               background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-              border: '2px solid #86efac', borderRadius: '14px', padding: '18px', textAlign: 'center'
+              border: '2px solid #86efac', borderRadius: '12px', padding: '18px', textAlign: 'center'
             }}>
               <span style={{ fontSize: '12px', fontWeight: '700', color: '#166534', textTransform: 'uppercase' }}>
                 {metrics.competitor1}'a Karşı {years} Yıllık Net Tasarruf
@@ -350,14 +350,14 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
               <div style={{ fontSize: '28px', fontWeight: '900', color: '#15803d', marginTop: '4px' }}>
                 +{Math.round(metrics.savingsVsFord).toLocaleString('tr-TR')} TL
               </div>
-              <span style={{ fontSize: '11.5px', color: '#166534', marginTop: '4px', display: 'block', fontWeight: 600 }}>
+              <span style={{ fontSize: '12px', color: '#166534', marginTop: '4px', display: 'block', fontWeight: 600 }}>
                 ({metrics.comp1SubNote})
               </span>
             </div>
 
             <div style={{
               background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
-              border: '2px solid #93c5fd', borderRadius: '14px', padding: '18px', textAlign: 'center'
+              border: '2px solid #93c5fd', borderRadius: '12px', padding: '18px', textAlign: 'center'
             }}>
               <span style={{ fontSize: '12px', fontWeight: '700', color: '#1e40af', textTransform: 'uppercase' }}>
                 {metrics.competitor2}'e Karşı {years} Yıllık Net Tasarruf
@@ -365,7 +365,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
               <div style={{ fontSize: '28px', fontWeight: '900', color: '#1d4ed8', marginTop: '4px' }}>
                 +{Math.round(metrics.savingsVsMerc).toLocaleString('tr-TR')} TL
               </div>
-              <span style={{ fontSize: '11.5px', color: '#1e40af', marginTop: '4px', display: 'block', fontWeight: 600 }}>
+              <span style={{ fontSize: '12px', color: '#1e40af', marginTop: '4px', display: 'block', fontWeight: 600 }}>
                 ({metrics.comp2SubNote})
               </span>
             </div>

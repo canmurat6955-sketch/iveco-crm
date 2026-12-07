@@ -73,8 +73,8 @@ export default function PersonalContacts() {
     <div className="animate-in">
       <div className="flex items-center justify-between mb-4" style={{ flexWrap: 'wrap', gap: 12 }}>
         <div>
-          <h2 style={{ fontSize: '1.4rem', fontWeight: 800 }}>Kişilerim</h2>
-          <p className="text-muted" style={{ fontSize: '0.82rem' }}>
+          <h2 style={{ fontSize: '24px', fontWeight: 800 }}>Kişilerim</h2>
+          <p className="text-muted" style={{ fontSize: '13px' }}>
             Telefon rehberinden gelen kişiler. Firma listesini ve Pipeline'ı etkilemez. Gerektiğinde tek tıkla firmaya dönüştürebilirsiniz.
           </p>
         </div>
@@ -89,7 +89,7 @@ export default function PersonalContacts() {
           onChange={e => onSearch(e.target.value)} style={{ paddingLeft: 34 }} />
         <FiSearch size={15} style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
       </div>
-      <div className="text-muted" style={{ fontSize: '0.78rem', marginBottom: 10 }}>
+      <div className="text-muted" style={{ fontSize: '12px', marginBottom: 10 }}>
         {loading ? 'Yükleniyor...' : `${data.total.toLocaleString('tr-TR')} kişi`}
       </div>
 
@@ -97,8 +97,8 @@ export default function PersonalContacts() {
         {data.items.map(c => (
           <div key={c.id} className="card" style={{ padding: '10px 14px', display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: 200 }}>
-              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{c.full_name}</div>
-              <div className="text-muted" style={{ fontSize: '0.78rem', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <div style={{ fontWeight: 700, fontSize: '14px' }}>{c.full_name}</div>
+              <div className="text-muted" style={{ fontSize: '12px', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <span>{c.phone || 'Telefon yok'}</span>
                 {c.city && <span>📍 {c.city}</span>}
                 {c.notes && <span style={{ maxWidth: 380, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>📝 {c.notes}</span>}
@@ -133,7 +133,7 @@ export default function PersonalContacts() {
       {data.total_pages > 1 && (
         <div className="flex items-center justify-center gap-3" style={{ marginTop: 16 }}>
           <button className="btn btn-sm btn-secondary" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>← Önceki</button>
-          <span className="text-muted" style={{ fontSize: '0.82rem' }}>{page} / {data.total_pages}</span>
+          <span className="text-muted" style={{ fontSize: '13px' }}>{page} / {data.total_pages}</span>
           <button className="btn btn-sm btn-secondary" disabled={page >= data.total_pages} onClick={() => setPage(p => p + 1)}>Sonraki →</button>
         </div>
       )}
@@ -170,7 +170,7 @@ export default function PersonalContacts() {
               <h3 style={{ fontWeight: 800 }}>Firmaya Dönüştür</h3>
               <button onClick={() => setConverting(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><FiX size={18} /></button>
             </div>
-            <p className="text-muted" style={{ fontSize: '0.8rem', marginBottom: 12 }}>
+            <p className="text-muted" style={{ fontSize: '13px', marginBottom: 12 }}>
               Firma kaydı Müşteri Havuzu'na eklenir. Pipeline'a almak isterseniz firma sayfasından "Pipeline'a Ekle" diyebilirsiniz.
             </p>
             <form onSubmit={doConvert}>

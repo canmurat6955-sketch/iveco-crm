@@ -233,7 +233,7 @@ export default function OfficeQuickAssistantDrawer() {
             alignItems: 'center',
             gap: '9px',
             fontWeight: 800,
-            fontSize: '0.82rem',
+            fontSize: '13px',
             cursor: 'pointer',
             boxShadow: '0 10px 28px rgba(2, 132, 199, 0.38)'
           }}
@@ -245,7 +245,7 @@ export default function OfficeQuickAssistantDrawer() {
             color: '#7dd3fc',
             padding: '2px 6px',
             borderRadius: '6px',
-            fontSize: '0.68rem'
+            fontSize: '11px'
           }}>
             Alt+K
           </span>
@@ -295,7 +295,7 @@ export default function OfficeQuickAssistantDrawer() {
                 <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>
                   Ofis Satış Asistanı (Satış Sorumlusu Can Murat)
                 </div>
-                <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
                   Telefon/WhatsApp kaydı gir veya konuşurken fiyat/argüman oku
                 </div>
               </div>
@@ -334,7 +334,7 @@ export default function OfficeQuickAssistantDrawer() {
                   background: activeTab === 'logger' ? '#0284c7' : 'rgba(255,255,255,0.05)',
                   color: activeTab === 'logger' ? '#fff' : '#94a3b8',
                   fontWeight: 800,
-                  fontSize: '0.73rem',
+                  fontSize: '12px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -354,7 +354,7 @@ export default function OfficeQuickAssistantDrawer() {
                   background: activeTab === 'cheatsheet' ? '#0284c7' : 'rgba(255,255,255,0.05)',
                   color: activeTab === 'cheatsheet' ? '#fff' : '#94a3b8',
                   fontWeight: 800,
-                  fontSize: '0.73rem',
+                  fontSize: '12px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -374,7 +374,7 @@ export default function OfficeQuickAssistantDrawer() {
                   background: activeTab === 'social' ? '#10b981' : 'rgba(255,255,255,0.05)',
                   color: activeTab === 'social' ? '#052e16' : '#94a3b8',
                   fontWeight: 800,
-                  fontSize: '0.73rem',
+                  fontSize: '12px',
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
@@ -403,7 +403,7 @@ export default function OfficeQuickAssistantDrawer() {
                         background: channel === 'call' ? 'rgba(2, 132, 199, 0.2)' : 'rgba(255,255,255,0.03)',
                         color: channel === 'call' ? '#38bdf8' : '#94a3b8',
                         fontWeight: 800,
-                        fontSize: '0.8rem',
+                        fontSize: '13px',
                         cursor: 'pointer'
                       }}
                     >
@@ -420,7 +420,7 @@ export default function OfficeQuickAssistantDrawer() {
                         background: channel === 'whatsapp' ? 'rgba(34, 197, 94, 0.18)' : 'rgba(255,255,255,0.03)',
                         color: channel === 'whatsapp' ? '#4ade80' : '#94a3b8',
                         fontWeight: 800,
-                        fontSize: '0.8rem',
+                        fontSize: '13px',
                         cursor: 'pointer'
                       }}
                     >
@@ -430,7 +430,7 @@ export default function OfficeQuickAssistantDrawer() {
 
                   {/* Telefon veya Firma Adı Yapıştır */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
+                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
                       1. Görüştüğün Telefon Numarasını, Firma Adını veya WhatsApp Mesajını Yapıştır:
                     </label>
                     <input
@@ -445,11 +445,11 @@ export default function OfficeQuickAssistantDrawer() {
                         background: 'rgba(15, 23, 42, 0.9)',
                         border: '1px solid rgba(56, 189, 248, 0.35)',
                         color: '#fff',
-                        fontSize: '0.86rem'
+                        fontSize: '14px'
                       }}
                     />
                     {searching && (
-                      <div style={{ fontSize: '0.72rem', color: '#38bdf8', marginTop: '4px' }}>
+                      <div style={{ fontSize: '12px', color: '#38bdf8', marginTop: '4px' }}>
                         CRM'de aranıyor...
                       </div>
                     )}
@@ -460,10 +460,10 @@ export default function OfficeQuickAssistantDrawer() {
                     <div style={{
                       background: 'rgba(16, 185, 129, 0.1)',
                       border: '1px solid rgba(16, 185, 129, 0.35)',
-                      borderRadius: '10px',
+                      borderRadius: '8px',
                       padding: '10px 12px'
                     }}>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#34d399', marginBottom: '6px' }}>
+                      <div style={{ fontSize: '12px', fontWeight: 800, color: '#34d399', marginBottom: '6px' }}>
                         ✅ Sistemde Eşleşen Müşteri ({matchedCustomers.length}):
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -485,8 +485,8 @@ export default function OfficeQuickAssistantDrawer() {
                               }}
                             >
                               <div>
-                                <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc' }}>{c.company_name}</div>
-                                <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>{c.city || 'Samsun'} • {c.phone || 'Tel yok'}</div>
+                                <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>{c.company_name}</div>
+                                <div style={{ fontSize: '11px', color: '#94a3b8' }}>{c.city || 'Samsun'} • {c.phone || 'Tel yok'}</div>
                               </div>
                               {isSel && <FiCheck size={16} color="#10b981" />}
                             </div>
@@ -500,13 +500,13 @@ export default function OfficeQuickAssistantDrawer() {
                     <div style={{
                       background: 'rgba(245, 158, 11, 0.1)',
                       border: '1px solid rgba(245, 158, 11, 0.35)',
-                      borderRadius: '10px',
+                      borderRadius: '8px',
                       padding: '10px 12px',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '8px'
                     }}>
-                      <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      <div style={{ fontSize: '12px', fontWeight: 800, color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <FiUserPlus size={14} /> Yeni Numara / Firma — Otomatik Müşteri Kartı Açılacak
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '8px' }}>
@@ -517,11 +517,11 @@ export default function OfficeQuickAssistantDrawer() {
                           placeholder="Firma veya Kişi Adı (Opsiyonel)"
                           style={{
                             padding: '8px 10px',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(255,255,255,0.15)',
                             color: '#fff',
-                            fontSize: '0.8rem'
+                            fontSize: '13px'
                           }}
                         />
                         <input
@@ -531,11 +531,11 @@ export default function OfficeQuickAssistantDrawer() {
                           placeholder="Şehir"
                           style={{
                             padding: '8px 10px',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(255,255,255,0.15)',
                             color: '#fff',
-                            fontSize: '0.8rem'
+                            fontSize: '13px'
                           }}
                         />
                       </div>
@@ -544,7 +544,7 @@ export default function OfficeQuickAssistantDrawer() {
 
                   {/* Hızlı Sonuç Etiketleri */}
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
+                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
                       2. Ne Konuşuldu? (Tek Tıkla Seç veya Sesle Yazdır):
                     </label>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
@@ -559,7 +559,7 @@ export default function OfficeQuickAssistantDrawer() {
                             background: 'rgba(56, 189, 248, 0.12)',
                             border: '1px solid rgba(56, 189, 248, 0.3)',
                             color: '#7dd3fc',
-                            fontSize: '0.72rem',
+                            fontSize: '12px',
                             fontWeight: 700,
                             cursor: 'pointer'
                           }}
@@ -570,7 +570,7 @@ export default function OfficeQuickAssistantDrawer() {
                     </div>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
-                      <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Görüşme Notu:</span>
+                      <span style={{ fontSize: '12px', color: '#94a3b8' }}>Görüşme Notu:</span>
                       <button
                         type="button"
                         onClick={toggleVoiceDictation}
@@ -580,7 +580,7 @@ export default function OfficeQuickAssistantDrawer() {
                           background: isListening ? '#ef4444' : 'rgba(16, 185, 129, 0.18)',
                           border: '1px solid rgba(16, 185, 129, 0.4)',
                           color: isListening ? '#fff' : '#34d399',
-                          fontSize: '0.72rem',
+                          fontSize: '12px',
                           fontWeight: 800,
                           cursor: 'pointer',
                           display: 'inline-flex',
@@ -604,7 +604,7 @@ export default function OfficeQuickAssistantDrawer() {
                         background: 'rgba(15, 23, 42, 0.9)',
                         border: '1px solid rgba(255,255,255,0.15)',
                         color: '#fff',
-                        fontSize: '0.82rem',
+                        fontSize: '13px',
                         resize: 'vertical'
                       }}
                     />
@@ -628,11 +628,11 @@ export default function OfficeQuickAssistantDrawer() {
                           onClick={() => setFollowUpDays(opt.days)}
                           style={{
                             padding: '7px 6px',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             border: followUpDays === opt.days ? '1.5px solid #38bdf8' : '1px solid rgba(255,255,255,0.1)',
                             background: followUpDays === opt.days ? 'rgba(2, 132, 199, 0.22)' : 'rgba(255,255,255,0.03)',
                             color: followUpDays === opt.days ? '#38bdf8' : '#94a3b8',
-                            fontSize: '0.72rem',
+                            fontSize: '12px',
                             fontWeight: 800,
                             cursor: 'pointer'
                           }}
@@ -652,12 +652,12 @@ export default function OfficeQuickAssistantDrawer() {
                       style={{
                         width: '100%',
                         padding: '11px',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         background: '#0284c7',
                         color: '#fff',
                         border: 'none',
                         fontWeight: 800,
-                        fontSize: '0.85rem',
+                        fontSize: '14px',
                         cursor: 'pointer'
                       }}
                     >
@@ -670,12 +670,12 @@ export default function OfficeQuickAssistantDrawer() {
                       style={{
                         width: '100%',
                         padding: '10px',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         background: 'rgba(16, 185, 129, 0.18)',
                         color: '#34d399',
                         border: '1px solid rgba(16, 185, 129, 0.45)',
                         fontWeight: 800,
-                        fontSize: '0.8rem',
+                        fontSize: '13px',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -694,31 +694,31 @@ export default function OfficeQuickAssistantDrawer() {
                   <div style={{
                     background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.9))',
                     border: '1px solid rgba(16, 185, 129, 0.4)',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     padding: '12px'
                   }}>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#34d399', marginBottom: '6px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 900, color: '#34d399', marginBottom: '6px' }}>
                       1.000.000 TL Ticari Kredi Hazır Taksit Tablosu
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', textAlign: 'center' }}>
-                      <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '7px' }}>
-                        <div style={{ fontSize: '0.68rem', color: '#94a3b8' }}>12 Ay (%0 Faiz)</div>
-                        <div style={{ fontSize: '0.84rem', fontWeight: 900, color: '#34d399' }}>83.333 ₺/Ay</div>
+                      <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '6px' }}>
+                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>12 Ay (%0 Faiz)</div>
+                        <div style={{ fontSize: '13px', fontWeight: 900, color: '#34d399' }}>83.333 ₺/Ay</div>
                       </div>
-                      <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '7px' }}>
-                        <div style={{ fontSize: '0.68rem', color: '#94a3b8' }}>24 Ay Vadeli</div>
-                        <div style={{ fontSize: '0.84rem', fontWeight: 900, color: '#38bdf8' }}>~56.500 ₺/Ay</div>
+                      <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '6px' }}>
+                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>24 Ay Vadeli</div>
+                        <div style={{ fontSize: '13px', fontWeight: 900, color: '#38bdf8' }}>~56.500 ₺/Ay</div>
                       </div>
-                      <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '7px' }}>
-                        <div style={{ fontSize: '0.68rem', color: '#94a3b8' }}>36 Ay Vadeli</div>
-                        <div style={{ fontSize: '0.84rem', fontWeight: 900, color: '#fbbf24' }}>~44.200 ₺/Ay</div>
+                      <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '6px' }}>
+                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>36 Ay Vadeli</div>
+                        <div style={{ fontSize: '13px', fontWeight: 900, color: '#fbbf24' }}>~44.200 ₺/Ay</div>
                       </div>
                     </div>
                   </div>
 
                   {/* Hızlı 2026 Fiyat Arama */}
                   <div>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px' }}>
                       2026 Model Hızlı Fiyat & %20 KDV Kalkanı Bak:
                     </div>
                     <input
@@ -733,7 +733,7 @@ export default function OfficeQuickAssistantDrawer() {
                         background: 'rgba(15, 23, 42, 0.9)',
                         border: '1px solid rgba(56, 189, 248, 0.3)',
                         color: '#fff',
-                        fontSize: '0.8rem',
+                        fontSize: '13px',
                         marginBottom: '8px'
                       }}
                     />
@@ -756,16 +756,16 @@ export default function OfficeQuickAssistantDrawer() {
                             }}
                           >
                             <div>
-                              <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#f8fafc' }}>{item.model}</div>
-                              <div style={{ fontSize: '0.68rem', color: '#94a3b8' }}>
+                              <div style={{ fontSize: '12px', fontWeight: 800, color: '#f8fafc' }}>{item.model}</div>
+                              <div style={{ fontSize: '11px', color: '#94a3b8' }}>
                                 {item.transmission} • {item.bodyLength} • %20 KDV Avantajı: <strong style={{ color: '#34d399' }}>{kdvShield.toLocaleString('tr-TR')} ₺</strong>
                               </div>
                             </div>
                             <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-                              <div style={{ fontSize: '0.82rem', fontWeight: 900, color: '#38bdf8' }}>
+                              <div style={{ fontSize: '13px', fontWeight: 900, color: '#38bdf8' }}>
                                 {price.toLocaleString('tr-TR')} ₺
                               </div>
-                              <div style={{ fontSize: '0.64rem', color: '#64748b' }}>Nakit / Kampanya</div>
+                              <div style={{ fontSize: '11px', color: '#64748b' }}>Nakit / Kampanya</div>
                             </div>
                           </div>
                         );
@@ -775,7 +775,7 @@ export default function OfficeQuickAssistantDrawer() {
 
                   {/* Telefonda Birebir Okunacak Hazır Argümanlar */}
                   <div>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px' }}>
                       Telefonda Müşteriye Birebir Okunacak İtiraz Cevapları:
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -784,16 +784,16 @@ export default function OfficeQuickAssistantDrawer() {
                           key={i}
                           style={{
                             padding: '10px 12px',
-                            borderRadius: '9px',
+                            borderRadius: '8px',
                             background: 'rgba(15, 23, 42, 0.85)',
                             borderLeft: '3px solid #38bdf8',
                             border: '1px solid rgba(255,255,255,0.08)'
                           }}
                         >
-                          <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#38bdf8', marginBottom: '4px' }}>
+                          <div style={{ fontSize: '12px', fontWeight: 800, color: '#38bdf8', marginBottom: '4px' }}>
                             {obj.title}
                           </div>
-                          <div style={{ fontSize: '0.74rem', color: '#e2e8f0', lineHeight: 1.45 }}>
+                          <div style={{ fontSize: '12px', color: '#e2e8f0', lineHeight: 1.45 }}>
                             "{obj.script}"
                           </div>
                         </div>
@@ -917,10 +917,10 @@ export default function OfficeQuickAssistantDrawer() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                       <div style={{
                         padding: '10px 12px',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         background: 'rgba(16, 185, 129, 0.12)',
                         border: '1px solid rgba(16, 185, 129, 0.35)',
-                        fontSize: '0.74rem',
+                        fontSize: '12px',
                         color: '#a7f3d0',
                         lineHeight: 1.45
                       }}>
@@ -932,7 +932,7 @@ export default function OfficeQuickAssistantDrawer() {
                           key={card.id}
                           style={{
                             padding: '12px',
-                            borderRadius: '10px',
+                            borderRadius: '8px',
                             background: 'rgba(15, 23, 42, 0.9)',
                             border: '1px solid rgba(255,255,255,0.08)',
                             borderLeft: `3px solid ${card.color}`,
@@ -941,17 +941,17 @@ export default function OfficeQuickAssistantDrawer() {
                             gap: '8px'
                           }}
                         >
-                          <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc' }}>
+                          <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
                             {card.badge}
                           </div>
-                          <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>
+                          <div style={{ fontSize: '11px', color: '#94a3b8' }}>
                             {card.desc}
                           </div>
                           <div style={{
                             padding: '6px 8px',
                             borderRadius: '6px',
                             background: 'rgba(2, 6, 23, 0.7)',
-                            fontSize: '0.7rem',
+                            fontSize: '11px',
                             color: '#38bdf8',
                             wordBreak: 'break-all',
                             fontFamily: 'monospace'
@@ -965,12 +965,12 @@ export default function OfficeQuickAssistantDrawer() {
                               style={{
                                 flex: 1,
                                 padding: '7px 10px',
-                                borderRadius: '7px',
+                                borderRadius: '6px',
                                 background: 'rgba(56, 189, 248, 0.16)',
                                 border: '1px solid rgba(56, 189, 248, 0.4)',
                                 color: '#38bdf8',
                                 fontWeight: 800,
-                                fontSize: '0.72rem',
+                                fontSize: '12px',
                                 cursor: 'pointer'
                               }}
                             >
@@ -982,12 +982,12 @@ export default function OfficeQuickAssistantDrawer() {
                               style={{
                                 flex: 1.3,
                                 padding: '7px 10px',
-                                borderRadius: '7px',
+                                borderRadius: '6px',
                                 background: '#10b981',
                                 border: 'none',
                                 color: '#052e16',
                                 fontWeight: 900,
-                                fontSize: '0.72rem',
+                                fontSize: '12px',
                                 cursor: 'pointer'
                               }}
                             >

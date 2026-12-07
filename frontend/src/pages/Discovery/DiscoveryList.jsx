@@ -540,9 +540,9 @@ export default function DiscoveryList() {
             className={`btn btn-sm ${selectedProvinceFilter === prov ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => handleProvinceFilterChange(prov)}
             style={{
-              borderRadius: 16,
+              borderRadius: 12,
               padding: '0.2rem 0.75rem',
-              fontSize: '0.78rem',
+              fontSize: '12px',
               fontWeight: selectedProvinceFilter === prov ? 700 : 500,
               whiteSpace: 'nowrap',
               flexShrink: 0
@@ -756,9 +756,9 @@ export default function DiscoveryList() {
 
       {['tenders', 'bodybuilders', 'new_registrations'].includes(activeTab) && (
         <div style={{
-          padding: '10px 14px', marginBottom: 14, borderRadius: 10,
+          padding: '10px 14px', marginBottom: 14, borderRadius: 8,
           background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245, 158, 11, 0.35)',
-          color: '#fbbf24', fontSize: 12.5, lineHeight: 1.5
+          color: '#fbbf24', fontSize: 13, lineHeight: 1.5
         }}>
           ⚠️ <strong>Doğrulanmamış örnek veri:</strong> Bu sekmedeki kayıtların bir kısmı demo amaçlı oluşturuldu
           (yetkili adı/telefon gerçek olmayabilir). Aramadan önce firmayı Google'da doğrulayın; kendi eklediğiniz kayıtlar etkilenmez.
@@ -1153,10 +1153,10 @@ export default function DiscoveryList() {
                   style={{
                     background: 'rgba(15, 23, 42, 0.85)',
                     color: '#ffffff',
-                    fontSize: '15px',
+                    fontSize: '16px',
                     fontWeight: 600,
                     padding: '12px 40px 12px 16px',
-                    borderRadius: 10,
+                    borderRadius: 8,
                     border: '1.5px solid rgba(59, 130, 246, 0.45)',
                     width: '100%',
                     boxSizing: 'border-box'
@@ -1266,7 +1266,7 @@ export default function DiscoveryList() {
                 marginTop: 16,
                 background: 'rgba(59, 130, 246, 0.1)',
                 border: '1px solid rgba(59, 130, 246, 0.3)',
-                borderRadius: 10,
+                borderRadius: 8,
                 padding: '12px 16px',
                 display: 'flex',
                 alignItems: 'center',
@@ -1334,7 +1334,7 @@ export default function DiscoveryList() {
                           <span className="badge" style={{
                             background: biz.verified === false ? 'rgba(245, 158, 11, 0.15)' : 'rgba(16, 185, 129, 0.15)',
                             color: biz.verified === false ? '#fbbf24' : '#34d399',
-                            fontSize: 10,
+                            fontSize: 11,
                             fontWeight: 600,
                             border: `1px solid ${biz.verified === false ? 'rgba(245, 158, 11, 0.35)' : 'rgba(16, 185, 129, 0.3)'}`
                           }} title={biz.verified === false ? 'Bu kaydın telefon/adres bilgisi doğrulanmadı. Aramadan önce Google\'da kontrol edin.' : ''}>
@@ -1346,13 +1346,13 @@ export default function DiscoveryList() {
                               target="_blank"
                               rel="noreferrer"
                               className="badge"
-                              style={{ fontSize: 10, background: 'rgba(59,130,246,0.15)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.3)', textDecoration: 'none' }}
+                              style={{ fontSize: 11, background: 'rgba(59,130,246,0.15)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.3)', textDecoration: 'none' }}
                             >
                               Google'da Doğrula
                             </a>
                           )}
                           {biz.sector && (
-                            <span className="badge badge-secondary" style={{ fontSize: 10 }}>
+                            <span className="badge badge-secondary" style={{ fontSize: 11 }}>
                               {biz.sector}
                             </span>
                           )}

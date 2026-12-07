@@ -189,7 +189,7 @@ export default function Pipeline() {
             background: 'rgba(0, 75, 147, 0.15)', 
             border: '1px solid rgba(0, 75, 147, 0.4)', 
             borderRadius: 6,
-            fontSize: '0.72rem',
+            fontSize: '12px',
             fontWeight: 700,
             letterSpacing: '0.05em',
             color: '#38bdf8',
@@ -209,7 +209,7 @@ export default function Pipeline() {
           }}>
             Ticari Araç Satış Hattı (Pipeline)
           </h1>
-          <p style={{ margin: '4px 0 0 0', fontSize: '0.86rem', color: '#e2e8f0', fontWeight: 500 }}>
+          <p style={{ margin: '4px 0 0 0', fontSize: '14px', color: '#e2e8f0', fontWeight: 500 }}>
             Yetki alanı fırsatları, teklif verilen filolar ve teslimat süreçleri takibi
           </p>
         </div>
@@ -225,7 +225,7 @@ export default function Pipeline() {
               alignItems: 'center', 
               gap: 6, 
               padding: '7px 12px', 
-              fontSize: '0.8rem',
+              fontSize: '13px',
               fontWeight: 700,
               background: '#243b61',
               border: '1px solid rgba(148, 163, 184, 0.35)',
@@ -245,7 +245,7 @@ export default function Pipeline() {
               alignItems: 'center', 
               gap: 6, 
               padding: '7px 14px', 
-              fontSize: '0.82rem', 
+              fontSize: '13px', 
               fontWeight: 700,
               border: '1px solid rgba(56, 189, 248, 0.4)',
               background: 'linear-gradient(180deg, #243b61 0%, #1b2d4d 100%)',
@@ -265,7 +265,7 @@ export default function Pipeline() {
               alignItems: 'center', 
               gap: 6, 
               padding: '7px 16px', 
-              fontSize: '0.82rem', 
+              fontSize: '13px', 
               fontWeight: 800,
               background: 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)',
               borderColor: '#38bdf8',
@@ -321,11 +321,11 @@ export default function Pipeline() {
               </div>
               <div style={{ minWidth: 0, flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#f1f5f9', fontWeight: 700 }}>{s.shortLabel}</span>
-                  <span style={{ fontSize: '0.74rem', color: '#7dd3fc', fontWeight: 700 }}>%{percentage}</span>
+                  <span style={{ fontSize: '13px', color: '#f1f5f9', fontWeight: 700 }}>{s.shortLabel}</span>
+                  <span style={{ fontSize: '12px', color: '#7dd3fc', fontWeight: 700 }}>%{percentage}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginTop: 2 }}>
-                  <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>{count}</span>
+                  <span style={{ fontSize: '20px', fontWeight: 800, color: '#ffffff' }}>{count}</span>
                   <span style={{ fontSize: '0.75rem', color: '#cbd5e1', fontWeight: 600 }}>Firma</span>
                 </div>
               </div>
@@ -350,7 +350,7 @@ export default function Pipeline() {
         {/* Yetki Alanı Şehir Seçicisi */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
           <span style={{ 
-            fontSize: '0.8rem', 
+            fontSize: '13px', 
             fontWeight: 800, 
             color: '#38bdf8', 
             display: 'inline-flex', 
@@ -365,8 +365,8 @@ export default function Pipeline() {
             onClick={() => setCityFilter('target_9')}
             style={{
               padding: '5px 11px',
-              borderRadius: 7,
-              fontSize: '0.78rem',
+              borderRadius: 6,
+              fontSize: '12px',
               fontWeight: 700,
               cursor: 'pointer',
               border: cityFilter === 'target_9' ? '1.5px solid #38bdf8' : '1px solid rgba(148, 163, 184, 0.35)',
@@ -383,8 +383,8 @@ export default function Pipeline() {
               onClick={() => setCityFilter(p)}
               style={{
                 padding: '5px 10px',
-                borderRadius: 7,
-                fontSize: '0.78rem',
+                borderRadius: 6,
+                fontSize: '12px',
                 fontWeight: cityFilter === p ? 800 : 600,
                 cursor: 'pointer',
                 border: cityFilter === p ? '1.5px solid #38bdf8' : '1px solid rgba(148, 163, 184, 0.3)',
@@ -400,8 +400,8 @@ export default function Pipeline() {
             onClick={() => setCityFilter('all')}
             style={{
               padding: '5px 10px',
-              borderRadius: 7,
-              fontSize: '0.78rem',
+              borderRadius: 6,
+              fontSize: '12px',
               fontWeight: cityFilter === 'all' ? 800 : 600,
               cursor: 'pointer',
               border: cityFilter === 'all' ? '1.5px solid #38bdf8' : '1px solid rgba(148, 163, 184, 0.3)',
@@ -423,11 +423,11 @@ export default function Pipeline() {
               placeholder="Firma veya telefon ara..."
               style={{ 
                 padding: '6px 10px 6px 30px', 
-                fontSize: '0.8rem', 
+                fontSize: '13px', 
                 width: 220,
                 background: '#13223b',
                 border: '1px solid rgba(148, 163, 184, 0.38)',
-                borderRadius: 7,
+                borderRadius: 6,
                 color: '#ffffff',
                 fontWeight: 500
               }}
@@ -438,11 +438,11 @@ export default function Pipeline() {
             type="submit" 
             style={{ 
               padding: '6px 14px', 
-              fontSize: '0.8rem', 
+              fontSize: '13px', 
               fontWeight: 700,
               background: '#243b61',
               border: '1px solid rgba(148, 163, 184, 0.38)',
-              borderRadius: 7,
+              borderRadius: 6,
               color: '#ffffff',
               cursor: 'pointer'
             }}
@@ -457,7 +457,7 @@ export default function Pipeline() {
         <div style={{ textAlign: 'center', padding: '5rem 2rem', color: '#e2e8f0' }}>
           <div className="loading-pulse" style={{ margin: '0 auto 14px auto', width: 32, height: 32 }}></div>
           <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '1rem' }}>Pipeline Verileri Taranıyor...</div>
-          <div style={{ fontSize: '0.84rem', color: '#cbd5e1', marginTop: 4 }}>Yetki alanı fırsatları ve teklif kayıtları derleniyor.</div>
+          <div style={{ fontSize: '13px', color: '#cbd5e1', marginTop: 4 }}>Yetki alanı fırsatları ve teklif kayıtları derleniyor.</div>
         </div>
       ) : (
         <div style={{ 
@@ -508,7 +508,7 @@ export default function Pipeline() {
                     <span style={{ 
                       fontWeight: 800, 
                       color: '#ffffff', 
-                      fontSize: '0.86rem',
+                      fontSize: '14px',
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis'
@@ -542,7 +542,7 @@ export default function Pipeline() {
                     <span style={{
                       background: stage.color, 
                       color: stage.key === 'proposal' || stage.key === 'lost' ? '#0f172a' : '#ffffff', 
-                      borderRadius: 10, 
+                      borderRadius: 8, 
                       padding: '1px 8px',
                       fontSize: '0.75rem', 
                       fontWeight: 800,
@@ -574,7 +574,7 @@ export default function Pipeline() {
                         textAlign: 'center', 
                         color: '#cbd5e1', 
                         padding: '2.5rem 1rem', 
-                        fontSize: '0.8rem',
+                        fontSize: '13px',
                         fontWeight: 600,
                         border: '1px dashed rgba(148, 163, 184, 0.35)',
                         borderRadius: 8,
@@ -614,7 +614,7 @@ export default function Pipeline() {
                           key={c.id} 
                           style={{
                             background: '#21375c', 
-                            borderRadius: 10, 
+                            borderRadius: 8, 
                             padding: '12px 13px', 
                             cursor: 'pointer',
                             border: '1px solid rgba(148, 163, 184, 0.28)', 
@@ -637,7 +637,7 @@ export default function Pipeline() {
                           <div onClick={() => navigate(`/customers/${c.id}`)}>
                             <div style={{ 
                               fontWeight: 800, 
-                              fontSize: '0.88rem', 
+                              fontSize: '14px', 
                               color: '#ffffff', 
                               lineHeight: 1.35,
                               marginBottom: 5,
@@ -648,7 +648,7 @@ export default function Pipeline() {
 
                             {/* İlçe/İl & Sektör */}
                             <div style={{ 
-                              fontSize: '0.76rem', 
+                              fontSize: '12px', 
                               color: '#e2e8f0', 
                               fontWeight: 600,
                               display: 'flex', 
@@ -666,7 +666,7 @@ export default function Pipeline() {
                             {/* Son Görüşme Notu (Endüstriyel Slate Bloğu) */}
                             {c.pipeline_note && (
                               <div style={{ 
-                                fontSize: '0.76rem', 
+                                fontSize: '12px', 
                                 color: '#ffffff', 
                                 fontWeight: 500,
                                 marginBottom: 8, 
@@ -676,7 +676,7 @@ export default function Pipeline() {
                                 borderLeft: '3px solid #fbbf24',
                                 lineHeight: 1.45
                               }}>
-                                <span style={{ color: '#fbbf24', fontSize: '0.67rem', display: 'block', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
+                                <span style={{ color: '#fbbf24', fontSize: '11px', display: 'block', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
                                   Görüşme Notu
                                 </span>
                                 {c.pipeline_note}
@@ -686,7 +686,7 @@ export default function Pipeline() {
                             {/* İletişim Telefonu */}
                             {c.phone && (
                               <div style={{ 
-                                fontSize: '0.78rem', 
+                                fontSize: '12px', 
                                 color: '#f1f5f9', 
                                 marginBottom: 8, 
                                 display: 'flex', 
@@ -710,9 +710,9 @@ export default function Pipeline() {
                           }}>
                             {/* Araç Segment Rozeti */}
                             <span style={{
-                              fontSize: '0.72rem', 
+                              fontSize: '12px', 
                               padding: '3px 8px', 
-                              borderRadius: 5, 
+                              borderRadius: 4, 
                               fontWeight: 700,
                               background: 'rgba(2, 132, 199, 0.22)',
                               color: '#bae6fd',
@@ -726,9 +726,9 @@ export default function Pipeline() {
 
                             {/* Öncelik / Skor Rozeti */}
                             <span style={{
-                              fontSize: '0.72rem', 
+                              fontSize: '12px', 
                               padding: '3px 8px', 
-                              borderRadius: 5, 
+                              borderRadius: 4, 
                               fontWeight: 800,
                               background: c.potential_score >= 70 ? 'rgba(16, 185, 129, 0.22)' : c.potential_score >= 50 ? 'rgba(245, 158, 11, 0.22)' : 'rgba(148, 163, 184, 0.22)',
                               color: c.potential_score >= 70 ? '#4ade80' : c.potential_score >= 50 ? '#fde047' : '#e2e8f0',
@@ -751,7 +751,7 @@ export default function Pipeline() {
                                 type="button"
                                 onClick={e => { e.stopPropagation(); handleWhatsApp(c); }}
                                 style={{ 
-                                  fontSize: '0.74rem', 
+                                  fontSize: '12px', 
                                   padding: '5px 9px', 
                                   borderRadius: 6, 
                                   border: '1px solid rgba(52, 211, 153, 0.45)', 
@@ -780,7 +780,7 @@ export default function Pipeline() {
                                       moveStage(c.id, STAGES[STAGES.findIndex(s => s.key === stage.key) + 1].key); 
                                     }}
                                     style={{ 
-                                      fontSize: '0.74rem', 
+                                      fontSize: '12px', 
                                       padding: '5px 10px', 
                                       borderRadius: 6, 
                                       border: `1px solid ${stage.borderColor}`, 
@@ -808,7 +808,7 @@ export default function Pipeline() {
                                     }
                                   }}
                                   style={{ 
-                                    fontSize: '0.74rem', 
+                                    fontSize: '12px', 
                                     padding: '5px 8px', 
                                     borderRadius: 6, 
                                     border: '1px solid rgba(203, 213, 225, 0.35)', 
@@ -829,7 +829,7 @@ export default function Pipeline() {
                                 type="button"
                                 onClick={e => { e.stopPropagation(); moveStage(c.id, 'lead'); }}
                                 style={{ 
-                                  fontSize: '0.74rem', 
+                                  fontSize: '12px', 
                                   padding: '5px 9px', 
                                   borderRadius: 6, 
                                   border: '1px solid rgba(56, 189, 248, 0.45)', 

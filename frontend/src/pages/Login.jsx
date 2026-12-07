@@ -147,7 +147,7 @@ export default function Login() {
           justifyContent: 'center',
           width: 50,
           height: 50,
-          borderRadius: 14,
+          borderRadius: 12,
           background: 'linear-gradient(135deg, rgba(37, 99, 235, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%)',
           border: '1px solid rgba(96, 165, 250, 0.3)',
           marginBottom: 12,
@@ -157,7 +157,7 @@ export default function Login() {
         </div>
 
         <h1 style={{
-          fontSize: 26,
+          fontSize: 28,
           fontWeight: 800,
           background: 'linear-gradient(135deg, #93c5fd 0%, #3b82f6 50%, #1d4ed8 100%)',
           WebkitBackgroundClip: 'text',
@@ -178,7 +178,7 @@ export default function Login() {
         <form onSubmit={handleSubmit}>
           <div className="form-group" style={{ textAlign: 'left', marginBottom: 18 }}>
             <label className="form-label" htmlFor="login-access-code" style={{
-              fontSize: 12.5,
+              fontSize: 13,
               fontWeight: 600,
               color: '#cbd5e1',
               marginBottom: 8,
@@ -205,7 +205,7 @@ export default function Login() {
                   fontWeight: 600,
                   letterSpacing: showPassword || !accessCode ? '1px' : '4px',
                   padding: '13px 44px 13px 16px',
-                  borderRadius: 10,
+                  borderRadius: 8,
                   background: 'rgba(15, 23, 42, 0.7)',
                   border: '1px solid rgba(255, 255, 255, 0.15)',
                   color: '#fff',
@@ -244,9 +244,9 @@ export default function Login() {
             style={{
               width: '100%',
               padding: '13px 16px',
-              borderRadius: 10,
+              borderRadius: 8,
               fontWeight: 700,
-              fontSize: 15,
+              fontSize: 16,
               background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
               border: 'none',
               color: '#fff',
@@ -274,7 +274,7 @@ export default function Login() {
             style={{
               width: '100%',
               padding: '10px 14px',
-              borderRadius: 10,
+              borderRadius: 8,
               background: 'rgba(16, 185, 129, 0.12)',
               border: '1px solid rgba(16, 185, 129, 0.38)',
               color: '#6ee7b7',
@@ -291,7 +291,7 @@ export default function Login() {
           <div style={{
             marginTop: 14,
             padding: '11px 13px',
-            borderRadius: 10,
+            borderRadius: 8,
             background: 'rgba(59, 130, 246, 0.12)',
             border: '1px solid rgba(59, 130, 246, 0.3)',
             color: '#93c5fd',
@@ -304,7 +304,7 @@ export default function Login() {
           }}>
             <FiRefreshCw size={16} className="animate-spin" style={{ flexShrink: 0, color: '#38bdf8' }} />
             <div>
-              <strong style={{ color: '#fff', display: 'block', fontSize: 12.5 }}>
+              <strong style={{ color: '#fff', display: 'block', fontSize: 13 }}>
                 {waitSeconds > 2 ? `Bulut sunucusu ile bağlantı kuruluyor (${waitSeconds} sn)...` : 'Sisteme bağlanılıyor...'}
               </strong>
               <span style={{ fontSize: 11, color: '#94a3b8' }}>

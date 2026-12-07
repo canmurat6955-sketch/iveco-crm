@@ -188,21 +188,21 @@ export default function VehicleManagement() {
         flexWrap: 'wrap', gap: 12, marginBottom: '1.5rem'
       }}>
         <div>
-          <h2 style={{ margin: 0, fontSize: '1.4rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: 10 }}>
+          <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: 10 }}>
             <FiTruck color="#38bdf8" /> IVECO Araç Yönetimi & Talep Zekâsı
           </h2>
-          <p style={{ margin: '4px 0 0 0', fontSize: '0.85rem', color: '#94a3b8' }}>
+          <p style={{ margin: '4px 0 0 0', fontSize: '14px', color: '#94a3b8' }}>
             Merkezi dinamik araç master verileri, bayi fiziksel stok envanteri ve müşteri talep analizleri
           </p>
         </div>
 
         {/* Tab Switcher */}
-        <div style={{ display: 'flex', gap: 6, background: '#1e293b', padding: 4, borderRadius: 10, border: '1px solid rgba(255,255,255,0.08)' }}>
+        <div style={{ display: 'flex', gap: 6, background: '#1e293b', padding: 4, borderRadius: 8, border: '1px solid rgba(255,255,255,0.08)' }}>
           <button
             type="button"
             onClick={() => setActiveTab('master')}
             style={{
-              padding: '8px 16px', borderRadius: 8, fontSize: '0.82rem', fontWeight: 700,
+              padding: '8px 16px', borderRadius: 8, fontSize: '13px', fontWeight: 700,
               border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6,
               background: activeTab === 'master' ? '#004B93' : 'transparent',
               color: activeTab === 'master' ? '#fff' : '#94a3b8'
@@ -214,7 +214,7 @@ export default function VehicleManagement() {
             type="button"
             onClick={() => setActiveTab('stock')}
             style={{
-              padding: '8px 16px', borderRadius: 8, fontSize: '0.82rem', fontWeight: 700,
+              padding: '8px 16px', borderRadius: 8, fontSize: '13px', fontWeight: 700,
               border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6,
               background: activeTab === 'stock' ? '#059669' : 'transparent',
               color: activeTab === 'stock' ? '#fff' : '#94a3b8'
@@ -226,7 +226,7 @@ export default function VehicleManagement() {
             type="button"
             onClick={() => { setActiveTab('reports'); loadReports(); }}
             style={{
-              padding: '8px 16px', borderRadius: 8, fontSize: '0.82rem', fontWeight: 700,
+              padding: '8px 16px', borderRadius: 8, fontSize: '13px', fontWeight: 700,
               border: 'none', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6,
               background: activeTab === 'reports' ? '#4f46e5' : 'transparent',
               color: activeTab === 'reports' ? '#fff' : '#94a3b8'
@@ -238,7 +238,7 @@ export default function VehicleManagement() {
             type="button"
             onClick={() => setShowChassisMatcher(true)}
             style={{
-              padding: '8px 16px', borderRadius: 8, fontSize: '0.82rem', fontWeight: 800,
+              padding: '8px 16px', borderRadius: 8, fontSize: '13px', fontWeight: 800,
               border: '1px solid rgba(56, 189, 248, 0.4)', cursor: 'pointer',
               background: 'linear-gradient(135deg, #0284c7 0%, #2563eb 100%)',
               color: '#fff', display: 'flex', alignItems: 'center', gap: 6,
@@ -287,7 +287,7 @@ export default function VehicleManagement() {
           </div>
 
           <div className="vm-table-wrap" style={{ overflowX: 'auto' }}>
-            <table className="table" style={{ width: '100%', fontSize: '0.85rem' }}>
+            <table className="table" style={{ width: '100%', fontSize: '14px' }}>
               <thead>
                 <tr>
                   <th>Grup</th>
@@ -383,7 +383,7 @@ export default function VehicleManagement() {
                       <span className="badge badge-green">{st.status}</span>
                     </div>
 
-                    <div style={{ display: 'flex', gap: 10, fontSize: '0.8rem', color: '#cbd5e1' }}>
+                    <div style={{ display: 'flex', gap: 10, fontSize: '13px', color: '#cbd5e1' }}>
                       <span>Model: {st.year}</span>
                       <span>Renk: {st.color}</span>
                       {st.list_price && (
@@ -406,7 +406,7 @@ export default function VehicleManagement() {
                       <button
                         className="btn btn-sm btn-primary"
                         onClick={() => setSelectedStockForMatch(st.id)}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: '0.78rem' }}
+                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: '12px' }}
                       >
                         <FiUsers size={13} /> Bu Araçla İlgilenen Müşteriler
                       </button>
@@ -434,10 +434,10 @@ export default function VehicleManagement() {
             <>
               {/* Total demand summary bar */}
               <div className="card" style={{ padding: '1.25rem', background: 'linear-gradient(90deg, rgba(30, 58, 138, 0.4), rgba(15, 23, 42, 0.8))' }}>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: 8 }}>
                   <FiBarChart2 size={18} color="#38bdf8" /> IVECO Müşteri Talep Dağılımı ve Trend Analizi
                 </h3>
-                <p style={{ margin: '4px 0 0 0', fontSize: '0.82rem', color: '#94a3b8' }}>
+                <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>
                   Toplam İncelenen Talep: <strong>{reports.total_interests} Araç İhtiyacı</strong>
                 </p>
               </div>
@@ -450,12 +450,12 @@ export default function VehicleManagement() {
                   <div style={{ padding: '1rem' }}>
                     {reports.by_group.map(it => (
                       <div key={it.key} style={{ marginBottom: 10 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: 4 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: 4 }}>
                           <span><strong>{it.label}</strong></span>
                           <span>{it.demand_count} müşteri (%{it.percentage})</span>
                         </div>
-                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 3 }}>
-                          <div style={{ width: `${it.percentage}%`, height: '100%', background: '#3b82f6', borderRadius: 3 }} />
+                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 4 }}>
+                          <div style={{ width: `${it.percentage}%`, height: '100%', background: '#3b82f6', borderRadius: 4 }} />
                         </div>
                       </div>
                     ))}
@@ -468,12 +468,12 @@ export default function VehicleManagement() {
                   <div style={{ padding: '1rem' }}>
                     {reports.by_model.slice(0, 6).map(it => (
                       <div key={it.key} style={{ marginBottom: 10 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: 4 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: 4 }}>
                           <span><strong>{it.label}</strong></span>
                           <span>{it.demand_count} müşteri (%{it.percentage})</span>
                         </div>
-                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 3 }}>
-                          <div style={{ width: `${it.percentage}%`, height: '100%', background: '#10b981', borderRadius: 3 }} />
+                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 4 }}>
+                          <div style={{ width: `${it.percentage}%`, height: '100%', background: '#10b981', borderRadius: 4 }} />
                         </div>
                       </div>
                     ))}
@@ -486,12 +486,12 @@ export default function VehicleManagement() {
                   <div style={{ padding: '1rem' }}>
                     {reports.by_interest_level.map(it => (
                       <div key={it.key} style={{ marginBottom: 10 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: 4 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: 4 }}>
                           <span><strong>{it.label}</strong></span>
                           <span>{it.demand_count} talep (%{it.percentage})</span>
                         </div>
-                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 3 }}>
-                          <div style={{ width: `${it.percentage}%`, height: '100%', background: '#f59e0b', borderRadius: 3 }} />
+                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 4 }}>
+                          <div style={{ width: `${it.percentage}%`, height: '100%', background: '#f59e0b', borderRadius: 4 }} />
                         </div>
                       </div>
                     ))}
@@ -504,12 +504,12 @@ export default function VehicleManagement() {
                   <div style={{ padding: '1rem' }}>
                     {reports.by_purchase_timeframe.map(it => (
                       <div key={it.key} style={{ marginBottom: 10 }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: 4 }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '13px', marginBottom: 4 }}>
                           <span><strong>{it.label}</strong></span>
                           <span>{it.demand_count} talep (%{it.percentage})</span>
                         </div>
-                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 3 }}>
-                          <div style={{ width: `${it.percentage}%`, height: '100%', background: '#8b5cf6', borderRadius: 3 }} />
+                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 4 }}>
+                          <div style={{ width: `${it.percentage}%`, height: '100%', background: '#8b5cf6', borderRadius: 4 }} />
                         </div>
                       </div>
                     ))}
@@ -537,7 +537,7 @@ export default function VehicleManagement() {
         }}>
           <div className="modal-card animate-in" style={{
             background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: 16, width: '100%', maxWidth: 640, maxHeight: '90vh',
+            borderRadius: 12, width: '100%', maxWidth: 640, maxHeight: '90vh',
             display: 'flex', flexDirection: 'column', overflow: 'hidden'
           }}>
             <div style={{ padding: '1.25rem', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between' }}>
@@ -683,7 +683,7 @@ export default function VehicleManagement() {
         }}>
           <div className="modal-card animate-in" style={{
             background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: 16, width: '100%', maxWidth: 540, padding: '1.5rem'
+            borderRadius: 12, width: '100%', maxWidth: 540, padding: '1.5rem'
           }}>
             <h3 style={{ margin: '0 0 1rem 0', color: '#f8fafc' }}>Yeni Stok Aracı Girişi</h3>
             <form onSubmit={handleSaveStock} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>

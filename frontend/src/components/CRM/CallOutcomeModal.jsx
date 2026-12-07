@@ -221,7 +221,7 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
                   gap: '5px',
                   padding: '5px 10px',
                   borderRadius: '20px',
-                  fontSize: '11.5px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   background: isListening ? 'rgba(239, 68, 68, 0.25)' : 'rgba(56, 189, 248, 0.16)',

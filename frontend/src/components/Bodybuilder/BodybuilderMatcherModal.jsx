@@ -155,7 +155,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
     }}>
       <div style={{
         background: '#ffffff', color: '#0f172a',
-        width: '100%', maxWidth: '850px', maxHeight: '92vh', borderRadius: '16px',
+        width: '100%', maxWidth: '850px', maxHeight: '92vh', borderRadius: '12px',
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', overflow: 'hidden',
         display: 'flex', flexDirection: 'column', border: '1px solid #e2e8f0'
       }}>
@@ -165,7 +165,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
           color: '#ffffff', padding: '18px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px' }}>
+            <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>
               🏗️
             </div>
             <div>
@@ -266,7 +266,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
           {/* Engine Output Matching Card */}
           <div style={{
             background: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)',
-            border: '2px solid #f59e0b', borderRadius: '14px', padding: '20px'
+            border: '2px solid #f59e0b', borderRadius: '12px', padding: '20px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
               <div>
@@ -281,7 +281,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
                 </p>
               </div>
 
-              <div style={{ background: '#ffffff', padding: '8px 14px', borderRadius: '10px', border: '1px solid #f59e0b', textAlign: 'right' }}>
+              <div style={{ background: '#ffffff', padding: '8px 14px', borderRadius: '8px', border: '1px solid #f59e0b', textAlign: 'right' }}>
                 <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>İç Kasa Ölçüleri</span>
                 <strong style={{ fontSize: '14px', color: '#0f172a' }}>{recommendation.innerDimensions}</strong>
               </div>
@@ -310,7 +310,7 @@ IVECO ERC Samsun Otomotiv - Can Murat Onay (0544 622 59 31)`;
             </h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
               {filteredBuilders.map((b, idx) => (
-                <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '12px' }}>
+                <div key={idx} style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '12px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <strong style={{ fontSize: '13px', color: '#0f172a' }}>{b.name}</strong>
                     <span style={{ fontSize: '11px', background: '#e0f2fe', color: '#0369a1', padding: '2px 6px', borderRadius: '4px', fontWeight: '600' }}>{b.city}</span>

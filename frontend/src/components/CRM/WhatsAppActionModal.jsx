@@ -517,7 +517,7 @@ export default function WhatsAppActionModal({
           background: 'var(--bg-card, #1e293b)',
           border: '1px solid var(--border-color, rgba(255, 255, 255, 0.1))',
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
-          borderRadius: 14,
+          borderRadius: 12,
           padding: '1.25rem'
         }}
       >
@@ -540,10 +540,10 @@ export default function WhatsAppActionModal({
               {step === 'post_action' ? <FiCheckCircle size={20} /> : <FiMessageSquare size={18} />}
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-primary)' }}>
                 {step === 'compose' ? 'WhatsApp Mesajı & Satış Pipeline' : 'WhatsApp Yönlendirildi · Bilgi Kartı'}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
                 {step === 'compose' ? "Yönlendirme yapıldığında müşteri doğrudan Satış Pipeline'ına işlenir." : "Müşteri Satış Pipeline'ına alındı, aşama ve iletişim özeti aşağıdadır."}
               </p>
             </div>
@@ -589,10 +589,10 @@ export default function WhatsAppActionModal({
               }}
             >
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--text-primary)' }}>
+                <div style={{ fontWeight: 700, fontSize: '14px', color: 'var(--text-primary)' }}>
                   {customerForm.company_name || customer.company_name || 'İsimsiz Firma'}
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: 2, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: 2, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                   {customerForm.contact_name && <span>👤 {customerForm.contact_name}</span>}
                   {targetPhone && <span>📱 {targetPhone}</span>}
                   {customerForm.landline_phone && <span>☎️ Sabit: {customerForm.landline_phone}</span>}
@@ -608,7 +608,7 @@ export default function WhatsAppActionModal({
 
             {/* Pipeline Hedef Aşaması Seçici */}
             <div style={{ marginBottom: '1rem' }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6, display: 'block' }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6, display: 'block' }}>
                 Eklenecek Pipeline Aşaması:
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
@@ -651,7 +651,7 @@ export default function WhatsAppActionModal({
 
             {/* IVECO Model Seçimi (Hızlı Seçim) */}
             <div style={{ marginBottom: '1rem' }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <FiTruck size={14} style={{ color: '#fbbf24' }} /> İlgilenilen IVECO Modeli:
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
@@ -663,7 +663,7 @@ export default function WhatsAppActionModal({
                     style={{
                       padding: '7px 8px',
                       borderRadius: 8,
-                      fontSize: '0.78rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       border: (selectedVehicle === m) ? '2px solid #fbbf24' : '1px solid var(--border-color)',
                       background: (selectedVehicle === m) ? 'rgba(251, 191, 36, 0.2)' : 'var(--bg-card)',
@@ -687,7 +687,7 @@ export default function WhatsAppActionModal({
             <div style={{
               marginBottom: '0.85rem',
               padding: '10px 12px',
-              borderRadius: '10px',
+              borderRadius: '8px',
               background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.9) 100%)',
               border: '1px solid rgba(16, 185, 129, 0.35)'
             }}>
@@ -703,7 +703,7 @@ export default function WhatsAppActionModal({
                     toast.success('Samimi Esnaf diliyle VIP link metni hazırlandı!');
                   }}
                   style={{
-                    fontSize: '0.74rem',
+                    fontSize: '12px',
                     padding: '7px 10px',
                     borderRadius: '8px',
                     background: 'rgba(16, 185, 129, 0.2)',
@@ -715,7 +715,7 @@ export default function WhatsAppActionModal({
                   }}
                 >
                   Samimi / Tanıdık Esnaf
-                  <div style={{ fontSize: '0.65rem', color: '#cbd5e1', fontWeight: 500, marginTop: 2 }}>
+                  <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 500, marginTop: 2 }}>
                     "Abi merhaba, hayırlı işler..."
                   </div>
                 </button>
@@ -727,7 +727,7 @@ export default function WhatsAppActionModal({
                     toast.success('Yeni Müşteri (İlk Temas) VIP link metni hazırlandı!');
                   }}
                   style={{
-                    fontSize: '0.74rem',
+                    fontSize: '12px',
                     padding: '7px 10px',
                     borderRadius: '8px',
                     background: 'rgba(2, 132, 199, 0.2)',
@@ -739,7 +739,7 @@ export default function WhatsAppActionModal({
                   }}
                 >
                   Yeni Müşteri (İlk Temas)
-                  <div style={{ fontSize: '0.65rem', color: '#cbd5e1', fontWeight: 500, marginTop: 2 }}>
+                  <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 500, marginTop: 2 }}>
                     Net, saygılı, 2026 fiyat & takas
                   </div>
                 </button>
@@ -751,7 +751,7 @@ export default function WhatsAppActionModal({
                     toast.success('Kurumsal Filo & %20 KDV VIP link metni hazırlandı!');
                   }}
                   style={{
-                    fontSize: '0.74rem',
+                    fontSize: '12px',
                     padding: '7px 10px',
                     borderRadius: '8px',
                     background: 'rgba(245, 158, 11, 0.18)',
@@ -763,7 +763,7 @@ export default function WhatsAppActionModal({
                   }}
                 >
                   Kurumsal Filo & %20 KDV
-                  <div style={{ fontSize: '0.65rem', color: '#cbd5e1', fontWeight: 500, marginTop: 2 }}>
+                  <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 500, marginTop: 2 }}>
                     Vergi kalkanı, TCO & çoklu alım
                   </div>
                 </button>
@@ -780,7 +780,7 @@ export default function WhatsAppActionModal({
                   type="button"
                   onClick={() => selectTemplate('teklif')}
                   className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.74rem', padding: '4px 10px' }}
+                  style={{ fontSize: '12px', padding: '4px 10px' }}
                 >
                   Fiyat Teklifi
                 </button>
@@ -788,7 +788,7 @@ export default function WhatsAppActionModal({
                   type="button"
                   onClick={() => selectTemplate('katalog')}
                   className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.74rem', padding: '4px 10px' }}
+                  style={{ fontSize: '12px', padding: '4px 10px' }}
                 >
                   Katalog & Broşür
                 </button>
@@ -796,7 +796,7 @@ export default function WhatsAppActionModal({
                   type="button"
                   onClick={() => selectTemplate('kampanya')}
                   className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.74rem', padding: '4px 10px' }}
+                  style={{ fontSize: '12px', padding: '4px 10px' }}
                 >
                   Kampanya Koşulları
                 </button>
@@ -804,7 +804,7 @@ export default function WhatsAppActionModal({
                   type="button"
                   onClick={() => selectTemplate('takip')}
                   className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.74rem', padding: '4px 10px' }}
+                  style={{ fontSize: '12px', padding: '4px 10px' }}
                 >
                   Karar Takibi
                 </button>
@@ -813,7 +813,7 @@ export default function WhatsAppActionModal({
                   onClick={() => selectTemplate('arac_secici')}
                   className="btn btn-sm"
                   style={{
-                    fontSize: '0.74rem',
+                    fontSize: '12px',
                     padding: '4px 10px',
                     background: 'rgba(2, 132, 199, 0.2)',
                     color: '#38bdf8',
@@ -850,14 +850,14 @@ export default function WhatsAppActionModal({
                   cursor: 'pointer',
                   color: showFinancing ? '#2563eb' : 'var(--text-color)',
                   fontWeight: 600,
-                  fontSize: '0.82rem'
+                  fontSize: '13px'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <FiCreditCard size={15} style={{ color: '#2563eb' }} />
                   <span>Banka Çatı Kampanyası & Finansman Ekle</span>
                   <span style={{
-                    fontSize: '0.7rem',
+                    fontSize: '11px',
                     padding: '2px 6px',
                     borderRadius: '4px',
                     background: isHeavyVehicle ? '#fef3c7' : '#e0f2fe',
@@ -873,7 +873,7 @@ export default function WhatsAppActionModal({
               {showFinancing && (
                 <div style={{ padding: '10px 14px 14px', borderTop: '1px solid rgba(59, 130, 246, 0.15)' }}>
                   {availableMatrices.length === 0 ? (
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
                       Bu araç grubu için henüz kayıtlı aktif çatı kampanyası bulunmuyor.
                     </div>
                   ) : (
@@ -885,7 +885,7 @@ export default function WhatsAppActionModal({
                         </label>
                         <select
                           className="form-input"
-                          style={{ fontSize: '0.82rem', padding: '6px 8px' }}
+                          style={{ fontSize: '13px', padding: '6px 8px' }}
                           value={activeMatrix?.id || ''}
                           onChange={e => {
                             const mId = Number(e.target.value);
@@ -921,7 +921,7 @@ export default function WhatsAppActionModal({
                                   }}
                                   className={`btn btn-sm ${isSel ? 'btn-primary' : 'btn-secondary'}`}
                                   style={{
-                                    fontSize: '0.76rem',
+                                    fontSize: '12px',
                                     padding: '3px 8px',
                                     fontWeight: isSel ? 600 : 400
                                   }}
@@ -950,7 +950,7 @@ export default function WhatsAppActionModal({
                                   onClick={() => setSelectedTermMonths(term.months)}
                                   className={`btn btn-sm ${isSel ? 'btn-primary' : 'btn-secondary'}`}
                                   style={{
-                                    fontSize: '0.76rem',
+                                    fontSize: '12px',
                                     padding: '4px 10px',
                                     display: 'inline-flex',
                                     flexDirection: 'column',
@@ -961,7 +961,7 @@ export default function WhatsAppActionModal({
                                   <span>
                                     {term.grace_months ? `${term.grace_months} Ay Ödemesiz + ` : ''}<strong>{term.months} Ay Vade</strong>
                                   </span>
-                                  <span style={{ fontSize: '0.7rem', opacity: 0.9 }}>
+                                  <span style={{ fontSize: '11px', opacity: 0.9 }}>
                                     {Number(term.monthly_payment).toLocaleString('tr-TR')} TL / Ay {term.rate ? `(${term.rate})` : ''}
                                   </span>
                                 </button>
@@ -979,7 +979,7 @@ export default function WhatsAppActionModal({
                             onClick={handleAppendFinancing}
                             className="btn btn-primary btn-sm"
                             style={{
-                              fontSize: '0.78rem',
+                              fontSize: '12px',
                               padding: '5px 12px',
                               display: 'inline-flex',
                               alignItems: 'center',
@@ -1001,7 +1001,7 @@ export default function WhatsAppActionModal({
             {/* WhatsApp Mesaj Metni + Sesli Dikte */}
             <div className="form-group mb-3">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 600, margin: 0 }}>
+                <label className="form-label" style={{ fontSize: '13px', fontWeight: 600, margin: 0 }}>
                   WhatsApp Mesaj Metni:
                 </label>
                 <VoiceInputButton
@@ -1015,14 +1015,14 @@ export default function WhatsAppActionModal({
                 value={message}
                 onChange={e => setMessage(e.target.value)}
                 placeholder="Müşteriye iletilecek WhatsApp mesajını yazın veya mikrofona konuşun..."
-                style={{ fontSize: '0.85rem', lineHeight: '1.4' }}
+                style={{ fontSize: '14px', lineHeight: '1.4' }}
               />
             </div>
 
             {/* Dahili CRM Notu */}
             <div className="form-group mb-3">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 600, margin: 0 }}>
+                <label className="form-label" style={{ fontSize: '13px', fontWeight: 600, margin: 0 }}>
                   Dahili Satış Notu (Pipeline kartında görünür):
                 </label>
                 <VoiceInputButton
@@ -1036,20 +1036,20 @@ export default function WhatsAppActionModal({
                 value={internalNote}
                 onChange={e => setInternalNote(e.target.value)}
                 placeholder="Örn: 2 adet Daily için özel indirimli teklif iletildi..."
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
             {/* Sonraki Takip Tarihi */}
             <div className="form-group mb-4">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                <label className="form-label" style={{ fontSize: '0.8rem', fontWeight: 600, margin: 0 }}>
+                <label className="form-label" style={{ fontSize: '13px', fontWeight: 600, margin: 0 }}>
                   Sonraki Takip Tarihi:
                 </label>
                 <div style={{ display: 'flex', gap: 4 }}>
-                  <button type="button" onClick={() => handleAddDays(3)} className="btn btn-secondary btn-sm" style={{ padding: '2px 6px', fontSize: '0.7rem' }}>+3 Gün</button>
-                  <button type="button" onClick={() => handleAddDays(7)} className="btn btn-secondary btn-sm" style={{ padding: '2px 6px', fontSize: '0.7rem' }}>+1 Hafta</button>
-                  <button type="button" onClick={() => handleAddDays(15)} className="btn btn-secondary btn-sm" style={{ padding: '2px 6px', fontSize: '0.7rem' }}>+15 Gün</button>
+                  <button type="button" onClick={() => handleAddDays(3)} className="btn btn-secondary btn-sm" style={{ padding: '2px 6px', fontSize: '11px' }}>+3 Gün</button>
+                  <button type="button" onClick={() => handleAddDays(7)} className="btn btn-secondary btn-sm" style={{ padding: '2px 6px', fontSize: '11px' }}>+1 Hafta</button>
+                  <button type="button" onClick={() => handleAddDays(15)} className="btn btn-secondary btn-sm" style={{ padding: '2px 6px', fontSize: '11px' }}>+15 Gün</button>
                 </div>
               </div>
               <input
@@ -1057,7 +1057,7 @@ export default function WhatsAppActionModal({
                 className="form-input"
                 value={nextFollowUp}
                 onChange={e => setNextFollowUp(e.target.value)}
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
@@ -1068,7 +1068,7 @@ export default function WhatsAppActionModal({
                 className="btn btn-secondary"
                 onClick={onClose}
                 disabled={submitting}
-                style={{ fontSize: '0.82rem' }}
+                style={{ fontSize: '13px' }}
               >
                 İptal
               </button>
@@ -1080,7 +1080,7 @@ export default function WhatsAppActionModal({
                     onClick={() => handleLaunchWhatsApp({ navigateDirectly: true })}
                     disabled={submitting}
                     className="btn btn-secondary"
-                    style={{ fontSize: '0.8rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                    style={{ fontSize: '13px', display: 'inline-flex', alignItems: 'center', gap: 5 }}
                     title="WhatsApp'ı aç ve doğrudan tam müşteri detay sayfasına yönlendir"
                   >
                     <FiExternalLink size={13} />
@@ -1094,7 +1094,7 @@ export default function WhatsAppActionModal({
                   disabled={submitting}
                   className="btn btn-success"
                   style={{
-                    fontSize: '0.88rem',
+                    fontSize: '14px',
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 7,
@@ -1148,11 +1148,11 @@ export default function WhatsAppActionModal({
                 <FiCheck size={24} />
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontWeight: 800, fontSize: '0.98rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <div style={{ fontWeight: 800, fontSize: '16px', color: '#10b981', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                   <span>WhatsApp Yönlendirildi · Satış Pipeline'ına Eklendi!</span>
-                  <span className="badge badge-green" style={{ fontSize: '0.7rem' }}>AKTİF TAKİPTE</span>
+                  <span className="badge badge-green" style={{ fontSize: '11px' }}>AKTİF TAKİPTE</span>
                 </div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 3 }}>
+                <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: 3 }}>
                   Müşteri <strong>{STAGE_LABELS[pipelineStage] || pipelineStage}</strong> aşamasına aktarıldı ve satış aktivitesi kaydedildi.
                 </div>
               </div>
@@ -1163,16 +1163,16 @@ export default function WhatsAppActionModal({
               style={{
                 background: 'var(--bg-input, #0f172a)',
                 border: '1px solid var(--border-color)',
-                borderRadius: 10,
+                borderRadius: 8,
                 padding: '10px 12px',
                 marginBottom: '1rem'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <span style={{ fontSize: '0.74rem', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                   Pipeline Aşaması (Değiştirmek için tıkla):
                 </span>
-                <span style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 700 }}>
+                <span style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>
                   {changingStage ? 'Güncelleniyor...' : STAGE_LABELS[pipelineStage] || pipelineStage}
                 </span>
               </div>
@@ -1186,7 +1186,7 @@ export default function WhatsAppActionModal({
                     style={{
                       padding: '8px 4px',
                       borderRadius: 8,
-                      fontSize: '0.74rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       border: pipelineStage === st.key ? `2px solid ${st.color}` : '1px solid var(--border-color)',
                       background: pipelineStage === st.key ? `${st.color}25` : 'rgba(255, 255, 255, 0.03)',
@@ -1200,7 +1200,7 @@ export default function WhatsAppActionModal({
                       transition: 'all 0.15s'
                     }}
                   >
-                    <span style={{ fontSize: '0.95rem' }}>{st.emoji}</span>
+                    <span style={{ fontSize: '16px' }}>{st.emoji}</span>
                     <span>{st.label}</span>
                   </button>
                 ))}
@@ -1212,53 +1212,53 @@ export default function WhatsAppActionModal({
               style={{
                 background: 'var(--bg-card, #1e293b)',
                 border: '1px solid var(--border-color)',
-                borderRadius: 10,
+                borderRadius: 8,
                 padding: '12px 14px',
                 marginBottom: '1rem'
               }}
             >
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                 <div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Firma / Müşteri:</span>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>Firma / Müşteri:</span>
+                  <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)' }}>
                     {customerForm.company_name || customer.company_name || '—'}
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Yetkili Kişi:</span>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>Yetkili Kişi:</span>
+                  <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-primary)' }}>
                     {customerForm.contact_name || customer.contact_name || 'Belirtilmedi'}
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Cep Telefonu (WhatsApp):</span>
-                  <a href={`tel:${targetPhone}`} style={{ fontSize: '0.85rem', fontWeight: 600, color: '#38bdf8', textDecoration: 'none' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>Cep Telefonu (WhatsApp):</span>
+                  <a href={`tel:${targetPhone}`} style={{ fontSize: '14px', fontWeight: 600, color: '#38bdf8', textDecoration: 'none' }}>
                     {targetPhone || '—'}
                   </a>
                 </div>
                 {customerForm.landline_phone && (
                   <div>
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Sabit Hat / Ofis:</span>
-                    <a href={`tel:${customerForm.landline_phone}`} style={{ fontSize: '0.85rem', fontWeight: 600, color: '#94a3b8', textDecoration: 'none' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>Sabit Hat / Ofis:</span>
+                    <a href={`tel:${customerForm.landline_phone}`} style={{ fontSize: '14px', fontWeight: 600, color: '#94a3b8', textDecoration: 'none' }}>
                       {customerForm.landline_phone}
                     </a>
                   </div>
                 )}
                 <div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Konum:</span>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>Konum:</span>
+                  <span style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>
                     {[customerForm.city || customer.city, customerForm.district || customer.district].filter(Boolean).join(' / ') || 'Belirtilmedi'}
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>İlgilenilen Araç:</span>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#fbbf24' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>İlgilenilen Araç:</span>
+                  <span style={{ fontSize: '14px', fontWeight: 600, color: '#fbbf24' }}>
                     {vehicleTitle || customerForm.current_fleet || 'IVECO Ticari Araç'}
                   </span>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'block' }}>Sonraki Takip:</span>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#10b981' }}>
+                  <span style={{ fontSize: '12px', color: 'var(--text-muted)', display: 'block' }}>Sonraki Takip:</span>
+                  <span style={{ fontSize: '14px', fontWeight: 700, color: '#10b981' }}>
                     {nextFollowUp || 'Planlanmadı'}
                   </span>
                 </div>
@@ -1271,11 +1271,11 @@ export default function WhatsAppActionModal({
                     marginTop: 10,
                     paddingTop: 10,
                     borderTop: '1px dashed var(--border-color)',
-                    fontSize: '0.78rem',
+                    fontSize: '12px',
                     color: 'var(--text-secondary)'
                   }}
                 >
-                  <span style={{ fontSize: '0.72rem', color: '#25d366', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, marginBottom: 4 }}>
+                  <span style={{ fontSize: '12px', color: '#25d366', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4, marginBottom: 4 }}>
                     İletilen WhatsApp Mesajı:
                   </span>
                   <div
@@ -1306,7 +1306,7 @@ export default function WhatsAppActionModal({
                 style={{
                   flex: '1 1 180px',
                   padding: '10px 14px',
-                  fontSize: '0.88rem',
+                  fontSize: '14px',
                   fontWeight: 800,
                   display: 'flex',
                   alignItems: 'center',
@@ -1331,7 +1331,7 @@ export default function WhatsAppActionModal({
                   style={{
                     flex: '1 1 140px',
                     padding: '10px 14px',
-                    fontSize: '0.84rem',
+                    fontSize: '13px',
                     fontWeight: 600,
                     display: 'flex',
                     alignItems: 'center',
@@ -1350,7 +1350,7 @@ export default function WhatsAppActionModal({
                 className="btn btn-secondary"
                 style={{
                   padding: '10px 12px',
-                  fontSize: '0.82rem',
+                  fontSize: '13px',
                   color: '#25d366',
                   display: 'flex',
                   alignItems: 'center',
@@ -1366,7 +1366,7 @@ export default function WhatsAppActionModal({
                 type="button"
                 onClick={onClose}
                 className="btn btn-secondary"
-                style={{ padding: '10px 14px', fontSize: '0.84rem' }}
+                style={{ padding: '10px 14px', fontSize: '13px' }}
               >
                 Kapat
               </button>
@@ -1387,7 +1387,7 @@ export default function WhatsAppActionModal({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   cursor: 'pointer',
-                  fontSize: '0.78rem',
+                  fontSize: '12px',
                   fontWeight: 600
                 }}
               >
@@ -1402,59 +1402,59 @@ export default function WhatsAppActionModal({
                 <form onSubmit={handleSaveCustomerRecord} style={{ padding: '12px', background: 'var(--bg-input, #0f172a)', borderTop: '1px solid var(--border-color)', display: 'flex', flexDirection: 'column', gap: 8 }}>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                     <div>
-                      <label className="form-label" style={{ fontSize: '0.72rem' }}>Vergi Numarası / TC</label>
+                      <label className="form-label" style={{ fontSize: '12px' }}>Vergi Numarası / TC</label>
                       <input
                         className="form-input"
                         value={customerForm.tax_number}
                         onChange={e => setCustomerForm({ ...customerForm, tax_number: e.target.value })}
                         placeholder="Vergi No"
-                        style={{ fontSize: '0.8rem' }}
+                        style={{ fontSize: '13px' }}
                       />
                     </div>
                     <div>
-                      <label className="form-label" style={{ fontSize: '0.72rem' }}>Vergi Dairesi</label>
+                      <label className="form-label" style={{ fontSize: '12px' }}>Vergi Dairesi</label>
                       <input
                         className="form-input"
                         value={customerForm.vergi_dairesi}
                         onChange={e => setCustomerForm({ ...customerForm, vergi_dairesi: e.target.value })}
                         placeholder="V. Dairesi"
-                        style={{ fontSize: '0.8rem' }}
+                        style={{ fontSize: '13px' }}
                       />
                     </div>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 8 }}>
                     <div>
-                      <label className="form-label" style={{ fontSize: '0.72rem' }}>Mevcut Filo / Araçlar</label>
+                      <label className="form-label" style={{ fontSize: '12px' }}>Mevcut Filo / Araçlar</label>
                       <input
                         className="form-input"
                         value={customerForm.current_fleet}
                         onChange={e => setCustomerForm({ ...customerForm, current_fleet: e.target.value })}
                         placeholder="Örn: 3 adet Daily, 1 çekici"
-                        style={{ fontSize: '0.8rem' }}
+                        style={{ fontSize: '13px' }}
                       />
                     </div>
                     <div>
-                      <label className="form-label" style={{ fontSize: '0.72rem' }}>Sektör</label>
+                      <label className="form-label" style={{ fontSize: '12px' }}>Sektör</label>
                       <input
                         className="form-input"
                         value={customerForm.sector}
                         onChange={e => setCustomerForm({ ...customerForm, sector: e.target.value })}
                         placeholder="Gıda, Nakliyat vb."
-                        style={{ fontSize: '0.8rem' }}
+                        style={{ fontSize: '13px' }}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="form-label" style={{ fontSize: '0.72rem' }}>Müşteri Görüşme Notu</label>
+                    <label className="form-label" style={{ fontSize: '12px' }}>Müşteri Görüşme Notu</label>
                     <textarea
                       className="form-textarea"
                       rows={2}
                       value={customerForm.sales_notes}
                       onChange={e => setCustomerForm({ ...customerForm, sales_notes: e.target.value })}
                       placeholder="Görüşme notları..."
-                      style={{ fontSize: '0.8rem' }}
+                      style={{ fontSize: '13px' }}
                     />
                   </div>
 
@@ -1463,7 +1463,7 @@ export default function WhatsAppActionModal({
                       type="submit"
                       disabled={savingCustomer}
                       className="btn btn-primary btn-sm"
-                      style={{ fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                      style={{ fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: 5 }}
                     >
                       <FiSave size={13} />
                       <span>{savingCustomer ? 'Kaydediliyor...' : customerSaved ? 'Kaydedildi ✓' : 'Bilgileri Kaydet'}</span>

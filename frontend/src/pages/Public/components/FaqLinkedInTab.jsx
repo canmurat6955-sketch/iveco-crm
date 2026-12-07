@@ -119,7 +119,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
       <div style={{
         background: 'linear-gradient(135deg, rgba(0, 119, 181, 0.25) 0%, rgba(15, 23, 42, 0.7) 100%)',
         border: '1px solid rgba(0, 119, 181, 0.45)',
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: '18px 20px',
         marginBottom: '20px',
         display: 'flex',
@@ -129,13 +129,13 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
         gap: '12px'
       }}>
         <div>
-          <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             IVECO ERC SAMSUN — MÜŞTERİ BİLGİ & DANIŞMA MERKEZİ
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '4px 0 2px', color: '#fff' }}>
             Ticari Araç Alıcılarının En Çok Merak Ettiği 10 Soru & Yanıtları
           </h2>
-          <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0 }}>
+          <p style={{ fontSize: '13px', color: '#94a3b8', margin: 0 }}>
             Ehliyetten kantara, çift teker mukavemetinden %0 faizli kredilere kadar tüm sorularınızın şeffaf yanıtları.
           </p>
         </div>
@@ -146,8 +146,8 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
           padding: '8px 14px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 700 }}>ŞEFFAF DANIŞMANLIK</div>
-          <div style={{ fontSize: '0.85rem', color: '#fff', fontWeight: 800 }}>Satış Sorumlusu Can Murat</div>
+          <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>ŞEFFAF DANIŞMANLIK</div>
+          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Satış Sorumlusu Can Murat</div>
         </div>
       </div>
 
@@ -165,7 +165,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
                 border: selectedCat === cat.id ? '1px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.1)',
                 borderRadius: '20px',
                 padding: '6px 14px',
-                fontSize: '0.76rem',
+                fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
                 transition: 'all 0.2s'
@@ -188,9 +188,9 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
               padding: '10px 12px 10px 36px',
               background: 'rgba(15, 23, 42, 0.75)',
               border: '1px solid rgba(255, 255, 255, 0.15)',
-              borderRadius: '10px',
+              borderRadius: '8px',
               color: '#fff',
-              fontSize: '0.82rem',
+              fontSize: '13px',
               outline: 'none'
             }}
           />
@@ -236,20 +236,20 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    fontSize: '0.74rem',
+                    fontSize: '12px',
                     fontWeight: 800,
                     flexShrink: 0
                   }}>
                     {idx + 1}
                   </span>
                   <div>
-                    <span style={{ fontSize: '0.90rem', fontWeight: 800, color: isOpen ? '#38bdf8' : '#f8fafc' }}>
+                    <span style={{ fontSize: '14px', fontWeight: 800, color: isOpen ? '#38bdf8' : '#f8fafc' }}>
                       {faq.question}
                     </span>
                     <span style={{
                       display: 'inline-block',
                       marginLeft: '8px',
-                      fontSize: '0.64rem',
+                      fontSize: '11px',
                       color: '#e2e8f0',
                       background: 'rgba(255, 255, 255, 0.08)',
                       padding: '2px 6px',
@@ -271,7 +271,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
                   borderTop: '1px solid rgba(255, 255, 255, 0.06)',
                   background: 'rgba(2, 6, 23, 0.5)'
                 }}>
-                  <div style={{ fontSize: '0.80rem', color: '#cbd5e1', lineHeight: 1.6, whiteSpace: 'pre-line' }}>
+                  <div style={{ fontSize: '13px', color: '#cbd5e1', lineHeight: 1.6, whiteSpace: 'pre-line' }}>
                     {faq.answer}
                   </div>
 
@@ -285,7 +285,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
                         color: '#4ade80',
                         borderRadius: '8px',
                         padding: '6px 12px',
-                        fontSize: '0.72rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         cursor: 'pointer',
                         display: 'inline-flex',
@@ -307,15 +307,15 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
       <div style={{
         background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 6, 23, 0.98) 100%)',
         border: '1px solid rgba(56, 189, 248, 0.35)',
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: '20px',
         textAlign: 'center'
       }}>
         <div style={{ fontSize: '1.5rem', marginBottom: '4px' }}>💬</div>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 6px' }}>
+        <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#f8fafc', margin: '0 0 6px' }}>
           Aklınıza Takılan Başka Bir Soru mu Var?
         </h3>
-        <p style={{ fontSize: '0.80rem', color: '#94a3b8', margin: '0 auto 14px', maxWidth: '520px', lineHeight: 1.45 }}>
+        <p style={{ fontSize: '13px', color: '#94a3b8', margin: '0 auto 14px', maxWidth: '520px', lineHeight: 1.45 }}>
           Filo yapınız, rotalarınız, özel kasa projeleriniz veya takas teklifleriniz için <strong>Satış Sorumlusu Can Murat</strong> sizinle iletişime geçsin.
         </p>
 
@@ -329,7 +329,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
               border: 'none',
               borderRadius: '25px',
               padding: '10px 20px',
-              fontSize: '0.82rem',
+              fontSize: '13px',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'inline-flex',
@@ -349,7 +349,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
               border: 'none',
               borderRadius: '25px',
               padding: '10px 20px',
-              fontSize: '0.82rem',
+              fontSize: '13px',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'inline-flex',

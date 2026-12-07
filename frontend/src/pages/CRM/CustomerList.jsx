@@ -256,14 +256,14 @@ export default function CustomerList() {
         gap: 6,
         flexWrap: 'wrap'
       }}>
-        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--accent-blue-light)', display: 'inline-flex', alignItems: 'center', gap: 4, marginRight: 4 }}>
+        <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent-blue-light)', display: 'inline-flex', alignItems: 'center', gap: 4, marginRight: 4 }}>
           <FiMapPin size={14} /> Yetki Alanı:
         </span>
         <button
           type="button"
           className={`btn btn-xs ${city === 'target_9' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => { setCity('target_9'); setPage(1); }}
-          style={{ borderRadius: 14, fontWeight: city === 'target_9' ? 700 : 500, fontSize: '0.75rem' }}
+          style={{ borderRadius: 12, fontWeight: city === 'target_9' ? 700 : 500, fontSize: '0.75rem' }}
         >
           Hedef 9 İl (Tümü)
         </button>
@@ -273,7 +273,7 @@ export default function CustomerList() {
             type="button"
             className={`btn btn-xs ${city === p ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => { setCity(p); setPage(1); }}
-            style={{ borderRadius: 14, fontWeight: city === p ? 700 : 500, fontSize: '0.75rem' }}
+            style={{ borderRadius: 12, fontWeight: city === p ? 700 : 500, fontSize: '0.75rem' }}
           >
             {p}
           </button>
@@ -282,7 +282,7 @@ export default function CustomerList() {
           type="button"
           className={`btn btn-xs ${city === 'all' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => { setCity('all'); setPage(1); }}
-          style={{ borderRadius: 14, fontWeight: city === 'all' ? 700 : 500, fontSize: '0.75rem' }}
+          style={{ borderRadius: 12, fontWeight: city === 'all' ? 700 : 500, fontSize: '0.75rem' }}
         >
           Tüm İller
         </button>
@@ -440,13 +440,13 @@ export default function CustomerList() {
                       )}
                     </div>
                     <div>
-                      <div style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                      <div style={{ fontWeight: 800, fontSize: '16px', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
                         <span>{c.company_name}</span>
                         {c.pipeline_note && c.pipeline_note.includes('Okundu') && (
                           <span style={{
                             background: '#dcfce7',
                             color: '#166534',
-                            fontSize: '0.65rem',
+                            fontSize: '11px',
                             fontWeight: 700,
                             padding: '1px 5px',
                             borderRadius: 4
@@ -455,7 +455,7 @@ export default function CustomerList() {
                           </span>
                         )}
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, fontSize: '13px', color: 'var(--text-muted)' }}>
                         <FiMapPin size={12} />
                         <span>{[c.district, c.city].filter(Boolean).join(' / ') || 'Konum belirtilmedi'}</span>
                         {c.sector && <span>• {c.sector}</span>}
@@ -471,14 +471,14 @@ export default function CustomerList() {
                         </span>
                       )}
                       {c.pipeline_stage === 'proposal' ? (
-                        <span className="badge badge-amber" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>Teklif</span>
+                        <span className="badge badge-amber" style={{ fontSize: '11px', padding: '1px 6px' }}>Teklif</span>
                       ) : c.pipeline_stage === 'contact' ? (
-                        <span className="badge badge-blue" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>Görüşme</span>
+                        <span className="badge badge-blue" style={{ fontSize: '11px', padding: '1px 6px' }}>Görüşme</span>
                       ) : c.pipeline_stage === 'lead' ? (
-                        <span className="badge badge-purple" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>Lead</span>
+                        <span className="badge badge-purple" style={{ fontSize: '11px', padding: '1px 6px' }}>Lead</span>
                       ) : null}
                     </div>
-                    <span style={{ fontSize: '0.7rem', fontWeight: 700, color: c.potential_score >= 50 ? '#10b981' : '#f59e0b' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: c.potential_score >= 50 ? '#10b981' : '#f59e0b' }}>
                       %{c.potential_score || 0}
                     </span>
                   </div>
@@ -657,7 +657,7 @@ export default function CustomerList() {
                       <span style={{
                         background: '#dcfce7',
                         color: '#166534',
-                        fontSize: '0.68rem',
+                        fontSize: '11px',
                         fontWeight: 700,
                         padding: '1px 6px',
                         borderRadius: 4,
@@ -690,17 +690,17 @@ export default function CustomerList() {
                 </td>
                 <td>
                   {c.pipeline_stage === 'proposal' ? (
-                    <span className="badge badge-amber" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>Teklif</span>
+                    <span className="badge badge-amber" style={{ fontSize: '12px', padding: '2px 8px' }}>Teklif</span>
                   ) : c.pipeline_stage === 'contact' ? (
-                    <span className="badge badge-blue" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>Görüşme</span>
+                    <span className="badge badge-blue" style={{ fontSize: '12px', padding: '2px 8px' }}>Görüşme</span>
                   ) : c.pipeline_stage === 'lead' ? (
-                    <span className="badge badge-purple" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>Lead</span>
+                    <span className="badge badge-purple" style={{ fontSize: '12px', padding: '2px 8px' }}>Lead</span>
                   ) : c.pipeline_stage === 'negotiation' ? (
-                    <span className="badge" style={{ background: 'rgba(249, 115, 22, 0.15)', color: '#f97316', fontSize: '0.72rem', padding: '2px 8px' }}>Pazarlık</span>
+                    <span className="badge" style={{ background: 'rgba(249, 115, 22, 0.15)', color: '#f97316', fontSize: '12px', padding: '2px 8px' }}>Pazarlık</span>
                   ) : c.pipeline_stage === 'won' ? (
-                    <span className="badge badge-green" style={{ fontSize: '0.72rem', padding: '2px 8px' }}>Kazanıldı</span>
+                    <span className="badge badge-green" style={{ fontSize: '12px', padding: '2px 8px' }}>Kazanıldı</span>
                   ) : (
-                    <span className="badge" style={{ background: 'rgba(148, 163, 184, 0.12)', color: '#94a3b8', fontSize: '0.7rem', padding: '2px 6px' }}>Havuz</span>
+                    <span className="badge" style={{ background: 'rgba(148, 163, 184, 0.12)', color: '#94a3b8', fontSize: '11px', padding: '2px 6px' }}>Havuz</span>
                   )}
                 </td>
                 <td className="hide-on-mobile">
@@ -733,7 +733,7 @@ export default function CustomerList() {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 4,
-                          fontSize: '0.72rem',
+                          fontSize: '12px',
                           fontWeight: 800,
                           whiteSpace: 'nowrap'
                         }}
@@ -760,7 +760,7 @@ export default function CustomerList() {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 4,
-                          fontSize: '0.72rem',
+                          fontSize: '12px',
                           fontWeight: 700,
                           transition: 'all 0.2s'
                         }}
@@ -788,7 +788,7 @@ export default function CustomerList() {
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: 3,
-                        fontSize: '0.72rem',
+                        fontSize: '12px',
                         fontWeight: 700
                       }}
                     >
@@ -869,7 +869,7 @@ export default function CustomerList() {
                     Konum Kaydedildi: Enlem: {parseFloat(form.latitude).toFixed(6)} | Boylam: {parseFloat(form.longitude).toFixed(6)}
                   </div>
                 ) : (
-                  <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 8, textAlign: 'center' }}>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8, textAlign: 'center' }}>
                     * Müşterinin yanındayken bu butona basarak GPS koordinatlarını otomatik kaydedebilirsiniz.
                   </div>
                 )}
@@ -918,7 +918,7 @@ export default function CustomerList() {
 
               {/* 🚚 İlgilenebileceği / Aradığı Araç */}
               <div style={{ background: 'rgba(59, 130, 246, 0.05)', border: '1px solid rgba(59, 130, 246, 0.25)', borderRadius: 8, padding: '0.85rem 1rem', marginBottom: 15 }}>
-                <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, color: '#60a5fa', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, color: '#60a5fa', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <FiTruck size={15} /> İlgilenebileceği / Aradığı Araç (Opsiyonel)
                 </div>
                 <div className="form-row">
@@ -1051,12 +1051,12 @@ export default function CustomerList() {
                   onMouseEnter={e => { e.currentTarget.style.borderColor = '#8b5cf6'; e.currentTarget.style.background = 'rgba(139,92,246,0.08)'; }}
                   onMouseLeave={e => { e.currentTarget.style.borderColor = 'transparent'; e.currentTarget.style.background = 'var(--bg-input)'; }}>
                   <div>
-                    <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{c.company_name}</div>
+                    <div style={{ fontWeight: 700, fontSize: '16px' }}>{c.company_name}</div>
                     <div className="text-xs text-muted" style={{ marginTop: 4 }}>
                       {c.city || '?'} • {c.sector || '?'} • {c.phone || 'Tel yok'}
                     </div>
                   </div>
-                  <span className="badge" style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', fontSize: '0.7rem' }}>
+                  <span className="badge" style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', fontSize: '11px' }}>
                     Ana Firma Yap
                   </span>
                 </div>

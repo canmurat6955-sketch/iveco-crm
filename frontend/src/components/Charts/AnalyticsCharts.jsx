@@ -8,7 +8,7 @@ const POTENTIAL_LABELS = { very_high: 'Çok Yüksek', high: 'Yüksek', medium: '
 const CustomTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div style={{ background: 'rgba(13,18,36,0.95)', border: '1px solid rgba(99,179,237,0.2)', borderRadius: 10, padding: '10px 14px', backdropFilter: 'blur(12px)' }}>
+    <div style={{ background: 'rgba(13,18,36,0.95)', border: '1px solid rgba(99,179,237,0.2)', borderRadius: 8, padding: '10px 14px', backdropFilter: 'blur(12px)' }}>
       <p style={{ color: '#e2e8f0', fontWeight: 600, fontSize: 13 }}>{payload[0].name || payload[0].payload?.name}</p>
       <p style={{ color: '#8a9bc0', fontSize: 12 }}>{payload[0].value}</p>
     </div>

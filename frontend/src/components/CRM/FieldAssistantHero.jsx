@@ -57,7 +57,7 @@ export default function FieldAssistantHero({
         background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.4) 50%, rgba(15, 23, 42, 0.95) 100%)',
         border: '1px solid rgba(56, 189, 248, 0.35)',
         boxShadow: '0 10px 30px -5px rgba(2, 132, 199, 0.25), 0 0 15px rgba(56, 189, 248, 0.1)',
-        borderRadius: 16,
+        borderRadius: 12,
         padding: isMobile ? '0.85rem' : '1.25rem',
         position: 'relative',
         overflow: 'hidden'
@@ -99,7 +99,7 @@ export default function FieldAssistantHero({
                 justifyContent: 'center',
                 width: 38,
                 height: 38,
-                borderRadius: 10,
+                borderRadius: 8,
                 background: 'linear-gradient(135deg, #0284c7, #2563eb)',
                 color: '#fff',
                 boxShadow: '0 0 15px rgba(2, 132, 199, 0.5)'
@@ -109,12 +109,12 @@ export default function FieldAssistantHero({
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, letterSpacing: '0.5px', color: '#f8fafc' }}>
+                <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800, letterSpacing: '0.5px', color: '#f8fafc' }}>
                   SAHA SATIŞ YÖNETİMİ & TİCARİ İSTİHBARAT
                 </h2>
                 <span 
                   style={{
-                    fontSize: '0.68rem',
+                    fontSize: '11px',
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     background: 'rgba(56, 189, 248, 0.2)',
@@ -127,7 +127,7 @@ export default function FieldAssistantHero({
                   Canlı Saha OS
                 </span>
               </div>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8' }}>
+              <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>
                 Bölgenizdeki fırsatları yönetin, rota ve ziyaretlerinizi tek merkezden yönlendirin
               </p>
             </div>
@@ -141,7 +141,7 @@ export default function FieldAssistantHero({
               gap: 8,
               background: 'rgba(15, 23, 42, 0.8)',
               padding: '6px 12px',
-              borderRadius: 10,
+              borderRadius: 8,
               border: '1px solid rgba(255, 255, 255, 0.12)'
             }}
           >
@@ -152,7 +152,7 @@ export default function FieldAssistantHero({
                 animation: gpsLoading ? 'spin 1s linear infinite' : 'none'
               }} 
             />
-            <span style={{ fontSize: '0.8rem', color: '#cbd5e1', fontWeight: 600 }}>
+            <span style={{ fontSize: '13px', color: '#cbd5e1', fontWeight: 600 }}>
               Konum:
             </span>
             <select
@@ -162,7 +162,7 @@ export default function FieldAssistantHero({
                 background: 'transparent',
                 border: 'none',
                 color: '#38bdf8',
-                fontSize: '0.85rem',
+                fontSize: '14px',
                 fontWeight: 700,
                 cursor: 'pointer',
                 outline: 'none'
@@ -260,7 +260,7 @@ export default function FieldAssistantHero({
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 borderRadius: 20,
                 padding: '3px 9px',
-                fontSize: '0.72rem',
+                fontSize: '12px',
                 color: '#cbd5e1',
                 cursor: 'pointer',
                 whiteSpace: 'nowrap',
@@ -315,7 +315,7 @@ export default function FieldAssistantHero({
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 800, color: '#38bdf8', letterSpacing: '-0.01em' }}>
             Teklif Gönder
           </span>
-          <span style={{ fontSize: '0.68rem', color: '#6ee7b7', fontWeight: 600 }}>1-Tıkla Proforma</span>
+          <span style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 600 }}>1-Tıkla Proforma</span>
         </button>
 
         {/* 2. KARTVİZİT TARA */}
@@ -341,7 +341,7 @@ export default function FieldAssistantHero({
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 800, color: '#f472b6', letterSpacing: '-0.01em' }}>
             Kartvizit Tara
           </span>
-          <span style={{ fontSize: '0.68rem', color: '#fbcfe8' }}>Kamera & OCR</span>
+          <span style={{ fontSize: '11px', color: '#fbcfe8' }}>Kamera & OCR</span>
         </button>
 
         {/* 3. MÜŞTERİ ARA */}
@@ -367,7 +367,7 @@ export default function FieldAssistantHero({
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 700, letterSpacing: '-0.01em' }}>
             Müşteri Portföyü
           </span>
-          <span style={{ fontSize: '0.68rem', color: '#94a3b8' }}>Firma Listesi</span>
+          <span style={{ fontSize: '11px', color: '#94a3b8' }}>Firma Listesi</span>
         </button>
 
         {/* 4. YAKINIMDAKİLER / RADAR */}
@@ -393,7 +393,7 @@ export default function FieldAssistantHero({
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 700, letterSpacing: '-0.01em', color: '#f8fafc' }}>
             GPS Radarı
           </span>
-          <span style={{ fontSize: '0.68rem', color: '#38bdf8', fontWeight: 600 }}>
+          <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 600 }}>
             {stats.nearby_5km ? `${stats.nearby_5km} Müşteri (5 km)` : 'Yakındaki Firmalar'}
           </span>
         </button>
@@ -421,7 +421,7 @@ export default function FieldAssistantHero({
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 700, letterSpacing: '-0.01em' }}>
             Günün Rotası
           </span>
-          <span style={{ fontSize: '0.68rem', color: '#94a3b8' }}>Güzergah & Sıra</span>
+          <span style={{ fontSize: '11px', color: '#94a3b8' }}>Güzergah & Sıra</span>
         </button>
 
         {/* 6. ZİYARET BAŞLAT */}
@@ -448,7 +448,7 @@ export default function FieldAssistantHero({
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 800, color: '#34d399', letterSpacing: '-0.01em' }}>
             + Ziyaret Başlat
           </span>
-          <span style={{ fontSize: '0.68rem', color: '#a7f3d0' }}>GPS Konumlu</span>
+          <span style={{ fontSize: '11px', color: '#a7f3d0' }}>GPS Konumlu</span>
         </button>
       </div>
     </div>

@@ -239,7 +239,7 @@ export default function Workbench() {
         {/* Sekmeler */}
         <div style={{
           display: 'flex', background: 'rgba(255,255,255,0.05)', padding: '4px',
-          borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)', gap: '4px'
+          borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)', gap: '4px'
         }}>
           {[
             { id: 'today', label: 'Bugün Aranacaklar', icon: FiPhone, badge: todayData?.total },
@@ -265,7 +265,7 @@ export default function Workbench() {
                 <span>{tab.label}</span>
                 {tab.badge !== undefined && tab.badge > 0 && (
                   <span style={{
-                    padding: '1px 6px', borderRadius: '10px', fontSize: '11px',
+                    padding: '1px 6px', borderRadius: '8px', fontSize: '11px',
                     background: active ? 'rgba(255,255,255,0.25)' : 'rgba(255,255,255,0.1)',
                     color: active ? '#fff' : '#cbd5e1'
                   }}>
@@ -344,7 +344,7 @@ export default function Workbench() {
                           color: serialVipOpen ? '#e2e8f0' : '#052e16',
                           border: 'none',
                           fontWeight: 800,
-                          fontSize: '12.5px',
+                          fontSize: '13px',
                           cursor: 'pointer'
                         }}
                       >
@@ -357,7 +357,7 @@ export default function Workbench() {
                         <div style={{
                           background: 'rgba(15, 23, 42, 0.85)',
                           border: '1px solid rgba(52, 211, 153, 0.35)',
-                          borderRadius: '10px',
+                          borderRadius: '8px',
                           padding: '14px 16px',
                           display: 'flex',
                           flexDirection: 'column',
@@ -389,7 +389,7 @@ export default function Workbench() {
                                   style={{
                                     padding: '6px 11px',
                                     borderRadius: '999px',
-                                    fontSize: '11.5px',
+                                    fontSize: '12px',
                                     fontWeight: 800,
                                     cursor: 'pointer',
                                     background: serialVipTone === t.id ? '#10b981' : 'rgba(255,255,255,0.06)',
@@ -414,10 +414,10 @@ export default function Workbench() {
                               <div style={{ fontSize: '11px', color: '#34d399', fontWeight: 700, textTransform: 'uppercase' }}>
                                 Sıradaki Firma ({Math.min(serialVipIndex + 1, vipQueue.length)} / {vipQueue.length})
                               </div>
-                              <div style={{ fontSize: '17px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>
+                              <div style={{ fontSize: '18px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>
                                 {currentVipTarget.company_name}
                               </div>
-                              <div style={{ fontSize: '12.5px', color: '#94a3b8', marginTop: '3px' }}>
+                              <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '3px' }}>
                                 📍 {currentVipTarget.city || 'Samsun'}{currentVipTarget.district ? ` / ${currentVipTarget.district}` : ''} • 📞 {currentVipTarget.phone} • 🏷️ {currentVipTarget.sector || 'Ticari Filo'}
                               </div>
                             </div>
@@ -431,7 +431,7 @@ export default function Workbench() {
                                 }}
                                 style={{
                                   padding: '10px 16px',
-                                  borderRadius: '9px',
+                                  borderRadius: '8px',
                                   background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                                   color: '#052e16',
                                   border: 'none',
@@ -451,7 +451,7 @@ export default function Workbench() {
                                 onClick={() => setSerialVipIndex(prev => (prev + 1) % Math.max(1, vipQueue.length))}
                                 style={{
                                   padding: '10px 12px',
-                                  borderRadius: '9px',
+                                  borderRadius: '8px',
                                   background: 'rgba(255,255,255,0.08)',
                                   color: '#cbd5e1',
                                   border: '1px solid rgba(255,255,255,0.14)',
@@ -481,29 +481,29 @@ export default function Workbench() {
                 gap: '16px', marginBottom: '24px'
               }}>
                 <div style={{
-                  background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '10px',
+                  background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '8px',
                   border: '1px solid rgba(255,255,255,0.08)'
                 }}>
                   <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>TOPLAM PLANLANAN</div>
-                  <div style={{ fontSize: '26px', fontWeight: 800, color: '#38bdf8', marginTop: '4px' }}>
+                  <div style={{ fontSize: '28px', fontWeight: 800, color: '#38bdf8', marginTop: '4px' }}>
                     {todayData.total}
                   </div>
                 </div>
                 <div style={{
-                  background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '10px',
+                  background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '8px',
                   border: '1px solid rgba(255,255,255,0.08)'
                 }}>
                   <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>BUGÜN YAPILAN GÖRÜŞMELER</div>
-                  <div style={{ fontSize: '26px', fontWeight: 800, color: '#10b981', marginTop: '4px' }}>
+                  <div style={{ fontSize: '28px', fontWeight: 800, color: '#10b981', marginTop: '4px' }}>
                     {todayData.done_today}
                   </div>
                 </div>
                 <div style={{
-                  background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '10px',
+                  background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '8px',
                   border: '1px solid rgba(255,255,255,0.08)'
                 }}>
                   <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>GECİKEN / BEKLEYEN TAKİP</div>
-                  <div style={{ fontSize: '26px', fontWeight: 800, color: '#f59e0b', marginTop: '4px' }}>
+                  <div style={{ fontSize: '28px', fontWeight: 800, color: '#f59e0b', marginTop: '4px' }}>
                     {todayData.followups?.length || 0}
                   </div>
                 </div>
@@ -573,7 +573,7 @@ export default function Workbench() {
           {/* Filtre ve Arama */}
           <div style={{
             display: 'flex', gap: '12px', marginBottom: '20px', flexWrap: 'wrap',
-            background: 'var(--bg-card, #1e293b)', padding: '14px', borderRadius: '10px',
+            background: 'var(--bg-card, #1e293b)', padding: '14px', borderRadius: '8px',
             border: '1px solid rgba(255,255,255,0.08)'
           }}>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -642,7 +642,7 @@ export default function Workbench() {
                   <div
                     key={c.id}
                     style={{
-                      background: 'var(--bg-card, #1e293b)', padding: '14px 18px', borderRadius: '10px',
+                      background: 'var(--bg-card, #1e293b)', padding: '14px 18px', borderRadius: '8px',
                       border: '1px solid rgba(255,255,255,0.08)', display: 'flex',
                       alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px'
                     }}
@@ -703,12 +703,12 @@ export default function Workbench() {
       {activeTab === 'name_cleanup' && (
         <div>
           <div style={{
-            background: 'var(--bg-card, #1e293b)', padding: '16px 20px', borderRadius: '10px',
+            background: 'var(--bg-card, #1e293b)', padding: '16px 20px', borderRadius: '8px',
             border: '1px solid rgba(255,255,255,0.08)', marginBottom: '20px',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px'
           }}>
             <div>
-              <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700 }}>
                 Firma Adı İyileştirme Önerileri ({cleanupData.total} Firma)
               </h3>
               <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: '13px' }}>
@@ -754,7 +754,7 @@ export default function Workbench() {
                   <div
                     key={it.id}
                     style={{
-                      background: 'var(--bg-card, #1e293b)', padding: '16px 20px', borderRadius: '10px',
+                      background: 'var(--bg-card, #1e293b)', padding: '16px 20px', borderRadius: '8px',
                       border: `1.5px solid ${isSelected ? '#0284c7' : 'rgba(255,255,255,0.08)'}`,
                       display: 'flex', alignItems: 'flex-start', gap: '14px'
                     }}
@@ -834,10 +834,10 @@ export default function Workbench() {
       {activeTab === 'duplicates' && (
         <div>
           <div style={{
-            background: 'var(--bg-card, #1e293b)', padding: '16px 20px', borderRadius: '10px',
+            background: 'var(--bg-card, #1e293b)', padding: '16px 20px', borderRadius: '8px',
             border: '1px solid rgba(255,255,255,0.08)', marginBottom: '20px'
           }}>
-            <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700 }}>
+            <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700 }}>
               Mükerrer Kayıt Birleştirme ({duplicateData.total_groups} Grup / {duplicateData.extra_records} Fazla Kayıt)
             </h3>
             <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: '13px' }}>
@@ -858,7 +858,7 @@ export default function Workbench() {
                   <div
                     key={gIdx}
                     style={{
-                      background: 'var(--bg-card, #1e293b)', padding: '16px 20px', borderRadius: '10px',
+                      background: 'var(--bg-card, #1e293b)', padding: '16px 20px', borderRadius: '8px',
                       border: '1px solid rgba(255,255,255,0.08)'
                     }}
                   >
@@ -966,7 +966,7 @@ function renderCallCard(c, onRefresh, openWhatsAppModal, openCallModal) {
     <div
       key={c.id}
       style={{
-        background: 'var(--bg-card, #1e293b)', borderRadius: '10px',
+        background: 'var(--bg-card, #1e293b)', borderRadius: '8px',
         border: '1px solid rgba(255,255,255,0.08)', padding: '14px 16px',
         display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '10px'
       }}

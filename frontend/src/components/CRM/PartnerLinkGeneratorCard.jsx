@@ -1207,13 +1207,13 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
           <div style={{
             width: '40px',
             height: '40px',
-            borderRadius: '11px',
+            borderRadius: '12px',
             background: 'linear-gradient(135deg, #0284c7 0%, #10b981 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             color: '#fff',
-            fontSize: '1.2rem',
+            fontSize: '20px',
             boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)'
           }}>
             <FiShare2 size={20} />
@@ -1228,7 +1228,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 background: 'rgba(16, 185, 129, 0.2)',
                 border: '1px solid rgba(16, 185, 129, 0.45)',
                 color: '#34d399',
-                fontSize: '0.68rem',
+                fontSize: '11px',
                 fontWeight: 800,
                 padding: '2px 8px',
                 borderRadius: '999px'
@@ -1236,7 +1236,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 WA • Mali Müşavir (SMMM) • Facebook Grupları • SİMDER/Oda • Yıl Sonu KDV Taraması
               </span>
             </div>
-            <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '2px' }}>
+            <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
               İstediğin mecrayı, mali müşavir protokolünü veya eski müşteri KDV taramasını seç; tıklayan herkes Canlı Müşteri Ayak İzine hangi linkten geldiğiyle düşsün!
             </div>
           </div>
@@ -1250,7 +1250,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
             color: '#cbd5e1',
             borderRadius: '8px',
             padding: '6px 10px',
-            fontSize: '0.74rem',
+            fontSize: '12px',
             fontWeight: 700,
             display: 'inline-flex',
             alignItems: 'center',
@@ -1271,7 +1271,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
             gap: '8px',
             background: 'rgba(2, 6, 23, 0.65)',
             padding: '5px',
-            borderRadius: '11px',
+            borderRadius: '12px',
             border: '1px solid rgba(255,255,255,0.08)'
           }}>
             <button
@@ -1374,14 +1374,14 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         }}
                         style={{
                           padding: '10px 8px',
-                          borderRadius: '10px',
+                          borderRadius: '8px',
                           background: isSel
                             ? 'linear-gradient(135deg, rgba(2, 132, 199, 0.35) 0%, rgba(15, 23, 42, 0.95) 100%)'
                             : 'rgba(15, 23, 42, 0.8)',
                           border: isSel ? `2px solid ${ch.color}` : '1px solid rgba(148, 163, 184, 0.2)',
                           color: isSel ? '#ffffff' : '#cbd5e1',
                           fontWeight: isSel ? 900 : 700,
-                          fontSize: '0.76rem',
+                          fontSize: '12px',
                           cursor: 'pointer',
                           textAlign: 'center',
                           display: 'flex',
@@ -1393,7 +1393,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         }}
                       >
                         <span>{ch.label}</span>
-                        <span style={{ fontSize: '0.63rem', color: isSel ? '#7dd3fc' : '#64748b', fontWeight: 600, lineHeight: 1.2 }}>
+                        <span style={{ fontSize: '11px', color: isSel ? '#7dd3fc' : '#64748b', fontWeight: 600, lineHeight: 1.2 }}>
                           {ch.shortDesc.slice(0, 34)}...
                         </span>
                       </button>
@@ -1415,10 +1415,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                     <div>
-                      <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#fff' }}>
+                      <div style={{ fontSize: '13px', fontWeight: 900, color: '#fff' }}>
                         Hangi Bankanın Portföy Yöneticisine / Müşterisine Link Göndereceksin?
                       </div>
-                      <div style={{ fontSize: '0.7rem', color: '#cbd5e1', marginTop: '2px' }}>
+                      <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '2px' }}>
                         Seçtiğin bankanın linkini gönderdiğinde müşterinin ve bankacının ekranında <strong style={{ color: '#4ade80' }}>SADECE {selectedBankObj.name}</strong> oranları, vade paketleri ve logosu görünür; diğer bankalar gizlenir!
                       </div>
                     </div>
@@ -1474,7 +1474,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           onClick={() => setSelectedBankChannelId(bank.id)}
                           style={{
                             padding: '8px 8px',
-                            borderRadius: '9px',
+                            borderRadius: '8px',
                             border: isBankSel ? '2px solid #ffffff' : '1px solid rgba(255,255,255,0.14)',
                             background: isBankSel
                               ? bank.bgGradient
@@ -1494,12 +1494,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               {bank.icon} {bank.shortName}
                             </span>
                             {isBankSel && (
-                              <span style={{ fontSize: '0.6rem', background: 'rgba(255,255,255,0.22)', padding: '1px 5px', borderRadius: '4px', fontWeight: 900 }}>
+                              <span style={{ fontSize: '11px', background: 'rgba(255,255,255,0.22)', padding: '1px 5px', borderRadius: '4px', fontWeight: 900 }}>
                                 SEÇİLİ
                               </span>
                             )}
                           </div>
-                          <span style={{ fontSize: '0.62rem', color: isBankSel ? 'rgba(255,255,255,0.9)' : '#94a3b8', fontWeight: 600 }}>
+                          <span style={{ fontSize: '11px', color: isBankSel ? 'rgba(255,255,255,0.9)' : '#94a3b8', fontWeight: 600 }}>
                             {bank.badge}
                           </span>
                         </button>
@@ -1553,7 +1553,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             border: vipCompanyName === gName ? '1px solid #1877F2' : '1px solid rgba(255,255,255,0.1)',
                             background: vipCompanyName === gName ? 'rgba(24, 119, 242, 0.28)' : 'rgba(255,255,255,0.04)',
                             color: vipCompanyName === gName ? '#93c5fd' : '#94a3b8',
-                            fontSize: '0.68rem',
+                            fontSize: '11px',
                             fontWeight: 700,
                             cursor: 'pointer'
                           }}
@@ -1582,7 +1582,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             border: vipCompanyName === bName ? '1px solid #38bdf8' : '1px solid rgba(255,255,255,0.1)',
                             background: vipCompanyName === bName ? 'rgba(2, 132, 199, 0.28)' : 'rgba(255,255,255,0.04)',
                             color: vipCompanyName === bName ? '#7dd3fc' : '#94a3b8',
-                            fontSize: '0.68rem',
+                            fontSize: '11px',
                             fontWeight: 700,
                             cursor: 'pointer'
                           }}
@@ -1607,7 +1607,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           background: 'rgba(2, 6, 23, 0.85)',
                           border: '1px solid rgba(56, 189, 248, 0.3)',
                           color: '#fff',
-                          fontSize: '0.76rem'
+                          fontSize: '12px'
                         }}
                       />
                       {vipMatchedCustomers.length > 0 && (
@@ -1636,7 +1636,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                 padding: '6px 8px',
                                 borderRadius: '6px',
                                 cursor: 'pointer',
-                                fontSize: '0.74rem',
+                                fontSize: '12px',
                                 color: '#f8fafc',
                                 display: 'flex',
                                 justifyContent: 'space-between',
@@ -1694,7 +1694,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         background: 'rgba(2, 6, 23, 0.85)',
                         border: '1px solid rgba(148, 163, 184, 0.3)',
                         color: '#fff',
-                        fontSize: '0.78rem',
+                        fontSize: '12px',
                         fontWeight: 700
                       }}
                     />
@@ -1713,7 +1713,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           background: 'rgba(2, 6, 23, 0.85)',
                           border: '1px solid rgba(168, 85, 247, 0.45)',
                           color: '#d8b4fe',
-                          fontSize: '0.78rem',
+                          fontSize: '12px',
                           fontWeight: 700
                         }}
                       />
@@ -1732,7 +1732,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           background: 'rgba(2, 6, 23, 0.85)',
                           border: '1px solid rgba(34, 197, 94, 0.35)',
                           color: '#4ade80',
-                          fontSize: '0.78rem',
+                          fontSize: '12px',
                           fontWeight: 700
                         }}
                       />
@@ -1757,7 +1757,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             border: vipTone === t.id ? '1px solid #f59e0b' : '1px solid rgba(255,255,255,0.1)',
                             background: vipTone === t.id ? 'rgba(245, 158, 11, 0.22)' : 'rgba(255,255,255,0.04)',
                             color: vipTone === t.id ? '#fde047' : '#94a3b8',
-                            fontSize: '0.7rem',
+                            fontSize: '11px',
                             fontWeight: 800,
                             cursor: 'pointer'
                           }}
@@ -1773,10 +1773,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '8px', minWidth: 0, maxWidth: '100%' }}>
                   <div style={{ minWidth: 0, maxWidth: '100%' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', flexWrap: 'wrap', gap: '4px' }}>
-                      <label style={{ fontSize: '0.74rem', fontWeight: 900, color: '#38bdf8' }}>
+                      <label style={{ fontSize: '12px', fontWeight: 900, color: '#38bdf8' }}>
                         Linkte Hangi Araç Grupları Gözüksün?
                       </label>
-                      <span style={{ fontSize: '0.66rem', color: selectedVehicleGroups.length > 0 ? '#4ade80' : '#94a3b8', fontWeight: 800 }}>
+                      <span style={{ fontSize: '11px', color: selectedVehicleGroups.length > 0 ? '#4ade80' : '#94a3b8', fontWeight: 800 }}>
                         {selectedVehicleGroups.length === 0
                           ? '🌟 Tüm Araç Grupları Açık'
                           : `🔒 Sadece ${selectedVehicleGroups.length} Grup Gösterilecek`}
@@ -1803,7 +1803,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               border: isPresetActive ? '1.5px solid #f59e0b' : '1px solid rgba(255,255,255,0.12)',
                               background: isPresetActive ? 'rgba(245, 158, 11, 0.25)' : 'rgba(2, 6, 23, 0.65)',
                               color: isPresetActive ? '#fde047' : '#cbd5e1',
-                              fontSize: '0.66rem',
+                              fontSize: '11px',
                               fontWeight: 800,
                               cursor: 'pointer',
                               maxWidth: '100%',
@@ -1839,7 +1839,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               minWidth: 0,
                               boxSizing: 'border-box',
                               padding: '6px 8px',
-                              borderRadius: '7px',
+                              borderRadius: '6px',
                               border: isExplicitlyPicked
                                 ? '1.5px solid #22c55e'
                                 : isChecked
@@ -1851,7 +1851,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                   ? 'rgba(15, 23, 42, 0.85)'
                                   : 'rgba(2, 6, 23, 0.45)',
                               color: isChecked ? '#f8fafc' : '#64748b',
-                              fontSize: '0.7rem',
+                              fontSize: '11px',
                               fontWeight: 800,
                               cursor: 'pointer',
                               display: 'flex',
@@ -1864,7 +1864,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }}>
                               {grp.label}
                             </span>
-                            <span style={{ color: isChecked ? '#4ade80' : '#475569', fontSize: '0.72rem', fontWeight: 900, flexShrink: 0 }}>
+                            <span style={{ color: isChecked ? '#4ade80' : '#475569', fontSize: '12px', fontWeight: 900, flexShrink: 0 }}>
                               {isChecked ? '✓' : '○'}
                             </span>
                           </button>
@@ -1876,13 +1876,13 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   {/* 💶 İhracatçı Müşteri: Euro (€) Kredisi Seçeneğini Öne Çıkar */}
                   <div style={{
                     padding: '8px 10px',
-                    borderRadius: '9px',
+                    borderRadius: '8px',
                     background: enableExporterEurLoan ? 'rgba(37, 99, 235, 0.22)' : 'rgba(2, 6, 23, 0.6)',
                     border: enableExporterEurLoan ? '1.5px solid #60a5fa' : '1px solid rgba(255,255,255,0.08)',
                     boxSizing: 'border-box',
                     maxWidth: '100%'
                   }}>
-                    <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'pointer', fontSize: '0.73rem', fontWeight: 900, color: enableExporterEurLoan ? '#93c5fd' : '#cbd5e1' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: 900, color: enableExporterEurLoan ? '#93c5fd' : '#cbd5e1' }}>
                       <span style={{ minWidth: 0, wordBreak: 'break-word', lineHeight: 1.3 }}>İhracatçı Müşteri: Euro (€) Kredisi Seçeneğini Öne Çıkar (?loan=eur)</span>
                       <input
                         type="checkbox"
@@ -1892,7 +1892,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       />
                     </label>
                     {enableExporterEurLoan && (
-                      <div style={{ fontSize: '0.67rem', color: '#bfdbfe', marginTop: '4px', lineHeight: 1.3 }}>
+                      <div style={{ fontSize: '11px', color: '#bfdbfe', marginTop: '4px', lineHeight: 1.3 }}>
                        ✓ Müşteri linki açtığında Kuveyt Türk (%0 Kâr Payı / 6 Ay Ödemesiz), Garanti BBVA & Albaraka Türk & DenizBank <strong>Euro (€) Kredi Hesaplayıcısı</strong> otomatik seçili gelir ve mesaja Euro kredisi bilgisi eklenir.
                       </div>
                     )}
@@ -1901,13 +1901,13 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   {/* Bu Linke Özel İndirim / Oran Aç-Kapat */}
                   <div style={{
                     padding: '8px 10px',
-                    borderRadius: '9px',
+                    borderRadius: '8px',
                     background: enableChannelDiscount ? 'rgba(16, 185, 129, 0.14)' : 'rgba(2, 6, 23, 0.6)',
                     border: enableChannelDiscount ? '1px solid rgba(16, 185, 129, 0.45)' : '1px solid rgba(255,255,255,0.08)',
                     boxSizing: 'border-box',
                     maxWidth: '100%'
                   }}>
-                    <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'pointer', fontSize: '0.74rem', fontWeight: 800, color: enableChannelDiscount ? '#4ade80' : '#cbd5e1' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', cursor: 'pointer', fontSize: '12px', fontWeight: 800, color: enableChannelDiscount ? '#4ade80' : '#cbd5e1' }}>
                       <span style={{ minWidth: 0, wordBreak: 'break-word', lineHeight: 1.3 }}>Bu Linke Özel Araç Başı İndirim / Oran Uygula</span>
                       <input
                         type="checkbox"
@@ -1930,11 +1930,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               }}
                               style={{
                                 padding: '3px 7px',
-                                borderRadius: '5px',
+                                borderRadius: '4px',
                                 border: channelDiscountType === 'amount' && Number(channelDiscountValue) === val ? '1px solid #10b981' : '1px solid rgba(255,255,255,0.12)',
                                 background: channelDiscountType === 'amount' && Number(channelDiscountValue) === val ? 'rgba(16, 185, 129, 0.28)' : 'rgba(255,255,255,0.05)',
                                 color: '#4ade80',
-                                fontSize: '0.68rem',
+                                fontSize: '11px',
                                 fontWeight: 800,
                                 cursor: 'pointer'
                               }}
@@ -1952,11 +1952,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               }}
                               style={{
                                 padding: '3px 7px',
-                                borderRadius: '5px',
+                                borderRadius: '4px',
                                 border: channelDiscountType === 'percent' && Number(channelDiscountValue) === pct ? '1px solid #f59e0b' : '1px solid rgba(255,255,255,0.12)',
                                 background: channelDiscountType === 'percent' && Number(channelDiscountValue) === pct ? 'rgba(245, 158, 11, 0.28)' : 'rgba(255,255,255,0.05)',
                                 color: '#fde047',
-                                fontSize: '0.68rem',
+                                fontSize: '11px',
                                 fontWeight: 800,
                                 cursor: 'pointer'
                               }}
@@ -1978,10 +1978,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               border: '1px solid #10b981',
                               color: '#4ade80',
                               fontWeight: 900,
-                              fontSize: '0.8rem'
+                              fontSize: '13px'
                             }}
                           />
-                          <span style={{ fontSize: '0.72rem', color: '#a7f3d0', fontWeight: 700 }}>
+                          <span style={{ fontSize: '12px', color: '#a7f3d0', fontWeight: 700 }}>
                             {channelDiscountType === 'percent' ? '% Otomatik İskonto' : '₺ Araç Başı İndirim'}
                           </span>
                         </div>
@@ -2006,15 +2006,15 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 boxSizing: 'border-box'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-                  <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#f8fafc' }}>
-                    {activeChannel.label} Takip Linki <span style={{ color: '#94a3b8', fontWeight: 600, fontSize: '0.72rem' }}>({activeChannel.badgeText} olarak radara düşer)</span>
+                  <div style={{ fontSize: '13px', fontWeight: 900, color: '#f8fafc' }}>
+                    {activeChannel.label} Takip Linki <span style={{ color: '#94a3b8', fontWeight: 600, fontSize: '12px' }}>({activeChannel.badgeText} olarak radara düşer)</span>
                   </div>
                   <a
                     href={channelGeneratedLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                      fontSize: '0.73rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       color: '#38bdf8',
                       textDecoration: 'none',
@@ -2034,7 +2034,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   border: '1px solid rgba(56, 189, 248, 0.3)',
                   color: '#38bdf8',
                   fontFamily: 'monospace',
-                  fontSize: '0.73rem',
+                  fontSize: '12px',
                   wordBreak: 'break-all'
                 }}>
                   {channelGeneratedLink}
@@ -2044,7 +2044,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 {selectedChannelId === 'mail_kurumsal' ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <div>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#d8b4fe', marginBottom: '5px' }}>
+                      <div style={{ fontSize: '12px', fontWeight: 800, color: '#d8b4fe', marginBottom: '5px' }}>
                         Hazır Kurumsal E-Posta Şablonu & Konusu Seç:
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(5, 1fr)', gap: '6px' }}>
@@ -2068,11 +2068,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               }}
                               style={{
                                 padding: '6px 8px',
-                                borderRadius: '7px',
+                                borderRadius: '6px',
                                 border: active ? '1.5px solid #a855f7' : '1px solid rgba(255,255,255,0.1)',
                                 background: active ? 'rgba(168, 85, 247, 0.25)' : 'rgba(15, 23, 42, 0.7)',
                                 color: active ? '#e9d5ff' : '#cbd5e1',
-                                fontSize: '0.7rem',
+                                fontSize: '11px',
                                 fontWeight: active ? 900 : 700,
                                 cursor: 'pointer'
                               }}
@@ -2096,7 +2096,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       border: '1px solid rgba(168, 85, 247, 0.45)',
                       flexWrap: 'wrap'
                     }}>
-                      <div style={{ fontSize: '0.74rem', color: '#f3e8ff', fontWeight: 800, flex: 1 }}>
+                      <div style={{ fontSize: '12px', color: '#f3e8ff', fontWeight: 800, flex: 1 }}>
                         <span style={{ color: '#c084fc', marginRight: '6px' }}>E-Posta Konusu:</span>
                         {mailSubject}
                       </div>
@@ -2112,7 +2112,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           background: 'rgba(168, 85, 247, 0.3)',
                           border: '1px solid rgba(216, 180, 254, 0.5)',
                           color: '#f3e8ff',
-                          fontSize: '0.68rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           cursor: 'pointer',
                           whiteSpace: 'nowrap'
@@ -2124,7 +2124,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   </div>
                 ) : (
                   <div>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fbbf24', marginBottom: '5px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#fbbf24', marginBottom: '5px' }}>
                       Müşteriyi Sıkmadan Tıklatan Mesaj Kancası Seç:
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(5, 1fr)', gap: '6px' }}>
@@ -2143,11 +2143,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             onClick={() => setHookStyle(h.id)}
                             style={{
                               padding: '6px 8px',
-                              borderRadius: '7px',
+                              borderRadius: '6px',
                               border: active ? '1.5px solid #10b981' : '1px solid rgba(255,255,255,0.1)',
                               background: active ? 'rgba(16, 185, 129, 0.22)' : 'rgba(15, 23, 42, 0.7)',
                               color: active ? '#4ade80' : '#cbd5e1',
-                              fontSize: '0.7rem',
+                              fontSize: '11px',
                               fontWeight: active ? 900 : 700,
                               cursor: 'pointer'
                             }}
@@ -2167,7 +2167,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   background: 'rgba(15, 23, 42, 0.65)',
                   border: '1px solid rgba(255,255,255,0.07)',
                   color: '#cbd5e1',
-                  fontSize: '0.73rem',
+                  fontSize: '12px',
                   whiteSpace: 'pre-wrap',
                   maxHeight: selectedChannelId === 'mail_kurumsal' ? '150px' : '115px',
                   overflowY: 'auto',
@@ -2193,12 +2193,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     }}
                     style={{
                       padding: '10px 12px',
-                      borderRadius: '9px',
+                      borderRadius: '8px',
                       background: 'rgba(56, 189, 248, 0.18)',
                       border: '1px solid rgba(56, 189, 248, 0.45)',
                       color: '#38bdf8',
                       fontWeight: 800,
-                      fontSize: '0.76rem',
+                      fontSize: '12px',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -2217,12 +2217,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     }}
                     style={{
                       padding: '10px 12px',
-                      borderRadius: '9px',
+                      borderRadius: '8px',
                       background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                       border: 'none',
                       color: '#052e16',
                       fontWeight: 900,
-                      fontSize: '0.76rem',
+                      fontSize: '12px',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -2245,7 +2245,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         }}
                         style={{
                           padding: '10px 12px',
-                          borderRadius: '9px',
+                          borderRadius: '8px',
                           background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)',
                           border: 'none',
                           color: '#ffffff',
@@ -2271,7 +2271,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         }}
                         style={{
                           padding: '10px 12px',
-                          borderRadius: '9px',
+                          borderRadius: '8px',
                           background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
                           border: 'none',
                           color: '#ffffff',
@@ -2320,12 +2320,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       }}
                       style={{
                         padding: '10px 12px',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         background: selectedChannelId === 'fb_grup' ? '#1877F2' : '#22c55e',
                         border: 'none',
                         color: selectedChannelId === 'fb_grup' ? '#ffffff' : '#052e16',
                         fontWeight: 900,
-                        fontSize: '0.76rem',
+                        fontSize: '12px',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -2368,7 +2368,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           border: active ? '1.5px solid #fde047' : '1px solid rgba(148, 163, 184, 0.25)',
                           color: active ? '#0f172a' : '#e2e8f0',
                           fontWeight: active ? 900 : 700,
-                          fontSize: '0.76rem',
+                          fontSize: '12px',
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -2378,7 +2378,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         <span>{p.icon || '🏛️'}</span>
                         <span>{p.shortName}</span>
                         <span style={{
-                          fontSize: '0.66rem',
+                          fontSize: '11px',
                           padding: '1px 5px',
                           borderRadius: '6px',
                           background: active ? 'rgba(15,23,42,0.2)' : 'rgba(16, 185, 129, 0.18)',
@@ -2435,7 +2435,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 {/* Sol: Dernek / Birlik Adı */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8', marginBottom: '4px' }}>
+                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 800, color: '#94a3b8', marginBottom: '4px' }}>
                       Dernek / Birlik Kısa Adı (Rozette Görünür):
                     </label>
                     <div style={{ display: 'flex', gap: '6px' }}>
@@ -2452,7 +2452,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           background: 'rgba(2, 6, 23, 0.8)',
                           border: '1px solid rgba(148, 163, 184, 0.3)',
                           color: '#fff',
-                          fontSize: '0.95rem'
+                          fontSize: '16px'
                         }}
                         title="Emoji / Simge"
                       />
@@ -2468,7 +2468,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           background: 'rgba(2, 6, 23, 0.8)',
                           border: '1px solid rgba(56, 189, 248, 0.35)',
                           color: '#fff',
-                          fontSize: '0.82rem',
+                          fontSize: '13px',
                           fontWeight: 800
                         }}
                       />
@@ -2476,7 +2476,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8', marginBottom: '4px' }}>
+                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 800, color: '#94a3b8', marginBottom: '4px' }}>
                       Tam Kurum Başlığı (Sayfa Üstünde Yazar):
                     </label>
                     <input
@@ -2491,7 +2491,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         background: 'rgba(2, 6, 23, 0.8)',
                         border: '1px solid rgba(148, 163, 184, 0.25)',
                         color: '#e2e8f0',
-                        fontSize: '0.78rem'
+                        fontSize: '12px'
                       }}
                     />
                   </div>
@@ -2500,10 +2500,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 {/* Orta: Araç Başına TL İndirim veya % Oran Seçici */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                    <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fbbf24' }}>
+                    <label style={{ fontSize: '12px', fontWeight: 800, color: '#fbbf24' }}>
                       <FiTag style={{ marginRight: '4px' }} /> Uygulanacak Özel Üye İndirimi:
                     </label>
-                    <div style={{ display: 'flex', gap: '4px', background: 'rgba(2,6,23,0.8)', padding: '2px', borderRadius: '7px' }}>
+                    <div style={{ display: 'flex', gap: '4px', background: 'rgba(2,6,23,0.8)', padding: '2px', borderRadius: '6px' }}>
                       <button
                         type="button"
                         onClick={() => {
@@ -2512,11 +2512,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         }}
                         style={{
                           padding: '4px 8px',
-                          borderRadius: '5px',
+                          borderRadius: '4px',
                           border: 'none',
                           background: discountType === 'amount' ? '#10b981' : 'transparent',
                           color: discountType === 'amount' ? '#052e16' : '#94a3b8',
-                          fontSize: '0.68rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           cursor: 'pointer'
                         }}
@@ -2531,11 +2531,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         }}
                         style={{
                           padding: '4px 8px',
-                          borderRadius: '5px',
+                          borderRadius: '4px',
                           border: 'none',
                           background: discountType === 'percent' ? '#f59e0b' : 'transparent',
                           color: discountType === 'percent' ? '#0f172a' : '#94a3b8',
-                          fontSize: '0.68rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           cursor: 'pointer'
                         }}
@@ -2560,7 +2560,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             background: isSel ? 'rgba(16, 185, 129, 0.25)' : 'rgba(255,255,255,0.05)',
                             border: isSel ? '1.5px solid #10b981' : '1px solid rgba(255,255,255,0.1)',
                             color: isSel ? '#4ade80' : '#cbd5e1',
-                            fontSize: '0.72rem',
+                            fontSize: '12px',
                             fontWeight: 800,
                             cursor: 'pointer'
                           }}
@@ -2585,11 +2585,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         background: 'rgba(2, 6, 23, 0.9)',
                         border: '1.5px solid rgba(16, 185, 129, 0.5)',
                         color: '#4ade80',
-                        fontSize: '0.92rem',
+                        fontSize: '14px',
                         fontWeight: 900
                       }}
                     />
-                    <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#cbd5e1', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', whiteSpace: 'nowrap' }}>
                       {discountType === 'amount' ? '₺ / Araç Başı' : '% İskonto'}
                     </span>
                   </div>
@@ -2598,7 +2598,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 {/* Sağ: Öne Çıkarılacak Sektör & Kaydet */}
                 <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '8px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8', marginBottom: '4px' }}>
+                    <label style={{ display: 'block', fontSize: '12px', fontWeight: 800, color: '#94a3b8', marginBottom: '4px' }}>
                       Açılışta Öne Çıkarılacak Araç Grubu:
                     </label>
                     <select
@@ -2611,7 +2611,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         background: 'rgba(2, 6, 23, 0.85)',
                         border: '1px solid rgba(148, 163, 184, 0.3)',
                         color: '#f8fafc',
-                        fontSize: '0.78rem',
+                        fontSize: '12px',
                         fontWeight: 700
                       }}
                     >
@@ -2631,7 +2631,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       background: 'rgba(56, 189, 248, 0.14)',
                       border: '1px solid rgba(56, 189, 248, 0.4)',
                       color: '#38bdf8',
-                      fontSize: '0.74rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       cursor: 'pointer',
                       display: 'flex',
@@ -2661,10 +2661,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       <img
                         src={currentConfig.logoUrl || '/partners/simder-logo.png'}
                         alt={currentConfig.shortName}
-                        style={{ height: '22px', background: '#fff', padding: '2px 6px', borderRadius: '5px' }}
+                        style={{ height: '22px', background: '#fff', padding: '2px 6px', borderRadius: '4px' }}
                       />
                     )}
-                    <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#f8fafc' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#f8fafc' }}>
                       🎯 <span style={{ color: '#fbbf24' }}>{currentConfig.shortName}</span> İçin Üretilen Canlı İndirimli Link ({currentConfig.discountType === 'percent' ? `%${currentConfig.discountValue} İskontolu` : `Araç Başı -${Number(currentConfig.discountValue).toLocaleString('tr-TR')} ₺ İndirimli`}):
                     </div>
                   </div>
@@ -2673,7 +2673,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                      fontSize: '0.73rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       color: '#38bdf8',
                       textDecoration: 'none',
@@ -2693,7 +2693,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   border: '1px solid rgba(56, 189, 248, 0.25)',
                   color: '#38bdf8',
                   fontFamily: 'monospace',
-                  fontSize: '0.72rem',
+                  fontSize: '12px',
                   wordBreak: 'break-all'
                 }}>
                   {generatedLink}
@@ -2705,12 +2705,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     onClick={handleCopyLink}
                     style={{
                       padding: '10px 12px',
-                      borderRadius: '9px',
+                      borderRadius: '8px',
                       background: 'rgba(56, 189, 248, 0.18)',
                       border: '1px solid rgba(56, 189, 248, 0.45)',
                       color: '#38bdf8',
                       fontWeight: 800,
-                      fontSize: '0.76rem',
+                      fontSize: '12px',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -2726,12 +2726,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     onClick={handleCopyAnnouncement}
                     style={{
                       padding: '10px 12px',
-                      borderRadius: '9px',
+                      borderRadius: '8px',
                       background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                       border: 'none',
                       color: '#052e16',
                       fontWeight: 900,
-                      fontSize: '0.76rem',
+                      fontSize: '12px',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
@@ -2752,7 +2752,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         flex: 1,
                         minWidth: '120px',
                         padding: '8px 10px',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         background: 'rgba(15, 23, 42, 0.9)',
                         border: '1px solid rgba(34, 197, 94, 0.35)',
                         color: '#fff',
@@ -2764,12 +2764,12 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       onClick={handleSendToPhone}
                       style={{
                         padding: '8px 12px',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         background: '#22c55e',
                         border: 'none',
                         color: '#052e16',
                         fontWeight: 900,
-                        fontSize: '0.74rem',
+                        fontSize: '12px',
                         cursor: 'pointer',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -2792,7 +2792,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
               <div style={{
                 background: 'rgba(16, 185, 129, 0.12)',
                 border: '1px solid rgba(16, 185, 129, 0.4)',
-                borderRadius: '11px',
+                borderRadius: '12px',
                 padding: '10px 12px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -2800,10 +2800,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                   <div>
-                    <div style={{ fontSize: '0.82rem', fontWeight: 900, color: '#4ade80' }}>
+                    <div style={{ fontSize: '13px', fontWeight: 900, color: '#4ade80' }}>
                       Yıl Sonu KDV & Şasi Faturası Uyarısı — Eski Müşteri & Radar Taraması
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>
+                    <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
                       Sistemde daha önce fiyat sormuş, teklif almış veya Niyet Radarı'na düşmüş müşterilere <strong>"Üstyapıyı beklemeden şasi faturanızı hemen kesip %20 KDV + tam yıl amortismanı vergiden düşün"</strong> mesajını ismine özel takip linkiyle tek tıkla gönderin!
                     </div>
                   </div>
@@ -2812,7 +2812,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       background: 'rgba(15, 23, 42, 0.9)',
                       border: '1px solid rgba(56, 189, 248, 0.4)',
                       color: '#38bdf8',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       padding: '4px 10px',
                       borderRadius: '999px'
@@ -2831,7 +2831,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           background: 'rgba(239, 68, 68, 0.16)',
                           border: '1px solid rgba(239, 68, 68, 0.4)',
                           color: '#fca5a5',
-                          fontSize: '0.68rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           padding: '4px 8px',
                           borderRadius: '6px',
@@ -2846,7 +2846,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
                 {/* Mesaj Şablonu Seçici */}
                 <div>
-                  <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fde047', marginBottom: '5px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 800, color: '#fde047', marginBottom: '5px' }}>
                     1. Gönderilecek Yıl Sonu KDV, İhracatçı Euro Kredisi & Şasi Faturası Şablonunu Seç:
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(4, 1fr)', gap: '6px' }}>
@@ -2868,7 +2868,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             border: active ? '1.5px solid #10b981' : '1px solid rgba(255,255,255,0.12)',
                             background: active ? 'rgba(16, 185, 129, 0.24)' : 'rgba(2, 6, 23, 0.78)',
                             color: active ? '#4ade80' : '#cbd5e1',
-                            fontSize: '0.72rem',
+                            fontSize: '12px',
                             fontWeight: active ? 900 : 700,
                             cursor: 'pointer',
                             textAlign: 'left'
@@ -2897,11 +2897,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         onClick={() => setTaxRadarFilter(f.id)}
                         style={{
                           padding: '6px 9px',
-                          borderRadius: '7px',
+                          borderRadius: '6px',
                           border: taxRadarFilter === f.id ? '1.5px solid #38bdf8' : '1px solid rgba(255,255,255,0.1)',
                           background: taxRadarFilter === f.id ? 'rgba(56, 189, 248, 0.24)' : 'rgba(2, 6, 23, 0.7)',
                           color: taxRadarFilter === f.id ? '#7dd3fc' : '#cbd5e1',
-                          fontSize: '0.7rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           cursor: 'pointer'
                         }}
@@ -2941,11 +2941,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   paddingRight: '4px'
                 }}>
                   {taxRadarLoading && filteredTaxRadarTargets.length === 0 ? (
-                    <div style={{ padding: '24px', textAlign: 'center', color: '#94a3b8', fontSize: '0.78rem' }}>
+                    <div style={{ padding: '24px', textAlign: 'center', color: '#94a3b8', fontSize: '12px' }}>
                       Müşteri kayıtları taranıyor...
                     </div>
                   ) : filteredTaxRadarTargets.length === 0 ? (
-                    <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '0.76rem' }}>
+                    <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '12px' }}>
                       Bu filtrede görüntülenecek müşteri kalmadı. "Tümü" sekmesine geçebilirsiniz.
                     </div>
                   ) : (
@@ -2961,18 +2961,18 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             flexWrap: 'wrap',
                             gap: '8px',
                             padding: '8px 11px',
-                            borderRadius: '9px',
+                            borderRadius: '8px',
                             background: isSent ? 'rgba(16, 185, 129, 0.08)' : 'rgba(2, 6, 23, 0.85)',
                             border: isSent ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(148, 163, 184, 0.2)'
                           }}
                         >
                           <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-                              <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#f8fafc' }}>
+                              <span style={{ fontSize: '13px', fontWeight: 900, color: '#f8fafc' }}>
                                 {target.name}
                               </span>
                               <span style={{
-                                fontSize: '0.64rem',
+                                fontSize: '11px',
                                 fontWeight: 800,
                                 padding: '1px 6px',
                                 borderRadius: '999px',
@@ -2995,7 +2995,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               </span>
                               {isSent && (
                                 <span style={{
-                                  fontSize: '0.64rem',
+                                  fontSize: '11px',
                                   fontWeight: 900,
                                   color: '#4ade80',
                                   background: 'rgba(16, 185, 129, 0.2)',
@@ -3006,7 +3006,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                 </span>
                               )}
                             </div>
-                            <div style={{ fontSize: '0.71rem', color: '#94a3b8', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                            <div style={{ fontSize: '11px', color: '#94a3b8', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                               {target.phone && (
                                 <span style={{ color: target.isGsm ? '#4ade80' : '#93c5fd', fontWeight: 800 }}>
                                   {target.isGsm ? '📱 GSM:' : '☎️ Sabit:'} {target.phone}
@@ -3035,7 +3035,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                 background: 'rgba(56, 189, 248, 0.16)',
                                 border: '1px solid rgba(56, 189, 248, 0.4)',
                                 color: '#7dd3fc',
-                                fontSize: '0.71rem',
+                                fontSize: '11px',
                                 fontWeight: 800,
                                 cursor: 'pointer',
                                 display: 'inline-flex',
@@ -3056,7 +3056,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                   background: 'linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)',
                                   border: 'none',
                                   color: '#ffffff',
-                                  fontSize: '0.72rem',
+                                  fontSize: '12px',
                                   fontWeight: 900,
                                   cursor: 'pointer',
                                   display: 'inline-flex',
@@ -3078,7 +3078,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                   background: isSent ? 'rgba(16, 185, 129, 0.25)' : '#22c55e',
                                   border: isSent ? '1px solid #10b981' : 'none',
                                   color: isSent ? '#4ade80' : '#052e16',
-                                  fontSize: '0.73rem',
+                                  fontSize: '12px',
                                   fontWeight: 900,
                                   cursor: 'pointer',
                                   display: 'inline-flex',

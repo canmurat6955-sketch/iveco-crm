@@ -128,7 +128,7 @@ export default function PwaInstallPrompt() {
           display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '16px'
         }}>
           <div style={{
-            background: 'var(--bg-card, #1e293b)', color: '#f8fafc', borderRadius: '14px',
+            background: 'var(--bg-card, #1e293b)', color: '#f8fafc', borderRadius: '12px',
             width: '100%', maxWidth: '380px', padding: '24px', border: '1px solid rgba(255,255,255,0.1)'
           }}>
             <h3 style={{ margin: '0 0 12px', fontSize: '16px', fontWeight: 700 }}>

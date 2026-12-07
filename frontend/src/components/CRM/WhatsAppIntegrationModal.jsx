@@ -229,10 +229,10 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
               <FiMessageSquare size={22} />
             </div>
             <div>
-              <h2 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
+              <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
                 WhatsApp & Mobil Bildirim Merkezi
               </h2>
-              <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '2px' }}>
+              <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
                 Satış Sorumlusu Can Murat | Anlık Müşteri Bildirimi & Canlı Teklif Takibi
               </div>
             </div>
@@ -262,15 +262,15 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
           <div style={{
             background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(16, 185, 129, 0.14) 100%)',
             border: '1px solid rgba(56, 189, 248, 0.45)',
-            borderRadius: '14px',
+            borderRadius: '12px',
             padding: '14px 16px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
-              <div style={{ fontSize: '0.86rem', fontWeight: 900, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 900, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 Ömür Boyu Ücretsiz & Sınırsız Cep Bildirim Hattı (Şifresiz / Kotasız)
               </div>
               <span style={{
-                fontSize: '0.68rem',
+                fontSize: '11px',
                 fontWeight: 800,
                 padding: '3px 9px',
                 borderRadius: '999px',
@@ -282,12 +282,12 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
             </div>
 
             <div style={{
-              fontSize: '0.74rem',
+              fontSize: '12px',
               color: '#f1f5f9',
               lineHeight: 1.55,
               background: 'rgba(2, 6, 23, 0.65)',
               padding: '10px 12px',
-              borderRadius: '10px',
+              borderRadius: '8px',
               border: '1px solid rgba(255,255,255,0.08)',
               marginBottom: '10px'
             }}>
@@ -314,7 +314,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   background: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
                   color: '#fff',
                   textDecoration: 'none',
-                  borderRadius: '9px',
+                  borderRadius: '8px',
                   padding: '8px 13px',
                   fontSize: '0.75rem',
                   fontWeight: 800,
@@ -335,9 +335,9 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   background: 'rgba(16, 185, 129, 0.18)',
                   border: '1px solid rgba(16, 185, 129, 0.45)',
                   color: '#6ee7b7',
-                  borderRadius: '9px',
+                  borderRadius: '8px',
                   padding: '8px 12px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer'
                 }}
@@ -351,15 +351,15 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
           <div style={{
             background: 'rgba(15, 23, 42, 0.85)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '14px',
+            borderRadius: '12px',
             padding: '13px 16px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 800, color: '#cbd5e1', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <FiKey size={14} /> İsteğe Bağlı Ek Kanal: Telegram (@kullanici_adi) veya Yeni CallMeBot Şifresi
               </div>
               <span style={{
-                fontSize: '0.66rem',
+                fontSize: '11px',
                 fontWeight: 800,
                 padding: '2px 8px',
                 borderRadius: '999px',
@@ -370,7 +370,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
               </span>
             </div>
 
-            <div style={{ fontSize: '0.71rem', color: '#94a3b8', marginBottom: '8px', lineHeight: 1.45 }}>
+            <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '8px', lineHeight: 1.45 }}>
               💡 <strong>İpucu:</strong> CallMeBot'un <strong>Telegram</strong> servisi hâlâ %100 ücretsizdir! Telegram'da <strong>@CallMeBot_txtbot</strong> hesabına <code>/start</code> yazıp kendi <code>@telegram_kullanici_adinizi</code> aşağıdaki kutuya kaydederseniz bildirimler Telegram'a da ücretsiz gelir.
             </div>
 
@@ -384,11 +384,11 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   flex: 1,
                   minWidth: '220px',
                   padding: '8px 12px',
-                  borderRadius: '9px',
+                  borderRadius: '8px',
                   background: '#020617',
                   border: '1px solid rgba(56, 189, 248, 0.35)',
                   color: '#f8fafc',
-                  fontSize: '0.76rem',
+                  fontSize: '12px',
                   fontWeight: 700
                 }}
               />
@@ -400,9 +400,9 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                   color: '#052e16',
                   border: 'none',
-                  borderRadius: '9px',
+                  borderRadius: '8px',
                   padding: '8px 15px',
-                  fontSize: '0.76rem',
+                  fontSize: '12px',
                   fontWeight: 900,
                   cursor: 'pointer'
                 }}
@@ -416,7 +416,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
           <div style={{
             background: 'rgba(2, 6, 23, 0.6)',
             border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '14px',
+            borderRadius: '12px',
             padding: '14px 16px',
             display: 'flex',
             alignItems: 'center',
@@ -427,7 +427,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
               <div style={{
                 width: '38px',
                 height: '38px',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 background: 'rgba(56, 189, 248, 0.15)',
                 display: 'flex',
                 alignItems: 'center',
@@ -437,10 +437,10 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                 <FiBell size={20} />
               </div>
               <div>
-                <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#f8fafc' }}>
+                <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
                   Canlı Teklif & Portal Hareketi Uyarısı (Radar)
                 </div>
-                <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                   Müşteri proformayı açtığında veya portalda işlem yaptığında anında cep kanalınıza uyarı düşer.
                 </div>
               </div>
@@ -455,7 +455,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                 border: 'none',
                 borderRadius: '20px',
                 padding: '6px 14px',
-                fontSize: '0.74rem',
+                fontSize: '12px',
                 fontWeight: 800,
                 cursor: 'pointer'
               }}
@@ -468,7 +468,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
           <div style={{
             background: 'rgba(2, 6, 23, 0.6)',
             border: '1px solid rgba(255, 255, 255, 0.08)',
-            borderRadius: '14px',
+            borderRadius: '12px',
             padding: '14px 16px',
             display: 'flex',
             alignItems: 'center',
@@ -477,10 +477,10 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
             gap: '12px'
           }}>
             <div>
-              <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#f8fafc' }}>
+              <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
                 Hattı Şimdi Test Et
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+              <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                 Ücretsiz cep bildirim hattınıza ({ntfyTopic}) veya masaüstü WhatsApp’ınıza test mesajı gönderin.
               </div>
             </div>
@@ -493,9 +493,9 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   background: 'rgba(37, 211, 102, 0.18)',
                   color: '#86efac',
                   border: '1px solid rgba(37, 211, 102, 0.45)',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '8px 13px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer',
                   display: 'flex',
@@ -513,9 +513,9 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                   background: 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)',
                   color: '#fff',
                   border: 'none',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '8px 14px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer',
                   display: 'flex',
@@ -531,7 +531,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
           {/* Recent Dispatches */}
           {statusData?.recent_messages && statusData.recent_messages.length > 0 && (
             <div>
-              <div style={{ fontSize: '0.74rem', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase', marginBottom: '8px', letterSpacing: '0.5px' }}>
+              <div style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase', marginBottom: '8px', letterSpacing: '0.5px' }}>
                 Son Otomatik Bildirim Günlüğü
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -552,7 +552,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                         border: '1px solid rgba(255, 255, 255, 0.05)',
                         borderRadius: '8px',
                         padding: '8px 12px',
-                        fontSize: '0.72rem',
+                        fontSize: '12px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
@@ -568,7 +568,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
                         background: isRealDelivered ? 'rgba(34, 197, 94, 0.15)' : 'rgba(245, 158, 11, 0.15)',
                         padding: '2px 6px',
                         borderRadius: '4px',
-                        fontSize: '0.64rem',
+                        fontSize: '11px',
                         fontWeight: 700,
                         whiteSpace: 'nowrap'
                       }}>
@@ -591,7 +591,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          fontSize: '0.72rem',
+          fontSize: '12px',
           color: '#cbd5e1'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -607,7 +607,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
               color: '#f8fafc',
               borderRadius: '8px',
               padding: '6px 14px',
-              fontSize: '0.74rem',
+              fontSize: '12px',
               fontWeight: 700,
               cursor: 'pointer'
             }}

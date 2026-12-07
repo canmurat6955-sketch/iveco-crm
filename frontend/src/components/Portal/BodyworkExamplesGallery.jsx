@@ -109,7 +109,7 @@ export default function BodyworkExamplesGallery({
               color: '#fde68a',
               padding: '4px 10px',
               borderRadius: '999px',
-              fontSize: '0.72rem',
+              fontSize: '12px',
               fontWeight: 800,
               marginBottom: '6px',
             }}
@@ -134,9 +134,9 @@ export default function BodyworkExamplesGallery({
             background: 'rgba(56, 189, 248, 0.15)',
             border: '1px solid rgba(56, 189, 248, 0.35)',
             color: '#7dd3fc',
-            borderRadius: '10px',
+            borderRadius: '8px',
             padding: '6px 11px',
-            fontSize: '0.74rem',
+            fontSize: '12px',
             fontWeight: 800,
             whiteSpace: 'nowrap',
           }}
@@ -152,7 +152,7 @@ export default function BodyworkExamplesGallery({
           border: '1px solid rgba(245, 158, 11, 0.35)',
           borderRadius: '12px',
           padding: '10px 14px',
-          fontSize: '0.78rem',
+          fontSize: '12px',
           color: '#fef3c7',
           lineHeight: 1.5,
           marginBottom: '14px',
@@ -188,9 +188,9 @@ export default function BodyworkExamplesGallery({
                 border: isActive
                   ? '1px solid #38bdf8'
                   : '1px solid rgba(148, 163, 184, 0.25)',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 padding: '8px 13px',
-                fontSize: '0.78rem',
+                fontSize: '12px',
                 fontWeight: 800,
                 cursor: 'pointer',
                 transition: 'all 0.15s ease',
@@ -226,7 +226,7 @@ export default function BodyworkExamplesGallery({
                   : '1px solid rgba(148, 163, 184, 0.18)',
                 borderRadius: '999px',
                 padding: '5px 11px',
-                fontSize: '0.73rem',
+                fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -284,7 +284,7 @@ export default function BodyworkExamplesGallery({
               style={{
                 background: 'rgba(2, 6, 23, 0.75)',
                 border: '1px solid rgba(148, 163, 184, 0.22)',
-                borderRadius: '14px',
+                borderRadius: '12px',
                 overflow: 'hidden',
                 cursor: 'pointer',
                 display: 'flex',
@@ -320,7 +320,7 @@ export default function BodyworkExamplesGallery({
                     background: 'rgba(15, 23, 42, 0.88)',
                     border: '1px solid rgba(245, 158, 11, 0.5)',
                     color: '#fde68a',
-                    fontSize: '0.65rem',
+                    fontSize: '11px',
                     fontWeight: 800,
                     padding: '3px 8px',
                     borderRadius: '6px',
@@ -335,7 +335,7 @@ export default function BodyworkExamplesGallery({
                     right: '8px',
                     background: 'rgba(2, 132, 199, 0.92)',
                     color: '#fff',
-                    fontSize: '0.66rem',
+                    fontSize: '11px',
                     fontWeight: 800,
                     padding: '3px 8px',
                     borderRadius: '6px',
@@ -358,7 +358,7 @@ export default function BodyworkExamplesGallery({
                 <div>
                   <div
                     style={{
-                      fontSize: '0.68rem',
+                      fontSize: '11px',
                       fontWeight: 800,
                       color: '#38bdf8',
                       marginBottom: '2px',
@@ -368,7 +368,7 @@ export default function BodyworkExamplesGallery({
                   </div>
                   <div
                     style={{
-                      fontSize: '0.82rem',
+                      fontSize: '13px',
                       fontWeight: 800,
                       color: '#f8fafc',
                       lineHeight: 1.35,
@@ -378,7 +378,7 @@ export default function BodyworkExamplesGallery({
                   </div>
                   <div
                     style={{
-                      fontSize: '0.71rem',
+                      fontSize: '11px',
                       color: '#94a3b8',
                       marginTop: '4px',
                       lineHeight: 1.4,
@@ -393,7 +393,7 @@ export default function BodyworkExamplesGallery({
                     marginTop: '6px',
                     paddingTop: '6px',
                     borderTop: '1px solid rgba(255,255,255,0.07)',
-                    fontSize: '0.68rem',
+                    fontSize: '11px',
                     color: '#cbd5e1',
                     fontWeight: 700,
                   }}
@@ -447,10 +447,10 @@ export default function BodyworkExamplesGallery({
               }}
             >
               <div>
-                <div style={{ fontSize: '0.72rem', color: '#fde68a', fontWeight: 800 }}>
+                <div style={{ fontSize: '12px', color: '#fde68a', fontWeight: 800 }}>
                   ŞASİ ÜZERİ ÖRNEK UYGULAMA (Araçlarımız Şasi Olarak Satılmaktadır)
                 </div>
-                <div style={{ fontSize: '0.98rem', color: '#f8fafc', fontWeight: 900 }}>
+                <div style={{ fontSize: '16px', color: '#f8fafc', fontWeight: 900 }}>
                   {lightboxItem.title}
                 </div>
               </div>
@@ -463,7 +463,7 @@ export default function BodyworkExamplesGallery({
                   border: 'none',
                   borderRadius: '8px',
                   padding: '6px 12px',
-                  fontSize: '0.8rem',
+                  fontSize: '13px',
                   fontWeight: 800,
                   cursor: 'pointer',
                 }}
@@ -510,7 +510,7 @@ export default function BodyworkExamplesGallery({
                       borderRadius: '999px',
                       width: '40px',
                       height: '40px',
-                      fontSize: '1.1rem',
+                      fontSize: '18px',
                       fontWeight: 900,
                       cursor: 'pointer',
                     }}
@@ -531,7 +531,7 @@ export default function BodyworkExamplesGallery({
                       borderRadius: '999px',
                       width: '40px',
                       height: '40px',
-                      fontSize: '1.1rem',
+                      fontSize: '18px',
                       fontWeight: 900,
                       cursor: 'pointer',
                     }}
@@ -558,7 +558,7 @@ export default function BodyworkExamplesGallery({
                     color: '#7dd3fc',
                     padding: '4px 10px',
                     borderRadius: '6px',
-                    fontSize: '0.74rem',
+                    fontSize: '12px',
                     fontWeight: 800,
                   }}
                 >
@@ -570,7 +570,7 @@ export default function BodyworkExamplesGallery({
                     color: '#6ee7b7',
                     padding: '4px 10px',
                     borderRadius: '6px',
-                    fontSize: '0.74rem',
+                    fontSize: '12px',
                     fontWeight: 800,
                   }}
                 >
@@ -581,7 +581,7 @@ export default function BodyworkExamplesGallery({
               <p
                 style={{
                   margin: '0 0 12px 0',
-                  fontSize: '0.84rem',
+                  fontSize: '13px',
                   color: '#e2e8f0',
                   lineHeight: 1.5,
                 }}
@@ -593,9 +593,9 @@ export default function BodyworkExamplesGallery({
                 style={{
                   background: 'rgba(245, 158, 11, 0.12)',
                   border: '1px solid rgba(245, 158, 11, 0.35)',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '8px 12px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   color: '#fde68a',
                   marginBottom: '14px',
                 }}
@@ -619,9 +619,9 @@ export default function BodyworkExamplesGallery({
                     background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
                     color: '#052e16',
                     border: 'none',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     padding: '10px 16px',
-                    fontSize: '0.82rem',
+                    fontSize: '13px',
                     fontWeight: 900,
                     cursor: 'pointer',
                   }}
@@ -636,9 +636,9 @@ export default function BodyworkExamplesGallery({
                     background: 'rgba(255,255,255,0.08)',
                     color: '#cbd5e1',
                     border: '1px solid rgba(255,255,255,0.15)',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     padding: '9px 14px',
-                    fontSize: '0.78rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}

@@ -393,8 +393,8 @@ export default function MapPage() {
             onClick={() => setNearbyOnly(!nearbyOnly)}
             style={{
               padding: '4px 10px',
-              borderRadius: 16,
-              fontSize: '0.74rem',
+              borderRadius: 12,
+              fontSize: '12px',
               fontWeight: 700,
               cursor: 'pointer',
               display: 'inline-flex',
@@ -432,7 +432,7 @@ export default function MapPage() {
                 style={{
                   padding: '3px 9px',
                   borderRadius: 12,
-                  fontSize: '0.72rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
@@ -450,7 +450,7 @@ export default function MapPage() {
                   color: '#fff', 
                   padding: '0 4px', 
                   borderRadius: 6, 
-                  fontSize: '0.65rem' 
+                  fontSize: '11px' 
                 }}>
                   {tab.count}
                 </span>
@@ -493,7 +493,7 @@ export default function MapPage() {
               background: 'rgba(15, 23, 42, 0.95)',
               backdropFilter: 'blur(10px)',
               border: `1.5px solid ${getMarkerColor(selectedCustomer)}`,
-              borderRadius: 16,
+              borderRadius: 12,
               padding: '1rem',
               boxShadow: '0 20px 40px rgba(0,0,0,0.6)',
               zIndex: 30,
@@ -517,14 +517,14 @@ export default function MapPage() {
                       border: `1px solid ${getMarkerColor(selectedCustomer)}`,
                       padding: '1px 6px',
                       borderRadius: 6,
-                      fontSize: '0.68rem',
+                      fontSize: '11px',
                       fontWeight: 800
                     }}
                   >
                     {selectedCustomer.segment} Segment
                   </span>
                 </div>
-                <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: 2 }}>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: 2 }}>
                   📍 {selectedCustomer.city} / {selectedCustomer.district || 'Merkez'} · {selectedCustomer.sector || 'Genel Ticaret'}
                 </div>
               </div>
@@ -538,7 +538,7 @@ export default function MapPage() {
             </div>
 
             {/* Mesafe & Son Ziyaret Bilgi Rozetleri */}
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: '0.74rem' }}>
+            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', fontSize: '12px' }}>
               {currentDist !== null && (
                 <div style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', padding: '3px 8px', borderRadius: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
                   <FiNavigation size={12} /> {currentDist} km uzaklıkta
@@ -563,7 +563,7 @@ export default function MapPage() {
                 padding: '6px 10px',
                 borderRadius: 8,
                 borderLeft: '3px solid #38bdf8',
-                fontSize: '0.76rem',
+                fontSize: '12px',
                 color: '#e2e8f0',
                 display: 'flex',
                 alignItems: 'center',
@@ -580,7 +580,7 @@ export default function MapPage() {
                 <a
                   href={`tel:${selectedCustomer.phone}`}
                   className="btn btn-sm btn-primary"
-                  style={{ padding: '6px', fontSize: '0.72rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8 }}
+                  style={{ padding: '6px', fontSize: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8 }}
                 >
                   <FiPhone size={13} />
                   <span>Ara</span>
@@ -597,7 +597,7 @@ export default function MapPage() {
                     interestId: null,
                     defaultStatus: 'offer_given'
                   })}
-                  style={{ padding: '6px', fontSize: '0.72rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, background: '#25d366', color: '#fff', border: 'none', borderRadius: 8 }}
+                  style={{ padding: '6px', fontSize: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, background: '#25d366', color: '#fff', border: 'none', borderRadius: 8 }}
                 >
                   <FiMessageSquare size={13} />
                   <span>WhatsApp</span>
@@ -608,7 +608,7 @@ export default function MapPage() {
                 type="button"
                 className="btn btn-sm btn-success"
                 onClick={() => setQuickVisitModalOpen(true)}
-                style={{ padding: '6px', fontSize: '0.72rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8 }}
+                style={{ padding: '6px', fontSize: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8 }}
               >
                 <FiCheckCircle size={13} />
                 <span>+ Ziyaret</span>
@@ -619,7 +619,7 @@ export default function MapPage() {
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-sm btn-secondary"
-                style={{ padding: '6px', fontSize: '0.72rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8 }}
+                style={{ padding: '6px', fontSize: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8 }}
               >
                 <FiCompass size={13} />
                 <span>Yol Tarifi</span>
@@ -630,7 +630,7 @@ export default function MapPage() {
               type="button"
               className="btn btn-sm btn-secondary"
               onClick={() => navigate(`/customers/${selectedCustomer.id}`)}
-              style={{ marginTop: 2, fontSize: '0.76rem', borderRadius: 8, textAlign: 'center' }}
+              style={{ marginTop: 2, fontSize: '12px', borderRadius: 8, textAlign: 'center' }}
             >
               Müşteri Kartını Detaylı İncele <FiArrowRight size={12} style={{ display: 'inline' }} />
             </button>

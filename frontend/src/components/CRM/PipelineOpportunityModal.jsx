@@ -339,7 +339,7 @@ export default function PipelineOpportunityModal({
           flexDirection: 'column',
           padding: 0,
           background: 'var(--bg-secondary, #1e293b)',
-          borderRadius: 16,
+          borderRadius: 12,
           boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
           border: '1px solid rgba(255, 255, 255, 0.1)',
           overflow: 'hidden'
@@ -427,7 +427,7 @@ export default function PipelineOpportunityModal({
             marginBottom: 16,
             background: 'rgba(15, 23, 42, 0.6)',
             padding: 4,
-            borderRadius: 10,
+            borderRadius: 8,
             border: '1px solid rgba(255, 255, 255, 0.08)'
           }}>
             <button
@@ -493,7 +493,7 @@ export default function PipelineOpportunityModal({
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '10px 14px',
-                  borderRadius: 10,
+                  borderRadius: 8,
                   background: 'rgba(59, 130, 246, 0.15)',
                   border: '1px solid rgba(96, 165, 250, 0.4)',
                   color: '#fff'
@@ -536,7 +536,7 @@ export default function PipelineOpportunityModal({
                         autoFocus
                         style={{
                           paddingLeft: 34,
-                          fontSize: 13.5,
+                          fontSize: 14,
                           background: 'rgba(15, 23, 42, 0.8)',
                           borderColor: searchResults.length > 0 ? '#3b82f6' : 'rgba(255, 255, 255, 0.15)'
                         }}
@@ -588,7 +588,7 @@ export default function PipelineOpportunityModal({
                       background: 'rgba(15, 23, 42, 0.98)',
                       backdropFilter: 'blur(16px)',
                       border: '1px solid rgba(59, 130, 246, 0.4)',
-                      borderRadius: 10,
+                      borderRadius: 8,
                       maxHeight: 250,
                       overflowY: 'auto',
                       boxShadow: '0 12px 30px rgba(0,0,0,0.8)'
@@ -621,11 +621,11 @@ export default function PipelineOpportunityModal({
                           </div>
                           <div>
                             {c.pipeline_stage ? (
-                              <span style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', fontWeight: 600 }}>
+                              <span style={{ fontSize: 11, padding: '2px 6px', borderRadius: 4, background: 'rgba(99, 102, 241, 0.2)', color: '#a5b4fc', fontWeight: 600 }}>
                                 {STAGES.find(s => s.key === c.pipeline_stage)?.label || c.pipeline_stage}
                               </span>
                             ) : (
-                              <span style={{ fontSize: 10, padding: '2px 6px', borderRadius: 4, background: 'rgba(148, 163, 184, 0.15)', color: '#94a3b8' }}>
+                              <span style={{ fontSize: 11, padding: '2px 6px', borderRadius: 4, background: 'rgba(148, 163, 184, 0.15)', color: '#94a3b8' }}>
                                 Havuz
                               </span>
                             )}
@@ -645,7 +645,7 @@ export default function PipelineOpportunityModal({
                       marginTop: 4,
                       background: 'rgba(15, 23, 42, 0.95)',
                       border: '1px solid rgba(255, 255, 255, 0.1)',
-                      borderRadius: 10,
+                      borderRadius: 8,
                       padding: '12px 14px',
                       fontSize: 12,
                       color: '#94a3b8',
@@ -702,7 +702,7 @@ export default function PipelineOpportunityModal({
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
                 <div style={{ gridColumn: 'span 2' }}>
-                  <label className="form-label" style={{ fontSize: 11.5 }}>Firma Ünvanı *</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Firma Ünvanı *</label>
                   <input
                     type="text"
                     required={customerMode === 'new'}
@@ -715,7 +715,7 @@ export default function PipelineOpportunityModal({
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: 11.5 }}>Şehir</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Şehir</label>
                   <select
                     className="form-select"
                     value={newCustomer.city}
@@ -730,7 +730,7 @@ export default function PipelineOpportunityModal({
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: 11.5 }}>İlçe</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>İlçe</label>
                   <input
                     type="text"
                     className="form-input"
@@ -742,7 +742,7 @@ export default function PipelineOpportunityModal({
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: 11.5 }}>Telefon</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Telefon</label>
                   <input
                     type="text"
                     className="form-input"
@@ -754,7 +754,7 @@ export default function PipelineOpportunityModal({
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: 11.5 }}>Sektör</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Sektör</label>
                   <input
                     type="text"
                     className="form-input"
@@ -766,7 +766,7 @@ export default function PipelineOpportunityModal({
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: 11.5 }}>Yetkili Kişi Adı</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Yetkili Kişi Adı</label>
                   <input
                     type="text"
                     className="form-input"
@@ -778,7 +778,7 @@ export default function PipelineOpportunityModal({
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: 11.5 }}>Yetkili Rolü</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Yetkili Rolü</label>
                   <input
                     type="text"
                     className="form-input"
@@ -809,7 +809,7 @@ export default function PipelineOpportunityModal({
                     border: 'none',
                     color: '#60a5fa',
                     cursor: 'pointer',
-                    fontSize: 11.5,
+                    fontSize: 12,
                     display: 'flex',
                     alignItems: 'center',
                     gap: 4
@@ -997,7 +997,7 @@ export default function PipelineOpportunityModal({
             marginBottom: 16,
             background: 'rgba(255, 255, 255, 0.02)',
             padding: '12px 14px',
-            borderRadius: 10,
+            borderRadius: 8,
             border: '1px solid rgba(255, 255, 255, 0.06)'
           }}>
             <div>
@@ -1077,7 +1077,7 @@ export default function PipelineOpportunityModal({
           {/* ── GÖRÜŞME NOTU / AÇIKLAMA (Resimdeki: Minimum 150 Karakter Sayacı Alanı) ── */}
           <div style={{ marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-              <label style={{ fontSize: 12.5, fontWeight: 700, color: '#e2e8f0' }}>
+              <label style={{ fontSize: 13, fontWeight: 700, color: '#e2e8f0' }}>
                 * Açıklama / Görüşme Notları
               </label>
               <span style={{ fontSize: 11, color: notes.length < 50 ? '#f59e0b' : '#34d399', fontWeight: 600 }}>

@@ -279,7 +279,7 @@ export default function CampaignList() {
                 HEAVY (S-Way, T-Way, X-Way)
               </button>
             </div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
               Toplam {financingMatrices.length} aktif çatı anlaşması tanımlı
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function CampaignList() {
                     <span style={{
                       background: '#10b981',
                       color: '#fff',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       padding: '3px 8px',
                       borderRadius: 6,
@@ -312,7 +312,7 @@ export default function CampaignList() {
                     <span style={{
                       background: 'rgba(59, 130, 246, 0.15)',
                       color: '#60a5fa',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       padding: '3px 8px',
                       borderRadius: 6
@@ -322,7 +322,7 @@ export default function CampaignList() {
                     <span style={{
                       background: 'rgba(245, 158, 11, 0.15)',
                       color: '#fbbf24',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       padding: '3px 8px',
                       borderRadius: 6
@@ -330,10 +330,10 @@ export default function CampaignList() {
                       Kuveyt Türk 6 Ay Ödemesiz Bayi Katkılı
                     </span>
                   </div>
-                  <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: '6px 0 2px 0', color: 'var(--text-heading)' }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 800, margin: '6px 0 2px 0', color: 'var(--text-heading)' }}>
                     📬 Kampanya İletilen ve Okunan Firmalar ({recipients.length} Firma)
                   </h3>
-                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>
+                  <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>
                     Samsun bölgesi ambar, kargo ve lojistik firmalarına WhatsApp üzerinden görsel ve resmi kampanya mesajı iletildi. Tüm firmalar tarafından çift tık ile okundu.
                   </p>
                 </div>
@@ -367,7 +367,7 @@ export default function CampaignList() {
                 background: 'rgba(255, 255, 255, 0.04)',
                 border: '1px dashed rgba(16, 185, 129, 0.3)',
                 borderRadius: 8,
-                fontSize: '0.8rem',
+                fontSize: '13px',
                 color: 'var(--text-secondary)',
                 display: 'flex',
                 alignItems: 'center',
@@ -376,12 +376,12 @@ export default function CampaignList() {
                 gap: 8
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: '1.1rem' }}>💬</span>
+                  <span style={{ fontSize: '18px' }}>💬</span>
                   <span>
                     <strong>İletilen Resmi Mesaj:</strong> "Ben IVECO ERC Samsun Otomotiv Satış Sorumlusu Can Murat. Sizin için hazırladığımız avantajlı IVECO Daily Şasi kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım."
                   </span>
                 </div>
-                <div style={{ fontSize: '0.72rem', color: '#10b981', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
+                <div style={{ fontSize: '12px', color: '#10b981', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
                   <span>Satış Sorumlusu Can Murat (0544 622 59 31)</span> • <span>Eki: Kuveyt Türk Taksit Tablosu</span>
                 </div>
               </div>
@@ -422,13 +422,13 @@ export default function CampaignList() {
                     >
                       <div>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
-                          <div style={{ fontWeight: 700, fontSize: '0.88rem', color: 'var(--text-heading)' }}>
+                          <div style={{ fontWeight: 700, fontSize: '14px', color: 'var(--text-heading)' }}>
                             {r.company_name}
                           </div>
                           <span style={{
                             background: '#dcfce7',
                             color: '#166534',
-                            fontSize: '0.68rem',
+                            fontSize: '11px',
                             fontWeight: 800,
                             padding: '2px 6px',
                             borderRadius: 4,
@@ -455,7 +455,7 @@ export default function CampaignList() {
                         display: 'flex',
                         justifyContent: 'space-between',
                         alignItems: 'center',
-                        fontSize: '0.72rem'
+                        fontSize: '12px'
                       }}>
                         <span style={{ color: '#10b981', fontWeight: 600 }}>
                           📋 Teklif Aşaması (%{r.potential_score || 80})
@@ -489,7 +489,7 @@ export default function CampaignList() {
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                           <span style={{
-                            fontSize: '0.7rem',
+                            fontSize: '11px',
                             fontWeight: 700,
                             padding: '2px 6px',
                             borderRadius: '4px',
@@ -499,7 +499,7 @@ export default function CampaignList() {
                             {isHeavy ? 'HEAVY (Ağır Vasıta)' : 'L&M (Daily & Eurocargo)'}
                           </span>
                           <span style={{
-                            fontSize: '0.7rem',
+                            fontSize: '11px',
                             padding: '2px 6px',
                             borderRadius: '4px',
                             background: matrix.is_active ? '#dcfce7' : '#fee2e2',
@@ -512,14 +512,14 @@ export default function CampaignList() {
                         <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: 0 }}>
                           {matrix.bank_name}
                         </h4>
-                        <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontWeight: 500, marginTop: 2 }}>
+                        <div style={{ fontSize: '13px', color: 'var(--text-muted)', fontWeight: 500, marginTop: 2 }}>
                           {matrix.campaign_name}
                         </div>
                       </div>
 
                       <div style={{ textAlign: 'right', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                         <div>📅 {matrix.validity_period || 'Güncel'}</div>
-                        <div style={{ fontSize: '0.7rem', marginTop: 2 }}>{matrix.applicable_models}</div>
+                        <div style={{ fontSize: '11px', marginTop: 2 }}>{matrix.applicable_models}</div>
                       </div>
                     </div>
 
@@ -566,13 +566,13 @@ export default function CampaignList() {
                         </table>
                       </div>
                     ) : (
-                      <div style={{ padding: '10px 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                      <div style={{ padding: '10px 0', fontSize: '13px', color: 'var(--text-muted)' }}>
                         Matris detayı bulunmuyor.
                       </div>
                     )}
 
                     {matrix.notes && (
-                      <p style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: 8, fontStyle: 'italic' }}>
+                      <p style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: 8, fontStyle: 'italic' }}>
                         Not: {matrix.notes}
                       </p>
                     )}
@@ -584,7 +584,7 @@ export default function CampaignList() {
                       type="button"
                       className="btn btn-secondary btn-sm"
                       onClick={() => handleToggleMatrixStatus(matrix)}
-                      style={{ fontSize: '0.72rem', padding: '3px 8px' }}
+                      style={{ fontSize: '12px', padding: '3px 8px' }}
                     >
                       {matrix.is_active ? 'Pasife Al' : 'Aktif Et'}
                     </button>
@@ -592,7 +592,7 @@ export default function CampaignList() {
                       type="button"
                       className="btn btn-danger btn-sm"
                       onClick={() => handleDeleteMatrix(matrix.id)}
-                      style={{ fontSize: '0.72rem', padding: '3px 8px' }}
+                      style={{ fontSize: '12px', padding: '3px 8px' }}
                     >
                       Sil
                     </button>
@@ -835,7 +835,7 @@ export default function CampaignList() {
                 style={{ maxWidth: '100%', maxHeight: '72vh', objectFit: 'contain', borderRadius: 4 }}
               />
             </div>
-            <div style={{ marginTop: 10, textAlign: 'center', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+            <div style={{ marginTop: 10, textAlign: 'center', fontSize: '13px', color: 'var(--text-muted)' }}>
               Bu kampanya tablosu WhatsApp üzerinden 14 Samsun lojistik ve nakliyat firmasına resmi teklif olarak iletilmiştir.
             </div>
           </div>

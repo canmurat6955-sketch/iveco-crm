@@ -2181,7 +2181,7 @@ IVECO ERC Samsun Otomotiv
           <div style={{
             background: 'linear-gradient(135deg, rgba(24, 24, 27, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%)',
             border: '2px solid rgba(245, 158, 11, 0.8)',
-            borderRadius: '16px',
+            borderRadius: '12px',
             padding: '16px 18px',
             marginBottom: '20px',
             boxShadow: '0 8px 30px rgba(245, 158, 11, 0.25)',
@@ -2189,12 +2189,12 @@ IVECO ERC Samsun Otomotiv
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', borderBottom: '1px solid rgba(245, 158, 11, 0.25)', paddingBottom: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '1.3rem' }}>🛠️</span>
+                <span style={{ fontSize: '20px' }}>🛠️</span>
                 <div>
-                  <div style={{ fontSize: '0.86rem', fontWeight: 900, color: '#fbbf24', letterSpacing: '0.5px' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 900, color: '#fbbf24', letterSpacing: '0.5px' }}>
                     CAN MURAT ONAY — VIP TEST & SİMÜLASYON DOCK'U
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                  <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                     Şasi kantar geçişlerini, yüksek kredi tutarlarını ve prestijli müşteri linklerini buradan test edin.
                   </div>
                 </div>
@@ -2208,7 +2208,7 @@ IVECO ERC Samsun Otomotiv
                   color: '#cbd5e1',
                   borderRadius: '6px',
                   padding: '3px 8px',
-                  fontSize: '0.7rem',
+                  fontSize: '11px',
                   cursor: 'pointer'
                 }}
               >
@@ -2218,7 +2218,7 @@ IVECO ERC Samsun Otomotiv
 
             {/* 1. Hızlı Şasi Simülasyonu */}
             <div style={{ marginBottom: '12px' }}>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#f59e0b', marginBottom: '6px' }}>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#f59e0b', marginBottom: '6px' }}>
                 1. HIZLI ŞASİ & KASA ÖLÇÜSÜ TESTİ (TEK TIKLA YÜKLE):
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '6px' }}>
@@ -2248,27 +2248,27 @@ IVECO ERC Samsun Otomotiv
                       color: '#f8fafc',
                       padding: '6px 8px',
                       borderRadius: '8px',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
                       textAlign: 'left'
                     }}
                   >
                     <div>{item.label}</div>
-                    <div style={{ fontSize: '0.62rem', color: '#fbbf24', fontWeight: 500 }}>{item.desc}</div>
+                    <div style={{ fontSize: '11px', color: '#fbbf24', fontWeight: 500 }}>{item.desc}</div>
                   </button>
                 ))}
               </div>
             </div>
 
             {/* 2. Müşteri İçin Prestijli Link Üretici */}
-            <div style={{ background: 'rgba(0, 0, 0, 0.45)', borderRadius: '10px', padding: '10px 12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#38bdf8', marginBottom: '8px' }}>
+            <div style={{ background: 'rgba(0, 0, 0, 0.45)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: '#38bdf8', marginBottom: '8px' }}>
                 2. MÜŞTERİYE ÖZEL PRESTİJLİ LİNK ÜRETİCİ (/ozel-teklif):
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                 <div>
-                  <label style={{ fontSize: '0.65rem', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Firma / Müşteri Adı</label>
+                  <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Firma / Müşteri Adı</label>
                   <input
                     type="text"
                     value={testGenCompany}
@@ -2281,12 +2281,12 @@ IVECO ERC Samsun Otomotiv
                       color: '#f8fafc',
                       borderRadius: '6px',
                       padding: '6px 8px',
-                      fontSize: '0.76rem'
+                      fontSize: '12px'
                     }}
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '0.65rem', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Telefon No</label>
+                  <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Telefon No</label>
                   <input
                     type="text"
                     value={testGenPhone}
@@ -2299,7 +2299,7 @@ IVECO ERC Samsun Otomotiv
                       color: '#f8fafc',
                       borderRadius: '6px',
                       padding: '6px 8px',
-                      fontSize: '0.76rem'
+                      fontSize: '12px'
                     }}
                   />
                 </div>
@@ -2311,7 +2311,7 @@ IVECO ERC Samsun Otomotiv
                 border: '1px dashed rgba(56, 189, 248, 0.4)',
                 borderRadius: '6px',
                 padding: '6px 10px',
-                fontSize: '0.68rem',
+                fontSize: '11px',
                 color: '#38bdf8',
                 wordBreak: 'break-all',
                 marginBottom: '8px',
@@ -2331,7 +2331,7 @@ IVECO ERC Samsun Otomotiv
                     border: 'none',
                     borderRadius: '6px',
                     padding: '6px 12px',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
                     display: 'inline-flex',
@@ -2350,7 +2350,7 @@ IVECO ERC Samsun Otomotiv
                     border: 'none',
                     borderRadius: '6px',
                     padding: '6px 12px',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
                     display: 'inline-flex',
@@ -2369,7 +2369,7 @@ IVECO ERC Samsun Otomotiv
                     border: '1px solid #0077b5',
                     borderRadius: '6px',
                     padding: '6px 12px',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
                     display: 'inline-flex',
@@ -2389,7 +2389,7 @@ IVECO ERC Samsun Otomotiv
                     border: '1px solid rgba(255, 255, 255, 0.2)',
                     borderRadius: '6px',
                     padding: '6px 10px',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: 600,
                     cursor: 'pointer'
                   }}
@@ -2406,7 +2406,7 @@ IVECO ERC Samsun Otomotiv
           <div style={{
             background: 'rgba(245, 158, 11, 0.12)',
             border: '1px dashed rgba(245, 158, 11, 0.5)',
-            borderRadius: '10px',
+            borderRadius: '8px',
             padding: '8px 14px',
             marginBottom: '14px',
             display: 'flex',
@@ -2415,7 +2415,7 @@ IVECO ERC Samsun Otomotiv
             gap: '10px',
             textAlign: 'left'
           }}>
-            <div style={{ fontSize: '0.74rem', color: '#fbbf24', fontWeight: 700 }}>
+            <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>
               Can Murat Onay Test Modu Aktif (Satış Sorumlusu)
             </div>
             <button
@@ -2427,7 +2427,7 @@ IVECO ERC Samsun Otomotiv
                 border: 'none',
                 borderRadius: '6px',
                 padding: '4px 10px',
-                fontSize: '0.7rem',
+                fontSize: '11px',
                 fontWeight: 800,
                 cursor: 'pointer'
               }}
@@ -2442,7 +2442,7 @@ IVECO ERC Samsun Otomotiv
           <div style={{
             background: 'linear-gradient(135deg, rgba(0, 75, 147, 0.45) 0%, rgba(15, 23, 42, 0.85) 100%)',
             border: '1px solid rgba(59, 130, 246, 0.45)',
-            borderRadius: '16px',
+            borderRadius: '12px',
             padding: '14px 18px',
             marginBottom: '16px',
             display: 'flex',
@@ -2468,10 +2468,10 @@ IVECO ERC Samsun Otomotiv
                 ✨
               </div>
               <div>
-                <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+                <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
                   FİRMANIZA ÖZEL HAZIRLANDI
                 </div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1.25 }}>
+                <div style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', lineHeight: 1.25 }}>
                   Sayın {customerCompany || customerName || 'Değerli Müşterimiz'}, Hoş Geldiniz!
                 </div>
                 <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '3px' }}>
@@ -2485,7 +2485,7 @@ IVECO ERC Samsun Otomotiv
                 background: 'rgba(255, 255, 255, 0.1)',
                 border: '1px solid rgba(255, 255, 255, 0.2)',
                 color: '#f8fafc',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 padding: '7px 12px',
                 fontSize: '0.75rem',
                 fontWeight: 600,
@@ -2514,7 +2514,7 @@ IVECO ERC Samsun Otomotiv
               <div style={{
                 background: 'rgba(2, 132, 199, 0.22)',
                 border: '1px solid rgba(56, 189, 248, 0.45)',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 padding: '6px 10px',
                 fontSize: '0.75rem',
                 fontWeight: 800,
@@ -2546,14 +2546,14 @@ IVECO ERC Samsun Otomotiv
                   alignItems: 'center',
                   justifyContent: 'center',
                   fontWeight: 900,
-                  fontSize: '0.76rem',
+                  fontSize: '12px',
                   flexShrink: 0,
                   border: '1px solid rgba(56, 189, 248, 0.5)'
                 }}>
                   {SALES_REP.initials}
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: '0.84rem', fontWeight: 900, color: '#ffffff', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <div style={{ fontSize: '13px', fontWeight: 900, color: '#ffffff', lineHeight: 1.15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {SALES_REP.name}
                   </div>
                   <div style={{ fontSize: '0.69rem', color: '#4ade80', fontWeight: 800, marginTop: '1px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -2587,7 +2587,7 @@ IVECO ERC Samsun Otomotiv
               <span style={{ height: '20px', width: '1px', background: 'rgba(56, 189, 248, 0.4)', display: 'inline-block' }} />
               <img src="/logo-erc-samsun-white.png" alt="ERC Samsun Otomotiv" style={{ height: '28px', objectFit: 'contain' }} />
               <span style={{
-                fontSize: '0.70rem',
+                fontSize: '11px',
                 color: '#fbbf24',
                 fontWeight: 800,
                 background: 'rgba(245, 158, 11, 0.15)',
@@ -2601,10 +2601,10 @@ IVECO ERC Samsun Otomotiv
               </span>
             </div>
 
-            <h1 style={{ fontSize: '1.45rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.3, margin: '0 0 6px' }}>
+            <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#ffffff', lineHeight: 1.3, margin: '0 0 6px' }}>
               IVECO 2026 Model Şasi Kataloğu, Fiyat Listesi & Finansman Portalı
             </h1>
-            <p style={{ fontSize: '0.84rem', color: '#cbd5e1', margin: 0 }}>
+            <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0 }}>
               Daily 35, Daily 70C, Eurocargo ve S-Way şasi modellerimizin güncel bayi fiyatlarını, yasal istiap kapasitelerini ve <strong>anlaşmalı banka resmi sübvansiyonlu kredi kampanyalarını</strong> inceleyebilirsiniz.
             </p>
 
@@ -2625,7 +2625,7 @@ IVECO ERC Samsun Otomotiv
               <div style={{ width: '30px', height: '30px', borderRadius: '50%', background: 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '12px' }}>
                 {SALES_REP.initials}
               </div>
-              <div style={{ textAlign: 'left', fontSize: '0.76rem', marginRight: '4px' }}>
+              <div style={{ textAlign: 'left', fontSize: '12px', marginRight: '4px' }}>
                 <span style={{ color: '#f8fafc', fontWeight: 800, display: 'block' }}>{SALES_REP.name}</span>
                 <span style={{ color: '#38bdf8', fontWeight: 600 }}>{SALES_REP.title} • {SALES_REP.phoneDisplay}</span>
               </div>
@@ -2638,7 +2638,7 @@ IVECO ERC Samsun Otomotiv
                   color: '#fff',
                   borderRadius: '20px',
                   padding: '4px 10px',
-                  fontSize: '0.72rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   textDecoration: 'none',
                   display: 'inline-flex',
@@ -2660,7 +2660,7 @@ IVECO ERC Samsun Otomotiv
                   border: 'none',
                   borderRadius: '20px',
                   padding: '4px 10px',
-                  fontSize: '0.72rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -2682,7 +2682,7 @@ IVECO ERC Samsun Otomotiv
                   border: '1px solid rgba(56, 189, 248, 0.35)',
                   borderRadius: '20px',
                   padding: '4px 10px',
-                  fontSize: '0.72rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -2704,7 +2704,7 @@ IVECO ERC Samsun Otomotiv
                   border: '1px solid rgba(245, 158, 11, 0.4)',
                   borderRadius: '20px',
                   padding: '4px 10px',
-                  fontSize: '0.72rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -2729,7 +2729,7 @@ IVECO ERC Samsun Otomotiv
                       border: '1px solid #38bdf8',
                       borderRadius: '20px',
                       padding: '4px 12px',
-                      fontSize: '0.74rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -2750,7 +2750,7 @@ IVECO ERC Samsun Otomotiv
                       border: '1px solid rgba(255, 255, 255, 0.15)',
                       borderRadius: '20px',
                       padding: '4px 10px',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       display: 'inline-flex',
                       alignItems: 'center',
@@ -2770,7 +2770,7 @@ IVECO ERC Samsun Otomotiv
                       border: '1px solid rgba(245, 158, 11, 0.45)',
                       borderRadius: '20px',
                       padding: '4px 10px',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       display: 'flex',
                       alignItems: 'center',
@@ -2795,7 +2795,7 @@ IVECO ERC Samsun Otomotiv
           margin: '0 auto 16px',
           background: 'linear-gradient(135deg, rgba(0, 119, 181, 0.35) 0%, rgba(15, 23, 42, 0.85) 100%)',
           border: '1.5px solid rgba(0, 119, 181, 0.6)',
-          borderRadius: '16px',
+          borderRadius: '12px',
           padding: '14px 18px',
           display: 'flex',
           alignItems: 'center',
@@ -2813,16 +2813,16 @@ IVECO ERC Samsun Otomotiv
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '1.3rem',
+              fontSize: '20px',
               flexShrink: 0
             }}>
               💼
             </div>
             <div>
-              <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
                 LINKEDIN BAĞLANTISINDAN HOŞ GELDİNİZ
               </div>
-              <div style={{ fontSize: '1.02rem', fontWeight: 800, color: '#f8fafc', lineHeight: 1.25 }}>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', lineHeight: 1.25 }}>
                 IVECO ERC Samsun Otomotiv Müşteri & Bilgi Merkezine Hoş Geldiniz!
               </div>
               <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '3px' }}>
@@ -2873,7 +2873,7 @@ IVECO ERC Samsun Otomotiv
               <div style={{
                 width: isMobileView ? '46px' : '54px',
                 height: isMobileView ? '46px' : '54px',
-                borderRadius: '14px',
+                borderRadius: '12px',
                 background: 'rgba(16, 185, 129, 0.22)',
                 border: '1.5px solid #10b981',
                 display: 'flex',
@@ -2894,7 +2894,7 @@ IVECO ERC Samsun Otomotiv
                 background: 'rgba(16, 185, 129, 0.22)',
                 border: '1px solid rgba(16, 185, 129, 0.5)',
                 color: '#6ee7b7',
-                fontSize: '0.7rem',
+                fontSize: '11px',
                 fontWeight: 900,
                 padding: '3px 10px',
                 borderRadius: '999px',
@@ -2910,7 +2910,7 @@ IVECO ERC Samsun Otomotiv
               <div style={{ fontSize: isMobileView ? '0.78rem' : '0.82rem', color: '#cbd5e1', marginTop: '4px', lineHeight: 1.4 }}>
                 {activePartner.extraPerk} — <strong>Aşağıdaki tüm 2026 model şasi fiyatlarında {activePartner.shortName} üye indiriminiz otomatik olarak düşülmüştür.</strong>
               </div>
-              <div style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 800, marginTop: '5px' }}>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, marginTop: '5px' }}>
                 Yetkili: Satış Sorumlusu Can Murat • 0544 622 59 31 (IVECO ERC Samsun Otomotiv)
               </div>
             </div>
@@ -2919,13 +2919,13 @@ IVECO ERC Samsun Otomotiv
           <div style={{
             background: 'rgba(2, 6, 23, 0.85)',
             border: '1.5px solid #fbbf24',
-            borderRadius: '14px',
+            borderRadius: '12px',
             padding: '10px 16px',
             textAlign: 'center',
             flexShrink: 0,
             width: isMobileView ? '100%' : 'auto'
           }}>
-            <div style={{ fontSize: '0.68rem', color: '#fde047', fontWeight: 800, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '11px', color: '#fde047', fontWeight: 800, textTransform: 'uppercase' }}>
               AKTİF {activePartner.shortName} AVANTAJI
             </div>
             <div style={{ fontSize: isMobileView ? '1.08rem' : '1.15rem', fontWeight: 900, color: '#4ade80', marginTop: '2px' }}>
@@ -2933,7 +2933,7 @@ IVECO ERC Samsun Otomotiv
                 ? `%${activePartner.discountValue} Özel İskonto`
                 : `-${activePartner.discountValue.toLocaleString('tr-TR')} ₺ / Araç`}
             </div>
-            <div style={{ fontSize: '0.68rem', color: '#94a3b8', marginTop: '2px' }}>
+            <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
               Satış Sorumlusu Can Murat Notu ✓
             </div>
           </div>
@@ -2962,7 +2962,7 @@ IVECO ERC Samsun Otomotiv
             <div style={{
               width: isMobileView ? '34px' : '44px',
               height: isMobileView ? '34px' : '44px',
-              borderRadius: '10px',
+              borderRadius: '8px',
               background: lockedBank.bg || 'rgba(16, 185, 129, 0.22)',
               border: `1.5px solid ${lockedBank.color || '#10b981'}`,
               display: 'flex',
@@ -3011,7 +3011,7 @@ IVECO ERC Samsun Otomotiv
               background: lockedBank.color || '#10b981',
               color: '#020617',
               border: 'none',
-              borderRadius: '10px',
+              borderRadius: '8px',
               padding: isMobileView ? '7px 10px' : '9px 14px',
               fontSize: isMobileView ? '0.72rem' : '0.78rem',
               fontWeight: 900,
@@ -3034,7 +3034,7 @@ IVECO ERC Samsun Otomotiv
         gap: '8px',
         background: 'rgba(15, 23, 42, 0.85)',
         padding: '6px',
-        borderRadius: '14px',
+        borderRadius: '12px',
         border: '1px solid rgba(56, 189, 248, 0.3)'
       }}>
         <button
@@ -3045,7 +3045,7 @@ IVECO ERC Samsun Otomotiv
           }}
           style={{
             padding: isMobileView ? '10px 8px' : '11px 14px',
-            borderRadius: '10px',
+            borderRadius: '8px',
             background: activeMainTab === 'fiyatlar'
               ? 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)'
               : 'transparent',
@@ -3072,7 +3072,7 @@ IVECO ERC Samsun Otomotiv
           }}
           style={{
             padding: isMobileView ? '10px 8px' : '11px 14px',
-            borderRadius: '10px',
+            borderRadius: '8px',
             background: activeMainTab === 'krediler'
               ? 'linear-gradient(135deg, #059669 0%, #065f46 100%)'
               : 'transparent',
@@ -3283,7 +3283,7 @@ IVECO ERC Samsun Otomotiv
             <div style={{
               background: 'rgba(26, 44, 74, 0.92)',
               border: '1.5px solid rgba(56, 189, 248, 0.38)',
-              borderRadius: '16px',
+              borderRadius: '12px',
               padding: isMobileView ? '12px' : '18px',
               boxShadow: '0 8px 28px rgba(8, 15, 30, 0.35)'
             }}>
@@ -3291,7 +3291,7 @@ IVECO ERC Samsun Otomotiv
                 <div style={{ fontSize: isMobileView ? '1rem' : '1.12rem', fontWeight: 900, color: '#ffffff' }}>
                   1. Hangi Tip Araç Bakıyorsunuz? (Üzerine Dokunun)
                 </div>
-                <div style={{ fontSize: '0.76rem', color: '#bae6fd', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', color: '#bae6fd', marginTop: '2px' }}>
                   Karmaşık ayarlarla uğraşmayın; sadece baktığınız araç tipine dokunun, fiyatı ve kredi taksiti hemen aşağıda açılsın:
                 </div>
               </div>
@@ -3317,7 +3317,7 @@ IVECO ERC Samsun Otomotiv
                           ? 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)'
                           : 'rgba(15, 23, 42, 0.85)',
                         border: isGroupSelected ? '2.5px solid #4ade80' : '1px solid rgba(148, 163, 184, 0.3)',
-                        borderRadius: '14px',
+                        borderRadius: '12px',
                         padding: isMobileView ? '8px' : '10px',
                         cursor: 'pointer',
                         textAlign: 'center',
@@ -3334,7 +3334,7 @@ IVECO ERC Samsun Otomotiv
                         width: '100%',
                         height: isMobileView ? '52px' : '58px',
                         background: '#ffffff',
-                        borderRadius: '10px',
+                        borderRadius: '8px',
                         padding: '3px 6px',
                         display: 'flex',
                         alignItems: 'center',
@@ -3373,7 +3373,7 @@ IVECO ERC Samsun Otomotiv
                         <span style={{
                           background: '#22c55e',
                           color: '#020617',
-                          fontSize: '0.64rem',
+                          fontSize: '11px',
                           fontWeight: 900,
                           padding: '2px 8px',
                           borderRadius: '999px'
@@ -3394,7 +3394,7 @@ IVECO ERC Samsun Otomotiv
                   borderTop: '1px dashed rgba(56, 189, 248, 0.35)',
                   textAlign: 'left'
                 }}>
-                  <div style={{ fontSize: '0.76rem', fontWeight: 900, color: '#fde047', marginBottom: '7px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#fde047', marginBottom: '7px' }}>
                     👉 {activeGroup.title} İçinden Hangisi Size Uygun?
                   </div>
                   <div style={{
@@ -3414,7 +3414,7 @@ IVECO ERC Samsun Otomotiv
                           }}
                           style={{
                             padding: '10px 12px',
-                            borderRadius: '10px',
+                            borderRadius: '8px',
                             background: isOptSel
                               ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.32) 0%, rgba(15, 23, 42, 0.95) 100%)'
                               : 'rgba(15, 23, 42, 0.8)',
@@ -3428,11 +3428,11 @@ IVECO ERC Samsun Otomotiv
                             textAlign: 'left'
                           }}
                         >
-                          <span style={{ fontSize: '0.8rem', fontWeight: 800 }}>
+                          <span style={{ fontSize: '13px', fontWeight: 800 }}>
                             {isOptSel ? '✅ ' : ''}{opt.label}
                           </span>
                           <span style={{
-                            fontSize: '0.72rem',
+                            fontSize: '12px',
                             fontWeight: 900,
                             color: isOptSel ? '#4ade80' : '#7dd3fc',
                             whiteSpace: 'nowrap'
@@ -3453,7 +3453,7 @@ IVECO ERC Samsun Otomotiv
               style={{
                 background: 'rgba(26, 44, 74, 0.92)',
                 border: '2px solid rgba(56, 189, 248, 0.45)',
-                borderRadius: '16px',
+                borderRadius: '12px',
                 padding: isMobileView ? '14px 12px' : '20px',
                 boxShadow: '0 8px 32px rgba(8, 15, 30, 0.35)'
               }}
@@ -3462,12 +3462,12 @@ IVECO ERC Samsun Otomotiv
               <div style={{
                 background: 'linear-gradient(135deg, rgba(0, 75, 147, 0.4) 0%, rgba(16, 185, 129, 0.15) 100%)',
                 border: '1px solid rgba(56, 189, 248, 0.4)',
-                borderRadius: '14px',
+                borderRadius: '12px',
                 padding: isMobileView ? '14px' : '18px',
                 marginBottom: '16px'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', flexWrap: 'wrap', gap: 6 }}>
-                  <span style={{ background: '#10b981', color: '#0f172a', fontWeight: 900, fontSize: '0.72rem', padding: '3px 9px', borderRadius: '12px' }}>
+                  <span style={{ background: '#10b981', color: '#0f172a', fontWeight: 900, fontSize: '12px', padding: '3px 9px', borderRadius: '12px' }}>
                    ✓ SEÇTİĞİNİZ ARAÇ ÖZETİ & FİYATI
                   </span>
                   <span style={{ fontSize: '0.75rem', color: '#38bdf8', fontWeight: 800 }}>
@@ -3486,20 +3486,20 @@ IVECO ERC Samsun Otomotiv
                       gap: '6px',
                       background: 'rgba(15, 23, 42, 0.72)',
                       padding: '8px',
-                      borderRadius: '10px',
+                      borderRadius: '8px',
                       border: '1px solid rgba(255,255,255,0.1)',
                       textAlign: 'center'
                     }}>
                       <div>
-                        <span style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', fontWeight: 700 }}>TAŞIMA KAPASİTESİ</span>
+                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>TAŞIMA KAPASİTESİ</span>
                         <strong style={{ fontSize: isMobileView ? '0.82rem' : '0.9rem', color: '#4ade80' }}>~{(matched.payloadKg / 1000).toFixed(1)} Ton Yük</strong>
                       </div>
                       <div>
-                        <span style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', fontWeight: 700 }}>EHLİYET SINIFI</span>
+                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>EHLİYET SINIFI</span>
                         <strong style={{ fontSize: isMobileView ? '0.82rem' : '0.9rem', color: '#ffffff' }}>{matched.license.split(' ')[0]} Ehliyet</strong>
                       </div>
                       <div>
-                        <span style={{ fontSize: '0.64rem', color: '#94a3b8', display: 'block', fontWeight: 700 }}>KASA BOYU</span>
+                        <span style={{ fontSize: '11px', color: '#94a3b8', display: 'block', fontWeight: 700 }}>KASA BOYU</span>
                         <strong style={{ fontSize: isMobileView ? '0.78rem' : '0.86rem', color: '#38bdf8' }}>
                           {matched.dims?.length ? matched.dims.length.split(' (')[0] : matched.wheelbase}
                         </strong>
@@ -3517,7 +3517,7 @@ IVECO ERC Samsun Otomotiv
                           width: isMobileView ? '80px' : '94px',
                           height: isMobileView ? '56px' : '64px',
                           background: '#ffffff',
-                          borderRadius: '11px',
+                          borderRadius: '12px',
                           border: '2px solid rgba(56, 189, 248, 0.85)',
                           boxShadow: '0 5px 14px rgba(0, 0, 0, 0.4)',
                           padding: '3px',
@@ -3552,10 +3552,10 @@ IVECO ERC Samsun Otomotiv
                     gap: '10px'
                   }}>
                     <div>
-                      <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#fcd34d', textTransform: 'uppercase' }}>
+                      <div style={{ fontSize: '11px', fontWeight: 800, color: '#fcd34d', textTransform: 'uppercase' }}>
                         T-WAY ŞANTİYE & HAFRİYAT ÖZEL FİYATLANDIRMA
                       </div>
-                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#fef08a', marginTop: '3px' }}>
+                      <div style={{ fontSize: '16px', fontWeight: 900, color: '#fef08a', marginTop: '3px' }}>
                         Proje & Filo Fiyatı İçin Satış Sorumlusu Can Murat ile Görüşün
                       </div>
                     </div>
@@ -3566,7 +3566,7 @@ IVECO ERC Samsun Otomotiv
                         background: '#22c55e',
                         color: '#0f172a',
                         fontWeight: 900,
-                        fontSize: '0.82rem',
+                        fontSize: '13px',
                         padding: '9px 14px',
                         borderRadius: '8px',
                         border: 'none',
@@ -3587,12 +3587,12 @@ IVECO ERC Samsun Otomotiv
                     padding: '12px 14px',
                     marginBottom: '12px'
                   }}>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#93c5fd', textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#93c5fd', textTransform: 'uppercase' }}>
                       🛣️ 2026 S-WAY ÇEKİCİ RESMİ LİSTE FİYATLARI (1 € = {tcmbEurRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL)
                     </div>
-                    <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#60a5fa', marginTop: '3px' }}>
+                    <div style={{ fontSize: '18px', fontWeight: 900, color: '#60a5fa', marginTop: '3px' }}>
                       {matched.displayPrice || '123.000 € – 131.000 €'}{' '}
-                      <span style={{ fontSize: '0.9rem', color: '#4ade80', fontWeight: 800 }}>
+                      <span style={{ fontSize: '14px', color: '#4ade80', fontWeight: 800 }}>
                         ({Math.round(123000 * tcmbEurRate).toLocaleString('tr-TR')} TL – {Math.round(131000 * tcmbEurRate).toLocaleString('tr-TR')} TL)
                       </span>
                     </div>
@@ -3607,12 +3607,12 @@ IVECO ERC Samsun Otomotiv
                   }}>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px' }}>
                       <div style={{ background: 'rgba(16, 185, 129, 0.18)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(16, 185, 129, 0.45)' }}>
-                        <span style={{ fontSize: '0.68rem', color: '#6ee7b7', display: 'block', fontWeight: 800 }}>PEŞİN ALIM FİYATI (KDV DAHİL)</span>
-                        <strong style={{ fontSize: '1.22rem', color: '#4ade80', fontWeight: 900 }}>{matched.cashPriceText}</strong>
+                        <span style={{ fontSize: '11px', color: '#6ee7b7', display: 'block', fontWeight: 800 }}>PEŞİN ALIM FİYATI (KDV DAHİL)</span>
+                        <strong style={{ fontSize: '20px', color: '#4ade80', fontWeight: 900 }}>{matched.cashPriceText}</strong>
                       </div>
                       <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(255,255,255,0.1)' }}>
-                        <span style={{ fontSize: '0.68rem', color: '#cbd5e1', display: 'block', fontWeight: 700 }}>KAMPANYALI / KREDİLİ FİYAT</span>
-                        <strong style={{ fontSize: '1.05rem', color: '#f8fafc' }}>{matched.campaignPriceText}</strong>
+                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block', fontWeight: 700 }}>KAMPANYALI / KREDİLİ FİYAT</span>
+                        <strong style={{ fontSize: '16px', color: '#f8fafc' }}>{matched.campaignPriceText}</strong>
                       </div>
                     </div>
                   </div>
@@ -3626,10 +3626,10 @@ IVECO ERC Samsun Otomotiv
                     width: '100%',
                     background: 'rgba(15, 23, 42, 0.8)',
                     border: '1px solid rgba(56, 189, 248, 0.3)',
-                    borderRadius: '9px',
+                    borderRadius: '8px',
                     padding: '8px 12px',
                     color: '#7dd3fc',
-                    fontSize: '0.76rem',
+                    fontSize: '12px',
                     fontWeight: 800,
                     display: 'flex',
                     alignItems: 'center',
@@ -3642,11 +3642,11 @@ IVECO ERC Samsun Otomotiv
                 </button>
 
                 {showTechDetailsMobile && (
-                  <div style={{ marginTop: '10px', background: 'rgba(10, 18, 36, 0.85)', borderRadius: '10px', padding: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
+                  <div style={{ marginTop: '10px', background: 'rgba(10, 18, 36, 0.85)', borderRadius: '8px', padding: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
                     <div style={{ fontSize: '0.75rem', color: '#e2e8f0', marginBottom: '8px', lineHeight: 1.45 }}>
                       <strong>⚖️ {matched.kantarTitle}:</strong> {matched.kantarDesc}
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '0.73rem', color: '#cbd5e1', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '12px', color: '#cbd5e1', marginBottom: '10px' }}>
                       <span>Kasa Boyu: <strong style={{ color: '#38bdf8' }}>{matched.dims?.length}</strong></span>
                       <span>Kasa Eni: <strong style={{ color: '#38bdf8' }}>{matched.dims?.width}</strong></span>
                       <span>Palet: <strong style={{ color: '#4ade80' }}>{matched.dims?.pallets}</strong></span>
@@ -3679,12 +3679,12 @@ IVECO ERC Samsun Otomotiv
               <div style={{
                 background: 'rgba(15, 23, 42, 0.78)',
                 border: '1px solid rgba(56, 189, 248, 0.3)',
-                borderRadius: '14px',
+                borderRadius: '12px',
                 padding: isMobileView ? '12px' : '16px',
                 marginBottom: '16px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '6px' }}>
-                  <div style={{ fontSize: '0.92rem', fontWeight: 900, color: '#f8fafc' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 900, color: '#f8fafc' }}>
                     2. Bu Aracın Kredi & Taksit Seçenekleri
                   </div>
                   {(!lockedBank || lockedBank.hasEurCampaigns) && (
@@ -3698,7 +3698,7 @@ IVECO ERC Samsun Otomotiv
                           border: 'none',
                           borderRadius: '6px',
                           padding: '5px 10px',
-                          fontSize: '0.72rem',
+                          fontSize: '12px',
                           fontWeight: 800,
                           cursor: 'pointer'
                         }}
@@ -3714,7 +3714,7 @@ IVECO ERC Samsun Otomotiv
                           border: 'none',
                           borderRadius: '6px',
                           padding: '5px 10px',
-                          fontSize: '0.72rem',
+                          fontSize: '12px',
                           fontWeight: 800,
                           cursor: 'pointer'
                         }}
@@ -3742,7 +3742,7 @@ IVECO ERC Samsun Otomotiv
                                 borderRadius: '8px',
                                 padding: '8px',
                                 color: '#fff',
-                                fontSize: '0.74rem',
+                                fontSize: '12px',
                                 fontWeight: 800,
                                 cursor: 'pointer'
                               }}
@@ -3763,7 +3763,7 @@ IVECO ERC Samsun Otomotiv
                             style={{
                               background: isChosen ? 'rgba(16, 185, 129, 0.18)' : 'rgba(0,0,0,0.35)',
                               border: `1.5px solid ${isChosen ? '#10b981' : 'rgba(255,255,255,0.1)'}`,
-                              borderRadius: '10px',
+                              borderRadius: '8px',
                               padding: '10px 12px',
                               cursor: 'pointer',
                               display: 'flex',
@@ -3772,11 +3772,11 @@ IVECO ERC Samsun Otomotiv
                             }}
                           >
                             <div>
-                              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#fff' }}>{preset.title}</div>
-                              <div style={{ fontSize: '0.68rem', color: '#38bdf8', fontWeight: 700 }}>{preset.rateLabel}</div>
+                              <div style={{ fontSize: '13px', fontWeight: 800, color: '#fff' }}>{preset.title}</div>
+                              <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>{preset.rateLabel}</div>
                             </div>
                             <div style={{ textAlign: 'right' }}>
-                              <div style={{ fontSize: '1.08rem', fontWeight: 900, color: '#34d399' }}>€{preset.monthly.toLocaleString('tr-TR')}/Ay</div>
+                              <div style={{ fontSize: '18px', fontWeight: 900, color: '#34d399' }}>€{preset.monthly.toLocaleString('tr-TR')}/Ay</div>
                             </div>
                           </div>
                         );
@@ -3788,7 +3788,7 @@ IVECO ERC Samsun Otomotiv
                     {/* Banka Seçimi (Sadece tek banka kilidi yoksa gösterilir) */}
                     {!lockedBank && (
                       <div style={{ marginBottom: '10px' }}>
-                        <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '6px' }}>
+                        <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '6px' }}>
                           Çalıştığınız Bankayı Seçin:
                         </div>
                         <div style={{
@@ -3815,7 +3815,7 @@ IVECO ERC Samsun Otomotiv
                                   textAlign: 'left',
                                   cursor: 'pointer',
                                   color: '#fff',
-                                  fontSize: '0.74rem',
+                                  fontSize: '12px',
                                   fontWeight: 800,
                                   display: 'flex',
                                   alignItems: 'center',
@@ -3848,7 +3848,7 @@ IVECO ERC Samsun Otomotiv
                             style={{
                               background: isChosen ? 'rgba(56, 189, 248, 0.16)' : 'rgba(0, 0, 0, 0.35)',
                               border: `1.5px solid ${isChosen ? '#38bdf8' : 'rgba(255, 255, 255, 0.1)'}`,
-                              borderRadius: '10px',
+                              borderRadius: '8px',
                               padding: '10px 12px',
                               cursor: 'pointer',
                               display: 'flex',
@@ -3858,14 +3858,14 @@ IVECO ERC Samsun Otomotiv
                             }}
                           >
                             <div>
-                              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc' }}>{camp.title}</div>
-                              <div style={{ fontSize: '0.7rem', color: camp.rate === 0 ? '#4ade80' : '#94a3b8', fontWeight: 700, marginTop: '2px' }}>
+                              <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>{camp.title}</div>
+                              <div style={{ fontSize: '11px', color: camp.rate === 0 ? '#4ade80' : '#94a3b8', fontWeight: 700, marginTop: '2px' }}>
                                 {camp.rateLabel} {camp.gracePeriodMonths ? `• İlk ${camp.gracePeriodMonths} Ay Ödemesiz` : ''}
                               </div>
                             </div>
                             <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                              <div style={{ fontSize: '0.64rem', color: '#94a3b8' }}>Aylık Taksit</div>
-                              <div style={{ fontSize: '1.08rem', fontWeight: 900, color: '#fbbf24' }}>
+                              <div style={{ fontSize: '11px', color: '#94a3b8' }}>Aylık Taksit</div>
+                              <div style={{ fontSize: '18px', fontWeight: 900, color: '#fbbf24' }}>
                                 {camp.monthly.toLocaleString('tr-TR')} TL
                               </div>
                             </div>
@@ -3885,7 +3885,7 @@ IVECO ERC Samsun Otomotiv
                           color: '#38bdf8',
                           borderRadius: '8px',
                           padding: '8px',
-                          fontSize: '0.76rem',
+                          fontSize: '12px',
                           fontWeight: 800,
                           marginTop: '8px',
                           cursor: 'pointer'
@@ -3951,7 +3951,7 @@ IVECO ERC Samsun Otomotiv
                   background: 'rgba(16, 185, 129, 0.16)',
                   color: '#6ee7b7',
                   border: '1.5px solid rgba(16, 185, 129, 0.5)',
-                  borderRadius: '11px',
+                  borderRadius: '12px',
                   padding: '11px 14px',
                   fontWeight: 900,
                   fontSize: isMobileView ? '0.82rem' : '0.86rem',
@@ -3968,7 +3968,7 @@ IVECO ERC Samsun Otomotiv
 
               {!submitted ? (
                 <form onSubmit={handleSubmitLead} style={{ background: 'rgba(15, 23, 42, 0.78)', border: '1px solid rgba(56, 189, 248, 0.28)', borderRadius: '12px', padding: '12px' }}>
-                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <FiPhone size={14} color="#38bdf8" /> Veya Numaranızı Yazın, Sizi Arayıp Anlatalım:
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: isMobileView ? '1fr' : '1.2fr 0.9fr auto', gap: '8px', alignItems: 'center' }}>
@@ -3982,11 +3982,11 @@ IVECO ERC Samsun Otomotiv
                         width: '100%',
                         background: 'rgba(0,0,0,0.45)',
                         border: '1.5px solid rgba(56, 189, 248, 0.5)',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         padding: '10px 12px',
                         color: '#38bdf8',
                         fontWeight: 800,
-                        fontSize: '0.88rem'
+                        fontSize: '14px'
                       }}
                     />
                     <input
@@ -4001,10 +4001,10 @@ IVECO ERC Samsun Otomotiv
                         width: '100%',
                         background: 'rgba(0,0,0,0.35)',
                         border: '1px solid rgba(255,255,255,0.14)',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         padding: '10px 12px',
                         color: '#fff',
-                        fontSize: '0.84rem'
+                        fontSize: '13px'
                       }}
                     />
                     <button
@@ -4014,10 +4014,10 @@ IVECO ERC Samsun Otomotiv
                         background: 'linear-gradient(135deg, #004B93 0%, #2b7de9 100%)',
                         color: '#fff',
                         border: 'none',
-                        borderRadius: '9px',
+                        borderRadius: '8px',
                         padding: '10px 16px',
                         fontWeight: 800,
-                        fontSize: '0.84rem',
+                        fontSize: '13px',
                         cursor: submitting ? 'not-allowed' : 'pointer',
                         whiteSpace: 'nowrap'
                       }}
@@ -4035,7 +4035,7 @@ IVECO ERC Samsun Otomotiv
                   textAlign: 'center'
                 }}>
                   <FiCheckCircle size={28} style={{ color: '#10b981', marginBottom: '4px' }} />
-                  <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#f8fafc' }}>
+                  <div style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc' }}>
                     Numaranız Satış Sorumlusu Can Murat'a Ulaştı!
                   </div>
                 </div>
@@ -4061,7 +4061,7 @@ IVECO ERC Samsun Otomotiv
           <div style={{
             background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
             border: '2px solid #f59e0b',
-            borderRadius: '16px',
+            borderRadius: '12px',
             maxWidth: '560px',
             width: '100%',
             padding: '20px',
@@ -4071,12 +4071,12 @@ IVECO ERC Samsun Otomotiv
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', borderBottom: '1px solid rgba(245, 158, 11, 0.3)', paddingBottom: '10px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '1.4rem' }}>🛠️</span>
+                <span style={{ fontSize: '24px' }}>🛠️</span>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 900, color: '#fbbf24' }}>
                     CRM PIPELINE SİMÜLASYONU BAŞARILI
                   </h3>
-                  <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                  <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                     Satış Sorumlusu Can Murat Test Önizleme Raporu ({testSimulationResult.timestamp})
                   </div>
                 </div>
@@ -4098,7 +4098,7 @@ IVECO ERC Samsun Otomotiv
               </button>
             </div>
 
-            <div style={{ background: 'rgba(0, 0, 0, 0.4)', borderRadius: '10px', padding: '12px', marginBottom: '12px', fontSize: '0.78rem', lineHeight: 1.6 }}>
+            <div style={{ background: 'rgba(0, 0, 0, 0.4)', borderRadius: '8px', padding: '12px', marginBottom: '12px', fontSize: '12px', lineHeight: 1.6 }}>
               <div style={{ color: '#38bdf8', fontWeight: 800, marginBottom: '6px' }}>CRM Lead Verisi:</div>
               <div><strong>Firma / İsim:</strong> {testSimulationResult.company_name}</div>
               <div><strong>Telefon:</strong> {testSimulationResult.phone} ({testSimulationResult.city})</div>
@@ -4108,7 +4108,7 @@ IVECO ERC Samsun Otomotiv
               <div><strong>Niyet Skoru:</strong> %{testSimulationResult.intent_score} ({testSimulationResult.intent_level.toUpperCase()})</div>
             </div>
 
-            <div style={{ background: 'rgba(0, 0, 0, 0.3)', borderRadius: '10px', padding: '10px', marginBottom: '14px', fontSize: '0.72rem', color: '#cbd5e1', whiteSpace: 'pre-wrap', fontFamily: 'monospace', maxHeight: '140px', overflowY: 'auto' }}>
+            <div style={{ background: 'rgba(0, 0, 0, 0.3)', borderRadius: '8px', padding: '10px', marginBottom: '14px', fontSize: '12px', color: '#cbd5e1', whiteSpace: 'pre-wrap', fontFamily: 'monospace', maxHeight: '140px', overflowY: 'auto' }}>
               {testSimulationResult.notes}
             </div>
 
@@ -4126,7 +4126,7 @@ IVECO ERC Samsun Otomotiv
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px',
-                  fontSize: '0.8rem',
+                  fontSize: '13px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
@@ -4146,7 +4146,7 @@ IVECO ERC Samsun Otomotiv
                   border: 'none',
                   borderRadius: '8px',
                   padding: '10px 16px',
-                  fontSize: '0.8rem',
+                  fontSize: '13px',
                   fontWeight: 600,
                   cursor: 'pointer'
                 }}
@@ -4203,9 +4203,9 @@ IVECO ERC Samsun Otomotiv
                   <img src="/logo-erc-samsun-white.png" alt="ERC Samsun" style={{ height: '24px', objectFit: 'contain' }} />
                 </div>
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     Müşteriye Prestijli Teklif & Link Gönder
-                    <span style={{ fontSize: '0.68rem', background: '#f59e0b', color: '#0f172a', padding: '2px 8px', borderRadius: '12px', fontWeight: 800 }}>
+                    <span style={{ fontSize: '11px', background: '#f59e0b', color: '#0f172a', padding: '2px 8px', borderRadius: '12px', fontWeight: 800 }}>
                       CANLI WHATSAPP SİMÜLASYONU
                     </span>
                   </h3>
@@ -4228,7 +4228,7 @@ IVECO ERC Samsun Otomotiv
                   alignItems: 'center',
                   justifyContent: 'center',
                   cursor: 'pointer',
-                  fontSize: '1.1rem'
+                  fontSize: '18px'
                 }}
               >
                 ✕
@@ -4240,13 +4240,13 @@ IVECO ERC Samsun Otomotiv
               
               {/* SOL KOLON: Müşteri Bilgileri & Gönderim Butonları */}
               <div>
-                <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
                   1. Müşteri & Firma Bilgileri
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '14px' }}>
                   <div>
-                    <label style={{ fontSize: '0.72rem', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
+                    <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
                       Firma / Müşteri Ünvanı
                     </label>
                     <input
@@ -4261,14 +4261,14 @@ IVECO ERC Samsun Otomotiv
                         borderRadius: '8px',
                         padding: '9px 12px',
                         color: '#f8fafc',
-                        fontSize: '0.82rem'
+                        fontSize: '13px'
                       }}
                     />
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     <div>
-                      <label style={{ fontSize: '0.72rem', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
+                      <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
                         Müşteri Telefonu (WhatsApp)
                       </label>
                       <input
@@ -4283,12 +4283,12 @@ IVECO ERC Samsun Otomotiv
                           borderRadius: '8px',
                           padding: '9px 12px',
                           color: '#f8fafc',
-                          fontSize: '0.82rem'
+                          fontSize: '13px'
                         }}
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: '0.72rem', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
+                      <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
                         Yetkili Adı (Opsiyonel)
                       </label>
                       <input
@@ -4303,14 +4303,14 @@ IVECO ERC Samsun Otomotiv
                           borderRadius: '8px',
                           padding: '9px 12px',
                           color: '#f8fafc',
-                          fontSize: '0.82rem'
+                          fontSize: '13px'
                         }}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ fontSize: '0.72rem', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
+                    <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
                       Müşteri E-Posta Adresi (Opsiyonel — Outlook / Webmail İçin)
                     </label>
                     <input
@@ -4325,7 +4325,7 @@ IVECO ERC Samsun Otomotiv
                         borderRadius: '8px',
                         padding: '9px 12px',
                         color: '#f8fafc',
-                        fontSize: '0.82rem'
+                        fontSize: '13px'
                       }}
                     />
                   </div>
@@ -4333,7 +4333,7 @@ IVECO ERC Samsun Otomotiv
 
                 {/* Mesaj Şablonu Seçimi */}
                 <div style={{ marginBottom: '14px' }}>
-                  <label style={{ fontSize: '0.72rem', color: '#cbd5e1', display: 'block', marginBottom: '6px', fontWeight: 600 }}>
+                  <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '6px', fontWeight: 600 }}>
                     Mesaj Şablonu Seçin:
                   </label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
@@ -4357,8 +4357,8 @@ IVECO ERC Samsun Otomotiv
                           textAlign: 'center'
                         }}
                       >
-                        <div style={{ fontSize: '0.82rem', fontWeight: 700 }}>{tpl.icon} {tpl.label}</div>
-                        <div style={{ fontSize: '0.62rem', opacity: 0.8, marginTop: '2px' }}>{tpl.desc}</div>
+                        <div style={{ fontSize: '13px', fontWeight: 700 }}>{tpl.icon} {tpl.label}</div>
+                        <div style={{ fontSize: '11px', opacity: 0.8, marginTop: '2px' }}>{tpl.desc}</div>
                       </button>
                     ))}
                   </div>
@@ -4368,16 +4368,16 @@ IVECO ERC Samsun Otomotiv
                 <div style={{
                   background: 'rgba(15, 23, 42, 0.95)',
                   border: '1px dashed rgba(56, 189, 248, 0.5)',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '10px 12px',
                   marginBottom: '14px'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                    <span style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 600 }}>Müşteriye Gidecek Özel Link:</span>
-                    <span style={{ fontSize: '0.62rem', color: '#34d399', fontWeight: 700 }}>✓ Aktif Araç: {matched.title}</span>
+                    <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>Müşteriye Gidecek Özel Link:</span>
+                    <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 700 }}>✓ Aktif Araç: {matched.title}</span>
                   </div>
                   <div style={{
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     color: '#38bdf8',
                     fontFamily: 'monospace',
                     wordBreak: 'break-all',
@@ -4398,9 +4398,9 @@ IVECO ERC Samsun Otomotiv
                       background: 'linear-gradient(135deg, #22c55e 0%, #15803d 100%)',
                       color: '#fff',
                       border: 'none',
-                      borderRadius: '10px',
+                      borderRadius: '8px',
                       padding: '12px 18px',
-                      fontSize: '0.88rem',
+                      fontSize: '14px',
                       fontWeight: 800,
                       cursor: 'pointer',
                       display: 'flex',
@@ -4423,7 +4423,7 @@ IVECO ERC Samsun Otomotiv
                         border: '1px solid rgba(56, 189, 248, 0.35)',
                         borderRadius: '8px',
                         padding: '9px 12px',
-                        fontSize: '0.74rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         cursor: 'pointer',
                         display: 'flex',
@@ -4445,7 +4445,7 @@ IVECO ERC Samsun Otomotiv
                         border: '1px solid rgba(245, 158, 11, 0.35)',
                         borderRadius: '8px',
                         padding: '9px 12px',
-                        fontSize: '0.74rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         cursor: 'pointer',
                         display: 'flex',
@@ -4469,7 +4469,7 @@ IVECO ERC Samsun Otomotiv
                         border: '1px solid rgba(255, 255, 255, 0.15)',
                         borderRadius: '8px',
                         padding: '9px 12px',
-                        fontSize: '0.74rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         cursor: 'pointer',
                         display: 'flex',
@@ -4490,7 +4490,7 @@ IVECO ERC Samsun Otomotiv
                         border: '1px solid rgba(56, 189, 248, 0.3)',
                         borderRadius: '8px',
                         padding: '9px 12px',
-                        fontSize: '0.74rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         cursor: 'pointer',
                         display: 'flex',
@@ -4512,7 +4512,7 @@ IVECO ERC Samsun Otomotiv
                       border: '1px solid rgba(245, 158, 11, 0.4)',
                       borderRadius: '8px',
                       padding: '8px 12px',
-                      fontSize: '0.74rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       cursor: 'pointer',
                       display: 'flex',
@@ -4535,7 +4535,7 @@ IVECO ERC Samsun Otomotiv
                       marginTop: '4px',
                       boxShadow: '0 8px 24px rgba(0,0,0,0.5)'
                     }}>
-                      <div style={{ fontSize: '0.76rem', fontWeight: 800, marginBottom: '8px', color: '#0f172a' }}>
+                      <div style={{ fontSize: '12px', fontWeight: 800, marginBottom: '8px', color: '#0f172a' }}>
                         Müşteriniz Telefon Kamerasından Okutsun:
                       </div>
                       <img
@@ -4543,7 +4543,7 @@ IVECO ERC Samsun Otomotiv
                         alt="Müşteri QR Kodu"
                         style={{ width: '160px', height: '160px', display: 'block', margin: '0 auto', borderRadius: '8px' }}
                       />
-                      <div style={{ fontSize: '0.68rem', color: '#cbd5e1', marginTop: '6px', fontWeight: 600 }}>
+                      <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '6px', fontWeight: 600 }}>
                         {sendCompany || 'VIP Müşteri'} için doğrudan açılır
                       </div>
                     </div>
@@ -4554,7 +4554,7 @@ IVECO ERC Samsun Otomotiv
               {/* SAĞ KOLON: Canlı WhatsApp Görsel Simülasyonu */}
               <div style={{
                 background: '#0b141a',
-                borderRadius: '16px',
+                borderRadius: '12px',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
                 overflow: 'hidden',
                 display: 'flex',
@@ -4584,10 +4584,10 @@ IVECO ERC Samsun Otomotiv
                     🏢
                   </div>
                   <div>
-                    <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#e9edef' }}>
+                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#e9edef' }}>
                       {sendCompany || 'Müşteri Sohbeti'}
                     </div>
-                    <div style={{ fontSize: '0.62rem', color: '#00a884' }}>
+                    <div style={{ fontSize: '11px', color: '#00a884' }}>
                       çevrimiçi • WhatsApp Business
                     </div>
                   </div>
@@ -4612,7 +4612,7 @@ IVECO ERC Samsun Otomotiv
                     boxShadow: '0 2px 8px rgba(0,0,0,0.3)',
                     alignSelf: 'flex-end',
                     color: '#e9edef',
-                    fontSize: '0.74rem'
+                    fontSize: '12px'
                   }}>
                     
                     {/* ZENGİN GÖRSEL LİNK KARTI (OPEN GRAPH PREVIEW) */}
@@ -4630,13 +4630,13 @@ IVECO ERC Samsun Otomotiv
                         onError={(e) => { e.target.style.display = 'none'; }}
                       />
                       <div style={{ padding: '8px 10px' }}>
-                        <div style={{ fontSize: '0.62rem', color: '#8696a0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                        <div style={{ fontSize: '11px', color: '#8696a0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                           erc-iveco.com/ozel-teklif
                         </div>
-                        <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>
+                        <div style={{ fontSize: '12px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>
                           IVECO ERC Otomotiv | Firmanıza Özel Şasi & Kredi Teklifi
                         </div>
-                        <div style={{ fontSize: '0.65rem', color: '#aebac1', marginTop: '2px', lineHeight: 1.3 }}>
+                        <div style={{ fontSize: '11px', color: '#aebac1', marginTop: '2px', lineHeight: 1.3 }}>
                           İşletmenize özel şasi ölçüleri, karayolları kantar analizi ve 2026 güncel %0 faizli kredi planları.
                         </div>
                       </div>
@@ -4648,13 +4648,13 @@ IVECO ERC Samsun Otomotiv
                     </div>
 
                     {/* WhatsApp Saati & Mavi Tık */}
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '3px', marginTop: '4px', fontSize: '0.6rem', color: '#8696a0' }}>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '3px', marginTop: '4px', fontSize: '11px', color: '#8696a0' }}>
                       <span>20:25</span>
                       <span style={{ color: '#53bdeb', fontWeight: 800 }}>✓✓</span>
                     </div>
                   </div>
 
-                  <div style={{ textAlign: 'center', fontSize: '0.65rem', color: '#8696a0', marginTop: '4px' }}>
+                  <div style={{ textAlign: 'center', fontSize: '11px', color: '#8696a0', marginTop: '4px' }}>
                     Müşteriniz linke tıkladığında adıyla karşılanır ve seçtiğiniz araç hazır açılır.
                   </div>
                 </div>
@@ -4756,13 +4756,13 @@ IVECO ERC Samsun Otomotiv
         borderRadius: '12px',
         textAlign: 'center',
         color: '#cbd5e1',
-        fontSize: '0.70rem',
+        fontSize: '11px',
         lineHeight: 1.5
       }}>
         <div style={{ color: '#f1f5f9', fontWeight: 800, marginBottom: '4px', fontSize: '0.75rem' }}>
           IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş. • Yetkili Satıcı & Servis
         </div>
-        <p style={{ margin: 0, color: '#94a3b8', fontSize: '0.67rem' }}>
+        <p style={{ margin: 0, color: '#94a3b8', fontSize: '11px' }}>
           Bu ekrandaki fiyatlar ve kredi hesaplamaları bilgilendirme amaçlıdır. Kesin proforma fatura ve teslimat tarihi için Satış Sorumlusu Can Murat (0544 622 59 31) ile iletişime geçebilirsiniz.
         </p>
       </div>
@@ -4786,7 +4786,7 @@ IVECO ERC Samsun Otomotiv
           gap: '5px'
         }}>
           <div style={{
-            fontSize: '0.67rem',
+            fontSize: '11px',
             fontWeight: 800,
             color: '#86efac',
             textAlign: 'center',
@@ -4809,9 +4809,9 @@ IVECO ERC Samsun Otomotiv
               style={{
                 background: '#0284c7',
                 color: '#fff',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 padding: '10px 8px',
-                fontSize: '0.78rem',
+                fontSize: '12px',
                 fontWeight: 900,
                 textDecoration: 'none',
                 display: 'flex',
@@ -4836,9 +4836,9 @@ IVECO ERC Samsun Otomotiv
                 background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
                 color: '#fff',
                 border: 'none',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 padding: '10px 8px',
-                fontSize: '0.78rem',
+                fontSize: '12px',
                 fontWeight: 900,
                 cursor: 'pointer',
                 display: 'flex',
@@ -4882,7 +4882,7 @@ IVECO ERC Samsun Otomotiv
               WebkitOverflowScrolling: 'touch',
               background: 'linear-gradient(165deg, #0f172a 0%, #172554 100%)',
               border: '2px solid #10b981',
-              borderRadius: '16px',
+              borderRadius: '12px',
               padding: isMobileView ? '14px' : '18px',
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.75)',
               color: '#f8fafc',
@@ -4893,7 +4893,7 @@ IVECO ERC Samsun Otomotiv
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
               <div>
-                <div style={{ fontSize: '0.72rem', fontWeight: 900, color: '#4ade80', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', textTransform: 'uppercase' }}>
                   ORTAĞA / MALİ MÜŞAVİRE WHATSAPP HESAP AKTARIMI
                 </div>
                 <h3 style={{ margin: '2px 0 0', fontSize: isMobileView ? '1rem' : '1.08rem', fontWeight: 900, color: '#ffffff' }}>
@@ -4909,7 +4909,7 @@ IVECO ERC Samsun Otomotiv
                   color: '#cbd5e1',
                   borderRadius: '8px',
                   padding: '6px 10px',
-                  fontSize: '0.82rem',
+                  fontSize: '13px',
                   fontWeight: 900,
                   cursor: 'pointer'
                 }}
@@ -4943,7 +4943,7 @@ IVECO ERC Samsun Otomotiv
                 gap: '8px'
               }}
             >
-              <label style={{ fontSize: '0.76rem', fontWeight: 900, color: '#6ee7b7' }}>
+              <label style={{ fontSize: '12px', fontWeight: 900, color: '#6ee7b7' }}>
                 1️⃣ Ortağınızın veya Muhasebecinizin WhatsApp Numarasını Yazıp Direkt Gönderin:
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -4956,7 +4956,7 @@ IVECO ERC Samsun Otomotiv
                   style={{
                     flex: '1 1 200px',
                     padding: '10px 12px',
-                    borderRadius: '9px',
+                    borderRadius: '8px',
                     border: '1.5px solid #10b981',
                     background: 'rgba(2, 6, 23, 0.9)',
                     color: '#ffffff',
@@ -4971,9 +4971,9 @@ IVECO ERC Samsun Otomotiv
                     background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
                     color: '#ffffff',
                     border: 'none',
-                    borderRadius: '9px',
+                    borderRadius: '8px',
                     padding: '10px 16px',
-                    fontSize: '0.82rem',
+                    fontSize: '13px',
                     fontWeight: 900,
                     cursor: 'pointer',
                     display: 'inline-flex',
@@ -4986,7 +4986,7 @@ IVECO ERC Samsun Otomotiv
                   Numaraya WhatsApp'tan Gönder
                 </button>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#a7f3d0' }}>
+              <div style={{ fontSize: '11px', color: '#a7f3d0' }}>
                 Bilgisayarda (WhatsApp Masaüstü) ve telefonda numaraya doğrudan tüm hesap dökümüyle sohbet açar.
               </div>
             </form>
@@ -5011,9 +5011,9 @@ IVECO ERC Samsun Otomotiv
                   background: 'rgba(2, 132, 199, 0.25)',
                   border: '1.5px solid #38bdf8',
                   color: '#e0f2fe',
-                  borderRadius: '9px',
+                  borderRadius: '8px',
                   padding: '10px 12px',
-                  fontSize: '0.77rem',
+                  fontSize: '12px',
                   fontWeight: 900,
                   cursor: 'pointer',
                   display: 'flex',
@@ -5039,9 +5039,9 @@ IVECO ERC Samsun Otomotiv
                   background: 'rgba(245, 158, 11, 0.2)',
                   border: '1.5px solid #f59e0b',
                   color: '#fde68a',
-                  borderRadius: '9px',
+                  borderRadius: '8px',
                   padding: '10px 12px',
-                  fontSize: '0.77rem',
+                  fontSize: '12px',
                   fontWeight: 900,
                   cursor: 'pointer',
                   display: 'flex',
@@ -5056,7 +5056,7 @@ IVECO ERC Samsun Otomotiv
 
             {/* 3. Tam Hesap Dökümü Önizlemesi */}
             <div>
-              <div style={{ fontSize: '0.7rem', fontWeight: 800, color: '#94a3b8', marginBottom: '4px', display: 'flex', justifyContent: 'space-between' }}>
+              <div style={{ fontSize: '11px', fontWeight: 800, color: '#94a3b8', marginBottom: '4px', display: 'flex', justifyContent: 'space-between' }}>
                 <span>GÖNDERİLECEK TAM HESAP DÖKÜMÜ:</span>
                 <span style={{ color: '#4ade80' }}>✓ Otomatik Kopyalandı</span>
               </div>
@@ -5069,10 +5069,10 @@ IVECO ERC Samsun Otomotiv
                   width: '100%',
                   background: 'rgba(2, 6, 23, 0.85)',
                   border: '1px solid rgba(148, 163, 184, 0.3)',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '10px',
                   color: '#e2e8f0',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontFamily: 'inherit',
                   lineHeight: 1.45,
                   resize: 'vertical'

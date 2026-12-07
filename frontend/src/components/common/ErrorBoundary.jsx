@@ -92,7 +92,7 @@ export default class ErrorBoundary extends React.Component {
                     color: '#e2e8f0',
                     borderRadius: '6px',
                     padding: '4px 10px',
-                    fontSize: '0.7rem',
+                    fontSize: '11px',
                     cursor: 'pointer'
                   }}
                 >

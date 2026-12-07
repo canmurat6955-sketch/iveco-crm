@@ -161,7 +161,7 @@ export default function Header() {
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; }}
           >
             <FiSearch color="#38bdf8" size={14} />
-            <span style={{ color: '#e2e8f0', fontSize: '0.82rem', fontWeight: 600 }}>
+            <span style={{ color: '#e2e8f0', fontSize: '13px', fontWeight: 600 }}>
               Model, Şasi veya Müşteri Ara...
             </span>
             <kbd style={{
@@ -169,7 +169,7 @@ export default function Header() {
               border: '1px solid rgba(255, 255, 255, 0.2)',
               borderRadius: '4px',
               padding: '1px 5px',
-              fontSize: '10px',
+              fontSize: '11px',
               fontWeight: 700,
               color: '#f1f5f9',
               whiteSpace: 'nowrap',
@@ -178,10 +178,10 @@ export default function Header() {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', marginLeft: '8px' }}>
-            <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff', fontVariantNumeric: 'tabular-nums' }}>
+            <span style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff', fontVariantNumeric: 'tabular-nums' }}>
               {time.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}
             </span>
-            <span style={{ fontSize: '0.7rem', color: '#cbd5e1', fontWeight: 600 }}>
+            <span style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 600 }}>
               {time.toLocaleDateString('tr-TR', { weekday: 'short', day: 'numeric', month: 'short' })}
             </span>
           </div>

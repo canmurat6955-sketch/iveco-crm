@@ -312,7 +312,7 @@ export default function Dashboard() {
               const text = `Merhaba,\n\nIVECO 2026 model Daily, Eurocargo ve S-Way araçlarımızın güncel fiyat listesi ve banka kredi kampanyalarını aşağıdaki bağlantıdan inceleyebilirsiniz:\n\n${url}\n\n*Satış Sorumlusu Can Murat - 0544 622 59 31*\n*IVECO ERC Samsun Otomotiv*`;
               openExternal(buildWhatsAppUrl(text));
             }}
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', borderRadius: '12px', border: '1px solid rgba(37,211,102,0.45)', background: 'rgba(37,211,102,0.14)', color: '#4ade80', fontWeight: 800, fontSize: '0.88rem' }}
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', borderRadius: '12px', border: '1px solid rgba(37,211,102,0.45)', background: 'rgba(37,211,102,0.14)', color: '#4ade80', fontWeight: 800, fontSize: '14px' }}
           >
             <FiMessageSquare size={16} /> Fiyat Listesini WhatsApp'tan Paylaş
           </button>
@@ -327,7 +327,7 @@ export default function Dashboard() {
                 window.prompt('Linki kopyalayın:', url);
               }
             }}
-            style={{ padding: '12px 14px', borderRadius: '12px', border: '1px solid rgba(56,189,248,0.4)', background: 'rgba(56,189,248,0.1)', color: '#38bdf8', fontWeight: 700, fontSize: '0.8rem' }}
+            style={{ padding: '12px 14px', borderRadius: '12px', border: '1px solid rgba(56,189,248,0.4)', background: 'rgba(56,189,248,0.1)', color: '#38bdf8', fontWeight: 700, fontSize: '13px' }}
             title="Linki kopyala"
           >
             Link Kopyala
@@ -413,7 +413,7 @@ export default function Dashboard() {
                         });
                       }}
                       className="btn btn-sm btn-success"
-                      style={{ padding: '4px 8px', fontSize: '0.72rem', background: '#25d366', borderColor: '#25d366', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                      style={{ padding: '4px 8px', fontSize: '12px', background: '#25d366', borderColor: '#25d366', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                       title="WhatsApp & Kayıt"
                     >
                       <FiMessageSquare size={12} /> WA
@@ -439,7 +439,7 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={refreshLiveFootprints}
-                  style={{ background: 'rgba(56, 189, 248, 0.14)', border: '1px solid rgba(56, 189, 248, 0.3)', color: '#38bdf8', borderRadius: 6, padding: '2px 7px', fontSize: '0.68rem', fontWeight: 700 }}
+                  style={{ background: 'rgba(56, 189, 248, 0.14)', border: '1px solid rgba(56, 189, 248, 0.3)', color: '#38bdf8', borderRadius: 6, padding: '2px 7px', fontSize: '11px', fontWeight: 700 }}
                 >
                   Canlı
                 </button>
@@ -461,7 +461,7 @@ export default function Dashboard() {
                     <div className="item-name" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                       <span>{fp.company_name || 'Portal Ziyaretçisi'}</span>
                       {isFreshFootprint(fp.created_at) && (
-                        <span style={{ background: '#10b981', color: '#052e16', fontSize: '0.62rem', fontWeight: 900, padding: '1px 5px', borderRadius: 4 }}>
+                        <span style={{ background: '#10b981', color: '#052e16', fontSize: '11px', fontWeight: 900, padding: '1px 5px', borderRadius: 4 }}>
                           YENİ
                         </span>
                       )}
@@ -475,7 +475,7 @@ export default function Dashboard() {
                       href={`tel:${fp.phone}`}
                       onClick={(e) => e.stopPropagation()}
                       className="btn btn-sm"
-                      style={{ padding: '5px 8px', background: '#0284c7', color: '#fff', borderRadius: 6, fontSize: '0.72rem', textDecoration: 'none' }}
+                      style={{ padding: '5px 8px', background: '#0284c7', color: '#fff', borderRadius: 6, fontSize: '12px', textDecoration: 'none' }}
                     >
                       <FiPhone size={12} />
                     </a>
@@ -654,13 +654,13 @@ export default function Dashboard() {
                 width: 10, height: 10, borderRadius: '50%', background: '#10b981',
                 boxShadow: '0 0 10px #10b981', display: 'inline-block'
               }} />
-              <h3 className="card-title" style={{ margin: 0, color: '#f8fafc', fontSize: '0.96rem' }}>
+              <h3 className="card-title" style={{ margin: 0, color: '#f8fafc', fontSize: '16px' }}>
                 Canlı Müşteri Ayak İzi (Portalda Ne İncelediler?)
               </h3>
-              <span className="badge badge-blue" style={{ fontSize: '0.72rem' }}>
+              <span className="badge badge-blue" style={{ fontSize: '12px' }}>
                 Son {liveFootprints.length} Sinyal
               </span>
-              <span style={{ fontSize: '0.7rem', color: '#34d399', fontWeight: 600 }}>
+              <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 600 }}>
                 • Otomatik Canlı (20 sn)
               </span>
             </div>
@@ -674,7 +674,7 @@ export default function Dashboard() {
                   color: '#34d399',
                   borderRadius: '8px',
                   padding: '5px 10px',
-                  fontSize: '0.73rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer'
                 }}
@@ -712,7 +712,7 @@ export default function Dashboard() {
                   background: 'rgba(15, 23, 42, 0.75)',
                   border: isFreshFootprint(fp.created_at) ? '1px solid rgba(16, 185, 129, 0.45)' : '1px solid rgba(255, 255, 255, 0.08)',
                   borderLeft: isFreshFootprint(fp.created_at) ? '3px solid #10b981' : '3px solid #38bdf8',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '10px 12px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -724,23 +724,23 @@ export default function Dashboard() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 6 }}>
                     <div
                       onClick={() => fp.matched_customer_id ? navigate(`/customers/${fp.matched_customer_id}`) : navigate('/intent-radar')}
-                      style={{ fontWeight: 800, fontSize: '0.86rem', color: '#f8fafc', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}
+                      style={{ fontWeight: 800, fontSize: '14px', color: '#f8fafc', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}
                     >
                       <span>{fp.company_name || 'Portal Ziyaretçisi'}</span>
                       {isFreshFootprint(fp.created_at) && (
-                        <span style={{ background: '#10b981', color: '#052e16', fontSize: '0.64rem', fontWeight: 900, padding: '1px 6px', borderRadius: 4 }}>
+                        <span style={{ background: '#10b981', color: '#052e16', fontSize: '11px', fontWeight: 900, padding: '1px 6px', borderRadius: 4 }}>
                           YENİ
                         </span>
                       )}
                     </div>
-                    <span style={{ fontSize: '0.68rem', color: '#94a3b8', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: '11px', color: '#94a3b8', whiteSpace: 'nowrap' }}>
                       {fp.created_at ? new Date(fp.created_at).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : 'Canlı'}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.76rem', color: '#38bdf8', fontWeight: 700, marginTop: '3px' }}>
+                  <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700, marginTop: '3px' }}>
                     🚛 {fp.target_model || '2026 Katalog İncelemesi'}
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>
+                  <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
                     {fp.search_query?.replace(/^\[|\]$/g, '') || fp.target_campaign || 'VIP Portal Ziyareti'}
                     {fp.target_campaign ? ` • ${fp.target_campaign}` : ''}
                   </div>
@@ -752,7 +752,7 @@ export default function Dashboard() {
                       href={`tel:${fp.phone}`}
                       style={{
                         padding: '4px 9px', borderRadius: '6px', background: '#0284c7', color: '#fff',
-                        fontSize: '0.72rem', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4
+                        fontSize: '12px', fontWeight: 700, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4
                       }}
                     >
                       <FiPhone size={11} /> Ara
@@ -770,7 +770,7 @@ export default function Dashboard() {
                       style={{
                         padding: '4px 9px', borderRadius: '6px',
                         background: 'rgba(16, 185, 129, 0.2)', border: '1px solid rgba(16, 185, 129, 0.45)',
-                        color: '#34d399', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4
+                        color: '#34d399', fontSize: '12px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4
                       }}
                     >
                       <FiSend size={11} /> VIP Link
@@ -791,7 +791,7 @@ export default function Dashboard() {
                     style={{
                       padding: '4px 9px', borderRadius: '6px',
                       background: 'rgba(59, 130, 246, 0.16)', border: '1px solid rgba(59, 130, 246, 0.35)',
-                      color: '#60a5fa', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4
+                      color: '#60a5fa', fontSize: '12px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4
                     }}
                   >
                     <FiFileText size={11} /> Teklif
@@ -803,7 +803,7 @@ export default function Dashboard() {
                       style={{
                         marginLeft: 'auto', padding: '4px 8px', borderRadius: '6px',
                         background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
-                        color: '#cbd5e1', fontSize: '0.7rem', cursor: 'pointer'
+                        color: '#cbd5e1', fontSize: '11px', cursor: 'pointer'
                       }}
                     >
                       Kartı Aç
@@ -848,7 +848,7 @@ export default function Dashboard() {
                         }, { onSuccess: loadDashboard });
                       }}
                       className="btn btn-sm"
-                      style={{ padding: '3px 7px', fontSize: '0.70rem', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 700 }}
+                      style={{ padding: '3px 7px', fontSize: '11px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 700 }}
                       title="Sektöre Özel VIP Portal Linki Gönder"
                     >
                       <FiSend size={11} /> VIP Link
@@ -870,7 +870,7 @@ export default function Dashboard() {
                         });
                       }}
                       className="btn btn-sm btn-success"
-                      style={{ padding: '3px 8px', fontSize: '0.72rem', background: '#25d366', borderColor: '#25d366', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                      style={{ padding: '3px 8px', fontSize: '12px', background: '#25d366', borderColor: '#25d366', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                       title="WhatsApp & Kayıt"
                     >
                       <FiMessageSquare size={12} /> WA
@@ -1011,7 +1011,7 @@ export default function Dashboard() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <FiBarChart2 size={18} color="#38bdf8" />
             <div style={{ textAlign: 'left' }}>
-              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#ffffff' }}>
+              <div style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff' }}>
                 Bölge İstatistikleri, Araç Pipeline & Analiz Grafikleri
               </div>
               <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
@@ -1028,7 +1028,7 @@ export default function Dashboard() {
             border: '1px solid rgba(56, 189, 248, 0.35)',
             borderRadius: '8px',
             padding: '6px 12px',
-            fontSize: '0.78rem',
+            fontSize: '12px',
             fontWeight: 800
           }}>
             {showAnalyticsCharts ? (
@@ -1049,7 +1049,7 @@ export default function Dashboard() {
                     <FiTruck style={{ color: '#c084fc' }} size={18} />
                     <h3 className="card-title" style={{ margin: 0 }}>ARAÇ BAZLI SATIŞ PIPELINE</h3>
                   </div>
-                  <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '12px', color: '#94a3b8' }}>
                     Toplam Aktif Talep: <strong style={{ color: '#f8fafc' }}>{vehiclePipeline.total_demand_count} Müşteri</strong>
                   </span>
                 </div>
@@ -1061,7 +1061,7 @@ export default function Dashboard() {
                         background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)',
                         borderRadius: 8, padding: '8px 16px', display: 'flex', alignItems: 'center', gap: 10
                       }}>
-                        <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#f8fafc' }}>{grp}</span>
+                        <span style={{ fontSize: '14px', fontWeight: 700, color: '#f8fafc' }}>{grp}</span>
                         <span style={{ background: '#3b82f6', color: '#fff', padding: '2px 8px', borderRadius: 12, fontSize: '0.75rem', fontWeight: 800 }}>
                           {cnt} müşteri
                         </span>
@@ -1076,19 +1076,19 @@ export default function Dashboard() {
                         border: '1px solid rgba(255, 255, 255, 0.05)', display: 'flex', flexDirection: 'column', gap: 6
                       }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontWeight: 700, fontSize: '0.88rem', color: '#f8fafc' }}>
+                          <span style={{ fontWeight: 700, fontSize: '14px', color: '#f8fafc' }}>
                             {b.vehicle_group} {b.model_or_type}
                           </span>
-                          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#60a5fa' }}>
+                          <span style={{ fontSize: '13px', fontWeight: 800, color: '#60a5fa' }}>
                             {b.customer_count} müşteri ({b.total_vehicle_count} adet)
                           </span>
                         </div>
-                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 3, overflow: 'hidden' }}>
+                        <div style={{ width: '100%', height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 4, overflow: 'hidden' }}>
                           <div style={{
                             width: `${Math.min(100, b.percentage * 2)}%`,
                             height: '100%',
                             background: 'linear-gradient(90deg, #3b82f6, #8b5cf6)',
-                            borderRadius: 3
+                            borderRadius: 4
                           }} />
                         </div>
                       </div>

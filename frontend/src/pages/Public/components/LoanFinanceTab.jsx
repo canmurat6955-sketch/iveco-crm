@@ -130,7 +130,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
           ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(15, 23, 42, 0.85) 100%)'
           : 'linear-gradient(135deg, rgba(245, 158, 11, 0.25) 0%, rgba(15, 23, 42, 0.7) 100%)',
         border: currencyMode === 'EUR' ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(245, 158, 11, 0.35)',
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: '18px 20px',
         marginBottom: '20px',
         display: 'flex',
@@ -141,7 +141,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
       }}>
         <div>
           <div style={{ 
-            fontSize: '0.72rem', 
+            fontSize: '12px', 
             color: currencyMode === 'EUR' ? '#34d399' : '#fbbf24', 
             fontWeight: 800, 
             textTransform: 'uppercase', 
@@ -160,7 +160,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                 ? 'S-Way & T-Way İhracatçı Euro (EUR) Kredisi' 
                 : 'IVECO Ticari Finansman & Kredi Çözümleri'}
           </h2>
-          <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0 }}>
+          <p style={{ fontSize: '13px', color: '#94a3b8', margin: 0 }}>
             {lockedBank
               ? `${lockedBank.bankerName ? `Sayın ${lockedBank.bankerName} portföyüne özel hazırlanan bu ekranda ` : 'Bu özel banka bağlantısında '}yalnızca ${lockedBank.name} resmi ticari taşıt kredisi oranları ve vade seçenekleri listelenmektedir. Seçilen şasi için proforma fatura aynı gün kesilir.`
               : currencyMode === 'EUR'
@@ -175,10 +175,10 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
           padding: '8px 14px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '0.70rem', color: currencyMode === 'EUR' ? '#38bdf8' : '#4ade80', fontWeight: 700 }}>
+          <div style={{ fontSize: '11px', color: currencyMode === 'EUR' ? '#38bdf8' : '#4ade80', fontWeight: 700 }}>
             {lockedBank ? `🔒 SADECE ${lockedBank.shortName.toUpperCase()}` : (currencyMode === 'EUR' ? '🛡️ 32 SAYILI KARAR' : '⚡ 1 SAATTE ÖN ONAY')}
           </div>
-          <div style={{ fontSize: '0.85rem', color: '#fff', fontWeight: 800 }}>
+          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>
             {lockedBank ? 'Aynı Gün Şasi Proforma' : (currencyMode === 'EUR' ? 'Döviz Gelirine Özel Düşük Faiz' : 'Kefilsiz & Hızlı Başvuru')}
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               border: 'none',
               borderRadius: '8px',
               padding: '8px 16px',
-              fontSize: '0.82rem',
+              fontSize: '13px',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'flex',
@@ -227,7 +227,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               border: 'none',
               borderRadius: '8px',
               padding: '8px 16px',
-              fontSize: '0.82rem',
+              fontSize: '13px',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'flex',
@@ -237,7 +237,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             }}
           >
             <span>💶</span> {lockedBank ? `${lockedBank.shortName} Euro (EUR) Kredisi` : 'İhracatçıya Özel Euro (EUR) Kredisi'}
-            <span style={{ fontSize: '0.66rem', background: '#f59e0b', color: '#000', padding: '1px 6px', borderRadius: '4px', fontWeight: 900 }}>
+            <span style={{ fontSize: '11px', background: '#f59e0b', color: '#000', padding: '1px 6px', borderRadius: '4px', fontWeight: 900 }}>
               Düşük Faiz
             </span>
           </button>
@@ -260,8 +260,8 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             alignItems: 'flex-start',
             gap: '12px'
           }}>
-            <span style={{ fontSize: '1.4rem' }}>🇪🇺</span>
-            <div style={{ fontSize: '0.78rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+            <span style={{ fontSize: '24px' }}>🇪🇺</span>
+            <div style={{ fontSize: '12px', color: '#cbd5e1', lineHeight: 1.5 }}>
               <strong style={{ color: '#4ade80' }}>İhracatçı Firmalar İçin Euro Kredisi Neden Çok Büyük Avantajdır?</strong><br />
               {lockedBank ? (
                 <>
@@ -277,7 +277,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
           {/* Euro Partner Financial Institutions */}
           <div style={{ marginBottom: '22px' }}>
-            <div style={{ fontSize: '0.76rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
+            <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
               🏛️ {lockedBank ? `${lockedBank.name.toUpperCase()} EURO FİNANSMAN PROGRAMI` : 'ANLAŞMALI EURO FİNANSMAN KURUMLARI'}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '10px' }}>
@@ -301,9 +301,9 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                      <span style={{ fontSize: '1.2rem' }}>{bank.icon}</span>
+                      <span style={{ fontSize: '20px' }}>{bank.icon}</span>
                       <span style={{
-                        fontSize: '0.66rem',
+                        fontSize: '11px',
                         fontWeight: 800,
                         background: 'rgba(16, 185, 129, 0.2)',
                         color: '#4ade80',
@@ -313,10 +313,10 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                         {bank.badge}
                       </span>
                     </div>
-                    <div style={{ fontSize: '0.90rem', fontWeight: 800, color: '#f8fafc' }}>
+                    <div style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc' }}>
                       {bank.name}
                     </div>
-                    <div style={{ fontSize: '0.70rem', color: '#94a3b8', marginTop: '4px', lineHeight: 1.3 }}>
+                    <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '4px', lineHeight: 1.3 }}>
                       {bank.desc}
                     </div>
                   </button>
@@ -329,15 +329,15 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
           <div style={{
             background: 'rgba(15, 23, 42, 0.9)',
             border: '1px solid rgba(16, 185, 129, 0.35)',
-            borderRadius: '16px',
+            borderRadius: '12px',
             padding: '20px',
             marginBottom: '22px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '12px' }}>
               <div>
-                <span style={{ fontSize: '1.4rem', marginRight: '6px' }}>{activeEurBank.icon}</span>
-                <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc' }}>{activeEurBank.name} — İhracatçı Euro Paketleri</span>
-                <div style={{ fontSize: '0.76rem', color: '#4ade80', marginTop: '2px' }}>{activeEurBank.desc}</div>
+                <span style={{ fontSize: '24px', marginRight: '6px' }}>{activeEurBank.icon}</span>
+                <span style={{ fontSize: '18px', fontWeight: 800, color: '#f8fafc' }}>{activeEurBank.name} — İhracatçı Euro Paketleri</span>
+                <div style={{ fontSize: '12px', color: '#4ade80', marginTop: '2px' }}>{activeEurBank.desc}</div>
               </div>
 
               <button
@@ -347,9 +347,9 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                   background: '#22c55e',
                   color: '#fff',
                   border: 'none',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '9px 18px',
-                  fontSize: '0.82rem',
+                  fontSize: '13px',
                   fontWeight: 800,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -363,7 +363,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
             {/* Bank Euro Packages (resmi banka tablosu) */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
-              <div style={{ fontSize: '0.74rem', color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700, textTransform: 'uppercase' }}>
                 📋 {activeEurBank.shortName} RESMİ EURO PAKETLERİ ({eurPackages.length} SEÇENEK) — S-WAY & T-WAY
               </div>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -378,7 +378,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                       border: '1px solid rgba(255,255,255,0.12)',
                       borderRadius: '8px',
                       padding: '4px 10px',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer'
                     }}
@@ -389,7 +389,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               </div>
             </div>
             {eurPackages.length === 0 && (
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8', padding: '12px', border: '1px dashed rgba(255,255,255,0.15)', borderRadius: '10px', marginBottom: '10px' }}>
+              <div style={{ fontSize: '13px', color: '#94a3b8', padding: '12px', border: '1px dashed rgba(255,255,255,0.15)', borderRadius: '8px', marginBottom: '10px' }}>
                 Bu bankada seçili tipte Euro paketi yok. Diğer filtreleri deneyin veya satış temsilcimize danışın.
               </div>
             )}
@@ -410,26 +410,26 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontSize: '0.94rem', fontWeight: 900, color: '#fff' }}>€{preset.principal.toLocaleString('tr-TR')}</span>
-                      <span style={{ fontSize: '0.68rem', fontWeight: 800, background: '#10b981', color: '#fff', padding: '2px 8px', borderRadius: '4px' }}>
+                      <span style={{ fontSize: '16px', fontWeight: 900, color: '#fff' }}>€{preset.principal.toLocaleString('tr-TR')}</span>
+                      <span style={{ fontSize: '11px', fontWeight: 800, background: '#10b981', color: '#fff', padding: '2px 8px', borderRadius: '4px' }}>
                         {preset.rateLabel}
                       </span>
                     </div>
                     {preset.tag && (
-                      <div style={{ fontSize: '0.72rem', color: '#fbbf24', margin: '4px 0', fontWeight: 700 }}>
+                      <div style={{ fontSize: '12px', color: '#fbbf24', margin: '4px 0', fontWeight: 700 }}>
                         🏷️ {preset.tag}
                       </div>
                     )}
-                    <div style={{ fontSize: '0.74rem', color: '#e2e8f0', margin: '4px 0', fontWeight: 600 }}>
+                    <div style={{ fontSize: '12px', color: '#e2e8f0', margin: '4px 0', fontWeight: 600 }}>
                       {preset.title}
                     </div>
                     {preset.desc && (
-                      <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginBottom: '8px' }}>
+                      <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '8px' }}>
                         {preset.desc}
                       </div>
                     )}
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.78rem', borderTop: '1px dashed rgba(255, 255, 255, 0.1)', paddingTop: '8px' }}>
-                      <span style={{ color: '#cbd5e1' }}>Aylık Taksit: <strong style={{ color: '#4ade80', fontSize: '0.98rem' }}>€{preset.monthly.toLocaleString('tr-TR')}</strong></span>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', borderTop: '1px dashed rgba(255, 255, 255, 0.1)', paddingTop: '8px' }}>
+                      <span style={{ color: '#cbd5e1' }}>Aylık Taksit: <strong style={{ color: '#4ade80', fontSize: '16px' }}>€{preset.monthly.toLocaleString('tr-TR')}</strong></span>
                       <span style={{ color: '#94a3b8' }}>Vade: <strong>{preset.term} Ay</strong></span>
                     </div>
                   </div>
@@ -443,18 +443,18 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                 marginTop: '18px',
                 padding: '14px',
                 background: 'rgba(18, 34, 60, 0.85)',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 border: '1px solid rgba(16, 185, 129, 0.42)',
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
                 gap: '12px',
-                fontSize: '0.76rem'
+                fontSize: '12px'
               }}>
                 <div><div style={{ color: '#cbd5e1', fontWeight: 600 }}>Seçili Paket</div><strong style={{ color: '#fff' }}>{activeEurPreset.title}</strong></div>
-                <div><div style={{ color: '#cbd5e1', fontWeight: 600 }}>Aylık Taksit</div><strong style={{ color: '#10b981', fontSize: '1.1rem' }}>€{activeEurPreset.monthly.toLocaleString('tr-TR')}</strong></div>
+                <div><div style={{ color: '#cbd5e1', fontWeight: 600 }}>Aylık Taksit</div><strong style={{ color: '#10b981', fontSize: '18px' }}>€{activeEurPreset.monthly.toLocaleString('tr-TR')}</strong></div>
                 <div><div style={{ color: '#cbd5e1', fontWeight: 600 }}>Toplam Geri Ödeme</div><strong style={{ color: '#f1f5f9' }}>€{activeEurPreset.total.toLocaleString('tr-TR')}</strong></div>
                 <div><div style={{ color: '#cbd5e1', fontWeight: 600 }}>Oran</div><strong style={{ color: '#38bdf8' }}>{activeEurPreset.rateLabel}</strong></div>
-                <div style={{ gridColumn: '1 / -1', fontSize: '0.70rem', color: '#94a3b8' }}>
+                <div style={{ gridColumn: '1 / -1', fontSize: '11px', color: '#94a3b8' }}>
                   Rakamlar {activeEurBank.name} resmi kampanya tablosundan alınmıştır. Kesin ödeme planı banka onayıyla netleşir.
                 </div>
               </div>
@@ -469,7 +469,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
           {/* Partner Banks Grid (Hidden when lockedBank is active since the header already highlights activeBank) */}
           {!lockedBank && (
             <div style={{ marginBottom: '22px' }}>
-              <div style={{ fontSize: '0.76rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
                 ANLAŞMALI RESMİ FİNANSMAN KURUMLARI
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 220px), 1fr))', gap: '10px' }}>
@@ -493,9 +493,9 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '1.2rem' }}>{bank.icon}</span>
+                        <span style={{ fontSize: '20px' }}>{bank.icon}</span>
                         <span style={{
-                          fontSize: '0.66rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           background: bank.bg || 'rgba(56, 189, 248, 0.15)',
                           color: bank.color || '#38bdf8',
@@ -505,10 +505,10 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                           {bank.badge}
                         </span>
                       </div>
-                      <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff' }}>
+                      <div style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff' }}>
                         {bank.name}
                       </div>
-                      <div style={{ fontSize: '0.70rem', color: '#cbd5e1', marginTop: '4px', lineHeight: 1.3 }}>
+                      <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '4px', lineHeight: 1.3 }}>
                         {bank.description}
                       </div>
                     </button>
@@ -522,15 +522,15 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
           <div style={{
             background: 'rgba(26, 44, 74, 0.92)',
             border: '1px solid rgba(56, 189, 248, 0.35)',
-            borderRadius: '16px',
+            borderRadius: '12px',
             padding: '20px',
             marginBottom: '22px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '14px', borderBottom: '1px solid rgba(255, 255, 255, 0.12)', paddingBottom: '12px' }}>
               <div>
-                <span style={{ fontSize: '1.4rem', marginRight: '6px' }}>{activeBank.icon}</span>
-                <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff' }}>{activeBank.name} Kampanyaları</span>
-                <div style={{ fontSize: '0.76rem', color: '#7dd3fc', marginTop: '2px' }}>{activeBank.description}</div>
+                <span style={{ fontSize: '24px', marginRight: '6px' }}>{activeBank.icon}</span>
+                <span style={{ fontSize: '18px', fontWeight: 800, color: '#ffffff' }}>{activeBank.name} Kampanyaları</span>
+                <div style={{ fontSize: '12px', color: '#7dd3fc', marginTop: '2px' }}>{activeBank.description}</div>
               </div>
 
               <button
@@ -540,9 +540,9 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                   background: '#22c55e',
                   color: '#fff',
                   border: 'none',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '8px 16px',
-                  fontSize: '0.80rem',
+                  fontSize: '13px',
                   fontWeight: 800,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -556,7 +556,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
             {/* Vehicle Segment & Campaign Type Filters */}
             <div style={{ marginBottom: '18px' }}>
-              <div style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span>ARAÇ SEGMENTİ SEÇİN:</span>
               </div>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
@@ -578,7 +578,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                         color: isSel ? '#fff' : '#e2e8f0',
                         padding: '6px 12px',
                         borderRadius: '8px',
-                        fontSize: '0.76rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         cursor: 'pointer',
                         transition: 'all 0.15s'
@@ -624,7 +624,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               <div style={{
                 background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(15, 28, 50, 0.85) 100%)',
                 border: '1px solid rgba(245, 158, 11, 0.4)',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 padding: '10px 14px',
                 display: 'flex',
                 alignItems: 'center',
@@ -632,7 +632,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                 flexWrap: 'wrap',
                 gap: '10px'
               }}>
-                <div style={{ fontSize: '0.76rem', color: '#fde68a', fontWeight: 700 }}>
+                <div style={{ fontSize: '12px', color: '#fde68a', fontWeight: 700 }}>
                   🔄 <strong>Nakit Peşinatınız Yok mu?</strong> Mevcut aracınızın <strong>4 resmini (1 dışarıdan, 1 içeriden, KM ve ruhsat)</strong> göndererek takas peşinatına saydırıp kalan tutara kredi kullanabilirsiniz.
                 </div>
                 <button
@@ -656,7 +656,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                     border: 'none',
                     borderRadius: '8px',
                     padding: '6px 12px',
-                    fontSize: '0.74rem',
+                    fontSize: '12px',
                     fontWeight: 900,
                     cursor: 'pointer',
                     whiteSpace: 'nowrap'
@@ -670,9 +670,9 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             {/* Real Bank Campaigns List from Excel */}
             {realCampaigns && realCampaigns.length > 0 && (
               <div style={{ marginBottom: '22px' }}>
-                <div style={{ fontSize: '0.74rem', color: '#fbbf24', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px' }}>
+                <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 800, marginBottom: '8px', textTransform: 'uppercase', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px' }}>
                   <span>📋 {activeBank.name} RESMİ KAMPANYA PAKETLERİ ({realCampaigns.length} SEÇENEK)</span>
-                  <span style={{ fontSize: '0.68rem', color: '#cbd5e1', fontWeight: 600 }}>Tüm rakamlar resmi banka tablolarından alınmıştır</span>
+                  <span style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 600 }}>Tüm rakamlar resmi banka tablolarından alınmıştır</span>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 270px), 1fr))', gap: '10px' }}>
                   {realCampaigns.map((camp, idx) => {
@@ -694,12 +694,12 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                       >
                         <div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '6px', marginBottom: '6px' }}>
-                            <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#ffffff' }}>
+                            <span style={{ fontSize: '13px', fontWeight: 800, color: '#ffffff' }}>
                               {camp.title || `${(camp.principal || 0).toLocaleString('tr-TR')} TL — ${camp.term} Ay`}
                             </span>
                             {camp.tag && (
                               <span style={{
-                                fontSize: '0.64rem',
+                                fontSize: '11px',
                                 fontWeight: 800,
                                 background: isZero ? '#10b981' : (isGrace ? '#f59e0b' : '#0284c7'),
                                 color: isZero || !isGrace ? '#fff' : '#000',
@@ -712,9 +712,9 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                             )}
                           </div>
                           {camp.desc && (
-                            <div style={{ fontSize: '0.70rem', color: '#cbd5e1', marginBottom: '6px' }}>{camp.desc}</div>
+                            <div style={{ fontSize: '11px', color: '#cbd5e1', marginBottom: '6px' }}>{camp.desc}</div>
                           )}
-                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', background: 'rgba(15, 28, 50, 0.6)', border: '1px solid rgba(148, 163, 184, 0.16)', padding: '8px', borderRadius: '8px', fontSize: '0.72rem' }}>
+                          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', background: 'rgba(15, 28, 50, 0.6)', border: '1px solid rgba(148, 163, 184, 0.16)', padding: '8px', borderRadius: '8px', fontSize: '12px' }}>
                             <div>
                               <div style={{ color: '#cbd5e1', fontWeight: 600 }}>Kredi Tutarı:</div>
                               <strong style={{ color: '#fff' }}>{(camp.principal || 0).toLocaleString('tr-TR')} TL</strong>
@@ -725,14 +725,14 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                             </div>
                             <div>
                               <div style={{ color: '#cbd5e1', fontWeight: 600 }}>Aylık Taksit:</div>
-                              <strong style={{ color: '#4ade80', fontSize: '0.84rem' }}>{(camp.monthly || 0).toLocaleString('tr-TR')} TL</strong>
+                              <strong style={{ color: '#4ade80', fontSize: '13px' }}>{(camp.monthly || 0).toLocaleString('tr-TR')} TL</strong>
                             </div>
                             <div>
                               <div style={{ color: '#cbd5e1', fontWeight: 600 }}>Toplam Ödeme:</div>
                               <strong style={{ color: '#f1f5f9' }}>{(camp.total || (camp.monthly * camp.term) || 0).toLocaleString('tr-TR')} TL</strong>
                             </div>
                           </div>
-                          <div style={{ fontSize: '0.67rem', color: '#7dd3fc', fontWeight: 700, marginTop: '6px' }}>
+                          <div style={{ fontSize: '11px', color: '#7dd3fc', fontWeight: 700, marginTop: '6px' }}>
                             Not: Satış Sorumlusu Can Murat • 0544 622 59 31
                           </div>
                         </div>
@@ -751,7 +751,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                             color: '#4ade80',
                             borderRadius: '8px',
                             padding: '6px 10px',
-                            fontSize: '0.74rem',
+                            fontSize: '12px',
                             fontWeight: 800,
                             cursor: 'pointer',
                             display: 'flex',
@@ -772,7 +772,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             )}
 
             {realCampaigns.length === 0 && (
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8', padding: '14px', border: '1px dashed rgba(255,255,255,0.15)', borderRadius: '10px' }}>
+              <div style={{ fontSize: '13px', color: '#94a3b8', padding: '14px', border: '1px dashed rgba(255,255,255,0.15)', borderRadius: '8px' }}>
                 Bu banka için seçili araç grubunda resmi kampanya tablosu bulunmuyor. Size özel teklif için Satış Sorumlusu Can Murat (0544 622 59 31) ile iletişime geçin.
               </div>
             )}
@@ -784,58 +784,58 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
       <div style={{
         background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(2, 6, 23, 0.95) 100%)',
         border: '1px solid rgba(255, 255, 255, 0.12)',
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: '20px'
       }}>
-        <div style={{ fontSize: '0.78rem', color: '#fbbf24', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>
+        <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>
           ŞİRKETLER & KOBİ'LER İÇİN VERGİ VE AMORTİSMAN REHBERİ
         </div>
-        <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 14px' }}>
+        <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#f8fafc', margin: '0 0 14px' }}>
           Ticari Araç Alımında Şirketinizin Elde Ettiği Nakit & Vergi Avantajları
         </h3>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '14px' }}>
-          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#38bdf8', marginBottom: '4px' }}>
+          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#38bdf8', marginBottom: '4px' }}>
               1. %20 KDV'nin Tamamını İndirim Konusu Yapma
             </div>
-            <p style={{ fontSize: '0.74rem', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
+            <p style={{ fontSize: '12px', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
               Binek araçların aksine, IVECO ticari araç (kamyonet, kamyon, çekici) faturasında yer alan KDV'nin tamamı, şirketinizin o ayki KDV beyannamesinde ödenecek KDV'den doğrudan mahsup edilir. Şirketinize anında net nakit avantajı sağlar.
             </p>
           </div>
 
-          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#4ade80', marginBottom: '4px' }}>
+          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#4ade80', marginBottom: '4px' }}>
               2. 5 Yıl Boyunca %20 Yıllık Amortisman (Gider Yazma)
             </div>
-            <p style={{ fontSize: '0.74rem', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
+            <p style={{ fontSize: '12px', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
               Aracın KDV hariç bedelinin tamamı 5 yıl boyunca amortismana tabi tutularak şirket bilançonuzda gider gösterilir. Böylece kurumlar vergisi (veya gelir vergisi) matrahınız ciddi oranda düşer.
             </p>
           </div>
 
-          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#fbbf24', marginBottom: '4px' }}>
+          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#fbbf24', marginBottom: '4px' }}>
               3. Kredi Faizleri ve Masrafların Gider Gösterilmesi
             </div>
-            <p style={{ fontSize: '0.74rem', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
+            <p style={{ fontSize: '12px', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
               Ticari taşıt kredisinde ödenen faiz tutarları ve finansman giderleri şirketin finansman gideri olarak kaydedilir ve vergi matrahından düşülür.
             </p>
           </div>
 
-          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#a78bfa', marginBottom: '4px' }}>
+          <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#a78bfa', marginBottom: '4px' }}>
               4. 6 Aya Varan Ödemesiz Dönem (Katılım Finansmanı)
             </div>
-            <p style={{ fontSize: '0.74rem', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
+            <p style={{ fontSize: '12px', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
               Kuveyt Türk ve Vakıf Katılım anlaşmalarımızla aracınızı hemen teslim alıp işe başlatabilir, ilk 6 ay taksit ödemeden aracın kendi gelirini üretmesini sağlayabilirsiniz.
             </p>
           </div>
 
-          <div style={{ background: 'rgba(16, 185, 129, 0.06)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
-            <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#34d399', marginBottom: '4px' }}>
+          <div style={{ background: 'rgba(16, 185, 129, 0.06)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#34d399', marginBottom: '4px' }}>
               5. İhracatçılar İçin Düşük Faizli Euro Kredisi & Kur Koruması
             </div>
-            <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.45 }}>
+            <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.45 }}>
               Döviz kazandırıcı faaliyeti olan lojistik ve ihracat şirketleri, 32 Sayılı Karar kapsamında yıllık %4.50 - %6.00 arası çok düşük Euro faiziyle kredi kullanarak navlun gelirleriyle taksitlerini döviz olarak kur riski olmadan doğrudan ödeyebilir.
             </p>
           </div>

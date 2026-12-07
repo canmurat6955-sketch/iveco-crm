@@ -441,7 +441,7 @@ export default function CustomerSmartActionHub({
         marginTop: '22px',
         marginBottom: '22px',
         padding: '20px',
-        borderRadius: '16px',
+        borderRadius: '12px',
         background: 'linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(12, 34, 64, 0.94) 100%)',
         border: '1.5px solid rgba(56, 189, 248, 0.42)',
         boxShadow: '0 14px 36px rgba(2, 6, 23, 0.45)',
@@ -456,7 +456,7 @@ export default function CustomerSmartActionHub({
             background: 'rgba(16, 185, 129, 0.18)',
             border: '1px solid rgba(16, 185, 129, 0.45)',
             color: '#34d399',
-            fontSize: '0.7rem',
+            fontSize: '11px',
             fontWeight: 900,
             padding: '3px 10px',
             borderRadius: '999px',
@@ -464,10 +464,10 @@ export default function CustomerSmartActionHub({
           }}>
             SİZE ÖZEL HIZLI ÇÖZÜM MERKEZİ • SATIŞ SORUMLUSU CAN M.
           </span>
-          <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 900, color: '#f8fafc' }}>
+          <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 900, color: '#f8fafc' }}>
             Nasıl İlerlemek İstersiniz? (10 Saniyede Seçin)
           </h3>
-          <p style={{ margin: '3px 0 0', fontSize: '0.8rem', color: '#94a3b8' }}>
+          <p style={{ margin: '3px 0 0', fontSize: '13px', color: '#94a3b8' }}>
             İster showroom’da kahvemizi içmeye gelin, ister iş yerinizde ziyaret edelim, isterseniz fiyatı 24 saat adınıza kilitleyin.
           </p>
         </div>
@@ -503,7 +503,7 @@ export default function CustomerSmartActionHub({
               style={{
                 textAlign: 'left',
                 padding: '10px 12px',
-                borderRadius: '11px',
+                borderRadius: '12px',
                 border: active ? '2px solid #38bdf8' : '1px solid rgba(255,255,255,0.1)',
                 background: active
                   ? 'linear-gradient(135deg, rgba(2, 132, 199, 0.32), rgba(15, 23, 42, 0.95))'
@@ -513,10 +513,10 @@ export default function CustomerSmartActionHub({
                 transition: 'all 0.15s ease'
               }}
             >
-              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: active ? '#38bdf8' : '#f8fafc' }}>
+              <div style={{ fontSize: '13px', fontWeight: 800, color: active ? '#38bdf8' : '#f8fafc' }}>
                 {tab.icon} {tab.title}
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#94a3b8', marginTop: '2px' }}>
+              <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
                 {tab.sub}
               </div>
             </button>
@@ -529,11 +529,11 @@ export default function CustomerSmartActionHub({
         <div style={{
           marginBottom: '14px',
           padding: '12px 14px',
-          borderRadius: '10px',
+          borderRadius: '8px',
           background: 'rgba(16, 185, 129, 0.18)',
           border: '1px solid rgba(16, 185, 129, 0.5)',
           color: '#a7f3d0',
-          fontSize: '0.84rem',
+          fontSize: '13px',
           fontWeight: 800
         }}>
           {successMsg}
@@ -543,7 +543,7 @@ export default function CustomerSmartActionHub({
       {/* 1. RANDEVU / ZİYARET SEÇİCİ */}
       {selectedAction === 'appointment' && (
         <form onSubmit={handleBookAppointment} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
-          <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#38bdf8', marginBottom: '10px' }}>
+          <div style={{ fontSize: '13px', fontWeight: 800, color: '#38bdf8', marginBottom: '10px' }}>
             1. Görüşme Tercihinizi Seçin:
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '8px', marginBottom: '14px' }}>
@@ -555,16 +555,16 @@ export default function CustomerSmartActionHub({
                   onClick={() => setApptType(t)}
                   style={{
                     padding: '10px 12px',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     cursor: 'pointer',
                     border: isSel ? '2px solid #10b981' : '1px solid rgba(255,255,255,0.1)',
                     background: isSel ? 'rgba(16, 185, 129, 0.16)' : 'rgba(15, 23, 42, 0.7)'
                   }}
                 >
-                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc' }}>
+                  <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
                     {t.icon} {t.title}
                   </div>
-                  <div style={{ fontSize: '0.7rem', color: '#94a3b8', marginTop: '3px' }}>
+                  <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '3px' }}>
                     {t.sub}
                   </div>
                 </div>
@@ -574,7 +574,7 @@ export default function CustomerSmartActionHub({
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px', marginBottom: '12px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
                 2. Hangi Gün Uygun?
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -585,11 +585,11 @@ export default function CustomerSmartActionHub({
                     onClick={() => setApptDay(d)}
                     style={{
                       padding: '6px 10px',
-                      borderRadius: '7px',
+                      borderRadius: '6px',
                       border: apptDay === d ? '1.5px solid #38bdf8' : '1px solid rgba(255,255,255,0.12)',
                       background: apptDay === d ? 'rgba(2, 132, 199, 0.25)' : 'rgba(15, 23, 42, 0.8)',
                       color: apptDay === d ? '#38bdf8' : '#cbd5e1',
-                      fontSize: '0.74rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       cursor: 'pointer'
                     }}
@@ -601,7 +601,7 @@ export default function CustomerSmartActionHub({
             </div>
 
             <div>
-              <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
+              <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
                 3. Hangi Saat Aralığı?
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -612,11 +612,11 @@ export default function CustomerSmartActionHub({
                     onClick={() => setApptTime(ts)}
                     style={{
                       padding: '6px 10px',
-                      borderRadius: '7px',
+                      borderRadius: '6px',
                       border: apptTime === ts ? '1.5px solid #38bdf8' : '1px solid rgba(255,255,255,0.12)',
                       background: apptTime === ts ? 'rgba(2, 132, 199, 0.25)' : 'rgba(15, 23, 42, 0.8)',
                       color: apptTime === ts ? '#38bdf8' : '#cbd5e1',
-                      fontSize: '0.74rem',
+                      fontSize: '12px',
                       fontWeight: 800,
                       cursor: 'pointer'
                     }}
@@ -635,7 +635,7 @@ export default function CustomerSmartActionHub({
               onChange={(e) => setPhoneInput(e.target.value)}
               placeholder="Cep Telefonunuz (05XX...) *"
               required
-              style={{ padding: '11px 12px', borderRadius: '9px', background: '#0f172a', border: '1.5px solid rgba(56, 189, 248, 0.5)', color: '#fff', fontSize: '0.86rem', fontWeight: 700 }}
+              style={{ padding: '11px 12px', borderRadius: '8px', background: '#0f172a', border: '1.5px solid rgba(56, 189, 248, 0.5)', color: '#fff', fontSize: '14px', fontWeight: 700 }}
             />
             <button
               type="submit"
@@ -643,12 +643,12 @@ export default function CustomerSmartActionHub({
               style={{
                 width: '100%',
                 padding: '11px 14px',
-                borderRadius: '9px',
+                borderRadius: '8px',
                 background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                 color: '#052e16',
                 border: 'none',
                 fontWeight: 900,
-                fontSize: '0.86rem',
+                fontSize: '14px',
                 cursor: 'pointer'
               }}
             >
@@ -661,10 +661,10 @@ export default function CustomerSmartActionHub({
       {/* 2. 24 SAAT ÜCRETSİZ ŞASİ & FİYAT OPSİYONLAMA */}
       {selectedAction === 'option24h' && (
         <form onSubmit={handleLock24Hours} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(245, 158, 11, 0.35)' }}>
-          <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#fbbf24', marginBottom: '6px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 900, color: '#fbbf24', marginBottom: '6px' }}>
             Ortağınızla veya Muhasebecinizle Görüşene Kadar Bu Fiyatı 24 Saat Adınıza Ayıralım
           </div>
-          <p style={{ fontSize: '0.78rem', color: '#cbd5e1', margin: '0 0 12px', lineHeight: 1.45 }}>
+          <p style={{ fontSize: '12px', color: '#cbd5e1', margin: '0 0 12px', lineHeight: 1.45 }}>
             İncelediğiniz <strong>{activeModelTitle}</strong> modelinin mevcut kampanya fiyatını ve <strong>1.000.000 TL %0 Faiz</strong> kredi kontenjanını hiçbir kapora ödemeden <strong>24 saat boyunca</strong> rezerve etmek için sadece numaranızı yazın:
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 210px), 1fr))', gap: '8px', alignItems: 'center' }}>
@@ -674,7 +674,7 @@ export default function CustomerSmartActionHub({
               onChange={(e) => setPhoneInput(e.target.value)}
               placeholder="Cep Telefonunuz (05XX...) *"
               required
-              style={{ padding: '11px 12px', borderRadius: '9px', background: '#0f172a', border: '1.5px solid rgba(245, 158, 11, 0.55)', color: '#fff', fontSize: '0.86rem', fontWeight: 700 }}
+              style={{ padding: '11px 12px', borderRadius: '8px', background: '#0f172a', border: '1.5px solid rgba(245, 158, 11, 0.55)', color: '#fff', fontSize: '14px', fontWeight: 700 }}
             />
             <button
               type="submit"
@@ -682,12 +682,12 @@ export default function CustomerSmartActionHub({
               style={{
                 width: '100%',
                 padding: '11px 14px',
-                borderRadius: '9px',
+                borderRadius: '8px',
                 background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
                 color: '#0f172a',
                 border: 'none',
                 fontWeight: 900,
-                fontSize: '0.85rem',
+                fontSize: '14px',
                 cursor: 'pointer'
               }}
             >
@@ -695,7 +695,7 @@ export default function CustomerSmartActionHub({
             </button>
           </div>
           {optionCode && (
-            <div style={{ marginTop: '10px', fontSize: '0.8rem', color: '#fde68a', fontWeight: 800, textAlign: 'center' }}>
+            <div style={{ marginTop: '10px', fontSize: '13px', color: '#fde68a', fontWeight: 800, textAlign: 'center' }}>
               Resmi Opsiyon Kodunuz: #{optionCode} — Satış Sorumlusu Can Murat şasinizi 24 saat bloke etmiştir.
             </div>
           )}
@@ -706,14 +706,14 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'tradein_photo' && (
         <div style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
-            <div style={{ fontSize: '0.94rem', fontWeight: 900, color: '#34d399' }}>
+            <div style={{ fontSize: '16px', fontWeight: 900, color: '#34d399' }}>
               Sanayiye veya Plazaya Gelmeden 4 Resimle 15 Dakikada Takasla Fiyat Alın
             </div>
             <span style={{
               background: uploadedTradeInCount === 4 ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.2)',
               border: uploadedTradeInCount === 4 ? '1px solid #10b981' : '1px solid rgba(245, 158, 11, 0.5)',
               color: uploadedTradeInCount === 4 ? '#34d399' : '#fde68a',
-              fontSize: '0.74rem',
+              fontSize: '12px',
               fontWeight: 900,
               padding: '4px 10px',
               borderRadius: '999px'
@@ -722,7 +722,7 @@ export default function CustomerSmartActionHub({
             </span>
           </div>
 
-          <p style={{ fontSize: '0.79rem', color: '#cbd5e1', margin: '0 0 12px', lineHeight: 1.5 }}>
+          <p style={{ fontSize: '13px', color: '#cbd5e1', margin: '0 0 12px', lineHeight: 1.5 }}>
             Mevcut ticari aracınızın net takas ön fiyatlaması için <strong>4 adet resim</strong> gereklidir:{' '}
             <strong style={{ color: '#fde68a' }}>1 adet dışarıdan, 1 adet içeriden (kabin), 1 adet kilometre (KM) saati ve 1 adet ruhsat resmi.</strong>{' '}
             Aşağıdaki kutulardan telefon kameranızla çekebilir veya galeriden seçebilirsiniz:
@@ -743,7 +743,7 @@ export default function CustomerSmartActionHub({
                   style={{
                     background: uploaded ? 'rgba(16, 185, 129, 0.12)' : 'rgba(15, 23, 42, 0.85)',
                     border: uploaded ? '1.5px solid #10b981' : '1px dashed rgba(148, 163, 184, 0.45)',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     padding: '10px 12px',
                     display: 'flex',
                     flexDirection: 'column',
@@ -753,14 +753,14 @@ export default function CustomerSmartActionHub({
                 >
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                      <span style={{ fontSize: '0.8rem', fontWeight: 900, color: uploaded ? '#34d399' : '#f8fafc' }}>
+                      <span style={{ fontSize: '13px', fontWeight: 900, color: uploaded ? '#34d399' : '#f8fafc' }}>
                         {slot.icon} {slot.label}
                       </span>
                       {uploaded && (
-                        <span style={{ fontSize: '0.68rem', fontWeight: 900, color: '#10b981' }}>✓ Yüklendi</span>
+                        <span style={{ fontSize: '11px', fontWeight: 900, color: '#10b981' }}>✓ Yüklendi</span>
                       )}
                     </div>
-                    <div style={{ fontSize: '0.68rem', color: '#94a3b8', marginTop: '3px', lineHeight: 1.35 }}>
+                    <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '3px', lineHeight: 1.35 }}>
                       {slot.desc}
                     </div>
                   </div>
@@ -786,7 +786,7 @@ export default function CustomerSmartActionHub({
                             border: '1px solid rgba(56, 189, 248, 0.4)',
                             borderRadius: '6px',
                             padding: '4px 8px',
-                            fontSize: '0.68rem',
+                            fontSize: '11px',
                             fontWeight: 800,
                             cursor: 'pointer',
                             textAlign: 'center'
@@ -809,7 +809,7 @@ export default function CustomerSmartActionHub({
                             border: '1px solid rgba(239, 68, 68, 0.35)',
                             borderRadius: '6px',
                             padding: '3px 8px',
-                            fontSize: '0.66rem',
+                            fontSize: '11px',
                             fontWeight: 700,
                             cursor: 'pointer'
                           }}
@@ -830,7 +830,7 @@ export default function CustomerSmartActionHub({
                         background: 'rgba(56, 189, 248, 0.14)',
                         border: '1px solid rgba(56, 189, 248, 0.4)',
                         color: '#7dd3fc',
-                        fontSize: '0.74rem',
+                        fontSize: '12px',
                         fontWeight: 800,
                         cursor: 'pointer',
                         marginTop: '2px'
@@ -857,7 +857,7 @@ export default function CustomerSmartActionHub({
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
               placeholder="Cep Telefonunuz (05XX... — İsteğe Bağlı)"
-              style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', background: '#0f172a', border: '1px solid rgba(56, 189, 248, 0.4)', color: '#fff', fontSize: '0.84rem' }}
+              style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', background: '#0f172a', border: '1px solid rgba(56, 189, 248, 0.4)', color: '#fff', fontSize: '13px' }}
             />
           </div>
 
@@ -869,12 +869,12 @@ export default function CustomerSmartActionHub({
               style={{
                 width: '100%',
                 padding: '13px',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 background: uploadedTradeInCount === 4 ? 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)' : 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
                 color: '#052e16',
                 border: 'none',
                 fontWeight: 900,
-                fontSize: '0.86rem',
+                fontSize: '14px',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',
@@ -900,7 +900,7 @@ export default function CustomerSmartActionHub({
                 color: '#7dd3fc',
                 border: '1px solid rgba(56, 189, 248, 0.35)',
                 fontWeight: 800,
-                fontSize: '0.76rem',
+                fontSize: '12px',
                 cursor: 'pointer'
               }}
             >
@@ -913,30 +913,30 @@ export default function CustomerSmartActionHub({
       {/* 4. MALİ MÜŞAVİR VERGİ & AMORTİSMAN ÖZETİ */}
       {selectedAction === 'tax_summary' && (
         <div style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
-          <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#38bdf8', marginBottom: '8px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 900, color: '#38bdf8', marginBottom: '8px' }}>
             🧾 Mali Müşavirinize Gönderebileceğiniz Resmi Vergi Avantajı Özeti ({activeModelTitle})
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px', marginBottom: '12px' }}>
-            <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '9px', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>İndirilecek %20 KDV Avantajı</div>
+            <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ fontSize: '11px', color: '#94a3b8' }}>İndirilecek %20 KDV Avantajı</div>
               <div style={{ fontSize: '1rem', fontWeight: 900, color: '#34d399', marginTop: '2px' }}>
                 {kdvShield.toLocaleString('tr-TR')} TL
               </div>
-              <div style={{ fontSize: '0.66rem', color: '#64748b' }}>Fatura kesildiği ay KDV mahsubu</div>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>Fatura kesildiği ay KDV mahsubu</div>
             </div>
-            <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '9px', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>1. Yıl Amortisman Gideri (~%20)</div>
+            <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ fontSize: '11px', color: '#94a3b8' }}>1. Yıl Amortisman Gideri (~%20)</div>
               <div style={{ fontSize: '1rem', fontWeight: 900, color: '#38bdf8', marginTop: '2px' }}>
                 {firstYearDepr.toLocaleString('tr-TR')} TL
               </div>
-              <div style={{ fontSize: '0.66rem', color: '#64748b' }}>Vergi matrahından gider indirimi</div>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>Vergi matrahından gider indirimi</div>
             </div>
-            <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '9px', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>Toplam 1. Yıl Vergi Avantajı</div>
+            <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
+              <div style={{ fontSize: '11px', color: '#94a3b8' }}>Toplam 1. Yıl Vergi Avantajı</div>
               <div style={{ fontSize: '1rem', fontWeight: 900, color: '#fbbf24', marginTop: '2px' }}>
                 {(kdvShield + Math.round(firstYearDepr * 0.25)).toLocaleString('tr-TR')} TL
               </div>
-              <div style={{ fontSize: '0.66rem', color: '#64748b' }}>KDV + Amortisman Avantajı</div>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>KDV + Amortisman Avantajı</div>
             </div>
           </div>
           <button
@@ -945,12 +945,12 @@ export default function CustomerSmartActionHub({
             style={{
               width: '100%',
               padding: '12px',
-              borderRadius: '10px',
+              borderRadius: '8px',
               background: '#0284c7',
               color: '#fff',
               border: 'none',
               fontWeight: 900,
-              fontSize: '0.85rem',
+              fontSize: '14px',
               cursor: 'pointer'
             }}
           >
@@ -962,7 +962,7 @@ export default function CustomerSmartActionHub({
       {/* 5. ŞASİ + ÜSTYAPI (KASA) DAHİL ANAHTAR TESLİM PAKET */}
       {selectedAction === 'body_pkg' && (
         <form onSubmit={handleBodyPackageRequest} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
-          <div style={{ fontSize: '0.88rem', fontWeight: 900, color: '#38bdf8', marginBottom: '8px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 900, color: '#38bdf8', marginBottom: '8px' }}>
             📦 Şasi + Üstyapı (Kasa) Dahil Anahtar Teslim Teklif İste ({activeModelTitle})
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
@@ -993,7 +993,7 @@ export default function CustomerSmartActionHub({
               onChange={(e) => setPhoneInput(e.target.value)}
               placeholder="Cep Telefonunuz (05XX...) *"
               required
-              style={{ padding: '11px 12px', borderRadius: '9px', background: '#0f172a', border: '1.5px solid rgba(56, 189, 248, 0.5)', color: '#fff', fontSize: '0.86rem', fontWeight: 700 }}
+              style={{ padding: '11px 12px', borderRadius: '8px', background: '#0f172a', border: '1.5px solid rgba(56, 189, 248, 0.5)', color: '#fff', fontSize: '14px', fontWeight: 700 }}
             />
             <button
               type="submit"
@@ -1001,12 +1001,12 @@ export default function CustomerSmartActionHub({
               style={{
                 width: '100%',
                 padding: '11px 14px',
-                borderRadius: '9px',
+                borderRadius: '8px',
                 background: '#0284c7',
                 color: '#fff',
                 border: 'none',
                 fontWeight: 900,
-                fontSize: '0.85rem',
+                fontSize: '14px',
                 cursor: 'pointer'
               }}
             >
@@ -1019,10 +1019,10 @@ export default function CustomerSmartActionHub({
       {/* 6. SIFIR BÜTÇEMİ AŞIYOR — TAKASTAN TEMİZ 2. EL HABERCİSİ */}
       {selectedAction === 'second_hand' && (
         <form onSubmit={handleSecondHandAlert} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(168, 85, 247, 0.4)' }}>
-          <div style={{ fontSize: '0.9rem', fontWeight: 900, color: '#c084fc', marginBottom: '6px' }}>
+          <div style={{ fontSize: '14px', fontWeight: 900, color: '#c084fc', marginBottom: '6px' }}>
             Sıfır Araç Bütçenizi Aşıyorsa: Takasa Temiz 2. El IVECO Geldiğinde İlk Size Haber Verelim!
           </div>
-          <p style={{ fontSize: '0.76rem', color: '#cbd5e1', margin: '0 0 10px' }}>
+          <p style={{ fontSize: '12px', color: '#cbd5e1', margin: '0 0 10px' }}>
             Aradığınız modeli seçip sadece telefon numaranızı bırakın; yetkili servis ekspertizli temiz takas aracı geldiği gün ilk sizi arayalım:
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '10px' }}>
@@ -1037,7 +1037,7 @@ export default function CustomerSmartActionHub({
                   border: selectedSecondHand === seg ? '1.5px solid #c084fc' : '1px solid rgba(255,255,255,0.12)',
                   background: selectedSecondHand === seg ? 'rgba(168, 85, 247, 0.25)' : 'rgba(15, 23, 42, 0.8)',
                   color: selectedSecondHand === seg ? '#e9d5ff' : '#cbd5e1',
-                  fontSize: '0.73rem',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer'
                 }}
@@ -1053,7 +1053,7 @@ export default function CustomerSmartActionHub({
               onChange={(e) => setPhoneInput(e.target.value)}
               placeholder="Cep Telefonunuz (05XX...) *"
               required
-              style={{ padding: '11px 12px', borderRadius: '9px', background: '#0f172a', border: '1.5px solid rgba(168, 85, 247, 0.55)', color: '#fff', fontSize: '0.86rem', fontWeight: 700 }}
+              style={{ padding: '11px 12px', borderRadius: '8px', background: '#0f172a', border: '1.5px solid rgba(168, 85, 247, 0.55)', color: '#fff', fontSize: '14px', fontWeight: 700 }}
             />
             <button
               type="submit"
@@ -1061,12 +1061,12 @@ export default function CustomerSmartActionHub({
               style={{
                 width: '100%',
                 padding: '11px 14px',
-                borderRadius: '9px',
+                borderRadius: '8px',
                 background: 'linear-gradient(135deg, #9333ea 0%, #7e22ce 100%)',
                 color: '#fff',
                 border: 'none',
                 fontWeight: 900,
-                fontSize: '0.85rem',
+                fontSize: '14px',
                 cursor: 'pointer'
               }}
             >

@@ -196,13 +196,13 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                   border: '1px solid rgba(16, 185, 129, 0.4)',
                   padding: '2px 8px',
                   borderRadius: 12,
-                  fontSize: '0.68rem',
+                  fontSize: '11px',
                   fontWeight: 800
                 }}>
                   TEKNİK FÖY DESTEKLİ
                 </span>
               </div>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8', marginTop: 2 }}>
+              <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', marginTop: 2 }}>
                 Müşterinin istediği net yük (kg) ve m³ hacme göre otomatik araç, şasi ve kasa ataması yapar.
                 {customer?.company_name && <strong style={{ color: '#38bdf8', marginLeft: 6 }}>· Müşteri: {customer.company_name}</strong>}
               </p>
@@ -242,11 +242,11 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
             <div style={{
               background: 'rgba(15, 23, 42, 0.7)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: 14,
+              borderRadius: 12,
               padding: '14px 16px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <label style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc' }}>
+                <label style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
                   1. TAŞINACAK NET YÜK AĞIRLIĞI
                 </label>
                 <span style={{ fontSize: '1rem', fontWeight: 800, color: '#38bdf8' }}>
@@ -279,7 +279,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                       borderColor: payloadKg === qp.kg ? '#38bdf8' : 'rgba(255, 255, 255, 0.08)',
                       borderRadius: 12,
                       padding: '3px 9px',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: payloadKg === qp.kg ? 700 : 500,
                       cursor: 'pointer'
                     }}
@@ -294,11 +294,11 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
             <div style={{
               background: 'rgba(15, 23, 42, 0.7)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: 14,
+              borderRadius: 12,
               padding: '14px 16px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <label style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc' }}>
+                <label style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
                   2. TALEP EDİLEN KASA HACMİ VEYA ÖLÇÜLERİ
                 </label>
                 <button
@@ -308,7 +308,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                     background: 'none',
                     border: 'none',
                     color: '#38bdf8',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
                     textDecoration: 'underline'
@@ -322,7 +322,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                     <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>İstenen Kasa Hacmi:</span>
-                    <span style={{ fontSize: '0.95rem', fontWeight: 800, color: '#10b981' }}>{volumeM3} m³</span>
+                    <span style={{ fontSize: '16px', fontWeight: 800, color: '#10b981' }}>{volumeM3} m³</span>
                   </div>
                   <input
                     type="range"
@@ -333,7 +333,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                     onChange={e => setVolumeM3(Number(e.target.value))}
                     style={{ width: '100%', accentColor: '#10b981', marginBottom: 8 }}
                   />
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.68rem', color: '#cbd5e1' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#cbd5e1' }}>
                     <span>12 m³ (Şehir içi)</span>
                     <span>25 m³ (Standart Kargo)</span>
                     <span>45 m³ (Dev Hacim)</span>
@@ -343,7 +343,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
               ) : (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
                   <div>
-                    <label style={{ fontSize: '0.68rem', color: '#94a3b8', display: 'block', marginBottom: 4 }}>Boy (cm)</label>
+                    <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: 4 }}>Boy (cm)</label>
                     <input
                       type="number"
                       value={lengthCm}
@@ -355,13 +355,13 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                         borderRadius: 8,
                         padding: '6px 8px',
                         color: '#fff',
-                        fontSize: '0.82rem',
+                        fontSize: '13px',
                         fontWeight: 700
                       }}
                     />
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.68rem', color: '#94a3b8', display: 'block', marginBottom: 4 }}>En (cm)</label>
+                    <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: 4 }}>En (cm)</label>
                     <input
                       type="number"
                       value={widthCm}
@@ -373,13 +373,13 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                         borderRadius: 8,
                         padding: '6px 8px',
                         color: '#fff',
-                        fontSize: '0.82rem',
+                        fontSize: '13px',
                         fontWeight: 700
                       }}
                     />
                   </div>
                   <div>
-                    <label style={{ fontSize: '0.68rem', color: '#94a3b8', display: 'block', marginBottom: 4 }}>Yükseklik (cm)</label>
+                    <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: 4 }}>Yükseklik (cm)</label>
                     <input
                       type="number"
                       value={heightCm}
@@ -391,7 +391,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                         borderRadius: 8,
                         padding: '6px 8px',
                         color: '#fff',
-                        fontSize: '0.82rem',
+                        fontSize: '13px',
                         fontWeight: 700
                       }}
                     />
@@ -404,10 +404,10 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
             <div style={{
               background: 'rgba(15, 23, 42, 0.7)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: 14,
+              borderRadius: 12,
               padding: '14px 16px'
             }}>
-              <label style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f8fafc', display: 'block', marginBottom: 8 }}>
+              <label style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc', display: 'block', marginBottom: 8 }}>
                 3. KASA TİPİ & DARA AĞIRLIĞI
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8, marginBottom: 12 }}>
@@ -420,17 +420,17 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                       background: bodyType === bt.id ? 'rgba(2, 132, 199, 0.2)' : 'rgba(255, 255, 255, 0.04)',
                       border: '1px solid',
                       borderColor: bodyType === bt.id ? '#38bdf8' : 'rgba(255, 255, 255, 0.08)',
-                      borderRadius: 10,
+                      borderRadius: 8,
                       padding: '8px 10px',
                       color: bodyType === bt.id ? '#fff' : '#94a3b8',
-                      fontSize: '0.74rem',
+                      fontSize: '12px',
                       fontWeight: bodyType === bt.id ? 700 : 500,
                       textAlign: 'left',
                       cursor: 'pointer'
                     }}
                   >
                     <div>{bt.label}</div>
-                    <span style={{ fontSize: '0.68rem', color: '#cbd5e1' }}>Kasa Darası: ~{bt.tare}</span>
+                    <span style={{ fontSize: '11px', color: '#cbd5e1' }}>Kasa Darası: ~{bt.tare}</span>
                   </button>
                 ))}
               </div>
@@ -455,7 +455,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                         borderColor: licensePref === lp.id ? '#38bdf8' : 'rgba(255, 255, 255, 0.08)',
                         borderRadius: 12,
                         padding: '3px 10px',
-                        fontSize: '0.72rem',
+                        fontSize: '12px',
                         fontWeight: licensePref === lp.id ? 700 : 500,
                         cursor: 'pointer'
                       }}
@@ -476,19 +476,19 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                 <div style={{
                   background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%)',
                   border: '1px solid rgba(56, 189, 248, 0.45)',
-                  borderRadius: 16,
+                  borderRadius: 12,
                   padding: '16px 20px',
                   boxShadow: '0 8px 30px rgba(2, 132, 199, 0.15)'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
                     <div>
-                      <span style={{ fontSize: '0.7rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                         OTOMATİK SİSTEM ATAMASI:
                       </span>
                       <h3 style={{ margin: '2px 0 0', fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>
                         IVECO {rec.series} — {rec.wheelbase} mm Şasi
                       </h3>
-                      <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#94a3b8' }}>
+                      <p style={{ margin: '2px 0 0', fontSize: '12px', color: '#94a3b8' }}>
                         {rec.model_code} · {rec.cabin_type} · {rec.license_required}
                       </p>
                     </div>
@@ -498,8 +498,8 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                       color: '#38bdf8',
                       border: '1px solid rgba(56, 189, 248, 0.5)',
                       padding: '4px 10px',
-                      borderRadius: 14,
-                      fontSize: '0.72rem',
+                      borderRadius: 12,
+                      fontSize: '12px',
                       fontWeight: 800
                     }}>
                       {rec.badge}
@@ -514,28 +514,28 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                     margin: '12px 0',
                     border: '1px solid rgba(255, 255, 255, 0.08)'
                   }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8', display: 'block', marginBottom: 8, textTransform: 'uppercase' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8', display: 'block', marginBottom: 8, textTransform: 'uppercase' }}>
                       ŞASİYE UYGUN DIŞTAN KASA ÖLÇÜLERİ:
                     </span>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, textAlign: 'center' }}>
                       <div style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: 8, padding: '6px 4px' }}>
-                        <span style={{ fontSize: '0.65rem', color: '#cbd5e1', display: 'block' }}>KASA BOYU</span>
-                        <strong style={{ fontSize: '0.88rem', color: '#38bdf8' }}>{dims.length_cm} cm</strong>
+                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block' }}>KASA BOYU</span>
+                        <strong style={{ fontSize: '14px', color: '#38bdf8' }}>{dims.length_cm} cm</strong>
                       </div>
                       <div style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: 8, padding: '6px 4px' }}>
-                        <span style={{ fontSize: '0.65rem', color: '#cbd5e1', display: 'block' }}>KASA ENİ</span>
-                        <strong style={{ fontSize: '0.88rem', color: '#38bdf8' }}>{dims.width_cm} cm</strong>
+                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block' }}>KASA ENİ</span>
+                        <strong style={{ fontSize: '14px', color: '#38bdf8' }}>{dims.width_cm} cm</strong>
                       </div>
                       <div style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: 8, padding: '6px 4px' }}>
-                        <span style={{ fontSize: '0.65rem', color: '#cbd5e1', display: 'block' }}>YÜKSEKLİK</span>
-                        <strong style={{ fontSize: '0.88rem', color: '#38bdf8' }}>{dims.height_cm} cm</strong>
+                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block' }}>YÜKSEKLİK</span>
+                        <strong style={{ fontSize: '14px', color: '#38bdf8' }}>{dims.height_cm} cm</strong>
                       </div>
                       <div style={{ background: 'rgba(16, 185, 129, 0.1)', borderRadius: 8, padding: '6px 4px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                        <span style={{ fontSize: '0.65rem', color: '#10b981', display: 'block' }}>NET HACİM</span>
-                        <strong style={{ fontSize: '0.88rem', color: '#10b981' }}>{dims.volume_m3} m³</strong>
+                        <span style={{ fontSize: '11px', color: '#10b981', display: 'block' }}>NET HACİM</span>
+                        <strong style={{ fontSize: '14px', color: '#10b981' }}>{dims.volume_m3} m³</strong>
                       </div>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8, fontSize: '0.72rem', color: '#94a3b8' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8, fontSize: '12px', color: '#94a3b8' }}>
                       <span>Sığan Euro Palet: <strong style={{ color: '#f8fafc' }}>~{dims.pallet_capacity} Adet (80x120 cm)</strong></span>
                       <span>İzin Verilen Boy Aralığı: <strong style={{ color: '#38bdf8' }}>{dims.allowed_length_range}</strong></span>
                     </div>
@@ -566,12 +566,12 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                       ) : (
                         <FiAlertCircle size={18} style={{ color: '#ef4444' }} />
                       )}
-                      <strong style={{ fontSize: '0.84rem', color: scale.status === 'overload' ? '#ef4444' : '#fff' }}>
+                      <strong style={{ fontSize: '13px', color: scale.status === 'overload' ? '#ef4444' : '#fff' }}>
                         {scale.title}
                       </strong>
                     </div>
 
-                    <p style={{ margin: '0 0 10px', fontSize: '0.74rem', color: '#cbd5e1', lineHeight: 1.4 }}>
+                    <p style={{ margin: '0 0 10px', fontSize: '12px', color: '#cbd5e1', lineHeight: 1.4 }}>
                       {scale.description}
                     </p>
 
@@ -583,7 +583,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                       background: 'rgba(0, 0, 0, 0.3)',
                       borderRadius: 8,
                       padding: '8px 10px',
-                      fontSize: '0.7rem'
+                      fontSize: '11px'
                     }}>
                       <div>
                         <span style={{ color: '#cbd5e1', display: 'block' }}>Araç Boş (Şoför+Yakıt):</span>
@@ -615,10 +615,10 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                         flex: '1 1 180px',
                         background: 'rgba(255, 255, 255, 0.08)',
                         border: '1px solid rgba(255, 255, 255, 0.2)',
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '10px 14px',
                         color: '#fff',
-                        fontSize: '0.78rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         display: 'flex',
                         alignItems: 'center',
@@ -641,10 +641,10 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                         flex: '1 1 180px',
                         background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                         border: 'none',
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '10px 14px',
                         color: '#fff',
-                        fontSize: '0.78rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         display: 'flex',
                         alignItems: 'center',
@@ -666,10 +666,10 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                       style={{
                         background: 'rgba(56, 189, 248, 0.12)',
                         border: '1px solid rgba(56, 189, 248, 0.35)',
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '10px 14px',
                         color: '#38bdf8',
-                        fontSize: '0.78rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         display: 'flex',
                         alignItems: 'center',
@@ -690,10 +690,10 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                       style={{
                         background: 'rgba(217, 119, 6, 0.15)',
                         border: '1px solid rgba(245, 158, 11, 0.45)',
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '10px 14px',
                         color: '#fbbf24',
-                        fontSize: '0.78rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         display: 'flex',
                         alignItems: 'center',
@@ -714,10 +714,10 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                   <div style={{
                     background: 'rgba(15, 23, 42, 0.5)',
                     border: '1px solid rgba(255, 255, 255, 0.06)',
-                    borderRadius: 14,
+                    borderRadius: 12,
                     padding: '12px 16px'
                   }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#94a3b8', display: 'block', marginBottom: 8, textTransform: 'uppercase' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8', display: 'block', marginBottom: 8, textTransform: 'uppercase' }}>
                       DİĞER UYGUN ALTERNATİF ŞASİLER:
                     </span>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -769,7 +769,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          fontSize: '0.72rem',
+          fontSize: '12px',
           color: '#cbd5e1'
         }}>
           <span>IVECO ERC Otomotiv — Satış Mühendisliği & Şasi Atama Sistemi</span>

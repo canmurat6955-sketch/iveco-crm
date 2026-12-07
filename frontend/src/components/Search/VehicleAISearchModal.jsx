@@ -83,7 +83,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
     }}>
       <div className="modal-card animate-in" style={{
         background: '#0f172a', border: '1px solid rgba(59, 130, 246, 0.3)',
-        borderRadius: 16, width: '100%', maxWidth: 780, maxHeight: '88vh',
+        borderRadius: 12, width: '100%', maxWidth: 780, maxHeight: '88vh',
         display: 'flex', flexDirection: 'column', overflow: 'hidden',
         boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.8)'
       }}>
@@ -95,7 +95,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <FiZap size={20} color="#38bdf8" />
-              <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#f8fafc' }}>
                 IVECO Global AI Araç & Müşteri Arama Zekâsı
               </h3>
             </div>
@@ -110,7 +110,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
           <form onSubmit={(e) => { e.preventDefault(); handleSearch(); }} style={{ display: 'flex', gap: 8 }}>
             <div style={{
               flex: 1, position: 'relative', display: 'flex', alignItems: 'center',
-              background: '#090d16', borderRadius: 10, border: '1px solid rgba(59, 130, 246, 0.4)'
+              background: '#090d16', borderRadius: 8, border: '1px solid rgba(59, 130, 246, 0.4)'
             }}>
               <FiSearch style={{ position: 'absolute', left: 14, color: '#60a5fa' }} size={18} />
               <input
@@ -121,7 +121,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                 onChange={(e) => setQuery(e.target.value)}
                 style={{
                   width: '100%', padding: '12px 14px 12px 42px', background: 'transparent',
-                  border: 'none', color: '#fff', fontSize: '0.92rem', outline: 'none'
+                  border: 'none', color: '#fff', fontSize: '14px', outline: 'none'
                 }}
               />
               {query && (
@@ -146,7 +146,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
 
           {/* Quick Example Chips */}
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
-            <span style={{ fontSize: '0.72rem', color: '#cbd5e1', alignSelf: 'center' }}>Örnek Sorgular:</span>
+            <span style={{ fontSize: '12px', color: '#cbd5e1', alignSelf: 'center' }}>Örnek Sorgular:</span>
             {EXAMPLE_QUERIES.slice(0, 5).map((ex, i) => (
               <button
                 key={i}
@@ -154,7 +154,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                 onClick={() => handleSearch(ex)}
                 style={{
                   background: 'rgba(255, 255, 255, 0.04)', border: '1px solid rgba(255, 255, 255, 0.08)',
-                  color: '#94a3b8', fontSize: '0.7rem', padding: '3px 8px', borderRadius: 12,
+                  color: '#94a3b8', fontSize: '11px', padding: '3px 8px', borderRadius: 12,
                   cursor: 'pointer', transition: 'all 0.15s ease'
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.color = '#38bdf8'; e.currentTarget.style.borderColor = '#38bdf8'; }}
@@ -178,12 +178,12 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
             }}>
               <div style={{
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                marginBottom: 10, fontSize: '0.78rem', fontWeight: 800, color: '#38bdf8'
+                marginBottom: 10, fontSize: '12px', fontWeight: 800, color: '#38bdf8'
               }}>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                   <FiUser size={14} /> Hızlı Müşteri Eşleşmeleri ({quickCustomers.length})
                 </span>
-                {quickLoading && <span style={{ color: '#94a3b8', fontSize: '0.72rem' }}>Aranıyor...</span>}
+                {quickLoading && <span style={{ color: '#94a3b8', fontSize: '12px' }}>Aranıyor...</span>}
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -193,7 +193,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                     style={{
                       background: '#1e293b',
                       border: '1px solid rgba(255, 255, 255, 0.08)',
-                      borderRadius: 10,
+                      borderRadius: 8,
                       padding: '10px 12px',
                       display: 'flex',
                       alignItems: 'center',
@@ -206,7 +206,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                       onClick={() => handleCustomerClick(c.id)}
                       style={{ flex: '1 1 200px', cursor: 'pointer' }}
                     >
-                      <div style={{ fontWeight: 700, fontSize: '0.9rem', color: '#f8fafc' }}>
+                      <div style={{ fontWeight: 700, fontSize: '14px', color: '#f8fafc' }}>
                         {c.company_name}
                       </div>
                       <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 2 }}>
@@ -220,8 +220,8 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                           href={`tel:${c.phone}`}
                           onClick={(e) => e.stopPropagation()}
                           style={{
-                            padding: '6px 10px', borderRadius: 7, background: '#0284c7', color: '#fff',
-                            fontSize: '0.74rem', fontWeight: 700, textDecoration: 'none',
+                            padding: '6px 10px', borderRadius: 6, background: '#0284c7', color: '#fff',
+                            fontSize: '12px', fontWeight: 700, textDecoration: 'none',
                             display: 'inline-flex', alignItems: 'center', gap: 4
                           }}
                         >
@@ -236,9 +236,9 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                             sendCustomerVipPortalWhatsApp(c);
                           }}
                           style={{
-                            padding: '6px 10px', borderRadius: 7,
+                            padding: '6px 10px', borderRadius: 6,
                             background: 'rgba(16, 185, 129, 0.2)', border: '1px solid rgba(16, 185, 129, 0.45)',
-                            color: '#34d399', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+                            color: '#34d399', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                             display: 'inline-flex', alignItems: 'center', gap: 4
                           }}
                           title="Sektörüne Özel VIP 2026 Fiyat & Kredi Portalı Linkini Gönder"
@@ -254,9 +254,9 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                           navigate('/proforma/quick', { state: { customer: c } });
                         }}
                         style={{
-                          padding: '6px 10px', borderRadius: 7,
+                          padding: '6px 10px', borderRadius: 6,
                           background: 'rgba(59, 130, 246, 0.16)', border: '1px solid rgba(59, 130, 246, 0.35)',
-                          color: '#60a5fa', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+                          color: '#60a5fa', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                           display: 'inline-flex', alignItems: 'center', gap: 4
                         }}
                         title="Bu Müşteri İçin Tek Tıkla Hızlı Proforma Hazırla"
@@ -267,9 +267,9 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                         type="button"
                         onClick={() => handleCustomerClick(c.id)}
                         style={{
-                          padding: '6px 10px', borderRadius: 7,
+                          padding: '6px 10px', borderRadius: 6,
                           background: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.15)',
-                          color: '#e2e8f0', fontSize: '0.74rem', fontWeight: 600, cursor: 'pointer'
+                          color: '#e2e8f0', fontSize: '12px', fontWeight: 600, cursor: 'pointer'
                         }}
                       >
                         Detay →
@@ -284,7 +284,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
           {/* Parsed Filters Display */}
           {searchResponse?.parsed_filters && (
             <div style={{
-              background: 'rgba(30, 41, 59, 0.4)', borderRadius: 10, padding: '10px 14px',
+              background: 'rgba(30, 41, 59, 0.4)', borderRadius: 8, padding: '10px 14px',
               border: '1px solid rgba(255, 255, 255, 0.06)'
             }}>
               <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#38bdf8', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
@@ -358,7 +358,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
           {/* Results Summary */}
           {searchResponse && (
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
+              <span style={{ fontSize: '14px', color: '#94a3b8' }}>
                 Toplam <strong>{searchResponse.total_found}</strong> eşleşen müşteri bulundu
               </span>
             </div>
@@ -386,10 +386,10 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
                     <div>
-                      <h4 style={{ margin: 0, fontSize: '0.98rem', fontWeight: 700, color: '#f8fafc' }}>
+                      <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#f8fafc' }}>
                         {c.company_name}
                       </h4>
-                      <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                      <span style={{ fontSize: '12px', color: '#94a3b8' }}>
                         {c.city || 'Şehir Yok'} • Tel: {c.phone || '-'}
                       </span>
                     </div>
@@ -409,7 +409,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
 
                   <div style={{
                     display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap',
-                    padding: '6px 10px', background: 'rgba(0,0,0,0.2)', borderRadius: 8, fontSize: '0.78rem'
+                    padding: '6px 10px', background: 'rgba(0,0,0,0.2)', borderRadius: 8, fontSize: '12px'
                   }}>
                     <span style={{ color: '#60a5fa', fontWeight: 600 }}>
                       🚚 {c.interest_summary || 'Araç İlgisi'}
@@ -432,12 +432,12 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
             <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#94a3b8' }}>
               <FiAlertCircle size={32} style={{ color: '#f59e0b', marginBottom: 8 }} />
               <p>Aradığınız kriterlere uyan kayıtlı müşteri bulunamadı.</p>
-              <span style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>Farklı bir tonaj, model kodu veya arama terimi deneyebilirsiniz.</span>
+              <span style={{ fontSize: '12px', color: '#cbd5e1' }}>Farklı bir tonaj, model kodu veya arama terimi deneyebilirsiniz.</span>
             </div>
           ) : (
             <div style={{ textAlign: 'center', padding: '3rem 1rem', color: '#cbd5e1' }}>
               <FiSearch size={36} style={{ marginBottom: 12, opacity: 0.5 }} />
-              <p style={{ margin: 0, fontSize: '0.9rem' }}>Doğal dilde arama yapmak için yukarıdaki arama kutusuna yazın veya örneklerden birini seçin.</p>
+              <p style={{ margin: 0, fontSize: '14px' }}>Doğal dilde arama yapmak için yukarıdaki arama kutusuna yazın veya örneklerden birini seçin.</p>
             </div>
           )}
         </div>

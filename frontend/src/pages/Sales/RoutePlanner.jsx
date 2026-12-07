@@ -316,7 +316,7 @@ export default function RoutePlanner() {
           <h2 className="page-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
             <FiCompass style={{ color: '#38bdf8' }} /> Satış Odaklı Rota & Güzergah
           </h2>
-          <span style={{ fontSize: '0.76rem', color: '#94a3b8' }}>
+          <span style={{ fontSize: '12px', color: '#94a3b8' }}>
             En kısa yol değil, en yüksek ticari potansiyelli saha planlaması
           </span>
         </div>
@@ -394,11 +394,11 @@ export default function RoutePlanner() {
                 {/* Araç Odaklı Saha Satışı Filtresi */}
                 <div style={{
                   background: 'rgba(59, 130, 246, 0.08)', border: '1px solid rgba(59, 130, 246, 0.25)',
-                  borderRadius: 10, padding: '12px', marginBottom: 4
+                  borderRadius: 8, padding: '12px', marginBottom: 4
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                     <FiZap color="#38bdf8" size={16} />
-                    <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#38bdf8' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#38bdf8' }}>
                       Araç İlgisine Göre Müşteri Bul & Rotaya Ekle
                     </span>
                   </div>
@@ -409,9 +409,9 @@ export default function RoutePlanner() {
                       placeholder="Örn: 35C16, Daily Damper, Eurocargo, S-Way..."
                       value={vehicleQuery}
                       onChange={(e) => setVehicleQuery(e.target.value)}
-                      style={{ flex: 1, minWidth: 200, fontSize: '0.82rem', padding: '8px 12px' }}
+                      style={{ flex: 1, minWidth: 200, fontSize: '13px', padding: '8px 12px' }}
                     />
-                    <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', color: '#cbd5e1', cursor: 'pointer' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '12px', color: '#cbd5e1', cursor: 'pointer' }}>
                       <input
                         type="checkbox"
                         checked={filterNotContacted30}
@@ -424,7 +424,7 @@ export default function RoutePlanner() {
                       className="btn btn-sm btn-primary"
                       onClick={handleFilterByVehicleDemand}
                       disabled={searchingVehicles}
-                      style={{ padding: '8px 14px', fontSize: '0.8rem', fontWeight: 700 }}
+                      style={{ padding: '8px 14px', fontSize: '13px', fontWeight: 700 }}
                     >
                       {searchingVehicles ? 'Taranıyor...' : 'Müşterileri Ekle'}
                     </button>
@@ -435,7 +435,7 @@ export default function RoutePlanner() {
                   <label className="form-label">
                     Durak Seçimi ({selectedCustomerIds.length} Müşteri Seçildi)
                   </label>
-                  <div style={{ maxHeight: 220, overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: 10, padding: 8, background: 'rgba(0,0,0,0.2)' }}>
+                  <div style={{ maxHeight: 220, overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: 8, padding: 8, background: 'rgba(0,0,0,0.2)' }}>
                     {allCustomers.map(c => (
                       <label key={c.id} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '8px 6px', borderBottom: '1px solid rgba(255,255,255,0.05)', cursor: 'pointer' }}>
                         <input 
@@ -445,8 +445,8 @@ export default function RoutePlanner() {
                           style={{ width: 16, height: 16 }}
                         />
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#f8fafc' }}>{c.company_name}</div>
-                          <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>
+                          <div style={{ fontSize: '14px', fontWeight: 700, color: '#f8fafc' }}>{c.company_name}</div>
+                          <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                             {c.city} · {c.sector || 'Genel Ticaret'} · <span style={{ color: c.segment === 'A' ? '#34d399' : '#60a5fa' }}>{c.segment || 'C'} Segment</span>
                           </div>
                         </div>
@@ -479,11 +479,11 @@ export default function RoutePlanner() {
                 </div>
 
                 {optimizedStops.length > 0 && (
-                  <div className="mt-3 p-3" style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: 10 }}>
-                    <h4 style={{ fontSize: '0.88rem', fontWeight: 800, marginBottom: 8, color: '#34d399' }}>
+                  <div className="mt-3 p-3" style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: 8 }}>
+                    <h4 style={{ fontSize: '14px', fontWeight: 800, marginBottom: 8, color: '#34d399' }}>
                       Satış Odaklı Optimize Sıralama
                     </h4>
-                    <ol style={{ fontSize: '0.8rem', paddingLeft: 18, color: '#cbd5e1' }}>
+                    <ol style={{ fontSize: '13px', paddingLeft: 18, color: '#cbd5e1' }}>
                       {optimizedStops.map((stop, i) => {
                         const cust = allCustomers.find(c => c.id === stop.customer_id);
                         return (
@@ -511,7 +511,7 @@ export default function RoutePlanner() {
                 className="form-select" 
                 value={selectedRoute?.id || ''} 
                 onChange={e => setSelectedRoute(routes.find(r => r.id === parseInt(e.target.value)))}
-                style={{ height: 42, fontSize: '0.9rem', fontWeight: 600 }}
+                style={{ height: 42, fontSize: '14px', fontWeight: 600 }}
               >
                 {routes.map(r => (
                   <option key={r.id} value={r.id}>{r.name} ({r.date}) — {r.stops?.length || 0} Durak</option>
@@ -530,10 +530,10 @@ export default function RoutePlanner() {
             <div className="card animate-in" style={{ border: '1px solid rgba(255, 255, 255, 0.1)' }}>
               <div className="flex justify-between items-center mb-3">
                 <div>
-                  <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#f8fafc' }}>
+                  <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#f8fafc' }}>
                     {selectedRoute.name}
                   </h3>
-                  <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: 0 }}>
+                  <p style={{ fontSize: '12px', color: '#94a3b8', margin: 0 }}>
                     Tarih: {selectedRoute.date} · {selectedRoute.stops?.length || 0} Durak
                   </p>
                 </div>
@@ -559,21 +559,21 @@ export default function RoutePlanner() {
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', fontWeight: 800, color: '#38bdf8' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13px', fontWeight: 800, color: '#38bdf8' }}>
                         <FiZap size={16} /> SATIŞ ODAKLI ROTA DEĞERLENDİRMESİ
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: '#cbd5e1', marginTop: 4 }}>
+                      <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: 4 }}>
                         <strong>Saha Satış Tavsiyesi:</strong> Bu rotadaki {selectedRoute.stops?.length} firmayı gezmek, tahmini <strong>₺ {currentRouteStats.potentialEst.toLocaleString('tr-TR')}</strong> potansiyel ve araç ihtiyacı barındırıyor.
                       </div>
                     </div>
 
                     <div style={{ display: 'flex', gap: 8 }}>
                       <div style={{ background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '4px 10px', borderRadius: 8, textAlign: 'center' }}>
-                        <div style={{ fontSize: '0.66rem', color: '#6ee7b7' }}>Ticari Skor</div>
+                        <div style={{ fontSize: '11px', color: '#6ee7b7' }}>Ticari Skor</div>
                         <div style={{ fontSize: '1rem', fontWeight: 800, color: '#34d399' }}>{currentRouteStats.score}/100</div>
                       </div>
                       <div style={{ background: 'rgba(56, 189, 248, 0.15)', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '4px 10px', borderRadius: 8, textAlign: 'center' }}>
-                        <div style={{ fontSize: '0.66rem', color: '#7dd3fc' }}>A-Segment</div>
+                        <div style={{ fontSize: '11px', color: '#7dd3fc' }}>A-Segment</div>
                         <div style={{ fontSize: '1rem', fontWeight: 800, color: '#38bdf8' }}>{currentRouteStats.aCount} Firma</div>
                       </div>
                     </div>
@@ -588,7 +588,7 @@ export default function RoutePlanner() {
                       className="btn btn-primary w-full mt-3"
                       style={{
                         height: 42,
-                        borderRadius: 10,
+                        borderRadius: 8,
                         fontWeight: 800,
                         background: 'linear-gradient(135deg, #10b981, #059669)',
                         border: 'none',
@@ -596,7 +596,7 @@ export default function RoutePlanner() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: 8,
-                        fontSize: '0.88rem'
+                        fontSize: '14px'
                       }}
                     >
                       <FiNavigation size={18} />
@@ -622,7 +622,7 @@ export default function RoutePlanner() {
                       background: stop.visited ? '#10b981' : 'var(--bg-card)',
                       border: stop.visited ? 'none' : '2px solid rgba(56, 189, 248, 0.6)',
                       color: stop.visited ? '#000' : '#38bdf8',
-                      fontSize: 10,
+                      fontSize: 11,
                       fontWeight: 800,
                       display: 'flex',
                       alignItems: 'center',
@@ -634,10 +634,10 @@ export default function RoutePlanner() {
 
                     <div className="flex justify-between items-start">
                       <div onClick={() => navigate(`/customers/${stop.customer_id}`)} style={{ cursor: 'pointer', flex: 1 }}>
-                        <div style={{ fontSize: '0.92rem', fontWeight: 700, textDecoration: stop.visited ? 'line-through' : 'none', color: stop.visited ? 'var(--text-muted)' : '#f8fafc' }}>
+                        <div style={{ fontSize: '14px', fontWeight: 700, textDecoration: stop.visited ? 'line-through' : 'none', color: stop.visited ? 'var(--text-muted)' : '#f8fafc' }}>
                           {stop.company_name}
                         </div>
-                        <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>
+                        <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                           {stop.district || 'Merkez'} · {stop.city}
                         </div>
                       </div>
@@ -648,7 +648,7 @@ export default function RoutePlanner() {
                           <button 
                             className="btn btn-success btn-sm" 
                             onClick={() => setQuickVisitCustomer({ id: stop.customer_id, company_name: stop.company_name })}
-                            style={{ padding: '6px 10px', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.74rem', borderRadius: 8 }}
+                            style={{ padding: '6px 10px', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '12px', borderRadius: 8 }}
                             title="Ziyareti Başlat & Kaydet"
                           >
                             <FiPlay size={12} /> Ziyaret
@@ -686,10 +686,10 @@ export default function RoutePlanner() {
         /* ── GÜZERGAH BOYUNCA ARAMA (YOLUM ÜZERİNDEKİ FİRMALAR) ── */
         <div className="animate-in flex flex-col gap-4">
           <div className="card" style={{ border: '1px solid rgba(56, 189, 248, 0.3)' }}>
-            <h3 className="card-title" style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800, color: '#f8fafc' }}>
+            <h3 className="card-title" style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#f8fafc' }}>
               Güzergah Üzerindeki Firmaları Bul
             </h3>
-            <p style={{ fontSize: '0.78rem', color: '#94a3b8', marginBottom: 14 }}>
+            <p style={{ fontSize: '12px', color: '#94a3b8', marginBottom: 14 }}>
               Örn: Samsun'dan Ordu'ya seyahat ederken yol koridorunun 5 km yakınındaki akaryakıt & lojistik firmalarını tespit edin.
             </p>
             
@@ -745,7 +745,7 @@ export default function RoutePlanner() {
               disabled={searchingAlong}
               style={{
                 height: 44,
-                borderRadius: 10,
+                borderRadius: 8,
                 fontWeight: 800,
                 background: 'linear-gradient(135deg, #0284c7, #2563eb)'
               }}
@@ -757,7 +757,7 @@ export default function RoutePlanner() {
           {alongResults.length > 0 ? (
             <div className="card">
               <div className="flex justify-between items-center mb-3">
-                <h3 className="card-title" style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800 }}>
+                <h3 className="card-title" style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>
                   Yol Koridorunda Bulunan Firmalar ({alongResults.length})
                 </h3>
                 <button className="btn btn-success btn-sm" onClick={handleApplyAlongToRoute} style={{ fontWeight: 700 }}>
@@ -775,15 +775,15 @@ export default function RoutePlanner() {
                       alignItems: 'center', 
                       padding: '10px 12px', 
                       background: 'rgba(255, 255, 255, 0.03)',
-                      borderRadius: 10,
+                      borderRadius: 8,
                       border: '1px solid rgba(255, 255, 255, 0.06)'
                     }}
                   >
                     <div>
-                      <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#f8fafc' }}>
+                      <div style={{ fontSize: '14px', fontWeight: 700, color: '#f8fafc' }}>
                         {c.company_name}
                       </div>
-                      <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: 2 }}>
+                      <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: 2 }}>
                         Yoldan Sapma: <strong style={{ color: '#38bdf8' }}>{Math.round(c.distance_to_route)} m</strong> · {c.district} ({c.city}) · <span style={{ color: c.segment === 'A' ? '#34d399' : '#60a5fa' }}>{c.segment || 'C'} Segment</span>
                       </div>
                     </div>
@@ -806,7 +806,7 @@ export default function RoutePlanner() {
                           setSelectedCustomerIds(prev => Array.from(new Set([...prev, c.id])));
                           toast.success(`${c.company_name} rota listesine eklendi!`);
                         }}
-                        style={{ padding: '6px 10px', fontSize: '0.74rem', fontWeight: 700, borderRadius: 8 }}
+                        style={{ padding: '6px 10px', fontSize: '12px', fontWeight: 700, borderRadius: 8 }}
                       >
                         + Ekle
                       </button>

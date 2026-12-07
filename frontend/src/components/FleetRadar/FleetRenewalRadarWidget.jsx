@@ -31,7 +31,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
 
   return (
     <div style={{
-      background: 'var(--bg-card, #ffffff)', borderRadius: '16px', border: '1px solid #e2e8f0',
+      background: 'var(--bg-card, #ffffff)', borderRadius: '12px', border: '1px solid #e2e8f0',
       boxShadow: '0 4px 12px rgba(0, 0, 0, 0.03)', overflow: 'hidden', marginBottom: '24px'
     }}>
       {/* Header */}
@@ -41,7 +41,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div style={{
-            width: '36px', height: '36px', borderRadius: '10px',
+            width: '36px', height: '36px', borderRadius: '8px',
             background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px'
           }}>
             📡

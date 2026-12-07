@@ -399,10 +399,10 @@ export default function CardScanner() {
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: 10 }}>
         <div>
-          <h2 className="page-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 10, fontSize: '1.45rem', fontWeight: 800 }}>
+          <h2 className="page-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 10, fontSize: '24px', fontWeight: 800 }}>
             <span style={{ color: '#ec4899' }}>🎴</span> Kartvizit Tarayıcı & Akıllı Yönlendirme
           </h2>
-          <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
+          <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
             Kartviziti kameranızla çekin; yapay zekâ bilgileri ayrıştırsın, tek tıkla WhatsApp veya Satış Pipeline'ına yönlendirin.
           </p>
         </div>
@@ -411,7 +411,7 @@ export default function CardScanner() {
             type="button" 
             onClick={() => navigate('/pipeline')} 
             className="btn btn-secondary btn-sm"
-            style={{ fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: 5 }}
+            style={{ fontSize: '12px', display: 'inline-flex', alignItems: 'center', gap: 5 }}
           >
             <span>Pipeline'a Git</span>
           </button>
@@ -425,7 +425,7 @@ export default function CardScanner() {
           padding: '1.75rem 1.25rem', 
           border: '2px dashed var(--border-color, rgba(236, 72, 153, 0.4))', 
           background: 'linear-gradient(135deg, rgba(236, 72, 153, 0.04) 0%, rgba(99, 102, 241, 0.04) 100%)',
-          borderRadius: 14,
+          borderRadius: 12,
           marginBottom: '1.25rem'
         }}
       >
@@ -434,7 +434,7 @@ export default function CardScanner() {
             <img 
               src={preview} 
               alt="Kartvizit Önizleme" 
-              style={{ maxWidth: '100%', maxHeight: 220, borderRadius: 10, boxShadow: '0 8px 24px rgba(0,0,0,0.4)', border: '2px solid rgba(255,255,255,0.1)' }} 
+              style={{ maxWidth: '100%', maxHeight: 220, borderRadius: 8, boxShadow: '0 8px 24px rgba(0,0,0,0.4)', border: '2px solid rgba(255,255,255,0.1)' }} 
             />
             <button 
               type="button"
@@ -466,7 +466,7 @@ export default function CardScanner() {
             <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-primary)' }}>
               Kartvizit Fotoğrafını Çekin veya Galeriden Seçin
             </div>
-            <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: 4 }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: 4 }}>
               Kamera çekiminde ışığın ve metinlerin net görünmesine özen gösterin
             </div>
           </div>
@@ -489,7 +489,7 @@ export default function CardScanner() {
             disabled={scanning}
             style={{ 
               display: 'inline-flex', alignItems: 'center', gap: 8, 
-              padding: '10px 18px', fontSize: '0.9rem', fontWeight: 700,
+              padding: '10px 18px', fontSize: '14px', fontWeight: 700,
               background: 'linear-gradient(135deg, #ec4899 0%, #db2777 100%)',
               borderColor: '#ec4899',
               boxShadow: '0 4px 14px rgba(236, 72, 153, 0.35)'
@@ -512,7 +512,7 @@ export default function CardScanner() {
             className="btn btn-secondary" 
             onClick={() => fileInputRef.current.click()} 
             disabled={scanning}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 16px', fontSize: '0.9rem', fontWeight: 600 }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '10px 16px', fontSize: '14px', fontWeight: 600 }}
           >
             <FiUpload size={18} /> 
             <span>Dosya / Galeri Seç</span>
@@ -524,10 +524,10 @@ export default function CardScanner() {
       {scanning && (
         <div className="card text-center" style={{ padding: '2rem 1rem', marginBottom: '1.25rem', border: '1px solid rgba(56, 189, 248, 0.3)' }}>
           <div className="loading-pulse" style={{ margin: '0 auto 12px', width: 36, height: 36 }} />
-          <div style={{ fontSize: '0.95rem', color: '#38bdf8', fontWeight: 700 }}>
+          <div style={{ fontSize: '16px', color: '#38bdf8', fontWeight: 700 }}>
             Yapay Zekâ Kartviziti Analiz Ediyor...
           </div>
-          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: 4 }}>
+          <div style={{ fontSize: '13px', color: 'var(--text-muted)', marginTop: 4 }}>
             Firma adı, yetkili, telefon ve adres bilgileri otomatik ayıklanıyor.
           </div>
         </div>
@@ -535,7 +535,7 @@ export default function CardScanner() {
 
       {/* ── 3. AYRIŞTIRILMIŞ VERİ & AKILLI YÖNLENDİRME FORMU ── */}
       {result && !scanning && (
-        <div className="card animate-in" style={{ padding: '1.25rem', marginBottom: '1.5rem', border: '1px solid var(--border-color)', borderRadius: 14 }}>
+        <div className="card animate-in" style={{ padding: '1.25rem', marginBottom: '1.5rem', border: '1px solid var(--border-color)', borderRadius: 12 }}>
           {/* Mükerrer Kontrol Uyarısı */}
           {allCrmCustomers.length > 0 && (() => {
             const matchObj = duplicateDetection.findMatch({ company_name: companyName, phone: phone }, allCrmCustomers);
@@ -545,11 +545,11 @@ export default function CardScanner() {
               <div style={{
                 background: 'rgba(245, 158, 11, 0.14)',
                 border: '1px solid rgba(245, 158, 11, 0.4)',
-                borderRadius: 10,
+                borderRadius: 8,
                 padding: '12px 14px',
                 marginBottom: 16,
                 color: '#fbbf24',
-                fontSize: '0.84rem',
+                fontSize: '13px',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -561,7 +561,7 @@ export default function CardScanner() {
                   type="button" 
                   className="btn btn-secondary btn-sm" 
                   onClick={() => navigate(`/customers/${duplicate.id}`)}
-                  style={{ padding: '4px 10px', fontSize: '0.78rem' }}
+                  style={{ padding: '4px 10px', fontSize: '12px' }}
                 >
                   Mevcut Kartı Aç
                 </button>
@@ -573,7 +573,7 @@ export default function CardScanner() {
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
               <span>📝</span> Kartvizit Bilgilerini Kontrol Edin
             </h3>
-            <span className="badge badge-green" style={{ fontSize: '0.72rem' }}>
+            <span className="badge badge-green" style={{ fontSize: '12px' }}>
               OCR Başarılı ✓
             </span>
           </div>
@@ -581,7 +581,7 @@ export default function CardScanner() {
           {/* Form Alanları (2 Sütunlu Grid) */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 12, marginBottom: 16 }}>
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <FiLayers size={13} style={{ color: '#38bdf8' }} /> Firma Adı *
               </label>
               <input 
@@ -590,12 +590,12 @@ export default function CardScanner() {
                 value={companyName} 
                 onChange={e => setCompanyName(e.target.value)} 
                 placeholder="Örn: Karadeniz Lojistik A.Ş."
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <FiUser size={13} style={{ color: '#10b981' }} /> İrtibat Kişisi Adı
               </label>
               <input 
@@ -603,12 +603,12 @@ export default function CardScanner() {
                 value={contactName} 
                 onChange={e => setContactName(e.target.value)} 
                 placeholder="Örn: Hasan Yılmaz"
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <FiPhone size={13} style={{ color: '#25d366' }} /> Cep Telefonu (WhatsApp) {phone && phone.startsWith('05') ? '✓' : ''}
               </label>
               <input 
@@ -616,12 +616,12 @@ export default function CardScanner() {
                 value={phone} 
                 onChange={e => setPhone(e.target.value)} 
                 placeholder="05xx xxx xx xx (WhatsApp için)"
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <FiPhone size={13} style={{ color: '#38bdf8' }} /> Sabit Hat / Ofis No
               </label>
               <input 
@@ -629,12 +629,12 @@ export default function CardScanner() {
                 value={landlinePhone} 
                 onChange={e => setLandlinePhone(e.target.value)} 
                 placeholder="02xx / 03xx / 04xx / 0850..."
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <FiBriefcase size={13} style={{ color: '#f59e0b' }} /> Görevi / Rolü
               </label>
               <input 
@@ -642,12 +642,12 @@ export default function CardScanner() {
                 value={role} 
                 onChange={e => setRole(e.target.value)} 
                 placeholder="Örn: Satın Alma Müdürü / Genel Müdür"
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <FiTag size={13} style={{ color: '#38bdf8' }} /> Sektör / Faaliyet Alanı
               </label>
               <input 
@@ -655,12 +655,12 @@ export default function CardScanner() {
                 value={sector} 
                 onChange={e => setSector(e.target.value)} 
                 placeholder="Örn: Kömür / Yakacak / Maden"
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                 <FiMail size={13} style={{ color: '#c084fc' }} /> E-posta
               </label>
               <input 
@@ -669,12 +669,12 @@ export default function CardScanner() {
                 value={email} 
                 onChange={e => setEmail(e.target.value)} 
                 placeholder="info@firma.com"
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
 
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
                 Web Sitesi
               </label>
               <input 
@@ -682,36 +682,36 @@ export default function CardScanner() {
                 value={website} 
                 onChange={e => setWebsite(e.target.value)} 
                 placeholder="www.firma.com"
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600 }}>Şehir</label>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600 }}>Şehir</label>
               <input 
                 className="form-input" 
                 value={resolvedCity} 
                 onChange={e => setResolvedCity(e.target.value)} 
                 placeholder="Şehir"
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
             <div className="form-group" style={{ margin: 0 }}>
-              <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600 }}>İlçe</label>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 600 }}>İlçe</label>
               <input 
                 className="form-input" 
                 value={resolvedDistrict} 
                 onChange={e => setResolvedDistrict(e.target.value)} 
                 placeholder="İlçe"
-                style={{ fontSize: '0.85rem' }}
+                style={{ fontSize: '14px' }}
               />
             </div>
           </div>
 
           <div className="form-group" style={{ marginBottom: 14 }}>
-            <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
+            <label className="form-label" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 5 }}>
               <FiMapPin size={13} style={{ color: '#ef4444' }} /> Kartvizitteki Adres
             </label>
             <textarea 
@@ -720,20 +720,20 @@ export default function CardScanner() {
               value={address} 
               onChange={e => setAddress(e.target.value)} 
               placeholder="Adres metni..."
-              style={{ fontSize: '0.85rem', lineHeight: '1.4' }}
+              style={{ fontSize: '14px', lineHeight: '1.4' }}
             />
           </div>
 
           {/* Konum Tespiti (GPS / Adres) */}
-          <div style={{ background: 'rgba(99, 102, 241, 0.05)', padding: '10px 12px', borderRadius: 10, border: '1px solid rgba(99, 102, 241, 0.2)', marginBottom: 16 }}>
+          <div style={{ background: 'rgba(99, 102, 241, 0.05)', padding: '10px 12px', borderRadius: 8, border: '1px solid rgba(99, 102, 241, 0.2)', marginBottom: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-secondary)' }}>Harita & Konum Belirleme:</span>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)' }}>Harita & Konum Belirleme:</span>
               <div style={{ display: 'flex', gap: 6 }}>
                 <button 
                   type="button"
                   onClick={fetchGpsCoordinates}
                   className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.72rem', padding: '3px 8px', color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                  style={{ fontSize: '12px', padding: '3px 8px', color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                 >
                   <FiMapPin size={12} /> Canlı GPS Al
                 </button>
@@ -741,14 +741,14 @@ export default function CardScanner() {
                   type="button"
                   onClick={fetchLocationFromAddress}
                   className="btn btn-secondary btn-sm"
-                  style={{ fontSize: '0.72rem', padding: '3px 8px', color: '#38bdf8', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                  style={{ fontSize: '12px', padding: '3px 8px', color: '#38bdf8', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                 >
                   Adresten Bul
                 </button>
               </div>
             </div>
             {latitude && longitude && (
-              <div style={{ fontSize: '0.74rem', color: '#10b981', fontWeight: 600 }}>
+              <div style={{ fontSize: '12px', color: '#10b981', fontWeight: 600 }}>
                 ✓ Koordinat: {parseFloat(latitude).toFixed(5)}, {parseFloat(longitude).toFixed(5)} ({resolvedCity} / {resolvedDistrict})
               </div>
             )}
@@ -772,10 +772,10 @@ export default function CardScanner() {
                 <FiZap size={16} />
               </div>
               <div>
-                <h4 style={{ margin: 0, fontSize: '0.92rem', fontWeight: 800, color: '#f8fafc' }}>
+                <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 800, color: '#f8fafc' }}>
                   Akıllı Satış Yönlendirme Merkezi
                 </h4>
-                <p style={{ margin: 0, fontSize: '0.74rem', color: '#94a3b8' }}>
+                <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>
                   Kartviziti kaydederken doğrudan dilediğiniz satış sürecine aktarın:
                 </p>
               </div>
@@ -783,7 +783,7 @@ export default function CardScanner() {
 
             {/* A. Hedef Pipeline Aşaması Seçimi */}
             <div style={{ marginBottom: 12 }}>
-              <label className="form-label" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
                 Eklenecek Pipeline Aşaması:
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
@@ -817,7 +817,7 @@ export default function CardScanner() {
 
             {/* B. İlgilenilen IVECO Modeli */}
             <div style={{ marginBottom: 12 }}>
-              <label className="form-label" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
+              <label className="form-label" style={{ fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
                 İlgilenilen IVECO Modeli (Hızlı Seçim):
               </label>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -828,7 +828,7 @@ export default function CardScanner() {
                     onClick={() => setSelectedVehicle(v)}
                     className="btn btn-sm"
                     style={{
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       padding: '3px 8px',
                       borderRadius: 6,
                       border: selectedVehicle === v ? '1.5px solid #fbbf24' : '1px solid var(--border-color)',
@@ -845,7 +845,7 @@ export default function CardScanner() {
             {/* C. Satış & Ziyaret Notu (Sesli Dikte Destekli) */}
             <div style={{ marginBottom: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 }}>
-                <label className="form-label" style={{ fontSize: '0.76rem', fontWeight: 700, color: '#cbd5e1', margin: 0 }}>
+                <label className="form-label" style={{ fontSize: '12px', fontWeight: 700, color: '#cbd5e1', margin: 0 }}>
                   Satış / Ziyaret Görüşme Notu:
                 </label>
                 <VoiceInputButton 
@@ -859,7 +859,7 @@ export default function CardScanner() {
                 value={salesNote}
                 onChange={e => setSalesNote(e.target.value)}
                 placeholder="Örn: 2 adet şasi için fiyat teklifi istediler, Salı günü dönüş yapılacak..."
-                style={{ fontSize: '0.82rem' }}
+                style={{ fontSize: '13px' }}
               />
             </div>
 
@@ -873,7 +873,7 @@ export default function CardScanner() {
                 className="btn btn-success"
                 style={{
                   padding: '11px 14px',
-                  fontSize: '0.88rem',
+                  fontSize: '14px',
                   fontWeight: 800,
                   display: 'flex',
                   alignItems: 'center',
@@ -896,7 +896,7 @@ export default function CardScanner() {
                 className="btn btn-primary"
                 style={{
                   padding: '11px 14px',
-                  fontSize: '0.86rem',
+                  fontSize: '14px',
                   fontWeight: 800,
                   display: 'flex',
                   alignItems: 'center',
@@ -918,7 +918,7 @@ export default function CardScanner() {
                 className="btn btn-secondary"
                 style={{
                   padding: '11px 14px',
-                  fontSize: '0.84rem',
+                  fontSize: '13px',
                   fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
@@ -941,7 +941,7 @@ export default function CardScanner() {
                 className="btn btn-secondary"
                 style={{
                   padding: '11px 14px',
-                  fontSize: '0.84rem',
+                  fontSize: '13px',
                   fontWeight: 600,
                   display: 'flex',
                   alignItems: 'center',

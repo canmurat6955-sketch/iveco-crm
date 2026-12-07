@@ -508,7 +508,7 @@ export default function ProformaQuick() {
                onClick={() => fileInputRef.current?.click()}>
             <input type="file" ref={fileInputRef} onChange={handleFileUpload} accept="image/*,application/pdf" style={{ display: 'none' }} />
             <FiUploadCloud size={48} color="var(--accent-blue-light)" style={{ margin: '0 auto 12px' }} />
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--text-heading)', margin: '0 0 4px' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: 600, color: 'var(--text-heading)', margin: '0 0 4px' }}>
               Vergi Levhası Yükle
             </h3>
             <p className="text-xs text-muted leading-relaxed" style={{ margin: 0 }}>
@@ -577,7 +577,7 @@ export default function ProformaQuick() {
                     padding: '5px 12px',
                     fontSize: '11px',
                     fontWeight: 700,
-                    borderRadius: '16px',
+                    borderRadius: '12px',
                     border: selectedSegment === seg.key ? '1px solid #0284c7' : '1px solid rgba(255,255,255,0.12)',
                     background: selectedSegment === seg.key ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' : 'rgba(255,255,255,0.04)',
                     color: '#ffffff',
@@ -598,7 +598,7 @@ export default function ProformaQuick() {
                 placeholder="2026 Modellerde filtreleyin... (Örn: 70 C, 35 S, Eurocargo, Hi-Matic)" 
                 value={vehicleSearchTerm} 
                 onChange={e => setVehicleSearchTerm(e.target.value)} 
-                style={{ fontSize: '0.85rem', padding: '6px 12px', marginBottom: '8px' }}
+                style={{ fontSize: '14px', padding: '6px 12px', marginBottom: '8px' }}
               />
               <select 
                 className="form-input" 
@@ -638,7 +638,7 @@ export default function ProformaQuick() {
                   <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent-blue-light)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                     2026 FİYATLANDIRMA SEÇENEĞİ
                   </span>
-                  <span style={{ fontSize: '11px', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '10px', color: '#cbd5e1' }}>
+                  <span style={{ fontSize: '11px', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '8px', color: '#cbd5e1' }}>
                     {selIsCustom ? 'Projeye Özel Fiyat' : selectedCatalogVehicle.currency === 'EUR' ? `EUR: ${Number(selectedCatalogVehicle.eurPrice || 0).toLocaleString('tr-TR')} €` : (selectedCatalogVehicle.dealerCost ? `Bayi Maliyeti: ${selectedCatalogVehicle.dealerCost.toLocaleString('tr-TR')} TL` : `Peşin Fiyat: ${Number(selectedCatalogVehicle.cashPrice || 0).toLocaleString('tr-TR')} TL`)}
                   </span>
                 </div>
@@ -652,7 +652,7 @@ export default function ProformaQuick() {
                       style={{
                         border: paymentType === 'campaign' ? '2px solid #0284c7' : '1px solid rgba(255,255,255,0.1)',
                         background: paymentType === 'campaign' ? 'rgba(2,132,199,0.18)' : 'rgba(255,255,255,0.03)',
-                        borderRadius: '10px',
+                        borderRadius: '8px',
                         padding: '10px',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease'
@@ -664,7 +664,7 @@ export default function ProformaQuick() {
                         </span>
                         {paymentType === 'campaign' && <FiCheck color="#38bdf8" />}
                       </div>
-                      <div style={{ fontSize: '17px', fontWeight: 800, marginTop: '4px', color: '#ffffff' }}>
+                      <div style={{ fontSize: '18px', fontWeight: 800, marginTop: '4px', color: '#ffffff' }}>
                         {(Number(selectedCatalogVehicle.campaignPrice || 0) + (hasAutoTransmission && selectedCatalogVehicle.autoTransmissionCost ? selectedCatalogVehicle.autoTransmissionCost : 0)).toLocaleString('tr-TR')} TL
                       </div>
                       <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '2px' }}>
@@ -678,7 +678,7 @@ export default function ProformaQuick() {
                       style={{
                         border: paymentType === 'cash' ? '2px solid #10b981' : '1px solid rgba(255,255,255,0.1)',
                         background: paymentType === 'cash' ? 'rgba(16,185,129,0.18)' : 'rgba(255,255,255,0.03)',
-                        borderRadius: '10px',
+                        borderRadius: '8px',
                         padding: '10px',
                         cursor: 'pointer',
                         transition: 'all 0.15s ease'
@@ -690,7 +690,7 @@ export default function ProformaQuick() {
                         </span>
                         {paymentType === 'cash' && <FiCheck color="#34d399" />}
                       </div>
-                      <div style={{ fontSize: '17px', fontWeight: 800, marginTop: '4px', color: '#34d399' }}>
+                      <div style={{ fontSize: '18px', fontWeight: 800, marginTop: '4px', color: '#34d399' }}>
                         {(Number(selectedCatalogVehicle.cashPrice || 0) + (hasAutoTransmission && selectedCatalogVehicle.autoTransmissionCost ? selectedCatalogVehicle.autoTransmissionCost : 0)).toLocaleString('tr-TR')} TL
                       </div>
                       <div style={{ display: 'inline-block', fontSize: '11px', color: Number(selectedCatalogVehicle.cashDiscount || 0) > 0 ? '#10b981' : '#94a3b8', fontWeight: 700, background: Number(selectedCatalogVehicle.cashDiscount || 0) > 0 ? 'rgba(16,185,129,0.15)' : 'rgba(148,163,184,0.15)', padding: '1px 6px', borderRadius: '4px', marginTop: '2px' }}>
@@ -701,12 +701,12 @@ export default function ProformaQuick() {
                     </div>
                   </div>
                 ) : selIsCustom ? (
-                  <div style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)', padding: '12px', borderRadius: '10px', fontSize: '12px', color: '#fde68a', lineHeight: 1.45 }}>
+                  <div style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)', padding: '12px', borderRadius: '8px', fontSize: '12px', color: '#fde68a', lineHeight: 1.45 }}>
                     ⭐ <strong>Projeye özel fiyatlı araç.</strong> Liste fiyatı yok — aşağıdaki <strong>Anahtar Teslim Fiyat</strong> alanına müşteriye vereceğiniz fiyatı elle girin (sesle dikte de edebilirsiniz).
                   </div>
                 ) : (
                   /* S-Way Euro Bazlı Araçlar */
-                  <div style={{ background: 'rgba(255,255,255,0.03)', padding: '12px', borderRadius: '10px' }}>
+                  <div style={{ background: 'rgba(255,255,255,0.03)', padding: '12px', borderRadius: '8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                       <div>
                         <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Euro Satış Fiyatı</div>
@@ -861,7 +861,7 @@ export default function ProformaQuick() {
                 <span>KDV Tutarı (%{vehicle.kdv_rate}):</span>
                 <span>{calculations.kdv_amount.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL</span>
               </div>
-              <div className="flex justify-between font-bold" style={{ color: '#10b981', borderTop: '1px dashed var(--border-color)', paddingTop: '0.75rem', fontSize: '1.1rem' }}>
+              <div className="flex justify-between font-bold" style={{ color: '#10b981', borderTop: '1px dashed var(--border-color)', paddingTop: '0.75rem', fontSize: '18px' }}>
                 <span>Genel Toplam (Anahtar Teslim):</span>
                 <span>{calculations.grand_total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL</span>
               </div>
@@ -874,7 +874,7 @@ export default function ProformaQuick() {
               disabled={saving} 
               style={{
                 display: 'flex', alignItems: 'center', gap: 10, justifyContent: 'center',
-                height: '52px', fontSize: '1.1rem', fontWeight: 700, borderRadius: 'var(--radius-md)'
+                height: '52px', fontSize: '18px', fontWeight: 700, borderRadius: 'var(--radius-md)'
               }}
             >
               <FiCheckCircle size={22} /> {saving ? 'İşleniyor...' : '📄 Proforma Oluştur & PDF Hazırla'}
@@ -884,7 +884,7 @@ export default function ProformaQuick() {
           {/* Quick Technical Specs (Edit mode toggled by button) */}
           <div className="card glass-card">
             <div className="card-header" style={{ padding: 0, border: 'none', marginBottom: showSpecs ? '1rem' : 0 }}>
-              <h3 className="card-title" style={{ fontSize: '0.9rem', color: 'var(--text-secondary)' }}>Teknik Detaylar (Varsayılan Örnek Değerler)</h3>
+              <h3 className="card-title" style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>Teknik Detaylar (Varsayılan Örnek Değerler)</h3>
               <button className="btn btn-sm btn-secondary" onClick={() => setShowSpecs(!showSpecs)} style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '4px 8px' }}>
                 <FiEdit size={12} /> {showSpecs ? 'Gizle' : 'Düzenle'}
               </button>
@@ -910,7 +910,7 @@ export default function ProformaQuick() {
                 </div>
               </div>
             ) : (
-              <div className="grid grid-2" style={{ gap: '0.75rem', fontSize: '0.85rem', marginTop: '0.5rem' }}>
+              <div className="grid grid-2" style={{ gap: '0.75rem', fontSize: '14px', marginTop: '0.5rem' }}>
                 <div><span className="text-muted">Model Yılı:</span> <span className="font-semibold">{vehicle.model_year}</span></div>
                 <div><span className="text-muted">Renk:</span> <span className="font-semibold">{vehicle.color}</span></div>
                 <div><span className="text-muted">Motor Gücü:</span> <span className="font-semibold">{vehicle.motor_power}</span></div>

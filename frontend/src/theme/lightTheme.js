@@ -89,9 +89,29 @@ function fromHsl({ h, s, l }) {
 }
 
 /* ── Eşleme kuralları ──────────────────────────────────────────── */
+/* Renk ailesini toparla: mor/eflatun ve camgöbeği/gök mavisi tonları IVECO mavisine
+   çekilir. Yeşil (onay/WhatsApp), turuncu (uyarı), kırmızı (hata) anlamlı olduğu için kalır. */
+const BRAND_HUE = 213;
+function unifyHue(c) {
+  if (!c || chroma(c) < 0.2) return c;
+  const hsl = toHsl(c);
+  if ((hsl.h >= 185 && hsl.h <= 206) || (hsl.h >= 245 && hsl.h <= 320)) {
+    return { ...fromHsl({ h: BRAND_HUE, s: Math.min(hsl.s, 0.75), l: hsl.l }), a: c.a };
+  }
+  return c;
+}
+const sameColor = (a, b) => a && b && Math.round(a.r) === Math.round(b.r) && Math.round(a.g) === Math.round(b.g) && Math.round(a.b) === Math.round(b.b) && a.a === b.a;
+const withHue = (fn) => (c, ...rest) => {
+  const u = unifyHue(c);
+  const m = fn(u, ...rest);
+  if (m) return m;
+  return u && !sameColor(u, c) ? u : null;
+};
+
 const PAGE_BG = { r: 244, g: 246, b: 249, a: 1 };
 
-function mapTextColor(c, bg) {
+const mapTextColor = withHue(mapTextColorBase);
+function mapTextColorBase(c, bg) {
   if (!c || c.a === 0) return null;
   if (bg && lum(bg) < 0.33) return null; // koyu/dolgun zemin üstündeki açık yazı kalsın
   const L = lum(c);
@@ -108,7 +128,8 @@ function mapTextColor(c, bg) {
   return { ...fromHsl({ h: hsl.h, s: Math.min(1, hsl.s * 0.95), l: Math.min(hsl.l, maxL) }), a: c.a };
 }
 
-function mapBgColor(c) {
+const mapBgColor = withHue(mapBgColorBase);
+function mapBgColorBase(c) {
   if (!c || c.a === 0) return null;
   const L = lum(c);
   const ch = chroma(c);
@@ -130,7 +151,8 @@ function mapBgColor(c) {
   return null;
 }
 
-function mapBorderColor(c) {
+const mapBorderColor = withHue(mapBorderColorBase);
+function mapBorderColorBase(c) {
   if (!c || c.a === 0) return null;
   const L = lum(c);
   if (chroma(c) < 0.2) {

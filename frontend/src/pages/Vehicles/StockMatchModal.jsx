@@ -45,7 +45,7 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
       <span style={{
         background: `${item.color}15`, color: item.color,
         border: `1px solid ${item.color}30`, padding: '2px 8px',
-        borderRadius: 4, fontSize: '0.72rem', fontWeight: 700
+        borderRadius: 4, fontSize: '12px', fontWeight: 700
       }}>
         {item.label}
       </span>
@@ -73,7 +73,7 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
     }}>
       <div className="modal-card animate-in" style={{
         background: '#0f172a', border: '1px solid rgba(255, 255, 255, 0.1)',
-        borderRadius: 16, width: '100%', maxWidth: 750, maxHeight: '90vh',
+        borderRadius: 12, width: '100%', maxWidth: 750, maxHeight: '90vh',
         display: 'flex', flexDirection: 'column', overflow: 'hidden',
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6)'
       }}>
@@ -86,11 +86,11 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <FiTruck size={20} color="#34d399" />
-              <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#f8fafc' }}>
                 BU ARAÇLA İLGİLENEN MÜŞTERİLER
               </h3>
             </div>
-            <p style={{ margin: 0, fontSize: '0.8rem', color: '#94a3b8', marginTop: 4 }}>
+            <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8', marginTop: 4 }}>
               Stok Araç: <strong>{data?.stock_vehicle_title || 'Yükleniyor...'}</strong>
             </p>
           </div>
@@ -110,19 +110,19 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
             borderBottom: '1px solid rgba(255, 255, 255, 0.05)'
           }}>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Toplam Müşteri</span>
+              <span style={{ fontSize: '12px', color: '#94a3b8' }}>Toplam Müşteri</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc' }}>{data.total_matches}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: '0.72rem', color: '#ef4444' }}>Yüksek / Hazır</span>
+              <span style={{ fontSize: '12px', color: '#ef4444' }}>Yüksek / Hazır</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ef4444' }}>{data.high_interest_count}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: '0.72rem', color: '#f59e0b' }}>Orta İlgi</span>
+              <span style={{ fontSize: '12px', color: '#f59e0b' }}>Orta İlgi</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f59e0b' }}>{data.medium_interest_count}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: '0.72rem', color: '#3b82f6' }}>Düşük İlgi</span>
+              <span style={{ fontSize: '12px', color: '#3b82f6' }}>Düşük İlgi</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#3b82f6' }}>{data.low_interest_count}</div>
             </div>
           </div>
@@ -140,10 +140,10 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6 }}>
                   <div>
-                    <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 700, color: '#f8fafc' }}>
+                    <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 700, color: '#f8fafc' }}>
                       {item.company_name}
                     </h4>
-                    <span style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                    <span style={{ fontSize: '12px', color: '#94a3b8' }}>
                       {item.city || 'Şehir Belirtilmemiş'} • Tel: {item.phone || '-'}
                     </span>
                   </div>
@@ -152,7 +152,7 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: '0.78rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: '12px' }}>
                   {getInterestBadge(item.interest_level)}
                   <span className="badge" style={{ background: 'rgba(255, 255, 255, 0.05)', color: '#cbd5e1' }}>
                     Alım Zamanı: {getTimeframeLabel(item.purchase_timeframe)}

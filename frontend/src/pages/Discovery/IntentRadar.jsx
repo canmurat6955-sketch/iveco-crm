@@ -1486,7 +1486,7 @@ export default function IntentRadar() {
               color: '#fff',
               width: '38px',
               height: '38px',
-              borderRadius: '10px',
+              borderRadius: '8px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -1494,7 +1494,7 @@ export default function IntentRadar() {
             }}>
               <FiTarget size={22} />
             </div>
-            <h1 style={{ fontSize: '1.65rem', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
+            <h1 style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
               Niyet Radarı & Komple Link Girişleri
             </h1>
             <span style={{
@@ -1513,7 +1513,7 @@ export default function IntentRadar() {
               Canlı Link Takibi Aktif ({dateFilteredSignals.length} Giriş)
             </span>
           </div>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', margin: 0 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>
             Paylaştığınız tüm linklere (Fiyat Listesi, Özel Kampanya, Oda/Kooperatif, WhatsApp Durum, Proforma) yapılan girişlerin tamamını tek ekranda sade ve net görün.
           </p>
         </div>
@@ -1528,7 +1528,7 @@ export default function IntentRadar() {
               borderRadius: '8px',
               padding: '9px 16px',
               fontWeight: 800,
-              fontSize: '0.86rem',
+              fontSize: '14px',
               display: 'flex',
               alignItems: 'center',
               gap: '8px',
@@ -1553,7 +1553,7 @@ export default function IntentRadar() {
               borderRadius: '8px',
               padding: '9px 14px',
               fontWeight: 600,
-              fontSize: '0.84rem',
+              fontSize: '13px',
               display: 'flex',
               alignItems: 'center',
               gap: '7px',
@@ -1574,7 +1574,7 @@ export default function IntentRadar() {
               borderRadius: '8px',
               padding: '9px 14px',
               fontWeight: 800,
-              fontSize: '0.84rem',
+              fontSize: '13px',
               display: 'flex',
               alignItems: 'center',
               gap: '7px',
@@ -1596,7 +1596,7 @@ export default function IntentRadar() {
               borderRadius: '8px',
               padding: '9px 14px',
               fontWeight: 700,
-              fontSize: '0.84rem',
+              fontSize: '13px',
               display: 'flex',
               alignItems: 'center',
               gap: '7px',
@@ -1621,7 +1621,7 @@ export default function IntentRadar() {
               gap: '6px',
               cursor: 'pointer',
               fontWeight: 500,
-              fontSize: '0.84rem'
+              fontSize: '13px'
             }}
             title="Yenile"
           >
@@ -1661,21 +1661,21 @@ export default function IntentRadar() {
           }}
         >
           <div>
-            <div style={{ fontSize: '1.02rem', fontWeight: 800, color: viewMode === 'raw' ? '#34d399' : 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ fontSize: '16px', fontWeight: 800, color: viewMode === 'raw' ? '#34d399' : 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               🔗 1. Komple Link Girişleri (Tüm Kayıtlar)
               {viewMode === 'raw' && (
-                <span style={{ background: '#10b981', color: '#052e16', fontSize: '0.7rem', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
+                <span style={{ background: '#10b981', color: '#052e16', fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
                   AÇIK
                 </span>
               )}
             </div>
-            <div style={{ fontSize: '0.79rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
               Hiçbir giriş gizlenmez; atılan linklere yapılan tüm girişleri saat saat alt alta gösterir.
             </div>
           </div>
           <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-            <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#34d399' }}>{dateFilteredSignals.length}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>Toplam Giriş</div>
+            <div style={{ fontSize: '24px', fontWeight: 900, color: '#34d399' }}>{dateFilteredSignals.length}</div>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>Toplam Giriş</div>
           </div>
         </button>
 
@@ -1702,21 +1702,21 @@ export default function IntentRadar() {
           }}
         >
           <div>
-            <div style={{ fontSize: '1.02rem', fontWeight: 800, color: viewMode === 'grouped' ? '#60a5fa' : 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ fontSize: '16px', fontWeight: 800, color: viewMode === 'grouped' ? '#60a5fa' : 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               👥 2. Kişi Bazlı Birleştirilmiş Özet
               {viewMode === 'grouped' && (
-                <span style={{ background: '#3b82f6', color: '#fff', fontSize: '0.7rem', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
+                <span style={{ background: '#3b82f6', color: '#fff', fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
                   AÇIK
                 </span>
               )}
             </div>
-            <div style={{ fontSize: '0.79rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
+            <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: '4px' }}>
               Aynı müşterinin farklı zamanlardaki çoklu tıklamalarını tek müşteri satırında birleştirir.
             </div>
           </div>
           <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
-            <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#60a5fa' }}>{groupedVisitors.length}</div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>Tekil Kişi</div>
+            <div style={{ fontSize: '24px', fontWeight: 900, color: '#60a5fa' }}>{groupedVisitors.length}</div>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>Tekil Kişi</div>
           </div>
         </button>
       </div>
@@ -1735,7 +1735,7 @@ export default function IntentRadar() {
         {/* Üst Satır: Hızlı Kanal / Müşteri Filtre Butonları */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 800, color: 'var(--text-muted)', marginRight: '4px' }}>
+            <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text-muted)', marginRight: '4px' }}>
               HIZLI FİLTRE:
             </span>
             {[
@@ -1800,7 +1800,7 @@ export default function IntentRadar() {
                   borderColor: btn.active ? btn.color : 'var(--border-color)',
                   padding: '6px 12px',
                   borderRadius: '8px',
-                  fontSize: '0.8rem',
+                  fontSize: '13px',
                   fontWeight: btn.active ? 800 : 600,
                   cursor: 'pointer'
                 }}
@@ -1820,7 +1820,7 @@ export default function IntentRadar() {
                 border: '1px solid var(--border-color)',
                 borderRadius: '8px',
                 padding: '6px 11px',
-                fontSize: '0.78rem',
+                fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
                 display: 'flex',
@@ -1842,7 +1842,7 @@ export default function IntentRadar() {
                 borderColor: showReportPanel ? 'rgba(59, 130, 246, 0.4)' : 'var(--border-color)',
                 borderRadius: '8px',
                 padding: '6px 11px',
-                fontSize: '0.78rem',
+                fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
                 display: 'flex',
@@ -1859,7 +1859,7 @@ export default function IntentRadar() {
         {/* Alt Satır: Tarih Seçimi + Arama Kutusu */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', paddingTop: '8px', borderTop: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <FiCalendar size={13} /> TARİH:
             </span>
             {[
@@ -1880,7 +1880,7 @@ export default function IntentRadar() {
                   borderColor: dateRange === d.id ? 'var(--accent-blue-light)' : 'var(--border-color)',
                   padding: '4px 10px',
                   borderRadius: '6px',
-                  fontSize: '0.77rem',
+                  fontSize: '12px',
                   fontWeight: dateRange === d.id ? 700 : 500,
                   cursor: 'pointer'
                 }}
@@ -1904,7 +1904,7 @@ export default function IntentRadar() {
                 borderRadius: '8px',
                 padding: '7px 12px 7px 32px',
                 color: 'var(--text-primary)',
-                fontSize: '0.82rem'
+                fontSize: '13px'
               }}
             />
           </div>
@@ -1928,7 +1928,7 @@ export default function IntentRadar() {
             boxShadow: 'var(--shadow-card)'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '7px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '7px' }}>
                 <FiTruck style={{ color: '#3b82f6' }} />
                 İncelenen Araç Modelleri Raporu
               </div>
@@ -1941,7 +1941,7 @@ export default function IntentRadar() {
                     border: 'none',
                     borderRadius: '6px',
                     padding: '2px 8px',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer'
                   }}
@@ -1952,7 +1952,7 @@ export default function IntentRadar() {
             </div>
 
             {reportAnalytics.topModels.length === 0 ? (
-              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', padding: '16px 0' }}>Henüz model verisi yok.</div>
+              <div style={{ fontSize: '13px', color: 'var(--text-muted)', padding: '16px 0' }}>Henüz model verisi yok.</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {reportAnalytics.topModels.map((m, idx) => {
@@ -1973,11 +1973,11 @@ export default function IntentRadar() {
                       }}
                       title="Bu modeli inceleyen müşterileri filtrelemek için tıklayın"
                     >
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', marginBottom: '4px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '13px', marginBottom: '4px' }}>
                         <span style={{ fontWeight: 700, color: isSelected ? '#60a5fa' : 'var(--text-primary)' }}>
                           {m.model}
                         </span>
-                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '0.74rem' }}>
+                        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', fontSize: '12px' }}>
                           <span style={{ color: '#60a5fa', fontWeight: 800 }}>{m.uniqueVisitors} Kişi</span>
                           <span style={{ color: 'var(--text-muted)' }}>({m.totalClicks} tıklama)</span>
                           {m.withPhone > 0 && (
@@ -2004,7 +2004,7 @@ export default function IntentRadar() {
             boxShadow: 'var(--shadow-card)'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-              <div style={{ fontSize: '0.88rem', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '7px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '7px' }}>
                 <FiBarChart2 style={{ color: '#10b981' }} />
                 Giriş Kanalı & Kaynak Raporu
               </div>
@@ -2017,7 +2017,7 @@ export default function IntentRadar() {
                     border: 'none',
                     borderRadius: '6px',
                     padding: '2px 8px',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer'
                   }}
@@ -2048,18 +2048,18 @@ export default function IntentRadar() {
                     title="Sadece bu kanaldan gelenleri filtrelemek için tıklayın"
                   >
                     <div>
-                      <div style={{ fontSize: '0.82rem', fontWeight: 700, color: ch.color }}>
+                      <div style={{ fontSize: '13px', fontWeight: 700, color: ch.color }}>
                         {ch.label}
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                      <div style={{ fontSize: '12px', color: 'var(--text-muted)', marginTop: '2px' }}>
                         Toplam {ch.totalEvents} hareket • Kimlik oranı: <strong>%{convPct}</strong>
                       </div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--text-heading)' }}>
+                      <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-heading)' }}>
                         {ch.uniqueVisitors} Kişi
                       </div>
-                      <div style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 700 }}>
+                      <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>
                         {ch.identified} Tanımlı Müşteri
                       </div>
                     </div>
@@ -2071,7 +2071,7 @@ export default function IntentRadar() {
             {/* Şehir / Bölge Dağılım Özeti */}
             {reportAnalytics.cityBreakdown.length > 0 && (
               <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border-color)' }}>
-                <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '8px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '8px' }}>
                   İL / BÖLGE DAĞILIMI:
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -2083,7 +2083,7 @@ export default function IntentRadar() {
                         background: selectedCity === cb.city ? 'var(--accent-blue)' : 'var(--bg-secondary)',
                         color: selectedCity === cb.city ? '#fff' : 'var(--text-secondary)',
                         border: '1px solid var(--border-color)',
-                        borderRadius: '16px',
+                        borderRadius: '12px',
                         padding: '4px 10px',
                         fontSize: '0.75rem',
                         fontWeight: 600,
@@ -2115,8 +2115,8 @@ export default function IntentRadar() {
           border: '1px dashed var(--border-color)'
         }}>
           <FiTarget size={40} style={{ color: 'var(--text-muted)', marginBottom: '12px' }} />
-          <h3 style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '6px' }}>Seçili Filtreye Uygun Link Girişi Bulunamadı</h3>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginBottom: '14px' }}>
+          <h3 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '6px' }}>Seçili Filtreye Uygun Link Girişi Bulunamadı</h3>
+          <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '14px' }}>
             Tüm link girişlerini görmek için aşağıdaki butona tıklayabilirsiniz.
           </p>
           <button
@@ -2134,7 +2134,7 @@ export default function IntentRadar() {
               border: 'none',
               borderRadius: '8px',
               padding: '8px 16px',
-              fontSize: '0.84rem',
+              fontSize: '13px',
               fontWeight: 700,
               cursor: 'pointer'
             }}
@@ -2160,14 +2160,14 @@ export default function IntentRadar() {
             flexWrap: 'wrap',
             gap: '10px'
           }}>
-            <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               {viewMode === 'raw' ? (
                 <>🔗 Komple Link Girişleri Listesi ({displayedItems.length} Giriş Gösteriliyor)</>
               ) : (
                 <>👥 Kişi Bazlı Birleştirilmiş Özet Tablo ({displayedItems.length} Kişi Gösteriliyor)</>
               )}
             </div>
-            <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               {viewMode === 'raw'
                 ? 'En son yapılan link girişi en üstte yer alır • Hiçbir giriş gizlenmemiştir'
                 : 'Aynı müşterinin farklı günlerdeki girişleri tek satırda birleştirilmiştir'}
@@ -2175,7 +2175,7 @@ export default function IntentRadar() {
           </div>
 
           <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.82rem', minWidth: '1040px' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: '1040px' }}>
               <thead>
                 <tr style={{ background: 'rgba(30, 58, 138, 0.35)', borderBottom: '1px solid var(--border-color)', textAlign: 'left' }}>
                   <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', whiteSpace: 'nowrap' }}>Tarih & Saat</th>
@@ -2208,7 +2208,7 @@ export default function IntentRadar() {
                     >
                       {/* 1. SÜTUN: Tarih & Saat */}
                       <td style={{ padding: '11px 14px', whiteSpace: 'nowrap' }}>
-                        <div style={{ fontWeight: 800, color: 'var(--text-heading)', fontSize: '0.82rem' }}>
+                        <div style={{ fontWeight: 800, color: 'var(--text-heading)', fontSize: '13px' }}>
                           {timeInfo.full}
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px' }}>
@@ -2222,13 +2222,13 @@ export default function IntentRadar() {
                                 : 'var(--text-muted)',
                               padding: '1px 7px',
                               borderRadius: '4px',
-                              fontSize: '0.7rem',
+                              fontSize: '11px',
                               fontWeight: 700
                             }}>
                               🕒 {timeInfo.relative}
                             </span>
                           )}
-                          <span style={{ fontSize: '0.71rem', color: 'var(--text-muted)' }}>
+                          <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
                             ⏱️ {formatDuration(signal.duration_seconds)}
                           </span>
                         </div>
@@ -2241,7 +2241,7 @@ export default function IntentRadar() {
                             display: 'inline-block',
                             padding: '3px 9px',
                             borderRadius: '6px',
-                            fontSize: '0.74rem',
+                            fontSize: '12px',
                             fontWeight: 800,
                             background: srcMeta.bg,
                             color: srcMeta.color,
@@ -2254,28 +2254,28 @@ export default function IntentRadar() {
                               background: 'rgba(245, 158, 11, 0.16)',
                               color: '#fbbf24',
                               padding: '2px 7px',
-                              borderRadius: '5px',
-                              fontSize: '0.7rem',
+                              borderRadius: '4px',
+                              fontSize: '11px',
                               fontWeight: 800
                             }}>
                               {signal.eventCount} Giriş
                             </span>
                           )}
                         </div>
-                        <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '0.8rem' }}>
+                        <div style={{ fontWeight: 700, color: 'var(--text-primary)', fontSize: '13px' }}>
                           {linkInfo.linkTitle}
                         </div>
-                        <div style={{ fontSize: '0.71rem', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
                           🔗 {linkInfo.linkSub}
                         </div>
                       </td>
 
                       {/* 3. SÜTUN: Giren Kişi / Firma & Konum */}
                       <td style={{ padding: '11px 14px' }}>
-                        <div style={{ fontWeight: 800, color: signal.isIdentified ? 'var(--text-heading)' : 'var(--text-secondary)', fontSize: '0.84rem' }}>
+                        <div style={{ fontWeight: 800, color: signal.isIdentified ? 'var(--text-heading)' : 'var(--text-secondary)', fontSize: '13px' }}>
                           {signal.company_name}
                         </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px', fontSize: '0.72rem', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px', fontSize: '12px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
                           <span>📍 {signal.city || 'Samsun'}{signal.district ? ` / ${signal.district}` : ''}</span>
                           {signal.ip_address && <span>• IP: {signal.ip_address}</span>}
                           {signal.isConverted && (
@@ -2294,7 +2294,7 @@ export default function IntentRadar() {
                             padding: '5px 10px',
                             borderRadius: '6px',
                             fontWeight: 800,
-                            fontSize: '0.82rem',
+                            fontSize: '13px',
                             display: 'inline-block'
                           }}>
                             📞 {signal.allPhonesText}
@@ -2305,7 +2305,7 @@ export default function IntentRadar() {
                             fontSize: '0.75rem',
                             background: 'rgba(148, 163, 184, 0.1)',
                             padding: '3px 8px',
-                            borderRadius: '5px'
+                            borderRadius: '4px'
                           }}>
                             Numara Bırakmadı
                           </span>
@@ -2317,7 +2317,7 @@ export default function IntentRadar() {
                         <div style={{
                           color: hasSpecificVehicle ? '#60a5fa' : 'var(--text-primary)',
                           fontWeight: 800,
-                          fontSize: '0.82rem',
+                          fontSize: '13px',
                           marginBottom: '3px'
                         }}>
                           🚛 {signal.displayModel}
@@ -2332,7 +2332,7 @@ export default function IntentRadar() {
                             💰 {signal.displayBudget}
                           </div>
                         )}
-                        <div style={{ color: 'var(--text-secondary)', fontSize: '0.76rem', fontWeight: 600 }}>
+                        <div style={{ color: 'var(--text-secondary)', fontSize: '12px', fontWeight: 600 }}>
                           {signal.displayActions}
                         </div>
                         {!signal.tradeInPhotosObj && (
@@ -2340,7 +2340,7 @@ export default function IntentRadar() {
                           String(signal.displayActions || '').includes('4 Resimli Takas')
                         ) && (
                           <div style={{ marginTop: '6px', padding: '6px 8px', background: 'rgba(245, 158, 11, 0.12)', border: '1px dashed rgba(245, 158, 11, 0.45)', borderRadius: '8px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                            <span style={{ fontSize: '0.7rem', color: '#fde68a', fontWeight: 700 }}>
+                            <span style={{ fontSize: '11px', color: '#fde68a', fontWeight: 700 }}>
                               Müşteri cihazında 4 resmi seçip WhatsApp'a geçti
                             </span>
                             {signal.phone && (
@@ -2375,7 +2375,7 @@ export default function IntentRadar() {
                         {signal.tradeInPhotosObj && (
                           <div style={{ marginTop: '7px', padding: '7px 8px', background: 'rgba(236, 72, 153, 0.1)', border: '1px solid rgba(236, 72, 153, 0.4)', borderRadius: '8px' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', gap: '6px' }}>
-                              <span style={{ fontSize: '0.72rem', fontWeight: 900, color: '#f472b6' }}>
+                              <span style={{ fontSize: '12px', fontWeight: 900, color: '#f472b6' }}>
                                 📸 Takas Resimleri ({Object.keys(signal.tradeInPhotosObj).length}/4):
                               </span>
                               <button
@@ -2389,9 +2389,9 @@ export default function IntentRadar() {
                                   background: '#ec4899',
                                   color: '#fff',
                                   border: 'none',
-                                  borderRadius: '5px',
+                                  borderRadius: '4px',
                                   padding: '2px 8px',
-                                  fontSize: '0.68rem',
+                                  fontSize: '11px',
                                   fontWeight: 800,
                                   cursor: 'pointer'
                                 }}
@@ -2426,7 +2426,7 @@ export default function IntentRadar() {
                                     alt={TRADEIN_SLOT_LABELS[k] || k}
                                     style={{ width: '50px', height: '38px', objectFit: 'cover', borderRadius: '4px' }}
                                   />
-                                  <span style={{ fontSize: '0.62rem', color: '#fbcfe8', fontWeight: 800, marginTop: '2px' }}>
+                                  <span style={{ fontSize: '11px', color: '#fbcfe8', fontWeight: 800, marginTop: '2px' }}>
                                     {(TRADEIN_SLOT_LABELS[k] || k).split(' ')[0]} {(TRADEIN_SLOT_LABELS[k] || k).split(' ')[1] || ''}
                                   </span>
                                 </button>
@@ -2485,7 +2485,7 @@ export default function IntentRadar() {
                                 padding: '5px 8px',
                                 borderRadius: '6px',
                                 fontWeight: 700,
-                                fontSize: '0.74rem',
+                                fontSize: '12px',
                                 cursor: 'pointer'
                               }}
                               title="CRM Müşteri Kartını Aç"
@@ -2503,7 +2503,7 @@ export default function IntentRadar() {
                                 padding: '5px 8px',
                                 borderRadius: '6px',
                                 fontWeight: 700,
-                                fontSize: '0.73rem',
+                                fontSize: '12px',
                                 cursor: 'pointer'
                               }}
                               title="CRM Müşteri Havuzuna Ekle"
@@ -2558,7 +2558,7 @@ export default function IntentRadar() {
                         background: srcMeta.bg,
                         color: srcMeta.color,
                         border: `1px solid ${srcMeta.border}`,
-                        borderRadius: '5px',
+                        borderRadius: '4px',
                         padding: '2px 8px',
                         fontSize: '11px',
                         fontWeight: 700
@@ -2571,7 +2571,7 @@ export default function IntentRadar() {
                           background: 'rgba(245, 158, 11, 0.16)',
                           color: '#fbbf24',
                           border: '1px solid rgba(245, 158, 11, 0.35)',
-                          borderRadius: '5px',
+                          borderRadius: '4px',
                           padding: '2px 8px',
                           fontSize: '11px',
                           fontWeight: 800
@@ -2585,7 +2585,7 @@ export default function IntentRadar() {
                           background: 'rgba(139, 92, 246, 0.15)',
                           color: '#a78bfa',
                           border: '1px solid rgba(139, 92, 246, 0.3)',
-                          borderRadius: '5px',
+                          borderRadius: '4px',
                           padding: '2px 8px',
                           fontSize: '11px',
                           fontWeight: 700
@@ -2595,11 +2595,11 @@ export default function IntentRadar() {
                       )}
                     </div>
 
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 5px', color: 'var(--text-heading)' }}>
+                    <h3 style={{ fontSize: '16px', fontWeight: 800, margin: '0 0 5px', color: 'var(--text-heading)' }}>
                       {signal.company_name || 'Portal Ziyaretçisi'}
                     </h3>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', fontSize: '13px', color: 'var(--text-secondary)' }}>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <FiMapPin size={13} style={{ color: 'var(--text-muted)' }} />
                         {signal.city || 'Samsun'}{signal.district ? ` / ${signal.district}` : ''}
@@ -2626,7 +2626,7 @@ export default function IntentRadar() {
                       )}
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px', fontSize: '12px', color: 'var(--text-muted)' }}>
                       <span>🕒 {timeInfo.full} {timeInfo.relative ? `(${timeInfo.relative})` : ''}</span>
                       {signal.ip_address && <span>• IP: {signal.ip_address}</span>}
                     </div>
@@ -2645,7 +2645,7 @@ export default function IntentRadar() {
                             border: '1px solid rgba(43, 125, 233, 0.3)',
                             borderRadius: '6px',
                             padding: '3px 8px',
-                            fontSize: '0.78rem',
+                            fontSize: '12px',
                             fontWeight: 700,
                             display: 'inline-flex',
                             alignItems: 'center',
@@ -2683,10 +2683,10 @@ export default function IntentRadar() {
                         padding: '6px 10px',
                         marginBottom: '6px'
                       }}>
-                        <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                           {signal.queriesList.length > 1 ? `Yaptığı İşlemler (${signal.queriesList.length} Adım)` : 'Son İşlem / Aksiyon'}
                         </div>
-                        <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#fef08a' }}>
+                        <div style={{ fontSize: '13px', fontWeight: 600, color: '#fef08a' }}>
                           {signal.queriesList.slice(0, 3).join('  ➔  ')}
                         </div>
                       </div>
@@ -2713,7 +2713,7 @@ export default function IntentRadar() {
                       return (
                         <div style={{ marginTop: '4px' }}>
                           {cleanText && (
-                            <p style={{ fontSize: '0.76rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.35, whiteSpace: 'pre-line' }}>
+                            <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: 0, lineHeight: 1.35, whiteSpace: 'pre-line' }}>
                               {cleanText}
                             </p>
                           )}
@@ -2745,7 +2745,7 @@ export default function IntentRadar() {
                                     alt={photoLabels[k] || k}
                                     style={{ width: '54px', height: '40px', objectFit: 'cover', borderRadius: '4px' }}
                                   />
-                                  <span style={{ fontSize: '0.65rem', color: '#34d399', fontWeight: 700, marginTop: '2px' }}>
+                                  <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 700, marginTop: '2px' }}>
                                     {photoLabels[k] || k}
                                   </span>
                                 </button>
@@ -2761,14 +2761,14 @@ export default function IntentRadar() {
                   <div>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginBottom: '5px' }}>
                       <span style={{
-                        fontSize: '1.35rem',
+                        fontSize: '20px',
                         fontWeight: 800,
                         color: isVeryHot ? '#ef4444' : '#f59e0b'
                       }}>
                         %{signal.intent_score || 85}
                       </span>
                       <span style={{
-                        fontSize: '0.78rem',
+                        fontSize: '12px',
                         fontWeight: 700,
                         color: isVeryHot ? '#ef4444' : '#f59e0b'
                       }}>
@@ -2776,7 +2776,7 @@ export default function IntentRadar() {
                       </span>
                     </div>
 
-                    <div style={{ fontSize: '0.77rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                    <div style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '3px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <FiClock size={12} style={{ color: 'var(--text-muted)' }} />
                         Toplam Süre: <strong>{formatDuration(signal.duration_seconds)}</strong>
@@ -2797,7 +2797,7 @@ export default function IntentRadar() {
                           border: '1px solid rgba(59, 130, 246, 0.3)',
                           borderRadius: '6px',
                           padding: '4px 9px',
-                          fontSize: '0.73rem',
+                          fontSize: '12px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'inline-flex',
@@ -2825,7 +2825,7 @@ export default function IntentRadar() {
                               border: '1px solid rgba(16, 185, 129, 0.35)',
                               borderRadius: '6px',
                               padding: '8px 10px',
-                              fontSize: '0.8rem',
+                              fontSize: '13px',
                               fontWeight: 700,
                               display: 'flex',
                               alignItems: 'center',
@@ -2846,7 +2846,7 @@ export default function IntentRadar() {
                               border: '1px solid rgba(34, 197, 94, 0.35)',
                               borderRadius: '6px',
                               padding: '8px 10px',
-                              fontSize: '0.8rem',
+                              fontSize: '13px',
                               fontWeight: 700,
                               display: 'flex',
                               alignItems: 'center',
@@ -2868,7 +2868,7 @@ export default function IntentRadar() {
                             border: '1px solid rgba(245, 158, 11, 0.45)',
                             borderRadius: '6px',
                             padding: '6px 10px',
-                            fontSize: '0.73rem',
+                            fontSize: '12px',
                             fontWeight: 800,
                             display: 'flex',
                             alignItems: 'center',
@@ -2904,7 +2904,7 @@ export default function IntentRadar() {
                           border: 'none',
                           borderRadius: '6px',
                           padding: '8px 12px',
-                          fontSize: '0.8rem',
+                          fontSize: '13px',
                           fontWeight: 600,
                           display: 'flex',
                           alignItems: 'center',
@@ -2934,7 +2934,7 @@ export default function IntentRadar() {
                           border: '1px solid rgba(139, 92, 246, 0.3)',
                           borderRadius: '6px',
                           padding: '8px 12px',
-                          fontSize: '0.8rem',
+                          fontSize: '13px',
                           fontWeight: 600,
                           display: 'flex',
                           alignItems: 'center',
@@ -2959,7 +2959,7 @@ export default function IntentRadar() {
                     borderRadius: '8px',
                     padding: '12px 14px'
                   }}>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 800, color: '#60a5fa', marginBottom: '8px' }}>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#60a5fa', marginBottom: '8px' }}>
                       📋 Bu Ziyaretçinin Kronolojik Portal Hareketleri ({signal.events.length} Kayıt):
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -2972,7 +2972,7 @@ export default function IntentRadar() {
                               display: 'grid',
                               gridTemplateColumns: '140px 1fr 1fr 90px',
                               gap: '10px',
-                              fontSize: '0.76rem',
+                              fontSize: '12px',
                               padding: '6px 10px',
                               background: 'var(--bg-card)',
                               borderRadius: '6px',
@@ -3015,7 +3015,7 @@ export default function IntentRadar() {
           <div style={{
             background: 'var(--bg-secondary)',
             border: '1px solid var(--border-color)',
-            borderRadius: '16px',
+            borderRadius: '12px',
             maxWidth: '560px',
             width: '100%',
             padding: '28px',
@@ -3055,13 +3055,13 @@ export default function IntentRadar() {
               </h2>
             </div>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '20px', lineHeight: 1.5 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '14px', marginBottom: '20px', lineHeight: 1.5 }}>
               Müşteriye WhatsApp veya SMS ile göndereceğiniz linki özelleştirin. Müşteri linke tıkladığı anda sistem IP, inceleme süresi ve arama niyetini bu radara canlı düşürür.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '20px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
                   HEDEF ARAÇ MODELİ
                 </label>
                 <select
@@ -3077,7 +3077,7 @@ export default function IntentRadar() {
                     borderRadius: '8px',
                     padding: '10px 12px',
                     color: 'var(--text-primary)',
-                    fontSize: '0.88rem'
+                    fontSize: '14px'
                   }}
                 >
                   <option value="Daily 35C16 Şasi">IVECO Daily 35C16 Şasi</option>
@@ -3089,7 +3089,7 @@ export default function IntentRadar() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
                   KAMPANYA / FİNANSMAN SEÇENEĞİ
                 </label>
                 <select
@@ -3105,7 +3105,7 @@ export default function IntentRadar() {
                     borderRadius: '8px',
                     padding: '10px 12px',
                     color: 'var(--text-primary)',
-                    fontSize: '0.88rem'
+                    fontSize: '14px'
                   }}
                 >
                   <option value="kuveyt-turk-6-ay">Kuveyt Türk 6 Ay Ödemesiz - Bayi Katkılı</option>
@@ -3116,7 +3116,7 @@ export default function IntentRadar() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
+                <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
                   FİRMA / MÜŞTERİ ADI (Opsiyonel Takip Etiketi)
                 </label>
                 <input
@@ -3134,7 +3134,7 @@ export default function IntentRadar() {
                     borderRadius: '8px',
                     padding: '10px 12px',
                     color: 'var(--text-primary)',
-                    fontSize: '0.88rem'
+                    fontSize: '14px'
                   }}
                 />
               </div>
@@ -3151,7 +3151,7 @@ export default function IntentRadar() {
                 ÜRETİLEN AKILLI İSTİHBARAT LİNKİ:
               </div>
               <div style={{
-                fontSize: '0.82rem',
+                fontSize: '13px',
                 color: '#60a5fa',
                 wordBreak: 'break-all',
                 fontFamily: 'monospace',
@@ -3172,7 +3172,7 @@ export default function IntentRadar() {
                   borderRadius: '8px',
                   padding: '12px',
                   fontWeight: 600,
-                  fontSize: '0.9rem',
+                  fontSize: '14px',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -3201,7 +3201,7 @@ export default function IntentRadar() {
                   borderRadius: '8px',
                   padding: '12px 20px',
                   fontWeight: 500,
-                  fontSize: '0.9rem',
+                  fontSize: '14px',
                   cursor: 'pointer'
                 }}
               >
@@ -3231,7 +3231,7 @@ export default function IntentRadar() {
           <div style={{
             background: 'var(--bg-secondary)',
             border: '1px solid rgba(34, 197, 94, 0.4)',
-            borderRadius: '16px',
+            borderRadius: '12px',
             maxWidth: '560px',
             width: '100%',
             padding: '28px',
@@ -3259,7 +3259,7 @@ export default function IntentRadar() {
                 color: '#fff',
                 width: '38px',
                 height: '38px',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -3268,16 +3268,16 @@ export default function IntentRadar() {
                 <FiMessageSquare size={20} />
               </div>
               <div>
-                <h2 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0, color: '#f8fafc' }}>
+                <h2 style={{ fontSize: '20px', fontWeight: 800, margin: 0, color: '#f8fafc' }}>
                   WhatsApp Durum Paylaşım Kartı
                 </h2>
-                <span style={{ fontSize: '0.78rem', color: '#4ade80' }}>
+                <span style={{ fontSize: '12px', color: '#4ade80' }}>
                   Akıllı Araç & Kredi Seçici Linki
                 </span>
               </div>
             </div>
 
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.84rem', marginBottom: '12px', lineHeight: 1.5 }}>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '13px', marginBottom: '12px', lineHeight: 1.5 }}>
               Hem <strong>iPhone hem Android</strong> cihazlarda yeşil S-Way resimli kartı ve tıklanabilir linki koruyan kurumsal şablonlardan birini seçip paylaşın:
             </p>
 
@@ -3323,7 +3323,7 @@ export default function IntentRadar() {
                           border: statusTemplateIdx === idx ? '1px solid #22c55e' : '1px solid rgba(255,255,255,0.1)',
                           borderRadius: '8px',
                           padding: '8px 10px',
-                          fontSize: '0.76rem',
+                          fontSize: '12px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           textAlign: 'left'
@@ -3337,10 +3337,10 @@ export default function IntentRadar() {
                   <div style={{
                     background: 'var(--bg-primary)',
                     border: '1px solid rgba(255, 255, 255, 0.1)',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     padding: '14px',
                     marginBottom: '16px',
-                    fontSize: '0.84rem',
+                    fontSize: '13px',
                     lineHeight: 1.55,
                     color: '#e2e8f0',
                     whiteSpace: 'pre-wrap'
@@ -3364,7 +3364,7 @@ export default function IntentRadar() {
                         borderRadius: '8px',
                         padding: '12px',
                         fontWeight: 700,
-                        fontSize: '0.88rem',
+                        fontSize: '14px',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -3396,7 +3396,7 @@ export default function IntentRadar() {
                         borderRadius: '8px',
                         padding: '12px 16px',
                         fontWeight: 700,
-                        fontSize: '0.86rem',
+                        fontSize: '14px',
                         cursor: 'pointer',
                         display: 'flex',
                         alignItems: 'center',
@@ -3415,7 +3415,7 @@ export default function IntentRadar() {
                         borderRadius: '8px',
                         padding: '12px 16px',
                         fontWeight: 600,
-                        fontSize: '0.88rem',
+                        fontSize: '14px',
                         cursor: 'pointer'
                       }}
                     >
@@ -3450,7 +3450,7 @@ export default function IntentRadar() {
             style={{
               background: '#0f172a',
               border: '1.5px solid rgba(236, 72, 153, 0.5)',
-              borderRadius: '16px',
+              borderRadius: '12px',
               maxWidth: '920px',
               width: '100%',
               maxHeight: '92vh',
@@ -3461,10 +3461,10 @@ export default function IntentRadar() {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', gap: '10px', flexWrap: 'wrap' }}>
               <div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 900, color: '#f472b6' }}>
+                <div style={{ fontSize: '16px', fontWeight: 900, color: '#f472b6' }}>
                   📸 Müşteri Takas Ekspertiz Fotoğrafları ({Object.keys(tradeInLightboxData.photosObj).length}/4 Resim)
                 </div>
-                <div style={{ fontSize: '0.82rem', color: '#cbd5e1', marginTop: '3px' }}>
+                <div style={{ fontSize: '13px', color: '#cbd5e1', marginTop: '3px' }}>
                   <strong>{tradeInLightboxData.signal?.company_name || 'Müşteri'}</strong>
                   {tradeInLightboxData.signal?.phone ? ` • 📞 ${tradeInLightboxData.signal.phone}` : ''}
                   {tradeInLightboxData.signal?.displayModel ? ` • 🚛 Hedef: ${tradeInLightboxData.signal.displayModel}` : ''}
@@ -3502,7 +3502,7 @@ export default function IntentRadar() {
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#f9a8d4' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 800, color: '#f9a8d4' }}>
                       {TRADEIN_SLOT_LABELS[slotKey] || slotKey}
                     </span>
                     <a
@@ -3514,7 +3514,7 @@ export default function IntentRadar() {
                         border: '1px solid rgba(16, 185, 129, 0.45)',
                         borderRadius: '6px',
                         padding: '3px 8px',
-                        fontSize: '0.72rem',
+                        fontSize: '12px',
                         fontWeight: 800,
                         textDecoration: 'none'
                       }}
@@ -3541,7 +3541,7 @@ export default function IntentRadar() {
 
             {tradeInLightboxData.activeSlot && tradeInLightboxData.photosObj[tradeInLightboxData.activeSlot] && (
               <div style={{ marginTop: '14px', background: '#020617', border: '1px solid #334155', borderRadius: '12px', padding: '12px', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#fde047', marginBottom: '8px' }}>
+                <div style={{ fontSize: '13px', fontWeight: 800, color: '#fde047', marginBottom: '8px' }}>
                   🔍 Seçili Büyük Görünüm: {TRADEIN_SLOT_LABELS[tradeInLightboxData.activeSlot] || tradeInLightboxData.activeSlot}
                 </div>
                 <img

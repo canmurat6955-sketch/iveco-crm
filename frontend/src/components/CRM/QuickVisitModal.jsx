@@ -144,7 +144,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
         style={{
           background: 'var(--bg-card, #1e293b)',
           border: '1px solid rgba(56, 189, 248, 0.35)',
-          borderRadius: 16,
+          borderRadius: 12,
           width: '100%',
           maxWidth: 480,
           boxShadow: '0 20px 50px rgba(0, 0, 0, 0.5)',
@@ -171,7 +171,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
               <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>
                 Hızlı Saha Ziyareti Kaydı
               </h3>
-              <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+              <span style={{ fontSize: '12px', color: '#94a3b8' }}>
                 {location ? '📍 GPS Konumunuz Alındı' : 'GPS Alınıyor...'}
               </span>
             </div>
@@ -190,7 +190,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
           {/* 1. Müşteri Seçimi */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-              <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#cbd5e1' }}>
+              <label style={{ fontSize: '13px', fontWeight: 700, color: '#cbd5e1' }}>
                 1. Ziyaret Edilen Müşteri *
               </label>
               {nearbyCustomers.length > 0 && !selectedCustomer && (
@@ -204,7 +204,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                     borderColor: showNearbyPick ? 'rgba(56, 189, 248, 0.4)' : 'rgba(255, 255, 255, 0.1)',
                     borderRadius: 12,
                     padding: '2px 8px',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer',
                     display: 'flex',
@@ -219,8 +219,8 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
 
             {/* Yakındaki Firmalar Hızlı Seçim Barı */}
             {showNearbyPick && !selectedCustomer && nearbyCustomers.length > 0 && (
-              <div style={{ marginBottom: 10, background: 'rgba(2, 132, 199, 0.08)', border: '1px solid rgba(2, 132, 199, 0.25)', borderRadius: 10, padding: '8px 10px' }}>
-                <span style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700, display: 'block', marginBottom: 6 }}>
+              <div style={{ marginBottom: 10, background: 'rgba(2, 132, 199, 0.08)', border: '1px solid rgba(2, 132, 199, 0.25)', borderRadius: 8, padding: '8px 10px' }}>
+                <span style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700, display: 'block', marginBottom: 6 }}>
                   Yakınınızdaki Müşteriler (Tek Tıkla Seçin):
                 </span>
                 <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2, scrollbarWidth: 'none' }}>
@@ -238,7 +238,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                         borderRadius: 8,
                         padding: '6px 10px',
                         color: '#f8fafc',
-                        fontSize: '0.74rem',
+                        fontSize: '12px',
                         fontWeight: 600,
                         whiteSpace: 'nowrap',
                         cursor: 'pointer',
@@ -249,7 +249,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                       title={`${nc.company_name} (${nc.distance_km} km)`}
                     >
                       <span style={{ maxWidth: 140, overflow: 'hidden', textOverflow: 'ellipsis' }}>{nc.company_name}</span>
-                      <span style={{ color: '#38bdf8', fontSize: '0.68rem', fontWeight: 800 }}>
+                      <span style={{ color: '#38bdf8', fontSize: '11px', fontWeight: 800 }}>
                         {nc.distance_km < 1 ? `${Math.round(nc.distance_km * 1000)}m` : `${nc.distance_km}km`}
                       </span>
                     </button>
@@ -267,10 +267,10 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                   background: 'rgba(56, 189, 248, 0.12)',
                   border: '1px solid rgba(56, 189, 248, 0.4)',
                   padding: '8px 12px',
-                  borderRadius: 10
+                  borderRadius: 8
                 }}
               >
-                <span style={{ fontWeight: 700, color: '#38bdf8', fontSize: '0.9rem' }}>
+                <span style={{ fontWeight: 700, color: '#38bdf8', fontSize: '14px' }}>
                   🏢 {selectedCustomer.company_name}
                 </span>
                 <button
@@ -301,7 +301,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                     paddingLeft: 36,
                     background: 'rgba(15, 23, 42, 0.8)',
                     borderRadius: 8,
-                    fontSize: '0.85rem'
+                    fontSize: '14px'
                   }}
                   autoFocus
                 />
@@ -343,10 +343,10 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                         onMouseEnter={e => e.currentTarget.style.background = 'rgba(56, 189, 248, 0.15)'}
                         onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
                       >
-                        <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#f8fafc' }}>
+                        <span style={{ fontSize: '14px', fontWeight: 600, color: '#f8fafc' }}>
                           {c.company_name}
                         </span>
-                        <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+                        <span style={{ fontSize: '12px', color: '#94a3b8' }}>
                           {c.city} • {c.segment || 'C'}
                         </span>
                       </div>
@@ -359,7 +359,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
 
           {/* 2. Yetkili / Görüşülen Kişi */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
               2. Görüşülen Yetkili
             </label>
             <div style={{ position: 'relative' }}>
@@ -369,7 +369,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                 placeholder="Örn: Ahmet Bey (Satın Alma Müdürü)"
                 value={contactName}
                 onChange={e => setContactName(e.target.value)}
-                style={{ height: 40, paddingLeft: 36, background: 'rgba(15, 23, 42, 0.8)', borderRadius: 8, fontSize: '0.85rem' }}
+                style={{ height: 40, paddingLeft: 36, background: 'rgba(15, 23, 42, 0.8)', borderRadius: 8, fontSize: '14px' }}
               />
               <FiUser size={16} style={{ position: 'absolute', left: 12, top: 12, color: '#94a3b8' }} />
             </div>
@@ -377,7 +377,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
 
           {/* 3. İlgilenilen Araç Modeli */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
               3. İlgilenilen IVECO Modeli
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
@@ -396,7 +396,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                     style={{
                       padding: '8px 4px',
                       borderRadius: 8,
-                      fontSize: '0.76rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       border: isSel ? '2px solid #38bdf8' : '1px solid rgba(255, 255, 255, 0.12)',
                       background: isSel ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255, 255, 255, 0.04)',
@@ -414,7 +414,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
 
           {/* 4. Kısa Not */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
               4. Ziyaret Notu (1 Cümle)
             </label>
             <textarea
@@ -426,7 +426,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
               style={{
                 background: 'rgba(15, 23, 42, 0.8)',
                 borderRadius: 8,
-                fontSize: '0.85rem',
+                fontSize: '14px',
                 resize: 'none'
               }}
             />
@@ -434,7 +434,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
 
           {/* 5. Takip Tarihi */}
           <div>
-            <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
+            <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
               5. Sonraki Takip Tarihi
             </label>
             <div style={{ position: 'relative' }}>
@@ -443,7 +443,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                 className="form-control"
                 value={followUpDate}
                 onChange={e => setFollowUpDate(e.target.value)}
-                style={{ height: 40, paddingLeft: 36, background: 'rgba(15, 23, 42, 0.8)', borderRadius: 8, fontSize: '0.85rem' }}
+                style={{ height: 40, paddingLeft: 36, background: 'rgba(15, 23, 42, 0.8)', borderRadius: 8, fontSize: '14px' }}
               />
               <FiCalendar size={16} style={{ position: 'absolute', left: 12, top: 12, color: '#94a3b8' }} />
             </div>
@@ -455,7 +455,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
               type="button"
               className="btn btn-secondary"
               onClick={onClose}
-              style={{ flex: 1, height: 44, borderRadius: 10 }}
+              style={{ flex: 1, height: 44, borderRadius: 8 }}
             >
               Vazgeç
             </button>
@@ -466,7 +466,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
               style={{
                 flex: 2,
                 height: 44,
-                borderRadius: 10,
+                borderRadius: 8,
                 fontWeight: 700,
                 background: 'linear-gradient(135deg, #10b981, #059669)',
                 border: 'none',
@@ -474,7 +474,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 8,
-                fontSize: '0.9rem'
+                fontSize: '14px'
               }}
             >
               <FiCheck size={18} />

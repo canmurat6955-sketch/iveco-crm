@@ -185,7 +185,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
     }}>
       <div className="modal-card animate-in" style={{
         background: '#0f172a', border: '1px solid rgba(255, 255, 255, 0.1)',
-        borderRadius: 16, width: '100%', maxWidth: 650, maxHeight: '92vh',
+        borderRadius: 12, width: '100%', maxWidth: 650, maxHeight: '92vh',
         display: 'flex', flexDirection: 'column', overflow: 'hidden',
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6)'
       }}>
@@ -203,10 +203,10 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
               <FiTruck size={20} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc' }}>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#f8fafc' }}>
                 {existingInterest ? 'Araç İlgisini Düzenle' : 'Yeni Araç İhtiyacı / İlgisi Ekle'}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8' }}>
+              <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>
                 Kademeli akıllı seçim veya hızlı model kodu çözücü
               </p>
             </div>
@@ -225,13 +225,13 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {/* Quick Parser Box */}
           <div style={{
             background: 'rgba(30, 41, 59, 0.5)', border: '1px dashed #334155',
-            borderRadius: 10, padding: '0.85rem 1rem'
+            borderRadius: 8, padding: '0.85rem 1rem'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 600, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: 4 }}>
                 <FiZap size={13} /> Hızlı Model Kodu Çözümleyici (Opsiyonel)
               </span>
-              <span style={{ fontSize: '0.7rem', color: '#cbd5e1' }}>Örn: 35C16 3750, 16m3, 150E21 5175</span>
+              <span style={{ fontSize: '11px', color: '#cbd5e1' }}>Örn: 35C16 3750, 16m3, 150E21 5175</span>
             </div>
             <input
               type="text"
@@ -239,7 +239,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
               placeholder="Araç kodunu yazın (35C16, 72C16 4350, S-Way 580 Diamond)..."
               value={quickCode}
               onChange={(e) => handleParseCode(e.target.value)}
-              style={{ background: '#090d16', fontSize: '0.85rem' }}
+              style={{ background: '#090d16', fontSize: '14px' }}
             />
             {parsedPreview && (
               <div style={{
@@ -253,7 +253,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
 
           {/* 1. ADIM: Araç Grubu Seçimi */}
           <div>
-            <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
+            <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
               1. Araç Grubu
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8 }}>
@@ -265,7 +265,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                     type="button"
                     onClick={() => handleGroupChange(grp)}
                     style={{
-                      padding: '8px 4px', borderRadius: 8, fontSize: '0.82rem', fontWeight: 700,
+                      padding: '8px 4px', borderRadius: 8, fontSize: '13px', fontWeight: 700,
                       border: active ? '2px solid #3b82f6' : '1px solid #334155',
                       background: active ? 'rgba(59, 130, 246, 0.15)' : '#1e293b',
                       color: active ? '#60a5fa' : '#cbd5e1',
@@ -282,7 +282,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {/* 2. ADIM: Alt Grup / Gövde */}
           {subGroupOptions.length > 0 && (
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
+              <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
                 2. Kategori / Kullanım Tipi
               </label>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -298,7 +298,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                         setSelectedWheelbase('');
                       }}
                       style={{
-                        padding: '6px 14px', borderRadius: 20, fontSize: '0.78rem', fontWeight: 600,
+                        padding: '6px 14px', borderRadius: 20, fontSize: '12px', fontWeight: 600,
                         border: active ? '1.5px solid #10b981' : '1px solid #334155',
                         background: active ? 'rgba(16, 185, 129, 0.15)' : '#1e293b',
                         color: active ? '#34d399' : '#94a3b8',
@@ -316,7 +316,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {/* 3. ADIM: Hacim (Daily Panelvan) veya Dingil / WBS / Donanım */}
           {volumeOptions.length > 0 && (
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
+              <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
                 Panelvan Hacmi
               </label>
               <div style={{ display: 'flex', gap: 10 }}>
@@ -338,7 +338,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                         }
                       }}
                       style={{
-                        flex: 1, padding: '10px', borderRadius: 8, fontSize: '0.85rem', fontWeight: 700,
+                        flex: 1, padding: '10px', borderRadius: 8, fontSize: '14px', fontWeight: 700,
                         border: active ? '2px solid #8b5cf6' : '1px solid #334155',
                         background: active ? 'rgba(139, 92, 246, 0.15)' : '#1e293b',
                         color: active ? '#c084fc' : '#cbd5e1',
@@ -346,7 +346,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                       }}
                     >
                       {vol} m³
-                      <span style={{ display: 'block', fontSize: '0.68rem', fontWeight: 'normal', color: '#94a3b8', marginTop: 2 }}>
+                      <span style={{ display: 'block', fontSize: '11px', fontWeight: 'normal', color: '#94a3b8', marginTop: 2 }}>
                         {vol === 18 ? '35C16 (Çift Teker)' : '35S16 (Tek Teker)'}
                       </span>
                     </button>
@@ -359,7 +359,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {/* Dingil Mesafesi (Şasi / Rigit Kamyon) */}
           {wheelbaseOptions.length > 0 && (
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
+              <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
                 Dingil Mesafesi (Wheelbase mm)
               </label>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -371,7 +371,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                       type="button"
                       onClick={() => setSelectedWheelbase(wb)}
                       style={{
-                        padding: '6px 12px', borderRadius: 8, fontSize: '0.78rem', fontWeight: 600,
+                        padding: '6px 12px', borderRadius: 8, fontSize: '12px', fontWeight: 600,
                         border: active ? '1.5px solid #f59e0b' : '1px solid #334155',
                         background: active ? 'rgba(245, 158, 11, 0.15)' : '#1e293b',
                         color: active ? '#fbbf24' : '#94a3b8',
@@ -388,14 +388,14 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
 
           {/* Araç Modeli Seçimi (Tüm filtrelere uyan araçlar) */}
           <div>
-            <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
+            <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
               Eşleşen Araç Spesifikasyonu
             </label>
             <select
               className="form-control"
               value={selectedVehicleId || ''}
               onChange={(e) => setSelectedVehicleId(parseInt(e.target.value) || null)}
-              style={{ background: '#090d16', color: '#f8fafc', fontWeight: 600, fontSize: '0.85rem' }}
+              style={{ background: '#090d16', color: '#f8fafc', fontWeight: 600, fontSize: '14px' }}
             >
               <option value="">-- Araç Seçin --</option>
               {allMasterVehicles
@@ -409,7 +409,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
             {currentVehicle && (
               <div style={{
                 marginTop: 6, padding: '8px 12px', borderRadius: 8, background: 'rgba(59, 130, 246, 0.08)',
-                border: '1px solid rgba(59, 130, 246, 0.2)', fontSize: '0.78rem', color: '#93c5fd',
+                border: '1px solid rgba(59, 130, 246, 0.2)', fontSize: '12px', color: '#93c5fd',
                 display: 'flex', gap: 12, flexWrap: 'wrap'
               }}>
                 <span><strong>Tonaj:</strong> {currentVehicle.tonnage_kg ? `${currentVehicle.tonnage_kg.toLocaleString('tr-TR')} kg` : '-'}</span>
@@ -423,14 +423,14 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12 }}>
             {/* İlgi Seviyesi */}
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
+              <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
                 İlgi Seviyesi
               </label>
               <select
                 className="form-control"
                 value={interestLevel}
                 onChange={(e) => setInterestLevel(e.target.value)}
-                style={{ background: '#090d16', fontSize: '0.82rem' }}
+                style={{ background: '#090d16', fontSize: '13px' }}
               >
                 {INTEREST_LEVELS.map(lvl => (
                   <option key={lvl.value} value={lvl.value}>{lvl.label}</option>
@@ -440,14 +440,14 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
 
             {/* Satın Alma Zamanı */}
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
+              <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
                 Satın Alma Zamanı
               </label>
               <select
                 className="form-control"
                 value={purchaseTimeframe}
                 onChange={(e) => setPurchaseTimeframe(e.target.value)}
-                style={{ background: '#090d16', fontSize: '0.82rem' }}
+                style={{ background: '#090d16', fontSize: '13px' }}
               >
                 {PURCHASE_TIMEFRAMES.map(tf => (
                   <option key={tf.value} value={tf.value}>{tf.label}</option>
@@ -459,7 +459,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           <div style={{ display: 'grid', gridTemplateColumns: '120px 1fr', gap: 12 }}>
             {/* Adet */}
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
+              <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
                 Talep Adedi
               </label>
               <input
@@ -469,13 +469,13 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                 className="form-control"
                 value={estimatedQuantity}
                 onChange={(e) => setEstimatedQuantity(e.target.value)}
-                style={{ background: '#090d16', fontSize: '0.85rem' }}
+                style={{ background: '#090d16', fontSize: '14px' }}
               />
             </div>
 
             {/* Taşınacak Yük / Kullanım Amacı */}
             <div>
-              <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
+              <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
                 Kullanım Amacı / Kasa İhtiyacı
               </label>
               <input
@@ -484,14 +484,14 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                 placeholder="Örn: 4.20m Açık Sac Kasa, Frigo, Hafriyat Damper..."
                 value={selectedUsage}
                 onChange={(e) => setSelectedUsage(e.target.value)}
-                style={{ background: '#090d16', fontSize: '0.85rem' }}
+                style={{ background: '#090d16', fontSize: '14px' }}
               />
             </div>
           </div>
 
           {/* Açıklama / Not */}
           <div>
-            <label style={{ fontSize: '0.8rem', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
+            <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
               Özel Müşteri Talebi & Notlar
             </label>
             <textarea
@@ -500,7 +500,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
               placeholder="Müşterinin özel takas şartı, vade talebi veya kasa boyu detayları..."
               value={customerNote}
               onChange={(e) => setCustomerNote(e.target.value)}
-              style={{ background: '#090d16', fontSize: '0.82rem', resize: 'vertical' }}
+              style={{ background: '#090d16', fontSize: '13px', resize: 'vertical' }}
             />
           </div>
 
@@ -514,7 +514,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
               className="btn btn-secondary"
               onClick={onClose}
               disabled={loading}
-              style={{ padding: '8px 16px', fontSize: '0.85rem' }}
+              style={{ padding: '8px 16px', fontSize: '14px' }}
             >
               İptal
             </button>
@@ -523,7 +523,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
               className="btn btn-primary"
               disabled={loading || !selectedVehicleId}
               style={{
-                padding: '8px 24px', fontSize: '0.85rem', fontWeight: 700,
+                padding: '8px 24px', fontSize: '14px', fontWeight: 700,
                 display: 'inline-flex', alignItems: 'center', gap: 6
               }}
             >

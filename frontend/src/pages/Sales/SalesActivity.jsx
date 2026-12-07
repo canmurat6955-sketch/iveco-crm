@@ -214,7 +214,7 @@ export default function SalesActivityPage() {
         </div>
 
         {/* Ana Sekmeler */}
-        <div className="flex gap-2" style={{ background: 'var(--bg-card)', padding: 4, borderRadius: 10, border: '1px solid var(--border-color)' }}>
+        <div className="flex gap-2" style={{ background: 'var(--bg-card)', padding: 4, borderRadius: 8, border: '1px solid var(--border-color)' }}>
           <button
             className={`btn btn-sm ${activeMainTab === 'calls' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setActiveMainTab('calls')}
@@ -266,7 +266,7 @@ export default function SalesActivityPage() {
               <div className="card" style={{ padding: '1.25rem' }}>
                 <div className="text-xs text-muted" style={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>Giden / Gelen</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#38bdf8', marginTop: 4 }}>
-                  {callStats.outbound_count} <span style={{ fontSize: '1.1rem', color: '#94a3b8' }}>/</span> {callStats.inbound_count}
+                  {callStats.outbound_count} <span style={{ fontSize: '18px', color: '#94a3b8' }}>/</span> {callStats.inbound_count}
                 </div>
                 <div className="text-xs text-muted mt-1">{callStats.missed_count} cevapsız arama</div>
               </div>
@@ -380,21 +380,21 @@ export default function SalesActivityPage() {
                               <div style={{ fontWeight: 700, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: 4 }}>
                                 <FiAlertCircle size={13} /> {c.phone_number}
                               </div>
-                              <span className="badge badge-amber" style={{ fontSize: '0.65rem' }}>Eşleşmemiş Numara</span>
+                              <span className="badge badge-amber" style={{ fontSize: '11px' }}>Eşleşmemiş Numara</span>
                             </div>
                           )}
                         </td>
                         <td>
-                          <span className="badge" style={{ ...dirBadge.style, fontSize: '0.72rem' }}>
+                          <span className="badge" style={{ ...dirBadge.style, fontSize: '12px' }}>
                             {dirBadge.label}
                           </span>
                         </td>
                         <td>
-                          <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{durText}</span>
+                          <span style={{ fontWeight: 600, fontSize: '14px' }}>{durText}</span>
                         </td>
                         <td>
                           {c.outcome ? (
-                            <span className="badge badge-blue" style={{ fontSize: '0.72rem' }}>{c.outcome}</span>
+                            <span className="badge badge-blue" style={{ fontSize: '12px' }}>{c.outcome}</span>
                           ) : (
                             <span className="text-muted text-xs">—</span>
                           )}
@@ -415,7 +415,7 @@ export default function SalesActivityPage() {
                             <button
                               className="btn btn-secondary btn-sm"
                               onClick={() => navigate(`/customers/${c.customer_id}`)}
-                              style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '0.72rem' }}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '12px' }}
                             >
                               <FiExternalLink size={12} /> Profil
                             </button>
@@ -426,7 +426,7 @@ export default function SalesActivityPage() {
                                 setConvertingCall(c);
                                 setLeadForm({ company_name: '', contact_name: '', city: 'Samsun', district: '', sector: '' });
                               }}
-                              style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '0.72rem', background: '#f59e0b', borderColor: '#f59e0b' }}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '12px', background: '#f59e0b', borderColor: '#f59e0b' }}
                             >
                               <FiUserPlus size={12} /> CRM'e Ekle
                             </button>
@@ -438,8 +438,8 @@ export default function SalesActivityPage() {
                 ) : (
                   <tr>
                     <td colSpan={8} className="empty-state" style={{ padding: '3rem', textAlign: 'center' }}>
-                      <div style={{ color: '#94a3b8', fontSize: '0.95rem', marginBottom: 6 }}>Kayıtlı telefon görüşmesi bulunamadı.</div>
-                      <div style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>
+                      <div style={{ color: '#94a3b8', fontSize: '16px', marginBottom: 6 }}>Kayıtlı telefon görüşmesi bulunamadı.</div>
+                      <div style={{ color: '#cbd5e1', fontSize: '13px' }}>
                         Yapılan müşteri aramalarını kaydetmek için sağ üstteki <strong>"+ Arama Kaydı Ekle"</strong> butonunu kullanabilirsiniz.
                       </div>
                     </td>
@@ -506,7 +506,7 @@ export default function SalesActivityPage() {
                         )}
                       </td>
                       <td>
-                        <span className={`badge ${m.direction === 'outbound' ? 'badge-green' : 'badge-blue'}`} style={{ fontSize: '0.72rem' }}>
+                        <span className={`badge ${m.direction === 'outbound' ? 'badge-green' : 'badge-blue'}`} style={{ fontSize: '12px' }}>
                           {m.direction === 'outbound' ? '↗️ Giden' : '↙️ Gelen'}
                         </span>
                       </td>
@@ -516,7 +516,7 @@ export default function SalesActivityPage() {
                         </span>
                       </td>
                       <td>
-                        <span className="badge badge-purple" style={{ fontSize: '0.7rem' }}>{m.status}</span>
+                        <span className="badge badge-purple" style={{ fontSize: '11px' }}>{m.status}</span>
                       </td>
                       <td className="text-xs text-muted">{m.source}</td>
                       <td className="text-xs text-muted" style={{ whiteSpace: 'nowrap' }}>
@@ -527,7 +527,7 @@ export default function SalesActivityPage() {
                           <button
                             className="btn btn-secondary btn-sm"
                             onClick={() => navigate(`/customers/${m.customer_id}`)}
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '0.72rem' }}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '12px' }}
                           >
                             <FiExternalLink size={12} /> Sohbet Detayı
                           </button>
@@ -535,7 +535,7 @@ export default function SalesActivityPage() {
                           <button
                             className="btn btn-secondary btn-sm"
                             onClick={() => handleOpenWhatsApp({ phone: m.normalized_phone, company_name: m.sender_name || 'WhatsApp İletişim' })}
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '0.72rem' }}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '12px' }}
                           >
                             <FiMessageSquare size={12} /> WhatsApp'ta Aç
                           </button>
@@ -546,8 +546,8 @@ export default function SalesActivityPage() {
                 ) : (
                   <tr>
                     <td colSpan={7} className="empty-state" style={{ padding: '3rem', textAlign: 'center' }}>
-                      <div style={{ color: '#94a3b8', fontSize: '0.95rem', marginBottom: 6 }}>Henüz kayıtlı WhatsApp iletişimi bulunmuyor.</div>
-                      <div style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>
+                      <div style={{ color: '#94a3b8', fontSize: '16px', marginBottom: 6 }}>Henüz kayıtlı WhatsApp iletişimi bulunmuyor.</div>
+                      <div style={{ color: '#cbd5e1', fontSize: '13px' }}>
                         Müşteriler veya Kişilerim ekranındaki <strong>"WhatsApp Mesajı"</strong> butonuna tıkladığınızda kayıtlar buraya otomatik düşer.
                       </div>
                     </td>
@@ -610,7 +610,7 @@ export default function SalesActivityPage() {
                     <td>
                       <div className="flex gap-2">
                         <button className="btn btn-sm btn-secondary" onClick={() => handleOpenWhatsApp({ id: a.customer_id, company_name: a.customer_name, phone: a.phone })} title="WhatsApp" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, padding: 0 }}><FiMessageSquare size={14} /></button>
-                        <select className="form-select" style={{ width: 130, padding: '2px 6px', fontSize: '0.7rem' }}
+                        <select className="form-select" style={{ width: 130, padding: '2px 6px', fontSize: '11px' }}
                           value={a.status} onChange={e => updateStatus(a.id, e.target.value)}>
                           {Object.entries(STATUS_MAP).map(([k, { label }]) => <option key={k} value={k}>{label}</option>)}
                         </select>
@@ -620,8 +620,8 @@ export default function SalesActivityPage() {
                 )) : (
                   <tr>
                     <td colSpan={6} className="empty-state" style={{ padding: '3rem', textAlign: 'center' }}>
-                      <div style={{ color: '#94a3b8', fontSize: '0.95rem', marginBottom: 6 }}>Henüz kayıtlı satış aktivitesi bulunmuyor.</div>
-                      <div style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>
+                      <div style={{ color: '#94a3b8', fontSize: '16px', marginBottom: 6 }}>Henüz kayıtlı satış aktivitesi bulunmuyor.</div>
+                      <div style={{ color: '#cbd5e1', fontSize: '13px' }}>
                         Müşterilerle yapılan görüşmeleri kaydetmek için sağ üstteki <strong>"+ Yeni Aktivite"</strong> butonunu kullanabilirsiniz.
                       </div>
                     </td>
@@ -750,7 +750,7 @@ export default function SalesActivityPage() {
 
             <div style={{ background: 'var(--bg-input)', padding: '0.75rem 1rem', borderRadius: 8, marginBottom: '1rem' }}>
               <div className="text-xs text-muted">Arayan Telefon:</div>
-              <div style={{ fontWeight: 800, color: 'var(--text-heading)', fontSize: '1.1rem' }}>{convertingCall.phone_number}</div>
+              <div style={{ fontWeight: 800, color: 'var(--text-heading)', fontSize: '18px' }}>{convertingCall.phone_number}</div>
               {convertingCall.notes && <div className="text-xs text-muted mt-1">Not: {convertingCall.notes}</div>}
             </div>
 

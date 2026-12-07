@@ -216,7 +216,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
     }}>
       <div style={{
         background: 'var(--bg-primary, #ffffff)', color: 'var(--text-primary, #0f172a)',
-        width: '100%', maxWidth: '640px', maxHeight: '90vh', borderRadius: '16px',
+        width: '100%', maxWidth: '640px', maxHeight: '90vh', borderRadius: '12px',
         boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', overflow: 'hidden',
         display: 'flex', flexDirection: 'column', border: '1px solid rgba(226, 232, 240, 0.8)'
       }}>
@@ -229,7 +229,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
             <div style={{
               width: '42px', height: '42px', borderRadius: '50%',
               background: 'rgba(255, 255, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '22px'
+              fontSize: '24px'
             }}>
               🎙️
             </div>
@@ -268,7 +268,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
           <div style={{
             display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
             padding: '16px', background: isRecording ? '#fef2f2' : '#f8fafc',
-            borderRadius: '14px', border: isRecording ? '2px dashed #ef4444' : '1px dashed #cbd5e1'
+            borderRadius: '12px', border: isRecording ? '2px dashed #ef4444' : '1px dashed #cbd5e1'
           }}>
             <button
               type="button"

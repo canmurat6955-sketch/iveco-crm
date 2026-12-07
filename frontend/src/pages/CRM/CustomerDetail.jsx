@@ -817,7 +817,7 @@ export default function CustomerDetail() {
                   } catch { toast.error('Aşama güncellenemedi'); }
                 }}
                   style={{
-                    padding: '5px 12px', borderRadius: 6, fontSize: '0.76rem', fontWeight: 700, cursor: 'pointer',
+                    padding: '5px 12px', borderRadius: 6, fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                     border: `1px solid ${s.color}`, transition: 'all 0.15s',
                     background: active ? s.color : 'rgba(255, 255, 255, 0.05)',
                     color: active ? '#0f172a' : s.color,
@@ -835,7 +835,7 @@ export default function CustomerDetail() {
 
           {/* Müşteri Segmenti (1-Tıkla Değiştir) */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 20, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#e2e8f0', marginRight: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, color: '#e2e8f0', marginRight: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>
               Segment:
             </span>
             {[
@@ -860,8 +860,8 @@ export default function CustomerDetail() {
                   }}
                   style={{
                     padding: '4px 12px',
-                    borderRadius: 16,
-                    fontSize: '0.74rem',
+                    borderRadius: 12,
+                    fontSize: '12px',
                     fontWeight: active ? 800 : 600,
                     cursor: 'pointer',
                     border: `1.5px solid ${active ? seg.color : 'rgba(255, 255, 255, 0.22)'}`,
@@ -905,7 +905,7 @@ export default function CustomerDetail() {
                  ✓✓ KAMPANYA OKUNDU
                 </span>
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#10b981' }}>
+                  <div style={{ fontWeight: 700, fontSize: '14px', color: '#10b981' }}>
                     {customer.pipeline_note}
                   </div>
                   <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 2 }}>
@@ -943,7 +943,7 @@ export default function CustomerDetail() {
                     {customer.phone}
                   </a>
                 ) : '—'}
-                {customer.phone && <span className="badge badge-success" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>Cep / WhatsApp</span>}
+                {customer.phone && <span className="badge badge-success" style={{ fontSize: '11px', padding: '1px 6px' }}>Cep / WhatsApp</span>}
               </p>
               {customer.landline_phone && (
                 <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -954,7 +954,7 @@ export default function CustomerDetail() {
                   >
                     {customer.landline_phone}
                   </a>
-                  <span className="badge badge-secondary" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>Sabit Hat</span>
+                  <span className="badge badge-secondary" style={{ fontSize: '11px', padding: '1px 6px' }}>Sabit Hat</span>
                 </p>
               )}
               <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiMail size={14} style={{ color: 'var(--accent-amber)' }} /> {customer.email || '—'}</p>
@@ -998,7 +998,7 @@ export default function CustomerDetail() {
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.15)'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, color: '#60a5fa' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '13px', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, color: '#60a5fa' }}>
                 <FiTruck size={17} /> İlgilenebileceği / Talep Ettiği Araç(lar)
               </div>
               <button
@@ -1048,7 +1048,7 @@ export default function CustomerDetail() {
                         gap: 12,
                         background: 'var(--bg-input)',
                         border: '1px solid rgba(59, 130, 246, 0.35)',
-                        borderRadius: 10,
+                        borderRadius: 8,
                         padding: '8px 14px',
                         cursor: 'pointer',
                         transition: 'all 0.2s',
@@ -1058,19 +1058,19 @@ export default function CustomerDetail() {
                       onMouseEnter={e => { e.currentTarget.style.borderColor = '#3b82f6'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
                       onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(59, 130, 246, 0.35)'; e.currentTarget.style.transform = 'none'; }}
                     >
-                      <span style={{ fontSize: '1.4rem' }}>{icon}</span>
+                      <span style={{ fontSize: '24px' }}>{icon}</span>
                       <div>
-                        <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <div style={{ fontWeight: 800, fontSize: '14px', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: 6 }}>
                           <span>{vTitle}</span>
                           {inter.estimated_quantity > 1 && (
-                            <span style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#60a5fa', padding: '1px 6px', borderRadius: 4, fontSize: '0.72rem', fontWeight: 700 }}>
+                            <span style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#60a5fa', padding: '1px 6px', borderRadius: 4, fontSize: '12px', fontWeight: 700 }}>
                               {inter.estimated_quantity} Adet
                             </span>
                           )}
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 4 }}>
                           <span style={{
-                            fontSize: '0.7rem',
+                            fontSize: '11px',
                             padding: '1px 7px',
                             borderRadius: 4,
                             fontWeight: 700,
@@ -1081,12 +1081,12 @@ export default function CustomerDetail() {
                             {levelConfig.label}
                           </span>
                           {tfText && tfText !== 'Belirsiz' && (
-                            <span style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 4 }}>
+                            <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 4 }}>
                               ⏱️ {tfText}
                             </span>
                           )}
                           {inter.has_active_campaign && (
-                            <span style={{ fontSize: '0.7rem', color: '#f87171', fontWeight: 700 }}>
+                            <span style={{ fontSize: '11px', color: '#f87171', fontWeight: 700 }}>
                               Kampanyalı
                             </span>
                           )}
@@ -1108,7 +1108,7 @@ export default function CustomerDetail() {
                 padding: '10px 14px',
                 borderRadius: 8,
                 border: '1px dashed rgba(59, 130, 246, 0.4)',
-                fontSize: '0.85rem',
+                fontSize: '14px',
                 color: 'var(--text-muted)',
                 flexWrap: 'wrap',
                 gap: 10
@@ -1364,17 +1364,17 @@ export default function CustomerDetail() {
                             {item.title}
                           </span>
                           {isCall && item.outcome && (
-                            <span className="badge badge-amber" style={{ fontSize: '0.72rem' }}>
+                            <span className="badge badge-amber" style={{ fontSize: '12px' }}>
                               🎯 {item.outcome}
                             </span>
                           )}
                           {isWA && (
                             <>
-                              <span className="badge" style={{ fontSize: '0.7rem', background: item.direction === 'outbound' ? '#10b98125' : '#3b82f625', color: item.direction === 'outbound' ? '#10b981' : '#60a5fa' }}>
+                              <span className="badge" style={{ fontSize: '11px', background: item.direction === 'outbound' ? '#10b98125' : '#3b82f625', color: item.direction === 'outbound' ? '#10b981' : '#60a5fa' }}>
                                 {item.direction === 'outbound' ? '↗️ Giden İleti' : '↙️ Gelen Yanıt'}
                               </span>
                               {item.status === 'read' && (
-                                <span className="badge" style={{ fontSize: '0.7rem', background: '#dcfce7', color: '#166534', fontWeight: 800 }}>
+                                <span className="badge" style={{ fontSize: '11px', background: '#dcfce7', color: '#166534', fontWeight: 800 }}>
                                  ✓✓ Okundu
                                 </span>
                               )}
@@ -1429,7 +1429,7 @@ export default function CustomerDetail() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <FiFileText size={18} style={{ color: '#38bdf8' }} />
             <h3 className="card-title" style={{ margin: 0 }}>Resmi Teklif & Proforma Dosyaları</h3>
-            <span className="badge" style={{ background: '#004B93', color: '#fff', fontSize: '0.74rem', fontWeight: 800 }}>
+            <span className="badge" style={{ background: '#004B93', color: '#fff', fontSize: '12px', fontWeight: 800 }}>
               {proformas.length} Teklif
             </span>
           </div>
@@ -1478,7 +1478,7 @@ export default function CustomerDetail() {
                   style={{
                     background: '#131b2e',
                     border: '1px solid #1e293b',
-                    borderRadius: 10,
+                    borderRadius: 8,
                     padding: '12px 16px',
                     display: 'flex',
                     alignItems: 'center',
@@ -1491,16 +1491,16 @@ export default function CustomerDetail() {
                   {/* Sol Taraf: Model & Numara */}
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                      <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#38bdf8', fontSize: '0.88rem' }}>
+                      <span style={{ fontFamily: 'monospace', fontWeight: 800, color: '#38bdf8', fontSize: '14px' }}>
                         {p.invoice_number}
                       </span>
                       <span style={{ fontSize: '0.75rem', color: '#64748b' }}>•</span>
-                      <span style={{ fontSize: '0.78rem', color: '#cbd5e1' }}>
+                      <span style={{ fontSize: '12px', color: '#cbd5e1' }}>
                         {p.date}
                       </span>
                       {isViewed ? (
                         <span style={{
-                          fontSize: '0.68rem',
+                          fontSize: '11px',
                           padding: '2px 8px',
                           borderRadius: 12,
                           fontWeight: 800,
@@ -1516,7 +1516,7 @@ export default function CustomerDetail() {
                         </span>
                       ) : (
                         <span style={{
-                          fontSize: '0.68rem',
+                          fontSize: '11px',
                           padding: '2px 8px',
                           borderRadius: 12,
                           fontWeight: 600,
@@ -1529,7 +1529,7 @@ export default function CustomerDetail() {
                       )}
                     </div>
 
-                    <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#f8fafc', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
+                    <div style={{ fontSize: '14px', fontWeight: 700, color: '#f8fafc', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
                       <FiTruck size={14} style={{ color: '#0284c7' }} /> {p.vehicle_model}
                     </div>
 
@@ -1545,7 +1545,7 @@ export default function CustomerDetail() {
                       type="button"
                       className="btn btn-secondary btn-sm"
                       onClick={() => navigate(`/proformas/${p.id}`)}
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.78rem' }}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '12px' }}
                     >
                       <FiExternalLink size={13} /> Detay & PDF
                     </button>
@@ -1567,7 +1567,7 @@ export default function CustomerDetail() {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 5,
-                          fontSize: '0.78rem',
+                          fontSize: '12px',
                           fontWeight: 700,
                           background: 'rgba(5, 150, 105, 0.15)',
                           color: '#10b981',
@@ -1624,7 +1624,7 @@ export default function CustomerDetail() {
                   <div className="flex items-center justify-between">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <FiUser size={14} style={{ color: roleColor }} />
-                      <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{c.contact_name}</span>
+                      <span style={{ fontWeight: 700, fontSize: '14px' }}>{c.contact_name}</span>
                     </div>
                     <div style={{ display: 'flex', gap: 4 }}>
                       <button onClick={() => openEditContact(c)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: 2 }}>
@@ -1635,11 +1635,11 @@ export default function CustomerDetail() {
                       </button>
                     </div>
                   </div>
-                  {c.role && <span className="badge" style={{ background: `${roleColor}20`, color: roleColor, border: `1px solid ${roleColor}40`, fontSize: '0.7rem', padding: '2px 8px', width: 'fit-content' }}>{c.role}</span>}
+                  {c.role && <span className="badge" style={{ background: `${roleColor}20`, color: roleColor, border: `1px solid ${roleColor}40`, fontSize: '11px', padding: '2px 8px', width: 'fit-content' }}>{c.role}</span>}
                   {c.phone && <span className="text-sm" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-secondary)' }}><FiPhone size={12} /> {c.phone}</span>}
                   {c.email && <span className="text-sm" style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-secondary)' }}><FiMail size={12} /> {c.email}</span>}
                   {c.notes && c.notes !== 'Rehberden otomatik aktarım' && <span className="text-xs text-muted">{c.notes}</span>}
-                  {c.is_primary && <span className="badge badge-green" style={{ fontSize: '0.65rem', width: 'fit-content' }}>Birincil</span>}
+                  {c.is_primary && <span className="badge badge-green" style={{ fontSize: '11px', width: 'fit-content' }}>Birincil</span>}
                 </div>
               );
             })}
@@ -1666,13 +1666,13 @@ export default function CustomerDetail() {
                  onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)'; }}
                  onMouseLeave={e => { e.currentTarget.style.transform = ''; e.currentTarget.style.boxShadow = ''; }}>
                 <div className="flex items-center justify-between">
-                  <span style={{ fontWeight: 700, fontSize: '0.9rem', color: 'var(--accent-blue-light)' }}>{p.invoice_number}</span>
+                  <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--accent-blue-light)' }}>{p.invoice_number}</span>
                   <span className="text-xs text-muted">{new Date(p.date).toLocaleDateString('tr-TR')}</span>
                 </div>
                 <div className="text-sm font-semibold" style={{ color: 'var(--text-heading)', marginTop: 4 }}>{p.vehicle_model}</div>
                 <div className="flex justify-between items-center mt-2 pt-2" style={{ borderTop: '1px dashed var(--border-color)' }}>
                   <span className="text-xs text-muted">Genel Toplam</span>
-                  <span style={{ fontWeight: 700, fontSize: '0.95rem', color: '#10b981' }}>{p.grand_total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL</span>
+                  <span style={{ fontWeight: 700, fontSize: '16px', color: '#10b981' }}>{p.grand_total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL</span>
                 </div>
               </div>
             ))}
@@ -1777,18 +1777,18 @@ export default function CustomerDetail() {
                     <span style={{
                       background: lStyle.bg, border: `1px solid ${lStyle.border}`,
                       color: lStyle.text, padding: '2px 8px', borderRadius: 4,
-                      fontSize: '0.72rem', fontWeight: 700
+                      fontSize: '12px', fontWeight: 700
                     }}>
                       İlgi: {lStyle.label}
                     </span>
-                    <span className="badge" style={{ background: 'rgba(255, 255, 255, 0.06)', color: 'var(--text-secondary)', fontSize: '0.72rem' }}>
+                    <span className="badge" style={{ background: 'rgba(255, 255, 255, 0.06)', color: 'var(--text-secondary)', fontSize: '12px' }}>
                       Alım: {tfText}
                     </span>
-                    <span className="badge" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#60a5fa', fontSize: '0.72rem' }}>
+                    <span className="badge" style={{ background: 'rgba(59, 130, 246, 0.1)', color: '#60a5fa', fontSize: '12px' }}>
                       Adet: {inter.estimated_quantity}
                     </span>
                     {inter.usage_type && (
-                      <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#34d399', fontSize: '0.72rem' }}>
+                      <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.1)', color: '#34d399', fontSize: '12px' }}>
                         {inter.usage_type}
                       </span>
                     )}
@@ -1812,7 +1812,7 @@ export default function CustomerDetail() {
                       title="Kampanyaya Git"
                     >
                       <span>🔥 <strong>Aktif Kampanya:</strong> {inter.active_campaign_title}</span>
-                      <span style={{ textDecoration: 'underline', fontSize: '0.7rem' }}>İncele →</span>
+                      <span style={{ textDecoration: 'underline', fontSize: '11px' }}>İncele →</span>
                     </div>
                   )}
 
@@ -1851,14 +1851,14 @@ export default function CustomerDetail() {
                     <button
                       className="btn btn-sm btn-primary"
                       onClick={() => handleCreateActivityFromInterest(inter)}
-                      style={{ flex: 1, padding: '5px 8px', fontSize: '0.74rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}
+                      style={{ flex: 1, padding: '5px 8px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}
                     >
                       <FiPhone size={12} /> Aktivite Oluştur
                     </button>
                     <button
                       className="btn btn-sm btn-secondary"
                       onClick={() => handleCreateProformaFromInterest(inter)}
-                      style={{ flex: 1, padding: '5px 8px', fontSize: '0.74rem', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}
+                      style={{ flex: 1, padding: '5px 8px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}
                     >
                       <FiFileText size={12} /> Teklif Hazırla
                     </button>
@@ -1885,7 +1885,7 @@ export default function CustomerDetail() {
               <span className="badge badge-green" style={{ fontSize: '0.75rem' }}>{fleet.length} Araç Kayıtlı</span>
             )}
             {fleet.some(v => v.is_renewal_due) && (
-              <span className="badge badge-amber" style={{ fontSize: '0.72rem', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <span className="badge badge-amber" style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: 4 }}>
                 <FiRefreshCw size={11} /> Yenileme Fırsatı Var
               </span>
             )}
@@ -1911,11 +1911,11 @@ export default function CustomerDetail() {
                 }}>
                   <div className="flex items-center justify-between">
                     <div>
-                      <span style={{ fontWeight: 800, fontSize: '0.95rem', color: 'var(--text-heading)' }}>
+                      <span style={{ fontWeight: 800, fontSize: '16px', color: 'var(--text-heading)' }}>
                         {veh.brand} {veh.model}
                       </span>
                       {veh.plate_number && (
-                        <span style={{ marginLeft: 8, background: '#1e293b', border: '1px solid #334155', color: '#f8fafc', padding: '2px 6px', borderRadius: 4, fontSize: '0.72rem', fontWeight: 'bold' }}>
+                        <span style={{ marginLeft: 8, background: '#1e293b', border: '1px solid #334155', color: '#f8fafc', padding: '2px 6px', borderRadius: 4, fontSize: '12px', fontWeight: 'bold' }}>
                           {veh.plate_number}
                         </span>
                       )}
@@ -1930,7 +1930,7 @@ export default function CustomerDetail() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: '0.78rem' }}>
+                  <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: '12px' }}>
                     {veh.model_year && (
                       <span className="badge" style={{ background: 'rgba(255,255,255,0.06)', color: 'var(--text-secondary)' }}>
                         {veh.model_year} Model {veh.vehicle_age ? `(${veh.vehicle_age} Yaşında)` : ''}
@@ -1965,7 +1965,7 @@ export default function CustomerDetail() {
                       <button
                         className="btn btn-sm btn-primary"
                         onClick={() => navigate(`/customers/${customer.id}/proforma/new`)}
-                        style={{ padding: '2px 6px', fontSize: '0.7rem', height: 'auto' }}
+                        style={{ padding: '2px 6px', fontSize: '11px', height: 'auto' }}
                       >
                         Teklif Hazırla
                       </button>
@@ -2055,10 +2055,10 @@ export default function CustomerDetail() {
                     </button>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                        <span style={{ fontWeight: 700, fontSize: '0.9rem', textDecoration: rem.is_completed ? 'line-through' : 'none', color: rem.is_completed ? 'var(--text-muted)' : 'var(--text-heading)' }}>
+                        <span style={{ fontWeight: 700, fontSize: '14px', textDecoration: rem.is_completed ? 'line-through' : 'none', color: rem.is_completed ? 'var(--text-muted)' : 'var(--text-heading)' }}>
                           {rem.title}
                         </span>
-                        <span className="badge" style={{ background: `${typeCfg.color}20`, color: typeCfg.color, border: `1px solid ${typeCfg.color}40`, fontSize: '0.7rem' }}>
+                        <span className="badge" style={{ background: `${typeCfg.color}20`, color: typeCfg.color, border: `1px solid ${typeCfg.color}40`, fontSize: '11px' }}>
                           {typeCfg.label}
                         </span>
                         <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: isPast && !rem.is_completed ? '#ef4444' : 'var(--text-secondary)' }}>
@@ -2067,7 +2067,7 @@ export default function CustomerDetail() {
                         </span>
                       </div>
                       {rem.notes && (
-                        <p style={{ margin: '4px 0 0', fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                        <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
                           {rem.notes}
                         </p>
                       )}
@@ -2140,7 +2140,7 @@ export default function CustomerDetail() {
                   key={att.id}
                   onClick={() => setShowAttachments(true)}
                   style={{
-                    borderRadius: 10,
+                    borderRadius: 8,
                     overflow: 'hidden',
                     border: '1px solid var(--border-color)',
                     background: 'var(--bg-input)',
@@ -2153,10 +2153,10 @@ export default function CustomerDetail() {
                     {isImg ? (
                       <img src={att.file_url} alt={att.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
-                      <span style={{ fontSize: '1.8rem' }}>📑</span>
+                      <span style={{ fontSize: '28px' }}>📑</span>
                     )}
                   </div>
-                  <div style={{ padding: '6px 8px', fontSize: '0.72rem', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div style={{ padding: '6px 8px', fontSize: '12px', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {att.title || att.file_name}
                   </div>
                 </div>
@@ -2232,7 +2232,7 @@ export default function CustomerDetail() {
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                      <span style={{ fontWeight: 800, fontSize: '0.95rem' }}>
+                      <span style={{ fontWeight: 800, fontSize: '16px' }}>
                         {ti.vehicle_brand} {ti.vehicle_model}
                       </span>
                       {ti.model_year && (
@@ -2250,7 +2250,7 @@ export default function CustomerDetail() {
                       </span>
                     </div>
 
-                    <div style={{ display: 'flex', gap: 16, marginTop: 6, fontSize: '0.8rem', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', gap: 16, marginTop: 6, fontSize: '13px', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
                       {ti.mileage_km && <span>🛣️ {ti.mileage_km.toLocaleString('tr-TR')} km</span>}
                       {ti.customer_expected_price && (
                         <span>Müşteri Beklentisi: <strong style={{ color: 'var(--text-heading)' }}>{ti.customer_expected_price.toLocaleString('tr-TR')} TL</strong></span>
@@ -2492,7 +2492,7 @@ export default function CustomerDetail() {
                     type="button"
                     className="btn btn-xs btn-secondary"
                     onClick={() => { setShowEdit(false); setEditingInterest(null); setShowVehicleModal(true); }}
-                    style={{ fontSize: '0.72rem', padding: '3px 8px', color: '#60a5fa', borderColor: 'rgba(59, 130, 246, 0.4)' }}
+                    style={{ fontSize: '12px', padding: '3px 8px', color: '#60a5fa', borderColor: 'rgba(59, 130, 246, 0.4)' }}
                   >
                     Detaylı Sihirbaz
                   </button>

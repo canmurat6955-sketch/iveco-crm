@@ -20,7 +20,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
       <div style={{
         background: 'linear-gradient(135deg, rgba(0, 75, 147, 0.35) 0%, rgba(15, 23, 42, 0.9) 100%)',
         border: '1px solid rgba(56, 189, 248, 0.4)',
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: '20px 22px',
         marginBottom: '20px',
         display: 'flex',
@@ -31,13 +31,13 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
         boxShadow: '0 8px 30px rgba(0, 75, 147, 0.25)'
       }}>
         <div>
-          <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             RESMİ KATALOG VERİLERİ & TOPLAM SAHİP OLMA MALİYETİ (TCO)
           </div>
-          <h2 style={{ fontSize: '1.35rem', fontWeight: 800, margin: '4px 0 3px', color: '#fff' }}>
+          <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '4px 0 3px', color: '#fff' }}>
             Neden IVECO? Rakip Karşılaştırma & TCO Analizi
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#cbd5e1', margin: 0, maxWidth: '680px', lineHeight: 1.45 }}>
+          <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0, maxWidth: '680px', lineHeight: 1.45 }}>
             Araç satın alma bedeli buzdağının sadece görünen kısmıdır. Resmi bakım periyotları, çelik zincirli motor ömrü, tork konvertörlü ZF şanzıman, 3 parçalı modüler tampon ve yasal istiap kapasitesiyle IVECO'nun sunduğu gerçek maliyet avantajlarını inceleyin.
           </p>
         </div>
@@ -48,8 +48,8 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           padding: '10px 16px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '0.70rem', color: '#4ade80', fontWeight: 700 }}>5 YILLIK TCO AVANTAJI</div>
-          <div style={{ fontSize: '0.92rem', color: '#fff', fontWeight: 800 }}>Doğrulanmış Resmi Verilerle Tasarruf</div>
+          <div style={{ fontSize: '11px', color: '#4ade80', fontWeight: 700 }}>5 YILLIK TCO AVANTAJI</div>
+          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Doğrulanmış Resmi Verilerle Tasarruf</div>
         </div>
       </div>
 
@@ -83,7 +83,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                 border: isActive ? '1px solid #38bdf8' : '1px solid transparent',
                 borderRadius: '20px',
                 padding: '8px 14px',
-                fontSize: '0.78rem',
+                fontSize: '12px',
                 fontWeight: isActive ? 800 : 600,
                 cursor: 'pointer',
                 display: 'flex',
@@ -106,33 +106,33 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           {/* Highlight Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700 }}>ŞANZIMAN & BASKI-BALATA</div>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>ŞANZIMAN & BASKI-BALATA</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>ZF 8AP Tam Otomatik</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Tork konvertörlüdür, kuru kavrama baskı-balata <strong>YOKTUR</strong>. Rakip M. 1518'in 6 ileri robotize şanzımanındaki gibi balata aşınması ve 65.000 TL+ değişim maliyeti sıfırdır.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 700 }}>NET YÜK KAPASİTESİ</div>
+              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>NET YÜK KAPASİTESİ</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>+163 kg Daha Fazla İstiap</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 4.519 kg boş ağırlığı ile Rakip M. 1518'den (4.682 kg) 163 kg daha hafiftir. Her seferde 10.481 kg net yük taşıyarak karayolları kantarında kazandırır.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#fbbf24', fontWeight: 700 }}>ŞEHİR İÇİ MANEVRA</div>
+              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>ŞEHİR İÇİ MANEVRA</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>88 cm Daha Dar Dönüş</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Daha uzun dingil mesafesine (4.185 mm) sahip olmasına rağmen 14.72 m dönüş çapı ile Rakip M.'den (15.60 m) dar sokaklarda çok daha kıvraktır.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#c084fc', fontWeight: 700 }}>HI-SCR (EGR'SİZ) & 210 HP</div>
+              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>HI-SCR (EGR'SİZ) & 210 HP</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>210 HP • 750 Nm • 40.000 km Bakım</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 4.5L Tector 5 motor 210 HP üretirken Rakip M. 5.1L 177 HP'de kalır. EGR valfi içermeyen HI-SCR teknolojisi ile kurum tıkanması yaşatmaz.
               </p>
             </div>
@@ -142,7 +142,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           <div style={{
             background: 'rgba(15, 23, 42, 0.9)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '14px',
+            borderRadius: '12px',
             overflow: 'hidden'
           }}>
             <div style={{
@@ -156,8 +156,8 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG VERİLERİ (PTC 2026 MDT)</span>
-                <h3 style={{ margin: '2px 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#fff' }}>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG VERİLERİ (PTC 2026 MDT)</span>
+                <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
                   15T Eurocargo MLC 150 E 21 vs Rakip M. (1518 / 42)
                 </h3>
               </div>
@@ -170,7 +170,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                   border: 'none',
                   borderRadius: '8px',
                   padding: '6px 14px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -183,7 +183,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'rgba(15, 28, 50, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.16)' }}>
                     <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '22%' }}>Özellik / Parametre</th>
@@ -328,33 +328,33 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           {/* Highlight Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.4)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 700 }}>PERİYODİK BAKIM ARALIĞI</div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>40.000 km vs 20.000 km</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>PERİYODİK BAKIM ARALIĞI</div>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>40.000 km vs 20.000 km</div>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 10T rakip kamyonlar her 20.000 km'de servise girmek zorundayken, Eurocargo 40.000 km veya 800 saatte bir servise girer. <strong>Servis ziyareti yarı yarıya düşer!</strong>
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700 }}>TORK & ÇEKİŞ GÜCÜ</div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>680 Nm Tork (+170 Nm Fark)</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>TORK & ÇEKİŞ GÜCÜ</div>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>680 Nm Tork (+170 Nm Fark)</div>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Rakibin 5.2L motordan ürettiği 510 Nm torka karşılık Eurocargo 4.5L FPT motorla 680 Nm tork üretir. Yüklüyken dik rampalarda bayılmaz ve daha az yakar.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#fbbf24', fontWeight: 700 }}>DİFERANSİYEL & OTOYOL SEYRİ</div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.73 Seri Arka Aks Oranı</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>DİFERANSİYEL & OTOYOL SEYRİ</div>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.73 Seri Arka Aks Oranı</div>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Rakibin 4.78 oranına kıyasla Eurocargo seri diferansiyeli sayesinde 90 km/s hızda düşük devirde akar, motor bağırmaz, yakıt tasarrufu sağlar.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.3)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#c084fc', fontWeight: 700 }}>KIVRAKLIK & DÖNÜŞ ÇAPI</div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>1.07 Metre Daha Dar Dönüş</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>KIVRAKLIK & DÖNÜŞ ÇAPI</div>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>1.07 Metre Daha Dar Dönüş</div>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 14.20 m duvardan duvara dönüş çapı ile dar sokak aralarında rakip kamyonların geri manevra yapmak zorunda kaldığı yerlerden tek hamlede döner.
               </p>
             </div>
@@ -364,7 +364,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           <div style={{
             background: 'rgba(15, 23, 42, 0.9)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '14px',
+            borderRadius: '12px',
             overflow: 'hidden'
           }}>
             <div style={{
@@ -378,8 +378,8 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG VERİLERİ (PTC 2026 MDT)</span>
-                <h3 style={{ margin: '2px 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#fff' }}>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG VERİLERİ (PTC 2026 MDT)</span>
+                <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
                   10T Eurocargo MLC 100 E 19 vs 10T Rakip Kamyon
                 </h3>
               </div>
@@ -392,7 +392,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                   border: 'none',
                   borderRadius: '8px',
                   padding: '6px 14px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -405,7 +405,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'rgba(15, 28, 50, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.16)' }}>
                     <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '22%' }}>Özellik / Parametre</th>
@@ -536,33 +536,33 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           {/* Highlight Cards for Daily MY26 */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.4)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 700 }}>RESMİ BAKIM ARALIĞI</div>
+              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>RESMİ BAKIM ARALIĞI</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>25.000 km / 1 Yıl Periyot</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Hem IVECO Daily'de hem tüm rakiplerde (Rakip F., M., Ft., R.) resmi bakım aralığı <strong>25.000 km / 1 Yıl</strong>'dır. Daily, ekonomik filtre/servis faturası ve sıfır sürpriz arıza ile TCO'da öne geçer.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700 }}>ÇELİK ZİNCİRLİ FPT MOTOR</div>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>ÇELİK ZİNCİRLİ FPT MOTOR</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>2.3L (400 Nm) & 3.0L (430 Nm)</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Çift sıra çelik zincirli FPT motor triger değişimi gerektirmez. Rakip F. 2.0L motorlardaki <strong>yağ içi ıslak triger kayışı (wet belt)</strong> kopma riski ve ağır revizyon masrafı yoktur.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#c084fc', fontWeight: 700 }}>ZF 8 İLERİ HI-MATIC OTOMATİK</div>
+              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>ZF 8 İLERİ HI-MATIC OTOMATİK</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>Tork Konvertörlü Tam Otomatik</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Kuru kavrama baskı-balata yoktur. Dur-kalk şehir içi dağıtımda ve dik rampalarda debriyaj ısınması veya balata bitme masrafı sıfırdır.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#fbbf24', fontWeight: 700 }}>3 PARÇA TAMPON & C-ŞASİ</div>
+              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>3 PARÇA TAMPON & C-ŞASİ</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.5T - 7.2T Kamyon Şasisi</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Gerçek C-kesit kamyon şasisi ağır yükte esnemez. 3 parçalı modüler ön tampon sayesinde köşe darbesinde komple tampon yerine sadece ilgili köşe düşük maliyetle değişir.
               </p>
             </div>
@@ -572,13 +572,13 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           <div style={{
             background: 'rgba(15, 28, 50, 0.9)',
             border: '1px solid rgba(56, 189, 248, 0.35)',
-            borderRadius: '16px',
+            borderRadius: '12px',
             padding: '20px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
               <div>
-                <span style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG & REKABET VERİLERİ (DAILY MY26)</span>
-                <h3 style={{ margin: '2px 0 0', fontSize: '1.15rem', fontWeight: 800, color: '#fff' }}>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>RESMİ KATALOG & REKABET VERİLERİ (DAILY MY26)</span>
+                <h3 style={{ margin: '2px 0 0', fontSize: '18px', fontWeight: 800, color: '#fff' }}>
                   Daily MY26 Hafif Ticari Segment Rekabet Analizi
                 </h3>
               </div>
@@ -591,7 +591,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                   border: 'none',
                   borderRadius: '8px',
                   padding: '6px 14px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -605,7 +605,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
 
             {/* Matrix Table */}
             <div style={{ overflowX: 'auto', marginBottom: '20px' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'center' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'center' }}>
                 <thead>
                   <tr style={{ background: 'rgba(15, 28, 50, 0.9)', borderBottom: '1px solid rgba(255, 255, 255, 0.16)' }}>
                     <th style={{ padding: '12px 14px', textAlign: 'left', color: '#f1f5f9', fontWeight: 800, width: '25%' }}>Teknik / Tasarım Donanımı</th>
@@ -711,7 +711,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                     >
                       <td style={{ padding: '12px 14px', textAlign: 'left' }}>
                         <div style={{ fontWeight: 800, color: '#f8fafc' }}>{row.name}</div>
-                        <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>{row.desc}</div>
+                        <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>{row.desc}</div>
                       </td>
 
                       {/* IVECO */}
@@ -725,9 +725,9 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       {/* F. */}
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: row.f.status === 'cross' ? '#f87171' : (row.f.status === 'opt' ? '#fbbf24' : '#4ade80'), fontWeight: 600 }}>
-                          {row.f.status === 'cross' && <span style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>✕</span>}
-                          {row.f.status === 'opt' && <span style={{ background: '#f59e0b', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>○</span>}
-                          {row.f.status === 'check' && <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>✓</span>}
+                          {row.f.status === 'cross' && <span style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✕</span>}
+                          {row.f.status === 'opt' && <span style={{ background: '#f59e0b', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>○</span>}
+                          {row.f.status === 'check' && <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✓</span>}
                           <span>{row.f.text}</span>
                         </div>
                       </td>
@@ -735,9 +735,9 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       {/* M. */}
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: row.m.status === 'cross' ? '#f87171' : (row.m.status === 'opt' ? '#fbbf24' : '#4ade80'), fontWeight: 600 }}>
-                          {row.m.status === 'cross' && <span style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>✕</span>}
-                          {row.m.status === 'opt' && <span style={{ background: '#f59e0b', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>○</span>}
-                          {row.m.status === 'check' && <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>✓</span>}
+                          {row.m.status === 'cross' && <span style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✕</span>}
+                          {row.m.status === 'opt' && <span style={{ background: '#f59e0b', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>○</span>}
+                          {row.m.status === 'check' && <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✓</span>}
                           <span>{row.m.text}</span>
                         </div>
                       </td>
@@ -745,9 +745,9 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       {/* Ft. */}
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: row.fiat.status === 'cross' ? '#f87171' : (row.fiat.status === 'opt' ? '#fbbf24' : '#4ade80'), fontWeight: 600 }}>
-                          {row.fiat.status === 'cross' && <span style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>✕</span>}
-                          {row.fiat.status === 'opt' && <span style={{ background: '#f59e0b', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>○</span>}
-                          {row.fiat.status === 'check' && <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>✓</span>}
+                          {row.fiat.status === 'cross' && <span style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✕</span>}
+                          {row.fiat.status === 'opt' && <span style={{ background: '#f59e0b', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>○</span>}
+                          {row.fiat.status === 'check' && <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✓</span>}
                           <span>{row.fiat.text}</span>
                         </div>
                       </td>
@@ -755,9 +755,9 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       {/* R. */}
                       <td style={{ padding: '12px 14px' }}>
                         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', color: row.renault.status === 'cross' ? '#f87171' : (row.renault.status === 'opt' ? '#fbbf24' : '#4ade80'), fontWeight: 600 }}>
-                          {row.renault.status === 'cross' && <span style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>✕</span>}
-                          {row.renault.status === 'opt' && <span style={{ background: '#f59e0b', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>○</span>}
-                          {row.renault.status === 'check' && <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px', flexShrink: 0 }}>✓</span>}
+                          {row.renault.status === 'cross' && <span style={{ background: '#ef4444', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✕</span>}
+                          {row.renault.status === 'opt' && <span style={{ background: '#f59e0b', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>○</span>}
+                          {row.renault.status === 'check' && <span style={{ background: '#10b981', color: '#fff', borderRadius: '50%', width: '16px', height: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', flexShrink: 0 }}>✓</span>}
                           <span>{row.renault.text}</span>
                         </div>
                       </td>
@@ -780,10 +780,10 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             }}>
               <div style={{ fontSize: '2rem' }}>💡</div>
               <div style={{ flex: 1, minWidth: 'min(100%, 280px)' }}>
-                <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#fbbf24', marginBottom: '3px' }}>
+                <div style={{ fontSize: '14px', fontWeight: 800, color: '#fbbf24', marginBottom: '3px' }}>
                   Filo Yöneticileri İçin 25.000 km Bakım, Çelik Zincir ve 3 Parça Tamponun Gerçek TCO Etkisi
                 </div>
-                <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.45 }}>
+                <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.45 }}>
                   Hafif ticari araç segmentinde hem IVECO Daily hem de rakipler (Rakip F., Rakip M., Rakip Ft., Rakip R.) yılda bir veya <strong>25.000 km'de bir periyodik bakıma</strong> girer. Ancak TCO farkını yaratan 3 ana unsur vardır: <strong>(1)</strong> Rakip F.'nin 2.0L motorundaki yağ içi ıslak triger kayışı (wet belt) ağır revizyon maliyeti doğururken, Daily'nin <strong>çelik zincirli 2.3L ve 3.0L FPT motorları</strong> triger değişimi istemez. <strong>(2)</strong> Rakip M.'nin yetkili servis A/B bakım faturaları çok yüksekken Daily yetkili servis bakımı ekonomiktir. <strong>(3)</strong> Köşe sürtmelerinde rakiplerde yekpare tampon komple değişirken, Daily'de <strong>3 parçalı modüler tamponun</strong> sadece ilgili köşesi dakikalar içinde düşük maliyetle yenilenir.
                 </p>
               </div>
@@ -798,33 +798,33 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           {/* Highlight Cards */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#38bdf8', fontWeight: 700 }}>HI-SCR (EGR'SİZ MOTOR)</div>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>HI-SCR (EGR'SİZ MOTOR)</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>EGR Valfi & Soğutucusu Yok</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 S-Way 12.9L Cursor 13 motor egzoz gazını silindire geri basmaz. Rakip F. ve Rakip M. çekicilerde görülen EGR valfi/soğutucusu arızası ve kurum birikimi S-Way'de sıfırdır.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 700 }}>YAKIT & AERODİNAMİK</div>
+              <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>YAKIT & AERODİNAMİK</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>100 km'de 1.5 - 2.0 L Tasarruf</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Düşük sürtünmeli kabin aerodinamiği, 12 ileri ZF HI-TRONIX şanzıman ve saf yanma teknolojisiyle uluslararası uzun yolda yılda yüz binlerce TL mazot tasarrufu sağlar.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#fbbf24', fontWeight: 700 }}>BAKIM PERİYODU</div>
+              <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>BAKIM PERİYODU</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>60.000 - 80.000 km Bakım</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Türkiye uzun yol koşullarında tüm ağır vasıta çekicilerde olduğu gibi 60.000 - 80.000 km periyodik bakım aralığına ve çok daha ekonomik filtre/parça maliyetine sahiptir.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.35)', borderRadius: '12px', padding: '14px' }}>
-              <div style={{ fontSize: '0.72rem', color: '#c084fc', fontWeight: 700 }}>GÜÇ & TORK SEÇENEKLERİ</div>
+              <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>GÜÇ & TORK SEÇENEKLERİ</div>
               <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>490 / 530 / 570 / 580 HP</div>
-              <p style={{ fontSize: '0.74rem', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 2.500 Nm'den 2.800 Nm'ye uzanan devasa tork bandı ve yüksek güçlü motor/retarder kombinasyonuyla ağır tonajlı rampalarda vites düşürmeden tırmanır.
               </p>
             </div>
@@ -834,7 +834,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           <div style={{
             background: 'rgba(15, 23, 42, 0.9)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
-            borderRadius: '14px',
+            borderRadius: '12px',
             overflow: 'hidden'
           }}>
             <div style={{
@@ -848,8 +848,8 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>AĞIR VASITA ÇEKİCİ SEGMENTİ DOĞRULANMIŞ VERİLER</span>
-                <h3 style={{ margin: '2px 0 0', fontSize: '1.05rem', fontWeight: 800, color: '#fff' }}>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>AĞIR VASITA ÇEKİCİ SEGMENTİ DOĞRULANMIŞ VERİLER</span>
+                <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
                   IVECO S-Way (AS440S500 / 530) vs Rakip F. (500 PS) vs Rakip M. (1848 / 1851)
                 </h3>
               </div>
@@ -862,7 +862,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                   border: 'none',
                   borderRadius: '8px',
                   padding: '6px 14px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer',
                   display: 'inline-flex',
@@ -875,7 +875,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
             </div>
 
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem', textAlign: 'left' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'rgba(15, 28, 50, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.16)' }}>
                     <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '20%' }}>Özellik / Parametre</th>

@@ -238,7 +238,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.02em' }}>
+                <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.02em' }}>
                   Yakınımdaki Müşteriler
                 </h2>
                 <span style={{
@@ -247,14 +247,14 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                   border: '1px solid rgba(56, 189, 248, 0.45)',
                   padding: '2px 8px',
                   borderRadius: 12,
-                  fontSize: '0.68rem',
+                  fontSize: '11px',
                   fontWeight: 800,
                   letterSpacing: '0.04em'
                 }}>
                   GPS CANLI RADAR
                 </span>
               </div>
-              <p style={{ margin: 0, fontSize: '0.78rem', color: '#94a3b8', marginTop: 3 }}>
+              <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', marginTop: 3 }}>
                 Merkez: <strong style={{ color: '#38bdf8' }}>{selectedCity === 'GPS' ? '📍 Canlı Konumunuz' : `${selectedCity} Bayi`}</strong> · Yarıçap: <strong style={{ color: '#f8fafc' }}>{radius} km</strong>
               </p>
             </div>
@@ -274,7 +274,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 6,
-                fontSize: '0.78rem',
+                fontSize: '12px',
                 fontWeight: 600
               }}
               title="Yenile"
@@ -314,7 +314,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
           overflowX: 'auto',
           scrollbarWidth: 'none'
         }}>
-          <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#cbd5e1', whiteSpace: 'nowrap', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', whiteSpace: 'nowrap', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             MERKEZ:
           </span>
 
@@ -332,7 +332,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
               borderColor: selectedCity === 'GPS' ? '#38bdf8' : 'rgba(2, 132, 199, 0.35)',
               borderRadius: 20,
               padding: '4px 12px',
-              fontSize: '0.74rem',
+              fontSize: '12px',
               fontWeight: 700,
               cursor: 'pointer',
               whiteSpace: 'nowrap',
@@ -361,7 +361,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                   borderColor: active ? '#38bdf8' : 'rgba(255, 255, 255, 0.08)',
                   borderRadius: 20,
                   padding: '4px 11px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: active ? 700 : 500,
                   cursor: 'pointer',
                   whiteSpace: 'nowrap',
@@ -387,7 +387,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
         }}>
           {/* Yarıçap Butonları */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
               YARIÇAP:
             </span>
             {RADIUS_OPTIONS.map(opt => {
@@ -402,9 +402,9 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                     color: active ? '#38bdf8' : '#94a3b8',
                     border: '1px solid',
                     borderColor: active ? '#38bdf8' : 'rgba(255, 255, 255, 0.08)',
-                    borderRadius: 14,
+                    borderRadius: 12,
                     padding: '3px 10px',
-                    fontSize: '0.72rem',
+                    fontSize: '12px',
                     fontWeight: active ? 800 : 500,
                     cursor: 'pointer',
                     transition: 'all 0.15s ease'
@@ -429,7 +429,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                 border: '1px solid rgba(255, 255, 255, 0.12)',
                 borderRadius: 8,
                 padding: '4px 8px 4px 26px',
-                fontSize: '0.74rem',
+                fontSize: '12px',
                 color: '#fff',
                 outline: 'none',
                 width: '100%',
@@ -445,7 +445,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
             background: 'rgba(245, 158, 11, 0.12)',
             borderBottom: '1px solid rgba(245, 158, 11, 0.25)',
             padding: '8px 18px',
-            fontSize: '0.74rem',
+            fontSize: '12px',
             color: '#fbbf24',
             display: 'flex',
             alignItems: 'center',
@@ -469,24 +469,24 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                 margin: '0 auto 12px',
                 animation: 'spin 0.8s linear infinite'
               }} />
-              <p style={{ fontWeight: 600, fontSize: '0.88rem', color: '#f8fafc', margin: '0 0 4px' }}>
+              <p style={{ fontWeight: 600, fontSize: '14px', color: '#f8fafc', margin: '0 0 4px' }}>
                 Müşteri koordinatları taranıyor...
               </p>
-              <span style={{ fontSize: '0.72rem', color: '#cbd5e1' }}>{selectedCity} ve çevresindeki firmalar listeleniyor</span>
+              <span style={{ fontSize: '12px', color: '#cbd5e1' }}>{selectedCity} ve çevresindeki firmalar listeleniyor</span>
             </div>
           ) : filteredCustomers.length === 0 ? (
             <div style={{
               textAlign: 'center',
               padding: '48px 20px',
               border: '1px dashed rgba(255, 255, 255, 0.12)',
-              borderRadius: 14,
+              borderRadius: 12,
               background: 'rgba(15, 23, 42, 0.4)'
             }}>
               <div style={{ fontSize: '36px', marginBottom: 10 }}>📍</div>
-              <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#f8fafc', margin: '0 0 6px' }}>
+              <h4 style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', margin: '0 0 6px' }}>
                 {searchFilter ? 'Aramaya uygun müşteri bulunamadı' : `Bu yarıçapta (${radius} km) müşteri bulunamadı`}
               </h4>
-              <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: '0 0 16px', maxWidth: 420, marginLeft: 'auto', marginRight: 'auto' }}>
+              <p style={{ fontSize: '12px', color: '#94a3b8', margin: '0 0 16px', maxWidth: 420, marginLeft: 'auto', marginRight: 'auto' }}>
                 {searchFilter 
                   ? 'Farklı bir anahtar kelime deneyebilir veya arama filtresini temizleyebilirsiniz.'
                   : 'Arama yarıçapını genişleterek veya Samsun / Sinop / Çorum bayilerini seçerek diğer firmaları görüntüleyebilirsiniz.'}
@@ -501,7 +501,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                     border: 'none',
                     borderRadius: 8,
                     padding: '8px 16px',
-                    fontSize: '0.78rem',
+                    fontSize: '12px',
                     fontWeight: 700,
                     cursor: 'pointer'
                   }}
@@ -517,7 +517,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                     border: '1px solid rgba(255, 255, 255, 0.15)',
                     borderRadius: 8,
                     padding: '8px 16px',
-                    fontSize: '0.78rem',
+                    fontSize: '12px',
                     fontWeight: 600,
                     cursor: 'pointer'
                   }}
@@ -529,7 +529,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
           ) : (
             <div>
               {/* Bulunan Müşteri Sayısı Başlığı */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, fontSize: '0.76rem', color: '#94a3b8' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, fontSize: '12px', color: '#94a3b8' }}>
                 <span>
                   Toplam: <strong style={{ color: '#38bdf8' }}>{filteredCustomers.length} firma</strong>
                   {searchFilter && <span style={{ color: '#fbbf24', marginLeft: 6 }}>({searchFilter} filtreli)</span>}
@@ -558,7 +558,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                     {/* Sol Bilgiler */}
                     <div style={{ flex: '1 1 260px', minWidth: 220 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 4 }}>
-                        <span style={{ fontWeight: 800, fontSize: '0.92rem', color: '#f8fafc' }}>
+                        <span style={{ fontWeight: 800, fontSize: '14px', color: '#f8fafc' }}>
                           {c.company_name}
                         </span>
                         <span style={{
@@ -567,7 +567,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                           border: '1px solid rgba(2, 132, 199, 0.45)',
                           padding: '2px 8px',
                           borderRadius: 12,
-                          fontSize: '0.72rem',
+                          fontSize: '12px',
                           fontWeight: 800
                         }}>
                           {c.distance_km < 1 ? `${Math.round(c.distance_km * 1000)} m` : `${c.distance_km} km`}
@@ -578,7 +578,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                             color: c.segment === 'A' ? '#fbbf24' : '#60a5fa',
                             padding: '2px 6px',
                             borderRadius: 4,
-                            fontSize: '0.68rem',
+                            fontSize: '11px',
                             fontWeight: 700
                           }}>
                             Seg. {c.segment}
@@ -619,7 +619,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                           border: 'none',
                           borderRadius: 8,
                           padding: '7px 12px',
-                          fontSize: '0.78rem',
+                          fontSize: '12px',
                           fontWeight: 700,
                           cursor: 'pointer',
                           display: 'flex',
@@ -642,7 +642,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                             border: '1px solid rgba(16, 185, 129, 0.3)',
                             borderRadius: 8,
                             padding: '7px 10px',
-                            fontSize: '0.78rem',
+                            fontSize: '12px',
                             display: 'flex',
                             alignItems: 'center',
                             textDecoration: 'none'
@@ -664,7 +664,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                             border: '1px solid rgba(37, 211, 102, 0.3)',
                             borderRadius: 8,
                             padding: '7px 10px',
-                            fontSize: '0.78rem',
+                            fontSize: '12px',
                             cursor: 'pointer',
                             display: 'flex',
                             alignItems: 'center'
@@ -686,7 +686,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                           border: '1px solid rgba(56, 189, 248, 0.3)',
                           borderRadius: 8,
                           padding: '7px 10px',
-                          fontSize: '0.78rem',
+                          fontSize: '12px',
                           display: 'flex',
                           alignItems: 'center',
                           textDecoration: 'none'
@@ -733,7 +733,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          fontSize: '0.72rem',
+          fontSize: '12px',
           color: '#cbd5e1'
         }}>
           <span>IVECO PRIEST OS Saha İstihbarat Radarı</span>

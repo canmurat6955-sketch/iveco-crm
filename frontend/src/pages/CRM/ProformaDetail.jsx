@@ -354,14 +354,14 @@ export default function ProformaDetail() {
                 setPendingShare(null);
               }
             }}
-            style={{ flex: 1, padding: '16px', borderRadius: 14, border: 'none', background: '#25D366', color: '#fff', fontWeight: 800, fontSize: '1rem', boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }}
+            style={{ flex: 1, padding: '16px', borderRadius: 12, border: 'none', background: '#25D366', color: '#fff', fontWeight: 800, fontSize: '1rem', boxShadow: '0 8px 24px rgba(0,0,0,0.4)' }}
           >
             PDF'i WhatsApp'ta Paylaş
           </button>
           <button
             type="button"
             onClick={() => setPendingShare(null)}
-            style={{ padding: '16px', borderRadius: 14, border: '1px solid rgba(255,255,255,0.2)', background: '#1e293b', color: '#cbd5e1', fontWeight: 700 }}
+            style={{ padding: '16px', borderRadius: 12, border: '1px solid rgba(255,255,255,0.2)', background: '#1e293b', color: '#cbd5e1', fontWeight: 700 }}
           >
             ✕
           </button>
@@ -394,7 +394,7 @@ export default function ProformaDetail() {
                 background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                 color: '#ffffff',
                 border: 'none',
-                fontSize: '0.92rem',
+                fontSize: '14px',
                 fontWeight: 800,
                 padding: '12px 14px',
                 borderRadius: '12px',
@@ -408,7 +408,7 @@ export default function ProformaDetail() {
             >
               <FiMessageCircle size={20} />  PDF Olarak WhatsApp'tan Gönder
             </button>
-            <div style={{ fontSize: '10.5px', color: '#94a3b8', textAlign: 'center', margin: '4px 0 6px 0' }}>
+            <div style={{ fontSize: '11px', color: '#94a3b8', textAlign: 'center', margin: '4px 0 6px 0' }}>
               PDF cihazınıza iner. WhatsApp'ta <strong>Ataş (ek) &gt; Belge</strong>'den ekleyiniz.
             </div>
 
@@ -528,12 +528,12 @@ export default function ProformaDetail() {
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#f8fafc', letterSpacing: '0.02em' }}>
+              <span style={{ fontSize: '12px', fontWeight: 800, color: '#f8fafc', letterSpacing: '0.02em' }}>
                 CANLI TEKLİF AÇILMA TAKİBİ (HUBSPOT ENGINE)
               </span>
               {trackingInfo?.view_count > 0 ? (
                 <span style={{
-                  fontSize: '0.7rem',
+                  fontSize: '11px',
                   padding: '2px 8px',
                   borderRadius: 12,
                   fontWeight: 800,
@@ -549,7 +549,7 @@ export default function ProformaDetail() {
                 </span>
               ) : (
                 <span style={{
-                  fontSize: '0.7rem',
+                  fontSize: '11px',
                   padding: '2px 8px',
                   borderRadius: 12,
                   fontWeight: 600,
@@ -562,7 +562,7 @@ export default function ProformaDetail() {
               )}
             </div>
 
-            <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: 2 }}>
+            <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: 2 }}>
               {trackingInfo?.view_count > 0 ? (
                 <span>
                   Son Görüntülenme: <strong style={{ color: '#cbd5e1' }}>{new Date(trackingInfo.last_viewed_at).toLocaleString('tr-TR')}</strong> • Müşteri teklifi her açtığında sistem bildirim üretir.
@@ -586,7 +586,7 @@ export default function ProformaDetail() {
               alignItems: 'center',
               gap: 6,
               padding: '7px 14px',
-              fontSize: '0.78rem',
+              fontSize: '12px',
               fontWeight: 700,
               borderRadius: 6,
               cursor: 'pointer',
@@ -608,7 +608,7 @@ export default function ProformaDetail() {
               alignItems: 'center',
               gap: 6,
               padding: '7px 12px',
-              fontSize: '0.78rem',
+              fontSize: '12px',
               fontWeight: 600,
               borderRadius: 6,
               cursor: 'pointer',
@@ -632,7 +632,7 @@ export default function ProformaDetail() {
                 alignItems: 'center',
                 gap: 5,
                 padding: '7px 10px',
-                fontSize: '0.76rem',
+                fontSize: '12px',
                 fontWeight: 600,
                 borderRadius: 6,
                 background: 'transparent',
@@ -658,8 +658,8 @@ export default function ProformaDetail() {
           marginBottom: '10px',
           background: 'rgba(15, 23, 42, 0.7)',
           border: '1px solid rgba(56, 189, 248, 0.2)',
-          borderRadius: '10px',
-          fontSize: '0.74rem',
+          borderRadius: '8px',
+          fontSize: '12px',
           color: '#cbd5e1'
         }}>
           <span>📄 {isFitToScreen ? 'Mobil Görünüm (Ekrana Tam Sığdırıldı)' : 'Orijinal Boyut (Kaydırarak İnceleyin)'}</span>
@@ -670,7 +670,7 @@ export default function ProformaDetail() {
               background: 'transparent',
               border: 'none',
               color: '#38bdf8',
-              fontSize: '0.74rem',
+              fontSize: '12px',
               fontWeight: 800,
               cursor: 'pointer',
               textDecoration: 'underline'
@@ -734,7 +734,7 @@ export default function ProformaDetail() {
               margin: '0 auto',
               fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
               lineHeight: 1.25,
-              fontSize: '10.5px',
+              fontSize: '11px',
               overflow: 'hidden'
             }}>
         {/* Header Block */}
@@ -744,12 +744,12 @@ export default function ProformaDetail() {
             <img src="/logo-erc-samsun.png" alt="ERC Samsun Otomotiv" style={{ height: '34px', objectFit: 'contain' }} />
             <div style={{ height: '24px', width: '1.5px', background: '#94a3b8' }} />
             <img src="/logo-iveco.png" alt="IVECO" style={{ height: '22px', objectFit: 'contain' }} />
-            <div style={{ fontSize: '9px', fontWeight: 800, color: '#475569', letterSpacing: '0.5px', borderLeft: '1.5px solid #94a3b8', paddingLeft: '8px' }}>
+            <div style={{ fontSize: '11px', fontWeight: 800, color: '#475569', letterSpacing: '0.5px', borderLeft: '1.5px solid #94a3b8', paddingLeft: '8px' }}>
               YETKİLİ SATICI & SERVİS
             </div>
           </div>
           
-          <div style={{ fontWeight: 900, fontSize: '17px', letterSpacing: '0.4px', color: '#000' }}>
+          <div style={{ fontWeight: 900, fontSize: '18px', letterSpacing: '0.4px', color: '#000' }}>
             PROFORMA / INVOICE
           </div>
         </div>
@@ -806,9 +806,9 @@ export default function ProformaDetail() {
 
           {/* Right: Seller Details */}
           <div style={{ textAlign: 'right', display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', gap: '2px', paddingRight: '2px' }}>
-            <div style={{ fontWeight: 800, fontSize: '13.5px', letterSpacing: '-0.2px' }}>ERC SAMSUN OTOMOTİV</div>
-            <div style={{ fontWeight: 800, fontSize: '13.5px', marginTop: '-3px' }}>SAN.VE TİC.A.Ş.</div>
-            <div style={{ fontSize: '10px', marginTop: '3px', lineHeight: 1.35 }}>
+            <div style={{ fontWeight: 800, fontSize: '14px', letterSpacing: '-0.2px' }}>ERC SAMSUN OTOMOTİV</div>
+            <div style={{ fontWeight: 800, fontSize: '14px', marginTop: '-3px' }}>SAN.VE TİC.A.Ş.</div>
+            <div style={{ fontSize: '11px', marginTop: '3px', lineHeight: 1.35 }}>
               Eğercili Mah. Atatürk Bulv. No:122/3<br />
               Çarşamba / SAMSUN<br />
               Telefon : 0 362 238 06 93<br />
@@ -823,7 +823,7 @@ export default function ProformaDetail() {
           borderCollapse: 'collapse',
           border: '2px solid #000',
           marginBottom: '8px',
-          fontSize: '10px'
+          fontSize: '11px'
         }}>
           <thead>
             <tr style={{ background: '#f5f5f5', borderBottom: '2px solid #000' }}>
@@ -888,7 +888,7 @@ export default function ProformaDetail() {
             <tr style={{ background: '#f0f0f0' }}>
               <td style={{ borderRight: '1px solid #000', padding: '5px 6px', fontWeight: 800, display: 'flex', justifyContent: 'space-between' }}>
                 <span>GENEL TOPLAM</span>
-                <span style={{ fontStyle: 'italic', fontWeight: 700, fontSize: '9px' }}>{proforma.grand_total_words}</span>
+                <span style={{ fontStyle: 'italic', fontWeight: 700, fontSize: '11px' }}>{proforma.grand_total_words}</span>
               </td>
               <td style={{ borderRight: '1px solid #000', padding: '5px 6px', textAlign: 'right', fontWeight: 800 }}>
                 {proforma.grand_total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL
@@ -909,7 +909,7 @@ export default function ProformaDetail() {
           display: 'grid',
           gridTemplateColumns: '1fr 1.15fr',
           gap: '4px 14px',
-          fontSize: '10px'
+          fontSize: '11px'
         }}>
           <div style={{ display: 'flex' }}>
             <span style={{ width: '95px', fontWeight: 700 }}>MODEL YILI:</span>
@@ -942,7 +942,7 @@ export default function ProformaDetail() {
           color: '#cc0000',
           fontWeight: 800,
           textAlign: 'center',
-          fontSize: '9px',
+          fontSize: '11px',
           border: '1.5px solid #cc0000',
           padding: '4px 6px',
           marginBottom: '8px',
@@ -956,7 +956,7 @@ export default function ProformaDetail() {
           width: '100%',
           borderCollapse: 'collapse',
           border: '2px solid #000',
-          fontSize: '9px',
+          fontSize: '11px',
           marginBottom: '10px'
         }}>
           <tbody>
@@ -984,7 +984,7 @@ export default function ProformaDetail() {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          fontSize: '8.5px',
+          fontSize: '11px',
           color: '#333',
           borderTop: '1px solid #ccc',
           paddingTop: '6px'
@@ -995,7 +995,7 @@ export default function ProformaDetail() {
           </div>
           {/* Custom Stylized IVECO Logo */}
           <div style={{
-            fontSize: '22px',
+            fontSize: '24px',
             fontWeight: 900,
             fontFamily: 'Impact, Arial Black, sans-serif',
             letterSpacing: '1px',

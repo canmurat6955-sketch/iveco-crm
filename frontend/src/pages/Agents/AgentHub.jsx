@@ -246,7 +246,7 @@ export default function AgentHub() {
             right: 16,
             zIndex: 9999,
             padding: '10px 16px',
-            borderRadius: 10,
+            borderRadius: 8,
             fontSize: 13,
             fontWeight: 600,
             background: toast.type === 'error' ? '#7f1d1d' : toast.type === 'success' ? '#14532d' : '#1e293b',
@@ -269,7 +269,7 @@ export default function AgentHub() {
           gap: 12,
           marginBottom: 16,
           padding: '14px 16px',
-          borderRadius: 14,
+          borderRadius: 12,
           background: 'linear-gradient(135deg, rgba(15,23,42,0.95), rgba(30,41,59,0.9))',
           border: '1px solid rgba(56,189,248,0.25)',
         }}
@@ -355,7 +355,7 @@ export default function AgentHub() {
             key={idx}
             style={{
               padding: '10px 12px',
-              borderRadius: 10,
+              borderRadius: 8,
               background: 'rgba(15,23,42,0.85)',
               border: '1px solid rgba(148,163,184,0.18)',
             }}
@@ -401,7 +401,7 @@ export default function AgentHub() {
                 </div>
                 <span
                   style={{
-                    fontSize: 10,
+                    fontSize: 11,
                     fontWeight: 800,
                     padding: '3px 7px',
                     borderRadius: 99,
@@ -425,7 +425,7 @@ export default function AgentHub() {
               </div>
 
               {a.last_error && (
-                <div style={{ fontSize: 10, color: '#fca5a5', marginTop: 4 }}>
+                <div style={{ fontSize: 11, color: '#fca5a5', marginTop: 4 }}>
                   ⚠️ {a.last_error.slice(0, 85)}
                 </div>
               )}
@@ -440,7 +440,7 @@ export default function AgentHub() {
                   borderTop: '1px solid rgba(148,163,184,0.12)',
                 }}
               >
-                <span style={{ fontSize: 10, color: '#64748b' }}>
+                <span style={{ fontSize: 11, color: '#64748b' }}>
                   Son: {fmtTime(a.last_run_at)} • {a.avg_duration_ms}ms
                 </span>
                 <button
@@ -481,7 +481,7 @@ export default function AgentHub() {
             onClick={() => setActiveTab(tb.id)}
             style={{
               padding: '9px 14px',
-              borderRadius: 9,
+              borderRadius: 8,
               border: activeTab === tb.id ? '1px solid #38bdf8' : '1px solid rgba(148,163,184,0.2)',
               background: activeTab === tb.id ? 'rgba(56,189,248,0.16)' : 'rgba(15,23,42,0.75)',
               color: activeTab === tb.id ? '#7dd3fc' : '#cbd5e1',
@@ -518,7 +518,7 @@ export default function AgentHub() {
                   onClick={() => setTaskStatusFilter(f.v)}
                   style={{
                     padding: '6px 10px',
-                    borderRadius: 7,
+                    borderRadius: 6,
                     fontSize: 12,
                     fontWeight: 600,
                     cursor: 'pointer',
@@ -562,7 +562,7 @@ export default function AgentHub() {
                     key={t.id}
                     style={{
                       padding: 12,
-                      borderRadius: 10,
+                      borderRadius: 8,
                       background: 'rgba(30,41,59,0.75)',
                       border: '1px solid rgba(148,163,184,0.2)',
                     }}
@@ -575,7 +575,7 @@ export default function AgentHub() {
                         <span style={{ fontWeight: 700, fontSize: 14 }}>#{t.id} — {t.title}</span>
                         <span
                           style={{
-                            fontSize: 10,
+                            fontSize: 11,
                             fontWeight: 700,
                             padding: '2px 7px',
                             borderRadius: 99,
@@ -662,26 +662,26 @@ export default function AgentHub() {
                             {waUrl && (
                               <button
                                 onClick={() => handleApprove(t, waUrl)}
-                                style={{ padding: '6px 12px', borderRadius: 7, border: 'none', background: '#15803d', color: '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                                style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#15803d', color: '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                               >
                                 WHATSAPP'TA GÖNDER & ONAYLA
                               </button>
                             )}
                             <button
                               onClick={() => handleApprove(t)}
-                              style={{ padding: '6px 12px', borderRadius: 7, border: waUrl ? '1px solid #16a34a' : 'none', background: waUrl ? 'transparent' : '#16a34a', color: waUrl ? '#86efac' : '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                              style={{ padding: '6px 12px', borderRadius: 6, border: waUrl ? '1px solid #16a34a' : 'none', background: waUrl ? 'transparent' : '#16a34a', color: waUrl ? '#86efac' : '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
                               {waUrl ? '✅ ONAYLA (GÖNDERMEDEN)' : '✅ ONAYLA'}
                             </button>
                             <button
                               onClick={() => startEdit(t)}
-                              style={{ padding: '6px 12px', borderRadius: 7, border: '1px solid #38bdf8', background: 'rgba(56,189,248,0.12)', color: '#7dd3fc', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                              style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #38bdf8', background: 'rgba(56,189,248,0.12)', color: '#7dd3fc', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
                               DÜZENLE
                             </button>
                             <button
                               onClick={() => handleReject(t)}
-                              style={{ padding: '6px 12px', borderRadius: 7, border: '1px solid #ef4444', background: 'rgba(239,68,68,0.12)', color: '#fca5a5', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+                              style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #ef4444', background: 'rgba(239,68,68,0.12)', color: '#fca5a5', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
                               REDDET
                             </button>
@@ -692,7 +692,7 @@ export default function AgentHub() {
                             href={waUrl}
                             target="_blank"
                             rel="noreferrer"
-                            style={{ padding: '6px 12px', borderRadius: 7, background: '#15803d', color: '#fff', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}
+                            style={{ padding: '6px 12px', borderRadius: 6, background: '#15803d', color: '#fff', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}
                           >
                             WhatsApp Taslağını Aç
                           </a>
@@ -729,13 +729,13 @@ export default function AgentHub() {
               value={chainCity}
               onChange={(e) => setChainCity(e.target.value)}
               placeholder="Şehir (örn: Amasya)"
-              style={{ padding: '8px 10px', borderRadius: 7, background: '#0f172a', color: '#fff', border: '1px solid #334155' }}
+              style={{ padding: '8px 10px', borderRadius: 6, background: '#0f172a', color: '#fff', border: '1px solid #334155' }}
             />
             <input
               value={chainSector}
               onChange={(e) => setChainSector(e.target.value)}
               placeholder="Sektör (örn: nakliye)"
-              style={{ padding: '8px 10px', borderRadius: 7, background: '#0f172a', color: '#fff', border: '1px solid #334155' }}
+              style={{ padding: '8px 10px', borderRadius: 6, background: '#0f172a', color: '#fff', border: '1px solid #334155' }}
             />
             <label style={{ fontSize: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
               <input type="checkbox" checked={chainDryRun} onChange={(e) => setChainDryRun(e.target.checked)} />
@@ -806,7 +806,7 @@ export default function AgentHub() {
               <select
                 value={testAgentScope}
                 onChange={(e) => setTestAgentScope(e.target.value)}
-                style={{ padding: '7px 10px', borderRadius: 7, background: '#0f172a', color: '#fff', border: '1px solid #475569' }}
+                style={{ padding: '7px 10px', borderRadius: 6, background: '#0f172a', color: '#fff', border: '1px solid #475569' }}
               >
                 <option value="all">Tüm 8 Ajan (40 Test)</option>
                 {agents.map((a) => (

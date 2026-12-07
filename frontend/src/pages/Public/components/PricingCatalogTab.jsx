@@ -957,7 +957,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-          <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#fde68a' }}>
+          <div style={{ fontSize: '13px', fontWeight: 800, color: '#fde68a' }}>
             Takas + Kredi Hesaplayıcı
           </div>
           <button
@@ -969,7 +969,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               border: 'none',
               borderRadius: '6px',
               padding: '4px 10px',
-              fontSize: '0.72rem',
+              fontSize: '12px',
               fontWeight: 800,
               cursor: 'pointer'
             }}
@@ -987,7 +987,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             {/* 1. Satır: Hedef Sıfır IVECO Modeli & Mevcut Takas Aracı */}
             <div style={{ display: 'grid', gridTemplateColumns: isMobileView ? '1fr' : '1.2fr 1fr', gap: '10px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 800, color: '#7dd3fc', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 800, color: '#7dd3fc', marginBottom: '4px' }}>
                   1. Almak İstediğiniz Sıfır IVECO Modeli:
                 </label>
                 <select
@@ -1004,7 +1004,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     border: '1px solid rgba(56, 189, 248, 0.5)',
                     borderRadius: '8px',
                     color: '#fff',
-                    fontSize: '0.8rem',
+                    fontSize: '13px',
                     fontWeight: 700,
                     outline: 'none'
                   }}
@@ -1020,7 +1020,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.72rem', fontWeight: 800, color: '#fde68a', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 800, color: '#fde68a', marginBottom: '4px' }}>
                   2. Takasa Vereceğiniz Mevcut Araç (Opsiyonel):
                 </label>
                 <input
@@ -1035,7 +1035,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     border: '1px solid rgba(245, 158, 11, 0.45)',
                     borderRadius: '8px',
                     color: '#fff',
-                    fontSize: '0.8rem',
+                    fontSize: '13px',
                     outline: 'none'
                   }}
                 />
@@ -1046,7 +1046,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             <div style={{ display: 'grid', gridTemplateColumns: isMobileView ? '1fr' : '1.3fr 0.7fr', gap: '10px', alignItems: 'end' }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', flexWrap: 'wrap', gap: '4px' }}>
-                  <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#fde68a' }}>
+                  <label style={{ fontSize: '12px', fontWeight: 800, color: '#fde68a' }}>
                     3. Takas Aracınızın Tahmini Değeri (Peşinat):
                   </label>
                   <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
@@ -1058,7 +1058,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         style={{
                           padding: '3px 7px',
                           borderRadius: '6px',
-                          fontSize: '0.68rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           cursor: 'pointer',
                           background: Number(tradeInValue) === preset ? '#f59e0b' : 'rgba(255,255,255,0.08)',
@@ -1085,7 +1085,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     border: '1px solid rgba(245, 158, 11, 0.5)',
                     borderRadius: '8px',
                     color: '#fde68a',
-                    fontSize: '0.88rem',
+                    fontSize: '14px',
                     fontWeight: 800,
                     outline: 'none'
                   }}
@@ -1094,7 +1094,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', gap: '6px', flexWrap: 'wrap' }}>
-                  <label style={{ fontSize: '0.72rem', fontWeight: 800, color: '#7dd3fc' }}>
+                  <label style={{ fontSize: '12px', fontWeight: 800, color: '#7dd3fc' }}>
                     4. Kredi Vadesi & Erteleme Seçimi:
                   </label>
                   <button
@@ -1107,7 +1107,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     style={{
                       padding: '3px 8px',
                       borderRadius: '6px',
-                      fontSize: '0.67rem',
+                      fontSize: '11px',
                       fontWeight: 900,
                       cursor: 'pointer',
                       background: inlineGraceMonths === 6 ? 'rgba(245, 158, 11, 0.3)' : 'rgba(255,255,255,0.08)',
@@ -1127,7 +1127,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       style={{
                         padding: '9px 6px',
                         borderRadius: '8px',
-                        fontSize: '0.76rem',
+                        fontSize: '12px',
                         fontWeight: 800,
                         cursor: 'pointer',
                         background: tradeInTerm === t ? 'linear-gradient(135deg, #0284c7, #004B93)' : 'rgba(15, 28, 50, 0.9)',
@@ -1146,7 +1146,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             <div style={{
               background: 'rgba(15, 28, 50, 0.85)',
               border: uploadedPhotoCount === 4 ? '1.5px solid #10b981' : '1px dashed rgba(245, 158, 11, 0.5)',
-              borderRadius: '10px',
+              borderRadius: '8px',
               padding: isMobileView ? '10px' : '12px'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
@@ -1154,7 +1154,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   5. Takasla Fiyat Almak İçin Gerekli 4 Resim (1 Dışarıdan • 1 İçeriden • KM • Ruhsat):
                 </div>
                 <span style={{
-                  fontSize: '0.7rem',
+                  fontSize: '11px',
                   fontWeight: 900,
                   padding: '2px 8px',
                   borderRadius: '999px',
@@ -1186,12 +1186,12 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                        <span style={{ fontSize: '0.73rem', fontWeight: 800, color: uploaded ? '#34d399' : '#f8fafc' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 800, color: uploaded ? '#34d399' : '#f8fafc' }}>
                           {slot.icon} {slot.label}
                         </span>
-                        {uploaded && <span style={{ fontSize: '0.68rem', color: '#10b981', fontWeight: 900 }}>✓</span>}
+                        {uploaded && <span style={{ fontSize: '11px', color: '#10b981', fontWeight: 900 }}>✓</span>}
                       </div>
-                      <div style={{ fontSize: '0.65rem', color: '#94a3b8' }}>
+                      <div style={{ fontSize: '11px', color: '#94a3b8' }}>
                         {slot.desc}
                       </div>
                       {uploaded ? (
@@ -1201,12 +1201,12 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             alt={slot.label}
                             style={{ width: '38px', height: '30px', objectFit: 'cover', borderRadius: '4px', border: '1px solid #10b981' }}
                           />
-                          <span style={{ fontSize: '0.66rem', color: '#6ee7b7', fontWeight: 800 }}>Yüklendi (Değiştir)</span>
+                          <span style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 800 }}>Yüklendi (Değiştir)</span>
                         </div>
                       ) : (
                         <div style={{
                           marginTop: '3px',
-                          fontSize: '0.68rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           color: '#38bdf8',
                           display: 'flex',
@@ -1232,7 +1232,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             <div style={{
               background: 'rgba(15, 23, 42, 0.88)',
               border: '1px solid rgba(56, 189, 248, 0.38)',
-              borderRadius: '10px',
+              borderRadius: '8px',
               padding: isMobileView ? '10px' : '12px 16px',
               display: 'flex',
               flexDirection: isMobileView ? 'column' : 'row',
@@ -1251,21 +1251,21 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 alignItems: 'center'
               }}>
                 <div>
-                  <div style={{ fontSize: '0.65rem', color: '#94a3b8', fontWeight: 700 }}>SIFIR ARAÇ BEDELİ</div>
+                  <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>SIFIR ARAÇ BEDELİ</div>
                   <div style={{ fontSize: isMobileView ? '0.84rem' : '0.9rem', fontWeight: 800, color: '#fff' }}>
                     {tradeInCalc.vehiclePrice.toLocaleString('tr-TR')} TL
                   </div>
                 </div>
                 {!isMobileView && <div style={{ color: '#64748b', fontWeight: 900 }}>−</div>}
                 <div>
-                  <div style={{ fontSize: '0.65rem', color: '#fde68a', fontWeight: 700 }}>TAKAS PEŞİNATINIZ</div>
+                  <div style={{ fontSize: '11px', color: '#fde68a', fontWeight: 700 }}>TAKAS PEŞİNATINIZ</div>
                   <div style={{ fontSize: isMobileView ? '0.84rem' : '0.9rem', fontWeight: 800, color: '#fbbf24' }}>
                     {tradeInCalc.safeTradeVal.toLocaleString('tr-TR')} TL
                   </div>
                 </div>
                 {!isMobileView && <div style={{ color: '#64748b', fontWeight: 900 }}>=</div>}
                 <div>
-                  <div style={{ fontSize: '0.65rem', color: '#7dd3fc', fontWeight: 700 }}>KREDİLENDİRİLECEK FARK</div>
+                  <div style={{ fontSize: '11px', color: '#7dd3fc', fontWeight: 700 }}>KREDİLENDİRİLECEK FARK</div>
                   <div style={{ fontSize: isMobileView ? '0.88rem' : '0.95rem', fontWeight: 900, color: '#38bdf8' }}>
                     {tradeInCalc.remainingPrincipal.toLocaleString('tr-TR')} TL
                   </div>
@@ -1276,7 +1276,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   borderRadius: '8px',
                   padding: isMobileView ? '5px 8px' : '6px 12px'
                 }}>
-                  <div style={{ fontSize: '0.63rem', color: '#6ee7b7', fontWeight: 800 }}>
+                  <div style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 800 }}>
                     {tradeInCalc.graceMonths === 6 ? `6 AY ERTELEME + ${tradeInCalc.term} TAKSİT` : `${tradeInCalc.term} AY TAKSİT`} {tradeInCalc.isZeroInterest ? '(%0 FAİZ!)' : `(%${tradeInCalc.appliedRatePct.toFixed(2)})`}
                   </div>
                   <div style={{ fontSize: isMobileView ? '0.9rem' : '1.02rem', fontWeight: 900, color: '#34d399' }}>
@@ -1315,9 +1315,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     background: 'rgba(16, 185, 129, 0.2)',
                     color: '#6ee7b7',
                     border: '1.5px solid rgba(16, 185, 129, 0.55)',
-                    borderRadius: '9px',
+                    borderRadius: '8px',
                     padding: '10px 14px',
-                    fontSize: '0.78rem',
+                    fontSize: '12px',
                     fontWeight: 900,
                     cursor: 'pointer',
                     display: 'inline-flex',
@@ -1339,9 +1339,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       : 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
                     color: uploadedPhotoCount === 4 ? '#fff' : '#0f172a',
                     border: 'none',
-                    borderRadius: '9px',
+                    borderRadius: '8px',
                     padding: '10px 14px',
-                    fontSize: '0.78rem',
+                    fontSize: '12px',
                     fontWeight: 800,
                     cursor: 'pointer',
                     display: 'inline-flex',
@@ -1381,7 +1381,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 border: '1px solid rgba(56, 189, 248, 0.45)',
                 borderRadius: '8px',
                 color: '#fff',
-                fontSize: '0.8rem',
+                fontSize: '13px',
                 outline: 'none'
               }}
             >
@@ -1400,7 +1400,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 border: '1px solid rgba(56, 189, 248, 0.45)',
                 borderRadius: '8px',
                 color: '#fff',
-                fontSize: '0.8rem',
+                fontSize: '13px',
                 outline: 'none'
               }}
             >
@@ -1421,7 +1421,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 border: 'none',
                 borderRadius: '8px',
                 padding: '9px 16px',
-                fontSize: '0.8rem',
+                fontSize: '13px',
                 fontWeight: 800,
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -1463,7 +1463,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             padding: isMobileView ? '9px 34px 9px 34px' : '10px 36px 10px 36px',
             background: 'rgba(15, 23, 42, 0.92)',
             border: '1.5px solid rgba(56, 189, 248, 0.42)',
-            borderRadius: '10px',
+            borderRadius: '8px',
             color: '#ffffff',
             fontSize: isMobileView ? '0.78rem' : '0.84rem',
             fontWeight: 700,
@@ -1485,7 +1485,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               color: '#cbd5e1',
               borderRadius: '6px',
               padding: '2px 7px',
-              fontSize: '0.7rem',
+              fontSize: '11px',
               fontWeight: 800,
               cursor: 'pointer'
             }}
@@ -1515,9 +1515,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 background: selectedCategory === 'all' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(15, 23, 42, 0.7)',
                 color: selectedCategory === 'all' ? '#7dd3fc' : '#cbd5e1',
                 border: '1px solid rgba(148, 163, 184, 0.3)',
-                borderRadius: '7px',
+                borderRadius: '6px',
                 padding: '3px 9px',
-                fontSize: '0.68rem',
+                fontSize: '11px',
                 fontWeight: 800,
                 cursor: 'pointer'
               }}
@@ -1561,7 +1561,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       : 'rgba(30, 48, 80, 0.92)',
                     color: '#fff',
                     border: isSelected ? '2px solid #fde047' : '1px solid rgba(148, 163, 184, 0.32)',
-                    borderRadius: '11px',
+                    borderRadius: '12px',
                     padding: isMobileView ? '6px 6px' : '8px 8px',
                     cursor: 'pointer',
                     textAlign: 'center',
@@ -1579,7 +1579,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     width: '100%',
                     height: isMobileView ? '34px' : '44px',
                     background: '#ffffff',
-                    borderRadius: '7px',
+                    borderRadius: '6px',
                     padding: '2px 5px',
                     display: 'flex',
                     alignItems: 'center',
@@ -1650,7 +1650,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         <div style={{
           background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(15, 23, 42, 0.94) 100%)',
           border: '1.5px solid rgba(16, 185, 129, 0.5)',
-          borderRadius: '11px',
+          borderRadius: '12px',
           padding: isMobileView ? '8px 10px' : '11px 16px',
           marginBottom: isMobileView ? '10px' : '14px',
           display: 'flex',
@@ -1668,7 +1668,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               {referralBannerInfo.title}
             </div>
             {!isMobileView && (
-              <div style={{ fontSize: '0.73rem', color: '#cbd5e1', marginTop: '2px', lineHeight: 1.35 }}>
+              <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px', lineHeight: 1.35 }}>
                 {referralBannerInfo.desc}
               </div>
             )}
@@ -1707,7 +1707,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         <div style={{
           background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.94) 100%)',
           border: '2px solid rgba(56, 189, 248, 0.55)',
-          borderRadius: '14px',
+          borderRadius: '12px',
           padding: isMobileView ? '12px' : '15px 18px',
           marginBottom: '14px',
           boxShadow: '0 8px 24px rgba(2, 132, 199, 0.2)',
@@ -1720,7 +1720,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               <div style={{ fontSize: isMobileView ? '0.84rem' : '0.95rem', fontWeight: 900, color: '#fde047' }}>
                 3.5 Ton Kamyonet — 3 Adımda Aracınızı Seçin
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>
+              <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
                 Önce teker tipini, sonra şasi boyunu, en son vites tipini seçin; aradığınız aracın net fiyatı ve taksiti anında açılsın.
               </div>
             </div>
@@ -1737,9 +1737,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     background: 'rgba(255,255,255,0.08)',
                     border: '1px solid rgba(255,255,255,0.2)',
                     color: '#e2e8f0',
-                    borderRadius: '7px',
+                    borderRadius: '6px',
                     padding: '5px 9px',
-                    fontSize: '0.68rem',
+                    fontSize: '11px',
                     fontWeight: 800,
                     cursor: 'pointer'
                   }}
@@ -1754,7 +1754,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   background: showAllKamyonetList ? 'rgba(16, 185, 129, 0.25)' : 'rgba(15, 23, 42, 0.85)',
                   border: showAllKamyonetList ? '1.5px solid #10b981' : '1px solid rgba(148, 163, 184, 0.35)',
                   color: showAllKamyonetList ? '#4ade80' : '#93c5fd',
-                  borderRadius: '7px',
+                  borderRadius: '6px',
                   padding: '5px 10px',
                   fontSize: '0.69rem',
                   fontWeight: 800,
@@ -1770,7 +1770,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             <>
               {/* 1. ADIM: TEKER / KABİN TİPİ */}
               <div>
-                <div style={{ fontSize: '0.76rem', fontWeight: 900, color: '#38bdf8', marginBottom: '6px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 900, color: '#38bdf8', marginBottom: '6px' }}>
                   1. ADIM — Teker / Kabin Tipi Seçin:
                 </div>
                 <div style={{
@@ -1828,7 +1828,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         }}
                         style={{
                           padding: isMobileView ? '10px 12px' : '11px 12px',
-                          borderRadius: '10px',
+                          borderRadius: '8px',
                           border: active ? '2px solid #4ade80' : '1px solid rgba(148, 163, 184, 0.3)',
                           background: active
                             ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
@@ -1843,11 +1843,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                          <span style={{ fontSize: '0.84rem', fontWeight: 900, color: active ? '#4ade80' : '#f8fafc' }}>
+                          <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#4ade80' : '#f8fafc' }}>
                             {opt.icon} {opt.title}
                           </span>
                           <span style={{
-                            fontSize: '0.62rem',
+                            fontSize: '11px',
                             fontWeight: 800,
                             padding: '2px 6px',
                             borderRadius: '999px',
@@ -1857,7 +1857,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             {active ? '✓ Seçildi' : opt.badge}
                           </span>
                         </div>
-                        <div style={{ fontSize: '0.7rem', color: '#cbd5e1', fontWeight: 600 }}>
+                        <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 600 }}>
                           {opt.sub}
                         </div>
                       </button>
@@ -1872,7 +1872,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   paddingTop: '10px',
                   borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
                 }}>
-                  <div style={{ fontSize: '0.76rem', fontWeight: 900, color: '#fde047', marginBottom: '6px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#fde047', marginBottom: '6px' }}>
                     2. ADIM — Şasi Boyu (Kasa Uzunluğu) Seçin:
                   </div>
                   <div style={{
@@ -1942,7 +1942,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                           style={{
                             padding: isMobileView ? '10px 12px' : '11px 12px',
-                            borderRadius: '10px',
+                            borderRadius: '8px',
                             border: active ? '2px solid #fde047' : '1px solid rgba(148, 163, 184, 0.3)',
                             background: active
                               ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
@@ -1957,19 +1957,19 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '0.84rem', fontWeight: 900, color: active ? '#fde047' : '#ffffff' }}>
+                            <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#fde047' : '#ffffff' }}>
                               {sOpt.title}
                             </span>
                             {active && (
-                              <span style={{ fontSize: '0.63rem', background: '#fde047', color: '#0f172a', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
+                              <span style={{ fontSize: '11px', background: '#fde047', color: '#0f172a', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
                                ✓ Seçildi
                               </span>
                             )}
                           </div>
-                          <div style={{ fontSize: '0.74rem', color: '#86efac', fontWeight: 800 }}>
+                          <div style={{ fontSize: '12px', color: '#86efac', fontWeight: 800 }}>
                             {sOpt.kasa}
                           </div>
-                          <div style={{ fontSize: '0.67rem', color: '#94a3b8', fontWeight: 600 }}>
+                          <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>
                             {sOpt.sub}
                           </div>
                         </button>
@@ -1985,7 +1985,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   paddingTop: '10px',
                   borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
                 }}>
-                  <div style={{ fontSize: '0.76rem', fontWeight: 900, color: '#4ade80', marginBottom: '6px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', marginBottom: '6px' }}>
                     3. ADIM (SON SEÇİM) — Vites Tipini Seçin:
                   </div>
                   <div style={{
@@ -2043,7 +2043,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                           style={{
                             padding: isMobileView ? '10px 12px' : '11px 12px',
-                            borderRadius: '10px',
+                            borderRadius: '8px',
                             border: active ? '2px solid #22c55e' : '1px solid rgba(148, 163, 184, 0.3)',
                             background: active
                               ? 'linear-gradient(135deg, rgba(34, 197, 94, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
@@ -2058,11 +2058,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '0.84rem', fontWeight: 900, color: active ? '#4ade80' : '#ffffff' }}>
+                            <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#4ade80' : '#ffffff' }}>
                               {gOpt.icon} {gOpt.title}
                             </span>
                             {active && (
-                              <span style={{ fontSize: '0.63rem', background: '#22c55e', color: '#052e16', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
+                              <span style={{ fontSize: '11px', background: '#22c55e', color: '#052e16', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
                                ✓ Seçildi
                               </span>
                             )}
@@ -2086,7 +2086,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         <div style={{
           background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.94) 100%)',
           border: '2px solid rgba(56, 189, 248, 0.55)',
-          borderRadius: '14px',
+          borderRadius: '12px',
           padding: isMobileView ? '12px' : '15px 18px',
           marginBottom: '14px',
           boxShadow: '0 8px 24px rgba(2, 132, 199, 0.2)',
@@ -2099,7 +2099,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               <div style={{ fontSize: isMobileView ? '0.84rem' : '0.95rem', fontWeight: 900, color: '#fde047' }}>
                 Daily 7 Ton Kamyon (70C) — Şasi Boyu ve Vites Seçin
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>
+              <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
                 Önce Kısa / Orta / Uzun şasi boyunu (veya 19.6 m³ Panelvanı), ardından vites tipini seçin; aradığınız aracın net fiyatı ve taksiti anında açılsın.
               </div>
             </div>
@@ -2115,9 +2115,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     background: 'rgba(255,255,255,0.08)',
                     border: '1px solid rgba(255,255,255,0.2)',
                     color: '#e2e8f0',
-                    borderRadius: '7px',
+                    borderRadius: '6px',
                     padding: '5px 9px',
-                    fontSize: '0.68rem',
+                    fontSize: '11px',
                     fontWeight: 800,
                     cursor: 'pointer'
                   }}
@@ -2132,7 +2132,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   background: showAllDaily70List ? 'rgba(16, 185, 129, 0.25)' : 'rgba(15, 23, 42, 0.85)',
                   border: showAllDaily70List ? '1.5px solid #10b981' : '1px solid rgba(148, 163, 184, 0.35)',
                   color: showAllDaily70List ? '#4ade80' : '#93c5fd',
-                  borderRadius: '7px',
+                  borderRadius: '6px',
                   padding: '5px 10px',
                   fontSize: '0.69rem',
                   fontWeight: 800,
@@ -2148,7 +2148,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             <>
               {/* 1. ADIM: KISA / ORTA / UZUN ŞASİ (VEYA DEV PANELVAN) SEÇİMİ */}
               <div>
-                <div style={{ fontSize: '0.76rem', fontWeight: 900, color: '#38bdf8', marginBottom: '6px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 900, color: '#38bdf8', marginBottom: '6px' }}>
                   1. ADIM — Şasi Boyu (Kısa / Orta / Uzun) Seçin:
                 </div>
                 <div style={{
@@ -2200,7 +2200,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         }}
                         style={{
                           padding: isMobileView ? '10px 12px' : '11px 12px',
-                          borderRadius: '10px',
+                          borderRadius: '8px',
                           border: active ? '2px solid #fde047' : '1px solid rgba(148, 163, 184, 0.3)',
                           background: active
                             ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
@@ -2215,11 +2215,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                          <span style={{ fontSize: '0.83rem', fontWeight: 900, color: active ? '#fde047' : '#ffffff' }}>
+                          <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#fde047' : '#ffffff' }}>
                             {sOpt.title}
                           </span>
                           <span style={{
-                            fontSize: '0.6rem',
+                            fontSize: '11px',
                             fontWeight: 800,
                             padding: '2px 6px',
                             borderRadius: '999px',
@@ -2229,10 +2229,10 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             {active ? '✓ Seçildi' : sOpt.badge}
                           </span>
                         </div>
-                        <div style={{ fontSize: '0.73rem', color: '#86efac', fontWeight: 800 }}>
+                        <div style={{ fontSize: '12px', color: '#86efac', fontWeight: 800 }}>
                           {sOpt.kasa}
                         </div>
-                        <div style={{ fontSize: '0.67rem', color: '#94a3b8', fontWeight: 600 }}>
+                        <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>
                           {sOpt.sub}
                         </div>
                       </button>
@@ -2247,7 +2247,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   paddingTop: '10px',
                   borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
                 }}>
-                  <div style={{ fontSize: '0.76rem', fontWeight: 900, color: '#4ade80', marginBottom: '6px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', marginBottom: '6px' }}>
                     2. ADIM (SON SEÇİM) — Vites Tipini Seçin:
                   </div>
                   <div style={{
@@ -2296,7 +2296,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                           style={{
                             padding: isMobileView ? '10px 12px' : '11px 12px',
-                            borderRadius: '10px',
+                            borderRadius: '8px',
                             border: active ? '2px solid #22c55e' : '1px solid rgba(148, 163, 184, 0.3)',
                             background: active
                               ? 'linear-gradient(135deg, rgba(34, 197, 94, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
@@ -2311,11 +2311,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '0.84rem', fontWeight: 900, color: active ? '#4ade80' : '#ffffff' }}>
+                            <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#4ade80' : '#ffffff' }}>
                               {gOpt.icon} {gOpt.title}
                             </span>
                             {active && (
-                              <span style={{ fontSize: '0.63rem', background: '#22c55e', color: '#052e16', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
+                              <span style={{ fontSize: '11px', background: '#22c55e', color: '#052e16', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
                                ✓ Seçildi
                               </span>
                             )}
@@ -2341,11 +2341,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         <div style={{
           marginBottom: '10px',
           padding: '8px 12px',
-          borderRadius: '10px',
+          borderRadius: '8px',
           background: 'rgba(16, 185, 129, 0.16)',
           border: '1px solid rgba(16, 185, 129, 0.45)',
           color: '#86efac',
-          fontSize: '0.78rem',
+          fontSize: '12px',
           fontWeight: 900,
           display: 'flex',
           alignItems: 'center',
@@ -2354,7 +2354,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           gap: '6px'
         }}>
           <span>✅ Seçiminize Uygun {selectedCategory === 'daily70' ? 'Daily 7 Ton Kamyon' : 'Kamyonet'} Modeli Aşağıda Hazır:</span>
-          <span style={{ fontSize: '0.7rem', color: '#fde047' }}>
+          <span style={{ fontSize: '11px', color: '#fde047' }}>
             Taksit hesaplayabilir veya Can Murat’a son dip fiyatı sorabilirsiniz
           </span>
         </div>
@@ -2506,7 +2506,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     ? '1.5px solid rgba(16, 185, 129, 0.55)'
                     : '1.5px solid rgba(125, 211, 252, 0.28)',
                 boxShadow: '0 8px 24px rgba(8, 15, 30, 0.25)',
-                borderRadius: '14px',
+                borderRadius: '12px',
                 padding: isMobileView ? '14px' : '15px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -2519,7 +2519,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               {/* Üst Rozetler */}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', gap: '6px', flexWrap: 'wrap' }}>
                 <span style={{
-                  fontSize: '0.67rem',
+                  fontSize: '11px',
                   fontWeight: 800,
                   background: 'rgba(2, 132, 199, 0.25)',
                   color: '#7dd3fc',
@@ -2531,7 +2531,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 </span>
                 {partnerPricing ? (
                   <span style={{
-                    fontSize: '0.67rem',
+                    fontSize: '11px',
                     fontWeight: 900,
                     background: 'rgba(16, 185, 129, 0.25)',
                     color: '#4ade80',
@@ -2543,7 +2543,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   </span>
                 ) : vehicle.cashDiscount > 0 && vehicle.currency !== 'EUR' ? (
                   <span style={{
-                    fontSize: '0.67rem',
+                    fontSize: '11px',
                     fontWeight: 900,
                     background: 'rgba(34, 197, 94, 0.2)',
                     color: '#4ade80',
@@ -2555,7 +2555,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   </span>
                 ) : vehicle.isCustomPrice ? (
                   <span style={{
-                    fontSize: '0.67rem',
+                    fontSize: '11px',
                     fontWeight: 800,
                     background: 'rgba(245, 158, 11, 0.2)',
                     color: '#fbbf24',
@@ -2575,10 +2575,10 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     <h3 style={{ fontSize: isMobileView ? '1.06rem' : '1.02rem', fontWeight: 900, color: '#ffffff', margin: '0 0 4px', lineHeight: 1.25 }}>
                       {friendlyInfo.title}
                     </h3>
-                    <div style={{ fontSize: '0.76rem', color: '#86efac', fontWeight: 800, lineHeight: 1.3 }}>
+                    <div style={{ fontSize: '12px', color: '#86efac', fontWeight: 800, lineHeight: 1.3 }}>
                       {friendlyInfo.subtitle}
                     </div>
-                    <div style={{ fontSize: '0.65rem', color: '#94a3b8', marginTop: '3px', fontWeight: 600 }}>
+                    <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '3px', fontWeight: 600 }}>
                       Fabrika Kodu: {vehicle.model}
                     </div>
                   </div>
@@ -2587,7 +2587,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       style={{
                         width: isMobileView ? '76px' : '72px',
                         height: isMobileView ? '52px' : '50px',
-                        borderRadius: '10px',
+                        borderRadius: '8px',
                         background: '#ffffff',
                         border: '2px solid rgba(56, 189, 248, 0.65)',
                         boxShadow: '0 4px 12px rgba(0, 0, 0, 0.35)',
@@ -2608,7 +2608,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           width: '100%',
                           height: '100%',
                           objectFit: 'cover',
-                          borderRadius: '7px',
+                          borderRadius: '6px',
                           display: 'block'
                         }}
                       />
@@ -2621,13 +2621,13 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               <div style={{
                 background: 'rgba(15, 23, 42, 0.78)',
                 border: partnerPricing ? '1px solid rgba(16, 185, 129, 0.45)' : '1px solid rgba(148, 163, 184, 0.24)',
-                borderRadius: '10px',
+                borderRadius: '8px',
                 padding: isMobileView ? '11px 12px' : '10px 12px',
                 marginBottom: '10px'
               }}>
                 {vehicle.isCustomPrice ? (
                   <div style={{ textAlign: 'center', padding: '4px 0' }}>
-                    <div style={{ fontSize: '0.68rem', color: '#fbbf24', fontWeight: 800, textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '11px', color: '#fbbf24', fontWeight: 800, textTransform: 'uppercase' }}>
                       10 TEKER PROJEYE ÖZEL ŞANTİYE FİYATI
                     </div>
                     <div style={{ fontSize: isMobileView ? '1.04rem' : '0.98rem', fontWeight: 900, color: '#fef08a', marginTop: '2px' }}>
@@ -2637,12 +2637,12 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 ) : vehicle.currency === 'EUR' ? (
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '4px' }}>
                     <div>
-                      <div style={{ fontSize: '0.7rem', color: '#7dd3fc', fontWeight: 800 }}>
+                      <div style={{ fontSize: '11px', color: '#7dd3fc', fontWeight: 800 }}>
                         {partnerPricing ? `NET ${partnerProtocol.shortName.toUpperCase()} FİYATI` : 'NET EURO FİYATI'}
                       </div>
                       <div style={{ fontSize: isMobileView ? '1.2rem' : '1.12rem', color: '#38bdf8', fontWeight: 900 }}>
                         €{(partnerPricing ? partnerPricing.finalEur : (vehicle.eurPrice || vehicle.cashPrice)).toLocaleString('tr-TR')}{' '}
-                        <span style={{ fontSize: '0.84rem', color: '#4ade80', fontWeight: 800 }}>
+                        <span style={{ fontSize: '13px', color: '#4ade80', fontWeight: 800 }}>
                           ({(partnerPricing ? partnerPricing.finalTl : Math.round((vehicle.eurPrice || vehicle.cashPrice) * tcmbEurRate)).toLocaleString('tr-TR')} TL)
                         </span>
                       </div>
@@ -2651,10 +2651,10 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 ) : partnerPricing ? (
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px' }}>
                     <div>
-                      <span style={{ fontSize: '0.7rem', color: '#4ade80', fontWeight: 900, display: 'block' }}>
+                      <span style={{ fontSize: '11px', color: '#4ade80', fontWeight: 900, display: 'block' }}>
                         NET {partnerProtocol.shortName.toUpperCase()} ÜYE FİYATI:
                       </span>
-                      <span style={{ fontSize: '0.74rem', color: '#94a3b8', textDecoration: 'line-through' }}>
+                      <span style={{ fontSize: '12px', color: '#94a3b8', textDecoration: 'line-through' }}>
                         {partnerPricing.baseCash.toLocaleString('tr-TR')} TL
                       </span>
                     </div>
@@ -2665,11 +2665,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 ) : vehicle.campaignPrice ? (
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: '4px' }}>
                     <div>
-                      <span style={{ fontSize: '0.72rem', color: vehicle.cashDiscount > 0 ? '#4ade80' : '#38bdf8', fontWeight: 900, display: 'block' }}>
+                      <span style={{ fontSize: '12px', color: vehicle.cashDiscount > 0 ? '#4ade80' : '#38bdf8', fontWeight: 900, display: 'block' }}>
                         {vehicle.cashDiscount > 0 ? 'NAKİT / PEŞİN FİYATI:' : 'NET FİYAT (KDV Dahil):'}
                       </span>
                       {vehicle.cashDiscount > 0 && (
-                        <span style={{ fontSize: '0.74rem', color: '#94a3b8', textDecoration: 'line-through' }}>
+                        <span style={{ fontSize: '12px', color: '#94a3b8', textDecoration: 'line-through' }}>
                           Liste / Kredili: {vehicle.campaignPrice.toLocaleString('tr-TR')} TL
                         </span>
                       )}
@@ -2679,7 +2679,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     </span>
                   </div>
                 ) : (
-                  <div style={{ textAlign: 'center', color: '#7dd3fc', fontWeight: 700, fontSize: '0.85rem' }}>
+                  <div style={{ textAlign: 'center', color: '#7dd3fc', fontWeight: 700, fontSize: '14px' }}>
                     Özel Teklif İçin Danışınız
                   </div>
                 )}
@@ -2702,11 +2702,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       flexWrap: 'wrap'
                     }}>
                       {vatShieldTl > 0 ? (
-                        <span style={{ fontSize: '0.71rem', color: '#fcd34d', fontWeight: 800 }}>
+                        <span style={{ fontSize: '11px', color: '#fcd34d', fontWeight: 800 }}>
                           🧾 Vergiden Düşülen %20 KDV: ~{vatShieldTl.toLocaleString('tr-TR')} TL
                         </span>
                       ) : (
-                        <span style={{ fontSize: '0.7rem', color: '#93c5fd', fontWeight: 700 }}>
+                        <span style={{ fontSize: '11px', color: '#93c5fd', fontWeight: 700 }}>
                           💶 TCMB Kur: 1 € = {tcmbEurRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL
                         </span>
                       )}
@@ -2745,7 +2745,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     <div
                       onClick={() => handleVehicleQuote(vehicle)}
                       style={{
-                        fontSize: '0.68rem',
+                        fontSize: '11px',
                         color: '#86efac',
                         fontWeight: 800,
                         cursor: 'pointer',
@@ -2766,7 +2766,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '6px',
-                    fontSize: '0.73rem',
+                    fontSize: '12px',
                     color: '#e2e8f0'
                   }}>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5px', background: 'rgba(15, 23, 42, 0.55)', padding: '7px 8px', borderRadius: '8px' }}>
@@ -2782,7 +2782,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         border: '1px solid rgba(16, 185, 129, 0.35)',
                         borderRadius: '8px',
                         padding: '6px 8px',
-                        fontSize: '0.68rem',
+                        fontSize: '11px',
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '3px'
@@ -2810,7 +2810,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               color: '#fde68a',
                               borderRadius: '6px',
                               padding: '5px 8px',
-                              fontSize: '0.67rem',
+                              fontSize: '11px',
                               fontWeight: 800,
                               cursor: 'pointer'
                             }}
@@ -2827,7 +2827,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               color: '#6ee7b7',
                               borderRadius: '6px',
                               padding: '5px 8px',
-                              fontSize: '0.67rem',
+                              fontSize: '11px',
                               fontWeight: 800,
                               cursor: 'pointer'
                             }}
@@ -2846,7 +2846,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 <div style={{
                   background: 'rgba(15, 23, 42, 0.96)',
                   border: inlineCalcCurrency === 'EUR' ? '1.5px solid #60a5fa' : '1.5px solid #38bdf8',
-                  borderRadius: '11px',
+                  borderRadius: '12px',
                   padding: '10px 11px',
                   marginBottom: '10px',
                   display: 'flex',
@@ -2854,7 +2854,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   gap: '8px'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '0.74rem', fontWeight: 900, color: inlineCalcCurrency === 'EUR' ? '#93c5fd' : '#38bdf8' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 900, color: inlineCalcCurrency === 'EUR' ? '#93c5fd' : '#38bdf8' }}>
                       {inlineCalcCurrency === 'EUR'
                         ? '🇪🇺 İhracatçı Euro (€) Kredi & Takas Hesaplayıcı'
                         : `💳 ${lockedBank ? `${lockedBank.shortName} Kredi` : 'Taksit & Takas'} Hesaplayıcı`}
@@ -2866,9 +2866,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         background: 'rgba(255,255,255,0.1)',
                         border: 'none',
                         color: '#cbd5e1',
-                        borderRadius: '5px',
+                        borderRadius: '4px',
                         padding: '2px 7px',
-                        fontSize: '0.68rem',
+                        fontSize: '11px',
                         fontWeight: 800,
                         cursor: 'pointer'
                       }}
@@ -2927,7 +2927,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     <>
                       {/* Euro Peşinat / Takas Seçimi */}
                       <div>
-                        <div style={{ fontSize: '0.7rem', color: '#fde68a', fontWeight: 800, marginBottom: '4px' }}>
+                        <div style={{ fontSize: '11px', color: '#fde68a', fontWeight: 800, marginBottom: '4px' }}>
                           1. Euro (€) Peşinat veya Takas Değeriniz:
                         </div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '6px' }}>
@@ -2939,7 +2939,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               style={{
                                 padding: '4px 7px',
                                 borderRadius: '6px',
-                                fontSize: '0.67rem',
+                                fontSize: '11px',
                                 fontWeight: 800,
                                 cursor: 'pointer',
                                 background: Number(eurTradeInValue) === preset ? '#f59e0b' : 'rgba(255,255,255,0.08)',
@@ -2963,9 +2963,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             padding: '7px 10px',
                             background: 'rgba(2, 6, 23, 0.9)',
                             border: '1px solid rgba(96, 165, 250, 0.45)',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             color: '#fde047',
-                            fontSize: '0.82rem',
+                            fontSize: '13px',
                             fontWeight: 900
                           }}
                         />
@@ -2973,7 +2973,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
                       {/* Euro Ödeme Başlangıcı: Hemen Taksit vs 6 Ay Erteleme */}
                       <div>
-                        <div style={{ fontSize: '0.7rem', color: '#fbbf24', fontWeight: 800, marginBottom: '4px' }}>
+                        <div style={{ fontSize: '11px', color: '#fbbf24', fontWeight: 800, marginBottom: '4px' }}>
                           2. Ödeme Başlangıcı (Kuveyt Türk / Garanti BBVA):
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', gap: '5px' }}>
@@ -2982,8 +2982,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             onClick={() => setInlineEurGraceMonths(0)}
                             style={{
                               padding: '6px 6px',
-                              borderRadius: '7px',
-                              fontSize: '0.67rem',
+                              borderRadius: '6px',
+                              fontSize: '11px',
                               fontWeight: 900,
                               cursor: 'pointer',
                               background: inlineEurGraceMonths === 0 ? 'rgba(37, 99, 235, 0.35)' : 'rgba(255,255,255,0.06)',
@@ -3001,8 +3001,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             }}
                             style={{
                               padding: '6px 6px',
-                              borderRadius: '7px',
-                              fontSize: '0.67rem',
+                              borderRadius: '6px',
+                              fontSize: '11px',
                               fontWeight: 900,
                               cursor: 'pointer',
                               background: inlineEurGraceMonths === 6 ? 'rgba(245, 158, 11, 0.28)' : 'rgba(255,255,255,0.06)',
@@ -3017,7 +3017,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
                       {/* Euro Vade Seçimi */}
                       <div>
-                        <div style={{ fontSize: '0.7rem', color: '#93c5fd', fontWeight: 800, marginBottom: '4px' }}>
+                        <div style={{ fontSize: '11px', color: '#93c5fd', fontWeight: 800, marginBottom: '4px' }}>
                           3. Euro (€) Taksit Sayısı Seçin:
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '4px' }}>
@@ -3041,8 +3041,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               onClick={() => setEurLoanTerm(item.t)}
                               style={{
                                 padding: '6px 4px',
-                                borderRadius: '7px',
-                                fontSize: '0.68rem',
+                                borderRadius: '6px',
+                                fontSize: '11px',
                                 fontWeight: 900,
                                 cursor: 'pointer',
                                 background: activeEurTerm === item.t ? '#2563eb' : 'rgba(255,255,255,0.07)',
@@ -3066,19 +3066,19 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         flexDirection: 'column',
                         gap: '3px'
                       }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.71rem', color: '#cbd5e1' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#cbd5e1' }}>
                           <span>Araç Euro Karşılığı:</span>
                           <strong>~€{fullPriceEurForLoan.toLocaleString('tr-TR')}</strong>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.71rem', color: '#fde68a' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#fde68a' }}>
                           <span>Peşinat / Takas:</span>
                           <strong>-€{(Number(eurTradeInValue) || 0).toLocaleString('tr-TR')}</strong>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', color: '#93c5fd', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '3px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#93c5fd', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '3px' }}>
                           <span>Kullandırılacak Euro Kredi:</span>
                           <strong>€{remainingEurAfterTradeIn.toLocaleString('tr-TR')}</strong>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.7rem', color: '#bfdbfe' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#bfdbfe' }}>
                           <span>Uygulanan Aylık Oran:</span>
                           <strong style={{ color: appliedEurRatePct === 0 ? '#4ade80' : '#fde047' }}>
                             {appliedEurRatePct === 0 ? '%0 Kâr Payı / Faiz' : `Aylık %${appliedEurRatePct.toFixed(2)}`}
@@ -3090,7 +3090,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             border: '1px solid rgba(245, 158, 11, 0.45)',
                             borderRadius: '6px',
                             padding: '4px 7px',
-                            fontSize: '0.67rem',
+                            fontSize: '11px',
                             color: '#fde047',
                             fontWeight: 800,
                             marginTop: '2px'
@@ -3099,15 +3099,15 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2px' }}>
-                          <span style={{ fontSize: '0.74rem', fontWeight: 900, color: '#93c5fd' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 900, color: '#93c5fd' }}>
                             {inlineEurGraceMonths === 6 ? `7. Aydan İtibaren (${activeEurTerm} Ay):` : `${activeEurTerm} Ay Euro Taksit:`}
                           </span>
-                          <span style={{ fontSize: '1.05rem', fontWeight: 900, color: '#4ade80' }}>
+                          <span style={{ fontSize: '16px', fontWeight: 900, color: '#4ade80' }}>
                             {remainingEurAfterTradeIn > 0 ? `~€${monthlyEurPaymentEst.toLocaleString('tr-TR')} / Ay` : 'Kredi Yok'}
                           </span>
                         </div>
                         {remainingEurAfterTradeIn > 0 && (
-                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.67rem', color: '#94a3b8' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#94a3b8' }}>
                             <span>Toplam Geri Ödeme:</span>
                             <strong>~€{totalEurRepaymentEst.toLocaleString('tr-TR')}</strong>
                           </div>
@@ -3129,7 +3129,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                           style={{
                             padding: '8px 6px',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             background: 'rgba(245, 158, 11, 0.2)',
                             border: '1px solid rgba(245, 158, 11, 0.5)',
                             color: '#fde68a',
@@ -3165,7 +3165,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                           style={{
                             padding: '8px 6px',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             background: '#22c55e',
                             border: 'none',
                             color: '#052e16',
@@ -3204,11 +3204,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         style={{
                           width: '100%',
                           padding: '8px 10px',
-                          borderRadius: '7px',
+                          borderRadius: '6px',
                           background: 'rgba(16, 185, 129, 0.2)',
                           border: '1.5px solid rgba(16, 185, 129, 0.55)',
                           color: '#6ee7b7',
-                          fontSize: '0.71rem',
+                          fontSize: '11px',
                           fontWeight: 900,
                           cursor: 'pointer',
                           display: 'flex',
@@ -3224,7 +3224,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     <>
                       {/* TL Peşinat / Takas Seçimi */}
                       <div>
-                        <div style={{ fontSize: '0.7rem', color: '#fde68a', fontWeight: 800, marginBottom: '4px' }}>
+                        <div style={{ fontSize: '11px', color: '#fde68a', fontWeight: 800, marginBottom: '4px' }}>
                           1. Peşinatınız veya Takas Aracınızın Değeri:
                         </div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '6px' }}>
@@ -3245,7 +3245,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               style={{
                                 padding: '4px 7px',
                                 borderRadius: '6px',
-                                fontSize: '0.67rem',
+                                fontSize: '11px',
                                 fontWeight: 800,
                                 cursor: 'pointer',
                                 background: Number(tradeInValue) === preset ? '#f59e0b' : 'rgba(255,255,255,0.08)',
@@ -3269,9 +3269,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             padding: '7px 10px',
                             background: 'rgba(2, 6, 23, 0.9)',
                             border: '1px solid rgba(245, 158, 11, 0.45)',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             color: '#fde047',
-                            fontSize: '0.82rem',
+                            fontSize: '13px',
                             fontWeight: 900
                           }}
                         />
@@ -3279,7 +3279,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
                       {/* ⏳ 2. ADIM: Ödeme Başlangıcı (Hemen Taksit vs 6 Ay Ödemesiz / Ertelemeli) */}
                       <div>
-                        <div style={{ fontSize: '0.7rem', color: '#fbbf24', fontWeight: 800, marginBottom: '4px' }}>
+                        <div style={{ fontSize: '11px', color: '#fbbf24', fontWeight: 800, marginBottom: '4px' }}>
                           2. İlk Taksit Ne Zaman Başlasın?
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', gap: '5px' }}>
@@ -3288,8 +3288,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             onClick={() => setInlineGraceMonths(0)}
                             style={{
                               padding: '6px 6px',
-                              borderRadius: '7px',
-                              fontSize: '0.68rem',
+                              borderRadius: '6px',
+                              fontSize: '11px',
                               fontWeight: 900,
                               cursor: 'pointer',
                               background: inlineGraceMonths === 0 ? 'rgba(2, 132, 199, 0.35)' : 'rgba(255,255,255,0.06)',
@@ -3314,8 +3314,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             }}
                             style={{
                               padding: '6px 6px',
-                              borderRadius: '7px',
-                              fontSize: '0.68rem',
+                              borderRadius: '6px',
+                              fontSize: '11px',
                               fontWeight: 900,
                               cursor: 'pointer',
                               background: inlineGraceMonths === 6 ? 'rgba(245, 158, 11, 0.28)' : 'rgba(255,255,255,0.06)',
@@ -3330,7 +3330,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
                       {/* TL Vade Seçimi */}
                       <div>
-                        <div style={{ fontSize: '0.7rem', color: '#7dd3fc', fontWeight: 800, marginBottom: '4px' }}>
+                        <div style={{ fontSize: '11px', color: '#7dd3fc', fontWeight: 800, marginBottom: '4px' }}>
                           3. Kaç Ay Taksit Olsun?
                         </div>
                         <div style={{ display: 'grid', gridTemplateColumns: inlineGraceMonths === 6 ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', gap: '5px' }}>
@@ -3361,8 +3361,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               }}
                               style={{
                                 padding: '6px 4px',
-                                borderRadius: '7px',
-                                fontSize: '0.7rem',
+                                borderRadius: '6px',
+                                fontSize: '11px',
                                 fontWeight: 900,
                                 cursor: 'pointer',
                                 background: activeTerm === item.t ? '#0284c7' : 'rgba(255,255,255,0.07)',
@@ -3386,15 +3386,15 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         flexDirection: 'column',
                         gap: '3px'
                       }}>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.71rem', color: '#cbd5e1' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#cbd5e1' }}>
                           <span>Araç Bedeli:</span>
                           <strong>{fullPriceForLoan.toLocaleString('tr-TR')} TL</strong>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.71rem', color: '#fde68a' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#fde68a' }}>
                           <span>Peşinat / Takas:</span>
                           <strong>-{(Number(tradeInValue) || 0).toLocaleString('tr-TR')} TL</strong>
                         </div>
-                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', color: '#7dd3fc', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '3px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: '#7dd3fc', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '3px' }}>
                           <span>Kalan Kredi Tutarı:</span>
                           <strong>{remainingAfterTradeIn.toLocaleString('tr-TR')} TL</strong>
                         </div>
@@ -3414,7 +3414,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             border: '1px solid rgba(245, 158, 11, 0.45)',
                             borderRadius: '6px',
                             padding: '4px 7px',
-                            fontSize: '0.67rem',
+                            fontSize: '11px',
                             color: '#fde047',
                             fontWeight: 800,
                             marginTop: '2px'
@@ -3423,17 +3423,17 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           </div>
                         )}
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '2px' }}>
-                          <span style={{ fontSize: '0.74rem', fontWeight: 900, color: '#6ee7b7' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 900, color: '#6ee7b7' }}>
                             {inlineGraceMonths === 6
                               ? `7. Aydan İtibaren (${activeTerm} Taksit):`
                               : `${activeTerm} Ay Aylık Taksit ${isZeroInterestEligible ? '(%0 Faiz!)' : ''}:`}
                           </span>
-                          <span style={{ fontSize: '1.05rem', fontWeight: 900, color: '#4ade80' }}>
+                          <span style={{ fontSize: '16px', fontWeight: 900, color: '#4ade80' }}>
                             {remainingAfterTradeIn > 0 ? `~${monthlyPaymentEst.toLocaleString('tr-TR')} TL/Ay` : 'Kredi Yok'}
                           </span>
                         </div>
                         {remainingAfterTradeIn > 0 && (
-                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.67rem', color: '#94a3b8' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#94a3b8' }}>
                             <span>Toplam Geri Ödeme:</span>
                             <strong>~{totalTlRepaymentEst.toLocaleString('tr-TR')} TL</strong>
                           </div>
@@ -3455,7 +3455,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                           style={{
                             padding: '8px 6px',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             background: 'rgba(245, 158, 11, 0.2)',
                             border: '1px solid rgba(245, 158, 11, 0.5)',
                             color: '#fde68a',
@@ -3491,7 +3491,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                           style={{
                             padding: '8px 6px',
-                            borderRadius: '7px',
+                            borderRadius: '6px',
                             background: '#22c55e',
                             border: 'none',
                             color: '#052e16',
@@ -3527,11 +3527,11 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         style={{
                           width: '100%',
                           padding: '8px 10px',
-                          borderRadius: '7px',
+                          borderRadius: '6px',
                           background: 'rgba(16, 185, 129, 0.2)',
                           border: '1.5px solid rgba(16, 185, 129, 0.55)',
                           color: '#6ee7b7',
-                          fontSize: '0.71rem',
+                          fontSize: '11px',
                           fontWeight: 900,
                           cursor: 'pointer',
                           display: 'flex',
@@ -3570,7 +3570,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         : 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)',
                       color: '#fff',
                       border: isInlineCalcOpen ? '1.5px solid #38bdf8' : 'none',
-                      borderRadius: '10px',
+                      borderRadius: '8px',
                       padding: isMobileView ? '10px 6px' : '10px 8px',
                       fontSize: isMobileView ? '0.74rem' : '0.75rem',
                       fontWeight: 900,
@@ -3598,7 +3598,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       : 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
                     color: vehicle.isCustomPrice ? '#0f172a' : '#ffffff',
                     border: 'none',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     padding: isMobileView ? '10px 6px' : '10px 8px',
                     fontSize: isMobileView ? '0.74rem' : '0.75rem',
                     fontWeight: 900,
@@ -3655,7 +3655,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     border: '1px solid rgba(16, 185, 129, 0.42)',
                     borderRadius: '8px',
                     padding: '7px 8px',
-                    fontSize: '0.70rem',
+                    fontSize: '11px',
                     fontWeight: 800,
                     cursor: 'pointer',
                     display: 'flex',
@@ -3692,7 +3692,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           width: isMobileView ? 'auto' : 'min(92vw, 680px)',
           background: 'linear-gradient(135deg, #064e3b 0%, #0f172a 100%)',
           border: '2px solid #22c55e',
-          borderRadius: '14px',
+          borderRadius: '12px',
           padding: isMobileView ? '10px 12px' : '12px 16px',
           boxShadow: '0 14px 36px rgba(0, 0, 0, 0.65)',
           zIndex: 995,
@@ -3703,7 +3703,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           flexWrap: isMobileView ? 'wrap' : 'nowrap'
         }}>
           <div style={{ flex: 1, minWidth: '200px' }}>
-            <div style={{ fontSize: '0.73rem', fontWeight: 900, color: '#4ade80' }}>
+            <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80' }}>
               Can Murat — IVECO ERC Samsun (0544 622 59 31)
             </div>
             <div style={{ fontSize: isMobileView ? '0.75rem' : '0.8rem', color: '#f8fafc', fontWeight: 700, marginTop: '2px', lineHeight: 1.3 }}>
@@ -3723,9 +3723,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 background: '#22c55e',
                 color: '#052e16',
                 border: 'none',
-                borderRadius: '9px',
+                borderRadius: '8px',
                 padding: '9px 14px',
-                fontSize: '0.77rem',
+                fontSize: '12px',
                 fontWeight: 900,
                 cursor: 'pointer',
                 display: 'inline-flex',
@@ -3848,7 +3848,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 WebkitOverflowScrolling: 'touch',
                 background: 'linear-gradient(165deg, #0f172a 0%, #172554 100%)',
                 border: '1.5px solid rgba(245, 158, 11, 0.55)',
-                borderRadius: '16px',
+                borderRadius: '12px',
                 padding: isMobileView ? '14px' : '20px',
                 color: '#f8fafc',
                 boxShadow: '0 20px 50px rgba(0, 0, 0, 0.65)'
@@ -3862,7 +3862,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     background: 'rgba(245, 158, 11, 0.2)',
                     border: '1px solid rgba(245, 158, 11, 0.5)',
                     color: '#fde047',
-                    fontSize: '0.68rem',
+                    fontSize: '11px',
                     fontWeight: 900,
                     padding: '2px 8px',
                     borderRadius: '999px',
@@ -3883,7 +3883,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     color: '#fca5a5',
                     borderRadius: '8px',
                     padding: '5px 10px',
-                    fontSize: '0.78rem',
+                    fontSize: '12px',
                     fontWeight: 900,
                     cursor: 'pointer'
                   }}
@@ -3899,21 +3899,21 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 gap: '8px',
                 marginBottom: '14px'
               }}>
-                <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(250, 204, 21, 0.35)', borderRadius: '10px', padding: '9px 10px' }}>
-                  <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#fde047' }}>1️⃣ %20 KDV Tek Seferde İndirilir</div>
-                  <div style={{ fontSize: '0.68rem', color: '#cbd5e1', marginTop: '3px', lineHeight: 1.35 }}>
+                <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(250, 204, 21, 0.35)', borderRadius: '8px', padding: '9px 10px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#fde047' }}>1️⃣ %20 KDV Tek Seferde İndirilir</div>
+                  <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '3px', lineHeight: 1.35 }}>
                     Binek araçların aksine ticari şasi/panelvan/çekici faturasındaki <strong>%20 KDV’nin tamamı</strong> ödenecek KDV’den doğrudan mahsup edilir.
                   </div>
                 </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: '10px', padding: '9px 10px' }}>
-                  <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#4ade80' }}>2️⃣ Kıst Amortisman Cezası Yoktur</div>
-                  <div style={{ fontSize: '0.68rem', color: '#cbd5e1', marginTop: '3px', lineHeight: 1.35 }}>
+                <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: '8px', padding: '9px 10px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80' }}>2️⃣ Kıst Amortisman Cezası Yoktur</div>
+                  <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '3px', lineHeight: 1.35 }}>
                     Yılın son ayında bile alınsa <strong>1. yıl tam (%20) amortisman</strong> gider yazılır; binek araç gider kısıtlamasına takılmaz.
                   </div>
                 </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '10px', padding: '9px 10px' }}>
-                  <div style={{ fontSize: '0.74rem', fontWeight: 900, color: '#38bdf8' }}>3️⃣ Üstyapıyı Beklemeden Şasi Faturası</div>
-                  <div style={{ fontSize: '0.68rem', color: '#cbd5e1', marginTop: '3px', lineHeight: 1.35 }}>
+                <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '8px', padding: '9px 10px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#38bdf8' }}>3️⃣ Üstyapıyı Beklemeden Şasi Faturası</div>
+                  <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '3px', lineHeight: 1.35 }}>
                     Kasa/frigo imalatını beklemeden <strong>ŞASİ faturanızı hemen kesiyoruz</strong>; 2026 vergi avantajını kaçırmadan üstyapıyı yaptırabilirsiniz.
                   </div>
                 </div>
@@ -3927,13 +3927,13 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 padding: isMobileView ? '11px' : '14px',
                 marginBottom: '14px'
               }}>
-                <div style={{ fontSize: '0.8rem', fontWeight: 900, color: '#7dd3fc', marginBottom: '8px' }}>
+                <div style={{ fontSize: '13px', fontWeight: 900, color: '#7dd3fc', marginBottom: '8px' }}>
                   Canlı Model & Fatura KDV / Amortisman Hesaplayıcı
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: isMobileView ? '1fr' : '1.3fr 1fr 1fr', gap: '8px', marginBottom: '10px' }}>
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.68rem', color: '#94a3b8', fontWeight: 800, marginBottom: '3px' }}>
+                    <label style={{ display: 'block', fontSize: '11px', color: '#94a3b8', fontWeight: 800, marginBottom: '3px' }}>
                       1. 2026 IVECO Modeli Seçin:
                     </label>
                     <select
@@ -3949,7 +3949,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         background: '#020617',
                         border: '1px solid rgba(56, 189, 248, 0.45)',
                         color: '#fff',
-                        fontSize: '0.76rem',
+                        fontSize: '12px',
                         fontWeight: 800
                       }}
                     >
@@ -3962,7 +3962,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.68rem', color: '#94a3b8', fontWeight: 800, marginBottom: '3px' }}>
+                    <label style={{ display: 'block', fontSize: '11px', color: '#94a3b8', fontWeight: 800, marginBottom: '3px' }}>
                       2. Fatura Tutarı (KDV Dahil TL):
                     </label>
                     <input
@@ -3977,14 +3977,14 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         background: '#020617',
                         border: '1px solid rgba(16, 185, 129, 0.5)',
                         color: '#4ade80',
-                        fontSize: '0.82rem',
+                        fontSize: '13px',
                         fontWeight: 900
                       }}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: 'block', fontSize: '0.68rem', color: '#94a3b8', fontWeight: 800, marginBottom: '3px' }}>
+                    <label style={{ display: 'block', fontSize: '11px', color: '#94a3b8', fontWeight: 800, marginBottom: '3px' }}>
                       3. Vergi Mükellefiyet Türü:
                     </label>
                     <div style={{ display: 'flex', gap: '4px' }}>
@@ -4003,7 +4003,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             border: taxEntityRate === opt.rate ? '1.5px solid #f59e0b' : '1px solid rgba(255,255,255,0.12)',
                             background: taxEntityRate === opt.rate ? 'rgba(245, 158, 11, 0.22)' : '#020617',
                             color: taxEntityRate === opt.rate ? '#fde047' : '#cbd5e1',
-                            fontSize: '0.7rem',
+                            fontSize: '11px',
                             fontWeight: 800,
                             cursor: 'pointer'
                           }}
@@ -4022,26 +4022,26 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   gap: '8px'
                 }}>
                   <div style={{ background: 'rgba(2, 6, 23, 0.8)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(148,163,184,0.2)' }}>
-                    <div style={{ fontSize: '0.65rem', color: '#94a3b8', fontWeight: 700 }}>KDV Hariç Net Matrah</div>
-                    <div style={{ fontSize: '0.92rem', color: '#f8fafc', fontWeight: 900, marginTop: '2px' }}>
+                    <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 700 }}>KDV Hariç Net Matrah</div>
+                    <div style={{ fontSize: '14px', color: '#f8fafc', fontWeight: 900, marginTop: '2px' }}>
                       {netMatrahTl.toLocaleString('tr-TR')} ₺
                     </div>
                   </div>
                   <div style={{ background: 'rgba(245, 158, 11, 0.14)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(245,158,11,0.45)' }}>
-                    <div style={{ fontSize: '0.65rem', color: '#fde047', fontWeight: 800 }}>İndirilecek %20 KDV</div>
-                    <div style={{ fontSize: '0.96rem', color: '#fde047', fontWeight: 900, marginTop: '2px' }}>
+                    <div style={{ fontSize: '11px', color: '#fde047', fontWeight: 800 }}>İndirilecek %20 KDV</div>
+                    <div style={{ fontSize: '16px', color: '#fde047', fontWeight: 900, marginTop: '2px' }}>
                       {kdvAmountTl.toLocaleString('tr-TR')} ₺
                     </div>
                   </div>
                   <div style={{ background: 'rgba(56, 189, 248, 0.14)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(56,189,248,0.4)' }}>
-                    <div style={{ fontSize: '0.65rem', color: '#7dd3fc', fontWeight: 800 }}>1. Yıl Tam Amortisman (%20)</div>
-                    <div style={{ fontSize: '0.92rem', color: '#38bdf8', fontWeight: 900, marginTop: '2px' }}>
+                    <div style={{ fontSize: '11px', color: '#7dd3fc', fontWeight: 800 }}>1. Yıl Tam Amortisman (%20)</div>
+                    <div style={{ fontSize: '14px', color: '#38bdf8', fontWeight: 900, marginTop: '2px' }}>
                       {firstYearDepTl.toLocaleString('tr-TR')} ₺
                     </div>
                   </div>
                   <div style={{ background: 'rgba(16, 185, 129, 0.18)', padding: '8px 10px', borderRadius: '8px', border: '1.5px solid #10b981' }}>
-                    <div style={{ fontSize: '0.65rem', color: '#6ee7b7', fontWeight: 800 }}>1. Yıl Toplam KDV + Vergi Kalkanı</div>
-                    <div style={{ fontSize: '0.98rem', color: '#4ade80', fontWeight: 900, marginTop: '2px' }}>
+                    <div style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 800 }}>1. Yıl Toplam KDV + Vergi Kalkanı</div>
+                    <div style={{ fontSize: '16px', color: '#4ade80', fontWeight: 900, marginTop: '2px' }}>
                       ~{totalFirstYearGainTl.toLocaleString('tr-TR')} ₺
                     </div>
                   </div>
@@ -4050,10 +4050,10 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
               {/* 2026 Kampanya & KDV Özet Tablosu */}
               <div style={{ marginBottom: '14px' }}>
-                <div style={{ fontSize: '0.78rem', fontWeight: 900, color: '#f8fafc', marginBottom: '6px' }}>
+                <div style={{ fontSize: '12px', fontWeight: 900, color: '#f8fafc', marginBottom: '6px' }}>
                   2026 IVECO Ana Segmentler KDV, Amortisman & Kredi Kampanya Tablosu
                 </div>
-                <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid rgba(148, 163, 184, 0.25)' }}>
+                <div style={{ overflowX: 'auto', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.25)' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: isMobileView ? '0.68rem' : '0.73rem', textAlign: 'left' }}>
                     <thead>
                       <tr style={{ background: 'rgba(2, 6, 23, 0.9)', color: '#94a3b8' }}>
@@ -4091,12 +4091,12 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   onClick={handleShareFullTaxTable}
                   style={{
                     padding: '11px 14px',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
                     border: 'none',
                     color: '#052e16',
                     fontWeight: 900,
-                    fontSize: '0.8rem',
+                    fontSize: '13px',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -4115,12 +4115,12 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   }}
                   style={{
                     padding: '11px 14px',
-                    borderRadius: '10px',
+                    borderRadius: '8px',
                     background: 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)',
                     border: 'none',
                     color: '#ffffff',
                     fontWeight: 900,
-                    fontSize: '0.8rem',
+                    fontSize: '13px',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',

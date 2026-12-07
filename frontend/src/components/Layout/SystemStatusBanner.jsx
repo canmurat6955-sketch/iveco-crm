@@ -26,7 +26,7 @@ export default function SystemStatusBanner() {
 
   const base = {
     padding: '8px 12px',
-    fontSize: 12.5,
+    fontSize: 13,
     lineHeight: 1.45,
     display: 'flex',
     alignItems: 'center',

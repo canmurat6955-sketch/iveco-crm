@@ -188,7 +188,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
       <div style={{
         background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(15, 23, 42, 0.7) 100%)',
         border: '1px solid rgba(52, 211, 153, 0.35)',
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: '18px 20px',
         marginBottom: '20px',
         display: 'flex',
@@ -198,13 +198,13 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
         gap: '12px'
       }}>
         <div>
-          <div style={{ fontSize: '0.72rem', color: '#34d399', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
             TSE & SANAYİ BAKANLIĞI PROJELİ ÜST YAPI
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '4px 0 2px', color: '#fff' }}>
             IVECO Kasa & Üst Yapı Çözümleri Rehberi
           </h2>
-          <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: 0 }}>
+          <p style={{ fontSize: '13px', color: '#94a3b8', margin: 0 }}>
             İşinize özel kasa tipini seçin; ölçüleri, taşıma hacmini ve en uyumlu IVECO şasilerini anahtar teslim inceleyin.
           </p>
         </div>
@@ -215,8 +215,8 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
           padding: '8px 14px',
           textAlign: 'right'
         }}>
-          <div style={{ fontSize: '0.70rem', color: '#38bdf8', fontWeight: 700 }}>ANAHTAR TESLİM</div>
-          <div style={{ fontSize: '0.85rem', color: '#fff', fontWeight: 800 }}>Ruhsata İşli & Garantili</div>
+          <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>ANAHTAR TESLİM</div>
+          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Ruhsata İşli & Garantili</div>
         </div>
       </div>
 
@@ -239,11 +239,11 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
               transition: 'all 0.2s'
             }}
           >
-            <div style={{ fontSize: '1.4rem', marginBottom: '4px' }}>{b.icon}</div>
-            <div style={{ fontSize: '0.84rem', fontWeight: 800, color: selectedBodyId === b.id ? '#fff' : '#f8fafc', lineHeight: 1.2 }}>
+            <div style={{ fontSize: '24px', marginBottom: '4px' }}>{b.icon}</div>
+            <div style={{ fontSize: '13px', fontWeight: 800, color: selectedBodyId === b.id ? '#fff' : '#f8fafc', lineHeight: 1.2 }}>
               {b.title.split('(')[0]}
             </div>
-            <div style={{ fontSize: '0.68rem', color: selectedBodyId === b.id ? '#bae6fd' : '#cbd5e1', fontWeight: 600, marginTop: '3px' }}>
+            <div style={{ fontSize: '11px', color: selectedBodyId === b.id ? '#bae6fd' : '#cbd5e1', fontWeight: 600, marginTop: '3px' }}>
               {b.badge}
             </div>
           </button>
@@ -254,18 +254,18 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
       <div style={{
         background: 'rgba(15, 23, 42, 0.9)',
         border: '1px solid rgba(56, 189, 248, 0.3)',
-        borderRadius: '16px',
+        borderRadius: '12px',
         padding: '22px',
         boxShadow: '0 8px 30px rgba(0, 0, 0, 0.5)'
       }}>
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px', marginBottom: '16px', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', paddingBottom: '14px' }}>
           <div>
-            <span style={{ fontSize: '1.8rem', marginRight: '8px' }}>{activeBody.icon}</span>
-            <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#f8fafc' }}>
+            <span style={{ fontSize: '28px', marginRight: '8px' }}>{activeBody.icon}</span>
+            <span style={{ fontSize: '20px', fontWeight: 800, color: '#f8fafc' }}>
               {activeBody.title}
             </span>
-            <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: '6px', maxWidth: '650px', lineHeight: 1.5 }}>
+            <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '6px', maxWidth: '650px', lineHeight: 1.5 }}>
               {activeBody.desc}
             </div>
           </div>
@@ -277,9 +277,9 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
               background: '#22c55e',
               color: '#fff',
               border: 'none',
-              borderRadius: '10px',
+              borderRadius: '8px',
               padding: '10px 16px',
-              fontSize: '0.82rem',
+              fontSize: '13px',
               fontWeight: 800,
               cursor: 'pointer',
               display: 'inline-flex',
@@ -294,7 +294,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
 
         {/* Suitable Sectors */}
         <div style={{ marginBottom: '18px' }}>
-          <div style={{ fontSize: '0.74rem', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
+          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
             EN ÇOK TERCİH EDİLEN SEKTÖRLER
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -306,7 +306,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
                   border: '1px solid rgba(255, 255, 255, 0.12)',
                   borderRadius: '20px',
                   padding: '4px 10px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   color: '#e2e8f0',
                   fontWeight: 600
                 }}
@@ -329,26 +329,26 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
           marginBottom: '20px'
         }}>
           <div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Önerilen Kasa Boyu:</div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>{activeBody.specs.length}</div>
+            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Önerilen Kasa Boyu:</div>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>{activeBody.specs.length}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Kasa Genişliği:</div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>{activeBody.specs.width}</div>
+            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Kasa Genişliği:</div>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>{activeBody.specs.width}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Palet / Hacim Kapasitesi:</div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#38bdf8', marginTop: '2px' }}>{activeBody.specs.pallets}</div>
+            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Palet / Hacim Kapasitesi:</div>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#38bdf8', marginTop: '2px' }}>{activeBody.specs.pallets}</div>
           </div>
           <div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Kasa Dara Ağırlığı:</div>
-            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#fbbf24', marginTop: '2px' }}>{activeBody.specs.tareWeight}</div>
+            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Kasa Dara Ağırlığı:</div>
+            <div style={{ fontSize: '14px', fontWeight: 800, color: '#fbbf24', marginTop: '2px' }}>{activeBody.specs.tareWeight}</div>
           </div>
         </div>
 
         {/* Recommended IVECO Chassis Models */}
         <div style={{ marginBottom: '18px' }}>
-          <div style={{ fontSize: '0.74rem', color: '#4ade80', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
+          <div style={{ fontSize: '12px', color: '#4ade80', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
             BU KASA İÇİN EN UYUMLU IVECO ŞASİLERİ
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '10px' }}>
@@ -358,14 +358,14 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
                 style={{
                   background: 'rgba(255, 255, 255, 0.04)',
                   border: '1px solid rgba(255, 255, 255, 0.08)',
-                  borderRadius: '10px',
+                  borderRadius: '8px',
                   padding: '10px 12px'
                 }}
               >
-                <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#fff' }}>
+                <div style={{ fontSize: '13px', fontWeight: 800, color: '#fff' }}>
                   {rc.name}
                 </div>
-                <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '3px' }}>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '3px' }}>
                   {rc.note}
                 </div>
               </div>
@@ -375,12 +375,12 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
 
         {/* Key Features Bullet points */}
         <div>
-          <div style={{ fontSize: '0.74rem', color: '#cbd5e1', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
+          <div style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
             ÖNE ÇIKAN DONANIM VE KALİTE STANDARTLARI
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '6px' }}>
             {activeBody.features.map((feat, idx) => (
-              <div key={idx} style={{ fontSize: '0.74rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div key={idx} style={{ fontSize: '12px', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <FiCheck style={{ color: '#10b981', flexShrink: 0 }} /> {feat}
               </div>
             ))}

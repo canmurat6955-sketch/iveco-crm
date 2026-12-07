@@ -478,15 +478,15 @@ export default function VipOutreachPlanner() {
       {/* Üst Başlık */}
       <div style={{
         display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
-        gap: '12px', marginBottom: '16px', padding: '16px 20px', borderRadius: '14px',
+        gap: '12px', marginBottom: '16px', padding: '16px 20px', borderRadius: '12px',
         background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 58, 138, 0.45) 100%)',
         border: '1px solid rgba(56, 189, 248, 0.3)',
       }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#f8fafc' }}>
+          <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#f8fafc' }}>
             VIP Link Gönderim & Konfigürasyon Merkezi
           </h1>
-          <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: '#94a3b8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#94a3b8' }}>
             Her müşteriye kendi işine, tonajına ve araç grubuna özel VIP link &amp; mesaj konfigüre edin — gönderilenler otomatik işaretlenir.
           </p>
         </div>
@@ -496,9 +496,9 @@ export default function VipOutreachPlanner() {
             onClick={() => setShowBulkModal(true)}
             style={{
               display: 'flex', alignItems: 'center', gap: '6px',
-              padding: '9px 14px', borderRadius: '10px',
+              padding: '9px 14px', borderRadius: '8px',
               background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(16, 185, 129, 0.45)',
-              color: '#6ee7b7', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer',
+              color: '#6ee7b7', fontWeight: 700, fontSize: '13px', cursor: 'pointer',
             }}
           >
             <FiCheckCircle size={14} /> Toplu Atıldı İşaretle
@@ -509,9 +509,9 @@ export default function VipOutreachPlanner() {
             disabled={syncing}
             style={{
               display: 'flex', alignItems: 'center', gap: '6px',
-              padding: '9px 14px', borderRadius: '10px',
+              padding: '9px 14px', borderRadius: '8px',
               background: 'rgba(245, 158, 11, 0.16)', border: '1px solid rgba(245, 158, 11, 0.45)',
-              color: '#fbbf24', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer',
+              color: '#fbbf24', fontWeight: 700, fontSize: '13px', cursor: 'pointer',
             }}
           >
             <FiRefreshCw className={syncing ? 'spin' : ''} size={14} />
@@ -522,9 +522,9 @@ export default function VipOutreachPlanner() {
             onClick={() => navigate('/customers')}
             style={{
               display: 'flex', alignItems: 'center', gap: '6px',
-              padding: '9px 14px', borderRadius: '10px',
+              padding: '9px 14px', borderRadius: '8px',
               background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)',
-              color: '#e2e8f0', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer',
+              color: '#e2e8f0', fontWeight: 600, fontSize: '13px', cursor: 'pointer',
             }}
           >
             Müşteri Listesi
@@ -546,10 +546,10 @@ export default function VipOutreachPlanner() {
           }}
         >
           <div style={{ fontSize: '0.75rem', color: '#6ee7b7', fontWeight: 700 }}>GÖNDERİME HAZIR (GSM VAR)</div>
-          <div style={{ fontSize: '1.7rem', fontWeight: 900, marginTop: '4px', color: '#ecfdf5' }}>
+          <div style={{ fontSize: '28px', fontWeight: 900, marginTop: '4px', color: '#ecfdf5' }}>
             {(summary.ready_gsm_pending || 0).toLocaleString('tr-TR')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Henüz VIP link atılmamış cep telefonlu firma</div>
+          <div style={{ fontSize: '12px', color: '#94a3b8' }}>Henüz VIP link atılmamış cep telefonlu firma</div>
         </div>
 
         <div
@@ -561,10 +561,10 @@ export default function VipOutreachPlanner() {
           }}
         >
           <div style={{ fontSize: '0.75rem', color: '#7dd3fc', fontWeight: 700 }}>VIP LİNK ATILDI / İNCELEDİ</div>
-          <div style={{ fontSize: '1.7rem', fontWeight: 900, marginTop: '4px', color: '#f0f9ff' }}>
+          <div style={{ fontSize: '28px', fontWeight: 900, marginTop: '4px', color: '#f0f9ff' }}>
             {(summary.already_sent_or_opened || 0).toLocaleString('tr-TR')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>
+          <div style={{ fontSize: '12px', color: '#94a3b8' }}>
             👀 {summary.already_opened || 0} tıklayıp inceledi • 📤 {summary.already_sent || 0} gönderildi
           </div>
         </div>
@@ -578,10 +578,10 @@ export default function VipOutreachPlanner() {
           }}
         >
           <div style={{ fontSize: '0.75rem', color: '#fcd34d', fontWeight: 700 }}>SADECE SABİT HAT</div>
-          <div style={{ fontSize: '1.7rem', fontWeight: 900, marginTop: '4px', color: '#fffbeb' }}>
+          <div style={{ fontSize: '28px', fontWeight: 900, marginTop: '4px', color: '#fffbeb' }}>
             {(summary.landline_only || 0).toLocaleString('tr-TR')}
           </div>
-          <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Aranıp GSM istenecek firmalar</div>
+          <div style={{ fontSize: '12px', color: '#94a3b8' }}>Aranıp GSM istenecek firmalar</div>
         </div>
 
         <div style={{
@@ -597,7 +597,7 @@ export default function VipOutreachPlanner() {
                   type="button"
                   onClick={() => handleGoalChange(g)}
                   style={{
-                    padding: '2px 6px', borderRadius: '6px', fontSize: '0.68rem', fontWeight: 700, cursor: 'pointer',
+                    padding: '2px 6px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, cursor: 'pointer',
                     background: dailyGoal === g ? '#a855f7' : 'rgba(255,255,255,0.08)',
                     color: dailyGoal === g ? '#fff' : '#cbd5e1', border: 'none',
                   }}
@@ -608,7 +608,7 @@ export default function VipOutreachPlanner() {
             </div>
           </div>
           <div style={{ fontSize: '1.5rem', fontWeight: 900, marginTop: '4px', color: '#faf5ff' }}>
-            {sentToday} / {dailyGoal} <span style={{ fontSize: '0.85rem', color: '#c084fc' }}>({goalPct}%)</span>
+            {sentToday} / {dailyGoal} <span style={{ fontSize: '14px', color: '#c084fc' }}>({goalPct}%)</span>
           </div>
           <div style={{ height: '7px', borderRadius: '99px', background: 'rgba(255,255,255,0.1)', marginTop: '6px', overflow: 'hidden' }}>
             <div style={{ width: `${goalPct}%`, height: '100%', background: 'linear-gradient(90deg, #a855f7, #22c55e)', transition: 'width 0.3s' }} />
@@ -623,9 +623,9 @@ export default function VipOutreachPlanner() {
         border: '1px solid rgba(56, 189, 248, 0.3)',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: showGlobalConfig ? '12px' : 0 }}>
-          <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#7dd3fc', display: 'flex', alignItems: 'center', gap: '7px' }}>
+          <div style={{ fontSize: '13px', fontWeight: 800, color: '#7dd3fc', display: 'flex', alignItems: 'center', gap: '7px' }}>
             <FiSliders size={15} />  Varsayılan VIP Link &amp; Mesaj Konfigüratörü
-            <span style={{ fontSize: '0.73rem', fontWeight: 500, color: '#94a3b8' }}>
+            <span style={{ fontSize: '12px', fontWeight: 500, color: '#94a3b8' }}>
               (Hızlı gönderimde bunlar kullanılır • Her müşteri için satırdaki &quot;Konfigüre Et&quot; ile tek tek de özelleştirebilirsiniz)
             </span>
           </div>
@@ -633,8 +633,8 @@ export default function VipOutreachPlanner() {
             type="button"
             onClick={() => setShowGlobalConfig((v) => !v)}
             style={{
-              padding: '4px 10px', borderRadius: '7px', background: 'rgba(255,255,255,0.08)',
-              border: 'none', color: '#cbd5e1', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+              padding: '4px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.08)',
+              border: 'none', color: '#cbd5e1', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
             }}
           >
             {showGlobalConfig ? 'Gizle ▲' : 'Göster ▼'}
@@ -646,16 +646,16 @@ export default function VipOutreachPlanner() {
             {/* Satır 1: Senaryo + İş Profili + Açılış Sekmesi */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                   İş / Sektör Profili
                 </label>
                 <select
                   value={defaultCfg.sector}
                   onChange={(e) => setDefaultCfg((p) => ({ ...p, sector: e.target.value }))}
                   style={{
-                    width: '100%', padding: '8px 10px', borderRadius: '9px',
+                    width: '100%', padding: '8px 10px', borderRadius: '8px',
                     background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.28)',
-                    color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+                    color: '#f8fafc', fontSize: '13px', fontWeight: 600,
                   }}
                 >
                   {SECTOR_PROFILES.map((s) => (
@@ -665,16 +665,16 @@ export default function VipOutreachPlanner() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                   Mesaj Senaryosu
                 </label>
                 <select
                   value={defaultCfg.scenario}
                   onChange={(e) => setDefaultCfg((p) => ({ ...p, scenario: e.target.value }))}
                   style={{
-                    width: '100%', padding: '8px 10px', borderRadius: '9px',
+                    width: '100%', padding: '8px 10px', borderRadius: '8px',
                     background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.28)',
-                    color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+                    color: '#f8fafc', fontSize: '13px', fontWeight: 600,
                   }}
                 >
                   {SCENARIO_OPTIONS.map((s) => (
@@ -684,16 +684,16 @@ export default function VipOutreachPlanner() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                   Linkte İlk Açılacak Sekme
                 </label>
                 <select
                   value={defaultCfg.openTab}
                   onChange={(e) => setDefaultCfg((p) => ({ ...p, openTab: e.target.value }))}
                   style={{
-                    width: '100%', padding: '8px 10px', borderRadius: '9px',
+                    width: '100%', padding: '8px 10px', borderRadius: '8px',
                     background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.28)',
-                    color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+                    color: '#f8fafc', fontSize: '13px', fontWeight: 600,
                   }}
                 >
                   {OPEN_TAB_OPTIONS.map((t) => (
@@ -706,7 +706,7 @@ export default function VipOutreachPlanner() {
             {/* Satır 2: Araç Grubu Paketleri & Tekli Seçim */}
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-                <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700 }}>Linkte Gösterilecek Araçlar:</span>
+                <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>Linkte Gösterilecek Araçlar:</span>
                 {VEHICLE_PRESETS.map((pr) => {
                   const active = JSON.stringify([...(defaultCfg.groups || [])].sort()) === JSON.stringify([...pr.groups].sort());
                   return (
@@ -715,7 +715,7 @@ export default function VipOutreachPlanner() {
                       type="button"
                       onClick={() => setDefaultCfg((p) => ({ ...p, groups: [...pr.groups] }))}
                       style={{
-                        padding: '4px 9px', borderRadius: '7px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer',
+                        padding: '4px 9px', borderRadius: '6px', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                         background: active ? '#0284c7' : 'rgba(255,255,255,0.06)',
                         color: active ? '#fff' : '#cbd5e1', border: 'none',
                       }}
@@ -734,7 +734,7 @@ export default function VipOutreachPlanner() {
                       type="button"
                       onClick={() => toggleGroupIn(setDefaultCfg, g.id)}
                       style={{
-                        padding: '5px 10px', borderRadius: '8px', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+                        padding: '5px 10px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                         background: sel ? 'rgba(34,197,94,0.22)' : 'rgba(2,6,23,0.6)',
                         color: sel ? '#4ade80' : '#94a3b8',
                         border: `1px solid ${sel ? '#22c55e' : 'rgba(148,163,184,0.2)'}`,
@@ -749,7 +749,7 @@ export default function VipOutreachPlanner() {
 
             {/* Satır 3: Euro Kredisi & VIP İskonto */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', paddingTop: '4px' }}>
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#93c5fd', cursor: 'pointer' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: '#93c5fd', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={defaultCfg.eurLoan}
@@ -758,7 +758,7 @@ export default function VipOutreachPlanner() {
                 İhracatçı Euro (€) Kredisi Aktif
               </label>
 
-              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#fcd34d', cursor: 'pointer' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: '#fcd34d', cursor: 'pointer' }}>
                 <input
                   type="checkbox"
                   checked={defaultCfg.enableDiscount}
@@ -774,18 +774,18 @@ export default function VipOutreachPlanner() {
                     value={defaultCfg.discountValue}
                     onChange={(e) => setDefaultCfg((p) => ({ ...p, discountValue: Number(e.target.value) || 0 }))}
                     style={{
-                      width: '105px', padding: '5px 8px', borderRadius: '7px',
+                      width: '105px', padding: '5px 8px', borderRadius: '6px',
                       background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.45)',
-                      color: '#fde68a', fontSize: '0.78rem', fontWeight: 700,
+                      color: '#fde68a', fontSize: '12px', fontWeight: 700,
                     }}
                   />
                   <select
                     value={defaultCfg.discountType}
                     onChange={(e) => setDefaultCfg((p) => ({ ...p, discountType: e.target.value }))}
                     style={{
-                      padding: '5px 8px', borderRadius: '7px',
+                      padding: '5px 8px', borderRadius: '6px',
                       background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.45)',
-                      color: '#fde68a', fontSize: '0.78rem', fontWeight: 700,
+                      color: '#fde68a', fontSize: '12px', fontWeight: 700,
                     }}
                   >
                     <option value="amount">TL</option>
@@ -797,9 +797,9 @@ export default function VipOutreachPlanner() {
                     onChange={(e) => setDefaultCfg((p) => ({ ...p, discountTitle: e.target.value }))}
                     placeholder="İskonto başlığı"
                     style={{
-                      width: '180px', padding: '5px 8px', borderRadius: '7px',
+                      width: '180px', padding: '5px 8px', borderRadius: '6px',
                       background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.35)',
-                      color: '#f8fafc', fontSize: '0.78rem',
+                      color: '#f8fafc', fontSize: '12px',
                     }}
                   />
                 </div>
@@ -814,7 +814,7 @@ export default function VipOutreachPlanner() {
         marginBottom: '12px', padding: '12px 14px', borderRadius: '12px',
         background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(148, 163, 184, 0.18)',
       }}>
-        <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#94a3b8', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div style={{ fontSize: '12px', fontWeight: 700, color: '#94a3b8', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
           <FiMapPin size={13} color="#38bdf8" /> İL BAZLI GÖNDERİM PLANLAMA:
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -822,7 +822,7 @@ export default function VipOutreachPlanner() {
             type="button"
             onClick={() => { setCity('all'); setPage(1); }}
             style={{
-              padding: '6px 11px', borderRadius: '9px', fontSize: '0.77rem', fontWeight: 700, cursor: 'pointer',
+              padding: '6px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
               background: city === 'all' ? '#0284c7' : 'rgba(255,255,255,0.05)',
               color: city === 'all' ? '#fff' : '#cbd5e1',
               border: `1px solid ${city === 'all' ? '#38bdf8' : 'rgba(255,255,255,0.1)'}`,
@@ -836,7 +836,7 @@ export default function VipOutreachPlanner() {
               type="button"
               onClick={() => { setCity(c.city); setPage(1); }}
               style={{
-                padding: '6px 11px', borderRadius: '9px', fontSize: '0.77rem', fontWeight: 700, cursor: 'pointer',
+                padding: '6px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                 background: city === c.city ? '#0284c7' : 'rgba(255,255,255,0.05)',
                 color: city === c.city ? '#fff' : '#e2e8f0',
                 border: `1px solid ${city === c.city ? '#38bdf8' : 'rgba(255,255,255,0.1)'}`,
@@ -847,7 +847,7 @@ export default function VipOutreachPlanner() {
                 {c.ready_gsm}
               </span>
               {c.sent_or_opened > 0 && (
-                <span style={{ color: '#94a3b8', fontSize: '0.7rem', marginLeft: '4px' }}>
+                <span style={{ color: '#94a3b8', fontSize: '11px', marginLeft: '4px' }}>
                   (✓{c.sent_or_opened})
                 </span>
               )}
@@ -857,7 +857,7 @@ export default function VipOutreachPlanner() {
             type="button"
             onClick={() => { setCity('other'); setPage(1); }}
             style={{
-              padding: '6px 11px', borderRadius: '9px', fontSize: '0.77rem', fontWeight: 700, cursor: 'pointer',
+              padding: '6px 11px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
               background: city === 'other' ? '#0284c7' : 'rgba(255,255,255,0.05)',
               color: city === 'other' ? '#fff' : '#cbd5e1',
               border: `1px solid ${city === 'other' ? '#38bdf8' : 'rgba(255,255,255,0.1)'}`,
@@ -882,9 +882,9 @@ export default function VipOutreachPlanner() {
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Firma adı, sektör, ilçe veya telefon ara..."
             style={{
-              width: '100%', padding: '8px 10px 8px 32px', borderRadius: '9px',
+              width: '100%', padding: '8px 10px 8px 32px', borderRadius: '8px',
               background: 'rgba(2, 6, 23, 0.7)', border: '1px solid rgba(148,163,184,0.25)',
-              color: '#f8fafc', fontSize: '0.82rem',
+              color: '#f8fafc', fontSize: '13px',
             }}
           />
         </div>
@@ -893,9 +893,9 @@ export default function VipOutreachPlanner() {
           value={sourceFilter}
           onChange={(e) => { setSourceFilter(e.target.value); setPage(1); }}
           style={{
-            padding: '8px 10px', borderRadius: '9px',
+            padding: '8px 10px', borderRadius: '8px',
             background: 'rgba(2, 6, 23, 0.85)', border: '1px solid rgba(148,163,184,0.25)',
-            color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+            color: '#f8fafc', fontSize: '13px', fontWeight: 600,
           }}
         >
           <option value="all">Tüm Kaynaklar</option>
@@ -907,9 +907,9 @@ export default function VipOutreachPlanner() {
           value={statusFilter}
           onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
           style={{
-            padding: '8px 10px', borderRadius: '9px',
+            padding: '8px 10px', borderRadius: '8px',
             background: 'rgba(2, 6, 23, 0.85)', border: '1px solid rgba(148,163,184,0.25)',
-            color: '#f8fafc', fontSize: '0.8rem', fontWeight: 600,
+            color: '#f8fafc', fontSize: '13px', fontWeight: 600,
           }}
         >
           <option value="ready">Gönderime Hazır (GSM Var)</option>
@@ -921,13 +921,13 @@ export default function VipOutreachPlanner() {
 
       {/* Müşteri Listesi */}
       <div style={{
-        borderRadius: '14px', background: 'rgba(15, 23, 42, 0.85)',
+        borderRadius: '12px', background: 'rgba(15, 23, 42, 0.85)',
         border: '1px solid rgba(148, 163, 184, 0.18)', overflow: 'hidden',
       }}>
         <div style={{
           padding: '10px 16px', borderBottom: '1px solid rgba(148,163,184,0.15)',
           display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px',
-          fontSize: '0.8rem', color: '#94a3b8',
+          fontSize: '13px', color: '#94a3b8',
         }}>
           <span>
             Gösterilen: <strong style={{ color: '#f8fafc' }}>{(data?.total || 0).toLocaleString('tr-TR')}</strong> müşteri
@@ -940,7 +940,7 @@ export default function VipOutreachPlanner() {
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
                 style={{
-                  padding: '5px 10px', borderRadius: '7px', background: 'rgba(255,255,255,0.08)',
+                  padding: '5px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.08)',
                   color: '#f8fafc', border: 'none', cursor: page <= 1 ? 'not-allowed' : 'pointer', opacity: page <= 1 ? 0.4 : 1,
                 }}
               >
@@ -951,7 +951,7 @@ export default function VipOutreachPlanner() {
                 disabled={page >= (data?.total_pages || 1)}
                 onClick={() => setPage((p) => p + 1)}
                 style={{
-                  padding: '5px 10px', borderRadius: '7px', background: 'rgba(255,255,255,0.08)',
+                  padding: '5px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.08)',
                   color: '#f8fafc', border: 'none', cursor: page >= (data?.total_pages || 1) ? 'not-allowed' : 'pointer',
                   opacity: page >= (data?.total_pages || 1) ? 0.4 : 1,
                 }}
@@ -986,32 +986,32 @@ export default function VipOutreachPlanner() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '7px', flexWrap: 'wrap' }}>
                       <span
                         onClick={() => navigate(`/customers/${c.id}`)}
-                        style={{ fontWeight: 800, fontSize: '0.92rem', color: '#f8fafc', cursor: 'pointer' }}
+                        style={{ fontWeight: 800, fontSize: '14px', color: '#f8fafc', cursor: 'pointer' }}
                       >
                         {c.company_name}
                       </span>
                       {c.sector && (
-                        <span style={{ padding: '2px 7px', borderRadius: '6px', fontSize: '0.67rem', fontWeight: 700, background: 'rgba(148,163,184,0.15)', color: '#cbd5e1' }}>
+                        <span style={{ padding: '2px 7px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, background: 'rgba(148,163,184,0.15)', color: '#cbd5e1' }}>
                           {c.sector}
                         </span>
                       )}
                       {c.vip_link_status === 'opened' && (
-                        <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '0.68rem', fontWeight: 800, background: 'rgba(16,185,129,0.2)', color: '#34d399' }}>
+                        <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '11px', fontWeight: 800, background: 'rgba(16,185,129,0.2)', color: '#34d399' }}>
                           👀 VIP Linki İnceledi{formatVipDate(c.vip_link_opened_at)}
                         </span>
                       )}
                       {c.vip_link_status === 'sent' && (
-                        <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '0.68rem', fontWeight: 800, background: 'rgba(56,189,248,0.2)', color: '#7dd3fc' }}>
+                        <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '11px', fontWeight: 800, background: 'rgba(56,189,248,0.2)', color: '#7dd3fc' }}>
                           ✅ VIP Link Atıldı{formatVipDate(c.vip_link_sent_at)}
                         </span>
                       )}
                       {c.source === 'erc_oto_excel' && (
-                        <span style={{ padding: '2px 6px', borderRadius: '6px', fontSize: '0.66rem', fontWeight: 700, background: 'rgba(245,158,11,0.16)', color: '#fbbf24' }}>
+                        <span style={{ padding: '2px 6px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, background: 'rgba(245,158,11,0.16)', color: '#fbbf24' }}>
                           ERC
                         </span>
                       )}
                     </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px', fontSize: '0.78rem', color: '#94a3b8' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px', fontSize: '12px', color: '#94a3b8' }}>
                       <span>📍 {c.city}{c.district ? ` / ${c.district}` : ''}</span>
                       {c.primary_contact_name && (
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: '#cbd5e1' }}>
@@ -1038,9 +1038,9 @@ export default function VipOutreachPlanner() {
                           onClick={() => openCustomerConfigurator(c)}
                           style={{
                             display: 'inline-flex', alignItems: 'center', gap: '5px',
-                            padding: '8px 12px', borderRadius: '9px', cursor: 'pointer',
+                            padding: '8px 12px', borderRadius: '8px', cursor: 'pointer',
                             background: 'rgba(56, 189, 248, 0.18)', border: '1px solid rgba(56, 189, 248, 0.45)',
-                            color: '#7dd3fc', fontWeight: 800, fontSize: '0.77rem',
+                            color: '#7dd3fc', fontWeight: 800, fontSize: '12px',
                           }}
                         >
                           <FiSliders size={13} /> Konfigüre Et
@@ -1051,10 +1051,10 @@ export default function VipOutreachPlanner() {
                           onClick={() => handleQuickSendVip(c)}
                           style={{
                             display: 'inline-flex', alignItems: 'center', gap: '6px',
-                            padding: '8px 13px', borderRadius: '9px', border: 'none', cursor: 'pointer',
+                            padding: '8px 13px', borderRadius: '8px', border: 'none', cursor: 'pointer',
                             background: isSent ? 'rgba(34,197,94,0.2)' : '#22c55e',
                             color: isSent ? '#86efac' : '#052e16',
-                            fontWeight: 900, fontSize: '0.78rem',
+                            fontWeight: 900, fontSize: '12px',
                           }}
                         >
                           <FiSend size={13} /> {isSent ? 'Tekrar At' : 'Hızlı VIP At'}
@@ -1067,9 +1067,9 @@ export default function VipOutreachPlanner() {
                         href={`tel:${c.phone.replace(/\s+/g, '')}`}
                         style={{
                           display: 'inline-flex', alignItems: 'center', gap: '5px',
-                          padding: '8px 12px', borderRadius: '9px', textDecoration: 'none',
+                          padding: '8px 12px', borderRadius: '8px', textDecoration: 'none',
                           background: 'rgba(245, 158, 11, 0.2)', color: '#fcd34d',
-                          fontWeight: 800, fontSize: '0.78rem',
+                          fontWeight: 800, fontSize: '12px',
                         }}
                       >
                         <FiPhone size={13} /> Sabit Hattan Ara
@@ -1081,7 +1081,7 @@ export default function VipOutreachPlanner() {
                       onClick={() => handleCopyConfiguredLink(c)}
                       title="Konfigüre VIP Linki Kopyala"
                       style={{
-                        padding: '8px 9px', borderRadius: '9px',
+                        padding: '8px 9px', borderRadius: '8px',
                         background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
                         color: '#cbd5e1', cursor: 'pointer',
                       }}
@@ -1097,9 +1097,9 @@ export default function VipOutreachPlanner() {
                         title="Daha önce attıysanız 'Atıldı' olarak işaretle"
                         style={{
                           display: 'inline-flex', alignItems: 'center', gap: '4px',
-                          padding: '8px 10px', borderRadius: '9px',
+                          padding: '8px 10px', borderRadius: '8px',
                           background: 'rgba(56,189,248,0.12)', border: '1px solid rgba(56,189,248,0.3)',
-                          color: '#7dd3fc', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+                          color: '#7dd3fc', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                         }}
                       >
                         <FiCheckCircle size={13} /> Atıldı
@@ -1111,7 +1111,7 @@ export default function VipOutreachPlanner() {
                         onClick={() => handleResetSent(c)}
                         title="Tekrar gönderim kuyruğuna al"
                         style={{
-                          padding: '8px 9px', borderRadius: '9px',
+                          padding: '8px 9px', borderRadius: '8px',
                           background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
                           color: '#94a3b8', cursor: 'pointer',
                         }}
@@ -1126,9 +1126,9 @@ export default function VipOutreachPlanner() {
                       title="Müşteri Kartını Aç"
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: '4px',
-                        padding: '8px 10px', borderRadius: '9px',
+                        padding: '8px 10px', borderRadius: '8px',
                         background: 'rgba(139,92,246,0.16)', border: '1px solid rgba(139,92,246,0.35)',
-                        color: '#c4b5fd', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+                        color: '#c4b5fd', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                       }}
                     >
                       Kart <FiExternalLink size={12} />
@@ -1150,15 +1150,15 @@ export default function VipOutreachPlanner() {
         }}>
           <div style={{
             width: '100%', maxWidth: '760px', maxHeight: '92vh', overflowY: 'auto',
-            borderRadius: '16px', padding: '20px',
+            borderRadius: '12px', padding: '20px',
             background: '#0f172a', border: '1px solid rgba(56, 189, 248, 0.4)', color: '#f8fafc',
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '14px' }}>
               <div>
-                <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 900, color: '#f8fafc' }}>
+                <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 900, color: '#f8fafc' }}>
                   İş Özelinde VIP Link &amp; Mesaj Konfigüratörü
                 </h2>
-                <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '3px' }}>
+                <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '3px' }}>
                   {configCustomer.company_name} • 📍 {configCustomer.city} • 📱 {configCustomer.phone}
                 </div>
               </div>
@@ -1178,7 +1178,7 @@ export default function VipOutreachPlanner() {
               {/* 1. Hitap & Yetkili */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                     Linkte &amp; Mesajda Görünecek Firma Adı
                   </label>
                   <input
@@ -1186,13 +1186,13 @@ export default function VipOutreachPlanner() {
                     value={modalCfg.companyName}
                     onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, companyName: e.target.value })); }}
                     style={{
-                      width: '100%', padding: '8px 10px', borderRadius: '9px', boxSizing: 'border-box',
-                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.82rem',
+                      width: '100%', padding: '8px 10px', borderRadius: '8px', boxSizing: 'border-box',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '13px',
                     }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                     Yetkili Adı (Opsiyonel — örn. Mehmet Bey)
                   </label>
                   <input
@@ -1201,13 +1201,13 @@ export default function VipOutreachPlanner() {
                     onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, contactName: e.target.value })); }}
                     placeholder="Örn: Ahmet Bey"
                     style={{
-                      width: '100%', padding: '8px 10px', borderRadius: '9px', boxSizing: 'border-box',
-                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.82rem',
+                      width: '100%', padding: '8px 10px', borderRadius: '8px', boxSizing: 'border-box',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '13px',
                     }}
                   />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                     İşe Özel Tanım (Opsiyonel — örn. cam ve ayna sevkiyatı)
                   </label>
                   <input
@@ -1216,8 +1216,8 @@ export default function VipOutreachPlanner() {
                     onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, customJobDesc: e.target.value })); }}
                     placeholder="Boş bırakırsanız aşağıdaki sektör profili kullanılır"
                     style={{
-                      width: '100%', padding: '8px 10px', borderRadius: '9px', boxSizing: 'border-box',
-                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.82rem',
+                      width: '100%', padding: '8px 10px', borderRadius: '8px', boxSizing: 'border-box',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '13px',
                     }}
                   />
                 </div>
@@ -1226,15 +1226,15 @@ export default function VipOutreachPlanner() {
               {/* 2. İş Profili, Senaryo, Açılış Sekmesi */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '10px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                     İş / Sektör Profili
                   </label>
                   <select
                     value={modalCfg.sector}
                     onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, sector: e.target.value })); }}
                     style={{
-                      width: '100%', padding: '8px 10px', borderRadius: '9px',
-                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.8rem',
+                      width: '100%', padding: '8px 10px', borderRadius: '8px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '13px',
                     }}
                   >
                     {SECTOR_PROFILES.filter((s) => s.id !== 'auto').map((s) => (
@@ -1244,15 +1244,15 @@ export default function VipOutreachPlanner() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                     Mesaj Senaryosu
                   </label>
                   <select
                     value={modalCfg.scenario}
                     onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, scenario: e.target.value })); }}
                     style={{
-                      width: '100%', padding: '8px 10px', borderRadius: '9px',
-                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.8rem',
+                      width: '100%', padding: '8px 10px', borderRadius: '8px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '13px',
                     }}
                   >
                     {SCENARIO_OPTIONS.map((s) => (
@@ -1262,15 +1262,15 @@ export default function VipOutreachPlanner() {
                 </div>
 
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
                     Açılacak İlk Sekme
                   </label>
                   <select
                     value={modalCfg.openTab}
                     onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, openTab: e.target.value })); }}
                     style={{
-                      width: '100%', padding: '8px 10px', borderRadius: '9px',
-                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '0.8rem',
+                      width: '100%', padding: '8px 10px', borderRadius: '8px',
+                      background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(148,163,184,0.3)', color: '#f8fafc', fontSize: '13px',
                     }}
                   >
                     {OPEN_TAB_OPTIONS.map((t) => (
@@ -1283,14 +1283,14 @@ export default function VipOutreachPlanner() {
               {/* 3. Araç Grupları */}
               <div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginBottom: '6px' }}>
-                  <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 700 }}>Sadece Seçili Araçları Göster:</span>
+                  <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>Sadece Seçili Araçları Göster:</span>
                   {VEHICLE_PRESETS.map((pr) => (
                     <button
                       key={pr.id}
                       type="button"
                       onClick={() => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, groups: [...pr.groups] })); }}
                       style={{
-                        padding: '3px 8px', borderRadius: '6px', fontSize: '0.7rem', fontWeight: 700, cursor: 'pointer',
+                        padding: '3px 8px', borderRadius: '6px', fontSize: '11px', fontWeight: 700, cursor: 'pointer',
                         background: 'rgba(255,255,255,0.08)', color: '#e2e8f0', border: 'none',
                       }}
                     >
@@ -1307,7 +1307,7 @@ export default function VipOutreachPlanner() {
                         type="button"
                         onClick={() => { setIsMessageManuallyEdited(false); toggleGroupIn(setModalCfg, g.id); }}
                         style={{
-                          padding: '5px 10px', borderRadius: '8px', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer',
+                          padding: '5px 10px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                           background: sel ? 'rgba(34,197,94,0.22)' : 'rgba(2,6,23,0.65)',
                           color: sel ? '#4ade80' : '#94a3b8',
                           border: `1px solid ${sel ? '#22c55e' : 'rgba(148,163,184,0.22)'}`,
@@ -1322,7 +1322,7 @@ export default function VipOutreachPlanner() {
 
               {/* 4. Euro Kredisi & VIP İskonto */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#93c5fd', cursor: 'pointer' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: '#93c5fd', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={modalCfg.eurLoan}
@@ -1331,7 +1331,7 @@ export default function VipOutreachPlanner() {
                   Euro (€) Kredisi Aktif
                 </label>
 
-                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700, color: '#fcd34d', cursor: 'pointer' }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: '#fcd34d', cursor: 'pointer' }}>
                   <input
                     type="checkbox"
                     checked={modalCfg.enableDiscount}
@@ -1347,18 +1347,18 @@ export default function VipOutreachPlanner() {
                       value={modalCfg.discountValue}
                       onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, discountValue: Number(e.target.value) || 0 })); }}
                       style={{
-                        width: '100px', padding: '5px 8px', borderRadius: '7px',
+                        width: '100px', padding: '5px 8px', borderRadius: '6px',
                         background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.45)',
-                        color: '#fde68a', fontSize: '0.78rem', fontWeight: 700,
+                        color: '#fde68a', fontSize: '12px', fontWeight: 700,
                       }}
                     />
                     <select
                       value={modalCfg.discountType}
                       onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, discountType: e.target.value })); }}
                       style={{
-                        padding: '5px 8px', borderRadius: '7px',
+                        padding: '5px 8px', borderRadius: '6px',
                         background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.45)',
-                        color: '#fde68a', fontSize: '0.78rem', fontWeight: 700,
+                        color: '#fde68a', fontSize: '12px', fontWeight: 700,
                       }}
                     >
                       <option value="amount">TL</option>
@@ -1370,9 +1370,9 @@ export default function VipOutreachPlanner() {
                       onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, discountTitle: e.target.value })); }}
                       placeholder="İskonto başlığı"
                       style={{
-                        width: '165px', padding: '5px 8px', borderRadius: '7px',
+                        width: '165px', padding: '5px 8px', borderRadius: '6px',
                         background: 'rgba(2,6,23,0.85)', border: '1px solid rgba(251,191,36,0.35)',
-                        color: '#f8fafc', fontSize: '0.78rem',
+                        color: '#f8fafc', fontSize: '12px',
                       }}
                     />
                   </div>
@@ -1381,11 +1381,11 @@ export default function VipOutreachPlanner() {
 
               {/* 5. Oluşan VIP Link Önizleme */}
               <div style={{
-                padding: '9px 12px', borderRadius: '10px',
+                padding: '9px 12px', borderRadius: '8px',
                 background: 'rgba(2,6,23,0.8)', border: '1px solid rgba(56,189,248,0.28)',
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap',
               }}>
-                <div style={{ fontSize: '0.73rem', color: '#7dd3fc', wordBreak: 'break-all', flex: '1 1 300px' }}>
+                <div style={{ fontSize: '12px', color: '#7dd3fc', wordBreak: 'break-all', flex: '1 1 300px' }}>
                   🔗 {modalGeneratedLink}
                 </div>
                 <div style={{ display: 'flex', gap: '6px' }}>
@@ -1395,8 +1395,8 @@ export default function VipOutreachPlanner() {
                     rel="noopener noreferrer"
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: '4px',
-                      padding: '5px 9px', borderRadius: '7px', textDecoration: 'none',
-                      background: 'rgba(56,189,248,0.18)', color: '#7dd3fc', fontSize: '0.73rem', fontWeight: 700,
+                      padding: '5px 9px', borderRadius: '6px', textDecoration: 'none',
+                      background: 'rgba(56,189,248,0.18)', color: '#7dd3fc', fontSize: '12px', fontWeight: 700,
                     }}
                   >
                     <FiEye size={12} /> Önizle
@@ -1406,8 +1406,8 @@ export default function VipOutreachPlanner() {
                     onClick={() => { navigator.clipboard.writeText(modalGeneratedLink); toast.success('VIP link kopyalandı'); }}
                     style={{
                       display: 'inline-flex', alignItems: 'center', gap: '4px',
-                      padding: '5px 9px', borderRadius: '7px', border: 'none', cursor: 'pointer',
-                      background: 'rgba(255,255,255,0.1)', color: '#e2e8f0', fontSize: '0.73rem', fontWeight: 700,
+                      padding: '5px 9px', borderRadius: '6px', border: 'none', cursor: 'pointer',
+                      background: 'rgba(255,255,255,0.1)', color: '#e2e8f0', fontSize: '12px', fontWeight: 700,
                     }}
                   >
                     <FiCopy size={12} /> Kopyala
@@ -1418,7 +1418,7 @@ export default function VipOutreachPlanner() {
               {/* 6. Düzenlenebilir WhatsApp Mesajı */}
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                  <label style={{ fontSize: '0.74rem', color: '#86efac', fontWeight: 700 }}>
+                  <label style={{ fontSize: '12px', color: '#86efac', fontWeight: 700 }}>
                     Gönderilecek WhatsApp Mesajı (İstediğiniz gibi düzenleyebilirsiniz):
                   </label>
                   {isMessageManuallyEdited && (
@@ -1427,7 +1427,7 @@ export default function VipOutreachPlanner() {
                       onClick={() => setIsMessageManuallyEdited(false)}
                       style={{
                         padding: '2px 8px', borderRadius: '6px', background: 'rgba(255,255,255,0.08)',
-                        border: 'none', color: '#cbd5e1', fontSize: '0.7rem', cursor: 'pointer',
+                        border: 'none', color: '#cbd5e1', fontSize: '11px', cursor: 'pointer',
                       }}
                     >
                       Otomatik Metne Dön
@@ -1439,9 +1439,9 @@ export default function VipOutreachPlanner() {
                   value={customMessage}
                   onChange={(e) => { setIsMessageManuallyEdited(true); setCustomMessage(e.target.value); }}
                   style={{
-                    width: '100%', padding: '10px 12px', borderRadius: '10px', boxSizing: 'border-box',
+                    width: '100%', padding: '10px 12px', borderRadius: '8px', boxSizing: 'border-box',
                     background: 'rgba(2, 6, 23, 0.9)', border: '1px solid rgba(34, 197, 94, 0.35)',
-                    color: '#f8fafc', fontSize: '0.82rem', lineHeight: 1.45, resize: 'vertical',
+                    color: '#f8fafc', fontSize: '13px', lineHeight: 1.45, resize: 'vertical',
                   }}
                 />
               </div>
@@ -1452,7 +1452,7 @@ export default function VipOutreachPlanner() {
                   type="button"
                   onClick={() => setConfigCustomer(null)}
                   style={{
-                    padding: '9px 14px', borderRadius: '9px', background: 'rgba(255,255,255,0.08)',
+                    padding: '9px 14px', borderRadius: '8px', background: 'rgba(255,255,255,0.08)',
                     border: 'none', color: '#cbd5e1', fontWeight: 700, cursor: 'pointer',
                   }}
                 >
@@ -1462,7 +1462,7 @@ export default function VipOutreachPlanner() {
                   type="button"
                   onClick={() => { navigator.clipboard.writeText(customMessage); toast.success('Mesaj ve VIP link kopyalandı'); }}
                   style={{
-                    padding: '9px 14px', borderRadius: '9px', background: 'rgba(56,189,248,0.18)',
+                    padding: '9px 14px', borderRadius: '8px', background: 'rgba(56,189,248,0.18)',
                     border: '1px solid rgba(56,189,248,0.4)', color: '#7dd3fc', fontWeight: 800, cursor: 'pointer',
                   }}
                 >
@@ -1474,8 +1474,8 @@ export default function VipOutreachPlanner() {
                   onClick={handleModalSendVip}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '6px',
-                    padding: '9px 18px', borderRadius: '9px', background: '#22c55e',
-                    border: 'none', color: '#052e16', fontWeight: 900, fontSize: '0.84rem', cursor: 'pointer',
+                    padding: '9px 18px', borderRadius: '8px', background: '#22c55e',
+                    border: 'none', color: '#052e16', fontWeight: 900, fontSize: '13px', cursor: 'pointer',
                   }}
                 >
                   <FiSend size={14} /> WhatsApp&apos;tan Gönder &amp; Atıldı İşaretle
@@ -1493,13 +1493,13 @@ export default function VipOutreachPlanner() {
           display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px',
         }}>
           <div style={{
-            width: '100%', maxWidth: '540px', borderRadius: '14px', padding: '20px',
+            width: '100%', maxWidth: '540px', borderRadius: '12px', padding: '20px',
             background: '#0f172a', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#f8fafc',
           }}>
-            <h3 style={{ margin: '0 0 6px', fontSize: '1.05rem', fontWeight: 800 }}>
+            <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: 800 }}>
               Daha Önce VIP Link Attıklarınızı Toplu İşaretleyin
             </h3>
-            <p style={{ margin: '0 0 12px', fontSize: '0.8rem', color: '#94a3b8' }}>
+            <p style={{ margin: '0 0 12px', fontSize: '13px', color: '#94a3b8' }}>
               WhatsApp&apos;tan veya dışarıdan daha önce VIP link attığınız kişilerin <strong>telefon numaralarını veya firma adlarını</strong> alt alta yapıştırın; sistem CRM&apos;de eşleştirip hepsini tek seferde &quot;VIP Atıldı&quot; olarak işaretler.
             </p>
             <textarea
@@ -1508,9 +1508,9 @@ export default function VipOutreachPlanner() {
               onChange={(e) => setBulkText(e.target.value)}
               placeholder={'Örnek:\n0532 123 45 67\n0544 987 65 43\nHSM Hafriyat\n...'}
               style={{
-                width: '100%', padding: '10px', borderRadius: '10px',
+                width: '100%', padding: '10px', borderRadius: '8px',
                 background: 'rgba(2, 6, 23, 0.85)', border: '1px solid rgba(148,163,184,0.3)',
-                color: '#f8fafc', fontSize: '0.83rem', resize: 'vertical', boxSizing: 'border-box',
+                color: '#f8fafc', fontSize: '13px', resize: 'vertical', boxSizing: 'border-box',
               }}
             />
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>
@@ -1518,7 +1518,7 @@ export default function VipOutreachPlanner() {
                 type="button"
                 onClick={() => setShowBulkModal(false)}
                 style={{
-                  padding: '8px 14px', borderRadius: '9px', background: 'rgba(255,255,255,0.08)',
+                  padding: '8px 14px', borderRadius: '8px', background: 'rgba(255,255,255,0.08)',
                   border: 'none', color: '#cbd5e1', fontWeight: 700, cursor: 'pointer',
                 }}
               >
@@ -1529,7 +1529,7 @@ export default function VipOutreachPlanner() {
                 disabled={bulkSubmitting}
                 onClick={handleBulkMarkSubmit}
                 style={{
-                  padding: '8px 16px', borderRadius: '9px', background: '#22c55e',
+                  padding: '8px 16px', borderRadius: '8px', background: '#22c55e',
                   border: 'none', color: '#052e16', fontWeight: 900, cursor: 'pointer',
                 }}
               >

@@ -37,7 +37,7 @@ export default function TodayOpportunitiesCard({
       style={{ 
         border: '1px solid rgba(59, 130, 246, 0.35)', 
         boxShadow: '0 8px 30px rgba(0,0,0,0.35)',
-        borderRadius: 14,
+        borderRadius: 12,
         overflow: 'hidden'
       }}
     >
@@ -59,7 +59,7 @@ export default function TodayOpportunitiesCard({
             <FiZap style={{ color: '#38bdf8' }} size={isMobile ? 18 : 22} /> BUGÜNÜN SATIŞ FIRSATLARI
           </h3>
           {!isMobile && (
-            <span style={{ fontSize: '0.8rem', color: '#e2e8f0', fontWeight: 500 }}>
+            <span style={{ fontSize: '13px', color: '#e2e8f0', fontWeight: 500 }}>
               Ziyaret zamanı, araç ihtiyacı ve teklifleri eşleşen öncelikli aksiyonlar
             </span>
           )}
@@ -129,8 +129,8 @@ export default function TodayOpportunitiesCard({
                 background: active ? tab.color : 'rgba(255,255,255,0.1)',
                 color: '#fff', 
                 padding: '1px 6px', 
-                borderRadius: 10, 
-                fontSize: '0.68rem',
+                borderRadius: 8, 
+                fontSize: '11px',
                 fontWeight: 800
               }}>
                 {tab.count}
@@ -159,20 +159,20 @@ export default function TodayOpportunitiesCard({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div onClick={() => navigate(`/customers/${item.id}`)} style={{ cursor: 'pointer' }}>
-                        <h4 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 800, color: '#f8fafc' }}>
+                        <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#f8fafc' }}>
                           {item.company_name}
                         </h4>
                         <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
                           {item.city} / {item.district || 'Merkez'} · {item.sector || 'Genel Ticaret'}
                         </span>
                       </div>
-                      <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)', fontSize: '0.7rem' }}>
+                      <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)', fontSize: '11px' }}>
                         A-Segment
                       </span>
                     </div>
 
                     <div style={{
-                      fontSize: '0.74rem', color: '#fca5a5', background: 'rgba(239, 68, 68, 0.1)',
+                      fontSize: '12px', color: '#fca5a5', background: 'rgba(239, 68, 68, 0.1)',
                       padding: '4px 8px', borderRadius: 6, display: 'flex', alignItems: 'center', gap: 6,
                       borderLeft: '3px solid #ef4444'
                     }}>
@@ -180,7 +180,7 @@ export default function TodayOpportunitiesCard({
                       <span>{item.days_since_visit ? `${item.days_since_visit} gündür ziyaret edilmedi` : 'Ziyaret kaydı bulunmuyor'}</span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', color: '#38bdf8', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13px', color: '#38bdf8', fontWeight: 600 }}>
                       <FiTruck size={14} /> {item.vehicle_opportunity}
                     </div>
 
@@ -240,17 +240,17 @@ export default function TodayOpportunitiesCard({
                 border: '1px dashed rgba(255, 255, 255, 0.12)'
               }}>
                 <FiCheckCircle size={32} style={{ color: '#10b981', marginBottom: '0.6rem' }} />
-                <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '0.96rem', fontWeight: 700, color: '#f8fafc' }}>
+                <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '16px', fontWeight: 700, color: '#f8fafc' }}>
                   Ziyaret Bekleyen A-Segment Müşteri Yok
                 </h4>
-                <p style={{ margin: '0 auto 1.25rem auto', maxWidth: 460, fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.5 }}>
+                <p style={{ margin: '0 auto 1.25rem auto', maxWidth: 460, fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
                   Henüz A-Segment olarak belirlediğiniz müşteri bulunmuyor. Müşteri detay kartlarından veya yeni görüşmelerinizden firmalara segment atadıkça, 30 gündür ziyaret edilmeyen öncelikli müşteriler burada listelenecektir.
                 </p>
                 <button
                   type="button"
                   className="btn btn-sm btn-primary"
                   onClick={() => navigate('/customers')}
-                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', padding: '6px 14px' }}
+                  style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '13px', padding: '6px 14px' }}
                 >
                   Müşteri Listesine Git & Segment Belirle
                 </button>
@@ -274,14 +274,14 @@ export default function TodayOpportunitiesCard({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div onClick={() => navigate(`/customers/${item.id || item.customer_id}`)} style={{ cursor: 'pointer' }}>
-                        <h4 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 800, color: '#f8fafc' }}>
+                        <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#f8fafc' }}>
                           {item.company_name}
                         </h4>
                         <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
                           {item.city} {item.district ? `/ ${item.district}` : ''}
                         </span>
                       </div>
-                      <span className="badge" style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#60a5fa', fontSize: '0.7rem' }}>
+                      <span className="badge" style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#60a5fa', fontSize: '11px' }}>
                         Teklif Aşamasında
                       </span>
                     </div>
@@ -349,14 +349,14 @@ export default function TodayOpportunitiesCard({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div onClick={() => navigate(`/customers/${item.id || item.customer_id}`)} style={{ cursor: 'pointer' }}>
-                        <h4 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 800, color: '#f8fafc' }}>
+                        <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#f8fafc' }}>
                           {item.company_name}
                         </h4>
                         <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
                           {item.city}
                         </span>
                       </div>
-                      <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', fontSize: '0.7rem' }}>
+                      <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', fontSize: '11px' }}>
                         Takip Günü Geldi
                       </span>
                     </div>
@@ -425,20 +425,20 @@ export default function TodayOpportunitiesCard({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div>
-                        <h4 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 800, color: '#f8fafc' }}>
+                        <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#f8fafc' }}>
                           {item.company_name}
                         </h4>
                         <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
                           {item.city} / {item.district || 'Merkez'}
                         </span>
                       </div>
-                      <span className="badge" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', fontSize: '0.7rem' }}>
+                      <span className="badge" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#c084fc', fontSize: '11px' }}>
                         Ticaret Sicil
                       </span>
                     </div>
 
                     <div style={{
-                      fontSize: '0.74rem', color: '#cbd5e1', background: 'rgba(0, 0, 0, 0.25)',
+                      fontSize: '12px', color: '#cbd5e1', background: 'rgba(0, 0, 0, 0.25)',
                       padding: '6px 8px', borderRadius: 6, borderLeft: '3px solid #a855f7'
                     }}>
                       <strong>Faaliyet:</strong> {item.nace_description || 'Sanayi & Ticaret'}
@@ -488,19 +488,19 @@ export default function TodayOpportunitiesCard({
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                       <div onClick={() => navigate(`/customers/${item.customer_id}`)} style={{ cursor: 'pointer' }}>
-                        <h4 style={{ margin: 0, fontSize: '0.94rem', fontWeight: 800, color: '#f8fafc' }}>
+                        <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#f8fafc' }}>
                           {item.company_name}
                         </h4>
                         <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
                           {item.city || 'Şehir Yok'} · Tel: {item.phone || '-'}
                         </span>
                       </div>
-                      <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', fontSize: '0.7rem' }}>
+                      <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', fontSize: '11px' }}>
                         {item.interest_level || 'Yüksek İlgi'}
                       </span>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.8rem', color: '#38bdf8', fontWeight: 600 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '13px', color: '#38bdf8', fontWeight: 600 }}>
                       <FiTruck size={14} /> {item.vehicle_title}
                     </div>
 
@@ -564,7 +564,7 @@ export default function TodayOpportunitiesCard({
 
 function EmptyState({ message }) {
   return (
-    <div style={{ textAlign: 'center', padding: '2rem 1rem', color: '#94a3b8', fontSize: '0.84rem', background: 'rgba(255, 255, 255, 0.02)', borderRadius: 10 }}>
+    <div style={{ textAlign: 'center', padding: '2rem 1rem', color: '#94a3b8', fontSize: '13px', background: 'rgba(255, 255, 255, 0.02)', borderRadius: 8 }}>
       <FiCheckCircle size={24} style={{ color: '#10b981', marginBottom: 6 }} />
       <p style={{ margin: 0 }}>{message}</p>
     </div>
