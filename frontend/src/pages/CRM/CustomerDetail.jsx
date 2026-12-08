@@ -17,7 +17,7 @@ import {
   FiTruck, FiLayers, FiMessageSquare, FiCalendar, FiPlus, FiClock, 
   FiCheckCircle, FiStar, FiUser, FiEdit2, FiSave, FiX, FiTrash2, 
   FiUsers, FiFileText, FiBell, FiAlertCircle, FiCheck, FiRefreshCw,
-  FiCamera, FiNavigation, FiRepeat, FiShare2, FiCopy, FiExternalLink,
+  FiCamera, FiNavigation, FiRepeat, FiShare2, FiCopy, FiExternalLink, FiEye,
   FiTrendingUp, FiArchive, FiTarget, FiPhoneCall
 } from 'react-icons/fi';
 import { getPublicOrigin } from '../../utils/publicUrl';
@@ -1556,6 +1556,7 @@ export default function CustomerDetail() {
                         className="btn btn-sm"
                         onClick={() => {
                           const cleanPhone = customer?.phone ? customer.phone.replace(/\D/g, '') : '';
+                          const recipientPhone = cleanPhone ? (cleanPhone.startsWith('90') ? cleanPhone : `90${cleanPhone.replace(/^0/, '')}`) : '';
                           const msg = `${customer?.company_name ? `Sayın ${customer.company_name} yetkilisi, merhaba.` : 'Merhaba,'}\n\n${p.vehicle_model} için hazırladığım ${p.invoice_number} numaralı teklifi aşağıdaki bağlantıdan inceleyebilirsiniz:\n\n${trackingUrl}\n\nTeklifte anahtar teslim fiyat, peşin indirim, teknik bilgiler ve banka kredi ödeme planı yer alıyor. Sorunuz olursa yazabilirsiniz.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
                           const wp = recipientPhone
                             ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(msg)}`

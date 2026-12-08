@@ -19,8 +19,6 @@ const QUICK_NOTE_CHIPS = [
 ];
 
 export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess }) {
-  if (!isOpen || !customer) return null;
-
   const [selectedOutcome, setSelectedOutcome] = useState('interested');
   const [notes, setNotes] = useState('');
   const [followUpDate, setFollowUpDate] = useState('');
@@ -107,6 +105,8 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
       setSubmitting(false);
     }
   };
+
+  if (!isOpen || !customer) return null;
 
   return (
     <div className="modal-overlay" style={{

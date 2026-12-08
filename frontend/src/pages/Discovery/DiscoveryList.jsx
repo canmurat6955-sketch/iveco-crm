@@ -1384,7 +1384,7 @@ export default function DiscoveryList() {
                                 customer: {
                                   company_name: biz.name || biz.company_name || 'İşletme',
                                   phone: biz.phone,
-                                  city: biz.city || selectedOsbCity || '',
+                                  city: biz.city || OSB_OPTIONS.find(o => o.name === selectedOsb)?.city || '',
                                   district: biz.district || '',
                                   sector: biz.sector || 'Sanayi / Ticaret',
                                   sales_notes: `OSB Keşfi: ${biz.address || ''}`

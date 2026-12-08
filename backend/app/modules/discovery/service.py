@@ -928,7 +928,7 @@ class DiscoveryService:
         Hedef 9 ilde tescil edilen yeni şirketleri listeler.
         """
         seed_regional_discovery_data(self.db)
-        query = self.db.query(NewCompanyRegistration).order_by(desc(NewCompanyRegistration.created_at))
+        query = self.db.query(NewCompanyRegistration).order_by(desc(NewCompanyRegistration.registration_date), desc(NewCompanyRegistration.id))
         if city and city.lower() != "tümü":
             query = query.filter(NewCompanyRegistration.city.ilike(f"%{city.strip()}%"))
         else:

@@ -65,12 +65,14 @@ export function CallProvider({ children }) {
   return (
     <CallContext.Provider value={{ openCallModal, closeCallModal }}>
       {children}
-      <CallOutcomeModal
-        isOpen={modalState.isOpen}
-        onClose={closeCallModal}
-        customer={modalState.customer}
-        onSuccess={modalState.onSuccess}
-      />
+      {modalState.isOpen && modalState.customer && (
+        <CallOutcomeModal
+          isOpen={modalState.isOpen}
+          onClose={closeCallModal}
+          customer={modalState.customer}
+          onSuccess={modalState.onSuccess}
+        />
+      )}
     </CallContext.Provider>
   );
 }
