@@ -29,7 +29,7 @@ export default function ProformaNew() {
     // Şartlar
     delivery_place: "ERC SAMSUN OTOMOTİV SAN.TİC. A.Ş. 'nin SAMSUN Araç Parkı",
     payment_terms: "Şirketimizin Garanti Merkez Şubesinde bulunan TR23 0006 2000 1900 0006 2888 37 Iban Nolu Hesabına EFT veya HAVALE talimatınız ile",
-    notes: "Fiyatlarımız peşin satış koşulları esas alınarak oluşturulmuş olup ödeme nakten ve defaten gerçekleştirilecektir. Vergi kanunlarında yapılacak değişiklikler lehde ve alehde fiyatlarımıza yansıtılacaktır. SUBVANSİYONLU kredi kullandırılamaz. ARAÇ KASKO KODU :520-1661",
+    notes: "Fiyatlarımız peşin satış koşulları esas alınarak oluşturulmuş olup ödeme nakten ve defaten gerçekleştirilecektir. Vergi kanunlarında yapılacak değişiklikler lehde ve alehde fiyatlarımıza yansıtılacaktır. SUBVANSİYONLU kredi kullandırılamaz. Araç kasko kodu :520-1661",
     date: new Date().toISOString().split('T')[0],
     validity_date: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0] // 5 days validity
   });
@@ -126,13 +126,13 @@ export default function ProformaNew() {
       <div className="grid grid-2" style={{ gap: '1.5rem', alignItems: 'start' }}>
         {/* Form Fields Card */}
         <form onSubmit={handleSubmit} className="card glass-card">
-          <div className="section-title">MÜŞTERİ BİLGİLERİ</div>
+          <div className="section-title">Müşteri bilgileri</div>
           <div className="form-group mb-6">
             <label className="form-label" style={{ opacity: 0.8 }}>Sayın (Alıcı Firma)</label>
             <input className="form-input" value={customer.company_name} disabled style={{ background: 'rgba(255,255,255,0.05)', color: 'var(--text-secondary)' }} />
           </div>
 
-          <div className="section-title">ARAÇ BİLGİLERİ</div>
+          <div className="section-title">Araç bilgileri</div>
           <div className="form-group">
             <label className="form-label">Araç Modeli / Açıklaması *</label>
             <input className="form-input" value={form.vehicle_model} onChange={e => setForm({ ...form, vehicle_model: e.target.value })} placeholder="örn: IVECO DAILY 70 C 16 H 3.0 A 8 CC 4350 EVIE" required />
@@ -187,7 +187,7 @@ export default function ProformaNew() {
             </div>
           </div>
 
-          <div className="section-title mt-6">ŞARTLAR & TARİHLER</div>
+          <div className="section-title mt-6">Şartlar & tarihler</div>
           <div className="grid grid-2" style={{ gap: '1rem' }}>
             <div className="form-group">
               <label className="form-label">Teklif Tarihi</label>
@@ -221,7 +221,7 @@ export default function ProformaNew() {
 
         {/* Live Calculation Preview Card */}
         <div className="card glass-card" style={{ position: 'sticky', top: '1.5rem' }}>
-          <div className="section-title">HESAPLAMA ÖNİZLEME</div>
+          <div className="section-title">Hesaplama önizleme</div>
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '1rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.5rem' }}>

@@ -453,7 +453,7 @@ export default function CustomerDetail() {
       duration_minutes: 2,
       duration_seconds: 30,
       outcome: 'Olumlu',
-      notes: `🚚 İlgilenilen Araç: ${vTitle}\nİlgi Seviyesi: ${inter.interest_level.toUpperCase()}\nAlım Zamanı: ${tfLabel}\nAdet: ${inter.estimated_quantity}\nÖzel Not: ${inter.customer_note || '-'}`
+      notes: `İlgilenilen Araç: ${vTitle}\nİlgi Seviyesi: ${inter.interest_level.toUpperCase()}\nAlım Zamanı: ${tfLabel}\nAdet: ${inter.estimated_quantity}\nÖzel Not: ${inter.customer_note || '-'}`
     });
     setShowCallModal(true);
   };
@@ -709,7 +709,7 @@ export default function CustomerDetail() {
                   }}
                   title="Müşteriye gidecek VIP portal linkinde hangi sektör araçlarının süzüleceğini seçin"
                 >
-                  <option value="auto">🎯 Otomatik Sektör ({detectCustomerSectorKey(customer) === 'all' ? 'Tümü' : detectCustomerSectorKey(customer)})</option>
+                  <option value="auto">Otomatik Sektör ({detectCustomerSectorKey(customer) === 'all' ? 'Tümü' : detectCustomerSectorKey(customer)})</option>
                   <option value="all">Tüm İş Kolları</option>
                   <option value="gida_frigo">Gıda & Soğuk Zincir</option>
                   <option value="kargo_dagitim">Kargo, Dağıtım & Nakliye</option>
@@ -902,7 +902,7 @@ export default function CustomerDetail() {
                   alignItems: 'center',
                   gap: 4
                 }}>
-                 ✓✓ KAMPANYA OKUNDU
+                 Kampanya okundu
                 </span>
                 <div>
                   <div style={{ fontWeight: 700, fontSize: '14px', color: '#10b981' }}>
@@ -973,7 +973,7 @@ export default function CustomerDetail() {
                     style={{ color: '#c084fc', textDecoration: 'underline' }}
                     title="Apple/Google Haritalarda Aç"
                   >
-                    {[customer.address, customer.district, customer.city].filter(Boolean).join(' / ') || 'Haritada Aç'} ↗
+                    {[customer.address, customer.district, customer.city].filter(Boolean).join(' / ') || 'Haritada Aç'} 
                   </a>
                 ) : '—'}
               </p>
@@ -1018,7 +1018,7 @@ export default function CustomerDetail() {
                   const vTitle = v?.display_title || `${v?.vehicle_group || 'IVECO'} ${v?.model_code || ''}`;
                   const isHeavy = v?.vehicle_group === 'S-Way' || v?.vehicle_group === 'T-Way' || v?.vehicle_group === 'X-Way';
                   const isMed = v?.vehicle_group === 'Eurocargo';
-                  const icon = isHeavy ? '🚜' : isMed ? '🚛' : '🚚';
+                  const icon = isHeavy ? '' : isMed ? '' : '';
                   
                   const levelConfig = {
                     purchase_ready: { bg: 'rgba(239, 68, 68, 0.2)', border: '#ef4444', text: '#f87171', label: 'Satın Alma' },
@@ -1082,7 +1082,7 @@ export default function CustomerDetail() {
                           </span>
                           {tfText && tfText !== 'Belirsiz' && (
                             <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: 4 }}>
-                              ⏱️ {tfText}
+                              {tfText}
                             </span>
                           )}
                           {inter.has_active_campaign && (
@@ -1114,7 +1114,7 @@ export default function CustomerDetail() {
                 gap: 10
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span>⚠️</span>
+                  
                   <span>Bu müşterinin ilgilendiği araç henüz seçilmemiş. Hemen bir araç seçerek satış fırsatını başlatabilirsiniz.</span>
                 </div>
                 <button
@@ -1242,7 +1242,7 @@ export default function CustomerDetail() {
                   fontWeight: 600
                 }}
               >
-                <FiCamera size={14} /> 📸 Fotoğraf & Evrak Galerisi ({attachments.length})
+                <FiCamera size={14} /> Fotoğraf & Evrak Galerisi ({attachments.length})
               </button>
               <button
                 className="btn btn-sm w-full"
@@ -1258,7 +1258,7 @@ export default function CustomerDetail() {
                   fontWeight: 600
                 }}
               >
-                <FiRepeat size={14} /> 🔄 Takas / 2. El Ekspertiz ({tradeIns.length})
+                <FiRepeat size={14} /> Takas / 2. El Ekspertiz ({tradeIns.length})
               </button>
               <button className="btn btn-secondary btn-sm w-full" onClick={() => navigate(`/customers/${customer.id}/proforma/new`)} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
                 <FiFileText size={14} /> Proforma Fatura Hazırla
@@ -1297,7 +1297,7 @@ export default function CustomerDetail() {
                 onClick={() => setCommFilter('call')}
                 style={{ padding: '4px 10px', fontSize: '0.75rem' }}
               >
-                📞 Aramalar ({communications.filter(c => c.item_type === 'call').length})
+                Aramalar ({communications.filter(c => c.item_type === 'call').length})
               </button>
               <button
                 type="button"
@@ -1305,7 +1305,7 @@ export default function CustomerDetail() {
                 onClick={() => setCommFilter('whatsapp')}
                 style={{ padding: '4px 10px', fontSize: '0.75rem' }}
               >
-                💬 WhatsApp ({communications.filter(c => c.item_type === 'whatsapp').length})
+                WhatsApp ({communications.filter(c => c.item_type === 'whatsapp').length})
               </button>
               <button
                 type="button"
@@ -1313,7 +1313,7 @@ export default function CustomerDetail() {
                 onClick={() => setCommFilter('visit')}
                 style={{ padding: '4px 10px', fontSize: '0.75rem' }}
               >
-                📍 Ziyaretler ({communications.filter(c => c.item_type === 'visit').length})
+                Ziyaretler ({communications.filter(c => c.item_type === 'visit').length})
               </button>
             </div>
 
@@ -1365,17 +1365,17 @@ export default function CustomerDetail() {
                           </span>
                           {isCall && item.outcome && (
                             <span className="badge badge-amber" style={{ fontSize: '12px' }}>
-                              🎯 {item.outcome}
+                              {item.outcome}
                             </span>
                           )}
                           {isWA && (
                             <>
                               <span className="badge" style={{ fontSize: '11px', background: item.direction === 'outbound' ? '#10b98125' : '#3b82f625', color: item.direction === 'outbound' ? '#10b981' : '#60a5fa' }}>
-                                {item.direction === 'outbound' ? '↗️ Giden İleti' : '↙️ Gelen Yanıt'}
+                                {item.direction === 'outbound' ? 'Giden İleti' : 'Gelen Yanıt'}
                               </span>
                               {item.status === 'read' && (
                                 <span className="badge" style={{ fontSize: '11px', background: '#dcfce7', color: '#166534', fontWeight: 800 }}>
-                                 ✓✓ Okundu
+                                 Okundu
                                 </span>
                               )}
                             </>
@@ -1403,7 +1403,7 @@ export default function CustomerDetail() {
                       {item.media_url && (
                         <div style={{ marginTop: 8 }}>
                           <a href={item.media_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.75rem', color: '#10b981', textDecoration: 'none', background: 'rgba(16, 185, 129, 0.1)', padding: '4px 8px', borderRadius: 4, border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                            Eklenen Kampanya Görselini Görüntüle ↗
+                            Eklenen Kampanya Görselini Görüntüle 
                           </a>
                         </div>
                       )}
@@ -1715,7 +1715,7 @@ export default function CustomerDetail() {
               
               const isHeavy = v?.vehicle_group === 'S-Way' || v?.vehicle_group === 'T-Way' || v?.vehicle_group === 'X-Way';
               const isMedium = v?.vehicle_group === 'Eurocargo';
-              const vehIcon = isHeavy ? '🚜' : isMedium ? '🚛' : '🚚';
+              const vehIcon = isHeavy ? '' : isMedium ? '' : '';
 
               const levelStyles = {
                 purchase_ready: { bg: 'rgba(239, 68, 68, 0.15)', border: '#ef4444', text: '#f87171', label: 'Satın Alma Aşamasında' },
@@ -1811,8 +1811,8 @@ export default function CustomerDetail() {
                       }}
                       title="Kampanyaya Git"
                     >
-                      <span>🔥 <strong>Aktif Kampanya:</strong> {inter.active_campaign_title}</span>
-                      <span style={{ textDecoration: 'underline', fontSize: '11px' }}>İncele →</span>
+                      <span><strong>Aktif Kampanya:</strong> {inter.active_campaign_title}</span>
+                      <span style={{ textDecoration: 'underline', fontSize: '11px' }}>İncele </span>
                     </div>
                   )}
 
@@ -1830,7 +1830,7 @@ export default function CustomerDetail() {
                         justifyContent: 'space-between'
                       }}
                     >
-                      <span>📦 <strong>Stokta {inter.matching_stock_count} Araç Mevcut!</strong> (Hemen Teslim)</span>
+                      <span><strong>Stokta {inter.matching_stock_count} Araç Mevcut!</strong> (Hemen Teslim)</span>
                     </div>
                   )}
 
@@ -1961,7 +1961,7 @@ export default function CustomerDetail() {
                       justifyContent: 'space-between',
                       marginTop: 2
                     }}>
-                      <span>🔄 <strong>Yenileme Vakti:</strong> Araç {veh.vehicle_age} yaşında!</span>
+                      <span><strong>Yenileme Vakti:</strong> Araç {veh.vehicle_age} yaşında!</span>
                       <button
                         className="btn btn-sm btn-primary"
                         onClick={() => navigate(`/customers/${customer.id}/proforma/new`)}
@@ -2063,7 +2063,7 @@ export default function CustomerDetail() {
                         </span>
                         <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: isPast && !rem.is_completed ? '#ef4444' : 'var(--text-secondary)' }}>
                           {new Date(rem.reminder_date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}
-                          {isPast && !rem.is_completed && ' (Günü Geçti!)'}
+                          {isPast && !rem.is_completed && ' (Günü Geçti)'}
                         </span>
                       </div>
                       {rem.notes && (
@@ -2153,7 +2153,7 @@ export default function CustomerDetail() {
                     {isImg ? (
                       <img src={att.file_url} alt={att.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     ) : (
-                      <span style={{ fontSize: '28px' }}>📑</span>
+                      <span style={{ fontSize: '28px' }}></span>
                     )}
                   </div>
                   <div style={{ padding: '6px 8px', fontSize: '12px', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -2165,7 +2165,7 @@ export default function CustomerDetail() {
           </div>
         ) : (
           <div className="empty-state" style={{ padding: '2rem 1rem' }}>
-            <div style={{ fontSize: '2rem', marginBottom: 8 }}>📸</div>
+            <div style={{ fontSize: '2rem', marginBottom: 8 }}></div>
             <p>Müşteriye ait filo araçları, kartvizit veya evrak fotoğrafı yüklenmemiş.</p>
             <button
               className="btn btn-secondary btn-sm"
@@ -2251,7 +2251,7 @@ export default function CustomerDetail() {
                     </div>
 
                     <div style={{ display: 'flex', gap: 16, marginTop: 6, fontSize: '13px', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
-                      {ti.mileage_km && <span>🛣️ {ti.mileage_km.toLocaleString('tr-TR')} km</span>}
+                      {ti.mileage_km && <span>{ti.mileage_km.toLocaleString('tr-TR')} km</span>}
                       {ti.customer_expected_price && (
                         <span>Müşteri Beklentisi: <strong style={{ color: 'var(--text-heading)' }}>{ti.customer_expected_price.toLocaleString('tr-TR')} TL</strong></span>
                       )}
@@ -2275,7 +2275,7 @@ export default function CustomerDetail() {
           </div>
         ) : (
           <div className="empty-state" style={{ padding: '2rem 1rem' }}>
-            <div style={{ fontSize: '2rem', marginBottom: 8 }}>🔄</div>
+            <div style={{ fontSize: '2rem', marginBottom: 8 }}></div>
             <p>Müşterinin takasa sunmak istediği herhangi bir 2. el araç değerlendirmesi bulunmuyor.</p>
             <button
               className="btn btn-secondary btn-sm"

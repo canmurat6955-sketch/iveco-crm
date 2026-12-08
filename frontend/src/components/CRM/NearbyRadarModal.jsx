@@ -251,7 +251,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                   fontWeight: 800,
                   letterSpacing: '0.04em'
                 }}>
-                  GPS CANLI RADAR
+                  GPS canlı radar
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', marginTop: 3 }}>
@@ -482,7 +482,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
               borderRadius: 12,
               background: 'rgba(15, 23, 42, 0.4)'
             }}>
-              <div style={{ fontSize: '36px', marginBottom: 10 }}>📍</div>
+              <div style={{ fontSize: '36px', marginBottom: 10 }}></div>
               <h4 style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', margin: '0 0 6px' }}>
                 {searchFilter ? 'Aramaya uygun müşteri bulunamadı' : `Bu yarıçapta (${radius} km) müşteri bulunamadı`}
               </h4>
@@ -736,7 +736,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
           fontSize: '12px',
           color: '#cbd5e1'
         }}>
-          <span>IVECO PRIEST OS Saha İstihbarat Radarı</span>
+          <span>IVECO saha radarı</span>
           <span>Haritada görüntülemek için <button type="button" onClick={() => { onClose(); navigate('/map'); }} style={{ color: '#38bdf8', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}>Harita Ekranı</button></span>
         </div>
       </div>

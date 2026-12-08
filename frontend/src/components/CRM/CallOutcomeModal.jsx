@@ -206,7 +206,7 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
             </div>
           )}
 
-          {/* Not + 🎙️ Sesle Yazdır */}
+          {/* Not + Sesle Yazdır */}
           <div style={{ marginBottom: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', gap: '8px' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#cbd5e1', margin: 0 }}>

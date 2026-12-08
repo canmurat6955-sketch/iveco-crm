@@ -54,7 +54,7 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
       });
       toast.success(
         cleanKey
-          ? 'CallMeBot API şifresi kaydedildi! Şimdi "Test Gönder" ile telefonunuza gerçek mesaj atabilirsiniz.'
+          ? 'CallMeBot API şifresi kaydedildi. Şimdi "Test Gönder" ile telefonunuza gerçek mesaj atabilirsiniz.'
           : 'CallMeBot API şifresi temizlendi.'
       );
       await loadStatus();
@@ -260,7 +260,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
         {/* Modal Body */}
         <div style={{ padding: '18px 24px', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: '14px' }}>
           
-          {/* 🚨 SALI GÜNÜ DURMA NEDENİ VE YENİ SINIRSIZ ÜCRETSİZ KÖPRÜ KUTUSU */}
+          {/* SALI GÜNÜ DURMA NEDENİ VE YENİ SINIRSIZ ÜCRETSİZ KÖPRÜ KUTUSU */}
           <div style={{
             background: 'linear-gradient(135deg, rgba(56, 189, 248, 0.16) 0%, rgba(16, 185, 129, 0.14) 100%)',
             border: '1px solid rgba(56, 189, 248, 0.45)',
@@ -302,9 +302,9 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
               <div style={{ fontWeight: 800, color: '#6ee7b7', marginBottom: '4px' }}>
                 Tek Kuruş Ödemeden Sınırsız Bildirim Almak İçin (15 Saniyelik Kurulum):
               </div>
-              <div>1️⃣ Telefonunuza App Store / Google Play'den ücretsiz <strong>ntfy</strong> uygulamasını indirin (veya aşağıdaki butondan tarayıcıda açıp <strong>Bildirimlere İzin Ver</strong> deyin).</div>
-              <div>2️⃣ Uygulamada <strong>"+" (Abone Ol / Subscribe)</strong> tuşuna basıp kanal adına sadece <strong style={{ color: '#38bdf8' }}>{ntfyTopic}</strong> yazın!</div>
-              <div>3️⃣ <strong>Şifre yok, kota yok, ücret yok!</strong> Müşteri linke tıkladığı saniye telefonunuz sesli bildirimle öter.</div>
+              <div>Telefonunuza App Store / Google Play'den ücretsiz <strong>ntfy</strong> uygulamasını indirin (veya aşağıdaki butondan tarayıcıda açıp <strong>Bildirimlere İzin Ver</strong> deyin).</div>
+              <div>Uygulamada <strong>"+" (Abone Ol / Subscribe)</strong> tuşuna basıp kanal adına sadece <strong style={{ color: '#38bdf8' }}>{ntfyTopic}</strong> yazın</div>
+              <div><strong>Şifre yok, kota yok, ücret yok</strong> Müşteri linke tıkladığı saniye telefonunuz sesli bildirimle öter.</div>
             </div>
 
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -344,12 +344,12 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
                   cursor: 'pointer'
                 }}
               >
-                📋 Kanal Adını Kopyala: {ntfyTopic}
+                Kanal Adını Kopyala: {ntfyTopic}
               </button>
             </div>
           </div>
 
-          {/* 🔑 TELEGRAM VEYA CALLMEBOT ŞİFRE KUTUSU */}
+          {/* TELEGRAM VEYA CALLMEBOT ŞİFRE KUTUSU */}
           <div style={{
             background: 'rgba(15, 23, 42, 0.85)',
             border: '1px solid rgba(255, 255, 255, 0.1)',
@@ -373,7 +373,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
             </div>
 
             <div style={{ fontSize: '11px', color: '#94a3b8', marginBottom: '8px', lineHeight: 1.45 }}>
-              💡 <strong>İpucu:</strong> CallMeBot'un <strong>Telegram</strong> servisi hâlâ %100 ücretsizdir! Telegram'da <strong>@CallMeBot_txtbot</strong> hesabına <code>/start</code> yazıp kendi <code>@telegram_kullanici_adinizi</code> aşağıdaki kutuya kaydederseniz bildirimler Telegram'a da ücretsiz gelir.
+              <strong>İpucu:</strong> CallMeBot'un <strong>Telegram</strong> servisi hâlâ %100 ücretsizdir. Telegram'da <strong>@CallMeBot_txtbot</strong> hesabına <code>/start</code> yazıp kendi <code>@telegram_kullanici_adinizi</code> aşağıdaki kutuya kaydederseniz bildirimler Telegram'a da ücretsiz gelir.
             </div>
 
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -542,7 +542,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
                   const isApiOrQuotaError = log.status === 'api_error' || log.status === 'quota_exceeded';
                   let badgeText = 'CRM Kaydı';
                   if (isRealDelivered) {
-                    badgeText = 'Telefona İletildi ✅';
+                    badgeText = 'Telefona İletildi ';
                   } else if (isApiOrQuotaError) {
                     badgeText = 'CallMeBot Kotası Doldu (ntfy Aktif)';
                   }

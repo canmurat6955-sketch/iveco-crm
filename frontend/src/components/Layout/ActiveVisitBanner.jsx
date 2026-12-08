@@ -75,7 +75,7 @@ export default function ActiveVisitBanner() {
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 500, width: '90vw' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
               <h3 className="modal-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                📍 Ziyaret Raporu: {activeVisit.company_name}
+                Ziyaret Raporu: {activeVisit.company_name}
               </h3>
               <button onClick={() => setShowEndModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 4 }}>
                 <FiX size={20} />

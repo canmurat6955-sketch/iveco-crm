@@ -150,7 +150,7 @@ export function buildCustomerVipPortalLink(cust, sectorOverride, config = {}) {
     params.set('pname', (config.discountTitle || '').trim() || `${companyName || 'Firmanıza'} Özel İskonto`);
     params.set('pdisc', String(config.discountValue));
     params.set('pdisc_type', config.discountType || 'amount');
-    params.set('picon', '👑');
+    params.set('picon', '');
   }
   params.set('ref', config.refCode || 'wa_ozel');
   return `${origin}/fiyat-listesi?${params.toString()}`;

@@ -14,10 +14,10 @@ import { openWhatsApp } from '../../utils/whatsapp';
 import { useAuth } from '../../contexts/AuthContext';
 
 const PIPELINE_STAGES = [
-  { key: 'lead', label: 'Lead', emoji: '🎯', color: '#818cf8' },
-  { key: 'contact', label: 'İlk Görüşme', emoji: '📞', color: '#38bdf8' },
-  { key: 'proposal', label: 'Teklif', emoji: '📋', color: '#fbbf24' },
-  { key: 'negotiation', label: 'Pazarlık', emoji: '🤝', color: '#fb923c' },
+  { key: 'lead', label: 'Lead', emoji: '', color: '#818cf8' },
+  { key: 'contact', label: 'İlk Görüşme', emoji: '', color: '#38bdf8' },
+  { key: 'proposal', label: 'Teklif', emoji: '', color: '#fbbf24' },
+  { key: 'negotiation', label: 'Pazarlık', emoji: '', color: '#fb923c' },
 ];
 
 const COMMON_VEHICLES = [
@@ -136,7 +136,7 @@ export default function CardScanner() {
         setLongitude(data.longitude.toString());
       }
       
-      toast.success("Kartvizit başarıyla tarandı! Lütfen bilgileri kontrol edip yönlendirme seçin.", { id: 'ocr_load' });
+      toast.success("Kartvizit başarıyla tarandı. Lütfen bilgileri kontrol edip yönlendirme seçin.", { id: 'ocr_load' });
     } catch (err) {
       toast.error(err.response?.data?.detail || "Tarama sırasında bir hata oluştu.", { id: 'ocr_load' });
     } finally {
@@ -155,7 +155,7 @@ export default function CardScanner() {
         const { latitude: lat, longitude: lng } = position.coords;
         setLatitude(lat.toString());
         setLongitude(lng.toString());
-        toast.success("GPS Konumu alındı!", { id: 'gps_load' });
+        toast.success("GPS Konumu alındı", { id: 'gps_load' });
 
         try {
           const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {
@@ -291,7 +291,7 @@ export default function CardScanner() {
         return;
       }
 
-      toast.success("Müşteri kaydedildi ve WhatsApp Bilgi Kartı açılıyor!", { id: 'route_load' });
+      toast.success("Müşteri kaydedildi ve WhatsApp Bilgi Kartı açılıyor", { id: 'route_load' });
 
       const defaultMsg = `Merhaba,\n\nIVECO ERC Samsun'dan Satış Sorumlusu ${salesRepName}. Tanıştığımıza memnun oldum. IVECO ${selectedVehicle || 'Daily'} için bu ay geçerli kampanyamızı paylaşmak istedim. İlgilenirseniz detayları konuşalım.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
 
@@ -351,7 +351,7 @@ export default function CardScanner() {
         return;
       }
 
-      toast.success("Müşteri bilgileri Proforma ekranına yüklendi!", { id: 'route_load' });
+      toast.success("Müşteri bilgileri Proforma ekranına yüklendi", { id: 'route_load' });
       navigate('/proforma/quick', {
         state: {
           customer: {
@@ -386,7 +386,7 @@ export default function CardScanner() {
         return;
       }
 
-      toast.success("Müşteri kartı açılıyor!", { id: 'route_load' });
+      toast.success("Müşteri kartı açılıyor", { id: 'route_load' });
       navigate(`/customers/${record.customerId}`);
     } finally {
       setRoutingInProgress(false);
@@ -400,7 +400,7 @@ export default function CardScanner() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: 10 }}>
         <div>
           <h2 className="page-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 10, fontSize: '24px', fontWeight: 800 }}>
-            <span style={{ color: '#ec4899' }}>🎴</span> Kartvizit Tarayıcı & Akıllı Yönlendirme
+            <span style={{ color: '#ec4899' }}></span> Kartvizit Tarayıcı & Akıllı Yönlendirme
           </h2>
           <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: '4px 0 0 0' }}>
             Kartviziti kameranızla çekin; yapay zekâ bilgileri ayrıştırsın, tek tıkla WhatsApp veya Satış Pipeline'ına yönlendirin.
@@ -571,10 +571,10 @@ export default function CardScanner() {
 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, borderBottom: '1px solid var(--border-color)', paddingBottom: 10 }}>
             <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: 'var(--text-primary)', display: 'flex', alignItems: 'center', gap: 8 }}>
-              <span>📝</span> Kartvizit Bilgilerini Kontrol Edin
+              Kartvizit Bilgilerini Kontrol Edin
             </h3>
             <span className="badge badge-green" style={{ fontSize: '12px' }}>
-              OCR Başarılı ✓
+              OCR Başarılı 
             </span>
           </div>
 
@@ -749,7 +749,7 @@ export default function CardScanner() {
             </div>
             {latitude && longitude && (
               <div style={{ fontSize: '12px', color: '#10b981', fontWeight: 600 }}>
-                ✓ Koordinat: {parseFloat(latitude).toFixed(5)}, {parseFloat(longitude).toFixed(5)} ({resolvedCity} / {resolvedDistrict})
+                Koordinat: {parseFloat(latitude).toFixed(5)}, {parseFloat(longitude).toFixed(5)} ({resolvedCity} / {resolvedDistrict})
               </div>
             )}
           </div>

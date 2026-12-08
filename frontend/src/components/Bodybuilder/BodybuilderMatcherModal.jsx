@@ -168,7 +168,7 @@ IVECO ERC Samsun – Satış Sorumlusu
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>
-              🏗️
+              
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>Şasi - Üst Yapı & İstiap Haddi Eşleştirme Motoru</h3>
@@ -184,7 +184,7 @@ IVECO ERC Samsun – Satış Sorumlusu
               width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', fontSize: '18px'
             }}
           >
-            ✕
+            
           </button>
         </div>
 
@@ -273,7 +273,7 @@ IVECO ERC Samsun – Satış Sorumlusu
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: '800', color: '#92400e', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                  EN UYGUN IVECO ŞASİ VE TEKNİK KONFİGÜRASYON
+                  En uygun IVECO şasi ve teknik konfigürasyon
                 </span>
                 <h4 style={{ margin: '4px 0', fontSize: '20px', fontWeight: '800', color: '#78350f' }}>
                   {recommendation.model}
@@ -308,7 +308,7 @@ IVECO ERC Samsun – Satış Sorumlusu
           {/* Regional Bodybuilders Directory */}
           <div>
             <h4 style={{ margin: '0 0 10px 0', fontSize: '14px', fontWeight: '700', color: '#1e293b' }}>
-              📍 Bölgesel Anlaşmalı Üst Yapıcılar & İletişim Rehberi ({selectedCity})
+              Bölgesel Anlaşmalı Üst Yapıcılar & İletişim Rehberi ({selectedCity})
             </h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
               {filteredBuilders.map((b, idx) => (
@@ -320,8 +320,8 @@ IVECO ERC Samsun – Satış Sorumlusu
                   <div style={{ fontSize: '12px', color: '#64748b', marginTop: '4px' }}>{b.location}</div>
                   <div style={{ fontSize: '12px', color: '#059669', fontWeight: '600', marginTop: '4px' }}>Uzmanlık: {b.specialty}</div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', paddingTop: '8px', borderTop: '1px solid #f1f5f9' }}>
-                    <span style={{ fontSize: '12px', color: '#334155' }}>👤 {b.contact}</span>
-                    <a href={`tel:${b.phone}`} style={{ fontSize: '12px', color: '#0284c7', fontWeight: '700', textDecoration: 'none' }}>📞 {b.phone}</a>
+                    <span style={{ fontSize: '12px', color: '#334155' }}>{b.contact}</span>
+                    <a href={`tel:${b.phone}`} style={{ fontSize: '12px', color: '#0284c7', fontWeight: '700', textDecoration: 'none' }}>{b.phone}</a>
                   </div>
                 </div>
               ))}
@@ -342,7 +342,7 @@ IVECO ERC Samsun – Satış Sorumlusu
                   padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: '700', cursor: 'pointer'
                 }}
               >
-                {copied ? 'Kopyalandı!' : 'WhatsApp Metnini Kopyala'}
+                {copied ? 'Kopyalandı' : 'WhatsApp Metnini Kopyala'}
               </button>
             </div>
             <pre style={{

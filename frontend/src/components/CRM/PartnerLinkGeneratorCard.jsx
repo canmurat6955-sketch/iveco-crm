@@ -52,7 +52,7 @@ const SOCIAL_CHANNELS = [
     label: 'WhatsApp Durum',
     shortDesc: 'WhatsApp Durum (Status) hikayesi için takip linki',
     refCode: 'wa_durum',
-    badgeText: '🟢 WhatsApp Durum Ziyaretçisi',
+    badgeText: 'WhatsApp Durum Ziyaretçisi',
     color: '#22c55e'
   },
   {
@@ -60,7 +60,7 @@ const SOCIAL_CHANNELS = [
     label: 'WhatsApp Müşteri',
     shortDesc: 'Fiyat soran müşteriye anında atılacak genel katalog & kredi linki',
     refCode: 'wa_musteri',
-    badgeText: '💬 WhatsApp Müşteri Linki Ziyaretçisi',
+    badgeText: 'WhatsApp Müşteri Linki Ziyaretçisi',
     color: '#38bdf8'
   },
   {
@@ -68,7 +68,7 @@ const SOCIAL_CHANNELS = [
     label: 'WhatsApp Özel Müşteriler (VIP)',
     shortDesc: 'Müşterinin ismine/firmasına ve isteğe bağlı özel indirime sahip VIP link',
     refCode: 'wa_ozel',
-    badgeText: '👑 WhatsApp Özel Müşteri Ziyaretçisi',
+    badgeText: 'WhatsApp Özel Müşteri Ziyaretçisi',
     color: '#f59e0b'
   },
   {
@@ -76,7 +76,7 @@ const SOCIAL_CHANNELS = [
     label: 'E-Posta / Kurumsal Mail',
     shortDesc: 'Satın alma, filo ve muhasebe birimlerine hazır konu başlığı + kurumsal mail metni + takip linki',
     refCode: 'mail_kurumsal',
-    badgeText: '📧 Kurumsal E-Posta Ziyaretçisi',
+    badgeText: 'Kurumsal E-Posta Ziyaretçisi',
     color: '#a855f7'
   },
   {
@@ -84,7 +84,7 @@ const SOCIAL_CHANNELS = [
     label: 'Bankacılara Özel (Tek Banka Linki)',
     shortDesc: 'Sadece seçilen bankanın (Garanti, DenizBank vb.) kredi oranlarını gösterir',
     refCode: 'banka_garanti',
-    badgeText: '🏦 Banka Özel Link Ziyaretçisi',
+    badgeText: 'Banka Özel Link Ziyaretçisi',
     color: '#38bdf8'
   },
   {
@@ -92,7 +92,7 @@ const SOCIAL_CHANNELS = [
     label: 'Mali Müşavir / Muhasebeci',
     shortDesc: 'Mali müşavirlere ve mükelleflerine özel %20 KDV + Kampanya Tablosu linki',
     refCode: 'smmm_kanal',
-    badgeText: '👨‍💼 Mali Müşavir / SMMM Linki Ziyaretçisi',
+    badgeText: 'Mali Müşavir / SMMM Linki Ziyaretçisi',
     color: '#10b981'
   },
   {
@@ -100,7 +100,7 @@ const SOCIAL_CHANNELS = [
     label: 'Nakliye WA Grupları',
     shortDesc: 'Kamyoncu, nakliyeci ve lojistik WhatsApp grupları için duyuru linki',
     refCode: 'wa_grup',
-    badgeText: '🚚 Nakliye WhatsApp Grubu Ziyaretçisi',
+    badgeText: 'Nakliye WhatsApp Grubu Ziyaretçisi',
     color: '#eab308'
   },
   {
@@ -108,7 +108,7 @@ const SOCIAL_CHANNELS = [
     label: 'Facebook Grupları',
     shortDesc: 'Facebook kamyoncu, nakliyeci, esnaf ve alım-satım grupları için paylaşım linki',
     refCode: 'fb_grup',
-    badgeText: '📘 Facebook Grubu Ziyaretçisi',
+    badgeText: 'Facebook Grubu Ziyaretçisi',
     color: '#1877F2'
   },
   {
@@ -116,7 +116,7 @@ const SOCIAL_CHANNELS = [
     label: 'Instagram',
     shortDesc: 'Biyografi (Bio), Hikaye (Link Etiketi) ve Reels paylaşım linki',
     refCode: 'instagram',
-    badgeText: '📸 Instagram Ziyaretçisi',
+    badgeText: 'Instagram Ziyaretçisi',
     color: '#ec4899'
   },
   {
@@ -124,7 +124,7 @@ const SOCIAL_CHANNELS = [
     label: 'LinkedIn',
     shortDesc: 'Kurumsal filo yöneticileri ve şirket sahipleri için paylaşım linki',
     refCode: 'linkedin',
-    badgeText: '💼 LinkedIn Ziyaretçisi',
+    badgeText: 'LinkedIn Ziyaretçisi',
     color: '#0ea5e9'
   }
 ];
@@ -272,7 +272,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
         params.set('pname', `${selectedBankObj.name} Portföy Müşterisi Özel İndirimi`);
         params.set('pdisc', String(channelDiscountValue));
         params.set('pdisc_type', channelDiscountType);
-        params.set('picon', selectedBankObj.icon || '🏦');
+        params.set('picon', selectedBankObj.icon || '');
       }
       params.set('ref', `banka_${selectedBankObj.id}`);
       return `${baseOrigin}/fiyat-listesi?${params.toString()}`;
@@ -310,7 +310,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       params.set('pname', label);
       params.set('pdisc', String(channelDiscountValue));
       params.set('pdisc_type', channelDiscountType);
-      params.set('picon', '👑');
+      params.set('picon', '');
     }
     params.set('ref', activeChannel.refCode);
     return `${baseOrigin}/fiyat-listesi?${params.toString()}`;
@@ -373,7 +373,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       : '';
     const sig = `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
 
-    // 📧 KURUMSAL E-POSTA / MAİL ŞABLONLARI (Düz Metin, Resmi Hitap, İmza Bloğu ve Özel Link)
+    // KURUMSAL E-POSTA / MAİL ŞABLONLARI (Düz Metin, Resmi Hitap, İmza Bloğu ve Özel Link)
     if (selectedChannelId === 'mail_kurumsal') {
       const targetCompany = vipCompanyName.trim() ? `Sayın ${vipCompanyName.trim()} yetkilisi,` : 'Merhaba,';
       const plainDiscountLine = enableChannelDiscount && Number(channelDiscountValue) > 0
@@ -593,7 +593,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       );
     }
 
-    // TAKAS ("ARACIM KAÇ PARA EDER?")
+    // TAKAS ("Aracım kaç para eder?")
     if (hookStyle === 'tradein_hook') {
       return (
         `Elinizdeki aracı takasa verseniz kaç para sayılır, üstüne ayda ne kadar ödersiniz? Bunu merak edenler için bir hesaplama sayfası hazırladık${discountShortNote}.\n\n` +
@@ -1024,24 +1024,24 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
   const inferPartnerMetaFromName = (rawName) => {
     const lower = (rawName || '').toLocaleLowerCase('tr-TR');
     if (lower.includes('taşıyıcı') || lower.includes('tasiyici') || lower.includes('nakliye') || lower.includes('şoför') || lower.includes('sofor') || lower.includes('lojistik') || lower.includes('kooperatif') || lower.includes('kamyon') || lower.includes('ambar')) {
-      return { icon: '🚛', sector: 'nakliye_lojistik' };
+      return { icon: '', sector: 'nakliye_lojistik' };
     }
     if (lower.includes('inşaat') || lower.includes('insaat') || lower.includes('müteahhit') || lower.includes('muteahhit') || lower.includes('simder') || lower.includes('beton') || lower.includes('hafriyat') || lower.includes('şantiye')) {
-      return { icon: '🏗️', sector: 'insaat_beton' };
+      return { icon: '', sector: 'insaat_beton' };
     }
     if (lower.includes('gıda') || lower.includes('gida') || lower.includes('hal') || lower.includes('toptancı') || lower.includes('meyve') || lower.includes('sebze') || lower.includes('soğuk') || lower.includes('fırın') || lower.includes('market')) {
-      return { icon: '❄️', sector: 'gida_soguk' };
+      return { icon: '', sector: 'gida_soguk' };
     }
     if (lower.includes('arıcı') || lower.includes('arici') || lower.includes('bal')) {
-      return { icon: '🐝', sector: 'tarim_yem' };
+      return { icon: '', sector: 'tarim_yem' };
     }
     if (lower.includes('ziraat') || lower.includes('tarım') || lower.includes('tarim') || lower.includes('çiftçi') || lower.includes('yem') || lower.includes('süt') || lower.includes('hayvancılık')) {
-      return { icon: '🌾', sector: 'tarim_yem' };
+      return { icon: '', sector: 'tarim_yem' };
     }
     if (lower.includes('smmm') || lower.includes('müşavir') || lower.includes('musavir') || lower.includes('muhasebe')) {
-      return { icon: '👨‍💼', sector: 'all' };
+      return { icon: '', sector: 'all' };
     }
-    return { icon: '🏛️', sector: 'all' };
+    return { icon: '', sector: 'all' };
   };
 
   const handleSelectPreset = (preset) => {
@@ -1049,7 +1049,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     setShortName(preset.shortName);
     setFullName(preset.fullName);
     setLogoUrl(preset.logoUrl || '');
-    setIcon(preset.icon || '🏛️');
+    setIcon(preset.icon || '');
     setDiscountType(preset.discountType || 'amount');
     setDiscountValue(preset.discountValue ?? 50000);
     setDefaultSector(preset.defaultSector || 'all');
@@ -1071,7 +1071,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     setShortName('');
     setFullName('');
     setLogoUrl('');
-    setIcon('🚛');
+    setIcon('');
     setDiscountType('amount');
     setDiscountValue(40000);
     setDefaultSector('nakliye_lojistik');
@@ -1093,7 +1093,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     const inferred = inferPartnerMetaFromName(cleanShort);
     const effectiveIcon = (icon === '🐝' && !shortLower.includes('arı') && !shortLower.includes('ari'))
       ? inferred.icon
-      : (icon || inferred.icon || '🏛️');
+      : (icon || inferred.icon || '');
     const effectiveSector = (defaultSector === 'tarim_yem' && !shortLower.includes('arı') && !shortLower.includes('ziraat') && !shortLower.includes('tarım') && !shortLower.includes('yem'))
       ? inferred.sector
       : defaultSector;
@@ -1329,7 +1329,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
           {studioMode === 'channels' ? (
             /* =====================================================================
-               MOD 1: WHATSAPP DURUM / MÜŞTERİ / ÖZEL MÜŞTERİ / FACEBOOK GRUPLARI / INSTAGRAM / LINKEDIN
+               Mod 1: WhatsApp durum / müşteri / özel müşteri / Facebook grupları / Instagram / LinkedIn
                ===================================================================== */
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0, maxWidth: '100%' }}>
               {/* 1. Mecra Seçimi */}
@@ -1387,7 +1387,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 </div>
               </div>
 
-              {/* 🏦 BANKACILARA ÖZEL TEK BANKA SEÇİCİ KUTUSU */}
+              {/* BANKACILARA ÖZEL TEK BANKA SEÇİCİ KUTUSU */}
               {selectedChannelId === 'banka_kanal' && (
                 <div style={{
                   background: `linear-gradient(135deg, ${selectedBankObj.color || '#0284c7'}28 0%, rgba(15, 23, 42, 0.95) 100%)`,
@@ -1424,7 +1424,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           cursor: 'pointer'
                         }}
                       >
-                        💳 Doğrudan {selectedBankObj.shortName} Kredi Tablosu Açılsın
+                        Doğrudan {selectedBankObj.shortName} Kredi Tablosu Açılsın
                       </button>
                       <button
                         type="button"
@@ -1440,7 +1440,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           cursor: 'pointer'
                         }}
                       >
-                        🚛 Fiyat Listesi Açılsın ({selectedBankObj.shortName} Kilitli)
+                        Fiyat Listesi Açılsın ({selectedBankObj.shortName} Kilitli)
                       </button>
                     </div>
                   </div>
@@ -1515,7 +1515,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       ? 'Paylaşılacak Facebook Grubu Adı (Opsiyonel - Hangi Gruptan Geldiğini Görmek İçin):'
                       : selectedChannelId === 'banka_kanal'
                         ? `${selectedBankObj.name} Şube veya Portföy Yöneticisi Adı (Opsiyonel):`
-                        : `👤 Müşteri / Firma Bilgisi ${selectedChannelId === 'wa_ozel' ? '(Müşteriye Özel Açılış Başlığı)' : '(Opsiyonel - Doğrudan WA Gönderimi İçin)'}:`}
+                        : `Müşteri / Firma Bilgisi ${selectedChannelId === 'wa_ozel' ? '(Müşteriye Özel Açılış Başlığı)' : '(Opsiyonel - Doğrudan WA Gönderimi İçin)'}:`}
                   </div>
 
                   {/* CRM'den Hızlı Müşteri Bul veya Facebook Grubu / Banka Şubesi Hızlı Etiketleri */}
@@ -1543,7 +1543,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             cursor: 'pointer'
                           }}
                         >
-                          📘 {gName}
+                          {gName}
                         </button>
                       ))}
                     </div>
@@ -1572,7 +1572,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                             cursor: 'pointer'
                           }}
                         >
-                          🏦 {bName}
+                          {bName}
                         </button>
                       ))}
                     </div>
@@ -1850,7 +1850,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               {grp.label}
                             </span>
                             <span style={{ color: isChecked ? '#4ade80' : '#475569', fontSize: '12px', fontWeight: 900, flexShrink: 0 }}>
-                              {isChecked ? '✓' : '○'}
+                              {isChecked ? '' : '○'}
                             </span>
                           </button>
                         );
@@ -1858,7 +1858,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     </div>
                   </div>
 
-                  {/* 💶 İhracatçı Müşteri: Euro (€) Kredisi Seçeneğini Öne Çıkar */}
+                  {/* İhracatçı Müşteri: Euro (€) Kredisi Seçeneğini Öne Çıkar */}
                   <div style={{
                     padding: '8px 10px',
                     borderRadius: '8px',
@@ -1878,7 +1878,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     </label>
                     {enableExporterEurLoan && (
                       <div style={{ fontSize: '11px', color: '#bfdbfe', marginTop: '4px', lineHeight: 1.3 }}>
-                       ✓ Müşteri linki açtığında Kuveyt Türk (%0 Kâr Payı / 6 Ay Ödemesiz), Garanti BBVA & Albaraka Türk & DenizBank <strong>Euro (€) Kredi Hesaplayıcısı</strong> otomatik seçili gelir ve mesaja Euro kredisi bilgisi eklenir.
+                       Müşteri linki açtığında Kuveyt Türk (%0 Kâr Payı / 6 Ay Ödemesiz), Garanti BBVA & Albaraka Türk & DenizBank <strong>Euro (€) Kredi Hesaplayıcısı</strong> otomatik seçili gelir ve mesaja Euro kredisi bilgisi eklenir.
                       </div>
                     )}
                   </div>
@@ -2025,7 +2025,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   {channelGeneratedLink}
                 </div>
 
-                {/* 🎯 Sıkmayan / Merak Uyandıran Kanca Seçici veya Kurumsal Mail Şablon Seçici */}
+                {/* Sıkmayan / Merak Uyandıran Kanca Seçici veya Kurumsal Mail Şablon Seçici */}
                 {selectedChannelId === 'mail_kurumsal' ? (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     <div>
@@ -2328,7 +2328,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
             </div>
           ) : studioMode === 'partners' ? (
             /* =====================================================================
-               MOD 2: DERNEK, ODA & BİRLİK PROTOKOL LİNK ÜRETİCİ (SİMDER, SMMM, ARICILAR VB.)
+               Mod 2: Dernek, oda ve birlik protokol linki (SİMDER, SMMM, arıcılar vb.)
                ===================================================================== */
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {/* 1. Hazır Dernek / Oda Seçimi */}
@@ -2360,7 +2360,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           gap: '6px'
                         }}
                       >
-                        <span>{p.icon || '🏛️'}</span>
+                        <span>{p.icon || ''}</span>
                         <span>{p.shortName}</span>
                         <span style={{
                           fontSize: '11px',
@@ -2428,7 +2428,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         type="text"
                         value={icon}
                         onChange={(e) => setIcon(e.target.value)}
-                        placeholder="🏛️"
+                        placeholder=""
                         style={{
                           width: '42px',
                           textAlign: 'center',
@@ -2650,7 +2650,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       />
                     )}
                     <div style={{ fontSize: '12px', fontWeight: 800, color: '#f8fafc' }}>
-                      🎯 <span style={{ color: '#fbbf24' }}>{currentConfig.shortName}</span> İçin Üretilen Canlı İndirimli Link ({currentConfig.discountType === 'percent' ? `%${currentConfig.discountValue} İskontolu` : `Araç Başı -${Number(currentConfig.discountValue).toLocaleString('tr-TR')} ₺ İndirimli`}):
+                      <span style={{ color: '#fbbf24' }}>{currentConfig.shortName}</span> İçin Üretilen Canlı İndirimli Link ({currentConfig.discountType === 'percent' ? `%${currentConfig.discountValue} İskontolu` : `Araç Başı -${Number(currentConfig.discountValue).toLocaleString('tr-TR')} ₺ İndirimli`}):
                     </div>
                   </div>
                   <a
@@ -2771,7 +2771,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
             </div>
           ) : (
             /* =====================================================================
-               MOD 3 (MADDE 4): CRM ESKİ KAYITLAR & NİYET RADARI YIL SONU KDV TARAMASI
+               Mod 3: Eski CRM kayıtları ve niyet radarı – yıl sonu KDV taraması
                ===================================================================== */
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div style={{
@@ -2987,7 +2987,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                   padding: '1px 6px',
                                   borderRadius: '999px'
                                 }}>
-                                 ✓ Gönderildi
+                                 Gönderildi
                                 </span>
                               )}
                             </div>
@@ -2999,11 +2999,11 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               )}
                               {target.email && (
                                 <span style={{ color: '#d8b4fe', fontWeight: 800 }}>
-                                  📧 {target.email}
+                                  {target.email}
                                 </span>
                               )}
-                              <span>• 📍 {target.city}</span>
-                              <span>• 🚛 {target.model}</span>
+                              <span>• {target.city}</span>
+                              <span>• {target.model}</span>
                             </div>
                           </div>
 

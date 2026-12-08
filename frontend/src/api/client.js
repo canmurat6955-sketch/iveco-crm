@@ -62,7 +62,7 @@ api.interceptors.response.use(
                            error.code === 'ECONNABORTED' ||
                            [502, 503, 504].includes(error.response?.status);
 
-    // Cihaz çevrimiçi ama sunucu uyuyor/uyanıyor → bekleyip yeniden dene (en fazla 3 kez)
+    // Cihaz çevrimiçi ama sunucu uyuyor/uyanıyor bekleyip yeniden dene (en fazla 3 kez)
     if (config && isNetworkError && !deviceOffline) {
       config.__retryCount = config.__retryCount || 0;
       if (config.__retryCount < 3) {

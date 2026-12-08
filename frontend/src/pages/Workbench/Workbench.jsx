@@ -157,7 +157,7 @@ export default function Workbench() {
     setApplyingCleanup(true);
     try {
       const res = await workbenchApi.applyNameCleanup(itemsToApply);
-      alert(`${res.data.updated} firmanın adı başarıyla güncellendi!`);
+      alert(`${res.data.updated} firmanın adı başarıyla güncellendi`);
       loadNameCleanup();
     } catch (err) {
       alert(err?.response?.data?.detail || 'Güncelleme uygulanamadı.');
@@ -292,7 +292,7 @@ export default function Workbench() {
             <div style={{ textAlign: 'center', padding: '40px', color: '#94a3b8' }}>Veri bulunamadı.</div>
           ) : (
             <div>
-              {/* ⚡ SERİ VIP LİNK KUYRUĞU (Ofisten 3 Dakikada 20 Firmaya Gönder & Sıradakine Geç) */}
+              {/* SERİ VIP LİNK KUYRUĞU (Ofisten 3 Dakikada 20 Firmaya Gönder & Sıradakine Geç) */}
               {(() => {
                 const rawPool = [
                   ...(todayData.followups || []),
@@ -418,7 +418,7 @@ export default function Workbench() {
                                 {currentVipTarget.company_name}
                               </div>
                               <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '3px' }}>
-                                📍 {currentVipTarget.city || 'Samsun'}{currentVipTarget.district ? ` / ${currentVipTarget.district}` : ''} • 📞 {currentVipTarget.phone} • 🏷️ {currentVipTarget.sector || 'Ticari Filo'}
+                                {currentVipTarget.city || 'Samsun'}{currentVipTarget.district ? ` / ${currentVipTarget.district}` : ''} • {currentVipTarget.phone} • {currentVipTarget.sector || 'Ticari Filo'}
                               </div>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -444,7 +444,7 @@ export default function Workbench() {
                                   boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)'
                                 }}
                               >
-                                <FiSend size={14} />  VIP Link Gönder & Sıradakine Geç →
+                                <FiSend size={14} />  VIP Link Gönder & Sıradakine Geç 
                               </button>
                               <button
                                 type="button"
@@ -460,14 +460,14 @@ export default function Workbench() {
                                   cursor: 'pointer'
                                 }}
                               >
-                                Bu Firmayı Atla →
+                                Bu Firmayı Atla 
                               </button>
                             </div>
                           </div>
                         </div>
                       ) : (
                         <div style={{ fontSize: '13px', color: '#a7f3d0', fontWeight: 700 }}>
-                          Harika! Kuyruktaki tüm telefonlu firmalara VIP Katalog linkini gönderdin. Şimdi Gösterge Panelindeki Canlı Ayak İzinden tıklayanları takip edebilirsin.
+                          Harika. Kuyruktaki tüm telefonlu firmalara VIP Katalog linkini gönderdin. Şimdi Gösterge Panelindeki Canlı Ayak İzinden tıklayanları takip edebilirsin.
                         </div>
                       )
                     )}
@@ -484,7 +484,7 @@ export default function Workbench() {
                   background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '8px',
                   border: '1px solid rgba(255,255,255,0.08)'
                 }}>
-                  <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>TOPLAM PLANLANAN</div>
+                  <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>Toplam planlanan</div>
                   <div style={{ fontSize: '28px', fontWeight: 800, color: '#38bdf8', marginTop: '4px' }}>
                     {todayData.total}
                   </div>
@@ -493,7 +493,7 @@ export default function Workbench() {
                   background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '8px',
                   border: '1px solid rgba(255,255,255,0.08)'
                 }}>
-                  <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>BUGÜN YAPILAN GÖRÜŞMELER</div>
+                  <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>Bugün yapılan görüşmeler</div>
                   <div style={{ fontSize: '28px', fontWeight: 800, color: '#10b981', marginTop: '4px' }}>
                     {todayData.done_today}
                   </div>
@@ -502,7 +502,7 @@ export default function Workbench() {
                   background: 'var(--bg-card, #1e293b)', padding: '16px', borderRadius: '8px',
                   border: '1px solid rgba(255,255,255,0.08)'
                 }}>
-                  <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>GECİKEN / BEKLEYEN TAKİP</div>
+                  <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 600 }}>Geciken / bekleyen takip</div>
                   <div style={{ fontSize: '28px', fontWeight: 800, color: '#f59e0b', marginTop: '4px' }}>
                     {todayData.followups?.length || 0}
                   </div>
@@ -553,7 +553,7 @@ export default function Workbench() {
                     borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)'
                   }}>
                     <FiCheckCircle size={40} color="#10b981" style={{ marginBottom: '12px' }} />
-                    <h4 style={{ margin: '0 0 6px', fontSize: '18px' }}>Tebrikler, tüm planlı aramalar tamamlandı!</h4>
+                    <h4 style={{ margin: '0 0 6px', fontSize: '18px' }}>Tebrikler, tüm planlı aramalar tamamlandı</h4>
                     <p style={{ margin: 0, color: '#94a3b8', fontSize: '14px' }}>
                       Şu an bekleyen gecikmiş arama veya takip bulunmuyor.
                     </p>
@@ -796,7 +796,7 @@ export default function Workbench() {
                         {it.removed && (
                           <div style={{ maxWidth: '300px' }}>
                             <div style={{ fontSize: '11px', color: '#ef4444', fontWeight: 600, marginBottom: '2px' }}>
-                              AYRILAN FAALİYET / ADRES:
+                              Ayrılan faaliyet / adres:
                             </div>
                             <div style={{
                               fontSize: '11px', color: '#fca5a5', background: 'rgba(239,68,68,0.1)',

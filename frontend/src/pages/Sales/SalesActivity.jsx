@@ -240,7 +240,7 @@ export default function SalesActivityPage() {
       </div>
 
       {/* ════════════════════════════════════════════════════════════════════════
-          SEKME 1: ÇAĞRI TAKİP & ARAMA GÜNLÜĞÜ
+          Sekme 1: çağrı takip & arama günlüğü
          ════════════════════════════════════════════════════════════════════════ */}
       {activeMainTab === 'calls' && (
         <div>
@@ -452,7 +452,7 @@ export default function SalesActivityPage() {
       )}
 
       {/* ════════════════════════════════════════════════════════════════════════
-          SEKME 2: WHATSAPP İLETİŞİM MERKEZİ & CANLI AKIŞ
+          Sekme 2: WhatsApp iletişim merkezi & canlı akış
          ════════════════════════════════════════════════════════════════════════ */}
       {activeMainTab === 'whatsapp' && (
         <div>
@@ -507,7 +507,7 @@ export default function SalesActivityPage() {
                       </td>
                       <td>
                         <span className={`badge ${m.direction === 'outbound' ? 'badge-green' : 'badge-blue'}`} style={{ fontSize: '12px' }}>
-                          {m.direction === 'outbound' ? '↗️ Giden' : '↙️ Gelen'}
+                          {m.direction === 'outbound' ? 'Giden' : 'Gelen'}
                         </span>
                       </td>
                       <td style={{ maxWidth: 350 }}>
@@ -560,7 +560,7 @@ export default function SalesActivityPage() {
       )}
 
       {/* ════════════════════════════════════════════════════════════════════════
-          SEKME 3: SATIŞ AKTİVİTELERİ & PİPELİNE
+          Sekme 3: satış aktiviteleri & pipeline
          ════════════════════════════════════════════════════════════════════════ */}
       {activeMainTab === 'activities' && (
         <div>

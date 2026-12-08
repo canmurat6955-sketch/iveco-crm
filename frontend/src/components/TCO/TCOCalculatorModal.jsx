@@ -113,7 +113,7 @@ export default function TCOCalculatorModal({ isOpen, onClose, customerName = '',
         comp1SubNote: '8 İleri ZF Tam Otomatik (baskı-balata yok) + HI-SCR (EGR yok) + yakıt avantajı',
         comp2SubNote: 'Robotize şanzıman balata masrafı sıfır + +33 HP güç & düşük yakıt avantajı',
         keyHighlights: [
-          '8 İleri ZF Tork Konvertörlü Tam Otomatik Şanzıman (Baskı-balata yok! Rakip M. PowerShift robotize balata değişim masrafı sıfır)',
+          '8 İleri ZF Tork Konvertörlü Tam Otomatik Şanzıman (Baskı-balata yok. Rakip M. PowerShift robotize balata değişim masrafı sıfır)',
           'HI-SCR Teknolojisi: EGR valfi ve soğutucusu yoktur; şehir içi dağıtımda DPF kurum tıkanması ve zorunlu rejenerasyon duruşu yaşatmaz',
           '210 HP Güç & 750 Nm Tork (Rakip M. 1518 modeli 5.1L hacme rağmen 177 HP güçte kalır)',
           '+163 kg Daha Yüksek Net Yük (4.519 kg hafif şasi ile 10.481 kg net kantar istiap haddi)',
@@ -223,7 +223,7 @@ IVECO ERC Samsun – Satış Sorumlusu
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px' }}>
-              📊
+              
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>TCO & Rakip Karşılaştırma Hesaplayıcı (Resmi Veriler)</h3>
@@ -239,7 +239,7 @@ IVECO ERC Samsun – Satış Sorumlusu
               width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', fontSize: '18px'
             }}
           >
-            ✕
+            
           </button>
         </div>
 
@@ -380,7 +380,7 @@ IVECO ERC Samsun – Satış Sorumlusu
               <thead>
                 <tr style={{ background: '#f1f5f9', color: '#1e293b', borderBottom: '1px solid #e2e8f0' }}>
                   <th style={{ padding: '10px 14px' }}>Maliyet Kalemi ({totalKm.toLocaleString('tr-TR')} km)</th>
-                  <th style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>⭐ {metrics.vehicleName}</th>
+                  <th style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>{metrics.vehicleName}</th>
                   <th style={{ padding: '10px 14px' }}>{metrics.competitor1}</th>
                   <th style={{ padding: '10px 14px' }}>{metrics.competitor2}</th>
                 </tr>
@@ -417,7 +417,7 @@ IVECO ERC Samsun – Satış Sorumlusu
                   <td style={{ padding: '10px 14px' }}>{Math.round(metrics.mercDown).toLocaleString('tr-TR')} TL</td>
                 </tr>
                 <tr style={{ background: '#f8fafc', fontWeight: '800' }}>
-                  <td style={{ padding: '12px 14px' }}>TOPLAM İŞLETME HARCAMASI (TCO)</td>
+                  <td style={{ padding: '12px 14px' }}>Toplam işletme harcaması (TCO)</td>
                   <td style={{ padding: '12px 14px', color: '#059669', fontSize: '13px' }}>{Math.round(metrics.ivecoTotal).toLocaleString('tr-TR')} TL</td>
                   <td style={{ padding: '12px 14px', color: '#dc2626', fontSize: '13px' }}>{Math.round(metrics.fordTotal).toLocaleString('tr-TR')} TL</td>
                   <td style={{ padding: '12px 14px', color: '#dc2626', fontSize: '13px' }}>{Math.round(metrics.mercTotal).toLocaleString('tr-TR')} TL</td>
@@ -507,7 +507,7 @@ IVECO ERC Samsun – Satış Sorumlusu
                   display: 'flex', alignItems: 'center', gap: '6px'
                 }}
               >
-                {copied ? 'Kopyalandı!' : 'WhatsApp Metnini Kopyala'}
+                {copied ? 'Kopyalandı' : 'WhatsApp Metnini Kopyala'}
               </button>
             </div>
             <pre style={{

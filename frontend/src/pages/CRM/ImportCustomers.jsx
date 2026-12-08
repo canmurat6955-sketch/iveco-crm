@@ -28,7 +28,7 @@ export default function ImportCustomers() {
 
   return (
     <div className="animate-in" style={{ maxWidth: 700 }}>
-      <button className="btn btn-secondary mb-6" onClick={() => navigate('/customers')}>← Müşteri Listesi</button>
+      <button className="btn btn-secondary mb-6" onClick={() => navigate('/customers')}>Müşteri Listesi</button>
 
       <div className="card">
         <h3 className="card-title mb-6">Excel / CSV İçe Aktar</h3>

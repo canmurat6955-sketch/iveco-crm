@@ -212,7 +212,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                     gap: 4
                   }}
                 >
-                  <FiMapPin size={12} /> 📍 Yakınımdakiler ({nearbyCustomers.length})
+                  <FiMapPin size={12} /> Yakınımdakiler ({nearbyCustomers.length})
                 </button>
               )}
             </div>
@@ -271,7 +271,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
                 }}
               >
                 <span style={{ fontWeight: 700, color: '#38bdf8', fontSize: '14px' }}>
-                  🏢 {selectedCustomer.company_name}
+                  {selectedCustomer.company_name}
                 </span>
                 <button
                   type="button"

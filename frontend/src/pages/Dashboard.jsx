@@ -145,7 +145,7 @@ export default function Dashboard() {
     try {
       setCleaningAuto(true);
       const res = await vehiclesApi.cleanupAutoInterests();
-      toast.success(res.data?.message || 'Rehber kaynaklı otomatik kayıtlar temizlendi!');
+      toast.success(res.data?.message || 'Rehber kaynaklı otomatik kayıtlar temizlendi');
       loadDashboard();
     } catch (err) {
       console.error("Temizleme hatası:", err);
@@ -164,11 +164,11 @@ export default function Dashboard() {
             const newest = list[0];
             playFootprintChime();
             toast.success(
-              `CANLI MÜŞTERİ PORTALDA: ${newest.company_name || 'Ziyaretçi'} şu an ${newest.target_model || '2026 Katalog'} inceliyor`,
+              `Portalda: ${newest.company_name || 'Ziyaretçi'}, ${newest.target_model || '2026 katalog'} sayfasına bakıyor`,
               { duration: 8000 }
             );
             if (typeof document !== 'undefined') {
-              document.title = `🔥 (1) ${newest.company_name || 'MÜŞTERİ'} PORTALDA! | ERC Müşteri Portalı`;
+              document.title = `(1) ${newest.company_name || 'Müşteri'} portalda | IVECO CRM`;
             }
           }
           lastSeenFootprintIdRef.current = list[0].id;
@@ -190,8 +190,8 @@ export default function Dashboard() {
       refreshLiveFootprints();
     }, 20000);
     const resetTitle = () => {
-      if (typeof document !== 'undefined' && document.title.startsWith('🔥')) {
-        document.title = 'ERC Müşteri Portalı — IVECO Yetkili Satış';
+      if (typeof document !== 'undefined' && document.title.startsWith('(1) ')) {
+        document.title = 'IVECO CRM';
       }
     };
     window.addEventListener('focus', resetTitle);
@@ -292,7 +292,7 @@ export default function Dashboard() {
             </div>
             <div className="proposal-card-text">
               <div className="proposal-badge">
-                <FiZap size={11} /> 1-TIKLA HIZLI TEKLİF
+                <FiZap size={11} /> Hızlı teklif
               </div>
               <div className="proposal-title">Müşteriye Teklif & Proforma Gönder</div>
               <div className="proposal-sub">WhatsApp'tan anında ilet veya resmi PDF hazırla (30 sn)</div>
@@ -334,10 +334,10 @@ export default function Dashboard() {
           </button>
         </div>
 
-        {/* 🏛️ Dernek, Oda & Birlik Özel İndirimli Link Üretici (Mobil) */}
+        {/* Dernek, Oda & Birlik Özel İndirimli Link Üretici (Mobil) */}
         <PartnerLinkGeneratorCard isMobile={true} />
 
-        {/* ⚡ Saha Asistanı Hero (Mobil - 6'lı Minimal Matris) */}
+        {/* Saha Asistanı Hero (Mobil - 6'lı Minimal Matris) */}
         <FieldAssistantHero
           stats={fieldAssistant?.counts || {}}
           selectedCity={selectedCity}
@@ -360,7 +360,7 @@ export default function Dashboard() {
 
         {/* Yakınımda */}
         <section className="mobile-section">
-          <div className="section-title">YAKINIMDAKİLER (5 KM)</div>
+          <div className="section-title">Yakınımdakiler (5 KM)</div>
           <div className="nearby-summary-card">
             <div className="nearby-stat">
               <span className="label">A Segment Müşteri</span>
@@ -381,7 +381,7 @@ export default function Dashboard() {
         {/* Takipler */}
         <section className="mobile-section mb-6">
           <div className="flex justify-between items-center mb-3">
-            <div className="section-title" style={{ margin: 0 }}>BUGÜN ARANACAKLAR</div>
+            <div className="section-title" style={{ margin: 0 }}>Bugün aranacaklar</div>
             <span className="badge badge-purple">{todayCalls.length}</span>
           </div>
           <div className="mobile-list">
@@ -430,11 +430,11 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* 📡 Canlı Müşteri Ayak İzi (Mobil) */}
+        {/* Canlı Müşteri Ayak İzi (Mobil) */}
         {liveFootprints.length > 0 && (
           <section className="mobile-section mb-6">
             <div className="flex justify-between items-center mb-3">
-              <div className="section-title" style={{ margin: 0, color: '#38bdf8' }}>CANLI MÜŞTERİ AYAK İZİ (PORTAL)</div>
+              <div className="section-title" style={{ margin: 0, color: '#38bdf8' }}>Canlı müşteri ayak izi (portal)</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <button
                   type="button"
@@ -490,7 +490,7 @@ export default function Dashboard() {
         {upcomingReminders.length > 0 && (
           <section className="mobile-section mb-6">
             <div className="flex justify-between items-center mb-3">
-              <div className="section-title" style={{ margin: 0 }}>YAKLAŞAN BİLGİLENDİRMELER (14 GÜN)</div>
+              <div className="section-title" style={{ margin: 0 }}>Yaklaşan bilgilendirmeler (14 gün)</div>
               <span className="badge badge-purple">{upcomingReminders.length}</span>
             </div>
             <div className="mobile-list">
@@ -518,7 +518,7 @@ export default function Dashboard() {
         {renewalOpportunities.length > 0 && (
           <section className="mobile-section mb-6">
             <div className="flex justify-between items-center mb-3">
-              <div className="section-title" style={{ margin: 0 }}>FİLO YENİLEME FIRSATLARI (≥3 YAŞ)</div>
+              <div className="section-title" style={{ margin: 0 }}>Filo yenileme fırsatları (≥3 YAŞ)</div>
               <span className="badge badge-amber">{renewalOpportunities.length}</span>
             </div>
             <div className="mobile-list">
@@ -582,7 +582,7 @@ export default function Dashboard() {
   // ── DESKTOP DASHBOARD (Mevcut Görünüm) ─────────────────────────────
   return (
     <div className="animate-in">
-      {/* ⚡ SAHA SATIST ASİSTANI (Desktop Hero) */}
+      {/* SAHA SATIST ASİSTANI (Desktop Hero) */}
       <FieldAssistantHero
         stats={fieldAssistant?.counts || {}}
         selectedCity={selectedCity}
@@ -592,7 +592,7 @@ export default function Dashboard() {
         isMobile={false}
       />
 
-      {/* 🚀 CANLI LİNK, SOSYAL MEDYA (WA DURUM / WA MÜŞTERİ / ÖZEL MÜŞTERİ / INSTAGRAM / LINKEDIN) & DERNEK (SİMDER) ÜRETİCİ */}
+      {/* CANLI LİNK, SOSYAL MEDYA (WA DURUM / WA MÜŞTERİ / ÖZEL MÜŞTERİ / INSTAGRAM / LINKEDIN) & DERNEK (SİMDER) ÜRETİCİ */}
       <PartnerLinkGeneratorCard isMobile={false} />
 
       {/* KPI Stats */}
@@ -642,7 +642,7 @@ export default function Dashboard() {
         isMobile={false}
       />
 
-      {/* ── 📡 CANLI MÜŞTERİ AYAK İZİ (Müşteri Form Doldurmasa Bile Portalda Ne İnceledi?) ── */}
+      {/* ── CANLI MÜŞTERİ AYAK İZİ (Müşteri Form Doldurmasa Bile Portalda Ne İnceledi?) ── */}
       {liveFootprints.length > 0 && (
         <div className="card glass-card mt-6" style={{
           border: '1px solid rgba(56, 189, 248, 0.35)',
@@ -738,7 +738,7 @@ export default function Dashboard() {
                     </span>
                   </div>
                   <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700, marginTop: '3px' }}>
-                    🚛 {fp.target_model || '2026 Katalog İncelemesi'}
+                    {fp.target_model || '2026 Katalog İncelemesi'}
                   </div>
                   <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
                     {fp.search_query?.replace(/^\[|\]$/g, '') || fp.target_campaign || 'VIP Portal Ziyareti'}
@@ -887,7 +887,7 @@ export default function Dashboard() {
         <div className="card glass-card">
           <div className="card-header">
             <h3 className="card-title"><FiSearch style={{ marginRight: 8 }} /> Yeni Keşifler</h3>
-            <button className="btn btn-sm btn-secondary" onClick={() => navigate('/discovery')}>Tümü →</button>
+            <button className="btn btn-sm btn-secondary" onClick={() => navigate('/discovery')}>Tümü </button>
           </div>
           {discoveries.length > 0 ? discoveries.slice(0, 5).map((c, i) => (
             <div key={i} className="list-item" onClick={() => navigate('/discovery')}>
@@ -1047,7 +1047,7 @@ export default function Dashboard() {
                 <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <FiTruck style={{ color: '#c084fc' }} size={18} />
-                    <h3 className="card-title" style={{ margin: 0 }}>ARAÇ BAZLI SATIŞ PIPELINE</h3>
+                    <h3 className="card-title" style={{ margin: 0 }}>Araç bazlı satış pipeline</h3>
                   </div>
                   <span style={{ fontSize: '12px', color: '#94a3b8' }}>
                     Toplam Aktif Talep: <strong style={{ color: '#f8fafc' }}>{vehiclePipeline.total_demand_count} Müşteri</strong>

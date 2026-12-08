@@ -195,7 +195,7 @@ export default function Pipeline() {
             color: '#38bdf8',
             marginBottom: 6
           }}>
-            <FiBriefcase size={12} /> IVECO ERC SAMSUN • SATIŞ OPERASYON MASASI
+            <FiBriefcase size={12} /> IVECO ERC Samsun • Satış takibi
           </div>
           <h1 style={{ 
             margin: 0, 

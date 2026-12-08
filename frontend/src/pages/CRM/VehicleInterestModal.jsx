@@ -246,7 +246,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                 marginTop: 6, fontSize: '0.75rem', color: '#10b981', background: 'rgba(16, 185, 129, 0.1)',
                 padding: '4px 8px', borderRadius: 6, border: '1px solid rgba(16, 185, 129, 0.2)'
               }}>
-                ✓ <strong>Çözümlendi:</strong> {parsedPreview.summary_text}
+                <strong>Çözümlendi:</strong> {parsedPreview.summary_text}
               </div>
             )}
           </div>

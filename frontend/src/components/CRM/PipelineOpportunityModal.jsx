@@ -366,7 +366,7 @@ export default function PipelineOpportunityModal({
               justifyContent: 'center',
               fontSize: 16
             }}>
-              📋
+              
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
@@ -500,16 +500,16 @@ export default function PipelineOpportunityModal({
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                     <div style={{ width: 34, height: 34, borderRadius: 8, background: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 800 }}>
-                      🏢
+                      
                     </div>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: 14, color: '#f8fafc' }}>
                         {selectedCustomer.company_name}
                       </div>
                       <div style={{ fontSize: 12, color: '#93c5fd', display: 'flex', gap: 12, marginTop: 2 }}>
-                        <span>📍 {selectedCustomer.city || 'Şehir Yok'} {selectedCustomer.district ? `/ ${selectedCustomer.district}` : ''}</span>
-                        {selectedCustomer.phone && <span>📞 {selectedCustomer.phone}</span>}
-                        {selectedCustomer.sector && <span>🏷️ {selectedCustomer.sector}</span>}
+                        <span>{selectedCustomer.city || 'Şehir Yok'} {selectedCustomer.district ? `/ ${selectedCustomer.district}` : ''}</span>
+                        {selectedCustomer.phone && <span>{selectedCustomer.phone}</span>}
+                        {selectedCustomer.sector && <span>{selectedCustomer.sector}</span>}
                       </div>
                     </div>
                   </div>

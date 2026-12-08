@@ -87,7 +87,7 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <FiTruck size={20} color="#34d399" />
               <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#f8fafc' }}>
-                BU ARAÇLA İLGİLENEN MÜŞTERİLER
+                Bu araçla ilgilenen müşteriler
               </h3>
             </div>
             <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8', marginTop: 4 }}>

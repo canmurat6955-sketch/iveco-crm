@@ -165,7 +165,7 @@ export default function ProformaDetail() {
     }
   };
 
-  // 📲 DOĞRUDAN PDF DOSYASI OLARAK WHATSAPP PAYLAŞIMI (SIFIR LİNK! ASLA BLOB VEYA WEB LİNKİ YOK!)
+  // DOĞRUDAN PDF DOSYASI OLARAK WHATSAPP PAYLAŞIMI (SIFIR LİNK! ASLA BLOB VEYA WEB LİNKİ YOK!)
   const handleSharePDFViaWhatsApp = async () => {
     const element = document.getElementById('proforma-sheet');
     if (!element) {
@@ -220,7 +220,7 @@ export default function ProformaDetail() {
           if (shareErr?.name === 'AbortError') {
             toast('Paylaşım iptal edildi.', { id: 'pdf-share' });
           } else {
-            // iPhone, PDF hazırlanırken geçen süre yüzünden ilk denemeyi engelleyebilir → tek dokunuşla paylaş butonu
+            // iPhone, PDF hazırlanırken geçen süre yüzünden ilk denemeyi engelleyebilir tek dokunuşla paylaş butonu
             setPendingShare({ file: pdfFile, text: shareText });
             toast.success('PDF hazır. Alttaki "WhatsApp\'ta Paylaş" butonuna dokunun.', { id: 'pdf-share', duration: 6000 });
           }
@@ -363,7 +363,7 @@ export default function ProformaDetail() {
             onClick={() => setPendingShare(null)}
             style={{ padding: '16px', borderRadius: 12, border: '1px solid rgba(255,255,255,0.2)', background: '#1e293b', color: '#cbd5e1', fontWeight: 700 }}
           >
-            ✕
+            
           </button>
         </div>
       )}
@@ -385,7 +385,7 @@ export default function ProformaDetail() {
               marginBottom: '10px'
             }}
           >
-            {/* 1. Birincil Buton: 📲 PDF Olarak WhatsApp'tan Gönder */}
+            {/* 1. Birincil Buton: PDF Olarak WhatsApp'tan Gönder */}
             <button
               type="button"
               onClick={handleSharePDFViaWhatsApp}
@@ -450,7 +450,7 @@ export default function ProformaDetail() {
                   borderColor: isFitToScreen ? '#38bdf8' : 'rgba(99, 179, 237, 0.2)'
                 }}
               >
-                <span style={{ fontSize: '14px' }}>{isFitToScreen ? '🔍' : '📱'}</span>
+                <span style={{ fontSize: '14px' }}>{isFitToScreen ? '' : ''}</span>
                 <span>{isFitToScreen ? '%100 Boyut' : 'Sığdır'}</span>
               </button>
 
@@ -619,7 +619,7 @@ export default function ProformaDetail() {
             title="Takip Bağlantısını Kopyala"
           >
             {copiedLink ? <FiCheck size={13} /> : <FiCopy size={13} />}
-            <span>{copiedLink ? 'Kopyalandı!' : 'Linki Kopyala'}</span>
+            <span>{copiedLink ? 'Kopyalandı' : 'Linki Kopyala'}</span>
           </button>
 
           {trackingInfo?.token && (
@@ -662,7 +662,7 @@ export default function ProformaDetail() {
           fontSize: '12px',
           color: '#cbd5e1'
         }}>
-          <span>📄 {isFitToScreen ? 'Mobil Görünüm (Ekrana Tam Sığdırıldı)' : 'Orijinal Boyut (Kaydırarak İnceleyin)'}</span>
+          <span>{isFitToScreen ? 'Mobil Görünüm (Ekrana Tam Sığdırıldı)' : 'Orijinal Boyut (Kaydırarak İnceleyin)'}</span>
           <button
             type="button"
             onClick={() => setIsFitToScreen(!isFitToScreen)}
@@ -745,7 +745,7 @@ export default function ProformaDetail() {
             <div style={{ height: '24px', width: '1.5px', background: '#94a3b8' }} />
             <img src="/logo-iveco.png" alt="IVECO" style={{ height: '22px', objectFit: 'contain' }} />
             <div style={{ fontSize: '11px', fontWeight: 800, color: '#475569', letterSpacing: '0.5px', borderLeft: '1.5px solid #94a3b8', paddingLeft: '8px' }}>
-              YETKİLİ SATICI & SERVİS
+              Yetkili satıcı & servis
             </div>
           </div>
           
@@ -862,7 +862,7 @@ export default function ProformaDetail() {
 
             {/* ARA TOPLAM */}
             <tr style={{ borderBottom: '1px solid #000', background: '#fafafa' }}>
-              <td style={{ borderRight: '1px solid #000', padding: '4px 6px', fontWeight: 700 }}>ARA TOPLAM</td>
+              <td style={{ borderRight: '1px solid #000', padding: '4px 6px', fontWeight: 700 }}>Ara toplam</td>
               <td style={{ borderRight: '1px solid #000', padding: '4px 6px', textAlign: 'right' }}>
                 {proforma.subtotal.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL
               </td>
@@ -887,7 +887,7 @@ export default function ProformaDetail() {
             {/* GENEL TOPLAM */}
             <tr style={{ background: '#f0f0f0' }}>
               <td style={{ borderRight: '1px solid #000', padding: '5px 6px', fontWeight: 800, display: 'flex', justifyContent: 'space-between' }}>
-                <span>GENEL TOPLAM</span>
+                <span>Genel toplam</span>
                 <span style={{ fontStyle: 'italic', fontWeight: 700, fontSize: '11px' }}>{proforma.grand_total_words}</span>
               </td>
               <td style={{ borderRight: '1px solid #000', padding: '5px 6px', textAlign: 'right', fontWeight: 800 }}>
@@ -912,7 +912,7 @@ export default function ProformaDetail() {
           fontSize: '11px'
         }}>
           <div style={{ display: 'flex' }}>
-            <span style={{ width: '95px', fontWeight: 700 }}>MODEL YILI:</span>
+            <span style={{ width: '95px', fontWeight: 700 }}>Model yılı:</span>
             <span>{proforma.model_year || '—'}</span>
           </div>
           <div style={{ display: 'flex' }}>
@@ -924,7 +924,7 @@ export default function ProformaDetail() {
             <span style={{ fontFamily: 'monospace', fontWeight: 600 }}>{proforma.motor_no || '—'}</span>
           </div>
           <div style={{ display: 'flex' }}>
-            <span style={{ width: '95px', fontWeight: 700 }}>MOTOR GÜCÜ:</span>
+            <span style={{ width: '95px', fontWeight: 700 }}>Motor gücü:</span>
             <span>{proforma.motor_power || '—'}</span>
           </div>
           <div style={{ display: 'flex' }}>
@@ -932,7 +932,7 @@ export default function ProformaDetail() {
             <span>{proforma.color || '—'}</span>
           </div>
           <div style={{ display: 'flex' }}>
-            <span style={{ width: '95px', fontWeight: 700 }}>AZAMİ YÜKLÜ AĞIRLIĞI:</span>
+            <span style={{ width: '95px', fontWeight: 700 }}>Azami yüklü ağırlığı:</span>
             <span>{proforma.max_weight || '—'}</span>
           </div>
         </div>
@@ -961,15 +961,15 @@ export default function ProformaDetail() {
         }}>
           <tbody>
             <tr style={{ borderBottom: '1px solid #000' }}>
-              <td style={{ width: '100px', fontWeight: 700, padding: '3px 6px', borderRight: '1px solid #000', background: '#f9f9f9' }}>TESLİMAT YERİ</td>
+              <td style={{ width: '100px', fontWeight: 700, padding: '3px 6px', borderRight: '1px solid #000', background: '#f9f9f9' }}>Teslimat yeri</td>
               <td style={{ padding: '3px 6px', fontWeight: 600 }}>{proforma.delivery_place || '—'}</td>
             </tr>
             <tr style={{ borderBottom: '1px solid #000' }}>
-              <td style={{ width: '100px', fontWeight: 700, padding: '3px 6px', borderRight: '1px solid #000', background: '#f9f9f9' }}>ÖDEME ŞEKLİ</td>
+              <td style={{ width: '100px', fontWeight: 700, padding: '3px 6px', borderRight: '1px solid #000', background: '#f9f9f9' }}>Ödeme şekli</td>
               <td style={{ padding: '3px 6px', fontWeight: 700 }}>{proforma.payment_terms || '—'}</td>
             </tr>
             <tr style={{ borderBottom: '1px solid #000' }}>
-              <td style={{ width: '100px', fontWeight: 700, padding: '3px 6px', borderRight: '1px solid #000', background: '#f9f9f9' }}>GEÇERLİLİK SÜRESİ</td>
+              <td style={{ width: '100px', fontWeight: 700, padding: '3px 6px', borderRight: '1px solid #000', background: '#f9f9f9' }}>Geçerlilik süresi</td>
               <td style={{ padding: '3px 6px', fontWeight: 700 }}>{proforma.validity_date ? new Date(proforma.validity_date).toLocaleDateString('tr-TR') : '—'}</td>
             </tr>
             <tr>

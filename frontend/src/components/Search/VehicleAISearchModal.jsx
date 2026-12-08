@@ -168,7 +168,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
 
         {/* Content Body */}
         <div style={{ overflowY: 'auto', padding: '1.25rem 1.5rem', display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {/* ⚡ HIZLI MÜŞTERİ BULUCU SONUÇLARI (Yazarken Anında Çıkar) */}
+          {/* HIZLI MÜŞTERİ BULUCU SONUÇLARI (Yazarken Anında Çıkar) */}
           {(quickLoading || quickCustomers.length > 0) && (
             <div style={{
               background: 'rgba(15, 28, 50, 0.75)',
@@ -272,7 +272,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                           color: '#e2e8f0', fontSize: '12px', fontWeight: 600, cursor: 'pointer'
                         }}
                       >
-                        Detay →
+                        Detay 
                       </button>
                     </div>
                   </div>
@@ -348,7 +348,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                 )}
                 {searchResponse.parsed_filters.has_stock_match && (
                   <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#34d399' }}>
-                   ✓ Stokla Eşleşenler
+                   Stokla Eşleşenler
                   </span>
                 )}
               </div>
@@ -412,7 +412,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                     padding: '6px 10px', background: 'rgba(0,0,0,0.2)', borderRadius: 8, fontSize: '12px'
                   }}>
                     <span style={{ color: '#60a5fa', fontWeight: 600 }}>
-                      🚚 {c.interest_summary || 'Araç İlgisi'}
+                      {c.interest_summary || 'Araç İlgisi'}
                     </span>
                     {c.interest_level && (
                       <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24' }}>

@@ -121,7 +121,7 @@ export default function CampaignList() {
       const formData = new FormData();
       formData.append('file', uploadedFile);
       const res = await campaignsApi.uploadCampaignExcel(formData);
-      toast.success(res.data?.message || 'Banka çatı matrisleri başarıyla aktarıldı! 🚀', { id: 'xl_load' });
+      toast.success(res.data?.message || 'Banka çatı matrisleri başarıyla aktarıldı ', { id: 'xl_load' });
       loadFinancing();
     } catch (err) {
       console.error(err);
@@ -253,7 +253,7 @@ export default function CampaignList() {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          TAB 1: BANKA ÇATI KAMPANYALARI & TAKSİT MATRİSLERİ
+          Tab 1: banka çatı kampanyaları & taksit matrisleri
          ───────────────────────────────────────────────────────────── */}
       {mainTab === 'financing' && (
         <div>
@@ -307,7 +307,7 @@ export default function CampaignList() {
                       alignItems: 'center',
                       gap: 4
                     }}>
-                     ✓✓ %100 OKUNDU
+                     %100 OKUNDU
                     </span>
                     <span style={{
                       background: 'rgba(59, 130, 246, 0.15)',
@@ -331,7 +331,7 @@ export default function CampaignList() {
                     </span>
                   </div>
                   <h3 style={{ fontSize: '18px', fontWeight: 800, margin: '6px 0 2px 0', color: 'var(--text-heading)' }}>
-                    📬 Kampanya İletilen ve Okunan Firmalar ({recipients.length} Firma)
+                    Kampanya İletilen ve Okunan Firmalar ({recipients.length} Firma)
                   </h3>
                   <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>
                     Samsun bölgesi ambar, kargo ve lojistik firmalarına WhatsApp üzerinden görsel ve resmi kampanya mesajı iletildi. Tüm firmalar tarafından çift tık ile okundu.
@@ -376,7 +376,7 @@ export default function CampaignList() {
                 gap: 8
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <span style={{ fontSize: '18px' }}>💬</span>
+                  <span style={{ fontSize: '18px' }}></span>
                   <span>
                     <strong>İletilen Resmi Mesaj:</strong> "Ben IVECO ERC Samsun Otomotiv Satış Sorumlusu Can Murat. Sizin için hazırladığımız avantajlı IVECO Daily Şasi kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım."
                   </span>
@@ -437,12 +437,12 @@ export default function CampaignList() {
                             alignItems: 'center',
                             gap: 3
                           }}>
-                            ✓✓ {r.read_time || 'Okundu'}
+                            {r.read_time || 'Okundu'}
                           </span>
                         </div>
 
                         <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: 4, display: 'flex', alignItems: 'center', gap: 6 }}>
-                          <span>📍 {r.district || 'Samsun'}</span>
+                          <span>{r.district || 'Samsun'}</span>
                           <span>•</span>
                           <span>{r.phone}</span>
                         </div>
@@ -458,7 +458,7 @@ export default function CampaignList() {
                         fontSize: '12px'
                       }}>
                         <span style={{ color: '#10b981', fontWeight: 600 }}>
-                          📋 Teklif Aşaması (%{r.potential_score || 80})
+                          Teklif Aşaması (%{r.potential_score || 80})
                         </span>
                         <span style={{ color: '#38bdf8', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                           Müşteri Kartı <FiExternalLink size={11} />
@@ -518,7 +518,7 @@ export default function CampaignList() {
                       </div>
 
                       <div style={{ textAlign: 'right', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                        <div>📅 {matrix.validity_period || 'Güncel'}</div>
+                        <div>{matrix.validity_period || 'Güncel'}</div>
                         <div style={{ fontSize: '11px', marginTop: 2 }}>{matrix.applicable_models}</div>
                       </div>
                     </div>
@@ -611,7 +611,7 @@ export default function CampaignList() {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          TAB 2: KATALOG & STANDART DOSYA ARŞİVİ
+          Tab 2: katalog & standart dosya arşivi
          ───────────────────────────────────────────────────────────── */}
       {mainTab === 'catalogs' && (
         <div>
@@ -634,7 +634,7 @@ export default function CampaignList() {
                 <h4 className="font-semibold mb-4" style={{ fontSize: 'var(--font-size-md)' }}>{c.title}</h4>
                 {c.description && <p className="text-sm text-muted mb-4">{c.description}</p>}
                 <div className="text-xs text-muted mb-4">
-                  {c.file_name && <p>📄 {c.file_name}</p>}
+                  {c.file_name && <p>{c.file_name}</p>}
                   {c.version && <p>v{c.version}</p>}
                   {c.validity_end && <p>Geçerlilik: {c.validity_end}</p>}
                   <p>Yüklenme: {new Date(c.created_at).toLocaleDateString('tr-TR')}</p>

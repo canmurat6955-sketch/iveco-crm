@@ -117,7 +117,7 @@ export default function ProformaQuick() {
     
     delivery_place: "ERC SAMSUN OTOMOTİV SAN.TİC. A.Ş. 'nin SAMSUN Araç Parkı",
     payment_terms: "Şirketimizin Garanti Merkez Şubesinde bulunan TR23 0006 2000 1900 0006 2888 37 Iban Nolu Hesabına EFT veya HAVALE talimatınız ile",
-    notes: "Fiyatlarımız peşin satış koşulları esas alınarak oluşturulmuş olup ödeme nakten ve defaten gerçekleştirilecektir. Vergi kanunlarında yapılacak değişiklikler lehde ve alehde fiyatlarımıza yansıtılacaktır. SUBVANSİYONLU kredi kullandırılamaz. ARAÇ KASKO KODU :520-1661",
+    notes: "Fiyatlarımız peşin satış koşulları esas alınarak oluşturulmuş olup ödeme nakten ve defaten gerçekleştirilecektir. Vergi kanunlarında yapılacak değişiklikler lehde ve alehde fiyatlarımıza yansıtılacaktır. SUBVANSİYONLU kredi kullandırılamaz. Araç kasko kodu :520-1661",
     date: new Date().toISOString().split('T')[0],
     validity_date: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
   });
@@ -189,7 +189,7 @@ export default function ProformaQuick() {
     if (isCustom) {
       defaultNotes = `Bu araç için projeye özel fiyatlandırma uygulanmaktadır. Teklif bedeli satış sorumlusu tarafından belirlenmiştir. Fatura tarihindeki TCMB Döviz Satış Kuru esas alınacaktır. Vergi kanunlarındaki değişiklikler yansıtılacaktır.`;
       defaultPayment = "Şirketimizin Garanti Merkez Şubesinde bulunan TR23 0006 2000 1900 0006 2888 37 Iban Nolu Hesabına EFT veya HAVALE talimatınız ile";
-      toast('T-Way özel fiyatlı: lütfen anahtar teslim fiyatı elle girin.', { icon: '✍️' });
+      toast('T-Way özel fiyatlı: lütfen anahtar teslim fiyatı elle girin.', { icon: '' });
     } else if (pricing.currency === 'EUR') {
       defaultNotes = `Teklifimiz ${Number(pricing.eurPrice || 0).toLocaleString('tr-TR')} EUR bedel üzerinden, ${rate} TL/EUR kuru baz alınarak hazırlanmıştır. Fatura tarihindeki TCMB Döviz Satış Kuru esas alınacaktır. Vergi kanunlarındaki değişiklikler yansıtılacaktır.`;
       defaultPayment = "Şirketimizin Garanti Merkez Şubesinde bulunan TR23 0006 2000 1900 0006 2888 37 Iban Nolu Hesabına EFT veya HAVALE talimatınız ile (Döviz Karşılığı TL)";
@@ -393,7 +393,7 @@ export default function ProformaQuick() {
       let customerId = null;
       if (customer.tax_number) {
         const dupesRes = await crmApi.checkDuplicate({ 
-          company_name: customer.company_name || 'GEÇİCİ UNVAN',
+          company_name: customer.company_name || 'Geçici unvan',
           tax_number: customer.tax_number 
         });
         if (dupesRes.data && dupesRes.data.length > 0) {
@@ -436,21 +436,21 @@ export default function ProformaQuick() {
           eurExchangeRate: eurRate
         });
         if (pricing && !pricing.isCustomPrice && pricing.currency === 'EUR') {
-          wpMessage += `🚛 *Araç:* ${selectedCatalogVehicle.model}\n` +
-            `💶 *Teklif Bedeli:* ${Number(pricing.eurPrice || 0).toLocaleString('tr-TR')} EUR\n` +
-            `🇹🇷 *TL Karşılığı (Kur: ${eurRate}):* ${Number(pricing.tryEquivalent || 0).toLocaleString('tr-TR')} TL\n\n`;
+          wpMessage += `*Araç:* ${selectedCatalogVehicle.model}\n` +
+            `*Teklif Bedeli:* ${Number(pricing.eurPrice || 0).toLocaleString('tr-TR')} EUR\n` +
+            `*TL Karşılığı (Kur: ${eurRate}):* ${Number(pricing.tryEquivalent || 0).toLocaleString('tr-TR')} TL\n\n`;
         } else if (pricing && pricing.isCash && pricing.discount > 0) {
-          wpMessage += `🚛 *Araç:* ${selectedCatalogVehicle.model}\n` +
-            `💳 *Kampanyalı Satış Fiyatı:* ${pricing.basePrice.toLocaleString('tr-TR')} TL\n` +
-            `🎁 *Özel Peşin Alım İndirimi:* -${pricing.discount.toLocaleString('tr-TR')} TL\n` +
-            `🌟 *Net Anahtar Teslim:* ${pricing.finalPrice.toLocaleString('tr-TR')} TL\n\n`;
+          wpMessage += `*Araç:* ${selectedCatalogVehicle.model}\n` +
+            `*Kampanyalı Satış Fiyatı:* ${pricing.basePrice.toLocaleString('tr-TR')} TL\n` +
+            `*Özel Peşin Alım İndirimi:* -${pricing.discount.toLocaleString('tr-TR')} TL\n` +
+            `*Net Anahtar Teslim:* ${pricing.finalPrice.toLocaleString('tr-TR')} TL\n\n`;
         } else {
-          wpMessage += `🚛 *Araç:* ${selectedCatalogVehicle.model}\n` +
-            `💳 *Anahtar Teslim Toplam:* ${Number(calculations.grand_total).toLocaleString('tr-TR')} TL\n\n`;
+          wpMessage += `*Araç:* ${selectedCatalogVehicle.model}\n` +
+            `*Anahtar Teslim Toplam:* ${Number(calculations.grand_total).toLocaleString('tr-TR')} TL\n\n`;
         }
       } else {
-        wpMessage += `🚛 *Araç:* ${vehicle.vehicle_model}\n` +
-          `💳 *Anahtar Teslim Toplam:* ${Number(calculations.grand_total).toLocaleString('tr-TR')} TL\n\n`;
+        wpMessage += `*Araç:* ${vehicle.vehicle_model}\n` +
+          `*Anahtar Teslim Toplam:* ${Number(calculations.grand_total).toLocaleString('tr-TR')} TL\n\n`;
       }
 
       toast.success('Proforma faturanız hazırlandı. PDF ekranına yönlendiriliyorsunuz...', { id: 'save' });
@@ -519,7 +519,7 @@ export default function ProformaQuick() {
 
           {/* Customer info form */}
           <div className="card glass-card">
-            <div className="section-title">MÜŞTERİ BİLGİLERİ (TARAMA SONUÇLARI)</div>
+            <div className="section-title">Müşteri bilgileri (tarama sonuçları)</div>
             
             <div className="form-group">
               <label className="form-label">Sayın (Firma Ünvanı) *</label>
@@ -533,7 +533,7 @@ export default function ProformaQuick() {
               </div>
               <div className="form-group">
                 <label className="form-label">Vergi Dairesi</label>
-                <input className="form-input" value={customer.vergi_dairesi} onChange={e => setCustomer({...customer, vergi_dairesi: e.target.value})} placeholder="Örn: GAZİLER V.D." />
+                <input className="form-input" value={customer.vergi_dairesi} onChange={e => setCustomer({...customer, vergi_dairesi: e.target.value})} placeholder="Örn: Gaziler V.D." />
               </div>
             </div>
 
@@ -560,7 +560,7 @@ export default function ProformaQuick() {
           
           <div className="card glass-card">
             <div className="section-title" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <span>TEKLİF EDİLECEK ARAÇ VE 2026 FİYAT MATRİSİ</span>
+              <span>Teklif edilecek araç ve 2026 fiyat matrisi</span>
               <span style={{ fontSize: '11px', color: '#10b981', fontWeight: 700, background: 'rgba(16,185,129,0.1)', padding: '2px 8px', borderRadius: '12px' }}>
                 Eylül 2026 Güncel
               </span>
@@ -636,7 +636,7 @@ export default function ProformaQuick() {
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
                   <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent-blue-light)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                    2026 FİYATLANDIRMA SEÇENEĞİ
+                    2026 fiyatlandırma seçeneği
                   </span>
                   <span style={{ fontSize: '11px', background: 'rgba(255,255,255,0.08)', padding: '2px 8px', borderRadius: '8px', color: '#cbd5e1' }}>
                     {selIsCustom ? 'Projeye Özel Fiyat' : selectedCatalogVehicle.currency === 'EUR' ? `EUR: ${Number(selectedCatalogVehicle.eurPrice || 0).toLocaleString('tr-TR')} €` : (selectedCatalogVehicle.dealerCost ? `Bayi Maliyeti: ${selectedCatalogVehicle.dealerCost.toLocaleString('tr-TR')} TL` : `Peşin Fiyat: ${Number(selectedCatalogVehicle.cashPrice || 0).toLocaleString('tr-TR')} TL`)}
@@ -702,7 +702,7 @@ export default function ProformaQuick() {
                   </div>
                 ) : selIsCustom ? (
                   <div style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.3)', padding: '12px', borderRadius: '8px', fontSize: '12px', color: '#fde68a', lineHeight: 1.45 }}>
-                    ⭐ <strong>Projeye özel fiyatlı araç.</strong> Liste fiyatı yok — aşağıdaki <strong>Anahtar Teslim Fiyat</strong> alanına müşteriye vereceğiniz fiyatı elle girin (sesle dikte de edebilirsiniz).
+                    <strong>Projeye özel fiyatlı araç.</strong> Liste fiyatı yok — aşağıdaki <strong>Anahtar Teslim Fiyat</strong> alanına müşteriye vereceğiniz fiyatı elle girin (sesle dikte de edebilirsiniz).
                   </div>
                 ) : (
                   /* S-Way Euro Bazlı Araçlar */
@@ -817,7 +817,7 @@ export default function ProformaQuick() {
                 </label>
                 {selectedCatalogVehicle && (
                   <span style={{ fontSize: '11px', color: '#10b981', fontWeight: 600 }}>
-                   ✓ 2026 Matrisinden Otomatik Aktarıldı
+                   2026 Matrisinden Otomatik Aktarıldı
                   </span>
                 )}
               </div>

@@ -543,7 +543,7 @@ export default function VipOutreachPlanner() {
             border: `1px solid ${statusFilter === 'ready' ? '#10b981' : 'rgba(148,163,184,0.2)'}`,
           }}
         >
-          <div style={{ fontSize: '0.75rem', color: '#6ee7b7', fontWeight: 700 }}>GÖNDERİME HAZIR (GSM VAR)</div>
+          <div style={{ fontSize: '0.75rem', color: '#6ee7b7', fontWeight: 700 }}>Gönderime hazır (GSM var)</div>
           <div style={{ fontSize: '28px', fontWeight: 900, marginTop: '4px', color: '#ecfdf5' }}>
             {(summary.ready_gsm_pending || 0).toLocaleString('tr-TR')}
           </div>
@@ -558,12 +558,12 @@ export default function VipOutreachPlanner() {
             border: `1px solid ${statusFilter === 'sent' ? '#38bdf8' : 'rgba(148,163,184,0.2)'}`,
           }}
         >
-          <div style={{ fontSize: '0.75rem', color: '#7dd3fc', fontWeight: 700 }}>VIP LİNK ATILDI / İNCELEDİ</div>
+          <div style={{ fontSize: '0.75rem', color: '#7dd3fc', fontWeight: 700 }}>VIP link atıldı / inceledi</div>
           <div style={{ fontSize: '28px', fontWeight: 900, marginTop: '4px', color: '#f0f9ff' }}>
             {(summary.already_sent_or_opened || 0).toLocaleString('tr-TR')}
           </div>
           <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-            👀 {summary.already_opened || 0} tıklayıp inceledi • 📤 {summary.already_sent || 0} gönderildi
+            {summary.already_opened || 0} tıklayıp inceledi • {summary.already_sent || 0} gönderildi
           </div>
         </div>
 
@@ -575,7 +575,7 @@ export default function VipOutreachPlanner() {
             border: `1px solid ${statusFilter === 'landline_only' ? '#f59e0b' : 'rgba(148,163,184,0.2)'}`,
           }}
         >
-          <div style={{ fontSize: '0.75rem', color: '#fcd34d', fontWeight: 700 }}>SADECE SABİT HAT</div>
+          <div style={{ fontSize: '0.75rem', color: '#fcd34d', fontWeight: 700 }}>Sadece sabit hat</div>
           <div style={{ fontSize: '28px', fontWeight: 900, marginTop: '4px', color: '#fffbeb' }}>
             {(summary.landline_only || 0).toLocaleString('tr-TR')}
           </div>
@@ -587,7 +587,7 @@ export default function VipOutreachPlanner() {
           background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.35)',
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.75rem', color: '#d8b4fe', fontWeight: 700 }}>BUGÜNKÜ HEDEF</span>
+            <span style={{ fontSize: '0.75rem', color: '#d8b4fe', fontWeight: 700 }}>Bugünkü hedef</span>
             <div style={{ display: 'flex', gap: '4px' }}>
               {DAILY_GOAL_OPTIONS.map((g) => (
                 <button
@@ -738,7 +738,7 @@ export default function VipOutreachPlanner() {
                         border: `1px solid ${sel ? '#22c55e' : 'rgba(148,163,184,0.2)'}`,
                       }}
                     >
-                      {sel ? '✓ ' : ''}{g.label}
+                      {sel ? '' : ''}{g.label}
                     </button>
                   );
                 })}
@@ -813,7 +813,7 @@ export default function VipOutreachPlanner() {
         background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(148, 163, 184, 0.18)',
       }}>
         <div style={{ fontSize: '12px', fontWeight: 700, color: '#94a3b8', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <FiMapPin size={13} color="#38bdf8" /> İL BAZLI GÖNDERİM PLANLAMA:
+          <FiMapPin size={13} color="#38bdf8" /> İl bazlı gönderim planlama:
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
           <button
@@ -826,7 +826,7 @@ export default function VipOutreachPlanner() {
               border: `1px solid ${city === 'all' ? '#38bdf8' : 'rgba(255,255,255,0.1)'}`,
             }}
           >
-            🇹🇷 Tüm İller ({(summary.ready_gsm_pending || 0).toLocaleString('tr-TR')})
+            Tüm İller ({(summary.ready_gsm_pending || 0).toLocaleString('tr-TR')})
           </button>
           {topCities.map((c) => (
             <button
@@ -846,7 +846,7 @@ export default function VipOutreachPlanner() {
               </span>
               {c.sent_or_opened > 0 && (
                 <span style={{ color: '#94a3b8', fontSize: '11px', marginLeft: '4px' }}>
-                  (✓{c.sent_or_opened})
+                  ({c.sent_or_opened})
                 </span>
               )}
             </button>
@@ -942,7 +942,7 @@ export default function VipOutreachPlanner() {
                   color: '#f8fafc', border: 'none', cursor: page <= 1 ? 'not-allowed' : 'pointer', opacity: page <= 1 ? 0.4 : 1,
                 }}
               >
-               ← Önceki
+               Önceki
               </button>
               <button
                 type="button"
@@ -954,7 +954,7 @@ export default function VipOutreachPlanner() {
                   opacity: page >= (data?.total_pages || 1) ? 0.4 : 1,
                 }}
               >
-                Sonraki →
+                Sonraki 
               </button>
             </div>
           )}
@@ -995,12 +995,12 @@ export default function VipOutreachPlanner() {
                       )}
                       {c.vip_link_status === 'opened' && (
                         <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '11px', fontWeight: 800, background: 'rgba(16,185,129,0.2)', color: '#34d399' }}>
-                          👀 VIP Linki İnceledi{formatVipDate(c.vip_link_opened_at)}
+                          VIP Linki İnceledi{formatVipDate(c.vip_link_opened_at)}
                         </span>
                       )}
                       {c.vip_link_status === 'sent' && (
                         <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '11px', fontWeight: 800, background: 'rgba(56,189,248,0.2)', color: '#7dd3fc' }}>
-                          ✅ VIP Link Atıldı{formatVipDate(c.vip_link_sent_at)}
+                          VIP Link Atıldı{formatVipDate(c.vip_link_sent_at)}
                         </span>
                       )}
                       {c.source === 'erc_oto_excel' && (
@@ -1010,7 +1010,7 @@ export default function VipOutreachPlanner() {
                       )}
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '4px', fontSize: '12px', color: '#94a3b8' }}>
-                      <span>📍 {c.city}{c.district ? ` / ${c.district}` : ''}</span>
+                      <span>{c.city}{c.district ? ` / ${c.district}` : ''}</span>
                       {c.primary_contact_name && (
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: '#cbd5e1' }}>
                           <FiUser size={11} /> {c.primary_contact_name}
@@ -1019,11 +1019,11 @@ export default function VipOutreachPlanner() {
                       )}
                       {c.phone && (
                         <span style={{ color: c.has_gsm ? '#4ade80' : '#fcd34d', fontWeight: 700 }}>
-                          {c.has_gsm ? '📱' : '☎️'} {c.phone}
+                          {c.has_gsm ? '' : ''} {c.phone}
                         </span>
                       )}
                       {c.landline_phone && (
-                        <span style={{ color: '#94a3b8' }}>☎️ {c.landline_phone}</span>
+                        <span style={{ color: '#94a3b8' }}>{c.landline_phone}</span>
                       )}
                     </div>
                   </div>
@@ -1157,7 +1157,7 @@ export default function VipOutreachPlanner() {
                   İş Özelinde VIP Link &amp; Mesaj Konfigüratörü
                 </h2>
                 <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '3px' }}>
-                  {configCustomer.company_name} • 📍 {configCustomer.city} • 📱 {configCustomer.phone}
+                  {configCustomer.company_name} • {configCustomer.city} • {configCustomer.phone}
                 </div>
               </div>
               <button
@@ -1311,7 +1311,7 @@ export default function VipOutreachPlanner() {
                           border: `1px solid ${sel ? '#22c55e' : 'rgba(148,163,184,0.22)'}`,
                         }}
                       >
-                        {sel ? '✓ ' : ''}{g.label}
+                        {sel ? '' : ''}{g.label}
                       </button>
                     );
                   })}
@@ -1384,7 +1384,7 @@ export default function VipOutreachPlanner() {
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap',
               }}>
                 <div style={{ fontSize: '12px', color: '#7dd3fc', wordBreak: 'break-all', flex: '1 1 300px' }}>
-                  🔗 {modalGeneratedLink}
+                  {modalGeneratedLink}
                 </div>
                 <div style={{ display: 'flex', gap: '6px' }}>
                   <a

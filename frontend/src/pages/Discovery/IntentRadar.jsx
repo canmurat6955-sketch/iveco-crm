@@ -1109,7 +1109,7 @@ export default function IntentRadar() {
     try {
       setActionLoading(signal.id);
       const res = await discoveryApi.convertIntentToLead(signal.id);
-      toast.success(res.data.message || 'Müşteri CRM satış adaylarına eklendi!');
+      toast.success(res.data.message || 'Müşteri CRM satış adaylarına eklendi');
       setSignals(prev =>
         prev.map(s => (s.id === signal.id ? { ...s, status: 'converted', matched_customer_id: res.data.customer_id } : s))
       );
@@ -1232,7 +1232,7 @@ export default function IntentRadar() {
       {
         height: 30,
         cells: [
-          { v: 'IVECO ERC SAMSUN — NİYET RADARI: ARANACAK MÜŞTERİLER & KİMLİĞİ BELLİ ZİYARETÇİLER', s: 1 },
+          { v: 'IVECO ERC Samsun — niyet radarı: aranacak müşteriler & kimliği belli ziyaretçiler', s: 1 },
           { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }
         ]
       },
@@ -1288,7 +1288,7 @@ export default function IntentRadar() {
       {
         height: 30,
         cells: [
-          { v: 'IVECO ERC SAMSUN — YÖNETİCİ ÖZETİ, İNCELENEN MODELLER VE KANAL PERFORMANSI', s: 1 },
+          { v: 'IVECO ERC Samsun — yönetici özeti, incelenen modeller ve kanal performansı', s: 1 },
           { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }
         ]
       },
@@ -1303,7 +1303,7 @@ export default function IntentRadar() {
       {
         height: 25,
         cells: [
-          { v: '1. GENEL MÜŞTERİ HUNİSİ ÖZETİ', s: 12 },
+          { v: '1. genel müşteri hunisi özeti', s: 12 },
           { v: 'Kişi Sayısı', s: 12 },
           { v: 'Oran (%)', s: 12 },
           { v: 'Açıklama', s: 12 },
@@ -1354,7 +1354,7 @@ export default function IntentRadar() {
       {
         height: 25,
         cells: [
-          { v: '2. İNCELENEN ARAÇ MODELLERİ DAĞILIMI', s: 3 },
+          { v: '2. incelenen araç modelleri dağılımı', s: 3 },
           { v: 'Bakan Tekil Kişi', s: 3 },
           { v: 'Toplam Tıklama', s: 3 },
           { v: 'Telefonu Belli Olan', s: 3 },
@@ -1375,7 +1375,7 @@ export default function IntentRadar() {
       {
         height: 25,
         cells: [
-          { v: '3. GİRİŞ KANALI & PAYLAŞIM PERFORMANSI', s: 3 },
+          { v: '3. giriş kanalı & paylaşım performansı', s: 3 },
           { v: 'Gelen Tekil Kişi', s: 3 },
           { v: 'Kimliği Belli Olan', s: 3 },
           { v: 'Kimlik Dönüşüm Oranı', s: 3 },
@@ -1402,7 +1402,7 @@ export default function IntentRadar() {
       {
         height: 30,
         cells: [
-          { v: 'ANONİM PORTAL ZİYARETÇİLERİ (HENÜZ NUMARA BIRAKMAYANLAR — ÖNCELİK SIRALI)', s: 1 },
+          { v: 'Anonim portal ziyaretçileri (henüz numara bırakmayanlar — öncelik sıralı)', s: 1 },
           { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }, { v: '', s: 1 }
         ]
       },
@@ -1663,7 +1663,7 @@ export default function IntentRadar() {
         >
           <div>
             <div style={{ fontSize: '16px', fontWeight: 800, color: viewMode === 'raw' ? '#34d399' : 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              🔗 1. Komple Link Girişleri (Tüm Kayıtlar)
+              1. Komple Link Girişleri (Tüm Kayıtlar)
               {viewMode === 'raw' && (
                 <span style={{ background: '#10b981', color: '#052e16', fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
                   AÇIK
@@ -1704,7 +1704,7 @@ export default function IntentRadar() {
         >
           <div>
             <div style={{ fontSize: '16px', fontWeight: 800, color: viewMode === 'grouped' ? '#60a5fa' : 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              👥 2. Kişi Bazlı Birleştirilmiş Özet
+              2. Kişi Bazlı Birleştirilmiş Özet
               {viewMode === 'grouped' && (
                 <span style={{ background: '#3b82f6', color: '#fff', fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
                   AÇIK
@@ -1737,7 +1737,7 @@ export default function IntentRadar() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center' }}>
             <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--text-muted)', marginRight: '4px' }}>
-              HIZLI FİLTRE:
+              Hızlı filtre:
             </span>
             {[
               {
@@ -1982,7 +1982,7 @@ export default function IntentRadar() {
                           <span style={{ color: '#60a5fa', fontWeight: 800 }}>{m.uniqueVisitors} Kişi</span>
                           <span style={{ color: 'var(--text-muted)' }}>({m.totalClicks} tıklama)</span>
                           {m.withPhone > 0 && (
-                            <span style={{ color: '#34d399', fontWeight: 700 }}>📞 {m.withPhone}</span>
+                            <span style={{ color: '#34d399', fontWeight: 700 }}>{m.withPhone}</span>
                           )}
                         </div>
                       </div>
@@ -2073,7 +2073,7 @@ export default function IntentRadar() {
             {reportAnalytics.cityBreakdown.length > 0 && (
               <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid var(--border-color)' }}>
                 <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '8px' }}>
-                  İL / BÖLGE DAĞILIMI:
+                  İl / bölge dağılımı:
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {reportAnalytics.cityBreakdown.map(cb => (
@@ -2140,7 +2140,7 @@ export default function IntentRadar() {
               cursor: 'pointer'
             }}
           >
-            🌐 Komple Tüm Link Girişlerini Göster ({dateFilteredSignals.length} Giriş)
+            Komple Tüm Link Girişlerini Göster ({dateFilteredSignals.length} Giriş)
           </button>
         </div>
       ) : layoutMode === 'table' ? (
@@ -2163,9 +2163,9 @@ export default function IntentRadar() {
           }}>
             <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               {viewMode === 'raw' ? (
-                <>🔗 Komple Link Girişleri Listesi ({displayedItems.length} Giriş Gösteriliyor)</>
+                <>Komple Link Girişleri Listesi ({displayedItems.length} Giriş Gösteriliyor)</>
               ) : (
-                <>👥 Kişi Bazlı Birleştirilmiş Özet Tablo ({displayedItems.length} Kişi Gösteriliyor)</>
+                <>Kişi Bazlı Birleştirilmiş Özet Tablo ({displayedItems.length} Kişi Gösteriliyor)</>
               )}
             </div>
             <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -2226,11 +2226,11 @@ export default function IntentRadar() {
                               fontSize: '11px',
                               fontWeight: 700
                             }}>
-                              🕒 {timeInfo.relative}
+                              {timeInfo.relative}
                             </span>
                           )}
                           <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
-                            ⏱️ {formatDuration(signal.duration_seconds)}
+                            {formatDuration(signal.duration_seconds)}
                           </span>
                         </div>
                       </td>
@@ -2267,7 +2267,7 @@ export default function IntentRadar() {
                           {linkInfo.linkTitle}
                         </div>
                         <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontFamily: 'monospace' }}>
-                          🔗 {linkInfo.linkSub}
+                          {linkInfo.linkSub}
                         </div>
                       </td>
 
@@ -2277,10 +2277,10 @@ export default function IntentRadar() {
                           {signal.company_name}
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '3px', fontSize: '12px', color: 'var(--text-muted)', flexWrap: 'wrap' }}>
-                          <span>📍 {signal.city || 'Samsun'}{signal.district ? ` / ${signal.district}` : ''}</span>
+                          <span>{signal.city || 'Samsun'}{signal.district ? ` / ${signal.district}` : ''}</span>
                           {signal.ip_address && <span>• IP: {signal.ip_address}</span>}
                           {signal.isConverted && (
-                            <span style={{ color: '#a78bfa', fontWeight: 700 }}>• ✓ CRM Kayıtlı</span>
+                            <span style={{ color: '#a78bfa', fontWeight: 700 }}>• CRM Kayıtlı</span>
                           )}
                         </div>
                       </td>
@@ -2298,7 +2298,7 @@ export default function IntentRadar() {
                             fontSize: '13px',
                             display: 'inline-block'
                           }}>
-                            📞 {signal.allPhonesText}
+                            {signal.allPhonesText}
                           </span>
                         ) : (
                           <span style={{
@@ -2321,7 +2321,7 @@ export default function IntentRadar() {
                           fontSize: '13px',
                           marginBottom: '3px'
                         }}>
-                          🚛 {signal.displayModel}
+                          {signal.displayModel}
                         </div>
                         {hasSpecialBudget && (
                           <div style={{
@@ -2330,7 +2330,7 @@ export default function IntentRadar() {
                             fontSize: '0.75rem',
                             marginBottom: '3px'
                           }}>
-                            💰 {signal.displayBudget}
+                            {signal.displayBudget}
                           </div>
                         )}
                         <div style={{ color: 'var(--text-secondary)', fontSize: '12px', fontWeight: 600 }}>
@@ -2377,7 +2377,7 @@ export default function IntentRadar() {
                           <div style={{ marginTop: '7px', padding: '7px 8px', background: 'rgba(236, 72, 153, 0.1)', border: '1px solid rgba(236, 72, 153, 0.4)', borderRadius: '8px' }}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', gap: '6px' }}>
                               <span style={{ fontSize: '12px', fontWeight: 900, color: '#f472b6' }}>
-                                📸 Takas Resimleri ({Object.keys(signal.tradeInPhotosObj).length}/4):
+                                Takas Resimleri ({Object.keys(signal.tradeInPhotosObj).length}/4):
                               </span>
                               <button
                                 type="button"
@@ -2491,7 +2491,7 @@ export default function IntentRadar() {
                               }}
                               title="CRM Müşteri Kartını Aç"
                             >
-                              Kart ↗
+                              Kart 
                             </button>
                           ) : (
                             <button
@@ -2577,7 +2577,7 @@ export default function IntentRadar() {
                           fontSize: '11px',
                           fontWeight: 800
                         }}>
-                          🔥 {signal.eventCount} Etkileşim
+                          {signal.eventCount} Etkileşim
                         </span>
                       )}
 
@@ -2591,7 +2591,7 @@ export default function IntentRadar() {
                           fontSize: '11px',
                           fontWeight: 700
                         }}>
-                         ✓ CRM Kayıtlı
+                         CRM Kayıtlı
                         </span>
                       )}
                     </div>
@@ -2628,7 +2628,7 @@ export default function IntentRadar() {
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginTop: '6px', fontSize: '12px', color: 'var(--text-muted)' }}>
-                      <span>🕒 {timeInfo.full} {timeInfo.relative ? `(${timeInfo.relative})` : ''}</span>
+                      <span>{timeInfo.full} {timeInfo.relative ? `(${timeInfo.relative})` : ''}</span>
                       {signal.ip_address && <span>• IP: {signal.ip_address}</span>}
                     </div>
                   </div>
@@ -2688,7 +2688,7 @@ export default function IntentRadar() {
                           {signal.queriesList.length > 1 ? `Yaptığı İşlemler (${signal.queriesList.length} Adım)` : 'Son İşlem / Aksiyon'}
                         </div>
                         <div style={{ fontSize: '13px', fontWeight: 600, color: '#fef08a' }}>
-                          {signal.queriesList.slice(0, 3).join('  ➔  ')}
+                          {signal.queriesList.slice(0, 3).join('   ')}
                         </div>
                       </div>
                     )}
@@ -2961,7 +2961,7 @@ export default function IntentRadar() {
                     padding: '12px 14px'
                   }}>
                     <div style={{ fontSize: '12px', fontWeight: 800, color: '#60a5fa', marginBottom: '8px' }}>
-                      📋 Bu Ziyaretçinin Kronolojik Portal Hareketleri ({signal.events.length} Kayıt):
+                      Bu Ziyaretçinin Kronolojik Portal Hareketleri ({signal.events.length} Kayıt):
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       {signal.events.map((ev, eIdx) => {
@@ -3063,7 +3063,7 @@ export default function IntentRadar() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '20px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                  HEDEF ARAÇ MODELİ
+                  Hedef araç modeli
                 </label>
                 <select
                   value={generatorModel}
@@ -3091,7 +3091,7 @@ export default function IntentRadar() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                  KAMPANYA / FİNANSMAN SEÇENEĞİ
+                  Kampanya / finansman seçeneği
                 </label>
                 <select
                   value={generatorCampaign}
@@ -3118,7 +3118,7 @@ export default function IntentRadar() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '6px' }}>
-                  FİRMA / MÜŞTERİ ADI (Opsiyonel Takip Etiketi)
+                  Firma / müşteri adı (isteğe bağlı)
                 </label>
                 <input
                   type="text"
@@ -3149,7 +3149,7 @@ export default function IntentRadar() {
               marginBottom: '20px'
             }}>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '6px', fontWeight: 600 }}>
-                ÜRETİLEN AKILLI İSTİHBARAT LİNKİ:
+                Üretilen akıllı istihbarat linki:
               </div>
               <div style={{
                 fontSize: '13px',
@@ -3286,23 +3286,23 @@ export default function IntentRadar() {
               const statusTemplates = [
                 {
                   label: '1. Senaryo: Canlı Kılavuz',
-                  text: `📲 Peşinatınızı seçip 5 bankada 2026 IVECO taksit ve KDV planınızı canlı hesaplayın 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kilavuz`
+                  text: `Peşinatınızı seçip 5 bankada 2026 IVECO taksit ve KDV planınızı canlı hesaplayın \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kilavuz`
                 },
                 {
                   label: '2. Senaryo: Takas + Kredi',
-                  text: `🔄 Aracınızı takasa verince sıfır IVECO ayda kaç TL'ye gelir? 1M TL %0 Faizle hesaplayın 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_takas`
+                  text: `Aracınızı takasa verince sıfır IVECO ayda kaç TL'ye gelir? 1M TL %0 Faizle hesaplayın \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_takas`
                 },
                 {
                   label: '3. Senaryo: 3-6 Ay Ödemesiz',
-                  text: `⏳ Şimdi alın, ilk taksiti 3-6 ay sonra ödeyin: 5 bankada %0 faizli kredi tablosu 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_odemesiz`
+                  text: `Şimdi alın, ilk taksiti 3-6 ay sonra ödeyin: 5 bankada %0 faizli kredi tablosu \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_odemesiz`
                 },
                 {
                   label: '4. Senaryo: %20 KDV & İndirim',
-                  text: `🧾 Vergi ödemek yerine filoyu yenileyin: %20 KDV avantajı ve 260 Bin TL nakit indirimi 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kdv`
+                  text: `Vergi ödemek yerine filoyu yenileyin: %20 KDV avantajı ve 260 Bin TL nakit indirimi \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kdv`
                 },
                 {
                   label: '5. Senaryo: 35C vs 70C Kantar',
-                  text: `⚖️ B ehliyetli 35C mi, 4.8 tonluk 70C mi? Şasi ve net peşin fiyatları karşılaştırın 👇\n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kantar`
+                  text: `B ehliyetli 35C mi, 4.8 tonluk 70C mi? Şasi ve net peşin fiyatları karşılaştırın \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kantar`
                 }
               ];
               const activeTpl = statusTemplates[statusTemplateIdx] || statusTemplates[0];
@@ -3430,7 +3430,7 @@ export default function IntentRadar() {
         </div>
       )}
 
-      {/* 📸 Müşteri Takas Fotoğrafları Tam Ekran İnceleme & İndirme Modalı */}
+      {/* Müşteri Takas Fotoğrafları Tam Ekran İnceleme & İndirme Modalı */}
       {tradeInLightboxData && (
         <div
           onClick={() => setTradeInLightboxData(null)}
@@ -3463,7 +3463,7 @@ export default function IntentRadar() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', gap: '10px', flexWrap: 'wrap' }}>
               <div>
                 <div style={{ fontSize: '16px', fontWeight: 900, color: '#f472b6' }}>
-                  📸 Müşteri Takas Ekspertiz Fotoğrafları ({Object.keys(tradeInLightboxData.photosObj).length}/4 Resim)
+                  Müşteri Takas Ekspertiz Fotoğrafları ({Object.keys(tradeInLightboxData.photosObj).length}/4 Resim)
                 </div>
                 <div style={{ fontSize: '13px', color: '#cbd5e1', marginTop: '3px' }}>
                   <strong>{tradeInLightboxData.signal?.company_name || 'Müşteri'}</strong>
@@ -3543,7 +3543,7 @@ export default function IntentRadar() {
             {tradeInLightboxData.activeSlot && tradeInLightboxData.photosObj[tradeInLightboxData.activeSlot] && (
               <div style={{ marginTop: '14px', background: '#020617', border: '1px solid #334155', borderRadius: '12px', padding: '12px', textAlign: 'center' }}>
                 <div style={{ fontSize: '13px', fontWeight: 800, color: '#fde047', marginBottom: '8px' }}>
-                  🔍 Seçili Büyük Görünüm: {TRADEIN_SLOT_LABELS[tradeInLightboxData.activeSlot] || tradeInLightboxData.activeSlot}
+                  Seçili Büyük Görünüm: {TRADEIN_SLOT_LABELS[tradeInLightboxData.activeSlot] || tradeInLightboxData.activeSlot}
                 </div>
                 <img
                   src={tradeInLightboxData.photosObj[tradeInLightboxData.activeSlot]}
@@ -3556,7 +3556,7 @@ export default function IntentRadar() {
         </div>
       )}
 
-      {/* 🎬 WhatsApp Durum 9:16 Dijital Katalog Kullanım Kılavuzu Video Stüdyosu */}
+      {/* WhatsApp Durum 9:16 Dijital Katalog Kullanım Kılavuzu Video Stüdyosu */}
       <WhatsAppGuideVideoModal
         isOpen={isGuideVideoModalOpen}
         onClose={() => setIsGuideVideoModalOpen(false)}

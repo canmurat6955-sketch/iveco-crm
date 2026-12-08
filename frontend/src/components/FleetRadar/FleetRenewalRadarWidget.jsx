@@ -44,7 +44,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
             width: '36px', height: '36px', borderRadius: '8px',
             background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px'
           }}>
-            📡
+            
           </div>
           <div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#0f172a' }}>
@@ -76,7 +76,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
               border: '1px solid #fecaca', background: filter === 'urgent' ? '#ef4444' : '#fef2f2', color: filter === 'urgent' ? '#fff' : '#dc2626'
             }}
           >
-            🔴 Kritik ({radarItems.filter(i => i.urgency === 'urgent').length})
+            Kritik ({radarItems.filter(i => i.urgency === 'urgent').length})
           </button>
           <button
             type="button"
@@ -86,7 +86,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
               border: '1px solid #fde68a', background: filter === 'upcoming' ? '#f59e0b' : '#fffbeb', color: filter === 'upcoming' ? '#fff' : '#b45309'
             }}
           >
-            🟡 Yaklaşan ({radarItems.filter(i => i.urgency === 'upcoming').length})
+            Yaklaşan ({radarItems.filter(i => i.urgency === 'upcoming').length})
           </button>
         </div>
       </div>
@@ -130,24 +130,24 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
                   </div>
 
                   <div style={{ fontSize: '12px', color: '#64748b', marginBottom: '6px' }}>
-                    📍 {item.city} {item.district ? `• ${item.district}` : ''} | 🚗 {item.current_vehicle}
+                    {item.city} {item.district ? `• ${item.district}` : ''} | {item.current_vehicle}
                   </div>
 
                   <div style={{
                     fontSize: '12px', background: '#f8fafc', padding: '8px 10px', borderRadius: '8px',
                     color: '#334155', border: '1px solid #f1f5f9', lineHeight: 1.4
                   }}>
-                    ⚠️ {item.reason}
+                    {item.reason}
                   </div>
                 </div>
 
                 <div style={{ paddingTop: '8px', borderTop: '1px solid #f1f5f9' }}>
                   <div style={{ fontSize: '12px', color: '#0284c7', fontWeight: '600', marginBottom: '6px' }}>
-                    🎯 Tavsiye: {item.suggested_iveco}
+                    Tavsiye: {item.suggested_iveco}
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '11px', color: '#16a34a', fontWeight: '600' }}>
-                      🏦 {item.campaign_highlight}
+                      {item.campaign_highlight}
                     </span>
                     <a
                       href={`https://wa.me/90${(item.phone || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(

@@ -193,7 +193,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
       };
 
       const res = await salesApi.commitVoiceDebrief(payload);
-      setSuccessMsg(res.data.message || 'Sesli satış notu CRM\'e başarıyla işlendi!');
+      setSuccessMsg(res.data.message || 'Sesli satış notu CRM\'e başarıyla işlendi');
       setTimeout(() => {
         onSaved(res.data);
         onClose();
@@ -231,7 +231,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               background: 'rgba(255, 255, 255, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center',
               fontSize: '24px'
             }}>
-              🎙️
+              
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>Araç İçi Sesli Satış Özeti</h3>
@@ -247,7 +247,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               width: '32px', height: '32px', borderRadius: '50%', cursor: 'pointer', fontSize: '18px'
             }}
           >
-            ✕
+            
           </button>
         </div>
 
@@ -255,12 +255,12 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
         <div style={{ padding: '20px 24px', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {errorMsg && (
             <div style={{ padding: '12px 16px', background: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', borderRadius: '8px', fontSize: '13px' }}>
-              ⚠️ {errorMsg}
+              {errorMsg}
             </div>
           )}
           {successMsg && (
             <div style={{ padding: '12px 16px', background: '#f0fdf4', border: '1px solid #bbf7d0', color: '#16a34a', borderRadius: '8px', fontSize: '13px', fontWeight: '600' }}>
-              ✅ {successMsg}
+              {successMsg}
             </div>
           )}
 
@@ -282,7 +282,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
                 transition: 'all 0.2s ease', transform: isRecording ? 'scale(1.08)' : 'scale(1)'
               }}
             >
-              {isRecording ? '⏹️' : '🎙️'}
+              {isRecording ? '' : ''}
             </button>
             <span style={{ marginTop: '12px', fontSize: '14px', fontWeight: '600', color: isRecording ? '#ef4444' : '#475569' }}>
               {isRecording ? 'Sizi dinliyorum, konuşun... (Bitirmek için dokunun)' : 'Konuşmaya Başlamak İçin Dokunun'}

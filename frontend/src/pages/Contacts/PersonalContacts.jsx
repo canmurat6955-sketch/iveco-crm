@@ -100,8 +100,8 @@ export default function PersonalContacts() {
               <div style={{ fontWeight: 700, fontSize: '14px' }}>{c.full_name}</div>
               <div className="text-muted" style={{ fontSize: '12px', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                 <span>{c.phone || 'Telefon yok'}</span>
-                {c.city && <span>📍 {c.city}</span>}
-                {c.notes && <span style={{ maxWidth: 380, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>📝 {c.notes}</span>}
+                {c.city && <span>{c.city}</span>}
+                {c.notes && <span style={{ maxWidth: 380, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.notes}</span>}
               </div>
             </div>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -132,9 +132,9 @@ export default function PersonalContacts() {
 
       {data.total_pages > 1 && (
         <div className="flex items-center justify-center gap-3" style={{ marginTop: 16 }}>
-          <button className="btn btn-sm btn-secondary" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>← Önceki</button>
+          <button className="btn btn-sm btn-secondary" disabled={page <= 1} onClick={() => setPage(p => p - 1)}>Önceki</button>
           <span className="text-muted" style={{ fontSize: '13px' }}>{page} / {data.total_pages}</span>
-          <button className="btn btn-sm btn-secondary" disabled={page >= data.total_pages} onClick={() => setPage(p => p + 1)}>Sonraki →</button>
+          <button className="btn btn-sm btn-secondary" disabled={page >= data.total_pages} onClick={() => setPage(p => p + 1)}>Sonraki </button>
         </div>
       )}
 

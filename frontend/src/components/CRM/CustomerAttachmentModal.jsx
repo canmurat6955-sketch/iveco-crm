@@ -7,12 +7,12 @@ import { crmApi } from '../../api/client';
 import VoiceInputButton from '../common/VoiceInputButton';
 
 const CATEGORIES = [
-  { id: 'fleet_photo', label: 'Araç & Filo', icon: '🚛', color: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
-  { id: 'business_card', label: 'Kartvizit', icon: '📇', color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' },
-  { id: 'tax_plate', label: 'Vergi Levhası & Ruhsat', icon: '📑', color: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
-  { id: 'trade_in_photo', label: 'Takas / Ekspertiz', icon: '🔄', color: 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' },
-  { id: 'facility', label: 'Tesis & Garaj', icon: '🏢', color: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' },
-  { id: 'general', label: 'Genel Evrak', icon: '📁', color: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+  { id: 'fleet_photo', label: 'Araç & Filo', icon: '', color: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
+  { id: 'business_card', label: 'Kartvizit', icon: '', color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' },
+  { id: 'tax_plate', label: 'Vergi Levhası & Ruhsat', icon: '', color: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
+  { id: 'trade_in_photo', label: 'Takas / Ekspertiz', icon: '', color: 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' },
+  { id: 'facility', label: 'Tesis & Garaj', icon: '', color: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' },
+  { id: 'general', label: 'Genel Evrak', icon: '', color: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
 ];
 
 export default function CustomerAttachmentModal({ 
@@ -135,7 +135,7 @@ export default function CustomerAttachmentModal({
         <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl">📸</span>
+              <span className="text-xl"></span>
               <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
                 Müşteri Fotoğraf & Belge Arşivi
               </h2>
@@ -230,7 +230,7 @@ export default function CustomerAttachmentModal({
               ) : filteredAttachments.length === 0 ? (
                 <div className="text-center py-12 px-4 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
                   <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-900/30 text-blue-600 flex items-center justify-center mx-auto mb-3 text-xl">
-                    📸
+                    
                   </div>
                   <h3 className="font-semibold text-slate-800 dark:text-slate-200 text-sm">
                     Henüz yüklenmiş fotoğraf veya belge yok

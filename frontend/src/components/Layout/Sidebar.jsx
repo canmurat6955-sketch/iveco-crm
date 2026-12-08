@@ -48,7 +48,7 @@ export default function Sidebar() {
           <img src="/logo-erc-samsun-white.png" alt="ERC Samsun" style={{ height: '24px', objectFit: 'contain' }} />
         </div>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '13px', fontWeight: 800, color: '#7dd3fc', letterSpacing: '0.5px' }}>MÜŞTERİ İSTİHBARAT</div>
+          <div style={{ fontSize: '13px', fontWeight: 800, color: '#7dd3fc', letterSpacing: '0.5px' }}>Müşteri istihbarat</div>
           <div style={{ fontSize: '11px', color: '#e2e8f0', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>Yetkili Satıcı & Servis</div>
         </div>
       </div>

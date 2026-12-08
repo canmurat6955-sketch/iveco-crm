@@ -525,7 +525,7 @@ export default function MapPage() {
                   </span>
                 </div>
                 <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: 2 }}>
-                  📍 {selectedCustomer.city} / {selectedCustomer.district || 'Merkez'} · {selectedCustomer.sector || 'Genel Ticaret'}
+                  {selectedCustomer.city} / {selectedCustomer.district || 'Merkez'} · {selectedCustomer.sector || 'Genel Ticaret'}
                 </div>
               </div>
               <button 

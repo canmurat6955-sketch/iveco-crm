@@ -66,7 +66,7 @@ export default class ErrorBoundary extends React.Component {
             textAlign: 'center',
             boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)'
           }}>
-            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>⚠️</div>
+            <div style={{ fontSize: '3rem', marginBottom: '1rem' }}></div>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem', color: '#f87171' }}>
               Beklenmeyen Bir Hata Oluştu
             </h2>
@@ -84,7 +84,7 @@ export default class ErrorBoundary extends React.Component {
                   onClick={() => {
                     const txt = this.state.error?.stack || this.state.error?.toString() || 'Bilinmeyen Hata';
                     navigator.clipboard.writeText(txt);
-                    alert('Hata detayı panoya kopyalandı! ');
+                    alert('Hata detayı panoya kopyalandı ');
                   }}
                   style={{
                     background: 'rgba(255, 255, 255, 0.1)',

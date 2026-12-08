@@ -119,8 +119,8 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
       await navigator.clipboard.writeText(shareUrl);
       toast.success(
         customer?.company_name 
-          ? `${customer.company_name} için özel bağlantı kopyalandı! `
-          : 'Konfigürasyon bağlantısı kopyalandı! '
+          ? `${customer.company_name} için özel bağlantı kopyalandı `
+          : 'Konfigürasyon bağlantısı kopyalandı '
       );
     } catch {
       toast.error('Bağlantı kopyalanamadı.');
@@ -199,7 +199,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                   fontSize: '11px',
                   fontWeight: 800
                 }}>
-                  TEKNİK FÖY DESTEKLİ
+                  Teknik föy destekli
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', marginTop: 2 }}>
@@ -247,7 +247,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <label style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
-                  1. TAŞINACAK NET YÜK AĞIRLIĞI
+                  1. taşınacak net yük ağırlığı
                 </label>
                 <span style={{ fontSize: '1rem', fontWeight: 800, color: '#38bdf8' }}>
                   {(payloadKg / 1000).toFixed(1)} Ton ({payloadKg.toLocaleString('tr-TR')} kg)
@@ -299,7 +299,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                 <label style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
-                  2. TALEP EDİLEN KASA HACMİ VEYA ÖLÇÜLERİ
+                  2. talep edilen kasa hacmi veya ölçüleri
                 </label>
                 <button
                   type="button"
@@ -408,7 +408,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
               padding: '14px 16px'
             }}>
               <label style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc', display: 'block', marginBottom: 8 }}>
-                3. KASA TİPİ & DARA AĞIRLIĞI
+                3. kasa tipi & dara ağırlığı
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 8, marginBottom: 12 }}>
                 {BODY_TYPES.map(bt => (
@@ -472,7 +472,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             {rec ? (
               <>
-                {/* 🎯 ÖNERİLEN MODEL & ŞASİ KARTI */}
+                {/* ÖNERİLEN MODEL & ŞASİ KARTI */}
                 <div style={{
                   background: 'linear-gradient(135deg, rgba(2, 132, 199, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%)',
                   border: '1px solid rgba(56, 189, 248, 0.45)',
@@ -483,7 +483,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
                     <div>
                       <span style={{ fontSize: '11px', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                        OTOMATİK SİSTEM ATAMASI:
+                        Otomatik sistem ataması:
                       </span>
                       <h3 style={{ margin: '2px 0 0', fontSize: '1.25rem', fontWeight: 800, color: '#fff' }}>
                         IVECO {rec.series} — {rec.wheelbase} mm Şasi
@@ -515,11 +515,11 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                     border: '1px solid rgba(255, 255, 255, 0.08)'
                   }}>
                     <span style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8', display: 'block', marginBottom: 8, textTransform: 'uppercase' }}>
-                      ŞASİYE UYGUN DIŞTAN KASA ÖLÇÜLERİ:
+                      Şasiye uygun dıştan kasa ölçüleri:
                     </span>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8, textAlign: 'center' }}>
                       <div style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: 8, padding: '6px 4px' }}>
-                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block' }}>KASA BOYU</span>
+                        <span style={{ fontSize: '11px', color: '#cbd5e1', display: 'block' }}>Kasa boyu</span>
                         <strong style={{ fontSize: '14px', color: '#38bdf8' }}>{dims.length_cm} cm</strong>
                       </div>
                       <div style={{ background: 'rgba(255, 255, 255, 0.04)', borderRadius: 8, padding: '6px 4px' }}>
@@ -531,7 +531,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                         <strong style={{ fontSize: '14px', color: '#38bdf8' }}>{dims.height_cm} cm</strong>
                       </div>
                       <div style={{ background: 'rgba(16, 185, 129, 0.1)', borderRadius: 8, padding: '6px 4px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                        <span style={{ fontSize: '11px', color: '#10b981', display: 'block' }}>NET HACİM</span>
+                        <span style={{ fontSize: '11px', color: '#10b981', display: 'block' }}>Net hacim</span>
                         <strong style={{ fontSize: '14px', color: '#10b981' }}>{dims.volume_m3} m³</strong>
                       </div>
                     </div>
@@ -541,7 +541,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                     </div>
                   </div>
 
-                  {/* ⚖️ KANTAR KARNESİ & AĞIRLIK ANALİZİ */}
+                  {/* KANTAR KARNESİ & AĞIRLIK ANALİZİ */}
                   <div style={{
                     background: scale.status === 'safe' 
                       ? 'rgba(16, 185, 129, 0.1)' 
@@ -709,7 +709,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                   </div>
                 </div>
 
-                {/* 🔄 ALTERNATİF MODEL SEÇENEKLERİ */}
+                {/* ALTERNATİF MODEL SEÇENEKLERİ */}
                 {matchResult.alternatives?.length > 0 && (
                   <div style={{
                     background: 'rgba(15, 23, 42, 0.5)',
@@ -718,7 +718,7 @@ export default function SmartChassisMatcherModal({ isOpen, onClose, initialPaylo
                     padding: '12px 16px'
                   }}>
                     <span style={{ fontSize: '12px', fontWeight: 800, color: '#94a3b8', display: 'block', marginBottom: 8, textTransform: 'uppercase' }}>
-                      DİĞER UYGUN ALTERNATİF ŞASİLER:
+                      Diğer uygun alternatif şasiler:
                     </span>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       {matchResult.alternatives.map(alt => (

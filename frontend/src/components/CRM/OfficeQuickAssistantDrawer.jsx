@@ -464,7 +464,7 @@ export default function OfficeQuickAssistantDrawer() {
                       padding: '10px 12px'
                     }}>
                       <div style={{ fontSize: '12px', fontWeight: 800, color: '#34d399', marginBottom: '6px' }}>
-                        ✅ Sistemde Eşleşen Müşteri ({matchedCustomers.length}):
+                        Sistemde Eşleşen Müşteri ({matchedCustomers.length}):
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         {matchedCustomers.map(c => {
@@ -811,7 +811,7 @@ export default function OfficeQuickAssistantDrawer() {
                       badge: '1. WhatsApp Özelden Müşterilerle Paylaşım (Birebir Davet)',
                       color: '#10b981',
                       link: `${origin}/fiyat-listesi?ref=wa_ozel`,
-                      desc: 'Özelden gönderdiğin müşteriler tıkladığında "💬 WhatsApp Özel Davet Ziyaretçisi" olarak düşer. (CRM içinden gönderirsen müşterinin adı ve firmasıyla düşer!)',
+                      desc: 'Özelden gönderdiğin müşteriler tıkladığında "WhatsApp Özel Davet Ziyaretçisi" olarak düşer. (CRM içinden gönderirsen müşterinin adı ve firmasıyla düşer)',
                       text:
                         `Abi merhaba, hayırlı işler.\n\n` +
                         `IVECO ERC Samsun'dan Can Murat. 2026 şasi fiyatlarını, takas hesabını ve 1 milyon TL 12 ay %0 faizli (aylık 83.333 TL) taksit tablosunu tek sayfada topladım. Aracının 4 fotoğrafını (dış, iç, KM, ruhsat) yüklersen 15 dakikada takas ön fiyatı da veriyoruz. Beğendiğin aracı 24 saat ücretsiz adına ayırabiliyorsun.\n\n` +
@@ -824,7 +824,7 @@ export default function OfficeQuickAssistantDrawer() {
                       badge: '2. Nakliye & Lojistik WhatsApp Grupları',
                       color: '#f59e0b',
                       link: `${origin}/fiyat-listesi?ref=wa_grup`,
-                      desc: 'Nakliyeci, kamyoncu ve lojistik WhatsApp gruplarından tıklayanlar "🚚 Nakliye WhatsApp Grubu Ziyaretçisi" olarak düşer.',
+                      desc: 'Nakliyeci, kamyoncu ve lojistik WhatsApp gruplarından tıklayanlar "Nakliye WhatsApp Grubu Ziyaretçisi" olarak düşer.',
                       text:
                         `Gruptaki tüm nakliyeci ve esnaf arkadaşlara hayırlı işler, kazasız seferler.\n\n` +
                         `IVECO ERC Samsun olarak 2026 fiyatlarını, takas ve kredi hesabını tek sayfada topladık. Kimseyi aramadan kendi hesabınızı yapabilirsiniz:\n\n` +
@@ -909,7 +909,7 @@ export default function OfficeQuickAssistantDrawer() {
                         color: '#a7f3d0',
                         lineHeight: 1.45
                       }}>
-                        Aşağıdaki özel takip linklerinden birini paylaştığında, tıklayan kişi form doldurmasa bile Gösterge Panelindeki <strong>Canlı Müşteri Ayak İzi</strong> kutuna hangi sosyal medyadan geldiğiyle birlikte düşer ve zil çalar!
+                        Aşağıdaki özel takip linklerinden birini paylaştığında, tıklayan kişi form doldurmasa bile Gösterge Panelindeki <strong>Canlı Müşteri Ayak İzi</strong> kutuna hangi sosyal medyadan geldiğiyle birlikte düşer ve zil çalar
                       </div>
 
                       {socialCards.map(card => (

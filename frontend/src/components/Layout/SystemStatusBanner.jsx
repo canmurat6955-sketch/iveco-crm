@@ -3,8 +3,8 @@ import api from '../../api/client';
 
 /**
  * Üst bilgi şeridi:
- *  - Sunucu uyanıyor (Render ücretsiz plan ~50 sn) → mavi bilgi
- *  - Kalıcı veritabanı bağlı değil → kırmızı uyarı (yeni kayıtlar yeniden başlatmada silinir)
+ *  - Sunucu uyanıyor (Render ücretsiz plan ~50 sn) mavi bilgi
+ *  - Kalıcı veritabanı bağlı değil kırmızı uyarı (yeni kayıtlar yeniden başlatmada silinir)
  */
 export default function SystemStatusBanner() {
   const [waking, setWaking] = useState(false);
@@ -46,7 +46,7 @@ export default function SystemStatusBanner() {
       {notPersistent && !dismissed && (
         <div style={{ ...base, background: 'rgba(239,68,68,0.18)', color: '#fca5a5', borderBottom: '1px solid rgba(239,68,68,0.4)' }}>
           <span>
-            🔴 <strong>Kalıcı veritabanı bağlı değil.</strong> Sunucu yeniden başlarsa bugün eklenen kayıtlar silinebilir.
+            <strong>Kalıcı veritabanı bağlı değil.</strong> Sunucu yeniden başlarsa bugün eklenen kayıtlar silinebilir.
             Yöneticinin Render'a <code>DATABASE_URL</code> tanımlaması gerekiyor.
           </span>
           <button

@@ -189,7 +189,7 @@ export default function CustomerList() {
           longitude: longitude.toString()
         }));
 
-        toast.success("Konum alındı!", { id: 'gps_load' });
+        toast.success("Konum alındı", { id: 'gps_load' });
 
         // Adres, şehir ve ilçeyi otomatik doldurmak için reverse geocoding yap
         try {
@@ -451,7 +451,7 @@ export default function CustomerList() {
                             padding: '1px 5px',
                             borderRadius: 4
                           }}>
-                           ✓✓ Kampanya Okundu
+                           Kampanya Okundu
                           </span>
                         )}
                       </div>
@@ -663,7 +663,7 @@ export default function CustomerList() {
                         borderRadius: 4,
                         whiteSpace: 'nowrap'
                       }} title={c.pipeline_note}>
-                       ✓✓ Kampanya Okundu
+                       Kampanya Okundu
                       </span>
                     )}
                   </div>
@@ -813,13 +813,13 @@ export default function CustomerList() {
       {/* Pagination */}
       {customers.total_pages > 1 && (
         <div className="pagination">
-          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)}>← Önceki</button>
+          <button disabled={page <= 1} onClick={() => setPage(p => p - 1)}>Önceki</button>
           {Array.from({ length: Math.min(5, customers.total_pages) }, (_, i) => {
             const p = Math.max(1, page - 2) + i;
             if (p > customers.total_pages) return null;
             return <button key={p} className={p === page ? 'active' : ''} onClick={() => setPage(p)}>{p}</button>;
           })}
-          <button disabled={page >= customers.total_pages} onClick={() => setPage(p => p + 1)}>Sonraki →</button>
+          <button disabled={page >= customers.total_pages} onClick={() => setPage(p => p + 1)}>Sonraki </button>
         </div>
       )}
 
@@ -916,7 +916,7 @@ export default function CustomerList() {
                 </div>
               </div>
 
-              {/* 🚚 İlgilenebileceği / Aradığı Araç */}
+              {/* İlgilenebileceği / Aradığı Araç */}
               <div style={{ background: 'rgba(59, 130, 246, 0.05)', border: '1px solid rgba(59, 130, 246, 0.25)', borderRadius: 8, padding: '0.85rem 1rem', marginBottom: 15 }}>
                 <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, color: '#60a5fa', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <FiTruck size={15} /> İlgilenebileceği / Aradığı Araç (Opsiyonel)

@@ -196,7 +196,7 @@ export default function RoutePlanner() {
         ...selectedRoute,
         stops: updatedStops
       });
-      toast.success(nextStatus ? "Ziyaret edildi olarak işaretlendi!" : "Ziyaret geri alındı.");
+      toast.success(nextStatus ? "Ziyaret edildi olarak işaretlendi" : "Ziyaret geri alındı.");
     } catch (err) {
       toast.error("Güncelleme başarısız.");
     }
@@ -246,7 +246,7 @@ export default function RoutePlanner() {
     setRouteName(`${startCity} - ${endCity} Satış Güzergahı`);
     setActiveTab('plans');
     setShowCreate(true);
-    toast.success("Güzergahtaki firmalar yeni rota duraklarına eklendi. Sıralamayı optimize edebilirsiniz!");
+    toast.success("Güzergahtaki firmalar yeni rota duraklarına eklendi. Sıralamayı optimize edebilirsiniz");
   };
 
   // Google Maps Çoklu Durak Linki
@@ -366,7 +366,7 @@ export default function RoutePlanner() {
                   onClick={() => setShowCreate(false)}
                   style={{ background: 'transparent', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
                 >
-                  ✕
+                  
                 </button>
               </div>
 
@@ -629,7 +629,7 @@ export default function RoutePlanner() {
                       justifyContent: 'center',
                       zIndex: 2
                     }}>
-                      {stop.visited ? '✓' : stop.sequence_order}
+                      {stop.visited ? '' : stop.sequence_order}
                     </div>
 
                     <div className="flex justify-between items-start">

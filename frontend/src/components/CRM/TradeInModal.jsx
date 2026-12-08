@@ -168,7 +168,7 @@ export default function TradeInModal({
         <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl">🔄</span>
+              <span className="text-xl"></span>
               <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
                 Takas / 2. El Araç Ekspertiz & Değerleme
               </h2>
@@ -237,7 +237,7 @@ export default function TradeInModal({
               ) : tradeIns.length === 0 ? (
                 <div className="text-center py-12 px-4 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl">
                   <div className="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center mx-auto mb-3 text-xl">
-                    🔄
+                    
                   </div>
                   <h3 className="font-semibold text-slate-800 dark:text-slate-200 text-sm">
                     Kayıtlı takas veya 2. el ekspertiz aracı yok

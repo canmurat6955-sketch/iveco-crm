@@ -283,7 +283,7 @@ export default function Login() {
               cursor: 'pointer'
             }}
           >
-            2026 Fiyat Listesi &amp; Kredi Portalına Geç →
+            2026 Fiyat Listesi &amp; Kredi Portalına Geç 
           </button>
         </div>
 

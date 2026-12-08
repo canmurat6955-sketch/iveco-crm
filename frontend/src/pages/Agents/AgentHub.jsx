@@ -7,15 +7,15 @@ const STATE_META = {
   IDLE: { label: 'HAZIR', bg: 'rgba(148,163,184,0.14)', border: 'rgba(148,163,184,0.35)', color: '#cbd5e1' },
   QUEUED: { label: 'SIRADA', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.4)', color: '#7dd3fc' },
   RUNNING: { label: 'ÇALIŞIYOR', bg: 'rgba(245,158,11,0.18)', border: 'rgba(245,158,11,0.5)', color: '#fde68a' },
-  WAITING_APPROVAL: { label: 'ONAY BEKLİYOR', bg: 'rgba(168,85,247,0.18)', border: 'rgba(168,85,247,0.5)', color: '#e9d5ff' },
+  WAITING_APPROVAL: { label: 'Onay bekliyor', bg: 'rgba(168,85,247,0.18)', border: 'rgba(168,85,247,0.5)', color: '#e9d5ff' },
   COMPLETED: { label: 'TAMAMLANDI', bg: 'rgba(34,197,94,0.16)', border: 'rgba(34,197,94,0.45)', color: '#86efac' },
   FAILED: { label: 'HATA', bg: 'rgba(239,68,68,0.18)', border: 'rgba(239,68,68,0.55)', color: '#fca5a5' },
 };
 
 const RISK_META = {
-  high: { label: 'YÜKSEK RİSK', color: '#f87171', bg: 'rgba(239,68,68,0.16)' },
-  medium: { label: 'ORTA RİSK', color: '#fbbf24', bg: 'rgba(245,158,11,0.16)' },
-  low: { label: 'DÜŞÜK RİSK', color: '#4ade80', bg: 'rgba(34,197,94,0.14)' },
+  high: { label: 'Yüksek risk', color: '#f87171', bg: 'rgba(239,68,68,0.16)' },
+  medium: { label: 'Orta risk', color: '#fbbf24', bg: 'rgba(245,158,11,0.16)' },
+  low: { label: 'Düşük risk', color: '#4ade80', bg: 'rgba(34,197,94,0.14)' },
 };
 
 function fmtTime(iso) {
@@ -138,7 +138,7 @@ export default function AgentHub() {
     try {
       await agentsApi.approveTask(task.id, waUrl ? { sent_via_whatsapp: true } : {});
       showToast(
-        waUrl ? `📲 #${task.id} WhatsApp'ta açıldı ve onaylandı.` : `#${task.id} onaylandı (mesaj gönderilmedi).`,
+        waUrl ? `#${task.id} WhatsApp'ta açıldı ve onaylandı.` : `#${task.id} onaylandı (mesaj gönderilmedi).`,
         'success'
       );
       await loadAll();
@@ -174,7 +174,7 @@ export default function AgentHub() {
         sent_via_whatsapp: Boolean(waUrl),
       });
       setEditingTaskId(null);
-      showToast(waUrl ? `📲 #${task.id} düzenlendi, WhatsApp'ta açıldı ve onaylandı.` : `#${task.id} düzenlenerek onaylandı.`, 'success');
+      showToast(waUrl ? `#${task.id} düzenlendi, WhatsApp'ta açıldı ve onaylandı.` : `#${task.id} düzenlenerek onaylandı.`, 'success');
       await loadAll();
     } catch {
       showToast('Düzenleme/onay hatası.', 'error');
@@ -212,7 +212,7 @@ export default function AgentHub() {
       const res = await agentsApi.runTestCenter(scope);
       setTestResult(res.data);
       showToast(
-        `🧪 DRY-RUN tamamlandı: ${res.data.passed}/${res.data.total_tests} geçti (%${res.data.pass_rate_pct}).`,
+        `DRY-RUN tamamlandı: ${res.data.passed}/${res.data.total_tests} geçti (%${res.data.pass_rate_pct}).`,
         res.data.ok ? 'success' : 'error'
       );
     } catch (err) {
@@ -415,9 +415,9 @@ export default function AgentHub() {
               </div>
 
               <div style={{ fontSize: 11, color: '#cbd5e1', marginTop: 8, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <span>🟣 {a.pending_count} Bekleyen</span>
-                <span>🟢 {a.completed_count} Tamamlanan</span>
-                <span>🔴 {a.failed_count} Hata</span>
+                <span>{a.pending_count} Bekleyen</span>
+                <span>{a.completed_count} Tamamlanan</span>
+                <span>{a.failed_count} Hata</span>
               </div>
 
               <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 6, minHeight: 28 }}>
@@ -426,7 +426,7 @@ export default function AgentHub() {
 
               {a.last_error && (
                 <div style={{ fontSize: 11, color: '#fca5a5', marginTop: 4 }}>
-                  ⚠️ {a.last_error.slice(0, 85)}
+                  {a.last_error.slice(0, 85)}
                 </div>
               )}
 
@@ -460,7 +460,7 @@ export default function AgentHub() {
                     cursor: 'pointer',
                   }}
                 >
-                  {runningScope === a.key ? '⏳...' : '▶ Çalıştır'}
+                  {runningScope === a.key ? '...' : '▶ Çalıştır'}
                 </button>
               </div>
             </div>
@@ -472,7 +472,7 @@ export default function AgentHub() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {[
           { id: 'inbox', label: `Onay Kutusu (${stats.pending_approval ?? 0})` },
-          { id: 'chain', label: 'Görev Zinciri (Hakan→Kaan→Selin→Emre→Deniz)' },
+          { id: 'chain', label: 'Görev Zinciri (HakanKaanSelinEmreDeniz)' },
           { id: 'test_center', label: `Agent Test Merkezi (DRY RUN • ${scenarios.length})` },
           { id: 'scheduler', label: `Zamanlayıcı & Handoff Akışı (${messages.length})` },
         ].map((tb) => (
@@ -536,7 +536,7 @@ export default function AgentHub() {
                 onClick={() => setSelectedAgent('all')}
                 style={{ fontSize: 12, background: 'transparent', border: 'none', color: '#38bdf8', cursor: 'pointer' }}
               >
-                Filtreyi Temizle ({selectedAgent}) ✕
+                Filtreyi Temizle ({selectedAgent}) 
               </button>
             )}
           </div>
@@ -599,7 +599,7 @@ export default function AgentHub() {
                         Müşteri: <strong>{t.company_name}</strong> {t.city ? `(${t.city})` : ''} {t.phone ? `• ${t.phone}` : ''}{' '}
                         {t.customer_id && (
                           <Link to={`/customers/${t.customer_id}`} style={{ color: '#38bdf8', marginLeft: 6 }}>
-                            Kartı Aç ↗
+                            Kartı Aç 
                           </Link>
                         )}
                       </div>
@@ -613,7 +613,7 @@ export default function AgentHub() {
 
                     {t.error_message && (
                       <div style={{ marginTop: 6, fontSize: 11, color: '#fca5a5' }}>
-                        ⚠️ Not/Hata: {t.error_message}
+                        Not/Hata: {t.error_message}
                       </div>
                     )}
 
@@ -664,14 +664,14 @@ export default function AgentHub() {
                                 onClick={() => handleApprove(t, waUrl)}
                                 style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#15803d', color: '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                               >
-                                WHATSAPP'TA GÖNDER & ONAYLA
+                                WhatsApp'ta gönder & onayla
                               </button>
                             )}
                             <button
                               onClick={() => handleApprove(t)}
                               style={{ padding: '6px 12px', borderRadius: 6, border: waUrl ? '1px solid #16a34a' : 'none', background: waUrl ? 'transparent' : '#16a34a', color: waUrl ? '#86efac' : '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
-                              {waUrl ? '✅ ONAYLA (GÖNDERMEDEN)' : 'ONAYLA'}
+                              {waUrl ? 'Onayla (göndermeden)' : 'ONAYLA'}
                             </button>
                             <button
                               onClick={() => startEdit(t)}
@@ -717,7 +717,7 @@ export default function AgentHub() {
             border: '1px solid rgba(56,189,248,0.25)',
           }}
         >
-          <h3 style={{ marginTop: 0 }}>Uçtan Uca Satış Hattı Zinciri (Hakan → Kaan → Selin → Emre → Deniz → Hakan)</h3>
+          <h3 style={{ marginTop: 0 }}>Uçtan Uca Satış Hattı Zinciri (Hakan Kaan Selin Emre Deniz Hakan)</h3>
           <textarea
             rows={2}
             value={chainGoal}
@@ -957,7 +957,7 @@ export default function AgentHub() {
                 <div key={m.id} style={{ padding: 8, borderRadius: 8, background: 'rgba(30,41,59,0.7)', fontSize: 12 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', color: '#94a3b8', fontSize: 11 }}>
                     <span>
-                      <strong style={{ color: m.from_color }}>{m.from_emoji} {m.from_name}</strong> →{' '}
+                      <strong style={{ color: m.from_color }}>{m.from_emoji} {m.from_name}</strong> {' '}
                       <strong style={{ color: m.to_color }}>{m.to_emoji} {m.to_name}</strong> [{m.message_type}]
                     </span>
                     <span>{fmtTime(m.created_at)}</span>

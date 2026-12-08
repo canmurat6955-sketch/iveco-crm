@@ -74,12 +74,12 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => setShowMoreMenu(false)}
                   aria-label="Kapat"
                 >
-                  ✕
+                  
                 </button>
               </div>
 
               {/* 1. KATEGORİ: TEKLİF & SATIŞ */}
-              <div className="more-menu-section-label">TEKLİF & FİNANSMAN</div>
+              <div className="more-menu-section-label">Teklif & finansman</div>
               <div className="more-menu-grid">
                 <button 
                   type="button"
@@ -127,7 +127,7 @@ export default function BottomNav({ onVisitStart }) {
               </div>
 
               {/* 2. KATEGORİ: SAHA & KEŞİF */}
-              <div className="more-menu-section-label">SAHA & KEŞİF OPERASYONU</div>
+              <div className="more-menu-section-label">Saha & keşif operasyonu</div>
               <div className="more-menu-grid">
                 <button 
                   type="button"
@@ -175,7 +175,7 @@ export default function BottomNav({ onVisitStart }) {
               </div>
 
               {/* 3. KATEGORİ: MÜŞTERİ & İLETİŞİM */}
-              <div className="more-menu-section-label">MÜŞTERİ & İLETİŞİM</div>
+              <div className="more-menu-section-label">Müşteri & iletişim</div>
               <div className="more-menu-grid">
                 <button 
                   type="button"

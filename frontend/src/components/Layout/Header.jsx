@@ -78,7 +78,7 @@ export default function Header() {
               backgroundColor: '#10b981',
               boxShadow: '0 0 8px #10b981'
             }} />
-            ERC CANLI SİSTEM
+            Sistem açık
           </div>
         </div>
 

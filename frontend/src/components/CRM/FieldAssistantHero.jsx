@@ -110,7 +110,7 @@ export default function FieldAssistantHero({
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800, letterSpacing: '0.5px', color: '#f8fafc' }}>
-                  SAHA SATIŞ YÖNETİMİ & TİCARİ İSTİHBARAT
+                  Saha satış yönetimi & ticari istihbarat
                 </h2>
                 <span 
                   style={{
@@ -124,7 +124,7 @@ export default function FieldAssistantHero({
                     border: '1px solid rgba(56, 189, 248, 0.4)'
                   }}
                 >
-                  Canlı Saha OS
+                  Saha
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>

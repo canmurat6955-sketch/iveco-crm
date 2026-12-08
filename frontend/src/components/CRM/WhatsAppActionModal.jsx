@@ -581,7 +581,7 @@ export default function WhatsAppActionModal({
         </div>
 
         {/* ═══════════════════════════════════════════════════════════════════
-            ADIM 1: MESAJ HAZIRLIĞI & PIPELINE AŞAMA SEÇİMİ
+            Adım 1: mesaj hazırlığı & pipeline aşama seçimi
            ═══════════════════════════════════════════════════════════════════ */}
         {step === 'compose' && (
           <div>
@@ -605,10 +605,10 @@ export default function WhatsAppActionModal({
                   {customerForm.company_name || customer.company_name || 'İsimsiz Firma'}
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--text-secondary)', marginTop: 2, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-                  {customerForm.contact_name && <span>👤 {customerForm.contact_name}</span>}
-                  {targetPhone && <span>📱 {targetPhone}</span>}
-                  {customerForm.landline_phone && <span>☎️ Sabit: {customerForm.landline_phone}</span>}
-                  {customerForm.city && <span>📍 {customerForm.city} {customerForm.district ? `/ ${customerForm.district}` : ''}</span>}
+                  {customerForm.contact_name && <span>{customerForm.contact_name}</span>}
+                  {targetPhone && <span>{targetPhone}</span>}
+                  {customerForm.landline_phone && <span>Sabit: {customerForm.landline_phone}</span>}
+                  {customerForm.city && <span>{customerForm.city} {customerForm.district ? `/ ${customerForm.district}` : ''}</span>}
                 </div>
               </div>
               {(selectedVehicle || vehicleTitle) && (
@@ -625,10 +625,10 @@ export default function WhatsAppActionModal({
               </label>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
                 {[
-                  { key: 'contact', label: 'İlk Görüşme', emoji: '📞', color: '#38bdf8' },
-                  { key: 'proposal', label: 'Teklif', emoji: '📋', color: '#fbbf24' },
-                  { key: 'negotiation', label: 'Pazarlık', emoji: '🤝', color: '#fb923c' },
-                  { key: 'won', label: 'Kazanıldı', emoji: '✅', color: '#34d399' }
+                  { key: 'contact', label: 'İlk Görüşme', emoji: '', color: '#38bdf8' },
+                  { key: 'proposal', label: 'Teklif', emoji: '', color: '#fbbf24' },
+                  { key: 'negotiation', label: 'Pazarlık', emoji: '', color: '#fb923c' },
+                  { key: 'won', label: 'Kazanıldı', emoji: '', color: '#34d399' }
                 ].map(st => (
                   <button
                     key={st.key}
@@ -695,7 +695,7 @@ export default function WhatsAppActionModal({
               </div>
             </div>
 
-            {/* 🗣️ 3 FARKLI KONUŞMA DİLİ İLE KİŞİYE ÖZEL VIP PORTAL LİNKİ */}
+            {/* 3 FARKLI KONUŞMA DİLİ İLE KİŞİYE ÖZEL VIP PORTAL LİNKİ */}
             <div style={{
               marginBottom: '0.85rem',
               padding: '10px 12px',
@@ -1161,8 +1161,8 @@ export default function WhatsAppActionModal({
               </div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontWeight: 800, fontSize: '16px', color: '#10b981', display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <span>WhatsApp Yönlendirildi · Satış Pipeline'ına Eklendi!</span>
-                  <span className="badge badge-green" style={{ fontSize: '11px' }}>AKTİF TAKİPTE</span>
+                  <span>WhatsApp Yönlendirildi · Satış Pipeline'ına Eklendi</span>
+                  <span className="badge badge-green" style={{ fontSize: '11px' }}>Aktif takipte</span>
                 </div>
                 <div style={{ fontSize: '13px', color: 'var(--text-secondary)', marginTop: 3 }}>
                   Müşteri <strong>{STAGE_LABELS[pipelineStage] || pipelineStage}</strong> aşamasına aktarıldı ve satış aktivitesi kaydedildi.
