@@ -199,10 +199,19 @@ class CRMService:
         self.db.refresh(customer)
         return customer
 
+    def _detach_customer_refs(self, customer_id: int):
+        """Müşteriye ON DELETE kuralı olmadan bağlı kayıtları temizler (aksi halde silme FK hatası verir)."""
+        from app.modules.sales_activity.models import SalesActivity
+        from app.modules.discovery.models import DiscoveredCompany
+        self.db.query(SalesActivity).filter(SalesActivity.customer_id == customer_id).delete(synchronize_session=False)
+        self.db.query(DiscoveredCompany).filter(DiscoveredCompany.matched_customer_id == customer_id).update(
+            {DiscoveredCompany.matched_customer_id: None}, synchronize_session=False)
+
     def delete_customer(self, customer_id: int):
         c = self.get_customer(customer_id)
         # Hard delete — permanently remove from DB
         self.db.query(CustomerInteraction).filter(CustomerInteraction.customer_id == customer_id).delete()
+        self._detach_customer_refs(customer_id)
         self.db.delete(c)
         self.db.commit()
 
@@ -213,6 +222,7 @@ class CRMService:
             c = self.db.query(Customer).filter(Customer.id == cid).first()
             if c:
                 self.db.query(CustomerInteraction).filter(CustomerInteraction.customer_id == cid).delete()
+                self._detach_customer_refs(cid)
                 self.db.delete(c)
                 count += 1
         self.db.commit()
@@ -224,6 +234,7 @@ class CRMService:
         count = len(customers)
         for c in customers:
             self.db.query(CustomerInteraction).filter(CustomerInteraction.customer_id == c.id).delete()
+            self._detach_customer_refs(c.id)
             self.db.delete(c)
         self.db.commit()
         return count

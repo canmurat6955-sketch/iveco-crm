@@ -65,11 +65,15 @@ class CampaignService:
 
     def delete_campaign(self, campaign_id: int):
         campaign = self.get_campaign(campaign_id)
-        # Delete file if exists
-        if campaign.file_path and os.path.exists(campaign.file_path):
-            os.remove(campaign.file_path)
+        file_path = campaign.file_path
+        from app.modules.sales_activity.models import SalesActivity
+        self.db.query(SalesActivity).filter(SalesActivity.campaign_id == campaign_id).update(
+            {SalesActivity.campaign_id: None}, synchronize_session=False)
         self.db.delete(campaign)
         self.db.commit()
+        # Delete file only after the DB row is gone
+        if file_path and os.path.exists(file_path):
+            os.remove(file_path)
 
     def get_file_path(self, campaign_id: int) -> str:
         campaign = self.get_campaign(campaign_id)
