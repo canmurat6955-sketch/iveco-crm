@@ -188,7 +188,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100000,
         "total": 800000,
         "highlight": true,
-        "tag": "SIFIR FAİZ (TEB)"
+        "tag": "Sıfır faiz (TEB)"
       },
       {
         "id": "tc_35_800_8",
@@ -200,7 +200,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100378,
         "total": 803027,
         "highlight": true,
-        "tag": "35C CETELEM ÖZEL"
+        "tag": "35C Cetelem kampanyası"
       },
       {
         "id": "tc_35_800_12",
@@ -251,7 +251,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.9,
         "monthly": 89001,
         "total": 2136025,
-        "tag": "1.5 MİLYON TL"
+        "tag": "1,5 milyon TL"
       },
       {
         "id": "tc_35_2000_24",
@@ -262,7 +262,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 3.09,
         "monthly": 121227,
         "total": 2909445,
-        "tag": "2 MİLYON TAVAN"
+        "tag": "2 milyon TL'ye kadar"
       },
       {
         "id": "tc_35_2000_36",
@@ -286,7 +286,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ (TEB BANKA)"
+        "tag": "Sıfır faiz (TEB)"
       },
       {
         "id": "tc_70_1000_12",
@@ -298,7 +298,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83732,
         "total": 1004784,
         "highlight": true,
-        "tag": "12 AY CETELEM"
+        "tag": "12 ay Cetelem"
       },
       {
         "id": "tc_70_1000_24",
@@ -329,7 +329,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.96,
         "monthly": 79857,
         "total": 1916570,
-        "tag": "1.5 MİLYON TL"
+        "tag": "1,5 milyon TL"
       },
       {
         "id": "tc_70_2000_12",
@@ -350,7 +350,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.28,
         "monthly": 110507,
         "total": 2652178,
-        "tag": "2 MİLYON TL"
+        "tag": "2 milyon TL"
       },
       {
         "id": "tc_70_3000_24",
@@ -361,7 +361,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.59,
         "monthly": 171793,
         "total": 4123040,
-        "tag": "3 MİLYON TL"
+        "tag": "3 milyon TL"
       },
       {
         "id": "tc_70_3000_36",
@@ -395,7 +395,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ (TEB BANKA)"
+        "tag": "Sıfır faiz (TEB)"
       },
       {
         "id": "tc_ec_1000_12",
@@ -407,7 +407,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83732,
         "total": 1004784,
         "highlight": true,
-        "tag": "12 AY CETELEM"
+        "tag": "12 ay Cetelem"
       },
       {
         "id": "tc_ec_1000_24",
@@ -438,7 +438,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.96,
         "monthly": 79857,
         "total": 1916570,
-        "tag": "1.5 MİLYON TL"
+        "tag": "1,5 milyon TL"
       },
       {
         "id": "tc_ec_2000_12",
@@ -459,7 +459,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.28,
         "monthly": 110507,
         "total": 2652178,
-        "tag": "2 MİLYON TL"
+        "tag": "2 milyon TL"
       },
       {
         "id": "tc_ec_3000_24",
@@ -470,7 +470,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.59,
         "monthly": 171793,
         "total": 4123040,
-        "tag": "3 MİLYON TL"
+        "tag": "3 milyon TL"
       },
       {
         "id": "tc_ec_3000_36",
@@ -506,7 +506,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 133333,
         "total": 800000,
         "highlight": true,
-        "tag": "6 AY SIFIR KAR PAYI"
+        "tag": "6 ay sıfır kâr payı"
       },
       {
         "id": "kt_35_800_8",
@@ -518,7 +518,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100000,
         "total": 800000,
         "highlight": true,
-        "tag": "SIFIR KAR PAYI"
+        "tag": "Sıfır kâr payı"
       },
       {
         "id": "kt_35_1000_6",
@@ -530,7 +530,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 166729,
         "total": 1000373,
         "highlight": true,
-        "tag": "1M TL 6 AY %0.01"
+        "tag": "1 milyon TL, 6 ay %0,01"
       },
       {
         "id": "kt_35_800_12",
@@ -561,7 +561,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 0.96,
         "monthly": 116863,
         "total": 1051770,
-        "tag": "DÜŞÜK KAR PAYI"
+        "tag": "Düşük kâr payı"
       },
       {
         "id": "kt_35_1000_12",
@@ -582,7 +582,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.11,
         "monthly": 54367,
         "total": 1304817,
-        "tag": "2 YIL EŞİT TAKSİT"
+        "tag": "2 yıl eşit taksit"
       },
       {
         "id": "kt_35_1400_12",
@@ -603,7 +603,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.43,
         "monthly": 79048,
         "total": 1897146,
-        "tag": "1.4 MİLYON TL"
+        "tag": "1,4 milyon TL"
       },
       {
         "id": "kt_35_2000_24",
@@ -614,7 +614,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.67,
         "monthly": 116125,
         "total": 2786997,
-        "tag": "2 MİLYON TAVAN"
+        "tag": "2 milyon TL'ye kadar"
       },
       {
         "id": "kt_35_2000_36",
@@ -639,7 +639,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 63959,
         "total": 1535022,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksitli ödeme",
-        "tag": "İLK 6 AY 0 TL TAKSİT"
+        "tag": "İlk 6 ay ödemesiz"
       },
       {
         "id": "kt_35_grace_2000_24",
@@ -654,7 +654,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 136460,
         "total": 3275051,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksitli ödeme",
-        "tag": "2M 6 AY ÖDEMESİZ"
+        "tag": "2 milyon TL, 6 ay ödemesiz"
       }
     ],
     "daily70": [
@@ -668,7 +668,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "12 AY SIFIR KAR PAYI"
+        "tag": "12 ay sıfır kâr payı"
       },
       {
         "id": "kt_70_1250_9",
@@ -680,7 +680,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 138889,
         "total": 1250000,
         "highlight": true,
-        "tag": "9 AY SIFIR KAR PAYI"
+        "tag": "9 ay sıfır kâr payı"
       },
       {
         "id": "kt_70_1500_6",
@@ -692,7 +692,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 250000,
         "total": 1500000,
         "highlight": true,
-        "tag": "6 AY SIFIR KAR PAYI"
+        "tag": "6 ay sıfır kâr payı"
       },
       {
         "id": "kt_70_1000_24",
@@ -723,7 +723,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.94,
         "monthly": 79908,
         "total": 1917789,
-        "tag": "1.5M EŞİT TAKSİT"
+        "tag": "1,5 milyon TL, eşit taksit"
       },
       {
         "id": "kt_70_2000_24",
@@ -734,7 +734,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.27,
         "monthly": 110819,
         "total": 2659661,
-        "tag": "2 MİLYON TL"
+        "tag": "2 milyon TL"
       },
       {
         "id": "kt_70_3000_24",
@@ -745,7 +745,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.58,
         "monthly": 172379,
         "total": 4137098,
-        "tag": "3 MİLYON TL"
+        "tag": "3 milyon TL"
       },
       {
         "id": "kt_70_3000_36",
@@ -770,7 +770,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 94047,
         "total": 2257133,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksitli ödeme",
-        "tag": "1.5M 6 AY ÖDEMESİZ"
+        "tag": "1,5 milyon TL, 6 ay ödemesiz"
       },
       {
         "id": "kt_70_grace_3000_24",
@@ -785,7 +785,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 202745,
         "total": 4865879,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksitli ödeme",
-        "tag": "3M 6 AY ÖDEMESİZ"
+        "tag": "3 milyon TL, 6 ay ödemesiz"
       }
     ],
     "eurocargo": [
@@ -799,7 +799,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "12 AY SIFIR KAR PAYI"
+        "tag": "12 ay sıfır kâr payı"
       },
       {
         "id": "kt_ec_1250_9",
@@ -811,7 +811,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 138889,
         "total": 1250000,
         "highlight": true,
-        "tag": "9 AY SIFIR KAR PAYI"
+        "tag": "9 ay sıfır kâr payı"
       },
       {
         "id": "kt_ec_1500_6",
@@ -823,7 +823,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 250000,
         "total": 1500000,
         "highlight": true,
-        "tag": "6 AY SIFIR KAR PAYI"
+        "tag": "6 ay sıfır kâr payı"
       },
       {
         "id": "kt_ec_1000_24",
@@ -854,7 +854,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.94,
         "monthly": 79908,
         "total": 1917789,
-        "tag": "1.5M EŞİT TAKSİT"
+        "tag": "1,5 milyon TL, eşit taksit"
       },
       {
         "id": "kt_ec_2000_24",
@@ -865,7 +865,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.27,
         "monthly": 110819,
         "total": 2659661,
-        "tag": "2 MİLYON TL"
+        "tag": "2 milyon TL"
       },
       {
         "id": "kt_ec_3000_24",
@@ -876,7 +876,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.58,
         "monthly": 172379,
         "total": 4137098,
-        "tag": "3 MİLYON TL"
+        "tag": "3 milyon TL"
       },
       {
         "id": "kt_ec_3000_36",
@@ -901,7 +901,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 94047,
         "total": 2257133,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksitli ödeme",
-        "tag": "1.5M 6 AY ÖDEMESİZ"
+        "tag": "1,5 milyon TL, 6 ay ödemesiz"
       },
       {
         "id": "kt_ec_grace_3000_24",
@@ -916,7 +916,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 202745,
         "total": 4865879,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksitli ödeme",
-        "tag": "3M 6 AY ÖDEMESİZ"
+        "tag": "3 milyon TL, 6 ay ödemesiz"
       }
     ]
   },
@@ -932,7 +932,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100000,
         "total": 800000,
         "highlight": true,
-        "tag": "35C16H SIFIR KAR PAYI"
+        "tag": "35C16H sıfır kâr payı"
       },
       {
         "id": "alb_35_1000_6",
@@ -944,7 +944,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 166667,
         "total": 1000000,
         "highlight": true,
-        "tag": "1M TL 6 AY SIFIR KAR"
+        "tag": "1 milyon TL, 6 ay sıfır kâr payı"
       }
     ],
     "daily70": [
@@ -958,7 +958,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "12 AY SIFIR KAR PAYI"
+        "tag": "12 ay sıfır kâr payı"
       },
       {
         "id": "alb_70_1500_6",
@@ -970,7 +970,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 250000,
         "total": 1500000,
         "highlight": true,
-        "tag": "6 AY SIFIR KAR PAYI"
+        "tag": "6 ay sıfır kâr payı"
       },
       {
         "id": "alb_70_1000_24",
@@ -1001,7 +1001,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.95,
         "monthly": 80109,
         "total": 1922618,
-        "tag": "1.5M EŞİT TAKSİT"
+        "tag": "1,5 milyon TL, eşit taksit"
       },
       {
         "id": "alb_70_2000_24",
@@ -1012,7 +1012,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.28,
         "monthly": 110986,
         "total": 2663660,
-        "tag": "2 MİLYON TL"
+        "tag": "2 milyon TL"
       },
       {
         "id": "alb_70_3000_24",
@@ -1023,7 +1023,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.59,
         "monthly": 172739,
         "total": 4145744,
-        "tag": "3 MİLYON TL"
+        "tag": "3 milyon TL"
       },
       {
         "id": "alb_70_3000_36",
@@ -1058,7 +1058,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 93903,
         "total": 2253678,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksitli ödeme",
-        "tag": "1.5M 6 AY ÖDEMESİZ"
+        "tag": "1,5 milyon TL, 6 ay ödemesiz"
       }
     ],
     "eurocargo": [
@@ -1072,7 +1072,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "12 AY SIFIR KAR PAYI"
+        "tag": "12 ay sıfır kâr payı"
       },
       {
         "id": "alb_ec_1500_6",
@@ -1084,7 +1084,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 250000,
         "total": 1500000,
         "highlight": true,
-        "tag": "6 AY SIFIR KAR PAYI"
+        "tag": "6 ay sıfır kâr payı"
       },
       {
         "id": "alb_ec_1000_24",
@@ -1115,7 +1115,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.95,
         "monthly": 80109,
         "total": 1922618,
-        "tag": "1.5M EŞİT TAKSİT"
+        "tag": "1,5 milyon TL, eşit taksit"
       },
       {
         "id": "alb_ec_2000_24",
@@ -1126,7 +1126,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.28,
         "monthly": 110986,
         "total": 2663660,
-        "tag": "2 MİLYON TL"
+        "tag": "2 milyon TL"
       },
       {
         "id": "alb_ec_3000_24",
@@ -1137,7 +1137,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 2.59,
         "monthly": 172739,
         "total": 4145744,
-        "tag": "3 MİLYON TL"
+        "tag": "3 milyon TL"
       },
       {
         "id": "alb_ec_3000_36",
@@ -1172,7 +1172,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 93903,
         "total": 2253678,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksitli ödeme",
-        "tag": "1.5M 6 AY ÖDEMESİZ"
+        "tag": "1,5 milyon TL, 6 ay ödemesiz"
       }
     ]
   },
@@ -1188,7 +1188,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100000,
         "total": 800000,
         "highlight": true,
-        "tag": "35C ŞASİ %0 FAİZ"
+        "tag": "35C şasi %0 faiz"
       },
       {
         "id": "gar_35_800_12",
@@ -1209,7 +1209,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.56,
         "monthly": 92499,
         "total": 1109983,
-        "tag": "AVANTAJLI ORAN"
+        "tag": "Uygun oran"
       },
       {
         "id": "gar_35_1000_24",
@@ -1293,7 +1293,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "gar_70_1000_24",
@@ -1397,7 +1397,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "gar_ec_1000_24",
@@ -1503,7 +1503,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 101313,
         "total": 810506,
         "highlight": true,
-        "tag": "35C ŞASİ ÖZEL"
+        "tag": "35C şasi kampanyası"
       },
       {
         "id": "is_35_1000_12",
@@ -1514,7 +1514,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.68,
         "monthly": 93207,
         "total": 1118478,
-        "tag": "STANDART KAMPANYA"
+        "tag": "Standart kampanya"
       },
       {
         "id": "is_35_1000_24",
@@ -1588,7 +1588,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83949,
         "total": 1007386,
         "highlight": true,
-        "tag": "DÜŞÜK FAİZ"
+        "tag": "Düşük faiz"
       },
       {
         "id": "is_70_1000_24",
@@ -1702,7 +1702,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83949,
         "total": 1007386,
         "highlight": true,
-        "tag": "DÜŞÜK FAİZ"
+        "tag": "Düşük faiz"
       },
       {
         "id": "is_ec_1000_24",
@@ -1818,7 +1818,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 133333,
         "total": 800000,
         "highlight": true,
-        "tag": "6 AY SIFIR FAİZ"
+        "tag": "6 ay sıfır faiz"
       },
       {
         "id": "ak_35_800_8",
@@ -1830,7 +1830,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100000,
         "total": 800000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_35_800_9",
@@ -1914,7 +1914,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 125000,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_70_1000_9",
@@ -1926,7 +1926,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 111111,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_70_1000_10",
@@ -1938,7 +1938,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100000,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_70_1000_12",
@@ -1950,7 +1950,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_70_1000_18",
@@ -2004,7 +2004,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 125000,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_ec_1000_9",
@@ -2016,7 +2016,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 111111,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_ec_1000_10",
@@ -2028,7 +2028,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100000,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_ec_1000_12",
@@ -2040,7 +2040,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "SIFIR FAİZ"
+        "tag": "Sıfır faiz"
       },
       {
         "id": "ak_ec_1000_18",
@@ -2096,7 +2096,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 59583,
         "total": 715000,
         "highlight": true,
-        "tag": "12 AY SIFIR FAİZ"
+        "tag": "12 ay sıfır faiz"
       },
       {
         "id": "yk_35_800_6",
@@ -2108,7 +2108,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 133333,
         "total": 800000,
         "highlight": true,
-        "tag": "6 AY SIFIR FAİZ"
+        "tag": "6 ay sıfır faiz"
       },
       {
         "id": "yk_35_1000_6",
@@ -2120,7 +2120,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 166667,
         "total": 1000000,
         "highlight": true,
-        "tag": "1M TL 6 AY %0"
+        "tag": "1 milyon TL, 6 ay %0"
       },
       {
         "id": "yk_35_1244_6",
@@ -2132,7 +2132,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 207333,
         "total": 1244000,
         "highlight": true,
-        "tag": "1.24M TL 6 AY %0"
+        "tag": "1,24 milyon TL, 6 ay %0"
       },
       {
         "id": "yk_35_900_12",
@@ -2143,7 +2143,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 0.76,
         "monthly": 78963,
         "total": 947553,
-        "tag": "%0.76 KAMPANYA"
+        "tag": "%0,76 kampanya"
       },
       {
         "id": "yk_35_1000_12",
@@ -2207,7 +2207,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 24708,
         "total": 593000,
         "highlight": true,
-        "tag": "24 AY SIFIR FAİZ"
+        "tag": "24 ay sıfır faiz"
       },
       {
         "id": "yk_70_800_24",
@@ -2218,7 +2218,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 0.99,
         "monthly": 37846,
         "total": 908293,
-        "tag": "DÜŞÜK FAİZ 70C"
+        "tag": "70C düşük faiz"
       },
       {
         "id": "yk_70_1000_24",
@@ -2229,7 +2229,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.53,
         "monthly": 50550,
         "total": 1213198,
-        "tag": "1M TL 24 AY %1.53"
+        "tag": "1 milyon TL, 24 ay %1,53"
       },
       {
         "id": "yk_70_1000_36",
@@ -2333,7 +2333,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 24708,
         "total": 593000,
         "highlight": true,
-        "tag": "24 AY SIFIR FAİZ"
+        "tag": "24 ay sıfır faiz"
       },
       {
         "id": "yk_ec_800_24",
@@ -2344,7 +2344,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 0.99,
         "monthly": 37846,
         "total": 908293,
-        "tag": "DÜŞÜK FAİZ 70C"
+        "tag": "70C düşük faiz"
       },
       {
         "id": "yk_ec_1000_24",
@@ -2355,7 +2355,7 @@ export const BANK_CAMPAIGNS = {
         "rate": 1.53,
         "monthly": 50550,
         "total": 1213198,
-        "tag": "1M TL 24 AY %1.53"
+        "tag": "1 milyon TL, 24 ay %1,53"
       },
       {
         "id": "yk_ec_1000_36",
@@ -2461,7 +2461,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 100000,
         "total": 800000,
         "highlight": true,
-        "tag": "SIFIR KAR PAYI"
+        "tag": "Sıfır kâr payı"
       }
     ],
     "daily70": [
@@ -2475,7 +2475,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "12 AY SIFIR KAR PAYI"
+        "tag": "12 ay sıfır kâr payı"
       }
     ],
     "eurocargo": [
@@ -2489,7 +2489,7 @@ export const BANK_CAMPAIGNS = {
         "monthly": 83333,
         "total": 1000000,
         "highlight": true,
-        "tag": "12 AY SIFIR KAR PAYI"
+        "tag": "12 ay sıfır kâr payı"
       }
     ]
   },
@@ -2628,7 +2628,7 @@ export const EUR_LOAN_PRESETS = [
     "monthly": 2500,
     "total": 60000,
     "currency": "EUR",
-    "tag": "%0 FAİZ",
+    "tag": "%0 faiz",
     "bankId": "kuveyt_turk"
   },
   {
@@ -2641,7 +2641,7 @@ export const EUR_LOAN_PRESETS = [
     "monthly": 6667,
     "total": 80000,
     "currency": "EUR",
-    "tag": "%0 FAİZ",
+    "tag": "%0 faiz",
     "bankId": "kuveyt_turk"
   },
   {
@@ -2666,7 +2666,7 @@ export const EUR_LOAN_PRESETS = [
     "monthly": 8333,
     "total": 100000,
     "currency": "EUR",
-    "tag": "%0 FAİZ",
+    "tag": "%0 faiz",
     "bankId": "kuveyt_turk"
   },
   {
@@ -2703,7 +2703,7 @@ export const EUR_LOAN_PRESETS = [
     "monthly": 9167,
     "total": 110000,
     "currency": "EUR",
-    "tag": "%0 FAİZ",
+    "tag": "%0 faiz",
     "bankId": "kuveyt_turk"
   },
   {
@@ -2744,7 +2744,7 @@ export const EUR_LOAN_PRESETS = [
     "gracePeriod": 6,
     "totalTerm": 30,
     "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-    "tag": "6 AY ÖDEMESİZ",
+    "tag": "6 ay ödemesiz",
     "bankId": "kuveyt_turk"
   },
   {
@@ -2761,7 +2761,7 @@ export const EUR_LOAN_PRESETS = [
     "gracePeriod": 6,
     "totalTerm": 42,
     "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-    "tag": "6 AY ÖDEMESİZ",
+    "tag": "6 ay ödemesiz",
     "bankId": "kuveyt_turk"
   },
   {
@@ -2838,7 +2838,7 @@ export const EUR_LOAN_PRESETS = [
     "gracePeriod": 6,
     "totalTerm": 42,
     "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-    "tag": "6 AY ÖDEMESİZ",
+    "tag": "6 ay ödemesiz",
     "bankId": "garanti"
   },
   {
@@ -2851,7 +2851,7 @@ export const EUR_LOAN_PRESETS = [
     "monthly": 16667,
     "total": 100000,
     "currency": "EUR",
-    "tag": "%0 FAİZ",
+    "tag": "%0 faiz",
     "bankId": "albaraka"
   },
   {
@@ -2864,7 +2864,7 @@ export const EUR_LOAN_PRESETS = [
     "monthly": 8333,
     "total": 100000,
     "currency": "EUR",
-    "tag": "%0 FAİZ",
+    "tag": "%0 faiz",
     "bankId": "albaraka"
   },
   {
@@ -2929,7 +2929,7 @@ export const EUR_LOAN_PRESETS = [
     "gracePeriod": 6,
     "totalTerm": 12,
     "desc": "İlk 6 ay ödeme yok, ardından 6 eşit taksit",
-    "tag": "6 AY ÖDEMESİZ",
+    "tag": "6 ay ödemesiz",
     "bankId": "albaraka"
   },
   {
@@ -2946,7 +2946,7 @@ export const EUR_LOAN_PRESETS = [
     "gracePeriod": 6,
     "totalTerm": 18,
     "desc": "İlk 6 ay ödeme yok, ardından 12 eşit taksit",
-    "tag": "6 AY ÖDEMESİZ",
+    "tag": "6 ay ödemesiz",
     "bankId": "albaraka"
   },
   {
@@ -2963,7 +2963,7 @@ export const EUR_LOAN_PRESETS = [
     "gracePeriod": 6,
     "totalTerm": 30,
     "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-    "tag": "6 AY ÖDEMESİZ",
+    "tag": "6 ay ödemesiz",
     "bankId": "albaraka"
   },
   {
@@ -2980,7 +2980,7 @@ export const EUR_LOAN_PRESETS = [
     "gracePeriod": 6,
     "totalTerm": 42,
     "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-    "tag": "6 AY ÖDEMESİZ",
+    "tag": "6 ay ödemesiz",
     "bankId": "albaraka"
   },
   {
@@ -3293,7 +3293,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_try_odemesiz_3000000_24_g6",
@@ -3309,7 +3309,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_try_odemesiz_5000000_36_g6",
@@ -3325,7 +3325,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       }
     ],
     "esitTaksitEUR": [
@@ -3339,7 +3339,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 5556,
         "total": 50000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_12",
@@ -3351,7 +3351,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 4167,
         "total": 50000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_18",
@@ -3363,7 +3363,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 2778,
         "total": 50000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_24",
@@ -3375,7 +3375,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 2083,
         "total": 50000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_36",
@@ -3409,7 +3409,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 6667,
         "total": 60000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_12",
@@ -3421,7 +3421,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 5000,
         "total": 60000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_18",
@@ -3433,7 +3433,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 3333,
         "total": 60000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_24",
@@ -3445,7 +3445,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 2500,
         "total": 60000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_36",
@@ -3479,7 +3479,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 7778,
         "total": 70000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_12",
@@ -3491,7 +3491,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 5833,
         "total": 70000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_18",
@@ -3503,7 +3503,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 3889,
         "total": 70000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_24",
@@ -3548,7 +3548,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 8889,
         "total": 80000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_80000_12",
@@ -3560,7 +3560,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 6667,
         "total": 80000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_80000_18",
@@ -3616,7 +3616,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 10000,
         "total": 90000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_90000_12",
@@ -3628,7 +3628,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 7500,
         "total": 90000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_90000_18",
@@ -3684,7 +3684,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 11111,
         "total": 100000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_100000_12",
@@ -3696,7 +3696,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 8333,
         "total": 100000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_100000_18",
@@ -3752,7 +3752,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 12222,
         "total": 110000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_110000_12",
@@ -3764,7 +3764,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 9167,
         "total": 110000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_110000_18",
@@ -3820,7 +3820,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 13333,
         "total": 120000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_120000_12",
@@ -3887,7 +3887,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 14444,
         "total": 130000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_130000_12",
@@ -3960,7 +3960,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_60000_36_g6",
@@ -3976,7 +3976,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_80000_24_g6",
@@ -3992,7 +3992,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_80000_36_g6",
@@ -4008,7 +4008,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_90000_24_g6",
@@ -4024,7 +4024,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_90000_36_g6",
@@ -4040,7 +4040,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_100000_24_g6",
@@ -4056,7 +4056,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_100000_36_g6",
@@ -4072,7 +4072,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_110000_24_g6",
@@ -4088,7 +4088,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_110000_36_g6",
@@ -4104,7 +4104,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_120000_24_g6",
@@ -4120,7 +4120,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_120000_36_g6",
@@ -4136,7 +4136,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_130000_24_g6",
@@ -4152,7 +4152,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_130000_36_g6",
@@ -4168,7 +4168,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       }
     ]
   },
@@ -4187,7 +4187,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 1000000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "albaraka_h_try_esit_1500000_6",
@@ -4200,7 +4200,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 1500000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "albaraka_h_try_esit_2000000_6",
@@ -4213,7 +4213,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 2000000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       }
     ],
     "esitTaksitTL": [
@@ -4310,7 +4310,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "albaraka_h_try_odemesiz_5000000_36_g6",
@@ -4326,7 +4326,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       }
     ],
     "esitTaksitEUR": [
@@ -4340,7 +4340,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 16667,
         "total": 100000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "albaraka_h_eur_esit_100000_12",
@@ -4352,7 +4352,7 @@ export const HEAVY_CAMPAIGNS = {
         "monthly": 8333,
         "total": 100000,
         "currency": "EUR",
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "albaraka_h_eur_esit_100000_18",
@@ -4414,7 +4414,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 12,
         "desc": "İlk 6 ay ödeme yok, ardından 6 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "albaraka_h_eur_odemesiz_100000_12_g6",
@@ -4430,7 +4430,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 18,
         "desc": "İlk 6 ay ödeme yok, ardından 12 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "albaraka_h_eur_odemesiz_100000_24_g6",
@@ -4446,7 +4446,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 30,
         "desc": "İlk 6 ay ödeme yok, ardından 24 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       },
       {
         "id": "albaraka_h_eur_odemesiz_100000_36_g6",
@@ -4462,7 +4462,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       }
     ]
   },
@@ -4481,7 +4481,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 1000000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "garanti_h_try_esit_1100000_12",
@@ -4494,7 +4494,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 1100000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       }
     ],
     "esitTaksitTL": [
@@ -4670,7 +4670,7 @@ export const HEAVY_CAMPAIGNS = {
         "gracePeriod": 6,
         "totalTerm": 42,
         "desc": "İlk 6 ay ödeme yok, ardından 36 eşit taksit",
-        "tag": "6 AY ÖDEMESİZ"
+        "tag": "6 ay ödemesiz"
       }
     ]
   },
@@ -4689,7 +4689,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 1000000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "akbank_h_try_esit_1250000_12",
@@ -4702,7 +4702,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 1250000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "akbank_h_try_esit_1580000_9",
@@ -4715,7 +4715,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 1580000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       },
       {
         "id": "akbank_h_try_esit_2180000_6",
@@ -4728,7 +4728,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 2180000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       }
     ],
     "esitTaksitTL": [
@@ -4815,7 +4815,7 @@ export const HEAVY_CAMPAIGNS = {
         "total": 1000000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 FAİZ"
+        "tag": "%0 faiz"
       }
     ],
     "esitTaksitTL": [
