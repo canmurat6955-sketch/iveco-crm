@@ -625,11 +625,11 @@ def _tool_score_sales_opportunities(db: Session, args: Dict[str, Any], dry_run: 
 
 def _tool_get_active_campaigns(db: Session, args: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     vg = (args.get("vehicle_group") or "").strip().lower()
-    camps = db.query(Campaign).filter(Campaign.status == "active").all()
+    camps = db.query(Campaign).filter(Campaign.is_active == True).all()
     mats = db.query(FinancingMatrix).filter(FinancingMatrix.is_active == True).all()
 
     camp_list = [
-        {"id": c.id, "title": c.title, "category": c.category, "target_segment": c.target_segment, "end_date": str(c.end_date) if c.end_date else None}
+        {"id": c.id, "title": c.title, "category": c.category, "end_date": str(c.validity_end) if c.validity_end else None}
         for c in camps
     ]
     mat_list = []
