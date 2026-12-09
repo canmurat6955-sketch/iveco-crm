@@ -59,14 +59,14 @@ export default function ActiveVisitBanner() {
         <div className="active-visit-info">
           <div className="visit-pulse-dot" />
           <FiMapPin size={16} color="var(--accent-green)" />
-          <span className="visit-title">Devam Eden Ziyaret:</span>
+          <span className="visit-title">Devam eden ziyaret:</span>
           <strong className="visit-company">{activeVisit.company_name}</strong>
           <span className="visit-timer">
             <FiClock size={12} /> {duration} dk
           </span>
         </div>
         <button className="btn btn-success btn-sm finish-visit-btn" onClick={() => setShowEndModal(true)}>
-          <FiCheckSquare size={14} /> Ziyareti Bitir
+          <FiCheckSquare size={14} /> Ziyareti bitir
         </button>
       </div>
 
@@ -84,7 +84,7 @@ export default function ActiveVisitBanner() {
             
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <div className="form-group">
-                <label className="form-label">Ziyaret Notları / Görüşme Özeti *</label>
+                <label className="form-label">Ziyaret notları / görüşme özeti *</label>
                 <textarea 
                   className="form-textarea" 
                   rows={4} 
@@ -97,20 +97,20 @@ export default function ActiveVisitBanner() {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Ziyaret Sonucu</label>
+                  <label className="form-label">Ziyaret sonucu</label>
                   <select className="form-select" value={outcome} onChange={e => setOutcome(e.target.value)}>
-                    <option value="Görüşüldü">Sadece Görüşüldü / Tanışma</option>
-                    <option value="Teklif Verildi">Teklif Sunuldu</option>
-                    <option value="Satışa Yakın">Sıcak Fırsat / Pazarlık</option>
-                    <option value="Satış Gerçekleşti">Satış Gerçekleşti</option>
-                    <option value="Olumsuz">İlgilenmiyor / Olumsuz</option>
+                    <option value="Görüşüldü">Sadece görüşüldü / tanışma</option>
+                    <option value="Teklif Verildi">Teklif sunuldu</option>
+                    <option value="Satışa Yakın">Sıcak fırsat / pazarlık</option>
+                    <option value="Satış Gerçekleşti">Satış gerçekleşti</option>
+                    <option value="Olumsuz">İlgilenmiyor / olumsuz</option>
                   </select>
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Bir Sonraki Adım / Aksiyon</label>
+                  <label className="form-label">Bir sonraki adım / aksiyon</label>
                   <input 
                     className="form-input" 
                     value={nextAction} 
@@ -119,7 +119,7 @@ export default function ActiveVisitBanner() {
                   />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Sonraki Takip Tarihi</label>
+                  <label className="form-label">Sonraki takip tarihi</label>
                   <input 
                     type="date" 
                     className="form-input" 
@@ -132,7 +132,7 @@ export default function ActiveVisitBanner() {
               <div className="modal-actions mt-4">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowEndModal(false)}>İptal</button>
                 <button type="submit" className="btn btn-success" disabled={saving} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <FiSave size={14} /> {saving ? 'Kaydediliyor...' : 'Ziyareti Tamamla'}
+                  <FiSave size={14} /> {saving ? 'Kaydediliyor...' : 'Ziyareti tamamla'}
                 </button>
               </div>
             </form>

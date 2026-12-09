@@ -94,7 +94,7 @@ export default function PwaInstallPrompt() {
           </div>
           <div>
             <div style={{ fontSize: '13px', fontWeight: 700, lineHeight: 1.2 }}>
-              Uygulamayı Ana Ekrana Ekle
+              Uygulamayı ana ekrana ekle
             </div>
             <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.85)', marginTop: '2px' }}>
               Tek dokunuşla tam ekran, internetsiz ve daha hızlı kullanım
@@ -136,7 +136,7 @@ export default function PwaInstallPrompt() {
             </h3>
             <ol style={{ paddingLeft: '20px', fontSize: '13px', color: '#cbd5e1', lineHeight: 1.6, margin: '0 0 20px' }}>
               <li>Safari alt menüsündeki <strong>Paylaş <FiShare style={{ verticalAlign: 'middle' }} /></strong> butonuna dokunun.</li>
-              <li>Açılan menüde aşağı kaydırıp <strong>"Ana Ekrana Ekle"</strong> seçeneğini seçin.</li>
+              <li>Açılan menüde aşağı kaydırıp <strong>"Ana ekrana ekle"</strong> seçeneğini seçin.</li>
               <li>Sağ üstteki <strong>"Ekle"</strong> butonuna basın.</li>
             </ol>
             <button

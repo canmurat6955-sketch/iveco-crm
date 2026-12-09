@@ -116,10 +116,10 @@ export default function ProformaNew() {
     <div className="animate-in pb-12">
       <div className="flex items-center gap-4 mb-6">
         <button onClick={() => navigate(`/customers/${customerId}`)} className="btn btn-secondary btn-sm" style={{ padding: '8px 12px' }}>
-          <FiArrowLeft size={16} /> Geri Dön
+          <FiArrowLeft size={16} /> Geri dön
         </button>
         <h2 className="page-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 10 }}>
-          <FiFileText color="var(--accent-blue-light)" /> Yeni Proforma Fatura Hazırla
+          <FiFileText color="var(--accent-blue-light)" /> Yeni proforma fatura hazırla
         </h2>
       </div>
 
@@ -134,13 +134,13 @@ export default function ProformaNew() {
 
           <div className="section-title">Araç bilgileri</div>
           <div className="form-group">
-            <label className="form-label">Araç Modeli / Açıklaması *</label>
+            <label className="form-label">Araç modeli / açıklaması *</label>
             <input className="form-input" value={form.vehicle_model} onChange={e => setForm({ ...form, vehicle_model: e.target.value })} placeholder="örn: IVECO DAILY 70 C 16 H 3.0 A 8 CC 4350 EVIE" required />
           </div>
 
           <div className="grid grid-2" style={{ gap: '1rem' }}>
             <div className="form-group">
-              <label className="form-label">Model Yılı</label>
+              <label className="form-label">Model yılı</label>
               <input className="form-input" value={form.model_year} onChange={e => setForm({ ...form, model_year: e.target.value })} placeholder="2025" />
             </div>
             <div className="form-group">
@@ -151,27 +151,27 @@ export default function ProformaNew() {
 
           <div className="grid grid-2" style={{ gap: '1rem' }}>
             <div className="form-group">
-              <label className="form-label">Şasi No</label>
+              <label className="form-label">Şasi no</label>
               <input className="form-input" value={form.chassis_no} onChange={e => setForm({ ...form, chassis_no: e.target.value })} placeholder="ZCFCE72BX..." />
             </div>
             <div className="form-group">
-              <label className="form-label">Motor No</label>
+              <label className="form-label">Motor no</label>
               <input className="form-input" value={form.motor_no} onChange={e => setForm({ ...form, motor_no: e.target.value })} placeholder="F1CFL411C..." />
             </div>
           </div>
 
           <div className="grid grid-2" style={{ gap: '1rem' }}>
             <div className="form-group">
-              <label className="form-label">Motor Gücü</label>
+              <label className="form-label">Motor gücü</label>
               <input className="form-input" value={form.motor_power} onChange={e => setForm({ ...form, motor_power: e.target.value })} />
             </div>
             <div className="form-group">
-              <label className="form-label">Azami Yüklü Ağırlık</label>
+              <label className="form-label">Azami yüklü ağırlık</label>
               <input className="form-input" value={form.max_weight} onChange={e => setForm({ ...form, max_weight: e.target.value })} />
             </div>
           </div>
 
-          <div className="section-title mt-6">FİYATLANDIRMA (TL)</div>
+          <div className="section-title mt-6">Fiyatlandırma (TL)</div>
           <div className="grid grid-3" style={{ gap: '1rem' }}>
             <div className="form-group">
               <label className="form-label">Birim Fiyat (Matrah) *</label>
@@ -190,17 +190,17 @@ export default function ProformaNew() {
           <div className="section-title mt-6">Şartlar & tarihler</div>
           <div className="grid grid-2" style={{ gap: '1rem' }}>
             <div className="form-group">
-              <label className="form-label">Teklif Tarihi</label>
+              <label className="form-label">Teklif tarihi</label>
               <input className="form-input" type="date" value={form.date} onChange={e => setForm({ ...form, date: e.target.value })} />
             </div>
             <div className="form-group">
-              <label className="form-label">Geçerlilik Süresi</label>
+              <label className="form-label">Geçerlilik süresi</label>
               <input className="form-input" type="date" value={form.validity_date} onChange={e => setForm({ ...form, validity_date: e.target.value })} />
             </div>
           </div>
 
           <div className="form-group">
-            <label className="form-label">Teslimat Yeri</label>
+            <label className="form-label">Teslimat yeri</label>
             <input className="form-input" value={form.delivery_place} onChange={e => setForm({ ...form, delivery_place: e.target.value })} />
           </div>
 
@@ -210,12 +210,12 @@ export default function ProformaNew() {
           </div>
 
           <div className="form-group">
-            <label className="form-label">Ek Notlar / Açıklamalar</label>
+            <label className="form-label">Ek notlar / açıklamalar</label>
             <textarea className="form-input" rows={3} style={{ height: 'auto', resize: 'vertical' }} value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} />
           </div>
 
           <button className="btn btn-primary w-full mt-6" type="submit" disabled={saving} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center', height: '45px', fontSize: '1rem' }}>
-            <FiSave size={18} /> {saving ? 'Kaydediliyor...' : 'Proforma Faturayı Kaydet'}
+            <FiSave size={18} /> {saving ? 'Kaydediliyor...' : 'Proforma faturayı kaydet'}
           </button>
         </form>
 
@@ -239,7 +239,7 @@ export default function ProformaNew() {
             </div>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color)', paddingBottom: '0.5rem', fontWeight: 'bold' }}>
-              <span>Ara Toplam:</span>
+              <span>Ara toplam:</span>
               <span>
                 {calculations.subtotal.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL
               </span>
@@ -263,7 +263,7 @@ export default function ProformaNew() {
               fontSize: '20px',
               color: '#10b981'
             }}>
-              <span>Genel Toplam:</span>
+              <span>Genel toplam:</span>
               <span>
                 {calculations.grand_total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL
               </span>
@@ -271,7 +271,7 @@ export default function ProformaNew() {
           </div>
 
           <div style={{ marginTop: '1.5rem', padding: '0.75rem', background: 'rgba(255,255,255,0.03)', borderRadius: 'var(--radius-sm)', border: '1px dashed var(--border-color)' }}>
-            <div className="text-xs text-muted mb-2">NOTLAR</div>
+            <div className="text-xs text-muted mb-2">Notlar</div>
             <p className="text-xs text-secondary leading-relaxed" style={{ margin: 0 }}>
               * Fiyat teklifi peşin ödemeye göredir.<br />
               * KDV ve ÖTV vergileri yasal oranlara göre hesaplanır.<br />

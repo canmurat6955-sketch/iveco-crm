@@ -234,7 +234,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>Araç İçi Sesli Satış Özeti</h3>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>Araç içi sesli satış özeti</h3>
               <p style={{ margin: 0, fontSize: '13px', opacity: 0.9 }}>
                 Görüşmeden sonra 15-20 saniye konuşun; not, araç, takas ve takip otomatik çıksın.
               </p>
@@ -285,7 +285,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               {isRecording ? '' : ''}
             </button>
             <span style={{ marginTop: '12px', fontSize: '14px', fontWeight: '600', color: isRecording ? '#ef4444' : '#475569' }}>
-              {isRecording ? 'Sizi dinliyorum, konuşun... (Bitirmek için dokunun)' : 'Konuşmaya Başlamak İçin Dokunun'}
+              {isRecording ? 'Sizi dinliyorum, konuşun... (Bitirmek için dokunun)' : 'Konuşmaya başlamak için dokunun'}
             </span>
             <span style={{ fontSize: '12px', color: '#94a3b8', marginTop: '4px' }}>
               Örnek: "Ahmet Bey ile görüştük, 2 adet Daily 72C damper için teklif istedi, eski Transit'i takasa verecek, haftaya Salı aramamı söyledi."
@@ -295,7 +295,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
           {/* Transcript Area */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-              <label style={{ fontSize: '13px', fontWeight: '600', color: '#334155' }}>Görüşme Metni / Konuşma Dökümü:</label>
+              <label style={{ fontSize: '13px', fontWeight: '600', color: '#334155' }}>Görüşme metni / konuşma dökümü:</label>
               {transcript && (
                 <button
                   type="button"
@@ -306,7 +306,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
                     padding: '4px 10px', fontSize: '12px', fontWeight: '600', cursor: 'pointer'
                   }}
                 >
-                  {isParsing ? 'Ayrıştırılıyor...' : 'Yapay Zekâ ile Ayrıştır'}
+                  {isParsing ? 'Ayrıştırılıyor...' : 'Yapay zekâ ile ayrıştır'}
                 </button>
               )}
             </div>
@@ -329,13 +329,13 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               display: 'flex', flexDirection: 'column', gap: '14px'
             }}>
               <div style={{ fontSize: '14px', fontWeight: '700', color: '#0f172a', borderBottom: '1px solid #e2e8f0', paddingBottom: '8px' }}>
-                Ayrıştırılan Bilgiler (CRM Önizleme)
+                Ayrıştırılan bilgiler (CRM önizleme)
               </div>
 
               {/* Customer Selector */}
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                  Müşteri Firma:
+                  Müşteri firma:
                 </label>
                 {parsedData?.candidate_customers && parsedData.candidate_customers.length > 0 && !selectedCustomerId && (
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
@@ -391,7 +391,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1.5fr', gap: '10px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                    İlgilenilen Araç:
+                    İlgilenilen araç:
                   </label>
                   <input
                     type="text"
@@ -415,7 +415,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                    Kasa / Üst Yapı:
+                    Kasa / üst yapı:
                   </label>
                   <input
                     type="text"
@@ -444,14 +444,14 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
                   <div style={{ marginTop: '10px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     <input
                       type="text"
-                      placeholder="Takas Marka (örn: Ford)"
+                      placeholder="Takas marka (örn: Ford)"
                       value={tradeInBrand}
                       onChange={(e) => setTradeInBrand(e.target.value)}
                       style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '12px' }}
                     />
                     <input
                       type="text"
-                      placeholder="Takas Model (örn: Transit 350L)"
+                      placeholder="Takas model (örn: Transit 350L)"
                       value={tradeInModel}
                       onChange={(e) => setTradeInModel(e.target.value)}
                       style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '12px' }}
@@ -464,7 +464,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1.5fr', gap: '10px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                    Takip Tarihi:
+                    Takip tarihi:
                   </label>
                   <input
                     type="date"
@@ -475,18 +475,18 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                    Pipeline Aşaması:
+                    Pipeline aşaması:
                   </label>
                   <select
                     value={pipelineStage}
                     onChange={(e) => setPipelineStage(e.target.value)}
                     style={{ width: '100%', padding: '8px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px' }}
                   >
-                    <option value="lead">Yeni Lead / Aday</option>
-                    <option value="proposal">Teklif Hazırlanacak</option>
-                    <option value="negotiation">Pazarlık / Karar Aşamasında</option>
+                    <option value="lead">Yeni lead / aday</option>
+                    <option value="proposal">Teklif hazırlanacak</option>
+                    <option value="negotiation">Pazarlık / karar aşamasında</option>
                     <option value="won">Satış Tamamlandı (Kazanıldı)</option>
-                    <option value="lost">Kaybedildi / Vazgeçti</option>
+                    <option value="lost">Kaybedildi / vazgeçti</option>
                   </select>
                 </div>
               </div>
@@ -494,7 +494,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               {/* Cleaned Summary Note */}
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: '600', color: '#475569', marginBottom: '4px' }}>
-                  CRM Aktivite & Ziyaret Notu:
+                  CRM aktivite & ziyaret notu:
                 </label>
                 <textarea
                   rows={2}
@@ -532,7 +532,7 @@ export default function VoiceDebriefModal({ isOpen, onClose, initialCustomerId =
               fontSize: '13px', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 2px 4px rgba(2, 132, 199, 0.2)'
             }}
           >
-            {isSaving ? 'Kaydediliyor...' : 'CRM\'e İşle & Kaydet'}
+            {isSaving ? 'Kaydediliyor...' : 'CRM\'e işle & kaydet'}
           </button>
         </div>
       </div>

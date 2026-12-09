@@ -96,7 +96,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <FiZap size={20} color="#38bdf8" />
               <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#f8fafc' }}>
-                IVECO Global AI Araç & Müşteri Arama Zekâsı
+                IVECO Global AI araç & müşteri arama zekâsı
               </h3>
             </div>
             <button onClick={onClose} style={{
@@ -146,7 +146,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
 
           {/* Quick Example Chips */}
           <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
-            <span style={{ fontSize: '12px', color: '#cbd5e1', alignSelf: 'center' }}>Örnek Sorgular:</span>
+            <span style={{ fontSize: '12px', color: '#cbd5e1', alignSelf: 'center' }}>Örnek sorgular:</span>
             {EXAMPLE_QUERIES.slice(0, 5).map((ex, i) => (
               <button
                 key={i}
@@ -210,7 +210,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                         {c.company_name}
                       </div>
                       <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: 2 }}>
-                        {c.city || 'Şehir Yok'} {c.sector ? `• ${c.sector}` : ''} • Tel: {c.phone || '-'}
+                        {c.city || 'Şehir yok'} {c.sector ? `• ${c.sector}` : ''} • Tel: {c.phone || '-'}
                       </div>
                     </div>
 
@@ -241,7 +241,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                             color: '#34d399', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                             display: 'inline-flex', alignItems: 'center', gap: 4
                           }}
-                          title="Sektörüne Özel VIP 2026 Fiyat & Kredi Portalı Linkini Gönder"
+                          title="Sektörüne özel VIP 2026 fiyat & kredi portalı linkini gönder"
                         >
                           <FiSend size={12} /> VIP Link
                         </button>
@@ -259,7 +259,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                           color: '#60a5fa', fontSize: '12px', fontWeight: 700, cursor: 'pointer',
                           display: 'inline-flex', alignItems: 'center', gap: 4
                         }}
-                        title="Bu Müşteri İçin Tek Tıkla Hızlı Proforma Hazırla"
+                        title="Bu müşteri için tek tıkla hızlı proforma hazırla"
                       >
                         <FiFileText size={12} /> Teklif
                       </button>
@@ -288,7 +288,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
               border: '1px solid rgba(255, 255, 255, 0.06)'
             }}>
               <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#38bdf8', marginBottom: 6, display: 'flex', alignItems: 'center', gap: 4 }}>
-                <FiZap size={12} /> AI Parser Çözümlemesi:
+                <FiZap size={12} /> AI Parser çözümlemesi:
               </div>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                 {searchResponse.parsed_filters.vehicle_group && (
@@ -348,7 +348,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                 )}
                 {searchResponse.parsed_filters.has_stock_match && (
                   <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#34d399' }}>
-                   Stokla Eşleşenler
+                   Stokla eşleşenler
                   </span>
                 )}
               </div>
@@ -390,13 +390,13 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                         {c.company_name}
                       </h4>
                       <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-                        {c.city || 'Şehir Yok'} • Tel: {c.phone || '-'}
+                        {c.city || 'Şehir yok'} • Tel: {c.phone || '-'}
                       </span>
                     </div>
                     <div style={{ display: 'flex', gap: 6 }}>
                       {c.stock_matched && (
                         <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', border: '1px solid #10b981' }}>
-                          Stokta Var
+                          Stokta var
                         </span>
                       )}
                       {c.has_campaign && (
@@ -421,7 +421,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                     )}
                     {c.last_contact_date && (
                       <span style={{ color: '#cbd5e1' }}>
-                        Son Temas: {new Date(c.last_contact_date).toLocaleDateString('tr-TR')}
+                        Son temas: {new Date(c.last_contact_date).toLocaleDateString('tr-TR')}
                       </span>
                     )}
                   </div>

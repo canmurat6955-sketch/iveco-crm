@@ -4,11 +4,11 @@ import { workbenchApi } from '../../api/client';
 import toast from 'react-hot-toast';
 
 const OUTCOMES = [
-  { id: 'interested', label: 'Görüşüldü – İlgileniyor', color: '#10b981', desc: 'İletişim aşamasına taşınır' },
+  { id: 'interested', label: 'Görüşüldü – ilgileniyor', color: '#10b981', desc: 'İletişim aşamasına taşınır' },
   { id: 'offer_given', label: 'Teklif Verildi', color: '#0284c7', desc: 'Teklif aşamasına taşınır (Skor: 95)' },
-  { id: 'call_back', label: 'Tekrar Aranacak', color: '#f59e0b', desc: 'Takip tarihi belirlenir' },
-  { id: 'no_answer', label: 'Ulaşılamadı / Meşgul', color: '#8b5cf6', desc: 'Otomatik yarın tekrar aranacak' },
-  { id: 'not_interested', label: 'İlgilenmiyor / Kayıp', color: '#ef4444', desc: 'Fırsat kaybedildi olarak işaretlenir' },
+  { id: 'call_back', label: 'Tekrar aranacak', color: '#f59e0b', desc: 'Takip tarihi belirlenir' },
+  { id: 'no_answer', label: 'Ulaşılamadı / meşgul', color: '#8b5cf6', desc: 'Otomatik yarın tekrar aranacak' },
+  { id: 'not_interested', label: 'İlgilenmiyor / kayıp', color: '#ef4444', desc: 'Fırsat kaybedildi olarak işaretlenir' },
 ];
 
 const QUICK_NOTE_CHIPS = [
@@ -130,7 +130,7 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
               <FiPhone size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600 }}>Görüşme Nasıl Geçti?</h3>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 600 }}>Görüşme nasıl geçti?</h3>
               <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8' }}>{customer.company_name}</p>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
           )}
 
           <label style={{ display: 'block', fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: '10px' }}>
-            Görüşme Sonucu Seçin:
+            Görüşme sonucu seçin:
           </label>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
@@ -210,7 +210,7 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
           <div style={{ marginBottom: '20px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', gap: '8px' }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#cbd5e1', margin: 0 }}>
-                <FiFileText size={14} /> Görüşme Notu:
+                <FiFileText size={14} /> Görüşme notu:
               </label>
               <button
                 type="button"
@@ -231,7 +231,7 @@ export default function CallOutcomeModal({ isOpen, onClose, customer, onSuccess 
                 title="Mikrofonla konuşarak notu otomatik yazdırın"
               >
                 {isListening ? <FiMicOff size={13} /> : <FiMic size={13} />}
-                {isListening ? 'Dinleniyor... (Durdur)' : 'Sesle Yazdır'}
+                {isListening ? 'Dinleniyor... (durdur)' : 'Sesle yazdır'}
               </button>
             </div>
             <textarea

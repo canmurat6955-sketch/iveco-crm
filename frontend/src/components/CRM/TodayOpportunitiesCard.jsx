@@ -24,11 +24,11 @@ export default function TodayOpportunitiesCard({
   const hotLeadsCount = (opportunities?.counts?.hot_leads ?? 0) + (opportunities?.counts?.stock_matches ?? 0);
 
   const TABS = [
-    { key: 'unvisited_a', label: 'Ziyaretsiz (A)', fullLabel: 'Ziyaret Bekleyen (A-Segment)', count: unvisitedACount, color: unvisitedACount > 0 ? '#f87171' : '#cbd5e1' },
-    { key: 'quote_pending', label: 'Teklif Bekleyen', fullLabel: 'Teklif & Proforma Bekleyenler', count: quotePendingCount, color: '#60a5fa' },
-    { key: 'follow_ups', label: 'Takip Günü', fullLabel: 'Takip Tarihi Gelenler', count: followUpsCount, color: '#fbbf24' },
-    { key: 'new_discoveries', label: 'Yeni Keşifler', fullLabel: 'Yeni Kurulan / Keşifler', count: newDiscoveriesCount, color: '#a78bfa' },
-    { key: 'hot_leads', label: 'Sıcak / Stok', fullLabel: 'Sıcak Müşteri & Stok Eşleşmesi', count: hotLeadsCount, color: '#34d399' },
+    { key: 'unvisited_a', label: 'Ziyaretsiz (A)', fullLabel: 'Ziyaret bekleyen (A-Segment)', count: unvisitedACount, color: unvisitedACount > 0 ? '#f87171' : '#cbd5e1' },
+    { key: 'quote_pending', label: 'Teklif bekleyen', fullLabel: 'Teklif & proforma bekleyenler', count: quotePendingCount, color: '#60a5fa' },
+    { key: 'follow_ups', label: 'Takip günü', fullLabel: 'Takip tarihi gelenler', count: followUpsCount, color: '#fbbf24' },
+    { key: 'new_discoveries', label: 'Yeni Keşifler', fullLabel: 'Yeni kurulan / keşifler', count: newDiscoveriesCount, color: '#a78bfa' },
+    { key: 'hot_leads', label: 'Sıcak / stok', fullLabel: 'Sıcak müşteri & stok eşleşmesi', count: hotLeadsCount, color: '#34d399' },
   ];
 
   return (
@@ -56,7 +56,7 @@ export default function TodayOpportunitiesCard({
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <h3 style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0, fontSize: isMobile ? '0.95rem' : '1.08rem', fontWeight: 800, color: '#ffffff' }}>
-            <FiZap style={{ color: '#38bdf8' }} size={isMobile ? 18 : 22} /> BUGÜNÜN SATIŞ FIRSATLARI
+            <FiZap style={{ color: '#38bdf8' }} size={isMobile ? 18 : 22} /> Bugünün satış fırsatları
           </h3>
           {!isMobile && (
             <span style={{ fontSize: '13px', color: '#e2e8f0', fontWeight: 500 }}>
@@ -85,7 +85,7 @@ export default function TodayOpportunitiesCard({
             title="Rehber aktarımından otomatik algılanan ilgi kayıtlarını temizle"
           >
             <FiTrash2 size={12} />
-            {cleaningAuto ? 'Temizleniyor...' : 'Rehber Kayıtlarını Temizle'}
+            {cleaningAuto ? 'Temizleniyor...' : 'Rehber kayıtlarını temizle'}
           </button>
         )}
       </div>
@@ -163,7 +163,7 @@ export default function TodayOpportunitiesCard({
                           {item.company_name}
                         </h4>
                         <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                          {item.city} / {item.district || 'Merkez'} · {item.sector || 'Genel Ticaret'}
+                          {item.city} / {item.district || 'Merkez'} · {item.sector || 'Genel ticaret'}
                         </span>
                       </div>
                       <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.3)', fontSize: '11px' }}>
@@ -225,7 +225,7 @@ export default function TodayOpportunitiesCard({
                         onClick={() => navigate(`/customers/${item.id}`)}
                         style={{ padding: '5px 8px', fontSize: '0.75rem', borderRadius: 6 }}
                       >
-                        Kartı Aç
+                        Kartı aç
                       </button>
                     </div>
                   </div>
@@ -241,7 +241,7 @@ export default function TodayOpportunitiesCard({
               }}>
                 <FiCheckCircle size={32} style={{ color: '#10b981', marginBottom: '0.6rem' }} />
                 <h4 style={{ margin: '0 0 0.5rem 0', fontSize: '16px', fontWeight: 700, color: '#f8fafc' }}>
-                  Ziyaret Bekleyen A-Segment Müşteri Yok
+                  Ziyaret bekleyen A-Segment müşteri yok
                 </h4>
                 <p style={{ margin: '0 auto 1.25rem auto', maxWidth: 460, fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
                   Henüz A-Segment olarak belirlediğiniz müşteri bulunmuyor. Müşteri detay kartlarından veya yeni görüşmelerinizden firmalara segment atadıkça, 30 gündür ziyaret edilmeyen öncelikli müşteriler burada listelenecektir.
@@ -252,7 +252,7 @@ export default function TodayOpportunitiesCard({
                   onClick={() => navigate('/customers')}
                   style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '13px', padding: '6px 14px' }}
                 >
-                  Müşteri Listesine Git & Segment Belirle
+                  Müşteri listesine git & segment belirle
                 </button>
               </div>
             )}
@@ -282,7 +282,7 @@ export default function TodayOpportunitiesCard({
                         </span>
                       </div>
                       <span className="badge" style={{ background: 'rgba(59, 130, 246, 0.15)', color: '#60a5fa', fontSize: '11px' }}>
-                        Teklif Aşamasında
+                        Teklif aşamasında
                       </span>
                     </div>
 
@@ -300,14 +300,14 @@ export default function TodayOpportunitiesCard({
                         onClick={() => navigate(`/proforma/quick?customer_id=${item.id || item.customer_id}`)}
                         style={{ padding: '5px 10px', fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: 4, borderRadius: 6 }}
                       >
-                        <FiFileText size={12} /> Hızlı Proforma
+                        <FiFileText size={12} /> Hızlı proforma
                       </button>
                       {item.phone && onOpenWhatsApp && (
                         <button
                           type="button"
                           onClick={() => onOpenWhatsApp({
                             customer: item,
-                            vehicleTitle: item.vehicle_title || 'Iveco Şasi Teklifi',
+                            vehicleTitle: item.vehicle_title || 'Iveco şasi teklifi',
                             interestId: item.interest_id,
                             defaultStatus: 'offer_given'
                           })}
@@ -322,7 +322,7 @@ export default function TodayOpportunitiesCard({
                         onClick={() => navigate(`/customers/${item.id || item.customer_id}`)}
                         style={{ padding: '5px 8px', fontSize: '0.75rem', borderRadius: 6 }}
                       >
-                        Kartı Aç
+                        Kartı aç
                       </button>
                     </div>
                   </div>
@@ -357,7 +357,7 @@ export default function TodayOpportunitiesCard({
                         </span>
                       </div>
                       <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.15)', color: '#fbbf24', fontSize: '11px' }}>
-                        Takip Günü Geldi
+                        Takip günü geldi
                       </span>
                     </div>
 
@@ -383,7 +383,7 @@ export default function TodayOpportunitiesCard({
                           type="button"
                           onClick={() => onOpenWhatsApp({
                             customer: item,
-                            vehicleTitle: item.vehicle_title || 'Iveco Araç Takibi',
+                            vehicleTitle: item.vehicle_title || 'Iveco araç takibi',
                             interestId: item.interest_id,
                             defaultStatus: 'call_back'
                           })}
@@ -398,7 +398,7 @@ export default function TodayOpportunitiesCard({
                         onClick={() => navigate(`/customers/${item.id || item.customer_id}`)}
                         style={{ padding: '5px 8px', fontSize: '0.75rem', borderRadius: 6 }}
                       >
-                        Kartı Aç
+                        Kartı aç
                       </button>
                     </div>
                   </div>
@@ -461,7 +461,7 @@ export default function TodayOpportunitiesCard({
                         onClick={() => navigate(`/discovery?q=${encodeURIComponent(item.company_name)}`)}
                         style={{ padding: '5px 10px', fontSize: '0.75rem', borderRadius: 6 }}
                       >
-                        Keşifte İncele
+                        Keşifte incele
                       </button>
                     </div>
                   </div>
@@ -492,11 +492,11 @@ export default function TodayOpportunitiesCard({
                           {item.company_name}
                         </h4>
                         <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                          {item.city || 'Şehir Yok'} · Tel: {item.phone || '-'}
+                          {item.city || 'Şehir yok'} · Tel: {item.phone || '-'}
                         </span>
                       </div>
                       <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#34d399', fontSize: '11px' }}>
-                        {item.interest_level || 'Yüksek İlgi'}
+                        {item.interest_level || 'Yüksek ilgi'}
                       </span>
                     </div>
 
@@ -546,7 +546,7 @@ export default function TodayOpportunitiesCard({
                         onClick={() => navigate(`/customers/${item.customer_id}`)}
                         style={{ padding: '5px 8px', fontSize: '0.75rem', borderRadius: 6 }}
                       >
-                        Kartı Aç
+                        Kartı aç
                       </button>
                     </div>
                   </div>

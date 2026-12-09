@@ -80,7 +80,7 @@ export default function PersonalContacts() {
         </div>
         <button className="btn btn-primary btn-sm" onClick={() => setEditing({ full_name: '', phone: '', city: '', notes: '' })}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          <FiUserPlus size={14} /> Yeni Kişi
+          <FiUserPlus size={14} /> Yeni kişi
         </button>
       </div>
 
@@ -118,7 +118,7 @@ export default function PersonalContacts() {
               <button className="btn btn-xs" onClick={() => setConverting({ id: c.id, company_name: c.full_name, sector: '' })}
                 style={{ background: 'rgba(245,158,11,0.15)', color: '#fbbf24', border: '1px solid rgba(245,158,11,0.3)', display: 'inline-flex', alignItems: 'center', gap: 4 }}
                 title="Bu kişiyi firma (müşteri) kaydına dönüştür">
-                <FiBriefcase size={12} /> Firmaya Dönüştür
+                <FiBriefcase size={12} /> Firmaya dönüştür
               </button>
               <button className="btn btn-xs btn-secondary" onClick={() => setEditing({ ...c })} title="Düzenle"><FiEdit2 size={12} /></button>
               <button className="btn btn-xs btn-secondary" onClick={() => remove(c)} title="Sil" style={{ color: '#f87171' }}><FiTrash2 size={12} /></button>
@@ -142,11 +142,11 @@ export default function PersonalContacts() {
         <div className="modal-overlay" onClick={() => setEditing(null)}>
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 460 }}>
             <div className="flex items-center justify-between mb-4">
-              <h3 style={{ fontWeight: 800 }}>{editing.id ? 'Kişiyi Düzenle' : 'Yeni Kişi'}</h3>
+              <h3 style={{ fontWeight: 800 }}>{editing.id ? 'Kişiyi düzenle' : 'Yeni kişi'}</h3>
               <button onClick={() => setEditing(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><FiX size={18} /></button>
             </div>
             <form onSubmit={saveEdit}>
-              <div className="form-group"><label className="form-label">Ad Soyad / Açıklama *</label>
+              <div className="form-group"><label className="form-label">Ad soyad / açıklama *</label>
                 <input className="form-input" value={editing.full_name} onChange={e => setEditing({ ...editing, full_name: e.target.value })} autoFocus /></div>
               <div className="form-group"><label className="form-label">Telefon</label>
                 <input className="form-input" value={editing.phone || ''} onChange={e => setEditing({ ...editing, phone: e.target.value })} /></div>
@@ -167,20 +167,20 @@ export default function PersonalContacts() {
         <div className="modal-overlay" onClick={() => setConverting(null)}>
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 460 }}>
             <div className="flex items-center justify-between mb-4">
-              <h3 style={{ fontWeight: 800 }}>Firmaya Dönüştür</h3>
+              <h3 style={{ fontWeight: 800 }}>Firmaya dönüştür</h3>
               <button onClick={() => setConverting(null)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}><FiX size={18} /></button>
             </div>
             <p className="text-muted" style={{ fontSize: '13px', marginBottom: 12 }}>
-              Firma kaydı Müşteri Havuzu'na eklenir. Pipeline'a almak isterseniz firma sayfasından "Pipeline'a Ekle" diyebilirsiniz.
+              Firma kaydı Müşteri Havuzu'na eklenir. Pipeline'a almak isterseniz firma sayfasından "Pipeline'a ekle" diyebilirsiniz.
             </p>
             <form onSubmit={doConvert}>
-              <div className="form-group"><label className="form-label">Firma Adı</label>
+              <div className="form-group"><label className="form-label">Firma adı</label>
                 <input className="form-input" value={converting.company_name} onChange={e => setConverting({ ...converting, company_name: e.target.value })} autoFocus /></div>
               <div className="form-group"><label className="form-label">Sektör</label>
-                <input className="form-input" placeholder="ör: Nakliyat, Gıda, İnşaat" value={converting.sector} onChange={e => setConverting({ ...converting, sector: e.target.value })} /></div>
+                <input className="form-input" placeholder="ör: Nakliyat, gıda, inşaat" value={converting.sector} onChange={e => setConverting({ ...converting, sector: e.target.value })} /></div>
               <div className="flex gap-3" style={{ justifyContent: 'flex-end' }}>
                 <button type="button" className="btn btn-secondary" onClick={() => setConverting(null)}>İptal</button>
-                <button type="submit" className="btn btn-primary">Firma Oluştur</button>
+                <button type="submit" className="btn btn-primary">Firma oluştur</button>
               </div>
             </form>
           </div>

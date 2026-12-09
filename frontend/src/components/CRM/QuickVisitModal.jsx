@@ -76,11 +76,11 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
     toast.loading('Ziyaret kaydı oluşturuluyor...', { id: 'save_visit' });
 
     try {
-      const fullNote = `Yetkili: ${contactName || 'Belirtilmedi'} | İlgilenilen Araç: ${selectedVehicle} | Not: ${visitNote || 'Detaylı görüşme yapıldı.'}`;
+      const fullNote = `Yetkili: ${contactName || 'Belirtilmedi'} | ilgilenilen araç: ${selectedVehicle} | not: ${visitNote || 'Detaylı görüşme yapıldı.'}`;
       
       // 1. Ziyaret kaydını tamamla
       if (activeVisit && activeVisit.customer_id === selectedCustomer.id) {
-        await endVisit(fullNote, 'interested', 'Teklif hazırlanacak / Takip', followUpDate);
+        await endVisit(fullNote, 'interested', 'Teklif hazırlanacak / takip', followUpDate);
       } else {
         // Yeni bir anlık hızlı ziyaret oluştur ve sonlandır
         const startRes = await salesApi.startVisit({
@@ -169,10 +169,10 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
             <div style={{ color: '#38bdf8' }}><FiMapPin size={20} /></div>
             <div>
               <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>
-                Hızlı Saha Ziyareti Kaydı
+                Hızlı saha ziyareti kaydı
               </h3>
               <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-                {location ? 'GPS Konumunuz Alındı' : 'GPS Alınıyor...'}
+                {location ? 'GPS konumunuz alındı' : 'GPS Alınıyor...'}
               </span>
             </div>
           </div>
@@ -191,7 +191,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
               <label style={{ fontSize: '13px', fontWeight: 700, color: '#cbd5e1' }}>
-                1. Ziyaret Edilen Müşteri *
+                1. Ziyaret edilen müşteri *
               </label>
               {nearbyCustomers.length > 0 && !selectedCustomer && (
                 <button
@@ -221,7 +221,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
             {showNearbyPick && !selectedCustomer && nearbyCustomers.length > 0 && (
               <div style={{ marginBottom: 10, background: 'rgba(2, 132, 199, 0.08)', border: '1px solid rgba(2, 132, 199, 0.25)', borderRadius: 8, padding: '8px 10px' }}>
                 <span style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700, display: 'block', marginBottom: 6 }}>
-                  Yakınınızdaki Müşteriler (Tek Tıkla Seçin):
+                  Yakınınızdaki müşteriler (tek tıkla seçin):
                 </span>
                 <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2, scrollbarWidth: 'none' }}>
                   {nearbyCustomers.slice(0, 8).map(nc => (
@@ -360,13 +360,13 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
           {/* 2. Yetkili / Görüşülen Kişi */}
           <div>
             <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
-              2. Görüşülen Yetkili
+              2. Görüşülen yetkili
             </label>
             <div style={{ position: 'relative' }}>
               <input
                 type="text"
                 className="form-control"
-                placeholder="Örn: Ahmet Bey (Satın Alma Müdürü)"
+                placeholder="Örn: Ahmet Bey (satın alma müdürü)"
                 value={contactName}
                 onChange={e => setContactName(e.target.value)}
                 style={{ height: 40, paddingLeft: 36, background: 'rgba(15, 23, 42, 0.8)', borderRadius: 8, fontSize: '14px' }}
@@ -378,7 +378,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
           {/* 3. İlgilenilen Araç Modeli */}
           <div>
             <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
-              3. İlgilenilen IVECO Modeli
+              3. İlgilenilen IVECO modeli
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6 }}>
               {[
@@ -415,7 +415,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
           {/* 4. Kısa Not */}
           <div>
             <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
-              4. Ziyaret Notu (1 Cümle)
+              4. Ziyaret notu (1 cümle)
             </label>
             <textarea
               className="form-control"
@@ -435,7 +435,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
           {/* 5. Takip Tarihi */}
           <div>
             <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: '#cbd5e1', marginBottom: 6 }}>
-              5. Sonraki Takip Tarihi
+              5. Sonraki takip tarihi
             </label>
             <div style={{ position: 'relative' }}>
               <input
@@ -478,7 +478,7 @@ export default function QuickVisitModal({ isOpen, onClose, initialCustomerId, in
               }}
             >
               <FiCheck size={18} />
-              {saving ? 'Kaydediliyor...' : 'Ziyareti Kaydet & Tamamla'}
+              {saving ? 'Kaydediliyor...' : 'Ziyareti kaydet & tamamla'}
             </button>
           </div>
         </form>

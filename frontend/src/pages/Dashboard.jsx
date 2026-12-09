@@ -20,12 +20,12 @@ import PartnerLinkGeneratorCard from '../components/CRM/PartnerLinkGeneratorCard
 
 
 const STAT_CARDS = [
-  { key: 'total_customers', label: 'Toplam Müşteri Portföyü', icon: FiUsers, gradient: 'linear-gradient(135deg, #0f2d59, #004B93)' },
-  { key: 'high_potential_customers', label: 'A-Segment Öncelikli', icon: FiStar, gradient: 'linear-gradient(135deg, #064e3b, #059669)' },
-  { key: 'new_discoveries', label: 'Bölgesel Yeni Keşifler', icon: FiSearch, gradient: 'linear-gradient(135deg, #78350f, #d97706)' },
-  { key: 'today_follow_ups', label: 'Bugün Aranacak & Takip', icon: FiPhone, gradient: 'linear-gradient(135deg, #0369a1, #0284c7)' },
-  { key: 'unread_notifications', label: 'Aksiyon Bekleyen Talepler', icon: FiBell, gradient: 'linear-gradient(135deg, #881337, #e11d48)' },
-  { key: 'active_campaigns', label: 'Aktif Satış Kampanyaları', icon: FiFolder, gradient: 'linear-gradient(135deg, #312e81, #4f46e5)' },
+  { key: 'total_customers', label: 'Toplam müşteri portföyü', icon: FiUsers, gradient: 'linear-gradient(135deg, #0f2d59, #004B93)' },
+  { key: 'high_potential_customers', label: 'A-Segment öncelikli', icon: FiStar, gradient: 'linear-gradient(135deg, #064e3b, #059669)' },
+  { key: 'new_discoveries', label: 'Bölgesel yeni keşifler', icon: FiSearch, gradient: 'linear-gradient(135deg, #78350f, #d97706)' },
+  { key: 'today_follow_ups', label: 'Bugün aranacak & takip', icon: FiPhone, gradient: 'linear-gradient(135deg, #0369a1, #0284c7)' },
+  { key: 'unread_notifications', label: 'Aksiyon bekleyen talepler', icon: FiBell, gradient: 'linear-gradient(135deg, #881337, #e11d48)' },
+  { key: 'active_campaigns', label: 'Aktif satış kampanyaları', icon: FiFolder, gradient: 'linear-gradient(135deg, #312e81, #4f46e5)' },
 ];
 
 
@@ -227,7 +227,7 @@ export default function Dashboard() {
       <div className="empty-state" style={{ padding: '4rem 2rem', textAlign: 'center' }}>
         <p style={{ color: 'var(--text-muted)', marginBottom: '1rem' }}>Dashboard verileri yüklenemedi veya sunucu yanıt vermedi.</p>
         <button className="btn btn-primary btn-sm" onClick={loadDashboard}>
-          Yeniden Dene
+          Yeniden dene
         </button>
       </div>
     );
@@ -256,7 +256,7 @@ export default function Dashboard() {
                 onChange={(e) => handleCityChange(e.target.value)}
                 className="mobile-city-select"
               >
-                <option value="Tümü">Tüm Bölge (9 İl)</option>
+                <option value="Tümü">Tüm bölge (9 il)</option>
                 {TARGET_CITIES.map(c => (
                   <option key={c} value={c} style={{ background: '#0f172a', color: '#f8fafc' }}>{c}</option>
                 ))}
@@ -270,11 +270,11 @@ export default function Dashboard() {
                 Hoş Geldiniz, <strong>{displayName}</strong>
               </div>
               <div className="mobile-welcome-sub">
-                Satış Sorumlusu Can Murat · 0544 622 59 31
+                Satış sorumlusu Can Murat · 0544 622 59 31
               </div>
             </div>
             <div className="mobile-live-badge">
-              <span className="live-dot" /> Canlı Saha
+              <span className="live-dot" /> Canlı saha
             </div>
           </div>
         </div>
@@ -294,12 +294,12 @@ export default function Dashboard() {
               <div className="proposal-badge">
                 <FiZap size={11} /> Hızlı teklif
               </div>
-              <div className="proposal-title">Müşteriye Teklif & Proforma Gönder</div>
+              <div className="proposal-title">Müşteriye teklif & proforma gönder</div>
               <div className="proposal-sub">WhatsApp'tan anında ilet veya resmi PDF hazırla (30 sn)</div>
             </div>
           </div>
           <button type="button" className="proposal-card-action-btn">
-            Teklif Hazırla
+            Teklif hazırla
           </button>
         </div>
 
@@ -330,7 +330,7 @@ export default function Dashboard() {
             style={{ padding: '12px 14px', borderRadius: '12px', border: '1px solid rgba(56,189,248,0.4)', background: 'rgba(56,189,248,0.1)', color: '#38bdf8', fontWeight: 700, fontSize: '13px' }}
             title="Linki kopyala"
           >
-            Link Kopyala
+            Link kopyala
           </button>
         </div>
 
@@ -363,15 +363,15 @@ export default function Dashboard() {
           <div className="section-title">Yakınımdakiler (5 KM)</div>
           <div className="nearby-summary-card">
             <div className="nearby-stat">
-              <span className="label">A Segment Müşteri</span>
+              <span className="label">A segment müşteri</span>
               <span className="value text-green">{location ? nearbyA : '—'}</span>
             </div>
             <div className="nearby-stat">
-              <span className="label">B Segment Müşteri</span>
+              <span className="label">B segment müşteri</span>
               <span className="value text-blue">{location ? nearbyB : '—'}</span>
             </div>
             <div className="nearby-stat">
-              <span className="label">Potansiyel Yeni Firma</span>
+              <span className="label">Potansiyel yeni firma</span>
               <span className="value text-amber">{discoveries.length}</span>
             </div>
           </div>
@@ -391,7 +391,7 @@ export default function Dashboard() {
                   <div className="item-avatar">{c.customer_name?.charAt(0)}</div>
                   <div className="item-details">
                     <div className="item-name">{c.customer_name}</div>
-                    <div className="item-sub">{c.city} · {c.phone || 'Telefon Yok'}</div>
+                    <div className="item-sub">{c.city} · {c.phone || 'Telefon yok'}</div>
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -617,7 +617,7 @@ export default function Dashboard() {
                 border: isFollowUp ? '1.5px solid rgba(139, 92, 246, 0.4)' : undefined,
                 boxShadow: isFollowUp ? '0 4px 20px rgba(139, 92, 246, 0.15)' : undefined
               }}
-              title={isFollowUp ? "Bugün Aranacaklar listesini aç" : undefined}
+              title={isFollowUp ? "Bugün aranacaklar listesini aç" : undefined}
             >
               <div className="kpi-icon-wrap" style={{ background: card.gradient }}>
                 <Icon size={22} />
@@ -655,13 +655,13 @@ export default function Dashboard() {
                 boxShadow: '0 0 10px #10b981', display: 'inline-block'
               }} />
               <h3 className="card-title" style={{ margin: 0, color: '#f8fafc', fontSize: '16px' }}>
-                Canlı Müşteri Ayak İzi (Portalda Ne İncelediler?)
+                Canlı müşteri ayak izi (portalda ne incelediler?)
               </h3>
               <span className="badge badge-blue" style={{ fontSize: '12px' }}>
                 Son {liveFootprints.length} Sinyal
               </span>
               <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 600 }}>
-                • Otomatik Canlı (20 sn)
+                • Otomatik canlı (20 sn)
               </span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -678,9 +678,9 @@ export default function Dashboard() {
                   fontWeight: 700,
                   cursor: 'pointer'
                 }}
-                title="Şimdi Yenile"
+                title="Şimdi yenile"
               >
-                Şimdi Yenile
+                Şimdi yenile
               </button>
               <button
                 type="button"
@@ -699,7 +699,7 @@ export default function Dashboard() {
                   gap: 5
                 }}
               >
-                Tüm Niyet Radarını Aç <FiArrowRight size={13} />
+                Tüm niyet radarını aç <FiArrowRight size={13} />
               </button>
             </div>
           </div>
@@ -806,7 +806,7 @@ export default function Dashboard() {
                         color: '#cbd5e1', fontSize: '11px', cursor: 'pointer'
                       }}
                     >
-                      Kartı Aç
+                      Kartı aç
                     </button>
                   )}
                 </div>
@@ -821,7 +821,7 @@ export default function Dashboard() {
         {/* Bugün Aranacaklar */}
         <div className="card glass-card">
           <div className="card-header">
-            <h3 className="card-title"><FiPhone style={{ marginRight: 8 }} /> Bugün Aranacak</h3>
+            <h3 className="card-title"><FiPhone style={{ marginRight: 8 }} /> Bugün aranacak</h3>
             <span className="badge badge-purple">{todayCalls.length}</span>
           </div>
           {todayCalls.length > 0 ? todayCalls.slice(0, 5).map((c, i) => (
@@ -849,7 +849,7 @@ export default function Dashboard() {
                       }}
                       className="btn btn-sm"
                       style={{ padding: '3px 7px', fontSize: '11px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 700 }}
-                      title="Sektöre Özel VIP Portal Linki Gönder"
+                      title="Sektöre özel VIP portal linki gönder"
                     >
                       <FiSend size={11} /> VIP Link
                     </button>
@@ -886,7 +886,7 @@ export default function Dashboard() {
         {/* Yeni Keşifler */}
         <div className="card glass-card">
           <div className="card-header">
-            <h3 className="card-title"><FiSearch style={{ marginRight: 8 }} /> Yeni Keşifler</h3>
+            <h3 className="card-title"><FiSearch style={{ marginRight: 8 }} /> Yeni keşifler</h3>
             <button className="btn btn-sm btn-secondary" onClick={() => navigate('/discovery')}>Tümü </button>
           </div>
           {discoveries.length > 0 ? discoveries.slice(0, 5).map((c, i) => (
@@ -906,7 +906,7 @@ export default function Dashboard() {
         {/* Yüksek Potansiyel */}
         <div className="card glass-card">
           <div className="card-header">
-            <h3 className="card-title"><FiStar style={{ marginRight: 8 }} /> Yüksek Potansiyel</h3>
+            <h3 className="card-title"><FiStar style={{ marginRight: 8 }} /> Yüksek potansiyel</h3>
           </div>
           {highPotential.length > 0 ? highPotential.slice(0, 5).map((c, i) => (
             <div key={i} className="list-item">
@@ -927,7 +927,7 @@ export default function Dashboard() {
         <div className="card glass-card">
           <div className="card-header">
             <h3 className="card-title">
-              <FiBell style={{ marginRight: 8, color: 'var(--accent-purple)' }} /> Yaklaşan Müşteri Bilgilendirmeleri (14 Gün)
+              <FiBell style={{ marginRight: 8, color: 'var(--accent-purple)' }} /> Yaklaşan müşteri bilgilendirmeleri (14 gün)
             </h3>
             <span className="badge badge-purple">{upcomingReminders.length} Bildirim</span>
           </div>
@@ -959,7 +959,7 @@ export default function Dashboard() {
         <div className="card glass-card">
           <div className="card-header">
             <h3 className="card-title">
-              <FiRefreshCw style={{ marginRight: 8, color: 'var(--accent-amber)' }} /> Filo Yenileme Fırsatları (≥3 Yaş)
+              <FiRefreshCw style={{ marginRight: 8, color: 'var(--accent-amber)' }} /> Filo yenileme fırsatları (≥3 yaş)
             </h3>
             <span className="badge badge-amber">{renewalOpportunities.length} Araç</span>
           </div>
@@ -1012,7 +1012,7 @@ export default function Dashboard() {
             <FiBarChart2 size={18} color="#38bdf8" />
             <div style={{ textAlign: 'left' }}>
               <div style={{ fontSize: '14px', fontWeight: 800, color: '#ffffff' }}>
-                Bölge İstatistikleri, Araç Pipeline & Analiz Grafikleri
+                Bölge istatistikleri, araç pipeline & analiz grafikleri
               </div>
               <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
                 Şehir/sektör dağılımı, araç bazlı talep grafikleri ve bölge haritasını incelemek için tıklayın
@@ -1032,9 +1032,9 @@ export default function Dashboard() {
             fontWeight: 800
           }}>
             {showAnalyticsCharts ? (
-              <><FiChevronUp size={15} /> Grafikleri Gizle</>
+              <><FiChevronUp size={15} /> Grafikleri gizle</>
             ) : (
-              <><FiChevronDown size={15} /> Grafikleri Göster</>
+              <><FiChevronDown size={15} /> Grafikleri göster</>
             )}
           </span>
         </button>
@@ -1102,14 +1102,14 @@ export default function Dashboard() {
             <div className="dashboard-row-2">
               <div className="card glass-card">
                 <div className="card-header">
-                  <h3 className="card-title"><FiTrendingUp style={{ marginRight: 8 }} /> Satış Pipeline</h3>
+                  <h3 className="card-title"><FiTrendingUp style={{ marginRight: 8 }} /> Satış pipeline</h3>
                   <span className="text-xs text-muted">Toplam: {Object.values(summary?.pipeline || {}).reduce((a, b) => a + b, 0)}</span>
                 </div>
                 <PipelineFunnel data={summary?.pipeline || {}} />
               </div>
               <div className="card glass-card">
                 <div className="card-header">
-                  <h3 className="card-title">Aylık Müşteri Trendi</h3>
+                  <h3 className="card-title">Aylık müşteri trendi</h3>
                 </div>
                 {analytics && <TrendAreaChart data={analytics.monthly_trend} />}
               </div>
@@ -1119,7 +1119,7 @@ export default function Dashboard() {
             <div className="dashboard-row-3">
               <div className="card glass-card">
                 <div className="card-header">
-                  <h3 className="card-title">Şehir Dağılımı</h3>
+                  <h3 className="card-title">Şehir dağılımı</h3>
                 </div>
                 {analytics && (
                   <>
@@ -1130,13 +1130,13 @@ export default function Dashboard() {
               </div>
               <div className="card glass-card">
                 <div className="card-header">
-                  <h3 className="card-title">Sektör Dağılımı</h3>
+                  <h3 className="card-title">Sektör dağılımı</h3>
                 </div>
                 {analytics && <SectorBarChart data={analytics.sector_breakdown} />}
               </div>
               <div className="card glass-card">
                 <div className="card-header">
-                  <h3 className="card-title"><FiMapPin style={{ marginRight: 8 }} /> Bölge Haritası</h3>
+                  <h3 className="card-title"><FiMapPin style={{ marginRight: 8 }} /> Bölge haritası</h3>
                 </div>
                 <RegionMap data={geoData} />
               </div>
@@ -1146,14 +1146,14 @@ export default function Dashboard() {
             {analytics && (
               <div className="dashboard-row-2">
                 <div className="card glass-card">
-                  <div className="card-header"><h3 className="card-title">Segment Dağılımı</h3></div>
+                  <div className="card-header"><h3 className="card-title">Segment dağılımı</h3></div>
                   <div className="flex items-center" style={{ gap: '2rem' }}>
                     <SegmentChart data={analytics.segment_distribution} />
                     <ChartLegend data={analytics.segment_distribution} colors={{ A: '#10b981', B: '#2b7de9', C: '#f59e0b', D: '#ef4444', Belirlenmedi: '#cbd5e1' }} />
                   </div>
                 </div>
                 <div className="card glass-card">
-                  <div className="card-header"><h3 className="card-title">Potansiyel Dağılımı</h3></div>
+                  <div className="card-header"><h3 className="card-title">Potansiyel dağılımı</h3></div>
                   <div className="flex items-center" style={{ gap: '2rem' }}>
                     <SegmentChart data={analytics.potential_distribution} />
                     <ChartLegend data={analytics.potential_distribution} colors={{ very_high: '#10b981', high: '#2b7de9', medium: '#f59e0b', low: '#ef4444', Belirlenmedi: '#cbd5e1' }} />

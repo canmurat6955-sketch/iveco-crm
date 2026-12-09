@@ -116,7 +116,6 @@ export default function FieldAssistantHero({
                   style={{
                     fontSize: '11px',
                     fontWeight: 700,
-                    textTransform: 'uppercase',
                     background: 'rgba(56, 189, 248, 0.2)',
                     color: '#38bdf8',
                     padding: '2px 8px',
@@ -168,14 +167,14 @@ export default function FieldAssistantHero({
                 outline: 'none'
               }}
             >
-              <option value="Tümü" style={{ background: '#0f172a', color: '#f8fafc' }}>Tüm Bölge (9 İl)</option>
+              <option value="Tümü" style={{ background: '#0f172a', color: '#f8fafc' }}>Tüm bölge (9 il)</option>
               {TARGET_CITIES.map(c => (
                 <option key={c} value={c} style={{ background: '#0f172a', color: '#f8fafc' }}>{c}</option>
               ))}
             </select>
             {location && (
               <span 
-                title="GPS Uydusu Aktif" 
+                title="GPS uydusu aktif" 
                 style={{ width: 8, height: 8, borderRadius: '50%', background: '#10b981', display: 'inline-block' }}
               />
             )}
@@ -228,7 +227,7 @@ export default function FieldAssistantHero({
               background: 'linear-gradient(135deg, #0284c7, #2563eb)'
             }}
           >
-            Firma Bul
+            Firma bul
           </button>
         </div>
 
@@ -244,12 +243,12 @@ export default function FieldAssistantHero({
           }}
         >
           {[
-            { label: 'Hafriyat & İnşaat', keyword: 'Hafriyat' },
-            { label: 'Akaryakıt Dağıtım', keyword: 'Akaryakıt' },
-            { label: 'Frigo & Gıda Lojistiği', keyword: 'Gıda' },
-            { label: 'Lojistik & Nakliyat', keyword: 'Lojistik' },
-            { label: 'Tarım & Yem Sanayi', keyword: 'Tarım' },
-            { label: 'Kamu & Belediye', keyword: 'Belediye' },
+            { label: 'Hafriyat & inşaat', keyword: 'Hafriyat' },
+            { label: 'Akaryakıt dağıtım', keyword: 'Akaryakıt' },
+            { label: 'Frigo & gıda lojistiği', keyword: 'Gıda' },
+            { label: 'Lojistik & nakliyat', keyword: 'Lojistik' },
+            { label: 'Tarım & yem sanayi', keyword: 'Tarım' },
+            { label: 'Kamu & belediye', keyword: 'Belediye' },
           ].map(chip => (
             <button
               key={chip.keyword}
@@ -313,9 +312,9 @@ export default function FieldAssistantHero({
         >
           <div style={{ color: '#38bdf8' }}><FiFileText size={isMobile ? 20 : 22} /></div>
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 800, color: '#38bdf8', letterSpacing: '-0.01em' }}>
-            Teklif Gönder
+            Teklif gönder
           </span>
-          <span style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 600 }}>1-Tıkla Proforma</span>
+          <span style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 600 }}>1 tıkla proforma</span>
         </button>
 
         {/* 2. KARTVİZİT TARA */}
@@ -339,7 +338,7 @@ export default function FieldAssistantHero({
         >
           <div style={{ color: '#f472b6' }}><FiCamera size={isMobile ? 20 : 22} /></div>
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 800, color: '#f472b6', letterSpacing: '-0.01em' }}>
-            Kartvizit Tara
+            Kartvizit tara
           </span>
           <span style={{ fontSize: '11px', color: '#fbcfe8' }}>Kamera & OCR</span>
         </button>
@@ -365,9 +364,9 @@ export default function FieldAssistantHero({
         >
           <div style={{ color: '#60a5fa' }}><FiUsers size={isMobile ? 20 : 22} /></div>
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 700, letterSpacing: '-0.01em' }}>
-            Müşteri Portföyü
+            Müşteri portföyü
           </span>
-          <span style={{ fontSize: '11px', color: '#94a3b8' }}>Firma Listesi</span>
+          <span style={{ fontSize: '11px', color: '#94a3b8' }}>Firma listesi</span>
         </button>
 
         {/* 4. YAKINIMDAKİLER / RADAR */}
@@ -391,10 +390,10 @@ export default function FieldAssistantHero({
         >
           <div style={{ color: '#38bdf8' }}><FiNavigation size={isMobile ? 20 : 22} /></div>
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 700, letterSpacing: '-0.01em', color: '#f8fafc' }}>
-            GPS Radarı
+            GPS radarı
           </span>
           <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 600 }}>
-            {stats.nearby_5km ? `${stats.nearby_5km} Müşteri (5 km)` : 'Yakındaki Firmalar'}
+            {stats.nearby_5km ? `${stats.nearby_5km} Müşteri (5 km)` : 'Yakındaki firmalar'}
           </span>
         </button>
 
@@ -419,9 +418,9 @@ export default function FieldAssistantHero({
         >
           <div style={{ color: '#f59e0b' }}><FiCompass size={isMobile ? 20 : 22} /></div>
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 700, letterSpacing: '-0.01em' }}>
-            Günün Rotası
+            Günün rotası
           </span>
-          <span style={{ fontSize: '11px', color: '#94a3b8' }}>Güzergah & Sıra</span>
+          <span style={{ fontSize: '11px', color: '#94a3b8' }}>Güzergah & sıra</span>
         </button>
 
         {/* 6. ZİYARET BAŞLAT */}
@@ -446,9 +445,9 @@ export default function FieldAssistantHero({
         >
           <div style={{ color: '#34d399' }}><FiPlus size={isMobile ? 20 : 22} /></div>
           <span style={{ fontSize: isMobile ? '0.82rem' : '0.88rem', fontWeight: 800, color: '#34d399', letterSpacing: '-0.01em' }}>
-            + Ziyaret Başlat
+            + Ziyaret başlat
           </span>
-          <span style={{ fontSize: '11px', color: '#a7f3d0' }}>GPS Konumlu</span>
+          <span style={{ fontSize: '11px', color: '#a7f3d0' }}>GPS konumlu</span>
         </button>
       </div>
     </div>

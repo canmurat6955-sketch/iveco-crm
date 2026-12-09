@@ -11,11 +11,11 @@ import { IVECO_PRICING_CATALOG } from '../../data/ivecoPricingCatalog';
 import toast from 'react-hot-toast';
 
 const QUICK_OUTCOMES = [
-  { id: 'interested', label: 'Ulaşıldı — İlgili / Sıcak', note: 'Müşteriyle görüşüldü, araçlarla ilgileniyor.' },
-  { id: 'quote', label: 'Fiyat / Teklif İstedi', note: 'Fiyat ve kredi/proforma teklifi talep etti.' },
-  { id: 'tradein', label: 'Takas Aracı Var', note: 'Mevcut aracını takasa verip yenilemek istiyor.' },
-  { id: 'busy', label: 'Meşgul / Tekrar Aranacak', note: 'Şu an müsait değil, tekrar aranacak.' },
-  { id: 'no_need', label: 'Şu An İhtiyacı Yok', note: 'Şu an alım planı yok, ileride takip edilecek.' }
+  { id: 'interested', label: 'Ulaşıldı — İlgili / sıcak', note: 'Müşteriyle görüşüldü, araçlarla ilgileniyor.' },
+  { id: 'quote', label: 'Fiyat / teklif istedi', note: 'Fiyat ve kredi/proforma teklifi talep etti.' },
+  { id: 'tradein', label: 'Takas aracı var', note: 'Mevcut aracını takasa verip yenilemek istiyor.' },
+  { id: 'busy', label: 'Meşgul / tekrar aranacak', note: 'Şu an müsait değil, tekrar aranacak.' },
+  { id: 'no_need', label: 'Şu an ihtiyacı yok', note: 'Şu an alım planı yok, ileride takip edilecek.' }
 ];
 
 const OBJECTION_SCRIPTS = [
@@ -154,7 +154,7 @@ export default function OfficeQuickAssistantDrawer() {
       if (!targetCustomer) {
         const digits = rawInput.replace(/\D/g, '');
         const cleanPhone = digits.length >= 10 ? `0${digits.slice(-10)}` : rawInput.trim();
-        const companyTitle = newCompanyName.trim() || `Hızlı Kayıt (${cleanPhone})`;
+        const companyTitle = newCompanyName.trim() || `Hızlı kayıt (${cleanPhone})`;
 
         const createRes = await crmApi.createCustomer({
           company_name: companyTitle,
@@ -218,7 +218,7 @@ export default function OfficeQuickAssistantDrawer() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          title="Hızlı Görüşme Kaydı & Telefon Kopya Kağıdı (Kısayol: Alt + K)"
+          title="Hızlı görüşme kaydı & telefon kopya kağıdı (kısayol: Alt + K)"
           style={{
             position: 'fixed',
             right: '20px',
@@ -239,7 +239,7 @@ export default function OfficeQuickAssistantDrawer() {
           }}
         >
           <FiPhoneCall size={16} color="#38bdf8" />
-          <span>Hızlı Görüşme Kaydı & Kopya Kağıdı</span>
+          <span>Hızlı görüşme kaydı & kopya kağıdı</span>
           <span style={{
             background: 'rgba(56, 189, 248, 0.2)',
             color: '#7dd3fc',
@@ -293,7 +293,7 @@ export default function OfficeQuickAssistantDrawer() {
             }}>
               <div>
                 <div style={{ fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>
-                  Ofis Satış Asistanı (Satış Sorumlusu Can Murat)
+                  Ofis satış asistanı (satış sorumlusu Can Murat)
                 </div>
                 <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
                   Telefon/WhatsApp kaydı gir veya konuşurken fiyat/argüman oku
@@ -342,7 +342,7 @@ export default function OfficeQuickAssistantDrawer() {
                   gap: '5px'
                 }}
               >
-                <FiPhoneCall size={13} /> 1. Hızlı Kayıt
+                <FiPhoneCall size={13} /> 1. Hızlı kayıt
               </button>
               <button
                 type="button"
@@ -362,7 +362,7 @@ export default function OfficeQuickAssistantDrawer() {
                   gap: '5px'
                 }}
               >
-                <FiBookOpen size={13} /> 2. Kopya Kağıdı
+                <FiBookOpen size={13} /> 2. Kopya kağıdı
               </button>
               <button
                 type="button"
@@ -382,7 +382,7 @@ export default function OfficeQuickAssistantDrawer() {
                   gap: '5px'
                 }}
               >
-                <FiZap size={13} /> 3. Sosyal Medya
+                <FiZap size={13} /> 3. Sosyal medya
               </button>
             </div>
 
@@ -407,7 +407,7 @@ export default function OfficeQuickAssistantDrawer() {
                         cursor: 'pointer'
                       }}
                     >
-                      Telefonla Görüştüm
+                      Telefonla görüştüm
                     </button>
                     <button
                       type="button"
@@ -431,13 +431,13 @@ export default function OfficeQuickAssistantDrawer() {
                   {/* Telefon veya Firma Adı Yapıştır */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
-                      1. Görüştüğün Telefon Numarasını, Firma Adını veya WhatsApp Mesajını Yapıştır:
+                      1. Görüştüğün telefon numarasını, firma adını veya WhatsApp mesajını yapıştır:
                     </label>
                     <input
                       type="text"
                       value={rawInput}
                       onChange={(e) => setRawInput(e.target.value)}
-                      placeholder="Örn: 0532 123 45 67 veya Yılmaz Lojistik..."
+                      placeholder="Örn: 0532 123 45 67 veya Yılmaz lojistik..."
                       style={{
                         width: '100%',
                         padding: '10px 12px',
@@ -464,7 +464,7 @@ export default function OfficeQuickAssistantDrawer() {
                       padding: '10px 12px'
                     }}>
                       <div style={{ fontSize: '12px', fontWeight: 800, color: '#34d399', marginBottom: '6px' }}>
-                        Sistemde Eşleşen Müşteri ({matchedCustomers.length}):
+                        Sistemde eşleşen müşteri ({matchedCustomers.length}):
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         {matchedCustomers.map(c => {
@@ -507,14 +507,14 @@ export default function OfficeQuickAssistantDrawer() {
                       gap: '8px'
                     }}>
                       <div style={{ fontSize: '12px', fontWeight: 800, color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <FiUserPlus size={14} /> Yeni Numara / Firma — Otomatik Müşteri Kartı Açılacak
+                        <FiUserPlus size={14} /> Yeni numara / firma — Otomatik müşteri kartı açılacak
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '8px' }}>
                         <input
                           type="text"
                           value={newCompanyName}
                           onChange={(e) => setNewCompanyName(e.target.value)}
-                          placeholder="Firma veya Kişi Adı (Opsiyonel)"
+                          placeholder="Firma veya kişi adı (opsiyonel)"
                           style={{
                             padding: '8px 10px',
                             borderRadius: '6px',
@@ -545,7 +545,7 @@ export default function OfficeQuickAssistantDrawer() {
                   {/* Hızlı Sonuç Etiketleri */}
                   <div>
                     <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
-                      2. Ne Konuşuldu? (Tek Tıkla Seç veya Sesle Yazdır):
+                      2. Ne konuşuldu? (tek tıkla seç veya sesle yazdır):
                     </label>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '8px' }}>
                       {QUICK_OUTCOMES.map(item => (
@@ -570,7 +570,7 @@ export default function OfficeQuickAssistantDrawer() {
                     </div>
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
-                      <span style={{ fontSize: '12px', color: '#94a3b8' }}>Görüşme Notu:</span>
+                      <span style={{ fontSize: '12px', color: '#94a3b8' }}>Görüşme notu:</span>
                       <button
                         type="button"
                         onClick={toggleVoiceDictation}
@@ -589,7 +589,7 @@ export default function OfficeQuickAssistantDrawer() {
                         }}
                       >
                         {isListening ? <FiMicOff size={12} /> : <FiMic size={12} />}
-                        {isListening ? 'Dinleniyor...' : 'Sesle Yazdır'}
+                        {isListening ? 'Dinleniyor...' : 'Sesle yazdır'}
                       </button>
                     </div>
                     <textarea
@@ -613,13 +613,13 @@ export default function OfficeQuickAssistantDrawer() {
                   {/* Otomatik Takip Kalkanı */}
                   <div>
                     <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#cbd5e1', marginBottom: '6px' }}>
-                      3. Unutma Kalkanı (Ne Zaman Tekrar Hatırlatılsın?):
+                      3. Unutma kalkanı (ne zaman tekrar hatırlatılsın?):
                     </label>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px' }}>
                       {[
                         { days: 1, label: 'Yarın' },
-                        { days: 2, label: '48 Saat (2 Gün)' },
-                        { days: 4, label: '4 Gün Sonra' },
+                        { days: 2, label: '48 saat (2 gün)' },
+                        { days: 4, label: '4 gün sonra' },
                         { days: 7, label: '1 Hafta' }
                       ].map(opt => (
                         <button
@@ -661,7 +661,7 @@ export default function OfficeQuickAssistantDrawer() {
                         cursor: 'pointer'
                       }}
                     >
-                      {saving ? 'Kaydediliyor...' : 'Görüşmeyi Kaydet & Takibe Al'}
+                      {saving ? 'Kaydediliyor...' : 'Görüşmeyi kaydet & takibe al'}
                     </button>
                     <button
                       type="button"
@@ -683,7 +683,7 @@ export default function OfficeQuickAssistantDrawer() {
                         gap: '6px'
                       }}
                     >
-                      <FiSend size={14} /> Kaydet + Müşteriye WhatsApp VIP Link Gönder
+                      <FiSend size={14} /> Kaydet + müşteriye WhatsApp VIP link gönder
                     </button>
                   </div>
                 </div>
@@ -698,7 +698,7 @@ export default function OfficeQuickAssistantDrawer() {
                     padding: '12px'
                   }}>
                     <div style={{ fontSize: '12px', fontWeight: 900, color: '#34d399', marginBottom: '6px' }}>
-                      1.000.000 TL Ticari Kredi Hazır Taksit Tablosu
+                      1.000.000 TL ticari kredi hazır taksit tablosu
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', textAlign: 'center' }}>
                       <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '6px' }}>
@@ -706,11 +706,11 @@ export default function OfficeQuickAssistantDrawer() {
                         <div style={{ fontSize: '13px', fontWeight: 900, color: '#34d399' }}>83.333 ₺/Ay</div>
                       </div>
                       <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '6px' }}>
-                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>24 Ay Vadeli</div>
+                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>24 ay vadeli</div>
                         <div style={{ fontSize: '13px', fontWeight: 900, color: '#38bdf8' }}>~56.500 ₺/Ay</div>
                       </div>
                       <div style={{ background: 'rgba(15,23,42,0.8)', padding: '7px', borderRadius: '6px' }}>
-                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>36 Ay Vadeli</div>
+                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>36 ay vadeli</div>
                         <div style={{ fontSize: '13px', fontWeight: 900, color: '#fbbf24' }}>~44.200 ₺/Ay</div>
                       </div>
                     </div>
@@ -719,13 +719,13 @@ export default function OfficeQuickAssistantDrawer() {
                   {/* Hızlı 2026 Fiyat Arama */}
                   <div>
                     <div style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px' }}>
-                      2026 Model Hızlı Fiyat & %20 KDV Kalkanı Bak:
+                      2026 model hızlı fiyat & %20 KDV kalkanı bak:
                     </div>
                     <input
                       type="text"
                       value={priceSearch}
                       onChange={(e) => setPriceSearch(e.target.value)}
-                      placeholder="Model filtrele (Örn: 70C, 35S, S-Way, Hi-Matic)..."
+                      placeholder="Model filtrele (örn: 70C, 35S, S-Way, Hi-Matic)..."
                       style={{
                         width: '100%',
                         padding: '8px 11px',
@@ -765,7 +765,7 @@ export default function OfficeQuickAssistantDrawer() {
                               <div style={{ fontSize: '13px', fontWeight: 900, color: '#38bdf8' }}>
                                 {price.toLocaleString('tr-TR')} ₺
                               </div>
-                              <div style={{ fontSize: '11px', color: '#64748b' }}>Nakit / Kampanya</div>
+                              <div style={{ fontSize: '11px', color: '#64748b' }}>Nakit / kampanya</div>
                             </div>
                           </div>
                         );
@@ -776,7 +776,7 @@ export default function OfficeQuickAssistantDrawer() {
                   {/* Telefonda Birebir Okunacak Hazır Argümanlar */}
                   <div>
                     <div style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', marginBottom: '6px' }}>
-                      Telefonda Müşteriye Birebir Okunacak İtiraz Cevapları:
+                      Telefonda müşteriye birebir okunacak itiraz cevapları:
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {OBJECTION_SCRIPTS.map((obj, i) => (
@@ -808,7 +808,7 @@ export default function OfficeQuickAssistantDrawer() {
                   const socialCards = [
                     {
                       id: 'wa_ozel',
-                      badge: '1. WhatsApp Özelden Müşterilerle Paylaşım (Birebir Davet)',
+                      badge: '1. WhatsApp özelden müşterilerle paylaşım (birebir davet)',
                       color: '#10b981',
                       link: `${origin}/fiyat-listesi?ref=wa_ozel`,
                       desc: 'Özelden gönderdiğin müşteriler tıkladığında "WhatsApp Özel Davet Ziyaretçisi" olarak düşer. (CRM içinden gönderirsen müşterinin adı ve firmasıyla düşer)',
@@ -821,7 +821,7 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'wa_grup',
-                      badge: '2. Nakliye & Lojistik WhatsApp Grupları',
+                      badge: '2. Nakliye & lojistik WhatsApp grupları',
                       color: '#f59e0b',
                       link: `${origin}/fiyat-listesi?ref=wa_grup`,
                       desc: 'Nakliyeci, kamyoncu ve lojistik WhatsApp gruplarından tıklayanlar "Nakliye WhatsApp Grubu Ziyaretçisi" olarak düşer.',
@@ -837,7 +837,7 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'fb_grup',
-                      badge: '2B. Facebook Kamyoncu, Nakliyeci & Ticari Araç Grupları',
+                      badge: '2B. Facebook kamyoncu, nakliyeci & ticari araç grupları',
                       color: '#1877F2',
                       link: `${origin}/fiyat-listesi?ref=fb_grup`,
                       desc: 'Facebook gruplarından tıklayanlar Niyet Radarına "Facebook Grubu Ziyaretçisi" olarak düşer.',
@@ -853,7 +853,7 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'wa_durum',
-                      badge: '3. WhatsApp Durum (Status) — En Güçlü Kanca',
+                      badge: '3. WhatsApp durum (status) — En güçlü kanca',
                       color: '#22c55e',
                       link: `${origin}/fiyat-listesi?ref=wa_durum`,
                       desc: 'Durumdan tıklayanlar Dashboard’a "WhatsApp Durum Ziyaretçisi" olarak düşer.',
@@ -865,7 +865,7 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'linkedin',
-                      badge: '4. LinkedIn Kurumsal Filo & Lojistik Lansmanı',
+                      badge: '4. LinkedIn kurumsal filo & lojistik lansmanı',
                       color: '#38bdf8',
                       link: `${origin}/fiyat-listesi?ref=linkedin`,
                       desc: 'LinkedIn’den tıklayan filo yöneticileri "LinkedIn Ziyaretçisi" olarak düşer.',
@@ -881,7 +881,7 @@ export default function OfficeQuickAssistantDrawer() {
                     },
                     {
                       id: 'instagram',
-                      badge: '5. Instagram Biyografi, Hikaye (Story) & Reels',
+                      badge: '5. Instagram biyografi, hikaye (story) & reels',
                       color: '#ec4899',
                       link: `${origin}/fiyat-listesi?ref=instagram`,
                       desc: 'Profilinden, Hikaye (Link Sticker) veya Reels’ten tıklayanlar "Instagram Ziyaretçisi" olarak düşer.',
@@ -946,7 +946,7 @@ export default function OfficeQuickAssistantDrawer() {
                           <div style={{ display: 'flex', gap: '8px' }}>
                             <button
                               type="button"
-                              onClick={() => copyToClipboard(card.link, `${card.badge} Takip Linki`)}
+                              onClick={() => copyToClipboard(card.link, `${card.badge} takip linki`)}
                               style={{
                                 flex: 1,
                                 padding: '7px 10px',
@@ -959,11 +959,11 @@ export default function OfficeQuickAssistantDrawer() {
                                 cursor: 'pointer'
                               }}
                             >
-                              Sadece Linki Kopyala
+                              Sadece linki kopyala
                             </button>
                             <button
                               type="button"
-                              onClick={() => copyToClipboard(card.text, `${card.badge} Hazır Paylaşım Metni`)}
+                              onClick={() => copyToClipboard(card.text, `${card.badge} hazır paylaşım metni`)}
                               style={{
                                 flex: 1.3,
                                 padding: '7px 10px',
@@ -976,7 +976,7 @@ export default function OfficeQuickAssistantDrawer() {
                                 cursor: 'pointer'
                               }}
                             >
-                              Hazır Metni + Linki Kopyala
+                              Hazır metni + linki kopyala
                             </button>
                           </div>
                         </div>

@@ -57,7 +57,7 @@ export default function TCOCalculatorModal({ isOpen, onClose, customerName = '',
         competitor2: 'Rakip M. (2.0L CDI)',
         ivecoInterval: '25.000 km / 1 Yıl',
         comp1Interval: '25.000 km / 1 Yıl',
-        comp2Interval: '25.000 km / 1 Yıl (Servis A/B)',
+        comp2Interval: '25.000 km / 1 yıl (servis A/B)',
         comp1SubNote: 'Zincirli FPT motor (ıslak triger masrafı yok) + 3 parça tampon + yakıt farkı',
         comp2SubNote: 'Ekonomik periyodik bakım faturası + uygun yedek parça & yakıt farkı',
         keyHighlights: [
@@ -105,11 +105,11 @@ export default function TCOCalculatorModal({ isOpen, onClose, customerName = '',
         ivecoDown, fordDown, mercDown,
         ivecoTotal, fordTotal, mercTotal,
         savingsVsFord, savingsVsMerc,
-        competitor1: 'Rakip Orta Kamyon',
+        competitor1: 'Rakip orta kamyon',
         competitor2: 'Rakip M. Atego 1518 (177 HP)',
         ivecoInterval: '40.000 km / 1 Yıl',
         comp1Interval: '30.000 km / 1 Yıl',
-        comp2Interval: '30.000 km / 1 Yıl (Servis A/B)',
+        comp2Interval: '30.000 km / 1 yıl (servis A/B)',
         comp1SubNote: '8 İleri ZF Tam Otomatik (baskı-balata yok) + HI-SCR (EGR yok) + yakıt avantajı',
         comp2SubNote: 'Robotize şanzıman balata masrafı sıfır + +33 HP güç & düşük yakıt avantajı',
         keyHighlights: [
@@ -165,7 +165,7 @@ export default function TCOCalculatorModal({ isOpen, onClose, customerName = '',
           'HI-SCR Emisyon Sistemi (EGR valfi olmadan sadece SCR ile Euro 6; daha düşük yanma ısısı ve %4\'e varan yakıt ekonomisi)',
           '12 İleri ZF HI-TRONIX Otomatik Şanzıman (GPS destekli Hi-Cruise öngörülü sürüş ile rampa öncesi optimum vites seçimi)',
           '12.9L Cursor 13 Motor: 500 - 530 - 580 HP güç ve 2.500 - 2.800 Nm geniş düşük devir tork bandı (Downspeeding)',
-          'Düz Tabanlı Geniş Kabin (2.15 m iç yükseklik) & Yüksek İkinci El Döviz Değeri'
+          'Düz tabanlı geniş kabin (2.15 m iç yükseklik) & yüksek ikinci el döviz değeri'
         ]
       };
     }
@@ -192,7 +192,7 @@ IVECO, yüksek torklu zincirli FPT motoru, HI-MATIC / HI-TRONIX ZF şanzıman te
 Detaylı raporu ve takas teklifini konuşmak isterseniz yazmanız yeterli.
 
 Can Murat
-IVECO ERC Samsun – Satış Sorumlusu
+IVECO ERC Samsun – satış sorumlusu
 0544 622 59 31`;
   }, [customerName, years, totalKm, metrics]);
 
@@ -257,7 +257,7 @@ IVECO ERC Samsun – Satış Sorumlusu
                   background: segment === 'daily' ? '#059669' : '#e2e8f0', color: segment === 'daily' ? '#fff' : '#334155'
                 }}
               >
-                Hafif Ticari: Daily (25.000 km Bakım)
+                Hafif ticari: Daily (25.000 km bakım)
               </button>
               <button
                 type="button"
@@ -267,7 +267,7 @@ IVECO ERC Samsun – Satış Sorumlusu
                   background: segment === 'eurocargo' ? '#059669' : '#e2e8f0', color: segment === 'eurocargo' ? '#fff' : '#334155'
                 }}
               >
-                Orta Kamyon: Eurocargo (40.000 km Bakım)
+                Orta kamyon: Eurocargo (40.000 km bakım)
               </button>
               <button
                 type="button"
@@ -284,7 +284,7 @@ IVECO ERC Samsun – Satış Sorumlusu
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: '700', color: '#334155', marginBottom: '4px' }}>
-                  Yıllık Yapılan KM:
+                  Yıllık yapılan KM:
                 </label>
                 <select
                   value={annualKm}
@@ -300,7 +300,7 @@ IVECO ERC Samsun – Satış Sorumlusu
 
               <div>
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: '700', color: '#334155', marginBottom: '4px' }}>
-                  Kullanım Süresi:
+                  Kullanım süresi:
                 </label>
                 <select
                   value={years}
@@ -315,7 +315,7 @@ IVECO ERC Samsun – Satış Sorumlusu
 
               <div>
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: '700', color: '#334155', marginBottom: '4px' }}>
-                  Mazot Litre Fiyatı (TL):
+                  Mazot litre fiyatı (TL):
                 </label>
                 <input
                   type="number"
@@ -328,7 +328,7 @@ IVECO ERC Samsun – Satış Sorumlusu
 
               <div>
                 <label style={{ display: 'block', fontSize: '11px', fontWeight: '700', color: '#334155', marginBottom: '4px' }}>
-                  Günlük İş Kaybı (TL):
+                  Günlük iş kaybı (TL):
                 </label>
                 <input
                   type="number"
@@ -347,7 +347,7 @@ IVECO ERC Samsun – Satış Sorumlusu
               background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
               border: '2px solid #86efac', borderRadius: '12px', padding: '18px', textAlign: 'center'
             }}>
-              <span style={{ fontSize: '12px', fontWeight: '700', color: '#166534', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '12px', fontWeight: '700', color: '#166534' }}>
                 {metrics.competitor1}'a Karşı {years} Yıllık Net Tasarruf
               </span>
               <div style={{ fontSize: '28px', fontWeight: '900', color: '#15803d', marginTop: '4px' }}>
@@ -362,7 +362,7 @@ IVECO ERC Samsun – Satış Sorumlusu
               background: 'linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%)',
               border: '2px solid #93c5fd', borderRadius: '12px', padding: '18px', textAlign: 'center'
             }}>
-              <span style={{ fontSize: '12px', fontWeight: '700', color: '#1e40af', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '12px', fontWeight: '700', color: '#1e40af' }}>
                 {metrics.competitor2}'e Karşı {years} Yıllık Net Tasarruf
               </span>
               <div style={{ fontSize: '28px', fontWeight: '900', color: '#1d4ed8', marginTop: '4px' }}>
@@ -387,25 +387,25 @@ IVECO ERC Samsun – Satış Sorumlusu
               </thead>
               <tbody>
                 <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '10px 14px', fontWeight: '600' }}>Periyodik Bakım Aralığı</td>
+                  <td style={{ padding: '10px 14px', fontWeight: '600' }}>Periyodik bakım aralığı</td>
                   <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '700' }}>{metrics.ivecoInterval}</td>
                   <td style={{ padding: '10px 14px', fontWeight: '600' }}>{metrics.comp1Interval}</td>
                   <td style={{ padding: '10px 14px', fontWeight: '600' }}>{metrics.comp2Interval}</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #f1f5f9', background: '#fafafa' }}>
-                  <td style={{ padding: '10px 14px', fontWeight: '600' }}>Toplam Periyodik Servis Sayısı</td>
+                  <td style={{ padding: '10px 14px', fontWeight: '600' }}>Toplam periyodik servis sayısı</td>
                   <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '700' }}>{metrics.ivecoServices} Bakım</td>
                   <td style={{ padding: '10px 14px', color: metrics.fordServices > metrics.ivecoServices ? '#dc2626' : '#334155', fontWeight: '600' }}>{metrics.fordServices} Bakım</td>
                   <td style={{ padding: '10px 14px', color: metrics.mercServices > metrics.ivecoServices ? '#dc2626' : '#334155', fontWeight: '600' }}>{metrics.mercServices} Bakım</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
-                  <td style={{ padding: '10px 14px', fontWeight: '600' }}>Bakım, Triger / Balata & Onarım Maliyeti</td>
+                  <td style={{ padding: '10px 14px', fontWeight: '600' }}>Bakım, triger / balata & onarım maliyeti</td>
                   <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '700' }}>{Math.round(metrics.ivecoMaint).toLocaleString('tr-TR')} TL</td>
                   <td style={{ padding: '10px 14px' }}>{Math.round(metrics.fordMaint).toLocaleString('tr-TR')} TL</td>
                   <td style={{ padding: '10px 14px' }}>{Math.round(metrics.mercMaint).toLocaleString('tr-TR')} TL</td>
                 </tr>
                 <tr style={{ borderBottom: '1px solid #f1f5f9', background: '#fafafa' }}>
-                  <td style={{ padding: '10px 14px', fontWeight: '600' }}>Yakıt Tüketim Maliyeti</td>
+                  <td style={{ padding: '10px 14px', fontWeight: '600' }}>Yakıt tüketim maliyeti</td>
                   <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '700' }}>{Math.round(metrics.ivecoFuel).toLocaleString('tr-TR')} TL</td>
                   <td style={{ padding: '10px 14px' }}>{Math.round(metrics.fordFuel).toLocaleString('tr-TR')} TL</td>
                   <td style={{ padding: '10px 14px' }}>{Math.round(metrics.mercFuel).toLocaleString('tr-TR')} TL</td>
@@ -427,42 +427,42 @@ IVECO ERC Samsun – Satış Sorumlusu
                 {segment === 'daily' ? (
                   <>
                     <tr style={{ borderTop: '2px solid #e2e8f0', background: '#f0fdf4' }}>
-                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Motor & Maksimum Tork</td>
+                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Motor & maksimum tork</td>
                       <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>2.3L (156 HP / 400 Nm) & 3.0L (180 HP / 430 Nm)</td>
                       <td style={{ padding: '10px 14px', color: '#334155' }}>2.0L EcoBlue (165-170 HP / 390 Nm)</td>
                       <td style={{ padding: '10px 14px', color: '#334155' }}>2.0L CDI (170 HP / 400 Nm)</td>
                     </tr>
                     <tr style={{ background: '#fafafa' }}>
-                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Triger Sistemi</td>
+                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Triger sistemi</td>
                       <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>Çift Sıra Çelik Zincirli FPT (Ömür Boyu)</td>
                       <td style={{ padding: '10px 14px', color: '#dc2626' }}>Yağ İçi Islak Triger Kayışı (Hassas)</td>
                       <td style={{ padding: '10px 14px', color: '#334155' }}>Zincirli</td>
                     </tr>
                     <tr>
-                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Ön Tampon & Şasi Yapısı</td>
-                      <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>3 Parça Modüler Tampon + C-Kesit Kamyon Şasisi</td>
-                      <td style={{ padding: '10px 14px', color: '#dc2626' }}>Tek Parça Tampon + Entegre Sac Gövde</td>
-                      <td style={{ padding: '10px 14px', color: '#334155' }}>Standart Tampon + Entegre Kutu Gövde</td>
+                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Ön tampon & şasi yapısı</td>
+                      <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>3 parça modüler tampon + C-Kesit kamyon şasisi</td>
+                      <td style={{ padding: '10px 14px', color: '#dc2626' }}>Tek parça tampon + entegre sac gövde</td>
+                      <td style={{ padding: '10px 14px', color: '#334155' }}>Standart tampon + entegre kutu gövde</td>
                     </tr>
                     <tr style={{ background: '#fafafa' }}>
-                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Otomatik Şanzıman</td>
-                      <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>ZF 8 İleri HI-MATIC Tork Konvertörlü</td>
-                      <td style={{ padding: '10px 14px', color: '#334155' }}>10 İleri Otomatik</td>
+                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Otomatik şanzıman</td>
+                      <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>ZF 8 ileri HI-MATIC tork konvertörlü</td>
+                      <td style={{ padding: '10px 14px', color: '#334155' }}>10 ileri otomatik</td>
                       <td style={{ padding: '10px 14px', color: '#334155' }}>9G-TRONIC (9 İleri Otomatik)</td>
                     </tr>
                   </>
                 ) : segment === 'eurocargo' ? (
                   <>
                     <tr style={{ borderTop: '2px solid #e2e8f0', background: '#f0fdf4' }}>
-                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Motor & Emisyon Sistemi</td>
+                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Motor & emisyon sistemi</td>
                       <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>4.5L Tector 5 (210 HP / 750 Nm) • HI-SCR (EGR Yok)</td>
                       <td style={{ padding: '10px 14px', color: '#334155' }}>EGR + SCR Sistemli</td>
                       <td style={{ padding: '10px 14px', color: '#dc2626' }}>5.1L OM934 (177 HP / 750 Nm) • EGR + SCR</td>
                     </tr>
                     <tr style={{ background: '#fafafa' }}>
-                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Şanzıman Teknolojisi</td>
+                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Şanzıman teknolojisi</td>
                       <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>8 İleri Full Otomatik ZF (Tork Konvertörlü - Balata Yok)</td>
-                      <td style={{ padding: '10px 14px', color: '#334155' }}>Manuel / Robotize</td>
+                      <td style={{ padding: '10px 14px', color: '#334155' }}>Manuel / robotize</td>
                       <td style={{ padding: '10px 14px', color: '#dc2626' }}>6 İleri PowerShift Robotize (Baskı-Balata Aşınır)</td>
                     </tr>
                     <tr>
@@ -475,15 +475,15 @@ IVECO ERC Samsun – Satış Sorumlusu
                 ) : (
                   <>
                     <tr style={{ borderTop: '2px solid #e2e8f0', background: '#f0fdf4' }}>
-                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Motor & Tork</td>
+                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Motor & tork</td>
                       <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>12.9L Cursor 13 (500-580 HP / 2.500-2.800 Nm)</td>
                       <td style={{ padding: '10px 14px', color: '#334155' }}>12.7L Ecotorq (500 PS / 2.500 Nm)</td>
                       <td style={{ padding: '10px 14px', color: '#334155' }}>12.8L OM471 (480-510 PS / 2.300-2.500 Nm)</td>
                     </tr>
                     <tr style={{ background: '#fafafa' }}>
-                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Emisyon & Şanzıman</td>
+                      <td style={{ padding: '10px 14px', fontWeight: '700', color: '#166534' }}>Emisyon & şanzıman</td>
                       <td style={{ padding: '10px 14px', color: '#059669', fontWeight: '800' }}>HI-SCR (EGR Yok) + 12 İleri ZF HI-TRONIX</td>
-                      <td style={{ padding: '10px 14px', color: '#334155' }}>EGR + SCR + 16 İleri Otomatik</td>
+                      <td style={{ padding: '10px 14px', color: '#334155' }}>EGR + SCR + 16 ileri otomatik</td>
                       <td style={{ padding: '10px 14px', color: '#334155' }}>EGR + SCR + 12 İleri PowerShift 3</td>
                     </tr>
                   </>
@@ -496,7 +496,7 @@ IVECO ERC Samsun – Satış Sorumlusu
           <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <span style={{ fontSize: '13px', fontWeight: '700', color: '#166534' }}>
-                Müşteriye Gönderilmeye Hazır WhatsApp Tasarruf Özeti:
+                Müşteriye gönderilmeye hazır WhatsApp tasarruf özeti:
               </span>
               <button
                 type="button"
@@ -507,7 +507,7 @@ IVECO ERC Samsun – Satış Sorumlusu
                   display: 'flex', alignItems: 'center', gap: '6px'
                 }}
               >
-                {copied ? 'Kopyalandı' : 'WhatsApp Metnini Kopyala'}
+                {copied ? 'Kopyalandı' : 'WhatsApp metnini kopyala'}
               </button>
             </div>
             <pre style={{

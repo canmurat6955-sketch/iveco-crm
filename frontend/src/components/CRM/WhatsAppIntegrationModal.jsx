@@ -232,10 +232,10 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
             </div>
             <div>
               <h2 style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', margin: 0 }}>
-                WhatsApp & Mobil Bildirim Merkezi
+                WhatsApp & mobil bildirim merkezi
               </h2>
               <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '2px' }}>
-                Satış Sorumlusu Can Murat | Anlık Müşteri Bildirimi & Canlı Teklif Takibi
+                Satış sorumlusu Can Murat | Anlık müşteri bildirimi & canlı teklif takibi
               </div>
             </div>
           </div>
@@ -269,7 +269,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '8px' }}>
               <div style={{ fontSize: '14px', fontWeight: 900, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                Ömür Boyu Ücretsiz & Sınırsız Cep Bildirim Hattı (Şifresiz / Kotasız)
+                Ömür boyu ücretsiz & sınırsız cep bildirim hattı (şifresiz / kotasız)
               </div>
               <span style={{
                 fontSize: '11px',
@@ -300,9 +300,9 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
                 CallMeBot servisi <strong>0544 622 59 31</strong> numaranız için tanıdığı <strong>ücretsiz WhatsApp mesaj kotasını Salı günü doldurmuş</strong> (<em>"You have 0 messages left - Please subscribe"</em> yanıtı dönüyor ve para istiyor).
               </div>
               <div style={{ fontWeight: 800, color: '#6ee7b7', marginBottom: '4px' }}>
-                Tek Kuruş Ödemeden Sınırsız Bildirim Almak İçin (15 Saniyelik Kurulum):
+                Tek kuruş ödemeden sınırsız bildirim almak için (15 saniyelik kurulum):
               </div>
-              <div>Telefonunuza App Store / Google Play'den ücretsiz <strong>ntfy</strong> uygulamasını indirin (veya aşağıdaki butondan tarayıcıda açıp <strong>Bildirimlere İzin Ver</strong> deyin).</div>
+              <div>Telefonunuza App Store / Google Play'den ücretsiz <strong>ntfy</strong> uygulamasını indirin (veya aşağıdaki butondan tarayıcıda açıp <strong>Bildirimlere izin ver</strong> deyin).</div>
               <div>Uygulamada <strong>"+" (Abone Ol / Subscribe)</strong> tuşuna basıp kanal adına sadece <strong style={{ color: '#38bdf8' }}>{ntfyTopic}</strong> yazın</div>
               <div><strong>Şifre yok, kota yok, ücret yok</strong> Müşteri linke tıkladığı saniye telefonunuz sesli bildirimle öter.</div>
             </div>
@@ -344,7 +344,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
                   cursor: 'pointer'
                 }}
               >
-                Kanal Adını Kopyala: {ntfyTopic}
+                Kanal adını kopyala: {ntfyTopic}
               </button>
             </div>
           </div>
@@ -368,7 +368,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
                 background: hasRealBotKey ? 'rgba(245, 158, 11, 0.2)' : 'rgba(148, 163, 184, 0.2)',
                 color: hasRealBotKey ? '#fcd34d' : '#94a3b8'
               }}>
-                {hasRealBotKey ? `Kayıtlı Anahtar: ${statusData.callmebot_apikey}` : 'Anahtar Girilmedi'}
+                {hasRealBotKey ? `Kayıtlı Anahtar: ${statusData.callmebot_apikey}` : 'Anahtar girilmedi'}
               </span>
             </div>
 
@@ -440,7 +440,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
               </div>
               <div>
                 <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
-                  Canlı Teklif & Portal Hareketi Uyarısı (Radar)
+                  Canlı teklif & portal hareketi uyarısı (radar)
                 </div>
                 <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                   Müşteri proformayı açtığında veya portalda işlem yaptığında anında cep kanalınıza uyarı düşer.
@@ -480,7 +480,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
           }}>
             <div>
               <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>
-                Hattı Şimdi Test Et
+                Hattı şimdi test et
               </div>
               <div style={{ fontSize: '12px', color: '#94a3b8' }}>
                 Ücretsiz cep bildirim hattınıza ({ntfyTopic}) veya masaüstü WhatsApp’ınıza test mesajı gönderin.
@@ -505,7 +505,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
                   gap: '6px'
                 }}
               >
-                Masaüstü WhatsApp’ımda Aç
+                Masaüstü WhatsApp’ımda aç
               </button>
               <button
                 type="button"
@@ -525,7 +525,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
                   gap: '6px'
                 }}
               >
-                <FiSend size={13} /> {testingSend ? 'İletiliyor...' : 'Cep Bildirimi Test Gönder'}
+                <FiSend size={13} /> {testingSend ? 'İletiliyor...' : 'Cep bildirimi test gönder'}
               </button>
             </div>
           </div>
@@ -533,8 +533,8 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
           {/* Recent Dispatches */}
           {statusData?.recent_messages && statusData.recent_messages.length > 0 && (
             <div>
-              <div style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 700, textTransform: 'uppercase', marginBottom: '8px', letterSpacing: '0.5px' }}>
-                Son Otomatik Bildirim Günlüğü
+              <div style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 700, marginBottom: '8px', letterSpacing: '0.5px' }}>
+                Son otomatik bildirim günlüğü
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {statusData.recent_messages.map(log => {
@@ -542,9 +542,9 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
                   const isApiOrQuotaError = log.status === 'api_error' || log.status === 'quota_exceeded';
                   let badgeText = 'CRM Kaydı';
                   if (isRealDelivered) {
-                    badgeText = 'Telefona İletildi ';
+                    badgeText = 'Telefona iletildi ';
                   } else if (isApiOrQuotaError) {
-                    badgeText = 'CallMeBot Kotası Doldu (ntfy Aktif)';
+                    badgeText = 'CallMeBot kotası doldu (ntfy aktif)';
                   }
                   return (
                     <div
@@ -598,7 +598,7 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
             <FiShield size={14} color="#10b981" />
-            <span>Uçtan Uca Şifreli Bireysel Satış Köprüsü</span>
+            <span>Uçtan uca şifreli bireysel satış köprüsü</span>
           </div>
           <button
             type="button"

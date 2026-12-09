@@ -18,7 +18,7 @@ const TARGET_PROVINCES = [
 const STAGES = [
   { 
     key: 'lead', 
-    label: 'Potansiyel (Lead)', 
+    label: 'Potansiyel (lead)', 
     shortLabel: 'Lead', 
     color: '#38bdf8', 
     accentBg: 'rgba(56, 189, 248, 0.16)',
@@ -28,7 +28,7 @@ const STAGES = [
   { 
     key: 'contact', 
     label: 'İlk Temas & Ziyaret', 
-    shortLabel: 'İlk Temas', 
+    shortLabel: 'İlk temas', 
     color: '#60a5fa', 
     accentBg: 'rgba(59, 130, 246, 0.18)',
     borderColor: 'rgba(96, 165, 250, 0.48)',
@@ -36,7 +36,7 @@ const STAGES = [
   },
   { 
     key: 'proposal', 
-    label: 'Teklif & Proforma', 
+    label: 'Teklif & proforma', 
     shortLabel: 'Teklif', 
     color: '#fbbf24', 
     accentBg: 'rgba(245, 158, 11, 0.16)',
@@ -45,7 +45,7 @@ const STAGES = [
   },
   { 
     key: 'negotiation', 
-    label: 'Ticari Pazarlık', 
+    label: 'Ticari pazarlık', 
     shortLabel: 'Pazarlık', 
     color: '#fb923c', 
     accentBg: 'rgba(249, 115, 22, 0.16)',
@@ -54,7 +54,7 @@ const STAGES = [
   },
   { 
     key: 'won', 
-    label: 'Teslimat & Satış', 
+    label: 'Teslimat & satış', 
     shortLabel: 'Kazanıldı', 
     color: '#34d399', 
     accentBg: 'rgba(16, 185, 129, 0.16)',
@@ -63,7 +63,7 @@ const STAGES = [
   },
   { 
     key: 'lost', 
-    label: 'Arşiv / İptal', 
+    label: 'Arşiv / iptal', 
     shortLabel: 'Kaybedildi', 
     color: '#cbd5e1', 
     accentBg: 'rgba(148, 163, 184, 0.16)',
@@ -74,7 +74,7 @@ const STAGES = [
 
 // Metinleri profesyonel kurumsal başlık formatına dönüştürücü
 function formatCompanyName(name) {
-  if (!name) return 'İsimsiz Firma';
+  if (!name) return 'İsimsiz firma';
   const trimmed = name.trim();
   // Eğer tamamı büyük harfse kurumsal title case yap
   if (trimmed === trimmed.toUpperCase() && trimmed.length > 4) {
@@ -207,7 +207,7 @@ export default function Pipeline() {
             alignItems: 'center', 
             gap: 10 
           }}>
-            Ticari Araç Satış Hattı (Pipeline)
+            Ticari araç satış hattı (pipeline)
           </h1>
           <p style={{ margin: '4px 0 0 0', fontSize: '14px', color: '#e2e8f0', fontWeight: 500 }}>
             Yetki alanı fırsatları, teklif verilen filolar ve teslimat süreçleri takibi
@@ -231,7 +231,7 @@ export default function Pipeline() {
               border: '1px solid rgba(148, 163, 184, 0.35)',
               color: '#f8fafc'
             }}
-            title="Verileri Yenile"
+            title="Verileri yenile"
           >
             <FiRefreshCw size={13} className={loading ? 'animate-spin' : ''} /> Yenile
           </button>
@@ -253,7 +253,7 @@ export default function Pipeline() {
               boxShadow: '0 1px 3px rgba(0,0,0,0.3)'
             }}
           >
-            <FiCamera size={14} style={{ color: '#38bdf8' }} /> Kartvizit Tara & Fırsat Aç
+            <FiCamera size={14} style={{ color: '#38bdf8' }} /> Kartvizit tara & fırsat aç
           </button>
 
           <button 
@@ -273,7 +273,7 @@ export default function Pipeline() {
               boxShadow: '0 2px 8px rgba(0, 75, 147, 0.4)'
             }}
           >
-            <FiPlus size={15} /> Yeni Fırsat / Ziyaret Ekle
+            <FiPlus size={15} /> Yeni fırsat / ziyaret ekle
           </button>
         </div>
       </div>
@@ -358,7 +358,7 @@ export default function Pipeline() {
             gap: 5, 
             marginRight: 4 
           }}>
-            <FiMapPin size={14} /> Yetki Alanı:
+            <FiMapPin size={14} /> Yetki alanı:
           </span>
           <button
             type="button"
@@ -374,7 +374,7 @@ export default function Pipeline() {
               color: '#ffffff'
             }}
           >
-            Hedef 9 İl (Bölge)
+            Hedef 9 il (bölge)
           </button>
           {TARGET_PROVINCES.map(p => (
             <button
@@ -409,7 +409,7 @@ export default function Pipeline() {
               color: cityFilter === 'all' ? '#ffffff' : '#e2e8f0'
             }}
           >
-            Tüm İller
+            Tüm iller
           </button>
         </div>
 
@@ -456,7 +456,7 @@ export default function Pipeline() {
       {loading && customers.length === 0 ? (
         <div style={{ textAlign: 'center', padding: '5rem 2rem', color: '#e2e8f0' }}>
           <div className="loading-pulse" style={{ margin: '0 auto 14px auto', width: 32, height: 32 }}></div>
-          <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '1rem' }}>Pipeline Verileri Taranıyor...</div>
+          <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '1rem' }}>Pipeline verileri taranıyor...</div>
           <div style={{ fontSize: '13px', color: '#cbd5e1', marginTop: 4 }}>Yetki alanı fırsatları ve teklif kayıtları derleniyor.</div>
         </div>
       ) : (
@@ -601,7 +601,7 @@ export default function Pipeline() {
                             cursor: 'pointer'
                           }}
                         >
-                          + Fırsat Oluştur
+                          + Fırsat oluştur
                         </button>
                       </div>
                     )}
@@ -658,9 +658,9 @@ export default function Pipeline() {
                               flexWrap: 'wrap'
                             }}>
                               <FiMapPin size={12} style={{ color: '#38bdf8', flexShrink: 0 }} />
-                              <span>{c.city ? `${c.city}${c.district ? ' / ' + c.district : ''}` : 'Bölge Belirtilmemiş'}</span>
+                              <span>{c.city ? `${c.city}${c.district ? ' / ' + c.district : ''}` : 'Bölge belirtilmemiş'}</span>
                               <span style={{ color: '#94a3b8' }}>•</span>
-                              <span style={{ color: '#7dd3fc', fontWeight: 700 }}>{c.sector || 'Ticari Taşımacılık'}</span>
+                              <span style={{ color: '#7dd3fc', fontWeight: 700 }}>{c.sector || 'Ticari taşımacılık'}</span>
                             </div>
 
                             {/* Son Görüşme Notu (Endüstriyel Slate Bloğu) */}
@@ -676,8 +676,8 @@ export default function Pipeline() {
                                 borderLeft: '3px solid #fbbf24',
                                 lineHeight: 1.45
                               }}>
-                                <span style={{ color: '#fbbf24', fontSize: '11px', display: 'block', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: 2 }}>
-                                  Görüşme Notu
+                                <span style={{ color: '#fbbf24', fontSize: '11px', display: 'block', fontWeight: 800, letterSpacing: '0.04em', marginBottom: 2 }}>
+                                  Görüşme notu
                                 </span>
                                 {c.pipeline_note}
                               </div>
@@ -763,7 +763,7 @@ export default function Pipeline() {
                                   gap: 4, 
                                   fontWeight: 700 
                                 }}
-                                title="Müşteriyle WhatsApp Görüşmesi Başlat"
+                                title="Müşteriyle WhatsApp görüşmesi başlat"
                               >
                                 <FiMessageSquare size={12} /> WhatsApp
                               </button>
@@ -792,7 +792,7 @@ export default function Pipeline() {
                                       gap: 4,
                                       fontWeight: 700
                                     }}
-                                    title="Sonraki Satış Aşamasına İlerle"
+                                    title="Sonraki satış aşamasına ilerle"
                                   >
                                     İlerle <FiArrowRight size={12} />
                                   </button>
@@ -816,7 +816,7 @@ export default function Pipeline() {
                                     color: '#e2e8f0', 
                                     cursor: 'pointer' 
                                   }}
-                                  title="Fırsatı Arşivle / Kaybedildi"
+                                  title="Fırsatı arşivle / kaybedildi"
                                 >
                                   <FiArchive size={12} />
                                 </button>
@@ -842,7 +842,7 @@ export default function Pipeline() {
                                   fontWeight: 700
                                 }}
                               >
-                                <FiRotateCcw size={12} /> Yeniden Aç
+                                <FiRotateCcw size={12} /> Yeniden aç
                               </button>
                             )}
                           </div>

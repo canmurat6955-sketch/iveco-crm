@@ -34,11 +34,11 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
 
   const getInterestBadge = (level) => {
     const map = {
-      purchase_ready: { label: 'Satın Alma Aşamasında', color: '#ef4444' },
-      high: { label: 'Yüksek İlgi', color: '#f97316' },
-      medium: { label: 'Orta İlgi', color: '#f59e0b' },
-      low: { label: 'Düşük İlgi', color: '#3b82f6' },
-      very_low: { label: 'Çok Düşük', color: '#cbd5e1' }
+      purchase_ready: { label: 'Satın alma aşamasında', color: '#ef4444' },
+      high: { label: 'Yüksek ilgi', color: '#f97316' },
+      medium: { label: 'Orta ilgi', color: '#f59e0b' },
+      low: { label: 'Düşük ilgi', color: '#3b82f6' },
+      very_low: { label: 'Çok düşük', color: '#cbd5e1' }
     };
     const item = map[level] || { label: level, color: '#94a3b8' };
     return (
@@ -110,19 +110,19 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
             borderBottom: '1px solid rgba(255, 255, 255, 0.05)'
           }}>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: '12px', color: '#94a3b8' }}>Toplam Müşteri</span>
+              <span style={{ fontSize: '12px', color: '#94a3b8' }}>Toplam müşteri</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f8fafc' }}>{data.total_matches}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: '12px', color: '#ef4444' }}>Yüksek / Hazır</span>
+              <span style={{ fontSize: '12px', color: '#ef4444' }}>Yüksek / hazır</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ef4444' }}>{data.high_interest_count}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: '12px', color: '#f59e0b' }}>Orta İlgi</span>
+              <span style={{ fontSize: '12px', color: '#f59e0b' }}>Orta ilgi</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f59e0b' }}>{data.medium_interest_count}</div>
             </div>
             <div style={{ textAlign: 'center' }}>
-              <span style={{ fontSize: '12px', color: '#3b82f6' }}>Düşük İlgi</span>
+              <span style={{ fontSize: '12px', color: '#3b82f6' }}>Düşük ilgi</span>
               <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#3b82f6' }}>{data.low_interest_count}</div>
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
                       {item.company_name}
                     </h4>
                     <span style={{ fontSize: '12px', color: '#94a3b8' }}>
-                      {item.city || 'Şehir Belirtilmemiş'} • Tel: {item.phone || '-'}
+                      {item.city || 'Şehir belirtilmemiş'} • Tel: {item.phone || '-'}
                     </span>
                   </div>
                   <div>
@@ -155,7 +155,7 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', fontSize: '12px' }}>
                   {getInterestBadge(item.interest_level)}
                   <span className="badge" style={{ background: 'rgba(255, 255, 255, 0.05)', color: '#cbd5e1' }}>
-                    Alım Zamanı: {getTimeframeLabel(item.purchase_timeframe)}
+                    Alım zamanı: {getTimeframeLabel(item.purchase_timeframe)}
                   </span>
                   <span className="badge" style={{ background: 'rgba(255, 255, 255, 0.05)', color: '#cbd5e1' }}>
                     Adet: {item.estimated_quantity}
@@ -210,7 +210,7 @@ export default function StockMatchModal({ stockId, onClose, onCustomerSelect }) 
                       onClick={() => onCustomerSelect(item.customer_id)}
                       style={{ padding: '4px 10px', fontSize: '0.75rem' }}
                     >
-                      Müşteri Kartına Git
+                      Müşteri kartına git
                     </button>
                   )}
                 </div>

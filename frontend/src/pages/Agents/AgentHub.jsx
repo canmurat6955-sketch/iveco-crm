@@ -4,12 +4,12 @@ import { agentsApi } from '../../api/client';
 import { openExternal } from '../../utils/openExternal';
 
 const STATE_META = {
-  IDLE: { label: 'HAZIR', bg: 'rgba(148,163,184,0.14)', border: 'rgba(148,163,184,0.35)', color: '#cbd5e1' },
-  QUEUED: { label: 'SIRADA', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.4)', color: '#7dd3fc' },
-  RUNNING: { label: 'ÇALIŞIYOR', bg: 'rgba(245,158,11,0.18)', border: 'rgba(245,158,11,0.5)', color: '#fde68a' },
+  IDLE: { label: 'Hazır', bg: 'rgba(148,163,184,0.14)', border: 'rgba(148,163,184,0.35)', color: '#cbd5e1' },
+  QUEUED: { label: 'Sırada', bg: 'rgba(56,189,248,0.14)', border: 'rgba(56,189,248,0.4)', color: '#7dd3fc' },
+  RUNNING: { label: 'Çalışıyor', bg: 'rgba(245,158,11,0.18)', border: 'rgba(245,158,11,0.5)', color: '#fde68a' },
   WAITING_APPROVAL: { label: 'Onay bekliyor', bg: 'rgba(168,85,247,0.18)', border: 'rgba(168,85,247,0.5)', color: '#e9d5ff' },
-  COMPLETED: { label: 'TAMAMLANDI', bg: 'rgba(34,197,94,0.16)', border: 'rgba(34,197,94,0.45)', color: '#86efac' },
-  FAILED: { label: 'HATA', bg: 'rgba(239,68,68,0.18)', border: 'rgba(239,68,68,0.55)', color: '#fca5a5' },
+  COMPLETED: { label: 'Tamamlandı', bg: 'rgba(34,197,94,0.16)', border: 'rgba(34,197,94,0.45)', color: '#86efac' },
+  FAILED: { label: 'Hata', bg: 'rgba(239,68,68,0.18)', border: 'rgba(239,68,68,0.55)', color: '#fca5a5' },
 };
 
 const RISK_META = {
@@ -276,7 +276,7 @@ export default function AgentHub() {
       >
         <div>
           <h1 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>
-            IVECO ERC Otonom AI Satış Ekibi (Merkezi Orchestrator)
+            IVECO ERC otonom AI satış ekibi (merkezi Orchestrator)
           </h1>
           <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 4, display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <span>
@@ -285,10 +285,10 @@ export default function AgentHub() {
             <span>
               Gemini API:{' '}
               <strong style={{ color: auto.gemini_api_configured ? '#4ade80' : '#fbbf24' }}>
-                {auto.gemini_api_configured ? 'Aktif (Function Calling)' : 'Anahtar Eksik (Tool-Backed Deterministik Mod)'}
+                {auto.gemini_api_configured ? 'Aktif (Function Calling)' : 'Anahtar eksik (Tool-Backed deterministik mod)'}
               </strong>
             </span>
-            <span>Son Çalışma: {fmtTime(auto.last_run_at)}</span>
+            <span>Son çalışma: {fmtTime(auto.last_run_at)}</span>
           </div>
         </div>
 
@@ -306,7 +306,7 @@ export default function AgentHub() {
               cursor: 'pointer',
             }}
           >
-            {auto.enabled ? 'Akıllı Zamanlayıcı: AÇIK' : 'Akıllı Zamanlayıcı: KAPALI'}
+            {auto.enabled ? 'Akıllı zamanlayıcı: açık' : 'Akıllı zamanlayıcı: kapalı'}
           </button>
           <button
             onClick={() => handleRunAgent('all')}
@@ -322,7 +322,7 @@ export default function AgentHub() {
               cursor: runningScope ? 'wait' : 'pointer',
             }}
           >
-            {runningScope === 'all' ? 'Ekip Çalışıyor...' : 'Tüm Ajanları Çalıştır'}
+            {runningScope === 'all' ? 'Ekip çalışıyor...' : 'Tüm ajanları çalıştır'}
           </button>
         </div>
       </div>
@@ -337,15 +337,15 @@ export default function AgentHub() {
         }}
       >
         {[
-          { label: 'Bugün Tamamlanan', value: stats.completed_today ?? 0, color: '#4ade80' },
-          { label: 'Onay Bekleyen', value: stats.pending_approval ?? 0, color: '#c084fc' },
-          { label: 'Hatalı Görev', value: stats.failed_count ?? 0, color: '#f87171' },
-          { label: 'Yeni Keşif (7 gün)', value: stats.new_discoveries ?? 0, color: '#38bdf8' },
-          { label: 'Olası Mükerrer', value: stats.dedup_proposals ?? 0, color: '#a78bfa' },
-          { label: 'Bekleyen VIP Paketi', value: stats.vip_drafts ?? 0, color: '#22c55e' },
-          { label: 'Sıcak Fırsat / Proforma', value: `${stats.opportunities_found ?? 0} / ${stats.proforma_drafts ?? 0}`, color: '#fbbf24' },
+          { label: 'Bugün tamamlanan', value: stats.completed_today ?? 0, color: '#4ade80' },
+          { label: 'Onay bekleyen', value: stats.pending_approval ?? 0, color: '#c084fc' },
+          { label: 'Hatalı görev', value: stats.failed_count ?? 0, color: '#f87171' },
+          { label: 'Yeni keşif (7 gün)', value: stats.new_discoveries ?? 0, color: '#38bdf8' },
+          { label: 'Olası mükerrer', value: stats.dedup_proposals ?? 0, color: '#a78bfa' },
+          { label: 'Bekleyen VIP paketi', value: stats.vip_drafts ?? 0, color: '#22c55e' },
+          { label: 'Sıcak fırsat / proforma', value: `${stats.opportunities_found ?? 0} / ${stats.proforma_drafts ?? 0}`, color: '#fbbf24' },
           {
-            label: 'Bugün AI Maliyet',
+            label: 'Bugün AI maliyet',
             value: `$${Number(stats.today_cost_usd || 0).toFixed(4)} / $${Number(stats.cost_limit_usd || 2).toFixed(1)}`,
             color: '#67e8f9',
           },
@@ -472,9 +472,9 @@ export default function AgentHub() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
         {[
           { id: 'inbox', label: `Onay Kutusu (${stats.pending_approval ?? 0})` },
-          { id: 'chain', label: 'Görev Zinciri (HakanKaanSelinEmreDeniz)' },
-          { id: 'test_center', label: `Agent Test Merkezi (DRY RUN • ${scenarios.length})` },
-          { id: 'scheduler', label: `Zamanlayıcı & Handoff Akışı (${messages.length})` },
+          { id: 'chain', label: 'Görev zinciri (HakanKaanSelinEmreDeniz)' },
+          { id: 'test_center', label: `Agent test merkezi (DRY RUN • ${scenarios.length})` },
+          { id: 'scheduler', label: `Zamanlayıcı & Handoff akışı (${messages.length})` },
         ].map((tb) => (
           <button
             key={tb.id}
@@ -508,9 +508,9 @@ export default function AgentHub() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', marginBottom: 12 }}>
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               {[
-                { v: 'WAITING_FOR_APPROVAL', l: 'Onay Bekleyenler' },
+                { v: 'WAITING_FOR_APPROVAL', l: 'Onay bekleyenler' },
                 { v: 'COMPLETED', l: 'Tamamlananlar' },
-                { v: 'FAILED', l: 'Hatalı / Reddedilen' },
+                { v: 'FAILED', l: 'Hatalı / reddedilen' },
                 { v: 'all', l: 'Tümü' },
               ].map((f) => (
                 <button
@@ -536,7 +536,7 @@ export default function AgentHub() {
                 onClick={() => setSelectedAgent('all')}
                 style={{ fontSize: 12, background: 'transparent', border: 'none', color: '#38bdf8', cursor: 'pointer' }}
               >
-                Filtreyi Temizle ({selectedAgent}) 
+                Filtreyi temizle ({selectedAgent}) 
               </button>
             )}
           </div>
@@ -599,7 +599,7 @@ export default function AgentHub() {
                         Müşteri: <strong>{t.company_name}</strong> {t.city ? `(${t.city})` : ''} {t.phone ? `• ${t.phone}` : ''}{' '}
                         {t.customer_id && (
                           <Link to={`/customers/${t.customer_id}`} style={{ color: '#38bdf8', marginLeft: 6 }}>
-                            Kartı Aç 
+                            Kartı aç 
                           </Link>
                         )}
                       </div>
@@ -613,7 +613,7 @@ export default function AgentHub() {
 
                     {t.error_message && (
                       <div style={{ marginTop: 6, fontSize: 11, color: '#fca5a5' }}>
-                        Not/Hata: {t.error_message}
+                        Not/hata: {t.error_message}
                       </div>
                     )}
 
@@ -638,14 +638,14 @@ export default function AgentHub() {
                               onClick={() => handleSaveEditApprove(t, waPhone)}
                               style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: '#15803d', color: '#fff', fontWeight: 700, cursor: 'pointer' }}
                             >
-                              Kaydet, WhatsApp'ta Gönder & Onayla
+                              Kaydet, WhatsApp'ta gönder & onayla
                             </button>
                           )}
                           <button
                             onClick={() => handleSaveEditApprove(t)}
                             style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #16a34a', background: 'transparent', color: '#86efac', fontWeight: 700, cursor: 'pointer' }}
                           >
-                            Kaydet & Onayla (göndermeden)
+                            Kaydet & onayla (göndermeden)
                           </button>
                           <button
                             onClick={() => setEditingTaskId(null)}
@@ -671,19 +671,19 @@ export default function AgentHub() {
                               onClick={() => handleApprove(t)}
                               style={{ padding: '6px 12px', borderRadius: 6, border: waUrl ? '1px solid #16a34a' : 'none', background: waUrl ? 'transparent' : '#16a34a', color: waUrl ? '#86efac' : '#fff', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
-                              {waUrl ? 'Onayla (göndermeden)' : 'ONAYLA'}
+                              {waUrl ? 'Onayla (göndermeden)' : 'Onayla'}
                             </button>
                             <button
                               onClick={() => startEdit(t)}
                               style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #38bdf8', background: 'rgba(56,189,248,0.12)', color: '#7dd3fc', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
-                              DÜZENLE
+                              Düzenle
                             </button>
                             <button
                               onClick={() => handleReject(t)}
                               style={{ padding: '6px 12px', borderRadius: 6, border: '1px solid #ef4444', background: 'rgba(239,68,68,0.12)', color: '#fca5a5', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
                             >
-                              REDDET
+                              Reddet
                             </button>
                           </>
                         )}
@@ -694,7 +694,7 @@ export default function AgentHub() {
                             rel="noreferrer"
                             style={{ padding: '6px 12px', borderRadius: 6, background: '#15803d', color: '#fff', fontSize: 12, fontWeight: 700, textDecoration: 'none' }}
                           >
-                            WhatsApp Taslağını Aç
+                            WhatsApp taslağını aç
                           </a>
                         )}
                       </div>
@@ -754,14 +754,14 @@ export default function AgentHub() {
                 cursor: chainRunning ? 'wait' : 'pointer',
               }}
             >
-              {chainRunning ? 'Zincir Çalışıyor...' : '▶ Zinciri Başlat'}
+              {chainRunning ? 'Zincir çalışıyor...' : '▶ Zinciri başlat'}
             </button>
           </div>
 
           {chainResult && (
             <div>
               <div style={{ padding: 10, borderRadius: 8, background: 'rgba(20,83,45,0.28)', border: '1px solid rgba(34,197,94,0.4)', marginBottom: 12, fontSize: 13 }}>
-                <strong>Sonuç:</strong> {chainResult.ok ? 'BAŞARILI' : 'KISMİ'} | Kök Görev ID: <strong>#{chainResult.root_task_id || 'DRY'}</strong> |{' '}
+                <strong>Sonuç:</strong> {chainResult.ok ? 'Başarılı' : 'Kısmi'} | Kök Görev ID: <strong>#{chainResult.root_task_id || 'DRY'}</strong> |{' '}
                 {chainResult.total_steps} Adım • {chainResult.total_tool_calls} Gerçek Tool • {chainResult.total_handoffs} Yapısal Devir • {chainResult.total_duration_ms}ms
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -828,7 +828,7 @@ export default function AgentHub() {
                   cursor: testRunning ? 'wait' : 'pointer',
                 }}
               >
-                {testRunning ? 'Testler Çalışıyor...' : '▶ DRY-RUN Testleri Çalıştır'}
+                {testRunning ? 'Testler çalışıyor...' : '▶ DRY-RUN testleri çalıştır'}
               </button>
             </div>
           </div>
@@ -856,7 +856,7 @@ export default function AgentHub() {
                       <th style={{ padding: 6 }}>Ajan</th>
                       <th style={{ padding: 6 }}>Senaryo</th>
                       <th style={{ padding: 6 }}>Beklenen Tool</th>
-                      <th style={{ padding: 6 }}>Özet / Kanıt</th>
+                      <th style={{ padding: 6 }}>Özet / kanıt</th>
                       <th style={{ padding: 6 }}>Süre</th>
                     </tr>
                   </thead>
@@ -883,7 +883,7 @@ export default function AgentHub() {
 
           {!testResult && (
             <div style={{ fontSize: 12, color: '#94a3b8' }}>
-              Hazır senaryo sayısı: <strong>{scenarios.length}</strong>. Başlatmak için yukarıdaki "DRY-RUN Testleri Çalıştır" butonuna tıklayın.
+              Hazır senaryo sayısı: <strong>{scenarios.length}</strong>. Başlatmak için yukarıdaki "DRY-RUN testleri çalıştır" butonuna tıklayın.
             </div>
           )}
         </div>
@@ -893,7 +893,7 @@ export default function AgentHub() {
       {activeTab === 'scheduler' && (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(360px, 100%), 1fr))', gap: 14 }}>
           <div style={{ padding: 14, borderRadius: 12, background: 'rgba(15,23,42,0.85)', border: '1px solid rgba(148,163,184,0.2)' }}>
-            <h3 style={{ marginTop: 0 }}>Ajan Bazlı Akıllı Zamanlayıcı</h3>
+            <h3 style={{ marginTop: 0 }}>Ajan bazlı akıllı zamanlayıcı</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {schedules.map((sc) => (
                 <div
@@ -920,7 +920,7 @@ export default function AgentHub() {
                     >
                       <option value="daily">Günlük</option>
                       <option value="interval">Aralıklı</option>
-                      <option value="event_only">Yalnızca Olay</option>
+                      <option value="event_only">Yalnızca olay</option>
                     </select>
                     <input
                       type="number"
@@ -964,7 +964,7 @@ export default function AgentHub() {
                   </div>
                   <div style={{ marginTop: 4, color: '#e2e8f0' }}>{m.message}</div>
                   {m.expected_output && (
-                    <div style={{ marginTop: 3, fontSize: 11, color: '#7dd3fc' }}>Beklenen Çıktı: {m.expected_output}</div>
+                    <div style={{ marginTop: 3, fontSize: 11, color: '#7dd3fc' }}>Beklenen çıktı: {m.expected_output}</div>
                   )}
                 </div>
               ))}

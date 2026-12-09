@@ -445,7 +445,7 @@ export default function BodyworkExamplesGallery({
             >
               <div>
                 <div style={{ fontSize: '12px', color: '#fde68a', fontWeight: 800 }}>
-                  ŞASİ ÜZERİ ÖRNEK UYGULAMA (Araçlarımız Şasi Olarak Satılmaktadır)
+                  ŞASİ ÜZERİ ÖRNEK UYGULAMA (araçlarımız şasi olarak satılmaktadır)
                 </div>
                 <div style={{ fontSize: '16px', color: '#f8fafc', fontWeight: 900 }}>
                   {lightboxItem.title}

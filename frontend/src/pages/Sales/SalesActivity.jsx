@@ -12,10 +12,10 @@ import {
 
 const STATUS_MAP = {
   sent: { label: 'Gönderildi', badge: 'badge-blue' },
-  replied: { label: 'Cevap Geldi', badge: 'badge-purple' },
+  replied: { label: 'Cevap geldi', badge: 'badge-purple' },
   offer_given: { label: 'Teklif Verildi', badge: 'badge-amber' },
   follow_up: { label: 'Takip', badge: 'badge-blue' },
-  hot_lead: { label: 'Sıcak Müşteri', badge: 'badge-red' },
+  hot_lead: { label: 'Sıcak müşteri', badge: 'badge-red' },
   converted: { label: 'Kazanıldı', badge: 'badge-green' },
   lost: { label: 'Kayıp', badge: 'badge-red' },
 };
@@ -206,7 +206,7 @@ export default function SalesActivityPage() {
       <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
         <div>
           <h2 style={{ margin: 0, fontWeight: 800, fontSize: '1.5rem', color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <FiPhoneCall style={{ color: '#3b82f6' }} /> Çağrı & İletişim Takip Merkezi
+            <FiPhoneCall style={{ color: '#3b82f6' }} /> Çağrı & iletişim takip merkezi
           </h2>
           <p className="text-sm text-muted" style={{ margin: '4px 0 0 0' }}>
             Telefon görüşmeleri, WhatsApp konuşma geçmişi ve satış aktivitelerinin tek noktadan canlı takibi
@@ -234,7 +234,7 @@ export default function SalesActivityPage() {
             onClick={() => setActiveMainTab('activities')}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
           >
-            <FiLayers size={14} /> Satış Hattı & Şablonlar
+            <FiLayers size={14} /> Satış hattı & şablonlar
           </button>
         </div>
       </div>
@@ -248,7 +248,7 @@ export default function SalesActivityPage() {
           {callStats && (
             <div className="stat-grid mb-6" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
               <div className="card" style={{ padding: '1.25rem' }}>
-                <div className="text-xs text-muted" style={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>Toplam Arama</div>
+                <div className="text-xs text-muted" style={{ letterSpacing: 0.5 }}>Toplam arama</div>
                 <div style={{ fontSize: '1.75rem', fontWeight: 800, color: 'var(--accent-blue-light)', marginTop: 4 }}>
                   {callStats.total_calls}
                 </div>
@@ -256,7 +256,7 @@ export default function SalesActivityPage() {
               </div>
 
               <div className="card" style={{ padding: '1.25rem' }}>
-                <div className="text-xs text-muted" style={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>Toplam Konuşma</div>
+                <div className="text-xs text-muted" style={{ letterSpacing: 0.5 }}>Toplam konuşma</div>
                 <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#10b981', marginTop: 4 }}>
                   {Math.floor(callStats.total_duration_seconds / 60)} <span style={{ fontSize: '1rem', fontWeight: 600 }}>dk</span> {callStats.total_duration_seconds % 60} <span style={{ fontSize: '1rem', fontWeight: 600 }}>sn</span>
                 </div>
@@ -264,7 +264,7 @@ export default function SalesActivityPage() {
               </div>
 
               <div className="card" style={{ padding: '1.25rem' }}>
-                <div className="text-xs text-muted" style={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>Giden / Gelen</div>
+                <div className="text-xs text-muted" style={{ letterSpacing: 0.5 }}>Giden / gelen</div>
                 <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#38bdf8', marginTop: 4 }}>
                   {callStats.outbound_count} <span style={{ fontSize: '18px', color: '#94a3b8' }}>/</span> {callStats.inbound_count}
                 </div>
@@ -272,7 +272,7 @@ export default function SalesActivityPage() {
               </div>
 
               <div className="card" style={{ padding: '1.25rem', borderLeft: callStats.unmatched_count > 0 ? '4px solid #f59e0b' : undefined }}>
-                <div className="text-xs text-muted" style={{ textTransform: 'uppercase', letterSpacing: 0.5 }}>Bilinmeyen Arayanlar</div>
+                <div className="text-xs text-muted" style={{ letterSpacing: 0.5 }}>Bilinmeyen arayanlar</div>
                 <div style={{ fontSize: '1.75rem', fontWeight: 800, color: callStats.unmatched_count > 0 ? '#f59e0b' : 'var(--text-primary)', marginTop: 4 }}>
                   {callStats.unmatched_count}
                 </div>
@@ -296,26 +296,26 @@ export default function SalesActivityPage() {
                 className={`btn btn-sm ${callDirectionFilter === 'outbound' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setCallDirectionFilter('outbound')}
               >
-                Giden Aramalar
+                Giden aramalar
               </button>
               <button
                 className={`btn btn-sm ${callDirectionFilter === 'inbound' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setCallDirectionFilter('inbound')}
               >
-                Gelen Aramalar
+                Gelen aramalar
               </button>
               <button
                 className={`btn btn-sm ${callDirectionFilter === 'missed' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setCallDirectionFilter('missed')}
               >
-                Cevapsız Aramalar
+                Cevapsız aramalar
               </button>
               <button
                 className={`btn btn-sm ${callDirectionFilter === 'unmatched' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setCallDirectionFilter('unmatched')}
                 style={{ borderColor: '#f59e0b', color: callDirectionFilter === 'unmatched' ? '#fff' : '#f59e0b' }}
               >
-                Bilinmeyen Numaralar
+                Bilinmeyen numaralar
               </button>
             </div>
 
@@ -324,7 +324,7 @@ export default function SalesActivityPage() {
               onClick={() => setShowCallModal(true)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
-              <FiPhone size={15} /> Arama Kaydı Ekle
+              <FiPhone size={15} /> Arama kaydı ekle
             </button>
           </div>
 
@@ -333,13 +333,13 @@ export default function SalesActivityPage() {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Müşteri / Numara</th>
+                  <th>Müşteri / numara</th>
                   <th>Yön</th>
-                  <th>Konuşma Süresi</th>
-                  <th>Görüşme Sonucu</th>
-                  <th>Görüşme Notu</th>
+                  <th>Konuşma süresi</th>
+                  <th>Görüşme sonucu</th>
+                  <th>Görüşme notu</th>
                   <th>Temsilci</th>
-                  <th>Tarih & Saat</th>
+                  <th>Tarih & saat</th>
                   <th>İşlem</th>
                 </tr>
               </thead>
@@ -380,7 +380,7 @@ export default function SalesActivityPage() {
                               <div style={{ fontWeight: 700, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: 4 }}>
                                 <FiAlertCircle size={13} /> {c.phone_number}
                               </div>
-                              <span className="badge badge-amber" style={{ fontSize: '11px' }}>Eşleşmemiş Numara</span>
+                              <span className="badge badge-amber" style={{ fontSize: '11px' }}>Eşleşmemiş numara</span>
                             </div>
                           )}
                         </td>
@@ -440,7 +440,7 @@ export default function SalesActivityPage() {
                     <td colSpan={8} className="empty-state" style={{ padding: '3rem', textAlign: 'center' }}>
                       <div style={{ color: '#94a3b8', fontSize: '16px', marginBottom: 6 }}>Kayıtlı telefon görüşmesi bulunamadı.</div>
                       <div style={{ color: '#cbd5e1', fontSize: '13px' }}>
-                        Yapılan müşteri aramalarını kaydetmek için sağ üstteki <strong>"+ Arama Kaydı Ekle"</strong> butonunu kullanabilirsiniz.
+                        Yapılan müşteri aramalarını kaydetmek için sağ üstteki <strong>"+ Arama kaydı ekle"</strong> butonunu kullanabilirsiniz.
                       </div>
                     </td>
                   </tr>
@@ -463,7 +463,7 @@ export default function SalesActivityPage() {
                   <FiMessageSquare size={22} />
                 </div>
                 <div>
-                  <h4 style={{ margin: 0, fontWeight: 700, color: 'var(--text-heading)' }}>WhatsApp İletişim Geçmişi</h4>
+                  <h4 style={{ margin: 0, fontWeight: 700, color: 'var(--text-heading)' }}>WhatsApp iletişim geçmişi</h4>
                   <p className="text-xs text-muted" style={{ margin: '2px 0 0 0' }}>
                     Saha ekibi tarafından müşterilere gönderilen WhatsApp mesajları ve görüşme geçmişi
                   </p>
@@ -477,12 +477,12 @@ export default function SalesActivityPage() {
             <table className="data-table">
               <thead>
                 <tr>
-                  <th>Müşteri / Telefon</th>
+                  <th>Müşteri / telefon</th>
                   <th>Yön</th>
-                  <th>Mesaj İçeriği</th>
+                  <th>Mesaj içeriği</th>
                   <th>Durum</th>
                   <th>Kaynak</th>
-                  <th>Tarih & Saat</th>
+                  <th>Tarih & saat</th>
                   <th>İşlem</th>
                 </tr>
               </thead>
@@ -529,7 +529,7 @@ export default function SalesActivityPage() {
                             onClick={() => navigate(`/customers/${m.customer_id}`)}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '3px 8px', fontSize: '12px' }}
                           >
-                            <FiExternalLink size={12} /> Sohbet Detayı
+                            <FiExternalLink size={12} /> Sohbet detayı
                           </button>
                         ) : (
                           <button
@@ -568,7 +568,7 @@ export default function SalesActivityPage() {
           {pipeline && (
             <div className="card mb-6">
               <div className="card-header">
-                <h3 className="card-title">Pipeline Özeti</h3>
+                <h3 className="card-title">Pipeline özeti</h3>
                 <span className="text-xs text-muted">Toplam: {pipeline.total}</span>
               </div>
               <div className="stat-grid stat-grid-7" style={{ gridTemplateColumns: 'repeat(7, 1fr)' }}>
@@ -591,7 +591,7 @@ export default function SalesActivityPage() {
               ))}
             </div>
             <button className="btn btn-primary" onClick={() => setShowPipelineModal(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              <FiPlus size={16} /> Yeni Ziyaret / Fırsat Kaydı
+              <FiPlus size={16} /> Yeni ziyaret / fırsat kaydı
             </button>
           </div>
 
@@ -622,7 +622,7 @@ export default function SalesActivityPage() {
                     <td colSpan={6} className="empty-state" style={{ padding: '3rem', textAlign: 'center' }}>
                       <div style={{ color: '#94a3b8', fontSize: '16px', marginBottom: 6 }}>Henüz kayıtlı satış aktivitesi bulunmuyor.</div>
                       <div style={{ color: '#cbd5e1', fontSize: '13px' }}>
-                        Müşterilerle yapılan görüşmeleri kaydetmek için sağ üstteki <strong>"+ Yeni Aktivite"</strong> butonunu kullanabilirsiniz.
+                        Müşterilerle yapılan görüşmeleri kaydetmek için sağ üstteki <strong>"+ Yeni aktivite"</strong> butonunu kullanabilirsiniz.
                       </div>
                     </td>
                   </tr>
@@ -639,7 +639,7 @@ export default function SalesActivityPage() {
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 480 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h3 className="modal-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiPhone size={20} style={{ color: '#3b82f6' }} /> Telefon Görüşmesi Kaydet
+                <FiPhone size={20} style={{ color: '#3b82f6' }} /> Telefon görüşmesi kaydet
               </h3>
               <button onClick={() => setShowCallModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 4 }}>
                 <FiX size={20} />
@@ -647,7 +647,7 @@ export default function SalesActivityPage() {
             </div>
             <form onSubmit={handleSaveCall}>
               <div className="form-group">
-                <label className="form-label">Aranan / Arayan Telefon Numarası *</label>
+                <label className="form-label">Aranan / arayan telefon numarası *</label>
                 <input
                   className="form-input"
                   value={callForm.phone_number}
@@ -660,7 +660,7 @@ export default function SalesActivityPage() {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Arama Yönü</label>
+                  <label className="form-label">Arama yönü</label>
                   <select
                     className="form-select"
                     value={callForm.direction}
@@ -668,22 +668,22 @@ export default function SalesActivityPage() {
                   >
                     <option value="outbound">Giden Arama (Outbound)</option>
                     <option value="inbound">Gelen Arama (Inbound)</option>
-                    <option value="missed">Cevapsız Arama</option>
+                    <option value="missed">Cevapsız arama</option>
                   </select>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Görüşme Sonucu</label>
+                  <label className="form-label">Görüşme sonucu</label>
                   <select
                     className="form-select"
                     value={callForm.outcome}
                     onChange={e => setCallForm({ ...callForm, outcome: e.target.value })}
                   >
-                    <option value="Olumlu">Olumlu / İlgili</option>
-                    <option value="Teklif İstendi">Teklif / Proforma İstendi</option>
-                    <option value="Randevu Alındı">Ziyaret Randevusu Alındı</option>
-                    <option value="Daha Sonra Aranacak">Daha Sonra Aranacak</option>
-                    <option value="Ulaşılamadı">Ulaşılamadı / Meşgul</option>
-                    <option value="İlgilenmiyor">İlgilenmiyor / Olumsuz</option>
+                    <option value="Olumlu">Olumlu / ilgili</option>
+                    <option value="Teklif İstendi">Teklif / proforma istendi</option>
+                    <option value="Randevu Alındı">Ziyaret randevusu alındı</option>
+                    <option value="Daha Sonra Aranacak">Daha sonra aranacak</option>
+                    <option value="Ulaşılamadı">Ulaşılamadı / meşgul</option>
+                    <option value="İlgilenmiyor">İlgilenmiyor / olumsuz</option>
                   </select>
                 </div>
               </div>
@@ -714,7 +714,7 @@ export default function SalesActivityPage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Görüşme Özeti & Satış Notu</label>
+                <label className="form-label">Görüşme özeti & satış notu</label>
                 <textarea
                   className="form-textarea"
                   rows={3}
@@ -749,14 +749,14 @@ export default function SalesActivityPage() {
             </div>
 
             <div style={{ background: 'var(--bg-input)', padding: '0.75rem 1rem', borderRadius: 8, marginBottom: '1rem' }}>
-              <div className="text-xs text-muted">Arayan Telefon:</div>
+              <div className="text-xs text-muted">Arayan telefon:</div>
               <div style={{ fontWeight: 800, color: 'var(--text-heading)', fontSize: '18px' }}>{convertingCall.phone_number}</div>
               {convertingCall.notes && <div className="text-xs text-muted mt-1">Not: {convertingCall.notes}</div>}
             </div>
 
             <form onSubmit={handleConvertToLead}>
               <div className="form-group">
-                <label className="form-label">Firma Unvanı *</label>
+                <label className="form-label">Firma unvanı *</label>
                 <input
                   className="form-input"
                   required
@@ -767,12 +767,12 @@ export default function SalesActivityPage() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Yetkili / İrtibat Kişisi</label>
+                <label className="form-label">Yetkili / irtibat kişisi</label>
                 <input
                   className="form-input"
                   value={leadForm.contact_name}
                   onChange={e => setLeadForm({ ...leadForm, contact_name: e.target.value })}
-                  placeholder="Örn: Ahmet Yılmaz (Firma Sahibi)"
+                  placeholder="Örn: Ahmet Yılmaz (firma sahibi)"
                 />
               </div>
 
@@ -801,7 +801,7 @@ export default function SalesActivityPage() {
                     className="form-input"
                     value={leadForm.district}
                     onChange={e => setLeadForm({ ...leadForm, district: e.target.value })}
-                    placeholder="Tekkeköy, Merkez vb."
+                    placeholder="Tekkeköy, merkez vb."
                   />
                 </div>
               </div>
@@ -812,7 +812,7 @@ export default function SalesActivityPage() {
                   className="form-input"
                   value={leadForm.sector}
                   onChange={e => setLeadForm({ ...leadForm, sector: e.target.value })}
-                  placeholder="Nakliye, Gıda Dağıtım, İnşaat..."
+                  placeholder="Nakliye, gıda dağıtım, inşaat..."
                 />
               </div>
 
@@ -831,7 +831,7 @@ export default function SalesActivityPage() {
       {showAdd && (
         <div className="modal-overlay" onClick={() => setShowAdd(false)}>
           <div className="modal" onClick={e => e.stopPropagation()}>
-            <h3 className="modal-title">Yeni Satış Aktivitesi</h3>
+            <h3 className="modal-title">Yeni satış aktivitesi</h3>
             <form onSubmit={handleAdd}>
               <div className="form-group">
                 <label className="form-label">Müşteri *</label>
@@ -864,7 +864,7 @@ export default function SalesActivityPage() {
                 <textarea className="form-textarea" value={form.message_content} onChange={e => setForm({ ...form, message_content: e.target.value })} />
               </div>
               <div className="form-group">
-                <label className="form-label">Sonraki Takip Tarihi</label>
+                <label className="form-label">Sonraki takip tarihi</label>
                 <input className="form-input" type="date" value={form.next_follow_up} onChange={e => setForm({ ...form, next_follow_up: e.target.value })} />
               </div>
               <div className="modal-actions">

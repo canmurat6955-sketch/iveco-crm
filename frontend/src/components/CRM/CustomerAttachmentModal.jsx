@@ -7,12 +7,12 @@ import { crmApi } from '../../api/client';
 import VoiceInputButton from '../common/VoiceInputButton';
 
 const CATEGORIES = [
-  { id: 'fleet_photo', label: 'Araç & Filo', icon: '', color: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
+  { id: 'fleet_photo', label: 'Araç & filo', icon: '', color: 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300' },
   { id: 'business_card', label: 'Kartvizit', icon: '', color: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' },
-  { id: 'tax_plate', label: 'Vergi Levhası & Ruhsat', icon: '', color: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
-  { id: 'trade_in_photo', label: 'Takas / Ekspertiz', icon: '', color: 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' },
-  { id: 'facility', label: 'Tesis & Garaj', icon: '', color: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' },
-  { id: 'general', label: 'Genel Evrak', icon: '', color: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+  { id: 'tax_plate', label: 'Vergi levhası & ruhsat', icon: '', color: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' },
+  { id: 'trade_in_photo', label: 'Takas / ekspertiz', icon: '', color: 'bg-purple-50 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300' },
+  { id: 'facility', label: 'Tesis & garaj', icon: '', color: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' },
+  { id: 'general', label: 'Genel evrak', icon: '', color: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
 ];
 
 export default function CustomerAttachmentModal({ 
@@ -137,7 +137,7 @@ export default function CustomerAttachmentModal({
             <div className="flex items-center gap-2">
               <span className="text-xl"></span>
               <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
-                Müşteri Fotoğraf & Belge Arşivi
+                Müşteri fotoğraf & belge arşivi
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-sm sm:max-w-md">
@@ -174,7 +174,7 @@ export default function CustomerAttachmentModal({
             }`}
           >
             <FiPlus className="w-4 h-4" />
-            Yeni Fotoğraf / Belge Ekle
+            Yeni fotoğraf / belge ekle
           </button>
         </div>
 
@@ -243,7 +243,7 @@ export default function CustomerAttachmentModal({
                     className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-md transition-all"
                   >
                     <FiCamera className="w-4 h-4" />
-                    Kamera ile Çek / Dosya Seç
+                    Kamera ile çek / dosya seç
                   </button>
                 </div>
               ) : (
@@ -273,7 +273,7 @@ export default function CustomerAttachmentModal({
                           ) : (
                             <div className="flex flex-col items-center justify-center p-3 text-slate-400">
                               <FiFileText className="w-10 h-10 text-slate-500 mb-1" />
-                              <span className="text-[10px] uppercase font-bold tracking-wider">
+                              <span className="text-[10px] font-bold tracking-wider">
                                 {item.file_name.split('.').pop()}
                               </span>
                             </div>
@@ -332,7 +332,7 @@ export default function CustomerAttachmentModal({
               {/* Category Selector */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                  Kategori Seçin
+                  Kategori seçin
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {CATEGORIES.map(cat => (
@@ -356,7 +356,7 @@ export default function CustomerAttachmentModal({
               {/* Upload Trigger Area */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
-                  Fotoğraf / Belge Kaynağı
+                  Fotoğraf / belge kaynağı
                 </label>
                 <div className="grid grid-cols-2 gap-3">
                   {/* Camera Direct Trigger */}
@@ -369,7 +369,7 @@ export default function CustomerAttachmentModal({
                       <FiCamera className="w-6 h-6" />
                     </div>
                     <div className="text-center">
-                      <span className="text-xs font-bold block">Kamerayı Aç</span>
+                      <span className="text-xs font-bold block">Kamerayı aç</span>
                       <span className="text-[10px] text-blue-600/70 dark:text-blue-400">Anında fotoğraf çek</span>
                     </div>
                   </button>
@@ -384,7 +384,7 @@ export default function CustomerAttachmentModal({
                       <FiUploadCloud className="w-6 h-6" />
                     </div>
                     <div className="text-center">
-                      <span className="text-xs font-bold block">Galeriden / Dosyadan Seç</span>
+                      <span className="text-xs font-bold block">Galeriden / dosyadan seç</span>
                       <span className="text-[10px] text-slate-400">Resim veya PDF seç</span>
                     </div>
                   </button>
@@ -446,14 +446,14 @@ export default function CustomerAttachmentModal({
               {/* Title / Description Note with VoiceInputButton */}
               <div>
                 <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Başlık veya Not (İsteğe bağlı)
+                  Başlık veya not (isteğe bağlı)
                 </label>
                 <div className="relative flex items-center">
                   <input
                     type="text"
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="Örn: 2023 Iveco Daily Ön Kasa Hasarı, Şirket Kartviziti..."
+                    placeholder="Örn: 2023 Iveco Daily ön kasa hasarı, şirket kartviziti..."
                     className="w-full pl-3 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-800 dark:text-slate-100 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none"
                   />
                   <div className="absolute right-2">
@@ -487,7 +487,7 @@ export default function CustomerAttachmentModal({
                   ) : (
                     <>
                       <FiCheck className="w-4 h-4" />
-                      Dosyayı Kaydet
+                      Dosyayı kaydet
                     </>
                   )}
                 </button>
@@ -511,7 +511,7 @@ export default function CustomerAttachmentModal({
               onClick={(e) => e.stopPropagation()}
               className="p-2 rounded-xl bg-white/20 hover:bg-white/30 transition-all flex items-center gap-1.5 text-xs font-semibold"
             >
-              <FiExternalLink className="w-4 h-4" /> Orijinal Boyut
+              <FiExternalLink className="w-4 h-4" /> Orijinal boyut
             </a>
             <button
               onClick={() => setPreviewModalImage(null)}

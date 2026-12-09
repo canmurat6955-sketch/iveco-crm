@@ -12,7 +12,7 @@ const CATEGORY_LABELS = {
   daily_catalog: 'Daily Katalog', eurocargo_catalog: 'Eurocargo Katalog',
   sway_catalog: 'S-Way Katalog', tway_catalog: 'T-Way Katalog',
   body_solutions: 'Hazır Kasa', finance_campaign: 'Finans Kampanyası',
-  stock_vehicles: 'Stok Araçlar', offer_pdf: 'Teklif PDF',
+  stock_vehicles: 'Stok araçlar', offer_pdf: 'Teklif PDF',
 };
 
 export default function CampaignList() {
@@ -201,7 +201,7 @@ export default function CampaignList() {
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
           >
             <FiCreditCard size={15} />
-            <span>Banka Çatı Kampanyaları & Matrisler</span>
+            <span>Banka çatı kampanyaları & matrisler</span>
           </button>
           <button
             type="button"
@@ -210,7 +210,7 @@ export default function CampaignList() {
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
           >
             <FiFileText size={15} />
-            <span>Katalog & Dosya Arşivi</span>
+            <span>Katalog & dosya arşivi</span>
           </button>
         </div>
 
@@ -233,7 +233,7 @@ export default function CampaignList() {
               title="Bankadan gelen LM_EYLÜL veya HEAVY Excel tablosunu yükleyerek oranları otomatik içe aktarın"
             >
               <FiUploadCloud size={15} />
-              <span>{uploadingExcel ? 'İçe Aktarılıyor...' : 'Kampanya Exceli Yükle (.xlsx)'}</span>
+              <span>{uploadingExcel ? 'İçe aktarılıyor...' : 'Kampanya exceli yükle (.xlsx)'}</span>
             </button>
             <button
               type="button"
@@ -242,12 +242,12 @@ export default function CampaignList() {
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
               <FiPlus size={15} />
-              <span>+ Yeni Matris Ekle</span>
+              <span>+ Yeni matris ekle</span>
             </button>
           </div>
         ) : (
           <button className="btn btn-primary btn-sm" onClick={() => setShowAdd(true)}>
-            + Yeni Dosya Yükle
+            + Yeni dosya yükle
           </button>
         )}
       </div>
@@ -264,7 +264,7 @@ export default function CampaignList() {
                 className={`btn btn-sm ${!financingGroupFilter ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setFinancingGroupFilter('')}
               >
-                Tüm Gruplar
+                Tüm gruplar
               </button>
               <button
                 className={`btn btn-sm ${financingGroupFilter === 'light_medium' ? 'btn-primary' : 'btn-secondary'}`}
@@ -276,7 +276,7 @@ export default function CampaignList() {
                 className={`btn btn-sm ${financingGroupFilter === 'heavy' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setFinancingGroupFilter('heavy')}
               >
-                HEAVY (S-Way, T-Way, X-Way)
+                Heavy (S-Way, T-Way, X-Way)
               </button>
             </div>
             <div style={{ fontSize: '13px', color: 'var(--text-muted)' }}>
@@ -317,7 +317,7 @@ export default function CampaignList() {
                       padding: '3px 8px',
                       borderRadius: 6
                     }}>
-                      IVECO Daily Şasi (35C16 / 70C)
+                      IVECO Daily şasi (35C16 / 70C)
                     </span>
                     <span style={{
                       background: 'rgba(245, 158, 11, 0.15)',
@@ -327,11 +327,11 @@ export default function CampaignList() {
                       padding: '3px 8px',
                       borderRadius: 6
                     }}>
-                      Kuveyt Türk 6 Ay Ödemesiz Bayi Katkılı
+                      Kuveyt Türk 6 ay ödemesiz bayi katkılı
                     </span>
                   </div>
                   <h3 style={{ fontSize: '18px', fontWeight: 800, margin: '6px 0 2px 0', color: 'var(--text-heading)' }}>
-                    Kampanya İletilen ve Okunan Firmalar ({recipients.length} Firma)
+                    Kampanya iletilen ve okunan firmalar ({recipients.length} firma)
                   </h3>
                   <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: 0 }}>
                     Samsun bölgesi ambar, kargo ve lojistik firmalarına WhatsApp üzerinden görsel ve resmi kampanya mesajı iletildi. Tüm firmalar tarafından çift tık ile okundu.
@@ -346,7 +346,7 @@ export default function CampaignList() {
                     style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.75rem', borderColor: '#10b981', color: '#10b981' }}
                   >
                     <FiEye size={13} />
-                    <span>Kampanya Görselini Gör</span>
+                    <span>Kampanya görselini gör</span>
                   </button>
                   <button
                     type="button"
@@ -355,7 +355,7 @@ export default function CampaignList() {
                     style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '0.75rem' }}
                   >
                     {showRecipients ? <FiChevronUp size={14} /> : <FiChevronDown size={14} />}
-                    <span>{showRecipients ? 'Listeyi Gizle' : `Firmaları Göster (${recipients.length})`}</span>
+                    <span>{showRecipients ? 'Listeyi gizle' : `Firmaları göster (${recipients.length})`}</span>
                   </button>
                 </div>
               </div>
@@ -378,11 +378,11 @@ export default function CampaignList() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   <span style={{ fontSize: '18px' }}></span>
                   <span>
-                    <strong>İletilen Resmi Mesaj:</strong> "Ben IVECO ERC Samsun Otomotiv Satış Sorumlusu Can Murat. Sizin için hazırladığımız avantajlı IVECO Daily Şasi kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım."
+                    <strong>İletilen resmi mesaj:</strong> "Ben IVECO ERC Samsun Otomotiv Satış Sorumlusu Can Murat. Sizin için hazırladığımız avantajlı IVECO Daily Şasi kampanyamızı sizinle paylaşmak istedim. Düşünürseniz detayları ve araç özelliklerini görüşmekten memnuniyet duyarım."
                   </span>
                 </div>
                 <div style={{ fontSize: '12px', color: '#10b981', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <span>Satış Sorumlusu Can Murat (0544 622 59 31)</span> • <span>Eki: Kuveyt Türk Taksit Tablosu</span>
+                  <span>Satış Sorumlusu Can Murat (0544 622 59 31)</span> • <span>Eki: Kuveyt Türk taksit tablosu</span>
                 </div>
               </div>
 
@@ -458,7 +458,7 @@ export default function CampaignList() {
                         fontSize: '12px'
                       }}>
                         <span style={{ color: '#10b981', fontWeight: 600 }}>
-                          Teklif Aşaması (%{r.potential_score || 80})
+                          Teklif aşaması (%{r.potential_score || 80})
                         </span>
                         <span style={{ color: '#38bdf8', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                           Müşteri Kartı <FiExternalLink size={11} />
@@ -496,7 +496,7 @@ export default function CampaignList() {
                             background: isHeavy ? '#fef3c7' : '#e0f2fe',
                             color: isHeavy ? '#92400e' : '#0369a1'
                           }}>
-                            {isHeavy ? 'HEAVY (Ağır Vasıta)' : 'L&M (Daily & Eurocargo)'}
+                            {isHeavy ? 'Heavy (ağır vasıta)' : 'L&M (Daily & Eurocargo)'}
                           </span>
                           <span style={{
                             fontSize: '11px',
@@ -535,8 +535,8 @@ export default function CampaignList() {
                         <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem' }}>
                           <thead>
                             <tr style={{ background: 'var(--border-color)', opacity: 0.8, textAlign: 'left' }}>
-                              <th style={{ padding: '4px 8px' }}>Kredi Tutarı</th>
-                              <th style={{ padding: '4px 8px' }}>Vadeler & Aylık Taksitler</th>
+                              <th style={{ padding: '4px 8px' }}>Kredi tutarı</th>
+                              <th style={{ padding: '4px 8px' }}>Vadeler & aylık taksitler</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -586,7 +586,7 @@ export default function CampaignList() {
                       onClick={() => handleToggleMatrixStatus(matrix)}
                       style={{ fontSize: '12px', padding: '3px 8px' }}
                     >
-                      {matrix.is_active ? 'Pasife Al' : 'Aktif Et'}
+                      {matrix.is_active ? 'Pasife al' : 'Aktif et'}
                     </button>
                     <button
                       type="button"
@@ -603,7 +603,7 @@ export default function CampaignList() {
 
             {financingMatrices.length === 0 && !loadingMatrices && (
               <div className="empty-state" style={{ gridColumn: '1 / -1' }}>
-                <p>Kayıtlı çatı finansman matrisi bulunamadı. "Kampanya Exceli Yükle" butonuyla banka tablonuzu aktarabilirsiniz.</p>
+                <p>Kayıtlı çatı finansman matrisi bulunamadı. "Kampanya exceli yükle" butonuyla banka tablonuzu aktarabilirsiniz.</p>
               </div>
             )}
           </div>
@@ -629,7 +629,7 @@ export default function CampaignList() {
               <div key={c.id} className="card" style={{ position: 'relative' }}>
                 <div className="flex items-center justify-between mb-4">
                   <span className="badge badge-blue">{CATEGORY_LABELS[c.category] || c.category}</span>
-                  {c.validity_end && new Date(c.validity_end) < new Date() && <span className="badge badge-red">Süresi Doldu</span>}
+                  {c.validity_end && new Date(c.validity_end) < new Date() && <span className="badge badge-red">Süresi doldu</span>}
                 </div>
                 <h4 className="font-semibold mb-4" style={{ fontSize: 'var(--font-size-md)' }}>{c.title}</h4>
                 {c.description && <p className="text-sm text-muted mb-4">{c.description}</p>}
@@ -665,7 +665,7 @@ export default function CampaignList() {
       {showAdd && (
         <div className="modal-overlay" onClick={() => setShowAdd(false)}>
           <div className="modal" onClick={e => e.stopPropagation()}>
-            <h3 className="modal-title">Yeni Kampanya / Katalog</h3>
+            <h3 className="modal-title">Yeni kampanya / katalog</h3>
             <form onSubmit={handleAddCatalog}>
               <div className="form-group">
                 <label className="form-label">Başlık *</label>
@@ -689,11 +689,11 @@ export default function CampaignList() {
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Geçerlilik Başlangıç</label>
+                  <label className="form-label">Geçerlilik başlangıç</label>
                   <input className="form-input" type="date" value={form.validity_start} onChange={e => setForm({ ...form, validity_start: e.target.value })} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Geçerlilik Bitiş</label>
+                  <label className="form-label">Geçerlilik bitiş</label>
                   <input className="form-input" type="date" value={form.validity_end} onChange={e => setForm({ ...form, validity_end: e.target.value })} />
                 </div>
               </div>
@@ -714,11 +714,11 @@ export default function CampaignList() {
       {showAddMatrix && (
         <div className="modal-overlay" onClick={() => setShowAddMatrix(false)}>
           <div className="modal" style={{ maxWidth: '600px' }} onClick={e => e.stopPropagation()}>
-            <h3 className="modal-title">Yeni Banka Çatı Kampanyası</h3>
+            <h3 className="modal-title">Yeni banka çatı kampanyası</h3>
             <form onSubmit={handleSaveManualMatrix}>
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Banka Adı *</label>
+                  <label className="form-label">Banka adı *</label>
                   <input
                     className="form-input"
                     required
@@ -728,41 +728,41 @@ export default function CampaignList() {
                   />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Araç Grubu *</label>
+                  <label className="form-label">Araç grubu *</label>
                   <select
                     className="form-select"
                     value={matrixForm.vehicle_group}
                     onChange={e => setMatrixForm({ ...matrixForm, vehicle_group: e.target.value })}
                   >
                     <option value="light_medium">L&M (Daily & Eurocargo)</option>
-                    <option value="heavy">HEAVY (S-Way, T-Way, X-Way)</option>
+                    <option value="heavy">Heavy (S-Way, T-Way, X-Way)</option>
                   </select>
                 </div>
               </div>
 
               <div className="form-group">
-                <label className="form-label">Kampanya Başlığı *</label>
+                <label className="form-label">Kampanya başlığı *</label>
                 <input
                   className="form-input"
                   required
                   value={matrixForm.campaign_name}
                   onChange={e => setMatrixForm({ ...matrixForm, campaign_name: e.target.value })}
-                  placeholder="Örn: 6 Ay Ödemesiz - Bayi Katkılı Kampanya"
+                  placeholder="Örn: 6 ay ödemesiz - bayi katkılı kampanya"
                 />
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Geçerli Modeller</label>
+                  <label className="form-label">Geçerli modeller</label>
                   <input
                     className="form-input"
                     value={matrixForm.applicable_models}
                     onChange={e => setMatrixForm({ ...matrixForm, applicable_models: e.target.value })}
-                    placeholder="Örn: Daily 35 Şasi & Van"
+                    placeholder="Örn: Daily 35 şasi & van"
                   />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Geçerlilik Dönemi</label>
+                  <label className="form-label">Geçerlilik dönemi</label>
                   <input
                     className="form-input"
                     value={matrixForm.validity_period}
@@ -817,7 +817,7 @@ export default function CampaignList() {
           }} onClick={e => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
               <div style={{ fontWeight: 800, fontSize: '1rem', color: 'var(--text-heading)' }}>
-                Kuveyt Türk 6 Ay Ödemesiz - Bayi Katkılı Kampanya Tablosu
+                Kuveyt Türk 6 ay ödemesiz - bayi katkılı kampanya tablosu
               </div>
               <button
                 type="button"
@@ -831,7 +831,7 @@ export default function CampaignList() {
             <div style={{ overflow: 'auto', textAlign: 'center', background: '#000', borderRadius: 8, padding: 8 }}>
               <img
                 src={previewImage}
-                alt="Kampanya Tablosu"
+                alt="Kampanya tablosu"
                 style={{ maxWidth: '100%', maxHeight: '72vh', objectFit: 'contain', borderRadius: 4 }}
               />
             </div>

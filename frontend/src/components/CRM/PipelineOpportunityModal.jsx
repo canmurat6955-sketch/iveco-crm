@@ -13,19 +13,19 @@ const TARGET_PROVINCES = [
 ];
 
 const STAGES = [
-  { key: 'lead', label: 'Potansiyel (Lead)', color: '#38bdf8' },
+  { key: 'lead', label: 'Potansiyel (lead)', color: '#38bdf8' },
   { key: 'contact', label: 'İlk Temas & Ziyaret', color: '#60a5fa' },
-  { key: 'proposal', label: 'Teklif & Proforma', color: '#fbbf24' },
-  { key: 'negotiation', label: 'Ticari Pazarlık', color: '#fb923c' },
-  { key: 'won', label: 'Satış / Teslimat', color: '#34d399' },
-  { key: 'lost', label: 'Arşiv / İptal', color: '#cbd5e1' },
+  { key: 'proposal', label: 'Teklif & proforma', color: '#fbbf24' },
+  { key: 'negotiation', label: 'Ticari pazarlık', color: '#fb923c' },
+  { key: 'won', label: 'Satış / teslimat', color: '#34d399' },
+  { key: 'lost', label: 'Arşiv / iptal', color: '#cbd5e1' },
 ];
 
 const ACTIVITY_TYPES = [
-  { key: 'visit', label: 'Yüz Yüze Ziyaret' },
-  { key: 'call', label: 'Telefon Görüşmesi' },
+  { key: 'visit', label: 'Yüz yüze ziyaret' },
+  { key: 'call', label: 'Telefon görüşmesi' },
   { key: 'whatsapp', label: 'WhatsApp İletişimi' },
-  { key: 'meeting', label: 'Bayi / Showroom Toplantısı' },
+  { key: 'meeting', label: 'Bayi / showroom toplantısı' },
   { key: 'email', label: 'E-posta' },
 ];
 
@@ -228,7 +228,7 @@ export default function PipelineOpportunityModal({
           phone: newCustomer.phone.trim() || undefined,
           sector: newCustomer.sector.trim() || undefined,
           pipeline_stage: pipelineStage,
-          pipeline_note: notes ? `${possibleVehicle ? `[${possibleVehicle}] ` : ''}${notes}` : (possibleVehicle ? `İlgilenilen: ${possibleVehicle}` : 'Yeni Pipeline Fırsatı'),
+          pipeline_note: notes ? `${possibleVehicle ? `[${possibleVehicle}] ` : ''}${notes}` : (possibleVehicle ? `İlgilenilen: ${possibleVehicle}` : 'Yeni pipeline fırsatı'),
           potential_score: pipelineStage === 'proposal' ? 95 : (pipelineStage === 'contact' ? 75 : 60),
           potential_level: pipelineStage === 'proposal' ? 'very_high' : 'high',
           last_contact_date: visitDate,
@@ -257,7 +257,7 @@ export default function PipelineOpportunityModal({
         // ── Mevcut Müşteri İse Pipeline Aşamasını ve Notunu Güncelle ──
         const updatePayload = {
           pipeline_stage: pipelineStage,
-          pipeline_note: notes ? `${possibleVehicle ? `[${possibleVehicle}] ` : ''}${notes}` : (possibleVehicle ? `İlgilenilen: ${possibleVehicle}` : selectedCustomer.pipeline_note || 'Pipeline Fırsatı'),
+          pipeline_note: notes ? `${possibleVehicle ? `[${possibleVehicle}] ` : ''}${notes}` : (possibleVehicle ? `İlgilenilen: ${possibleVehicle}` : selectedCustomer.pipeline_note || 'Pipeline fırsatı'),
           last_contact_date: visitDate,
           potential_score: Math.max(selectedCustomer.potential_score || 0, pipelineStage === 'proposal' ? 95 : (pipelineStage === 'contact' ? 75 : 60)),
         };
@@ -270,9 +270,9 @@ export default function PipelineOpportunityModal({
       // ── ADIM 2: Resmi Ziyaret & Aktivite Kaydını Oluştur ──
       const vehicleSummary = [
         vehicleCount && possibleVehicle ? `${vehicleCount} Adet ${possibleVehicle}` : possibleVehicle,
-        isHeavyVehicle ? 'Ağır Vasıta (S-Way)' : null,
+        isHeavyVehicle ? 'Ağır vasıta (S-Way)' : null,
         is7TonDaily === 'evet' ? '7 Ton Daily' : null,
-        targetFleet ? `Hedef Filo: ${targetFleet}` : null
+        targetFleet ? `Hedef filo: ${targetFleet}` : null
       ].filter(Boolean).join(' | ');
 
       const chosenContact = contacts.find(c => String(c.id) === String(selectedContactId));
@@ -280,7 +280,7 @@ export default function PipelineOpportunityModal({
 
       const finalNotesParts = [
         contactLabel,
-        vehicleSummary ? `Olası Araç: ${vehicleSummary}` : null,
+        vehicleSummary ? `Olası araç: ${vehicleSummary}` : null,
         notes ? `Açıklama: ${notes}` : null
       ].filter(Boolean);
 
@@ -370,7 +370,7 @@ export default function PipelineOpportunityModal({
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#f8fafc' }}>
-                Pipeline / Ziyaret Yeni
+                Pipeline / ziyaret yeni
               </h3>
               <p style={{ margin: 0, fontSize: 11, color: '#94a3b8' }}>
                 Müşteri fırsatı ve saha görüşme kaydı
@@ -395,7 +395,7 @@ export default function PipelineOpportunityModal({
                 padding: '6px 14px'
               }}
             >
-              <FiCheck size={16} /> Devam & Kaydet
+              <FiCheck size={16} /> Devam & kaydet
             </button>
             <button
               type="button"
@@ -450,7 +450,7 @@ export default function PipelineOpportunityModal({
                 transition: 'all 0.15s ease'
               }}
             >
-              <FiSearch size={15} /> Mevcut Müşterilerde Ara
+              <FiSearch size={15} /> Mevcut müşterilerde ara
             </button>
             <button
               type="button"
@@ -472,7 +472,7 @@ export default function PipelineOpportunityModal({
                 transition: 'all 0.15s ease'
               }}
             >
-              <FiUserPlus size={15} /> Yeni Müşteri Kaydı Aç
+              <FiUserPlus size={15} /> Yeni müşteri kaydı aç
             </button>
           </div>
 
@@ -507,7 +507,7 @@ export default function PipelineOpportunityModal({
                         {selectedCustomer.company_name}
                       </div>
                       <div style={{ fontSize: 12, color: '#93c5fd', display: 'flex', gap: 12, marginTop: 2 }}>
-                        <span>{selectedCustomer.city || 'Şehir Yok'} {selectedCustomer.district ? `/ ${selectedCustomer.district}` : ''}</span>
+                        <span>{selectedCustomer.city || 'Şehir yok'} {selectedCustomer.district ? `/ ${selectedCustomer.district}` : ''}</span>
                         {selectedCustomer.phone && <span>{selectedCustomer.phone}</span>}
                         {selectedCustomer.sector && <span>{selectedCustomer.sector}</span>}
                       </div>
@@ -556,7 +556,7 @@ export default function PipelineOpportunityModal({
                         setCustomerMode('new');
                         setNewCustomer(prev => ({ ...prev, company_name: searchQuery }));
                       }}
-                      title="Yeni Müşteri Ekle"
+                      title="Yeni müşteri ekle"
                       style={{
                         padding: '0 14px',
                         borderRadius: 8,
@@ -693,7 +693,7 @@ export default function PipelineOpportunityModal({
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
                 <span style={{ fontSize: 13, fontWeight: 700, color: '#6ee7b7', display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <FiUserPlus size={15} /> Yeni Müşteri Bilgileri
+                  <FiUserPlus size={15} /> Yeni müşteri bilgileri
                 </span>
                 <span style={{ fontSize: 11, color: '#94a3b8' }}>
                   Kaydedildiğinde CRM veritabanına eklenecektir
@@ -702,7 +702,7 @@ export default function PipelineOpportunityModal({
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
                 <div style={{ gridColumn: 'span 2' }}>
-                  <label className="form-label" style={{ fontSize: 12 }}>Firma Ünvanı *</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Firma ünvanı *</label>
                   <input
                     type="text"
                     required={customerMode === 'new'}
@@ -725,7 +725,7 @@ export default function PipelineOpportunityModal({
                     {TARGET_PROVINCES.map(p => (
                       <option key={p} value={p}>{p}</option>
                     ))}
-                    <option value="Diğer">Diğer İl</option>
+                    <option value="Diğer">Diğer il</option>
                   </select>
                 </div>
 
@@ -734,7 +734,7 @@ export default function PipelineOpportunityModal({
                   <input
                     type="text"
                     className="form-input"
-                    placeholder="Örn: Tekkeköy, Merkez"
+                    placeholder="Örn: Tekkeköy, merkez"
                     value={newCustomer.district}
                     onChange={e => setNewCustomer({ ...newCustomer, district: e.target.value })}
                     style={{ fontSize: 13 }}
@@ -758,7 +758,7 @@ export default function PipelineOpportunityModal({
                   <input
                     type="text"
                     className="form-input"
-                    placeholder="Gıda, Nakliye, Hafriyat, İnşaat..."
+                    placeholder="Gıda, nakliye, hafriyat, inşaat..."
                     value={newCustomer.sector}
                     onChange={e => setNewCustomer({ ...newCustomer, sector: e.target.value })}
                     style={{ fontSize: 13 }}
@@ -766,7 +766,7 @@ export default function PipelineOpportunityModal({
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: 12 }}>Yetkili Kişi Adı</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Yetkili kişi adı</label>
                   <input
                     type="text"
                     className="form-input"
@@ -778,11 +778,11 @@ export default function PipelineOpportunityModal({
                 </div>
 
                 <div>
-                  <label className="form-label" style={{ fontSize: 12 }}>Yetkili Rolü</label>
+                  <label className="form-label" style={{ fontSize: 12 }}>Yetkili rolü</label>
                   <input
                     type="text"
                     className="form-input"
-                    placeholder="Firma Sahibi, Filo Müdürü..."
+                    placeholder="Firma sahibi, filo müdürü..."
                     value={newCustomer.initial_contact_role}
                     onChange={e => setNewCustomer({ ...newCustomer, initial_contact_role: e.target.value })}
                     style={{ fontSize: 13 }}
@@ -815,7 +815,7 @@ export default function PipelineOpportunityModal({
                     gap: 4
                   }}
                 >
-                  <FiPlus size={13} /> {showAddContact ? 'Yetkili Ekle İptal' : 'Yeni Yetkili Ekle'}
+                  <FiPlus size={13} /> {showAddContact ? 'Yetkili ekle iptal' : 'Yeni yetkili ekle'}
                 </button>
               </div>
 
@@ -839,7 +839,7 @@ export default function PipelineOpportunityModal({
                 <button
                   type="button"
                   onClick={() => setShowAddContact(true)}
-                  title="Yeni Yetkili Ekle"
+                  title="Yeni yetkili ekle"
                   style={{
                     padding: '0 12px',
                     borderRadius: 8,
@@ -871,7 +871,7 @@ export default function PipelineOpportunityModal({
                   <input
                     type="text"
                     className="form-input"
-                    placeholder="Yetkili Adı *"
+                    placeholder="Yetkili adı *"
                     value={newContact.contact_name}
                     onChange={e => setNewContact({ ...newContact, contact_name: e.target.value })}
                     style={{ flex: 2, minWidth: 140, fontSize: 12 }}
@@ -887,7 +887,7 @@ export default function PipelineOpportunityModal({
                   <input
                     type="text"
                     className="form-input"
-                    placeholder="Görevi (Firma Sahibi vb.)"
+                    placeholder="Görevi (firma sahibi vb.)"
                     value={newContact.role}
                     onChange={e => setNewContact({ ...newContact, role: e.target.value })}
                     style={{ flex: 2, minWidth: 120, fontSize: 12 }}
@@ -916,7 +916,7 @@ export default function PipelineOpportunityModal({
           }}>
             {/* Ziyaret Tarihi */}
             <div>
-              <label className="form-label" style={{ fontSize: 12 }}>* Ziyaret / Görüşme Tarihi</label>
+              <label className="form-label" style={{ fontSize: 12 }}>* Ziyaret / görüşme tarihi</label>
               <input
                 type="date"
                 required
@@ -929,7 +929,7 @@ export default function PipelineOpportunityModal({
 
             {/* Sonraki Ziyaret / Takip Tarihi */}
             <div>
-              <label className="form-label" style={{ fontSize: 12 }}>Sonraki Ziyaret / Takip Tarihi</label>
+              <label className="form-label" style={{ fontSize: 12 }}>Sonraki ziyaret / takip tarihi</label>
               <input
                 type="date"
                 className="form-input"
@@ -941,7 +941,7 @@ export default function PipelineOpportunityModal({
 
             {/* Pipeline Aşaması (Durum) */}
             <div>
-              <label className="form-label" style={{ fontSize: 12 }}>* Pipeline Durumu</label>
+              <label className="form-label" style={{ fontSize: 12 }}>* Pipeline durumu</label>
               <select
                 className="form-select"
                 value={pipelineStage}
@@ -958,7 +958,7 @@ export default function PipelineOpportunityModal({
 
             {/* Ziyaret / Görüşme Tipi */}
             <div>
-              <label className="form-label" style={{ fontSize: 12 }}>* Ziyaret / Görüşme Tipi</label>
+              <label className="form-label" style={{ fontSize: 12 }}>* Ziyaret / görüşme tipi</label>
               <select
                 className="form-select"
                 value={activityType}
@@ -981,7 +981,7 @@ export default function PipelineOpportunityModal({
                 style={{ fontSize: 13 }}
               >
                 <option value="">Belirlenmedi (Sonra Değerlendir)</option>
-                <option value="A">A-Segment (Yüksek Öncelikli Filo)</option>
+                <option value="A">A-Segment (yüksek öncelikli filo)</option>
                 <option value="B">B-Segment (Aktif Ticari Müşteri)</option>
                 <option value="C">C-Segment (Standart Potansiyel)</option>
                 <option value="D">D-Segment (Takipte)</option>
@@ -1025,11 +1025,11 @@ export default function PipelineOpportunityModal({
             </div>
 
             <div>
-              <label className="form-label" style={{ fontSize: 12 }}>Amaçlanan Filo / Mevcut Park</label>
+              <label className="form-label" style={{ fontSize: 12 }}>Amaçlanan filo / mevcut park</label>
               <input
                 type="text"
                 className="form-input"
-                placeholder="Örn: 5 Araçlık Dağıtım Parkı"
+                placeholder="Örn: 5 araçlık dağıtım parkı"
                 value={targetFleet}
                 onChange={e => setTargetFleet(e.target.value)}
                 style={{ fontSize: 13 }}
@@ -1037,7 +1037,7 @@ export default function PipelineOpportunityModal({
             </div>
 
             <div>
-              <label className="form-label" style={{ fontSize: 12 }}>7 Ton Daily ile İlgili</label>
+              <label className="form-label" style={{ fontSize: 12 }}>7 ton Daily ile ilgili</label>
               <select
                 className="form-select"
                 value={is7TonDaily}
@@ -1070,7 +1070,7 @@ export default function PipelineOpportunityModal({
             </label>
 
             <div style={{ fontSize: 12, color: '#94a3b8' }}>
-              Satış Sorumlusu: <strong style={{ color: '#93c5fd' }}>{user?.full_name || 'King Temsilcisi'}</strong>
+              Satış Sorumlusu: <strong style={{ color: '#93c5fd' }}>{user?.full_name || 'King temsilcisi'}</strong>
             </div>
           </div>
 
@@ -1081,7 +1081,7 @@ export default function PipelineOpportunityModal({
                 * Açıklama / Görüşme Notları
               </label>
               <span style={{ fontSize: 11, color: notes.length < 50 ? '#f59e0b' : '#34d399', fontWeight: 600 }}>
-                Açıklama Uzunluk: {notes.length}
+                Açıklama uzunluk: {notes.length}
               </span>
             </div>
             <textarea
@@ -1131,7 +1131,7 @@ export default function PipelineOpportunityModal({
               }}
             >
               <FiCheck size={16} />
-              {saving ? 'Kaydediliyor...' : 'Fırsatı & Ziyareti Kaydet'}
+              {saving ? 'Kaydediliyor...' : 'Fırsatı & ziyareti kaydet'}
             </button>
           </div>
 

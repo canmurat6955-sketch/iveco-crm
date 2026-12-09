@@ -173,9 +173,9 @@ export default function CustomerDetail() {
     const secKey = getEffectiveVipSector();
     const sectorTitles = {
       gida_frigo: 'Gıda & Soğuk Zincir Dağıtım',
-      kargo_dagitim: 'Kargo, Dağıtım & Nakliye',
-      insaat_malzeme: 'İnşaat, Nalbur & Sanayi',
-      tarim_yem: 'Tarım, Yem & Tonajlı Taşımacılık',
+      kargo_dagitim: 'Kargo, dağıtım & nakliye',
+      insaat_malzeme: 'İnşaat, nalbur & sanayi',
+      tarim_yem: 'Tarım, yem & tonajlı taşımacılık',
       oto_kurtarma: 'Oto Kurtarma & Yol Yardım',
       hafriyat_santiye: 'Hafriyat & Şantiye',
       agir_nakliye: 'Uzun Yol & Uluslararası Lojistik'
@@ -439,12 +439,12 @@ export default function CustomerDetail() {
   const handleCreateActivityFromInterest = (inter) => {
     const vTitle = inter.vehicle?.display_title || `${inter.vehicle?.vehicle_group} ${inter.vehicle?.model_code}`;
     const tfLabel = {
-      immediate: 'Hemen Alıcı',
-      '0_30_days': '0-30 Gün İçi',
-      '1_3_months': '1-3 Ay İçi',
+      immediate: 'Hemen alıcı',
+      '0_30_days': '0-30 gün içi',
+      '1_3_months': '1-3 ay içi',
       '3_6_months': '3-6 Ay',
       '6_12_months': '6-12 Ay',
-      unknown: 'Tarih Belirsiz'
+      unknown: 'Tarih belirsiz'
     }[inter.purchase_timeframe] || inter.purchase_timeframe;
 
     setCallForm({
@@ -586,7 +586,7 @@ export default function CustomerDetail() {
   return (
     <div className="animate-in">
       <button className="btn btn-secondary mb-6" onClick={() => navigate('/customers')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-        <FiArrowLeft size={16} /> Müşteri Listesi
+        <FiArrowLeft size={16} /> Müşteri listesi
       </button>
 
       <div className="cd-main-grid" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)', gap: '1.5rem' }}>
@@ -613,7 +613,7 @@ export default function CustomerDetail() {
                                     customer.pipeline_stage === 'proposal' ? 'negotiation' : 'won';
                   try {
                     await crmApi.updateCustomer(id, { pipeline_stage: nextStage });
-                    toast.success(`Pipeline aşaması güncellendi: ${nextStage.toUpperCase()}`);
+                    toast.success(`Pipeline aşaması güncellendi: ${nextStage}`);
                     crmApi.getCustomer(id).then(r => setCustomer(r.data));
                   } catch { toast.error('Güncellenemedi'); }
                 }}
@@ -626,7 +626,7 @@ export default function CustomerDetail() {
                 }}
                 title="Tıklayarak Pipeline aşamasını ilerletebilirsiniz"
               >
-                <FiLayers size={14} /> {customer.pipeline_stage ? `Aşama: ${customer.pipeline_stage.toUpperCase()}` : '+ Pipeline\'a Ekle'}
+                <FiLayers size={14} /> {customer.pipeline_stage ? `Aşama: ${customer.pipeline_stage}` : '+ Pipeline\'a ekle'}
               </button>
 
               {customer.phone && (
@@ -660,7 +660,7 @@ export default function CustomerDetail() {
                 }}
                 title="Bu müşteri için resmi proforma teklifi hazırla"
               >
-                <FiFileText size={14} /> Proforma Düzenle
+                <FiFileText size={14} /> Proforma düzenle
               </button>
 
               <button
@@ -677,7 +677,7 @@ export default function CustomerDetail() {
                 }}
                 title="Şasi, kasa boyutları ve istiap hesaplayıcısını bu müşteri için aç"
               >
-                <FiTruck size={14} /> Şasi & Kasa Seçici
+                <FiTruck size={14} /> Şasi & kasa seçici
               </button>
 
               <div style={{
@@ -710,14 +710,14 @@ export default function CustomerDetail() {
                   title="Müşteriye gidecek VIP portal linkinde hangi sektör araçlarının süzüleceğini seçin"
                 >
                   <option value="auto">Otomatik Sektör ({detectCustomerSectorKey(customer) === 'all' ? 'Tümü' : detectCustomerSectorKey(customer)})</option>
-                  <option value="all">Tüm İş Kolları</option>
-                  <option value="gida_frigo">Gıda & Soğuk Zincir</option>
-                  <option value="kargo_dagitim">Kargo, Dağıtım & Nakliye</option>
-                  <option value="insaat_malzeme">İnşaat, Nalbur & Sanayi</option>
-                  <option value="tarim_yem">Tarım, Yem & Tonajlı Yük</option>
-                  <option value="oto_kurtarma">Oto Kurtarma & Yol Yardım</option>
-                  <option value="hafriyat_santiye">Hafriyat & Şantiye</option>
-                  <option value="agir_nakliye">Uzun Yol & Çekici</option>
+                  <option value="all">Tüm iş kolları</option>
+                  <option value="gida_frigo">Gıda & soğuk zincir</option>
+                  <option value="kargo_dagitim">Kargo, dağıtım & nakliye</option>
+                  <option value="insaat_malzeme">İnşaat, nalbur & sanayi</option>
+                  <option value="tarim_yem">Tarım, yem & tonajlı yük</option>
+                  <option value="oto_kurtarma">Oto kurtarma & yol yardım</option>
+                  <option value="hafriyat_santiye">Hafriyat & şantiye</option>
+                  <option value="agir_nakliye">Uzun yol & çekici</option>
                 </select>
 
                 <button
@@ -734,7 +734,7 @@ export default function CustomerDetail() {
                   }}
                   title="Müşterinin sektörüne göre filtrelenmiş VIP Portal linkini WhatsApp'tan gönder"
                 >
-                  <FiMessageSquare size={14} />  Sektöre Özel VIP Link
+                  <FiMessageSquare size={14} />  Sektöre özel VIP link
                 </button>
 
                 <button
@@ -784,7 +784,7 @@ export default function CustomerDetail() {
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'rgba(139, 92, 246, 0.12)', color: '#c084fc', border: '1px solid rgba(139, 92, 246, 0.3)', textDecoration: 'none' }}
                 title="Haritalar ile yol tarifi başlat"
               >
-                <FiNavigation size={14} /> Yol Tarifi
+                <FiNavigation size={14} /> Yol tarifi
               </a>
 
               <button className="btn btn-sm" onClick={handleDelete}
@@ -800,7 +800,7 @@ export default function CustomerDetail() {
           <div style={{ display: 'flex', gap: 6, marginBottom: 12, flexWrap: 'wrap' }}>
             {[
               { key: 'lead', label: 'Lead', color: '#38bdf8', icon: FiTarget },
-              { key: 'contact', label: 'İlk Temas', color: '#60a5fa', icon: FiPhoneCall },
+              { key: 'contact', label: 'İlk temas', color: '#60a5fa', icon: FiPhoneCall },
               { key: 'proposal', label: 'Teklif', color: '#fbbf24', icon: FiFileText },
               { key: 'negotiation', label: 'Pazarlık', color: '#fb923c', icon: FiTrendingUp },
               { key: 'won', label: 'Kazanıldı', color: '#34d399', icon: FiCheckCircle },
@@ -835,14 +835,14 @@ export default function CustomerDetail() {
 
           {/* Müşteri Segmenti (1-Tıkla Değiştir) */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 20, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: '#e2e8f0', marginRight: 4, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+            <span style={{ fontSize: '12px', fontWeight: 700, color: '#e2e8f0', marginRight: 4, letterSpacing: 0.5 }}>
               Segment:
             </span>
             {[
-              { key: 'A', label: 'A-Segment (Öncelikli)', color: '#f87171' },
-              { key: 'B', label: 'B-Segment (Aktif)', color: '#60a5fa' },
-              { key: 'C', label: 'C-Segment (Standart)', color: '#fbbf24' },
-              { key: 'D', label: 'D-Segment (Düşük)', color: '#e2e8f0' },
+              { key: 'A', label: 'A-Segment (öncelikli)', color: '#f87171' },
+              { key: 'B', label: 'B-Segment (aktif)', color: '#60a5fa' },
+              { key: 'C', label: 'C-Segment (standart)', color: '#fbbf24' },
+              { key: 'D', label: 'D-Segment (düşük)', color: '#e2e8f0' },
               { key: null, label: 'Belirlenmedi', color: '#cbd5e1' }
             ].map(seg => {
               const active = customer.segment === seg.key || (!customer.segment && seg.key === null);
@@ -853,7 +853,7 @@ export default function CustomerDetail() {
                     try {
                       await crmApi.updateCustomer(id, { segment: seg.key });
                       setCustomer(prev => ({ ...prev, segment: seg.key }));
-                      toast.success(seg.key ? `Müşteri Segmenti: ${seg.key} olarak güncellendi` : 'Segment kaldırıldı (Belirlenmedi)');
+                      toast.success(seg.key ? `Müşteri Segmenti: ${seg.key} olarak güncellendi` : 'Segment kaldırıldı (belirlenmedi)');
                     } catch {
                       toast.error('Segment güncellenemedi');
                     }
@@ -922,7 +922,7 @@ export default function CustomerDetail() {
                   className="btn btn-xs btn-secondary"
                   style={{ display: 'inline-flex', alignItems: 'center', gap: 4, color: '#10b981', borderColor: '#10b981' }}
                 >
-                  <FiEye size={12} /> İletilen Tabloyu Gör
+                  <FiEye size={12} /> İletilen tabloyu gör
                 </a>
               </div>
             </div>
@@ -930,9 +930,9 @@ export default function CustomerDetail() {
 
           <div className="form-row" style={{ gap: '2rem' }}>
             <div>
-              <div className="text-xs text-muted mb-4" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>İletişim</div>
+              <div className="text-xs text-muted mb-4" style={{ letterSpacing: 1 }}>İletişim</div>
               <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiPhone size={14} style={{ color: '#25d366' }} title="Cep Telefonu" /> 
+                <FiPhone size={14} style={{ color: '#25d366' }} title="Cep telefonu" /> 
                 {customer.phone ? (
                   <a
                     href={`tel:${customer.phone}`}
@@ -954,7 +954,7 @@ export default function CustomerDetail() {
                   >
                     {customer.landline_phone}
                   </a>
-                  <span className="badge badge-secondary" style={{ fontSize: '11px', padding: '1px 6px' }}>Sabit Hat</span>
+                  <span className="badge badge-secondary" style={{ fontSize: '11px', padding: '1px 6px' }}>Sabit hat</span>
                 </p>
               )}
               <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiMail size={14} style={{ color: 'var(--accent-amber)' }} /> {customer.email || '—'}</p>
@@ -971,20 +971,20 @@ export default function CustomerDetail() {
                     target="_blank"
                     rel="noreferrer"
                     style={{ color: '#c084fc', textDecoration: 'underline' }}
-                    title="Apple/Google Haritalarda Aç"
+                    title="Apple/Google haritalarda aç"
                   >
-                    {[customer.address, customer.district, customer.city].filter(Boolean).join(' / ') || 'Haritada Aç'} 
+                    {[customer.address, customer.district, customer.city].filter(Boolean).join(' / ') || 'Haritada aç'} 
                   </a>
                 ) : '—'}
               </p>
             </div>
             <div>
-              <div className="text-xs text-muted mb-4" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>İş Bilgileri</div>
+              <div className="text-xs text-muted mb-4" style={{ letterSpacing: 1 }}>İş bilgileri</div>
               <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiBriefcase size={14} style={{ color: 'var(--accent-blue-light)' }} /> Sektör: {customer.sector || '—'}</p>
-              <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiHash size={14} style={{ color: 'var(--accent-amber)' }} /> Vergi Dairesi: {customer.vergi_dairesi || '—'}</p>
-              <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiHash size={14} style={{ color: 'var(--accent-amber)' }} /> Vergi No: {customer.tax_number || '—'}</p>
-              <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiTruck size={14} style={{ color: 'var(--accent-green)' }} /> Mevcut Filo: {customer.current_fleet || '—'}</p>
-              <p className="text-sm" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiLayers size={14} style={{ color: 'var(--accent-purple)' }} /> Filo Büyüklüğü: {customer.estimated_fleet_size || '—'}</p>
+              <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiHash size={14} style={{ color: 'var(--accent-amber)' }} /> Vergi dairesi: {customer.vergi_dairesi || '—'}</p>
+              <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiHash size={14} style={{ color: 'var(--accent-amber)' }} /> Vergi no: {customer.tax_number || '—'}</p>
+              <p className="text-sm mb-4" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiTruck size={14} style={{ color: 'var(--accent-green)' }} /> Mevcut filo: {customer.current_fleet || '—'}</p>
+              <p className="text-sm" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiLayers size={14} style={{ color: 'var(--accent-purple)' }} /> Filo büyüklüğü: {customer.estimated_fleet_size || '—'}</p>
             </div>
           </div>
 
@@ -998,8 +998,8 @@ export default function CustomerDetail() {
             boxShadow: '0 2px 10px rgba(0, 0, 0, 0.15)'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '13px', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, color: '#60a5fa' }}>
-                <FiTruck size={17} /> İlgilenebileceği / Talep Ettiği Araç(lar)
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '13px', letterSpacing: 1, fontWeight: 700, color: '#60a5fa' }}>
+                <FiTruck size={17} /> İlgilenebileceği / talep ettiği araç(lar)
               </div>
               <button
                 type="button"
@@ -1007,7 +1007,7 @@ export default function CustomerDetail() {
                 onClick={() => { setEditingInterest(null); setShowVehicleModal(true); }}
                 style={{ fontSize: '0.75rem', padding: '4px 10px', display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
               >
-                <FiPlus size={13} /> {vehicleInterests.length > 0 ? '+ Farklı Araç Ekle' : 'İlgilendiği Aracı Seç'}
+                <FiPlus size={13} /> {vehicleInterests.length > 0 ? '+ Farklı araç ekle' : 'İlgilendiği aracı seç'}
               </button>
             </div>
 
@@ -1021,15 +1021,15 @@ export default function CustomerDetail() {
                   const icon = isHeavy ? '' : isMed ? '' : '';
                   
                   const levelConfig = {
-                    purchase_ready: { bg: 'rgba(239, 68, 68, 0.2)', border: '#ef4444', text: '#f87171', label: 'Satın Alma' },
-                    high: { bg: 'rgba(249, 115, 22, 0.2)', border: '#f97316', text: '#fb923c', label: 'Yüksek İlgi' },
-                    medium: { bg: 'rgba(245, 158, 11, 0.2)', border: '#f59e0b', text: '#fbbf24', label: 'Orta İlgi' },
-                    low: { bg: 'rgba(59, 130, 246, 0.2)', border: '#3b82f6', text: '#60a5fa', label: 'Düşük İlgi' },
-                    very_low: { bg: 'rgba(100, 116, 139, 0.2)', border: '#64748b', text: '#94a3b8', label: 'Çok Düşük' }
+                    purchase_ready: { bg: 'rgba(239, 68, 68, 0.2)', border: '#ef4444', text: '#f87171', label: 'Satın alma' },
+                    high: { bg: 'rgba(249, 115, 22, 0.2)', border: '#f97316', text: '#fb923c', label: 'Yüksek ilgi' },
+                    medium: { bg: 'rgba(245, 158, 11, 0.2)', border: '#f59e0b', text: '#fbbf24', label: 'Orta ilgi' },
+                    low: { bg: 'rgba(59, 130, 246, 0.2)', border: '#3b82f6', text: '#60a5fa', label: 'Düşük ilgi' },
+                    very_low: { bg: 'rgba(100, 116, 139, 0.2)', border: '#64748b', text: '#94a3b8', label: 'Çok düşük' }
                   }[inter.interest_level] || { bg: 'rgba(59, 130, 246, 0.2)', border: '#3b82f6', text: '#60a5fa', label: inter.interest_level };
 
                   const tfLabels = {
-                    immediate: 'Hemen (Hazır)',
+                    immediate: 'Hemen (hazır)',
                     '0_30_days': '0–30 Gün',
                     '1_3_months': '1–3 Ay',
                     '3_6_months': '3–6 Ay',
@@ -1123,7 +1123,7 @@ export default function CustomerDetail() {
                   onClick={() => { setEditingInterest(null); setShowVehicleModal(true); }}
                   style={{ fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap' }}
                 >
-                  <FiPlus size={14} />  İlgilenebileceği Aracı Seç
+                  <FiPlus size={14} />  İlgilenebileceği aracı seç
                 </button>
               </div>
             )}
@@ -1131,7 +1131,7 @@ export default function CustomerDetail() {
 
           {customer.sales_notes && (
             <div className="mt-6" style={{ background: 'var(--bg-input)', borderRadius: 'var(--radius-md)', padding: '1rem', borderLeft: `3px solid ${scoreColor}` }}>
-              <div className="text-xs text-muted mb-4" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>Satış Notları</div>
+              <div className="text-xs text-muted mb-4" style={{ letterSpacing: 1 }}>Satış notları</div>
               <p className="text-sm">{customer.sales_notes}</p>
             </div>
           )}
@@ -1141,7 +1141,7 @@ export default function CustomerDetail() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
           {/* Animated Score Ring */}
           <div className="card" style={{ textAlign: 'center', padding: '1.5rem' }}>
-            <div className="text-xs text-muted" style={{ textTransform: 'uppercase', letterSpacing: 1, marginBottom: '1rem' }}>Potansiyel Skor</div>
+            <div className="text-xs text-muted" style={{ letterSpacing: 1, marginBottom: '1rem' }}>Potansiyel skor</div>
             <div style={{ position: 'relative', width: 100, height: 100, margin: '0 auto' }}>
               <svg width="100" height="100" style={{ transform: 'rotate(-90deg)' }}>
                 <circle cx="50" cy="50" r="40" stroke="var(--border-color)" strokeWidth="8" fill="none" />
@@ -1172,7 +1172,7 @@ export default function CustomerDetail() {
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted">Öncelik Skoru</span>
+                <span className="text-sm text-muted">Öncelik skoru</span>
                 <span className="badge" style={{
                   background: customer.priority_score >= 70 ? 'rgba(239, 68, 68, 0.12)' : customer.priority_score >= 40 ? 'rgba(245, 158, 11, 0.12)' : 'rgba(156, 163, 175, 0.12)',
                   color: customer.priority_score >= 70 ? '#f87171' : customer.priority_score >= 40 ? '#fbbf24' : '#9ca3af',
@@ -1186,11 +1186,11 @@ export default function CustomerDetail() {
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted">Son Görüşme</span>
+                <span className="text-sm text-muted">Son görüşme</span>
                 <span className="text-sm">{customer.last_contact_date || '—'}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted">Kayıt Tarihi</span>
+                <span className="text-sm text-muted">Kayıt tarihi</span>
                 <span className="text-sm">{new Date(customer.created_at).toLocaleDateString('tr-TR')}</span>
               </div>
             </div>
@@ -1198,7 +1198,7 @@ export default function CustomerDetail() {
 
           {/* Quick Actions */}
           <div className="card">
-            <div className="text-xs text-muted mb-4" style={{ textTransform: 'uppercase', letterSpacing: 1 }}>Hızlı İşlemler</div>
+            <div className="text-xs text-muted mb-4" style={{ letterSpacing: 1 }}>Hızlı işlemler</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <button
                 className="btn btn-primary btn-sm w-full"
@@ -1214,19 +1214,19 @@ export default function CustomerDetail() {
                   boxShadow: '0 2px 6px rgba(59, 130, 246, 0.3)'
                 }}
               >
-                <FiTruck size={15} />  İlgilendiği Aracı Seç / Yönet
+                <FiTruck size={15} />  İlgilendiği aracı seç / yönet
               </button>
               <button className="btn btn-primary btn-sm w-full" onClick={() => setShowCallModal(true)} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
-                <FiPhone size={14} />  Arama Kaydı Ekle
+                <FiPhone size={14} />  Arama kaydı ekle
               </button>
               <button className="btn btn-success btn-sm w-full" onClick={() => setShowWhatsAppModal(true)} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center', background: '#25d366', borderColor: '#25d366' }}>
-                <FiMessageSquare size={14} />  WhatsApp Gönder
+                <FiMessageSquare size={14} />  WhatsApp gönder
               </button>
               <button className="btn btn-secondary btn-sm w-full" onClick={() => startVisit(customer.id, customer.company_name)} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
-                <FiMapPin size={14} /> Ziyaret Başlat
+                <FiMapPin size={14} /> Ziyaret başlat
               </button>
               <button className="btn btn-secondary btn-sm w-full" onClick={openEditModal} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
-                <FiEdit2 size={14} /> Bilgileri Düzenle
+                <FiEdit2 size={14} /> Bilgileri düzenle
               </button>
               <button
                 className="btn btn-sm w-full"
@@ -1261,7 +1261,7 @@ export default function CustomerDetail() {
                 <FiRepeat size={14} /> Takas / 2. El Ekspertiz ({tradeIns.length})
               </button>
               <button className="btn btn-secondary btn-sm w-full" onClick={() => navigate(`/customers/${customer.id}/proforma/new`)} style={{ display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}>
-                <FiFileText size={14} /> Proforma Fatura Hazırla
+                <FiFileText size={14} /> Proforma fatura hazırla
               </button>
             </div>
           </div>
@@ -1274,7 +1274,7 @@ export default function CustomerDetail() {
         <div className="card-header" style={{ flexWrap: 'wrap', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-              <FiPhone size={18} style={{ color: '#3b82f6' }} /> İletişim & Konuşma Geçmişi
+              <FiPhone size={18} style={{ color: '#3b82f6' }} /> İletişim & konuşma geçmişi
             </h3>
             <span className="badge badge-blue" style={{ fontSize: '0.75rem' }}>
               {communications.length} Kayıt
@@ -1322,7 +1322,7 @@ export default function CustomerDetail() {
               onClick={() => setShowCallModal(true)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
-              <FiPhone size={13} /> Arama Kaydet
+              <FiPhone size={13} /> Arama kaydet
             </button>
             <button
               className="btn btn-success btn-sm"
@@ -1371,7 +1371,7 @@ export default function CustomerDetail() {
                           {isWA && (
                             <>
                               <span className="badge" style={{ fontSize: '11px', background: item.direction === 'outbound' ? '#10b98125' : '#3b82f625', color: item.direction === 'outbound' ? '#10b981' : '#60a5fa' }}>
-                                {item.direction === 'outbound' ? 'Giden İleti' : 'Gelen Yanıt'}
+                                {item.direction === 'outbound' ? 'Giden ileti' : 'Gelen yanıt'}
                               </span>
                               {item.status === 'read' && (
                                 <span className="badge" style={{ fontSize: '11px', background: '#dcfce7', color: '#166534', fontWeight: 800 }}>
@@ -1403,7 +1403,7 @@ export default function CustomerDetail() {
                       {item.media_url && (
                         <div style={{ marginTop: 8 }}>
                           <a href={item.media_url} target="_blank" rel="noreferrer" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.75rem', color: '#10b981', textDecoration: 'none', background: 'rgba(16, 185, 129, 0.1)', padding: '4px 8px', borderRadius: 4, border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                            Eklenen Kampanya Görselini Görüntüle 
+                            Eklenen kampanya görselini görüntüle 
                           </a>
                         </div>
                       )}
@@ -1416,8 +1416,8 @@ export default function CustomerDetail() {
           <div className="empty-state" style={{ padding: '3rem 1rem' }}>
             <p>Seçili filtreye ait kayıtlı çağrı veya WhatsApp iletişimi bulunmuyor.</p>
             <div style={{ display: 'flex', gap: 8, justifyContent: 'center', marginTop: 12 }}>
-              <button className="btn btn-secondary btn-sm" onClick={() => setShowCallModal(true)}>+ Telefon Görüşmesi Ekle</button>
-              <button className="btn btn-secondary btn-sm" onClick={() => setShowWhatsAppModal(true)}>+ WhatsApp İletisi Gönder</button>
+              <button className="btn btn-secondary btn-sm" onClick={() => setShowCallModal(true)}>+ Telefon görüşmesi ekle</button>
+              <button className="btn btn-secondary btn-sm" onClick={() => setShowWhatsAppModal(true)}>+ WhatsApp iletisi gönder</button>
             </div>
           </div>
         )}
@@ -1428,7 +1428,7 @@ export default function CustomerDetail() {
         <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <FiFileText size={18} style={{ color: '#38bdf8' }} />
-            <h3 className="card-title" style={{ margin: 0 }}>Resmi Teklif & Proforma Dosyaları</h3>
+            <h3 className="card-title" style={{ margin: 0 }}>Resmi teklif & proforma dosyaları</h3>
             <span className="badge" style={{ background: '#004B93', color: '#fff', fontSize: '12px', fontWeight: 800 }}>
               {proformas.length} Teklif
             </span>
@@ -1450,9 +1450,9 @@ export default function CustomerDetail() {
                 toast.success('WhatsApp açıldı. Müşteriye 2026 Fiyat & Şasi Kataloğu iletiliyor.');
               }}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 600, borderColor: 'rgba(56, 189, 248, 0.4)', color: '#38bdf8' }}
-              title="Müşteriye 2026 Model Fiyat ve Şasi Kataloğu Linkini WhatsApp'tan Gönder"
+              title="Müşteriye 2026 model fiyat ve şasi kataloğu linkini WhatsApp'tan gönder"
             >
-              <FiShare2 size={13} /> 2026 Fiyat Kataloğu Gönder
+              <FiShare2 size={13} /> 2026 fiyat kataloğu gönder
             </button>
 
             <button
@@ -1461,7 +1461,7 @@ export default function CustomerDetail() {
               onClick={() => navigate(`/proforma/quick?customer_id=${customer.id}`)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, background: '#004B93', borderColor: '#0284c7' }}
             >
-              <FiPlus size={14} /> Yeni Proforma Düzenle
+              <FiPlus size={14} /> Yeni proforma düzenle
             </button>
           </div>
         </div>
@@ -1524,7 +1524,7 @@ export default function CustomerDetail() {
                           color: '#94a3b8',
                           border: '1px solid #334155'
                         }}>
-                          Henüz Açılmadı
+                          Henüz açılmadı
                         </span>
                       )}
                     </div>
@@ -1575,9 +1575,9 @@ export default function CustomerDetail() {
                           border: '1px solid rgba(16, 185, 129, 0.35)',
                           cursor: 'pointer'
                         }}
-                        title="Akıllı Takip Linkini WhatsApp'tan Gönder"
+                        title="Akıllı takip linkini WhatsApp'tan gönder"
                       >
-                        <FiShare2 size={13} /> Akıllı WhatsApp Linki
+                        <FiShare2 size={13} /> Akıllı WhatsApp linki
                       </button>
                     )}
                   </div>
@@ -1592,7 +1592,7 @@ export default function CustomerDetail() {
               className="btn btn-secondary btn-sm mt-3"
               onClick={() => navigate(`/proforma/quick?customer_id=${customer.id}`)}
             >
-              + İlk Proforma Faturasını Oluştur
+              + İlk proforma faturasını oluştur
             </button>
           </div>
         )}
@@ -1601,9 +1601,9 @@ export default function CustomerDetail() {
       {/* ── CONTACTS SECTION ── */}
       <div className="card mt-6">
         <div className="card-header">
-          <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiUsers size={18} /> İrtibat Kişileri</h3>
+          <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiUsers size={18} /> İrtibat kişileri</h3>
           <button className="btn btn-primary btn-sm" onClick={() => { setEditingContact(null); setContactForm({ contact_name: '', role: '', phone: '', email: '', notes: '', is_primary: false }); setShowAddContact(true); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <FiPlus size={14} /> Kişi Ekle
+            <FiPlus size={14} /> Kişi ekle
           </button>
         </div>
         {contacts.length > 0 ? (
@@ -1651,9 +1651,9 @@ export default function CustomerDetail() {
       {/* ── PROFORMAS SECTION ── */}
       <div className="card mt-6">
         <div className="card-header">
-          <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiFileText size={18} /> Proforma Faturalar</h3>
+          <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}><FiFileText size={18} /> Proforma faturalar</h3>
           <button className="btn btn-primary btn-sm" onClick={() => navigate(`/customers/${customer.id}/proforma/new`)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <FiPlus size={14} /> Yeni Fatura
+            <FiPlus size={14} /> Yeni fatura
           </button>
         </div>
         {proformas.length > 0 ? (
@@ -1672,7 +1672,7 @@ export default function CustomerDetail() {
                 </div>
                 <div className="text-sm font-semibold" style={{ color: 'var(--text-heading)', marginTop: 4 }}>{p.vehicle_model}</div>
                 <div className="flex justify-between items-center mt-2 pt-2" style={{ borderTop: '1px dashed var(--border-color)' }}>
-                  <span className="text-xs text-muted">Genel Toplam</span>
+                  <span className="text-xs text-muted">Genel toplam</span>
                   <span style={{ fontWeight: 700, fontSize: '16px', color: '#10b981' }}>{p.grand_total.toLocaleString('tr-TR', { minimumFractionDigits: 2 })} TL</span>
                 </div>
               </div>
@@ -1686,7 +1686,7 @@ export default function CustomerDetail() {
         <div className="card-header" style={{ background: 'linear-gradient(90deg, rgba(30, 58, 138, 0.25), rgba(15, 23, 42, 0.6))' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-              <FiTruck size={18} style={{ color: '#60a5fa' }} /> ARAÇ İHTİYAÇLARI (Satış Fırsatları)
+              <FiTruck size={18} style={{ color: '#60a5fa' }} /> Araç ihtiyaçları (satış fırsatları)
             </h3>
             {vehicleInterests.length > 0 && (
               <span className="badge" style={{ background: 'rgba(59, 130, 246, 0.2)', color: '#60a5fa', border: '1px solid #3b82f6' }}>
@@ -1695,7 +1695,7 @@ export default function CustomerDetail() {
             )}
             {vehicleInterests.some(i => i.has_active_campaign) && (
               <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid #ef4444', display: 'flex', alignItems: 'center', gap: 4 }}>
-                Aktif Kampanya Fırsatı
+                Aktif kampanya fırsatı
               </span>
             )}
           </div>
@@ -1704,7 +1704,7 @@ export default function CustomerDetail() {
             onClick={() => { setEditingInterest(null); setShowVehicleModal(true); }}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
           >
-            <FiPlus size={14} /> + Araç İlgisi Ekle
+            <FiPlus size={14} /> + Araç ilgisi ekle
           </button>
         </div>
 
@@ -1719,16 +1719,16 @@ export default function CustomerDetail() {
               const vehIcon = isHeavy ? '' : isMedium ? '' : '';
 
               const levelStyles = {
-                purchase_ready: { bg: 'rgba(239, 68, 68, 0.15)', border: '#ef4444', text: '#f87171', label: 'Satın Alma Aşamasında' },
-                high: { bg: 'rgba(249, 115, 22, 0.15)', border: '#f97316', text: '#fb923c', label: 'Yüksek İlgi' },
-                medium: { bg: 'rgba(245, 158, 11, 0.15)', border: '#f59e0b', text: '#fbbf24', label: 'Orta İlgi' },
-                low: { bg: 'rgba(59, 130, 246, 0.15)', border: '#3b82f6', text: '#60a5fa', label: 'Düşük İlgi' },
-                very_low: { bg: 'rgba(100, 116, 139, 0.15)', border: '#64748b', text: '#94a3b8', label: 'Çok Düşük' }
+                purchase_ready: { bg: 'rgba(239, 68, 68, 0.15)', border: '#ef4444', text: '#f87171', label: 'Satın alma aşamasında' },
+                high: { bg: 'rgba(249, 115, 22, 0.15)', border: '#f97316', text: '#fb923c', label: 'Yüksek ilgi' },
+                medium: { bg: 'rgba(245, 158, 11, 0.15)', border: '#f59e0b', text: '#fbbf24', label: 'Orta ilgi' },
+                low: { bg: 'rgba(59, 130, 246, 0.15)', border: '#3b82f6', text: '#60a5fa', label: 'Düşük ilgi' },
+                very_low: { bg: 'rgba(100, 116, 139, 0.15)', border: '#64748b', text: '#94a3b8', label: 'Çok düşük' }
               };
               const lStyle = levelStyles[inter.interest_level] || levelStyles.medium;
 
               const tfLabels = {
-                immediate: 'Hemen (Hazır)',
+                immediate: 'Hemen (hazır)',
                 '0_30_days': '0–30 Gün',
                 '1_3_months': '1–3 Ay',
                 '3_6_months': '3–6 Ay',
@@ -1810,9 +1810,9 @@ export default function CustomerDetail() {
                         justifyContent: 'space-between',
                         cursor: 'pointer'
                       }}
-                      title="Kampanyaya Git"
+                      title="Kampanyaya git"
                     >
-                      <span><strong>Aktif Kampanya:</strong> {inter.active_campaign_title}</span>
+                      <span><strong>Aktif kampanya:</strong> {inter.active_campaign_title}</span>
                       <span style={{ textDecoration: 'underline', fontSize: '11px' }}>İncele </span>
                     </div>
                   )}
@@ -1854,14 +1854,14 @@ export default function CustomerDetail() {
                       onClick={() => handleCreateActivityFromInterest(inter)}
                       style={{ flex: 1, padding: '5px 8px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}
                     >
-                      <FiPhone size={12} /> Aktivite Oluştur
+                      <FiPhone size={12} /> Aktivite oluştur
                     </button>
                     <button
                       className="btn btn-sm btn-secondary"
                       onClick={() => handleCreateProformaFromInterest(inter)}
                       style={{ flex: 1, padding: '5px 8px', fontSize: '12px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 4 }}
                     >
-                      <FiFileText size={12} /> Teklif Hazırla
+                      <FiFileText size={12} /> Teklif hazırla
                     </button>
                   </div>
                 </div>
@@ -1870,7 +1870,7 @@ export default function CustomerDetail() {
           </div>
         ) : (
           <div className="empty-state" style={{ padding: '2rem' }}>
-            <p>Müşterinin henüz kayıtlı bir araç ihtiyacı veya ilgisi yok. <strong>+ Araç İlgisi Ekle</strong> butonuna tıklayarak ilgilendiği aracı saniyeler içinde kaydedebilirsiniz.</p>
+            <p>Müşterinin henüz kayıtlı bir araç ihtiyacı veya ilgisi yok. <strong>+ Araç ilgisi ekle</strong> butonuna tıklayarak ilgilendiği aracı saniyeler içinde kaydedebilirsiniz.</p>
           </div>
         )}
       </div>
@@ -1880,19 +1880,19 @@ export default function CustomerDetail() {
         <div className="card-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-              <FiTruck size={18} style={{ color: '#10b981' }} /> Müşteri Araç Filosu
+              <FiTruck size={18} style={{ color: '#10b981' }} /> Müşteri araç filosu
             </h3>
             {fleet.length > 0 && (
               <span className="badge badge-green" style={{ fontSize: '0.75rem' }}>{fleet.length} Araç Kayıtlı</span>
             )}
             {fleet.some(v => v.is_renewal_due) && (
               <span className="badge badge-amber" style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: 4 }}>
-                <FiRefreshCw size={11} /> Yenileme Fırsatı Var
+                <FiRefreshCw size={11} /> Yenileme fırsatı var
               </span>
             )}
           </div>
           <button className="btn btn-primary btn-sm" onClick={() => { setEditingFleet(null); setShowAddFleet(true); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <FiPlus size={14} /> Filoya Araç Ekle
+            <FiPlus size={14} /> Filoya araç ekle
           </button>
         </div>
 
@@ -1962,13 +1962,13 @@ export default function CustomerDetail() {
                       justifyContent: 'space-between',
                       marginTop: 2
                     }}>
-                      <span><strong>Yenileme Vakti:</strong> Araç {veh.vehicle_age} yaşında!</span>
+                      <span><strong>Yenileme vakti:</strong> Araç {veh.vehicle_age} yaşında!</span>
                       <button
                         className="btn btn-sm btn-primary"
                         onClick={() => navigate(`/customers/${customer.id}/proforma/new`)}
                         style={{ padding: '2px 6px', fontSize: '11px', height: 'auto' }}
                       >
-                        Teklif Hazırla
+                        Teklif hazırla
                       </button>
                     </div>
                   )}
@@ -1994,7 +1994,7 @@ export default function CustomerDetail() {
         <div className="card-header">
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-              <FiBell size={18} style={{ color: '#f59e0b' }} /> Zaman Zaman Bilgilendirme ve Takip Hatırlatıcıları
+              <FiBell size={18} style={{ color: '#f59e0b' }} /> Zaman zaman bilgilendirme ve takip hatırlatıcıları
             </h3>
             {reminders.filter(r => !r.is_completed).length > 0 && (
               <span className="badge badge-amber" style={{ fontSize: '0.75rem' }}>
@@ -2003,7 +2003,7 @@ export default function CustomerDetail() {
             )}
           </div>
           <button className="btn btn-primary btn-sm" onClick={() => { setEditingReminder(null); setShowAddReminder(true); }} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-            <FiPlus size={14} /> Hatırlatıcı Ekle
+            <FiPlus size={14} /> Hatırlatıcı ekle
           </button>
         </div>
 
@@ -2012,10 +2012,10 @@ export default function CustomerDetail() {
             {reminders.map(rem => {
               const typeLabels = {
                 filo_yenileme: { label: 'Filo Yenileme', color: '#f59e0b' },
-                kampanya: { label: 'Kampanya Bilgilendirme', color: '#3b82f6' },
-                ziyaret: { label: 'Periyodik Ziyaret / Hatır Sorma', color: '#10b981' },
-                servis_kasko: { label: 'Servis / Kasko', color: '#8b5cf6' },
-                takip: { label: 'Genel Takip', color: '#06b6d4' }
+                kampanya: { label: 'Kampanya bilgilendirme', color: '#3b82f6' },
+                ziyaret: { label: 'Periyodik ziyaret / hatır sorma', color: '#10b981' },
+                servis_kasko: { label: 'Servis / kasko', color: '#8b5cf6' },
+                takip: { label: 'Genel takip', color: '#06b6d4' }
               };
               const typeCfg = typeLabels[rem.reminder_type] || typeLabels.takip;
               const isPast = new Date(rem.reminder_date) < new Date(new Date().toISOString().split('T')[0]);
@@ -2050,7 +2050,7 @@ export default function CustomerDetail() {
                         marginTop: 2,
                         flexShrink: 0
                       }}
-                      title={rem.is_completed ? 'Tamamlandı (Geri al)' : 'Tamamlandı olarak işaretle'}
+                      title={rem.is_completed ? 'Tamamlandı (geri al)' : 'Tamamlandı olarak işaretle'}
                     >
                       {rem.is_completed && <FiCheck size={12} />}
                     </button>
@@ -2064,7 +2064,7 @@ export default function CustomerDetail() {
                         </span>
                         <span style={{ fontSize: '0.75rem', fontWeight: 'bold', color: isPast && !rem.is_completed ? '#ef4444' : 'var(--text-secondary)' }}>
                           {new Date(rem.reminder_date).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })}
-                          {isPast && !rem.is_completed && ' (Günü Geçti)'}
+                          {isPast && !rem.is_completed && ' (Günü geçti)'}
                         </span>
                       </div>
                       {rem.notes && (
@@ -2106,7 +2106,7 @@ export default function CustomerDetail() {
         <div className="card-header" style={{ flexWrap: 'wrap', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-              <FiCamera size={18} style={{ color: '#3b82f6' }} /> Müşteri Fotoğraf & Belge Arşivi
+              <FiCamera size={18} style={{ color: '#3b82f6' }} /> Müşteri fotoğraf & belge arşivi
             </h3>
             <span className="badge badge-blue" style={{ fontSize: '0.75rem' }}>
               {attachments.length} Dosya
@@ -2119,14 +2119,14 @@ export default function CustomerDetail() {
               onClick={() => { setAttachmentCategory('fleet_photo'); setShowAttachments(true); }}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
-              <FiPlus size={14} /> Fotoğraf / Belge Ekle
+              <FiPlus size={14} /> Fotoğraf / belge ekle
             </button>
             {attachments.length > 0 && (
               <button
                 className="btn btn-secondary btn-sm"
                 onClick={() => setShowAttachments(true)}
               >
-                Galeriyi Aç
+                Galeriyi aç
               </button>
             )}
           </div>
@@ -2173,7 +2173,7 @@ export default function CustomerDetail() {
               onClick={() => { setAttachmentCategory('fleet_photo'); setShowAttachments(true); }}
               style={{ marginTop: 10 }}
             >
-              + Kamera ile Fotoğraf Çek / Yükle
+              + Kamera ile fotoğraf çek / yükle
             </button>
           </div>
         )}
@@ -2184,7 +2184,7 @@ export default function CustomerDetail() {
         <div className="card-header" style={{ flexWrap: 'wrap', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <h3 className="card-title" style={{ display: 'flex', alignItems: 'center', gap: 8, margin: 0 }}>
-              <FiRepeat size={18} style={{ color: '#f59e0b' }} /> Takas & 2. El Ekspertiz Değerlendirmeleri
+              <FiRepeat size={18} style={{ color: '#f59e0b' }} /> Takas & 2. el ekspertiz değerlendirmeleri
             </h3>
             {tradeIns.length > 0 && (
               <span className="badge badge-amber" style={{ fontSize: '0.75rem' }}>
@@ -2198,7 +2198,7 @@ export default function CustomerDetail() {
             onClick={() => setShowTradeIn(true)}
             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
           >
-            <FiPlus size={14} /> Yeni Takas Aracı Ekle
+            <FiPlus size={14} /> Yeni takas aracı ekle
           </button>
         </div>
 
@@ -2206,11 +2206,11 @@ export default function CustomerDetail() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {tradeIns.map(ti => {
               const statusMap = {
-                pending: { label: 'Ekspertiz Bekliyor', color: '#f59e0b' },
-                appraised: { label: 'Ekspertiz Fiyatlandı', color: '#3b82f6' },
-                accepted: { label: 'Takas Anlaşıldı', color: '#10b981' },
-                rejected: { label: 'Reddedildi / İptal', color: '#ef4444' },
-                completed: { label: 'Satışla Takaslandı', color: '#8b5cf6' }
+                pending: { label: 'Ekspertiz bekliyor', color: '#f59e0b' },
+                appraised: { label: 'Ekspertiz fiyatlandı', color: '#3b82f6' },
+                accepted: { label: 'Takas anlaşıldı', color: '#10b981' },
+                rejected: { label: 'Reddedildi / iptal', color: '#ef4444' },
+                completed: { label: 'Satışla takaslandı', color: '#8b5cf6' }
               };
               const st = statusMap[ti.status] || statusMap.pending;
 
@@ -2254,11 +2254,11 @@ export default function CustomerDetail() {
                     <div style={{ display: 'flex', gap: 16, marginTop: 6, fontSize: '13px', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
                       {ti.mileage_km && <span>{ti.mileage_km.toLocaleString('tr-TR')} km</span>}
                       {ti.customer_expected_price && (
-                        <span>Müşteri Beklentisi: <strong style={{ color: 'var(--text-heading)' }}>{ti.customer_expected_price.toLocaleString('tr-TR')} TL</strong></span>
+                        <span>Müşteri beklentisi: <strong style={{ color: 'var(--text-heading)' }}>{ti.customer_expected_price.toLocaleString('tr-TR')} TL</strong></span>
                       )}
                       {ti.appraised_value && (
                         <span style={{ color: '#10b981', fontWeight: 700 }}>
-                          Bayi Ekspertiz Teklifi: {ti.appraised_value.toLocaleString('tr-TR')} TL
+                          Bayi ekspertiz teklifi: {ti.appraised_value.toLocaleString('tr-TR')} TL
                         </span>
                       )}
                     </div>
@@ -2268,7 +2268,7 @@ export default function CustomerDetail() {
                     className="btn btn-xs btn-secondary"
                     onClick={(e) => { e.stopPropagation(); setShowTradeIn(true); }}
                   >
-                    Detay & Düzenle
+                    Detay & düzenle
                   </button>
                 </div>
               );
@@ -2283,7 +2283,7 @@ export default function CustomerDetail() {
               onClick={() => setShowTradeIn(true)}
               style={{ marginTop: 10 }}
             >
-              + Takas Ekspertiz Talebi Oluştur
+              + Takas ekspertiz talebi oluştur
             </button>
           </div>
         )}
@@ -2295,7 +2295,7 @@ export default function CustomerDetail() {
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 500 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
               <h3 className="modal-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiUser size={20} /> {editingContact ? 'Kişi Düzenle' : 'Yeni İrtibat Kişisi'}
+                <FiUser size={20} /> {editingContact ? 'Kişi düzenle' : 'Yeni irtibat kişisi'}
               </h3>
               <button onClick={() => { setShowAddContact(false); setEditingContact(null); }} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 4 }}>
                 <FiX size={20} />
@@ -2311,13 +2311,13 @@ export default function CustomerDetail() {
                   <label className="form-label">Rol</label>
                   <select className="form-select" value={contactForm.role || ''} onChange={e => setContactForm({ ...contactForm, role: e.target.value })}>
                     <option value="">Seçiniz...</option>
-                    <option value="Patron">Patron / Sahip</option>
+                    <option value="Patron">Patron / sahip</option>
                     <option value="Müdür">Müdür</option>
                     <option value="Muhasebe">Muhasebeci</option>
-                    <option value="Satış">Satış Sorumlusu</option>
+                    <option value="Satış">Satış sorumlusu</option>
                     <option value="Şoför">Şoför</option>
                     <option value="Şef">Şef</option>
-                    <option value="Eleman">Eleman / Personel</option>
+                    <option value="Eleman">Eleman / personel</option>
                     <option value="Aile">Aile</option>
                     <option value="Diğer">Diğer</option>
                   </select>
@@ -2356,7 +2356,7 @@ export default function CustomerDetail() {
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 720, width: '95vw' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
               <h3 className="modal-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiEdit2 size={20} /> Müşteri Bilgilerini Düzenle
+                <FiEdit2 size={20} /> Müşteri bilgilerini düzenle
               </h3>
               <button onClick={() => setShowEdit(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 4 }}>
                 <FiX size={20} />
@@ -2365,20 +2365,20 @@ export default function CustomerDetail() {
             <form onSubmit={saveEdit}>
               {/* Firma Adı */}
               <div className="form-group">
-                <label className="form-label">Firma Adı</label>
+                <label className="form-label">Firma adı</label>
                 <input className="form-input" value={editForm.company_name} onChange={e => handleEditChange('company_name', e.target.value)} required />
               </div>
 
               {/* İletişim Bilgileri */}
               <div style={{ background: 'var(--bg-input)', borderRadius: 'var(--radius-md)', padding: '1rem', marginBottom: '1rem' }}>
-                <div className="text-xs text-muted mb-4" style={{ textTransform: 'uppercase', letterSpacing: 1, fontWeight: 600 }}>İletişim Bilgileri</div>
+                <div className="text-xs text-muted mb-4" style={{ letterSpacing: 1, fontWeight: 600 }}>İletişim bilgileri</div>
                 <div className="form-row">
                   <div className="form-group">
                     <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiPhone size={13} style={{ color: '#25d366' }} /> Cep Telefonu (WhatsApp)</label>
                     <input className="form-input" value={editForm.phone || ''} onChange={e => handleEditChange('phone', e.target.value)} placeholder="05xx xxx xx xx" />
                   </div>
                   <div className="form-group">
-                    <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiPhone size={13} style={{ color: '#38bdf8' }} /> Sabit Hat / Ofis</label>
+                    <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiPhone size={13} style={{ color: '#38bdf8' }} /> Sabit hat / ofis</label>
                     <input className="form-input" value={editForm.landline_phone || ''} onChange={e => handleEditChange('landline_phone', e.target.value)} placeholder="02xx / 03xx / 04xx / 0850..." />
                   </div>
                   <div className="form-group">
@@ -2392,11 +2392,11 @@ export default function CustomerDetail() {
                     <input className="form-input" value={editForm.website || ''} onChange={e => handleEditChange('website', e.target.value)} placeholder="www.firma.com" />
                   </div>
                   <div className="form-group">
-                    <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiHash size={13} /> Vergi Dairesi</label>
+                    <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiHash size={13} /> Vergi dairesi</label>
                     <input className="form-input" value={editForm.vergi_dairesi || ''} onChange={e => handleEditChange('vergi_dairesi', e.target.value)} placeholder="Gaziler V.D." />
                   </div>
                   <div className="form-group">
-                    <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiHash size={13} /> Vergi No</label>
+                    <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiHash size={13} /> Vergi no</label>
                     <input className="form-input" value={editForm.tax_number || ''} onChange={e => handleEditChange('tax_number', e.target.value)} placeholder="1234567890" />
                   </div>
                 </div>
@@ -2404,7 +2404,7 @@ export default function CustomerDetail() {
 
               {/* Adres */}
               <div style={{ background: 'var(--bg-input)', borderRadius: 'var(--radius-md)', padding: '1rem', marginBottom: '1rem' }}>
-                <div className="text-xs text-muted mb-4" style={{ textTransform: 'uppercase', letterSpacing: 1, fontWeight: 600 }}>Adres Bilgileri</div>
+                <div className="text-xs text-muted mb-4" style={{ letterSpacing: 1, fontWeight: 600 }}>Adres bilgileri</div>
                 <div className="form-row">
                   <div className="form-group">
                     <label className="form-label">Şehir</label>
@@ -2423,7 +2423,7 @@ export default function CustomerDetail() {
 
               {/* İş Bilgileri */}
               <div style={{ background: 'var(--bg-input)', borderRadius: 'var(--radius-md)', padding: '1rem', marginBottom: '1rem' }}>
-                <div className="text-xs text-muted mb-4" style={{ textTransform: 'uppercase', letterSpacing: 1, fontWeight: 600 }}>İş Bilgileri</div>
+                <div className="text-xs text-muted mb-4" style={{ letterSpacing: 1, fontWeight: 600 }}>İş bilgileri</div>
                 <div className="form-row">
                   <div className="form-group">
                     <label className="form-label">Sektör</label>
@@ -2442,23 +2442,23 @@ export default function CustomerDetail() {
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiTruck size={13} /> Mevcut Filo</label>
+                    <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: 6 }}><FiTruck size={13} /> Mevcut filo</label>
                     <input className="form-input" value={editForm.current_fleet || ''} onChange={e => handleEditChange('current_fleet', e.target.value)} placeholder="ör: 3x Daily, 2x Eurocargo" />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Filo Büyüklüğü</label>
+                    <label className="form-label">Filo büyüklüğü</label>
                     <input className="form-input" type="number" value={editForm.estimated_fleet_size || ''} onChange={e => handleEditChange('estimated_fleet_size', e.target.value)} placeholder="ör: 5" />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Önceki Araçlar</label>
+                  <label className="form-label">Önceki araçlar</label>
                   <input className="form-input" value={editForm.previous_vehicles || ''} onChange={e => handleEditChange('previous_vehicles', e.target.value)} placeholder="ör: Ford Cargo, Mercedes Atego" />
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Potansiyel Seviye</label>
+                    <label className="form-label">Potansiyel seviye</label>
                     <select className="form-select" value={editForm.potential_level} onChange={e => handleEditChange('potential_level', e.target.value)}>
-                      <option value="very_high">Çok Yüksek</option>
+                      <option value="very_high">Çok yüksek</option>
                       <option value="high">Yüksek</option>
                       <option value="medium">Orta</option>
                       <option value="low">Düşük</option>
@@ -2470,14 +2470,14 @@ export default function CustomerDetail() {
                   </div>
                 </div>
                 <div className="form-group" style={{ marginTop: 8 }}>
-                  <label className="form-label" style={{ fontWeight: 700, color: '#fbbf24' }}>Satış Pipeline Aşaması</label>
+                  <label className="form-label" style={{ fontWeight: 700, color: '#fbbf24' }}>Satış pipeline aşaması</label>
                   <select className="form-select" value={editForm.pipeline_stage || ''} onChange={e => handleEditChange('pipeline_stage', e.target.value)}>
                     <option value="">Havuzda (Pipeline Dışı / Ham Kayıt)</option>
                     <option value="lead">Lead (Sıcak Fırsat / Takip)</option>
-                    <option value="contact">İlk Görüşme Yapıldı</option>
-                    <option value="proposal">Teklif İletildi</option>
-                    <option value="negotiation">Pazarlık Aşamasında</option>
-                    <option value="won">Satış Kazanıldı</option>
+                    <option value="contact">İlk görüşme yapıldı</option>
+                    <option value="proposal">Teklif iletildi</option>
+                    <option value="negotiation">Pazarlık aşamasında</option>
+                    <option value="won">Satış kazanıldı</option>
                     <option value="lost">Kaybedildi</option>
                   </select>
                 </div>
@@ -2486,7 +2486,7 @@ export default function CustomerDetail() {
               {/* İlgilenebileceği / Talep Ettiği Araç */}
               <div style={{ background: 'rgba(59, 130, 246, 0.05)', border: '1px solid rgba(59, 130, 246, 0.3)', borderRadius: 'var(--radius-md)', padding: '1rem', marginBottom: '1rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-                  <div className="text-xs" style={{ textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, color: '#60a5fa', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div className="text-xs" style={{ letterSpacing: 1, fontWeight: 700, color: '#60a5fa', display: 'flex', alignItems: 'center', gap: 6 }}>
                     <FiTruck size={15} /> İlgilenebileceği / Talep Ettiği Araç (Satış İhtiyacı)
                   </div>
                   <button
@@ -2495,13 +2495,13 @@ export default function CustomerDetail() {
                     onClick={() => { setShowEdit(false); setEditingInterest(null); setShowVehicleModal(true); }}
                     style={{ fontSize: '12px', padding: '3px 8px', color: '#60a5fa', borderColor: 'rgba(59, 130, 246, 0.4)' }}
                   >
-                    Detaylı Sihirbaz
+                    Detaylı sihirbaz
                   </button>
                 </div>
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Araç Grubu / Serisi</label>
+                    <label className="form-label">Araç grubu / serisi</label>
                     <select
                       className="form-select"
                       value={editForm.vehicle_group || ''}
@@ -2525,7 +2525,7 @@ export default function CustomerDetail() {
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">Model / Kasa / Güç</label>
+                    <label className="form-label">Model / kasa / güç</label>
                     <select
                       className="form-select"
                       value={editForm.vehicle_id || ''}
@@ -2540,7 +2540,7 @@ export default function CustomerDetail() {
                       }}
                       disabled={!editForm.vehicle_group && allMasterVehicles.length === 0}
                     >
-                      <option value="">-- Model Seçin --</option>
+                      <option value="">-- Model seçin --</option>
                       {allMasterVehicles
                         .filter(v => !editForm.vehicle_group || v.vehicle_group === editForm.vehicle_group)
                         .map(v => (
@@ -2555,32 +2555,32 @@ export default function CustomerDetail() {
                 {editForm.vehicle_id && (
                   <div className="form-row" style={{ marginTop: 8 }}>
                     <div className="form-group">
-                      <label className="form-label">İlgi Seviyesi</label>
+                      <label className="form-label">İlgi seviyesi</label>
                       <select
                         className="form-select"
                         value={editForm.interest_level || 'high'}
                         onChange={e => handleEditChange('interest_level', e.target.value)}
                       >
-                        <option value="purchase_ready">Satın Alma Aşamasında </option>
-                        <option value="high">Yüksek İlgi</option>
-                        <option value="medium">Orta İlgi</option>
-                        <option value="low">Düşük İlgi</option>
-                        <option value="very_low">Çok Düşük</option>
+                        <option value="purchase_ready">Satın alma aşamasında </option>
+                        <option value="high">Yüksek ilgi</option>
+                        <option value="medium">Orta ilgi</option>
+                        <option value="low">Düşük ilgi</option>
+                        <option value="very_low">Çok düşük</option>
                       </select>
                     </div>
 
                     <div className="form-group">
-                      <label className="form-label">Tahmini Alım Zamanı</label>
+                      <label className="form-label">Tahmini alım zamanı</label>
                       <select
                         className="form-select"
                         value={editForm.purchase_timeframe || '0_30_days'}
                         onChange={e => handleEditChange('purchase_timeframe', e.target.value)}
                       >
                         <option value="immediate">Hemen (Hazır)</option>
-                        <option value="0_30_days">0 - 30 Gün İçi</option>
-                        <option value="1_3_months">1 - 3 Ay İçi</option>
-                        <option value="3_6_months">3 - 6 Ay İçi</option>
-                        <option value="6_12_months">6 - 12 Ay İçi</option>
+                        <option value="0_30_days">0 - 30 gün içi</option>
+                        <option value="1_3_months">1 - 3 ay içi</option>
+                        <option value="3_6_months">3 - 6 ay içi</option>
+                        <option value="6_12_months">6 - 12 ay içi</option>
                         <option value="unknown">Belirsiz</option>
                       </select>
                     </div>
@@ -2601,7 +2601,7 @@ export default function CustomerDetail() {
 
               {/* Notlar */}
               <div className="form-group">
-                <label className="form-label">Satış Notları</label>
+                <label className="form-label">Satış notları</label>
                 <textarea className="form-textarea" value={editForm.sales_notes || ''} onChange={e => handleEditChange('sales_notes', e.target.value)} rows={3} />
               </div>
 
@@ -2620,7 +2620,7 @@ export default function CustomerDetail() {
       {showInteraction && (
         <div className="modal-overlay" onClick={() => setShowInteraction(false)}>
           <div className="modal" onClick={e => e.stopPropagation()}>
-            <h3 className="modal-title">Yeni Etkileşim</h3>
+            <h3 className="modal-title">Yeni etkileşim</h3>
             <form onSubmit={addInteraction}>
               <div className="form-group">
                 <label className="form-label">Tip</label>
@@ -2647,7 +2647,7 @@ export default function CustomerDetail() {
               </div>
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Sonraki Adım</label>
+                  <label className="form-label">Sonraki adım</label>
                   <input className="form-input" value={interactionForm.next_action} onChange={e => setInteractionForm({ ...interactionForm, next_action: e.target.value })} />
                 </div>
                 <div className="form-group">
@@ -2670,7 +2670,7 @@ export default function CustomerDetail() {
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 540 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h3 className="modal-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiTruck size={20} style={{ color: '#10b981' }} /> {editingFleet ? 'Filo Aracını Düzenle' : 'Filoya Yeni Araç Ekle'}
+                <FiTruck size={20} style={{ color: '#10b981' }} /> {editingFleet ? 'Filo aracını düzenle' : 'Filoya yeni araç ekle'}
               </h3>
               <button onClick={() => { setShowAddFleet(false); setEditingFleet(null); }} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 4 }}>
                 <FiX size={20} />
@@ -2701,7 +2701,7 @@ export default function CustomerDetail() {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Model Yılı</label>
+                  <label className="form-label">Model yılı</label>
                   <input className="form-input" type="number" min="1990" max="2035" value={fleetForm.model_year || ''} onChange={e => setFleetForm({ ...fleetForm, model_year: e.target.value })} placeholder="2022" />
                 </div>
                 <div className="form-group">
@@ -2712,28 +2712,28 @@ export default function CustomerDetail() {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Kasa / Üst Yapı Tipi</label>
+                  <label className="form-label">Kasa / üst yapı tipi</label>
                   <select className="form-select" value={fleetForm.body_type || 'Açık Sac Kasa'} onChange={e => setFleetForm({ ...fleetForm, body_type: e.target.value })}>
-                    <option value="Açık Sac Kasa">Açık Sac Kasa</option>
-                    <option value="Kapalı Alüminyum Kasa">Kapalı Alüminyum Kasa</option>
-                    <option value="Frigorifik Kasa">Frigorifik Kasa</option>
+                    <option value="Açık Sac Kasa">Açık sac kasa</option>
+                    <option value="Kapalı Alüminyum Kasa">Kapalı alüminyum kasa</option>
+                    <option value="Frigorifik Kasa">Frigorifik kasa</option>
                     <option value="Damper">Damper</option>
                     <option value="Panelvan">Panelvan</option>
                     <option value="Çekici">Çekici</option>
-                    <option value="Kurtarıcı / Oto Taşıyıcı">Kurtarıcı / Oto Taşıyıcı</option>
+                    <option value="Kurtarıcı / Oto Taşıyıcı">Kurtarıcı / oto taşıyıcı</option>
                     <option value="Şasi">Şasi (Kasa Yok)</option>
                     <option value="Diğer">Diğer</option>
                   </select>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Tahmini Yenileme Yılı</label>
+                  <label className="form-label">Tahmini yenileme yılı</label>
                   <input className="form-input" type="number" min="2024" max="2040" value={fleetForm.estimated_replacement_year || ''} onChange={e => setFleetForm({ ...fleetForm, estimated_replacement_year: e.target.value })} placeholder="2026" />
                 </div>
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Yakıt Tipi</label>
+                  <label className="form-label">Yakıt tipi</label>
                   <select className="form-select" value={fleetForm.fuel_type || 'Dizel'} onChange={e => setFleetForm({ ...fleetForm, fuel_type: e.target.value })}>
                     <option value="Dizel">Dizel</option>
                     <option value="Elektrik">Elektrik</option>
@@ -2748,14 +2748,14 @@ export default function CustomerDetail() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Araç Durum / Kullanım Notları</label>
+                <label className="form-label">Araç durum / kullanım notları</label>
                 <textarea className="form-textarea" rows={2} value={fleetForm.notes || ''} onChange={e => setFleetForm({ ...fleetForm, notes: e.target.value })} placeholder="Örn: Ağır yük taşınıyor, kasa yıpranmış, seneye Daily ile yenilenecek." />
               </div>
 
               <div className="modal-actions">
                 <button type="button" className="btn btn-secondary" onClick={() => { setShowAddFleet(false); setEditingFleet(null); }}>İptal</button>
                 <button type="submit" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <FiSave size={14} /> {editingFleet ? 'Güncelle' : 'Filoya Kaydet'}
+                  <FiSave size={14} /> {editingFleet ? 'Güncelle' : 'Filoya kaydet'}
                 </button>
               </div>
             </form>
@@ -2769,7 +2769,7 @@ export default function CustomerDetail() {
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 500 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h3 className="modal-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiBell size={20} style={{ color: '#f59e0b' }} /> {editingReminder ? 'Hatırlatıcıyı Düzenle' : 'Yeni Müşteri Hatırlatıcısı'}
+                <FiBell size={20} style={{ color: '#f59e0b' }} /> {editingReminder ? 'Hatırlatıcıyı düzenle' : 'Yeni müşteri hatırlatıcısı'}
               </h3>
               <button onClick={() => { setShowAddReminder(false); setEditingReminder(null); }} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 4 }}>
                 <FiX size={20} />
@@ -2777,36 +2777,36 @@ export default function CustomerDetail() {
             </div>
             <form onSubmit={handleSaveReminder}>
               <div className="form-group">
-                <label className="form-label">Hatırlatıcı Konusu / Başlık *</label>
+                <label className="form-label">Hatırlatıcı konusu / başlık *</label>
                 <input className="form-input" value={reminderForm.title} onChange={e => setReminderForm({ ...reminderForm, title: e.target.value })} required placeholder="Örn: 2021 Model Transit filo yenileme teklifi sun" />
               </div>
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Hatırlatma Tarihi *</label>
+                  <label className="form-label">Hatırlatma tarihi *</label>
                   <input className="form-input" type="date" value={reminderForm.reminder_date} onChange={e => setReminderForm({ ...reminderForm, reminder_date: e.target.value })} required />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Hatırlatıcı Türü</label>
+                  <label className="form-label">Hatırlatıcı türü</label>
                   <select className="form-select" value={reminderForm.reminder_type} onChange={e => setReminderForm({ ...reminderForm, reminder_type: e.target.value })}>
-                    <option value="filo_yenileme">Filo Yenileme</option>
-                    <option value="kampanya">Kampanya Bilgilendirme</option>
-                    <option value="ziyaret">Periyodik Ziyaret / Hatır Sorma</option>
-                    <option value="servis_kasko">Servis & Kasko</option>
-                    <option value="takip">Genel Takip</option>
+                    <option value="filo_yenileme">Filo yenileme</option>
+                    <option value="kampanya">Kampanya bilgilendirme</option>
+                    <option value="ziyaret">Periyodik ziyaret / hatır sorma</option>
+                    <option value="servis_kasko">Servis & kasko</option>
+                    <option value="takip">Genel takip</option>
                   </select>
                 </div>
               </div>
 
               <div className="form-group">
-                <label className="form-label">Müşteriye Verilecek Bilgi / Notlar</label>
+                <label className="form-label">Müşteriye verilecek bilgi / notlar</label>
                 <textarea className="form-textarea" rows={3} value={reminderForm.notes || ''} onChange={e => setReminderForm({ ...reminderForm, notes: e.target.value })} placeholder="Örn: Bu ay geçerli olan %1.89 faizli Daily şasi kamyonet kampanyasını müşteriye ilet." />
               </div>
 
               <div className="modal-actions">
                 <button type="button" className="btn btn-secondary" onClick={() => { setShowAddReminder(false); setEditingReminder(null); }}>İptal</button>
                 <button type="submit" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <FiSave size={14} /> {editingReminder ? 'Güncelle' : 'Hatırlatıcı Oluştur'}
+                  <FiSave size={14} /> {editingReminder ? 'Güncelle' : 'Hatırlatıcı oluştur'}
                 </button>
               </div>
             </form>
@@ -2820,7 +2820,7 @@ export default function CustomerDetail() {
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 480 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h3 className="modal-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiPhone size={20} style={{ color: '#3b82f6' }} /> Telefon Görüşmesi Kaydet
+                <FiPhone size={20} style={{ color: '#3b82f6' }} /> Telefon görüşmesi kaydet
               </h3>
               <button onClick={() => setShowCallModal(false)} style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 4 }}>
                 <FiX size={20} />
@@ -2828,7 +2828,7 @@ export default function CustomerDetail() {
             </div>
             <form onSubmit={handleSaveCall}>
               <div className="form-group">
-                <label className="form-label">Aranan / Arayan Numara *</label>
+                <label className="form-label">Aranan / arayan numara *</label>
                 <input
                   className="form-input"
                   value={callForm.phone_number}
@@ -2840,29 +2840,29 @@ export default function CustomerDetail() {
 
               <div className="form-row">
                 <div className="form-group">
-                  <label className="form-label">Arama Yönü</label>
+                  <label className="form-label">Arama yönü</label>
                   <select
                     className="form-select"
                     value={callForm.direction}
                     onChange={e => setCallForm({ ...callForm, direction: e.target.value })}
                   >
-                    <option value="outbound">Giden Arama</option>
-                    <option value="inbound">Gelen Arama</option>
-                    <option value="missed">Cevapsız Arama</option>
+                    <option value="outbound">Giden arama</option>
+                    <option value="inbound">Gelen arama</option>
+                    <option value="missed">Cevapsız arama</option>
                   </select>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Görüşme Sonucu</label>
+                  <label className="form-label">Görüşme sonucu</label>
                   <select
                     className="form-select"
                     value={callForm.outcome}
                     onChange={e => setCallForm({ ...callForm, outcome: e.target.value })}
                   >
-                    <option value="Olumlu">Olumlu / İlgili</option>
-                    <option value="Teklif İstendi">Teklif / Fiyat İstendi</option>
-                    <option value="Randevu Alındı">Randevu Alındı</option>
-                    <option value="Daha Sonra Aranacak">Daha Sonra Aranacak</option>
-                    <option value="Ulaşılamadı">Ulaşılamadı / Meşgul</option>
+                    <option value="Olumlu">Olumlu / ilgili</option>
+                    <option value="Teklif İstendi">Teklif / fiyat istendi</option>
+                    <option value="Randevu Alındı">Randevu alındı</option>
+                    <option value="Daha Sonra Aranacak">Daha sonra aranacak</option>
+                    <option value="Ulaşılamadı">Ulaşılamadı / meşgul</option>
                     <option value="İlgilenmiyor">İlgilenmiyor</option>
                   </select>
                 </div>
@@ -2895,7 +2895,7 @@ export default function CustomerDetail() {
 
               <div className="form-group">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
-                  <label className="form-label" style={{ margin: 0 }}>Görüşme Notu</label>
+                  <label className="form-label" style={{ margin: 0 }}>Görüşme notu</label>
                   <VoiceInputButton
                     size="sm"
                     onTranscript={(text) => setCallForm(prev => ({

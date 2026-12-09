@@ -49,20 +49,20 @@ export default function Sidebar() {
         </div>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '13px', fontWeight: 800, color: '#7dd3fc', letterSpacing: '0.5px' }}>Müşteri istihbarat</div>
-          <div style={{ fontSize: '11px', color: '#e2e8f0', fontWeight: 600, letterSpacing: '1px', textTransform: 'uppercase' }}>Yetkili Satıcı & Servis</div>
+          <div style={{ fontSize: '11px', color: '#e2e8f0', fontWeight: 600, letterSpacing: '1px' }}>Yetkili satıcı & servis</div>
         </div>
       </div>
 
       <nav className="sidebar-nav">
         <div className="nav-section">
-          <div className="nav-section-title">Ofis & Günlük İş Akışı</div>
+          <div className="nav-section-title">Ofis & günlük iş akışı</div>
           <NavLink to="/" end className={`nav-item ${isActive('/') && location.pathname === '/' ? 'active' : ''}`}>
             <span className="nav-icon"><FiHome size={18} /></span>
-            Bugün & Dashboard
+            Bugün & dashboard
           </NavLink>
           <NavLink to="/workbench" className={`nav-item ${isActive('/workbench') ? 'active' : ''}`}>
             <span className="nav-icon"><FiPhoneCall size={18} /></span>
-            Çalışma Masası
+            Çalışma masası
           </NavLink>
           <NavLink to="/customers" className={`nav-item ${isActive('/customers') ? 'active' : ''}`}>
             <span className="nav-icon"><FiUsers size={18} /></span>
@@ -70,27 +70,27 @@ export default function Sidebar() {
           </NavLink>
           <NavLink to="/discovery" className={`nav-item ${isActive('/discovery') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#34d399' }}><FiCompass size={18} /></span>
-            B2B Firma Keşfi
+            B2B firma keşfi
           </NavLink>
           <NavLink to="/intent-radar" className={`nav-item ${isActive('/intent-radar') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#f59e0b' }}><FiTarget size={18} /></span>
-            Canlı Niyet Radarı
+            Canlı niyet radarı
           </NavLink>
           <NavLink to="/vip-planlama" className={`nav-item ${isActive('/vip-planlama') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#22c55e' }}><FiMessageSquare size={18} /></span>
-            VIP Link Planlama
+            VIP link planlama
           </NavLink>
           <NavLink to="/ai-ekip" className={`nav-item ${isActive('/ai-ekip') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#38bdf8' }}><FiActivity size={18} /></span>
-            AI Satış Ekibi (8)
+            AI satış ekibi (8)
           </NavLink>
           <NavLink to="/proforma/quick" className={`nav-item ${isActive('/proforma/quick') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#38bdf8' }}><FiFileText size={18} /></span>
-            Hızlı Proforma
+            Hızlı proforma
           </NavLink>
           <NavLink to="/pipeline" className={`nav-item ${isActive('/pipeline') ? 'active' : ''}`}>
             <span className="nav-icon"><FiColumns size={18} /></span>
-            Pipeline & Fırsatlar
+            Pipeline & fırsatlar
           </NavLink>
           <a
             href="/fiyat-listesi"
@@ -107,7 +107,7 @@ export default function Sidebar() {
             title="Müşterilerinize göndereceğiniz 2026 fiyat listesi ve kredi portalını aç & test et"
           >
             <span className="nav-icon" style={{ color: '#38bdf8' }}><FiEye size={18} /></span>
-            Müşteri Portalı (Canlı)
+            Müşteri portalı (canlı)
           </a>
         </div>
 
@@ -133,7 +133,7 @@ export default function Sidebar() {
           >
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
               <FiTool size={14} color="#94a3b8" />
-              <span>Diğer & Yönetim Araçları</span>
+              <span>Diğer & yönetim araçları</span>
             </span>
             {showSecondaryMenu ? <FiChevronUp size={15} /> : <FiChevronDown size={15} />}
           </button>
@@ -142,11 +142,11 @@ export default function Sidebar() {
             <div style={{ paddingLeft: '4px', borderLeft: '2px solid rgba(56, 189, 248, 0.25)', marginTop: '4px' }}>
               <NavLink to="/scan-card" className={`nav-item ${isActive('/scan-card') ? 'active' : ''}`}>
                 <span className="nav-icon" style={{ color: '#ec4899' }}><FiCamera size={17} /></span>
-                Kartvizit Tara
+                Kartvizit tara
               </NavLink>
               <NavLink to="/sales" className={`nav-item ${isActive('/sales') ? 'active' : ''}`}>
                 <span className="nav-icon"><FiActivity size={17} /></span>
-                Satış Takip
+                Satış takip
               </NavLink>
               <NavLink to="/contacts" className={`nav-item ${isActive('/contacts') ? 'active' : ''}`}>
                 <span className="nav-icon"><FiBookOpen size={17} /></span>
@@ -158,7 +158,7 @@ export default function Sidebar() {
               </NavLink>
               <NavLink to="/vehicles/management" className={`nav-item ${isActive('/vehicles/management') ? 'active' : ''}`}>
                 <span className="nav-icon"><FiTruck size={17} /></span>
-                Araç Yönetimi
+                Araç yönetimi
               </NavLink>
               <button
                 type="button"
@@ -176,7 +176,7 @@ export default function Sidebar() {
                 }}
               >
                 <span className="nav-icon" style={{ color: '#22c55e' }}><FiMessageSquare size={17} /></span>
-                WhatsApp Bağlantısı
+                WhatsApp bağlantısı
               </button>
             </div>
           )}
@@ -206,7 +206,7 @@ export default function Sidebar() {
               logout();
             }
           }}
-          title="Güvenli Çıkış Yap"
+          title="Güvenli çıkış yap"
           style={{
             background: 'rgba(239, 68, 68, 0.12)',
             border: '1px solid rgba(239, 68, 68, 0.3)',

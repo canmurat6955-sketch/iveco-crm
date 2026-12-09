@@ -314,7 +314,7 @@ export default function RoutePlanner() {
       <div className="flex justify-between items-center mb-4">
         <div>
           <h2 className="page-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <FiCompass style={{ color: '#38bdf8' }} /> Satış Odaklı Rota & Güzergah
+            <FiCompass style={{ color: '#38bdf8' }} /> Satış odaklı rota & güzergah
           </h2>
           <span style={{ fontSize: '12px', color: '#94a3b8' }}>
             En kısa yol değil, en yüksek ticari potansiyelli saha planlaması
@@ -322,7 +322,7 @@ export default function RoutePlanner() {
         </div>
         {activeTab === 'plans' && (
           <button className="btn btn-primary btn-sm flex items-center gap-1" onClick={() => setShowCreate(true)}>
-            <FiPlus size={16} /> Yeni Rota
+            <FiPlus size={16} /> Yeni rota
           </button>
         )}
       </div>
@@ -349,7 +349,7 @@ export default function RoutePlanner() {
           }}
           onClick={() => setActiveTab('along')}
         >
-          <FiNavigation size={16} /> Güzergah Üzerindeki Firmaları Bul
+          <FiNavigation size={16} /> Güzergah üzerindeki firmaları bul
         </button>
       </div>
 
@@ -359,7 +359,7 @@ export default function RoutePlanner() {
             <div className="card mb-4" style={{ border: '1px solid rgba(56, 189, 248, 0.3)', boxShadow: '0 8px 30px rgba(0,0,0,0.3)' }}>
               <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <h3 className="card-title" style={{ margin: 0, fontSize: '1rem', fontWeight: 800 }}>
-                  Yeni Saha Satış Rotası Planla
+                  Yeni saha satış rotası planla
                 </h3>
                 <button 
                   type="button" 
@@ -372,17 +372,17 @@ export default function RoutePlanner() {
 
               <div className="flex flex-col gap-4 mt-3">
                 <div className="form-group">
-                  <label className="form-label">Rota Adı / Başlığı</label>
+                  <label className="form-label">Rota adı / başlığı</label>
                   <input 
                     className="form-input" 
                     value={routeName} 
                     onChange={e => setRouteName(e.target.value)} 
-                    placeholder="Örn: Samsun OSB & Hafriyat Ziyaret Grubu" 
+                    placeholder="Örn: Samsun OSB & hafriyat ziyaret grubu" 
                   />
                 </div>
                 
                 <div className="form-group">
-                  <label className="form-label">Planlanan Ziyaret Tarihi</label>
+                  <label className="form-label">Planlanan ziyaret tarihi</label>
                   <input 
                     type="date" 
                     className="form-input" 
@@ -399,14 +399,14 @@ export default function RoutePlanner() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 8 }}>
                     <FiZap color="#38bdf8" size={16} />
                     <span style={{ fontSize: '13px', fontWeight: 700, color: '#38bdf8' }}>
-                      Araç İlgisine Göre Müşteri Bul & Rotaya Ekle
+                      Araç ilgisine göre müşteri bul & rotaya ekle
                     </span>
                   </div>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
                     <input
                       type="text"
                       className="form-input"
-                      placeholder="Örn: 35C16, Daily Damper, Eurocargo, S-Way..."
+                      placeholder="Örn: 35C16, Daily damper, Eurocargo, S-Way..."
                       value={vehicleQuery}
                       onChange={(e) => setVehicleQuery(e.target.value)}
                       style={{ flex: 1, minWidth: 200, fontSize: '13px', padding: '8px 12px' }}
@@ -426,14 +426,14 @@ export default function RoutePlanner() {
                       disabled={searchingVehicles}
                       style={{ padding: '8px 14px', fontSize: '13px', fontWeight: 700 }}
                     >
-                      {searchingVehicles ? 'Taranıyor...' : 'Müşterileri Ekle'}
+                      {searchingVehicles ? 'Taranıyor...' : 'Müşterileri ekle'}
                     </button>
                   </div>
                 </div>
 
                 <div className="form-group">
                   <label className="form-label">
-                    Durak Seçimi ({selectedCustomerIds.length} Müşteri Seçildi)
+                    Durak seçimi ({selectedCustomerIds.length} müşteri seçildi)
                   </label>
                   <div style={{ maxHeight: 220, overflowY: 'auto', border: '1px solid var(--border-color)', borderRadius: 8, padding: 8, background: 'rgba(0,0,0,0.2)' }}>
                     {allCustomers.map(c => (
@@ -447,7 +447,7 @@ export default function RoutePlanner() {
                         <div style={{ flex: 1 }}>
                           <div style={{ fontSize: '14px', fontWeight: 700, color: '#f8fafc' }}>{c.company_name}</div>
                           <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-                            {c.city} · {c.sector || 'Genel Ticaret'} · <span style={{ color: c.segment === 'A' ? '#34d399' : '#60a5fa' }}>{c.segment || 'C'} Segment</span>
+                            {c.city} · {c.sector || 'Genel ticaret'} · <span style={{ color: c.segment === 'A' ? '#34d399' : '#60a5fa' }}>{c.segment || 'C'} Segment</span>
                           </div>
                         </div>
                       </label>
@@ -474,14 +474,14 @@ export default function RoutePlanner() {
                     disabled={optimizing || selectedCustomerIds.length === 0}
                     style={{ fontWeight: 700, background: 'linear-gradient(135deg, #0284c7, #2563eb)' }}
                   >
-                    {optimizing ? 'Algoritma Çalışıyor...' : 'Sıralamayı & Rotayı Optimize Et'}
+                    {optimizing ? 'Algoritma çalışıyor...' : 'Sıralamayı & rotayı optimize et'}
                   </button>
                 </div>
 
                 {optimizedStops.length > 0 && (
                   <div className="mt-3 p-3" style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: 8 }}>
                     <h4 style={{ fontSize: '14px', fontWeight: 800, marginBottom: 8, color: '#34d399' }}>
-                      Satış Odaklı Optimize Sıralama
+                      Satış odaklı optimize sıralama
                     </h4>
                     <ol style={{ fontSize: '13px', paddingLeft: 18, color: '#cbd5e1' }}>
                       {optimizedStops.map((stop, i) => {
@@ -495,7 +495,7 @@ export default function RoutePlanner() {
                       })}
                     </ol>
                     <button type="button" className="btn btn-success w-full mt-3" onClick={handleSaveRoute} style={{ fontWeight: 800 }}>
-                      Rotayı Kaydet ve Başlat
+                      Rotayı kaydet ve başlat
                     </button>
                   </div>
                 )}
@@ -506,7 +506,7 @@ export default function RoutePlanner() {
           {/* Rota Seçici */}
           {routes.length > 0 ? (
             <div className="form-group mb-4">
-              <label className="form-label" style={{ fontWeight: 700 }}>Aktif Rota Seçin</label>
+              <label className="form-label" style={{ fontWeight: 700 }}>Aktif rota seçin</label>
               <select 
                 className="form-select" 
                 value={selectedRoute?.id || ''} 
@@ -521,7 +521,7 @@ export default function RoutePlanner() {
           ) : (
             <div className="mobile-empty card">
               <p>Henüz planlanmış bir rota bulunmuyor.</p>
-              <button className="btn btn-primary btn-sm mt-3" onClick={() => setShowCreate(true)}>İlk Rotamı Oluştur</button>
+              <button className="btn btn-primary btn-sm mt-3" onClick={() => setShowCreate(true)}>İlk rotamı oluştur</button>
             </div>
           )}
 
@@ -540,7 +540,7 @@ export default function RoutePlanner() {
                 <button 
                   className="btn btn-danger btn-sm" 
                   onClick={() => handleDeleteRoute(selectedRoute.id)}
-                  title="Rotayı Sil"
+                  title="Rotayı sil"
                 >
                   <FiTrash2 size={15} />
                 </button>
@@ -563,13 +563,13 @@ export default function RoutePlanner() {
                         <FiZap size={16} /> SATIŞ ODAKLI ROTA DEĞERLENDİRMESİ
                       </div>
                       <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: 4 }}>
-                        <strong>Saha Satış Tavsiyesi:</strong> Bu rotadaki {selectedRoute.stops?.length} firmayı gezmek, tahmini <strong>₺ {currentRouteStats.potentialEst.toLocaleString('tr-TR')}</strong> potansiyel ve araç ihtiyacı barındırıyor.
+                        <strong>Saha satış tavsiyesi:</strong> Bu rotadaki {selectedRoute.stops?.length} firmayı gezmek, tahmini <strong>₺ {currentRouteStats.potentialEst.toLocaleString('tr-TR')}</strong> potansiyel ve araç ihtiyacı barındırıyor.
                       </div>
                     </div>
 
                     <div style={{ display: 'flex', gap: 8 }}>
                       <div style={{ background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.3)', padding: '4px 10px', borderRadius: 8, textAlign: 'center' }}>
-                        <div style={{ fontSize: '11px', color: '#6ee7b7' }}>Ticari Skor</div>
+                        <div style={{ fontSize: '11px', color: '#6ee7b7' }}>Ticari skor</div>
                         <div style={{ fontSize: '1rem', fontWeight: 800, color: '#34d399' }}>{currentRouteStats.score}/100</div>
                       </div>
                       <div style={{ background: 'rgba(56, 189, 248, 0.15)', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '4px 10px', borderRadius: 8, textAlign: 'center' }}>
@@ -600,7 +600,7 @@ export default function RoutePlanner() {
                       }}
                     >
                       <FiNavigation size={18} />
-                      Rotayı Google Maps'te Başlat (Tüm Duraklar)
+                      Rotayı Google Maps'te başlat (tüm duraklar)
                     </a>
                   )}
                 </div>
@@ -649,7 +649,7 @@ export default function RoutePlanner() {
                             className="btn btn-success btn-sm" 
                             onClick={() => setQuickVisitCustomer({ id: stop.customer_id, company_name: stop.company_name })}
                             style={{ padding: '6px 10px', display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: '12px', borderRadius: 8 }}
-                            title="Ziyareti Başlat & Kaydet"
+                            title="Ziyareti başlat & kaydet"
                           >
                             <FiPlay size={12} /> Ziyaret
                           </button>
@@ -687,7 +687,7 @@ export default function RoutePlanner() {
         <div className="animate-in flex flex-col gap-4">
           <div className="card" style={{ border: '1px solid rgba(56, 189, 248, 0.3)' }}>
             <h3 className="card-title" style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: '#f8fafc' }}>
-              Güzergah Üzerindeki Firmaları Bul
+              Güzergah üzerindeki firmaları bul
             </h3>
             <p style={{ fontSize: '12px', color: '#94a3b8', marginBottom: 14 }}>
               Örn: Samsun'dan Ordu'ya seyahat ederken yol koridorunun 5 km yakınındaki akaryakıt & lojistik firmalarını tespit edin.
@@ -695,7 +695,7 @@ export default function RoutePlanner() {
             
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label" style={{ fontWeight: 700 }}>1. Çıkış Şehri</label>
+                <label className="form-label" style={{ fontWeight: 700 }}>1. Çıkış şehri</label>
                 <select className="form-select" value={startCity} onChange={e => setStartCity(e.target.value)}>
                   {Object.keys(CITY_COORDS).map(city => (
                     <option key={city} value={city}>{city}</option>
@@ -703,7 +703,7 @@ export default function RoutePlanner() {
                 </select>
               </div>
               <div className="form-group">
-                <label className="form-label" style={{ fontWeight: 700 }}>2. Varış Şehri</label>
+                <label className="form-label" style={{ fontWeight: 700 }}>2. Varış şehri</label>
                 <select className="form-select" value={endCity} onChange={e => setEndCity(e.target.value)}>
                   {Object.keys(CITY_COORDS).map(city => (
                     <option key={city} value={city}>{city}</option>
@@ -714,7 +714,7 @@ export default function RoutePlanner() {
 
             <div className="form-row mt-3">
               <div className="form-group">
-                <label className="form-label">Yoldan Koridor Sapma Mesafesi</label>
+                <label className="form-label">Yoldan koridor sapma mesafesi</label>
                 <select className="form-select" value={alongThreshold} onChange={e => setAlongThreshold(parseInt(e.target.value))}>
                   <option value={2000}>2 km (Ana Yol Kenarı)</option>
                   <option value={3000}>3 km (Yakın Koridor)</option>
@@ -724,17 +724,17 @@ export default function RoutePlanner() {
               </div>
 
               <div className="form-group">
-                <label className="form-label">Hedef Sektör Filtresi</label>
+                <label className="form-label">Hedef sektör filtresi</label>
                 <select 
                   className="form-select" 
                   value={alongSectorFilter} 
                   onChange={e => setAlongSectorFilter(e.target.value)}
                 >
-                  <option value="">Tüm Sektörler</option>
-                  <option value="Hafriyat">Hafriyat & İnşaat</option>
-                  <option value="Akaryakıt">Akaryakıt / Petrol</option>
-                  <option value="Lojistik">Lojistik & Nakliye</option>
-                  <option value="Gıda">Gıda / Dağıtım</option>
+                  <option value="">Tüm sektörler</option>
+                  <option value="Hafriyat">Hafriyat & inşaat</option>
+                  <option value="Akaryakıt">Akaryakıt / petrol</option>
+                  <option value="Lojistik">Lojistik & nakliye</option>
+                  <option value="Gıda">Gıda / dağıtım</option>
                 </select>
               </div>
             </div>
@@ -750,7 +750,7 @@ export default function RoutePlanner() {
                 background: 'linear-gradient(135deg, #0284c7, #2563eb)'
               }}
             >
-              {searchingAlong ? 'Güzergah Taranıyor...' : `${startCity} - ${endCity} Yolundaki Firmaları Bul`}
+              {searchingAlong ? 'Güzergah taranıyor...' : `${startCity} - ${endCity} yolundaki firmaları bul`}
             </button>
           </div>
 
@@ -758,10 +758,10 @@ export default function RoutePlanner() {
             <div className="card">
               <div className="flex justify-between items-center mb-3">
                 <h3 className="card-title" style={{ margin: 0, fontSize: '16px', fontWeight: 800 }}>
-                  Yol Koridorunda Bulunan Firmalar ({alongResults.length})
+                  Yol koridorunda bulunan firmalar ({alongResults.length})
                 </h3>
                 <button className="btn btn-success btn-sm" onClick={handleApplyAlongToRoute} style={{ fontWeight: 700 }}>
-                  Tümünü Rotaya Aktar ({alongResults.length})
+                  Tümünü rotaya aktar ({alongResults.length})
                 </button>
               </div>
               

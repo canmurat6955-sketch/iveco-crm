@@ -28,10 +28,10 @@ export default function ImportCustomers() {
 
   return (
     <div className="animate-in" style={{ maxWidth: 700 }}>
-      <button className="btn btn-secondary mb-6" onClick={() => navigate('/customers')}>Müşteri Listesi</button>
+      <button className="btn btn-secondary mb-6" onClick={() => navigate('/customers')}>Müşteri listesi</button>
 
       <div className="card">
-        <h3 className="card-title mb-6">Excel / CSV İçe Aktar</h3>
+        <h3 className="card-title mb-6">Excel / CSV içe aktar</h3>
 
         <div style={{ background: 'var(--bg-input)', borderRadius: 'var(--radius-md)', padding: '1.5rem', marginBottom: '1.5rem', border: '1px dashed var(--border-color)' }}>
           <p className="text-sm text-muted mb-4">Desteklenen formatlar: <strong>.xlsx, .xls, .csv</strong></p>
@@ -40,17 +40,17 @@ export default function ImportCustomers() {
 
         <form onSubmit={handleImport}>
           <div className="form-group">
-            <label className="form-label">Dosya Seçin</label>
+            <label className="form-label">Dosya seçin</label>
             <input type="file" accept=".xlsx,.xls,.csv" className="form-input" onChange={e => setFile(e.target.files[0])} style={{ padding: '0.5rem' }} />
           </div>
           <button type="submit" className="btn btn-primary" disabled={loading || !file}>
-            {loading ? 'İşleniyor...' : 'İçe Aktar'}
+            {loading ? 'İşleniyor...' : 'İçe aktar'}
           </button>
         </form>
 
         {result && (
           <div className="mt-6" style={{ padding: '1.5rem', background: 'var(--bg-input)', borderRadius: 'var(--radius-md)' }}>
-            <h4 className="font-semibold mb-4">İçe Aktarma Sonucu</h4>
+            <h4 className="font-semibold mb-4">İçe aktarma sonucu</h4>
             <div className="form-row">
               <p className="text-sm">Toplam satır: <strong>{result.total_rows}</strong></p>
               <p className="text-sm" style={{ color: 'var(--accent-green)' }}>Aktarılan: <strong>{result.imported}</strong></p>

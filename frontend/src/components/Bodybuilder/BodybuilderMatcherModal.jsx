@@ -5,43 +5,43 @@ const BODY_BUILDERS_DIRECTORY = [
     city: 'Samsun',
     name: 'Samsun Teknik Karoser & Kasa',
     location: 'Tekkeköy 19 Mayıs San. Sit.',
-    specialty: 'Kapalı Kasa, Açık Sac Kasa, Kayar Perde',
+    specialty: 'Kapalı kasa, açık sac kasa, kayar perde',
     phone: '0362 266 00 11',
     contact: 'Mustafa Usta',
-    rating: 'Yetkili Referanslı',
+    rating: 'Yetkili referanslı',
   },
   {
     city: 'Samsun',
     name: 'Özdamper Karadeniz İmalat',
     location: 'İlkadım Örnek Sanayi',
-    specialty: 'Hafriyat Damperi, Hardox Taban Damper',
+    specialty: 'Hafriyat damperi, Hardox taban damper',
     phone: '0362 238 44 22',
     contact: 'Ali Bey',
-    rating: 'IVECO T-Way / Daily Uyumlu',
+    rating: 'IVECO T-Way / Daily uyumlu',
   },
   {
     city: 'Trabzon',
     name: 'Karadeniz Frigo Soğutma Sistemleri',
     location: 'Değirmendere Küçük San. Sit.',
-    specialty: 'Frigorifik Kasa (-20°C / +4°C Soğutuculu)',
+    specialty: 'Frigorifik kasa (-20°C / +4°C soğutuculu)',
     phone: '0462 325 77 88',
     contact: 'Hasan Usta',
-    rating: 'ATP / Gıda Sertifikalı',
+    rating: 'ATP / gıda sertifikalı',
   },
   {
     city: 'Çorum',
     name: 'Hitit Damper & Treyler Sanayi',
     location: 'Çorum Organize Sanayi Bölgesi',
-    specialty: 'Ağır Hizmet Damper, Çift Kabin Kasa',
+    specialty: 'Ağır hizmet damper, çift kabin kasa',
     phone: '0364 254 90 00',
     contact: 'Ahmet Usta',
-    rating: 'Ağır Vasıta Şantiye',
+    rating: 'Ağır vasıta şantiye',
   },
   {
     city: 'Ordu',
     name: 'Ünye Kasa & Karoser Sanayi',
     location: 'Ünye Sanayi Sitesi',
-    specialty: 'Mobilya Kasası, Kuru Yük, Açık Ahşap Kasa',
+    specialty: 'Mobilya kasası, kuru yük, açık ahşap kasa',
     phone: '0452 323 15 50',
     contact: 'Recep Usta',
     rating: 'KOBİ Dağıtım',
@@ -62,7 +62,7 @@ export default function BodybuilderMatcherModal({ isOpen, onClose, customerName 
     let wheelbase = '3750 mm';
     let maxPayload = '1.800 kg';
     let innerDimensions = '4.20m x 2.15m x 2.20m';
-    let gvw = '3.500 kg (B Ehliyet, Takograf Yok)';
+    let gvw = '3.500 kg (B ehliyet, takograf yok)';
     let highlight = 'B Sınıfı Ehliyetle sürülebilir, şehir içine rahat girer.';
 
     if (desiredPayload === '1_5' || palletCount <= 8) {
@@ -75,14 +75,14 @@ export default function BodybuilderMatcherModal({ isOpen, onClose, customerName 
     } else if (desiredPayload === '4_5' || palletCount <= 12) {
       model = 'IVECO Daily 72C21 (7.2 Ton Şasi Kamyon)';
       wheelbase = '4100 / 4350 mm';
-      maxPayload = '4.600 kg (Net Faydalı Yük)';
+      maxPayload = '4.600 kg (net faydalı yük)';
       innerDimensions = '5.10m x 2.25m x 2.30m (10-12 Palet)';
-      gvw = '7.200 kg Azami Yüklü Ağırlık';
+      gvw = '7.200 kg azami yüklü ağırlık';
       highlight = 'Sınıfının en yüksek şasi taşıma kapasitesi (210 HP motor, 470 Nm tork).';
     } else if (desiredPayload === '7_10' || palletCount <= 16) {
       model = 'IVECO Eurocargo ML120E / ML160E';
       wheelbase = '4815 / 5175 mm';
-      maxPayload = '8.500 kg Faydalı Yük';
+      maxPayload = '8.500 kg faydalı yük';
       innerDimensions = '6.50m x 2.45m x 2.50m (14-16 Palet)';
       gvw = '12.000 - 16.000 kg';
       highlight = 'Bölgesel nakliye, ağır meşrubat ve toptan gıda lojistiği standardı.';
@@ -90,16 +90,16 @@ export default function BodybuilderMatcherModal({ isOpen, onClose, customerName 
       model = 'IVECO Eurocargo ML180E veya S-Way 530 Çekici';
       wheelbase = '5670 mm / 3800 mm Çekici';
       maxPayload = '12.000 - 24.000 kg';
-      innerDimensions = '7.60m+ Kasa veya Dorse (24-33 Palet)';
+      innerDimensions = '7.60m+ kasa veya dorse (24-33 palet)';
       gvw = '18.000 kg / 40.000 kg Katar';
       highlight = 'Uzun yol ve ağır yük taşımacılığında rakipsiz tonaj ve hacim.';
     }
 
     let bodyLabel = 'Kapalı Kasa';
-    if (bodyType === 'refrigerated') bodyLabel = 'Frigorifik (-18°C / +4°C Soğutuculu)';
-    else if (bodyType === 'tipper') bodyLabel = 'Damper Kasa (Hardox Taban)';
-    else if (bodyType === 'open_box') bodyLabel = 'Açık Saç Kasa (Babalı / Açılır Kapak)';
-    else if (bodyType === 'curtain') bodyLabel = 'Kayar Perdeli Kasa (İçecek / Hızlı Yükleme)';
+    if (bodyType === 'refrigerated') bodyLabel = 'Frigorifik (-18°C / +4°C soğutuculu)';
+    else if (bodyType === 'tipper') bodyLabel = 'Damper kasa (Hardox taban)';
+    else if (bodyType === 'open_box') bodyLabel = 'Açık saç kasa (babalı / açılır kapak)';
+    else if (bodyType === 'curtain') bodyLabel = 'Kayar perdeli kasa (içecek / hızlı yükleme)';
 
     return {
       model,
@@ -137,7 +137,7 @@ ${palletCount} palet / ${recommendation.maxPayload} taşıma ihtiyacınız için
 Şasi ve kasalı teslim sürelerini konuşmak isterseniz yazmanız yeterli.
 
 Can Murat
-IVECO ERC Samsun – Satış Sorumlusu
+IVECO ERC Samsun – satış sorumlusu
 0544 622 59 31`;
   }, [customerName, palletCount, recommendation]);
 
@@ -171,7 +171,7 @@ IVECO ERC Samsun – Satış Sorumlusu
               
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>Şasi - Üst Yapı & İstiap Haddi Eşleştirme Motoru</h3>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: '700' }}>Şasi - üst yapı & istiap haddi eşleştirme motoru</h3>
               <p style={{ margin: 0, fontSize: '13px', opacity: 0.9 }}>
                 Müşterinin yük ve palet ihtiyacına göre en doğru şasi, dingil ve bölgesel üst yapıcı önerisi.
               </p>
@@ -197,7 +197,7 @@ IVECO ERC Samsun – Satış Sorumlusu
               
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#475569', marginBottom: '4px' }}>
-                  Kasa / Üst Yapı Tipi:
+                  Kasa / üst yapı tipi:
                 </label>
                 <select
                   value={bodyType}
@@ -214,7 +214,7 @@ IVECO ERC Samsun – Satış Sorumlusu
 
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#475569', marginBottom: '4px' }}>
-                  Hedef Faydalı Yük (İstiap):
+                  Hedef faydalı yük (istiap):
                 </label>
                 <select
                   value={desiredPayload}
@@ -230,25 +230,25 @@ IVECO ERC Samsun – Satış Sorumlusu
 
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#475569', marginBottom: '4px' }}>
-                  Palet Sayısı (120x80cm):
+                  Palet sayısı (120x80cm):
                 </label>
                 <select
                   value={palletCount}
                   onChange={(e) => setPalletCount(Number(e.target.value))}
                   style={{ width: '100%', padding: '7px 8px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '13px' }}
                 >
-                  <option value={6}>6 Euro Palet</option>
-                  <option value={8}>8 Euro Palet</option>
-                  <option value={10}>10 Euro Palet</option>
-                  <option value={12}>12 Euro Palet</option>
-                  <option value={14}>14 Euro Palet</option>
-                  <option value={16}>16 Euro Palet</option>
+                  <option value={6}>6 Euro palet</option>
+                  <option value={8}>8 Euro palet</option>
+                  <option value={10}>10 Euro palet</option>
+                  <option value={12}>12 Euro palet</option>
+                  <option value={14}>14 Euro palet</option>
+                  <option value={16}>16 Euro palet</option>
                 </select>
               </div>
 
               <div>
                 <label style={{ display: 'block', fontSize: '12px', fontWeight: '700', color: '#475569', marginBottom: '4px' }}>
-                  Bölgesel İmalatçı Şehri:
+                  Bölgesel imalatçı şehri:
                 </label>
                 <select
                   value={selectedCity}
@@ -272,7 +272,7 @@ IVECO ERC Samsun – Satış Sorumlusu
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
               <div>
-                <span style={{ fontSize: '11px', fontWeight: '800', color: '#92400e', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                <span style={{ fontSize: '11px', fontWeight: '800', color: '#92400e', letterSpacing: '0.5px' }}>
                   En uygun IVECO şasi ve teknik konfigürasyon
                 </span>
                 <h4 style={{ margin: '4px 0', fontSize: '20px', fontWeight: '800', color: '#78350f' }}>
@@ -284,7 +284,7 @@ IVECO ERC Samsun – Satış Sorumlusu
               </div>
 
               <div style={{ background: '#ffffff', padding: '8px 14px', borderRadius: '8px', border: '1px solid #f59e0b', textAlign: 'right' }}>
-                <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>İç Kasa Ölçüleri</span>
+                <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>İç kasa ölçüleri</span>
                 <strong style={{ fontSize: '14px', color: '#0f172a' }}>{recommendation.innerDimensions}</strong>
               </div>
             </div>
@@ -295,11 +295,11 @@ IVECO ERC Samsun – Satış Sorumlusu
                 <strong style={{ fontSize: '13px', color: '#0f172a' }}>{recommendation.wheelbase}</strong>
               </div>
               <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px' }}>
-                <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>Net İstiap Haddi</span>
+                <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>Net istiap haddi</span>
                 <strong style={{ fontSize: '13px', color: '#059669' }}>{recommendation.maxPayload}</strong>
               </div>
               <div style={{ background: '#ffffff', padding: '10px 12px', borderRadius: '8px' }}>
-                <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>Azami Yüklü Ağırlık / Sınıf</span>
+                <span style={{ fontSize: '11px', color: '#64748b', display: 'block' }}>Azami yüklü ağırlık / sınıf</span>
                 <strong style={{ fontSize: '13px', color: '#0f172a' }}>{recommendation.gvw}</strong>
               </div>
             </div>
@@ -308,7 +308,7 @@ IVECO ERC Samsun – Satış Sorumlusu
           {/* Regional Bodybuilders Directory */}
           <div>
             <h4 style={{ margin: '0 0 10px 0', fontSize: '14px', fontWeight: '700', color: '#1e293b' }}>
-              Bölgesel Anlaşmalı Üst Yapıcılar & İletişim Rehberi ({selectedCity})
+              Bölgesel anlaşmalı üst yapıcılar & iletişim rehberi ({selectedCity})
             </h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '12px' }}>
               {filteredBuilders.map((b, idx) => (
@@ -332,7 +332,7 @@ IVECO ERC Samsun – Satış Sorumlusu
           <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
               <span style={{ fontSize: '13px', fontWeight: '700', color: '#334155' }}>
-                Müşteriye Gönderilecek Üst Yapı Danışmanlık Metni:
+                Müşteriye gönderilecek üst yapı danışmanlık metni:
               </span>
               <button
                 type="button"
@@ -342,7 +342,7 @@ IVECO ERC Samsun – Satış Sorumlusu
                   padding: '6px 14px', borderRadius: '6px', fontSize: '12px', fontWeight: '700', cursor: 'pointer'
                 }}
               >
-                {copied ? 'Kopyalandı' : 'WhatsApp Metnini Kopyala'}
+                {copied ? 'Kopyalandı' : 'WhatsApp metnini kopyala'}
               </button>
             </div>
             <pre style={{

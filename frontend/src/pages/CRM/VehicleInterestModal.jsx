@@ -4,20 +4,20 @@ import { FiX, FiCheck, FiTruck, FiZap, FiInfo, FiTag } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 
 const INTEREST_LEVELS = [
-  { value: 'very_low', label: 'Çok Düşük', color: '#cbd5e1' },
+  { value: 'very_low', label: 'Çok düşük', color: '#cbd5e1' },
   { value: 'low', label: 'Düşük', color: '#3b82f6' },
   { value: 'medium', label: 'Orta', color: '#f59e0b' },
   { value: 'high', label: 'Yüksek', color: '#f97316' },
-  { value: 'purchase_ready', label: 'Satın Alma Aşamasında', color: '#ef4444' },
+  { value: 'purchase_ready', label: 'Satın alma aşamasında', color: '#ef4444' },
 ];
 
 const PURCHASE_TIMEFRAMES = [
-  { value: 'immediate', label: 'Hemen (Hazır Alıcı)' },
-  { value: '0_30_days', label: '0–30 Gün (Bu Ay)' },
+  { value: 'immediate', label: 'Hemen (hazır alıcı)' },
+  { value: '0_30_days', label: '0–30 gün (bu ay)' },
   { value: '1_3_months', label: '1–3 Ay' },
   { value: '3_6_months', label: '3–6 Ay' },
   { value: '6_12_months', label: '6–12 Ay' },
-  { value: 'unknown', label: 'Belirsiz / Takip' },
+  { value: 'unknown', label: 'Belirsiz / takip' },
 ];
 
 export default function VehicleInterestModal({ customerId, existingInterest = null, onClose, onSuccess }) {
@@ -204,7 +204,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 700, color: '#f8fafc' }}>
-                {existingInterest ? 'Araç İlgisini Düzenle' : 'Yeni Araç İhtiyacı / İlgisi Ekle'}
+                {existingInterest ? 'Araç ilgisini düzenle' : 'Yeni araç ihtiyacı / ilgisi ekle'}
               </h3>
               <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8' }}>
                 Kademeli akıllı seçim veya hızlı model kodu çözücü
@@ -254,7 +254,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {/* 1. ADIM: Araç Grubu Seçimi */}
           <div>
             <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
-              1. Araç Grubu
+              1. Araç grubu
             </label>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 8 }}>
               {['Daily', 'Eurocargo', 'S-Way', 'X-Way', 'T-Way'].map(grp => {
@@ -283,7 +283,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {subGroupOptions.length > 0 && (
             <div>
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
-                2. Kategori / Kullanım Tipi
+                2. Kategori / kullanım tipi
               </label>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {subGroupOptions.map(sub => {
@@ -317,7 +317,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {volumeOptions.length > 0 && (
             <div>
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
-                Panelvan Hacmi
+                Panelvan hacmi
               </label>
               <div style={{ display: 'flex', gap: 10 }}>
                 {volumeOptions.map(vol => {
@@ -347,7 +347,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                     >
                       {vol} m³
                       <span style={{ display: 'block', fontSize: '11px', fontWeight: 'normal', color: '#94a3b8', marginTop: 2 }}>
-                        {vol === 18 ? '35C16 (Çift Teker)' : '35S16 (Tek Teker)'}
+                        {vol === 18 ? '35C16 (çift teker)' : '35S16 (tek teker)'}
                       </span>
                     </button>
                   );
@@ -360,7 +360,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {wheelbaseOptions.length > 0 && (
             <div>
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
-                Dingil Mesafesi (Wheelbase mm)
+                Dingil mesafesi (wheelbase mm)
               </label>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                 {wheelbaseOptions.map(wb => {
@@ -389,7 +389,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {/* Araç Modeli Seçimi (Tüm filtrelere uyan araçlar) */}
           <div>
             <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 6, display: 'block' }}>
-              Eşleşen Araç Spesifikasyonu
+              Eşleşen araç spesifikasyonu
             </label>
             <select
               className="form-control"
@@ -397,7 +397,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
               onChange={(e) => setSelectedVehicleId(parseInt(e.target.value) || null)}
               style={{ background: '#090d16', color: '#f8fafc', fontWeight: 600, fontSize: '14px' }}
             >
-              <option value="">-- Araç Seçin --</option>
+              <option value="">-- Araç seçin --</option>
               {allMasterVehicles
                 .filter(v => v.vehicle_group === selectedGroup)
                 .map(v => (
@@ -424,7 +424,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
             {/* İlgi Seviyesi */}
             <div>
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
-                İlgi Seviyesi
+                İlgi seviyesi
               </label>
               <select
                 className="form-control"
@@ -441,7 +441,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
             {/* Satın Alma Zamanı */}
             <div>
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
-                Satın Alma Zamanı
+                Satın alma zamanı
               </label>
               <select
                 className="form-control"
@@ -460,7 +460,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
             {/* Adet */}
             <div>
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
-                Talep Adedi
+                Talep adedi
               </label>
               <input
                 type="number"
@@ -476,12 +476,12 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
             {/* Taşınacak Yük / Kullanım Amacı */}
             <div>
               <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
-                Kullanım Amacı / Kasa İhtiyacı
+                Kullanım amacı / kasa ihtiyacı
               </label>
               <input
                 type="text"
                 className="form-control"
-                placeholder="Örn: 4.20m Açık Sac Kasa, Frigo, Hafriyat Damper..."
+                placeholder="Örn: 4.20m açık sac kasa, frigo, hafriyat damper..."
                 value={selectedUsage}
                 onChange={(e) => setSelectedUsage(e.target.value)}
                 style={{ background: '#090d16', fontSize: '14px' }}
@@ -492,7 +492,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
           {/* Açıklama / Not */}
           <div>
             <label style={{ fontSize: '13px', fontWeight: 600, color: '#cbd5e1', marginBottom: 4, display: 'block' }}>
-              Özel Müşteri Talebi & Notlar
+              Özel müşteri talebi & notlar
             </label>
             <textarea
               className="form-control"
@@ -527,7 +527,7 @@ export default function VehicleInterestModal({ customerId, existingInterest = nu
                 display: 'inline-flex', alignItems: 'center', gap: 6
               }}
             >
-              {loading ? 'Kaydediliyor...' : (existingInterest ? 'Güncelle' : 'Araç İlgisini Kaydet')}
+              {loading ? 'Kaydediliyor...' : (existingInterest ? 'Güncelle' : 'Araç ilgisini kaydet')}
             </button>
           </div>
         </form>

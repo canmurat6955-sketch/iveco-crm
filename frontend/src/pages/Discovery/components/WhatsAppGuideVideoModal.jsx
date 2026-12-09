@@ -1030,12 +1030,12 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     ctx.fillText('Hangi araç grubuna bakıyorsunuz? (gerçek görselli seçici)', contentX + 22, topY + 38);
 
     const cats = [
-      { key: 'daily35_sasi', title: '3.5 Ton Kamyonet', sub: 'B ehliyet • Tek/çift teker' },
+      { key: 'daily35_sasi', title: '3.5 ton kamyonet', sub: 'B ehliyet • Tek/çift teker' },
       { key: 'daily_van', title: 'Kapalı panelvan', sub: 'B ehliyet • 12-18 m³' },
-      { key: 'daily70', title: '7 Ton Kamyon', sub: 'Daily 70C • Kısa/orta/uzun' },
-      { key: 'eurocargo', title: 'Eurocargo', sub: '10–18 Ton • 14–20 Palet' },
-      { key: 'sway', title: 'S-Way çekici (tır)', sub: '500–580 BG • Uzun Yol' },
-      { key: 'tway', title: 'Mikser & Hafriyat', sub: 'T-Way • 12 & 10 Teker' }
+      { key: 'daily70', title: '7 ton kamyon', sub: 'Daily 70C • kısa/orta/uzun' },
+      { key: 'eurocargo', title: 'Eurocargo', sub: '10–18 ton • 14–20 palet' },
+      { key: 'sway', title: 'S-Way çekici (tır)', sub: '500–580 BG • uzun yol' },
+      { key: 'tway', title: 'Mikser & hafriyat', sub: 'T-Way • 12 & 10 teker' }
     ];
 
     cats.forEach((c, idx) => {
@@ -2790,7 +2790,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     // 3. Vade Seçimi
     const termOptions = showGrace
       ? ['6 ay erteleme + 24 taksit', '6 ay erteleme + 36 taksit']
-      : ['12 Ay (%0 Faiz)', '24 Ay (%1.30 Oran)', '36 Ay Vade'];
+      : ['12 Ay (%0 Faiz)', '24 Ay (%1.30 Oran)', '36 ay vade'];
     termOptions.forEach((tOpt, idx) => {
       const colW = showGrace ? 395 : 260;
       const tx = contentX + 48 + idx * (colW + 16);

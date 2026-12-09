@@ -469,7 +469,7 @@ export default function ProformaDetail() {
           /* MASAÜSTÜ AKSİYON BARI */
           <div className="flex justify-between items-center mb-6">
             <button onClick={() => navigate(`/customers/${proforma.customer_id}`)} className="btn btn-secondary btn-sm" style={{ padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <FiArrowLeft size={16} /> Müşteri Kartına Dön
+              <FiArrowLeft size={16} /> Müşteri kartına dön
             </button>
             <div className="flex gap-2">
               <button onClick={handleDelete} className="btn btn-danger btn-sm" style={{ padding: '8px 12px', display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -557,7 +557,7 @@ export default function ProformaDetail() {
                   color: '#94a3b8',
                   border: '1px solid #334155'
                 }}>
-                  Henüz Açılmadı
+                  Henüz açılmadı
                 </span>
               )}
             </div>
@@ -595,7 +595,7 @@ export default function ProformaDetail() {
               color: '#ffffff',
               boxShadow: '0 2px 8px rgba(0, 75, 147, 0.3)'
             }}
-            title="Müşteriye Takip Linkini WhatsApp'tan Gönder"
+            title="Müşteriye takip linkini WhatsApp'tan gönder"
           >
             <FiShare2 size={13} /> Akıllı Linki WhatsApp'ta Paylaş
           </button>
@@ -616,10 +616,10 @@ export default function ProformaDetail() {
               border: '1px solid #334155',
               color: copiedLink ? '#34d399' : '#cbd5e1'
             }}
-            title="Takip Bağlantısını Kopyala"
+            title="Takip bağlantısını kopyala"
           >
             {copiedLink ? <FiCheck size={13} /> : <FiCopy size={13} />}
-            <span>{copiedLink ? 'Kopyalandı' : 'Linki Kopyala'}</span>
+            <span>{copiedLink ? 'Kopyalandı' : 'Linki kopyala'}</span>
           </button>
 
           {trackingInfo?.token && (
@@ -640,7 +640,7 @@ export default function ProformaDetail() {
                 color: '#94a3b8',
                 textDecoration: 'none'
               }}
-              title="Müşteri Görünümü Önizleme"
+              title="Müşteri görünümü önizleme"
             >
               <FiExternalLink size={13} /> Önizle
             </a>
@@ -662,7 +662,7 @@ export default function ProformaDetail() {
           fontSize: '12px',
           color: '#cbd5e1'
         }}>
-          <span>{isFitToScreen ? 'Mobil Görünüm (Ekrana Tam Sığdırıldı)' : 'Orijinal Boyut (Kaydırarak İnceleyin)'}</span>
+          <span>{isFitToScreen ? 'Mobil görünüm (ekrana tam sığdırıldı)' : 'Orijinal boyut (kaydırarak inceleyin)'}</span>
           <button
             type="button"
             onClick={() => setIsFitToScreen(!isFitToScreen)}
@@ -767,11 +767,11 @@ export default function ProformaDetail() {
               <span style={{ flex: 1 }}>{customer.address || '—'} {customer.district ? `${customer.district}/` : ''}{customer.city}</span>
             </div>
             <div style={{ display: 'flex', marginTop: '2px' }}>
-              <span style={{ width: '95px', fontWeight: 700 }}>Vergi Dairesi:</span>
+              <span style={{ width: '95px', fontWeight: 700 }}>Vergi dairesi:</span>
               <span style={{ flex: 1 }}>{customer.vergi_dairesi || (customer.city ? `${customer.city.toUpperCase()} V.D.` : '—')}</span>
             </div>
             <div style={{ display: 'flex' }}>
-              <span style={{ width: '95px', fontWeight: 700 }}>T.C. / Vergi No:</span>
+              <span style={{ width: '95px', fontWeight: 700 }}>T.C. / vergi no:</span>
               <span style={{ flex: 1 }}>{customer.tax_number || '—'}</span>
             </div>
             <div style={{ display: 'flex' }}>
@@ -786,7 +786,7 @@ export default function ProformaDetail() {
             {/* Sales Consultant */}
             <div style={{ borderTop: '1px solid #000', marginTop: '4px', paddingTop: '4px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
               <div style={{ display: 'flex' }}>
-                <span style={{ width: '95px', fontWeight: 700 }}>Satış Sorumlusu:</span>
+                <span style={{ width: '95px', fontWeight: 700 }}>Satış sorumlusu:</span>
                 <span style={{ flex: 1 }}>Can Murat</span>
               </div>
               <div style={{ display: 'flex' }}>
@@ -827,10 +827,10 @@ export default function ProformaDetail() {
         }}>
           <thead>
             <tr style={{ background: '#f5f5f5', borderBottom: '2px solid #000' }}>
-              <th style={{ borderRight: '1px solid #000', padding: '5px 6px', textAlign: 'left', fontWeight: 700 }}>Teklif / Proforma Fatura Konusu Araca Ait Bilgiler</th>
+              <th style={{ borderRight: '1px solid #000', padding: '5px 6px', textAlign: 'left', fontWeight: 700 }}>Teklif / proforma fatura konusu araca ait bilgiler</th>
               <th style={{ borderRight: '1px solid #000', padding: '5px 6px', width: '90px', textAlign: 'right', fontWeight: 700 }}>Birim Fiyat (TL)</th>
               <th style={{ borderRight: '1px solid #000', padding: '5px 6px', width: '34px', textAlign: 'center', fontWeight: 700 }}>Adet</th>
-              <th style={{ padding: '5px 6px', width: '98px', textAlign: 'right', fontWeight: 700 }}>Toplam Tutar</th>
+              <th style={{ padding: '5px 6px', width: '98px', textAlign: 'right', fontWeight: 700 }}>Toplam tutar</th>
             </tr>
           </thead>
           <tbody>
@@ -991,7 +991,7 @@ export default function ProformaDetail() {
         }}>
           <div>
             <div style={{ fontWeight: 700 }}>ERC SAMSUN OTOMOTİV SANAYİ TİCARET ANONİM ŞİRKETİ</div>
-            <div>Adres: Eğercili Mah. Atatürk Bulv. No:122/3 Çarşamba / SAMSUN · Telefon : 0 362 844 80 20</div>
+            <div>Adres: Eğercili Mah. Atatürk Bulv. No:122/3 Çarşamba / SAMSUN · telefon : 0 362 844 80 20</div>
           </div>
           {/* Custom Stylized IVECO Logo */}
           <div style={{

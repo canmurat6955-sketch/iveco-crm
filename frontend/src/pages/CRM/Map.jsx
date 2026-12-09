@@ -420,7 +420,7 @@ export default function MapPage() {
             { key: 'ALL', label: 'Tümü', count: customers.length, color: '#94a3b8' },
             { key: 'A', label: 'A Segment', count: aCount, color: '#10b981' },
             { key: 'B', label: 'B Segment', count: bCount, color: '#3b82f6' },
-            { key: 'OVERDUE', label: '30+ Gün Ziyaretsiz', count: overdueCount, color: '#ef4444' },
+            { key: 'OVERDUE', label: '30+ gün ziyaretsiz', count: overdueCount, color: '#ef4444' },
             { key: 'DISCOVERY', label: 'Yeni Keşifler', count: discoveryCount, color: '#a855f7' },
           ].map(tab => {
             const active = segmentFilter === tab.key;
@@ -473,7 +473,7 @@ export default function MapPage() {
             color: 'var(--text-primary)'
           }}>
             <div className="loading-pulse" style={{ marginBottom: 15 }} />
-            <span style={{ fontSize: 14, fontWeight: 700 }}>Satış Haritası Yükleniyor...</span>
+            <span style={{ fontSize: 14, fontWeight: 700 }}>Satış haritası yükleniyor...</span>
             <span style={{ fontSize: 11, color: '#94a3b8', marginTop: 4 }}>Renkli segment pinleri ve fırsatlar taranıyor</span>
           </div>
         )}
@@ -525,7 +525,7 @@ export default function MapPage() {
                   </span>
                 </div>
                 <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: 2 }}>
-                  {selectedCustomer.city} / {selectedCustomer.district || 'Merkez'} · {selectedCustomer.sector || 'Genel Ticaret'}
+                  {selectedCustomer.city} / {selectedCustomer.district || 'Merkez'} · {selectedCustomer.sector || 'Genel ticaret'}
                 </div>
               </div>
               <button 
@@ -622,7 +622,7 @@ export default function MapPage() {
                 style={{ padding: '6px', fontSize: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8 }}
               >
                 <FiCompass size={13} />
-                <span>Yol Tarifi</span>
+                <span>Yol tarifi</span>
               </a>
             </div>
 

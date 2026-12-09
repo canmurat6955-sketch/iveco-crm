@@ -25,47 +25,47 @@ function formatVipDate(value) {
 const DAILY_GOAL_OPTIONS = [20, 30, 50, 100];
 
 const SECTOR_PROFILES = [
-  { id: 'auto', label: 'Otomatik (Firmaya Göre)', desc: '' },
-  { id: 'all', label: 'Genel Vitrin (Tüm Modeller)', desc: 'ticari araç ve filo' },
-  { id: 'sanayi_imalat', label: 'İmalat, Ambalaj & Fabrika Sevkiyat', desc: 'fabrika sevkiyatı ve ürün dağıtımı' },
-  { id: 'kargo_dagitim', label: 'Nakliye, Kargo & Dağıtım', desc: 'şehir içi ve şehirlerarası dağıtım' },
-  { id: 'agir_nakliye', label: 'Uzun Yol & Uluslararası Tır / Lojistik', desc: 'uzun yol çekici ve ağır nakliye' },
-  { id: 'hafriyat_santiye', label: 'Hafriyat, Beton & Şantiye', desc: 'mikser, damper ve şantiye' },
-  { id: 'insaat_malzeme', label: 'İnşaat, Nalbur & Yapı Malzemeleri', desc: 'yapı malzemesi ve şantiye sevkiyatı' },
-  { id: 'gida_frigo', label: 'Gıda, Soğuk Zincir & Frigo', desc: 'frigorifik ve soğuk zincir dağıtımı' },
-  { id: 'tarim_yem', label: 'Tarım, Yem, Fındık & Hayvancılık', desc: 'tarım, yem ve tonajlı taşımacılık' },
-  { id: 'oto_kurtarma', label: 'Oto Kurtarma & Yol Yardım', desc: 'oto kurtarma ve kayar kasa' },
+  { id: 'auto', label: 'Otomatik (firmaya göre)', desc: '' },
+  { id: 'all', label: 'Genel vitrin (tüm modeller)', desc: 'ticari araç ve filo' },
+  { id: 'sanayi_imalat', label: 'İmalat, ambalaj & fabrika sevkiyat', desc: 'fabrika sevkiyatı ve ürün dağıtımı' },
+  { id: 'kargo_dagitim', label: 'Nakliye, kargo & dağıtım', desc: 'şehir içi ve şehirlerarası dağıtım' },
+  { id: 'agir_nakliye', label: 'Uzun yol & uluslararası tır / lojistik', desc: 'uzun yol çekici ve ağır nakliye' },
+  { id: 'hafriyat_santiye', label: 'Hafriyat, beton & şantiye', desc: 'mikser, damper ve şantiye' },
+  { id: 'insaat_malzeme', label: 'İnşaat, nalbur & yapı malzemeleri', desc: 'yapı malzemesi ve şantiye sevkiyatı' },
+  { id: 'gida_frigo', label: 'Gıda, soğuk zincir & frigo', desc: 'frigorifik ve soğuk zincir dağıtımı' },
+  { id: 'tarim_yem', label: 'Tarım, yem, fındık & hayvancılık', desc: 'tarım, yem ve tonajlı taşımacılık' },
+  { id: 'oto_kurtarma', label: 'Oto kurtarma & yol yardım', desc: 'oto kurtarma ve kayar kasa' },
 ];
 
 const VEHICLE_GROUPS = [
-  { id: 'daily35_chassis', label: 'Daily 3.5T Şasi', short: 'Daily 3.5T Şasi' },
-  { id: 'daily35_van', label: 'Daily Panelvan', short: 'Daily Panelvan' },
-  { id: 'daily70', label: 'Daily 70C (7 Ton)', short: 'Daily 70C' },
+  { id: 'daily35_chassis', label: 'Daily 3.5T şasi', short: 'Daily 3.5T şasi' },
+  { id: 'daily35_van', label: 'Daily panelvan', short: 'Daily Panelvan' },
+  { id: 'daily70', label: 'Daily 70C (7 ton)', short: 'Daily 70C' },
   { id: 'eurocargo', label: 'Eurocargo (10–18T)', short: 'Eurocargo' },
-  { id: 'sway', label: 'S-Way Çekici', short: 'S-Way Çekici' },
-  { id: 'tway', label: 'T-Way (Mikser/Hafriyat)', short: 'T-Way' },
+  { id: 'sway', label: 'S-Way çekici', short: 'S-Way Çekici' },
+  { id: 'tway', label: 'T-Way (mikser/hafriyat)', short: 'T-Way' },
 ];
 
 const VEHICLE_PRESETS = [
   { id: 'all', label: 'Tümü', groups: [] },
-  { id: 'fabrika', label: 'Fabrika & Sevkiyat', groups: ['daily70', 'eurocargo', 'daily35_chassis'] },
-  { id: 'agir', label: 'Tır & Lojistik', groups: ['sway', 'eurocargo'] },
-  { id: 'santiye', label: 'Şantiye & Beton', groups: ['tway', 'sway'] },
-  { id: 'esnaf', label: 'Şehir İçi Dağıtım', groups: ['daily35_chassis', 'daily35_van', 'daily70'] },
+  { id: 'fabrika', label: 'Fabrika & sevkiyat', groups: ['daily70', 'eurocargo', 'daily35_chassis'] },
+  { id: 'agir', label: 'Tır & lojistik', groups: ['sway', 'eurocargo'] },
+  { id: 'santiye', label: 'Şantiye & beton', groups: ['tway', 'sway'] },
+  { id: 'esnaf', label: 'Şehir içi dağıtım', groups: ['daily35_chassis', 'daily35_van', 'daily70'] },
 ];
 
 const SCENARIO_OPTIONS = [
-  { id: 'job_specific', label: 'İş Özelinde Kurumsal' },
-  { id: 'tax_kdv', label: '%20 KDV & Şasi Faturası' },
-  { id: 'tradein', label: 'Takas & 15 Dk Ön Fiyat' },
-  { id: 'friendly', label: 'Samimi Esnaf' },
-  { id: 'exporter_eur', label: 'İhracatçı Euro Kredisi' },
+  { id: 'job_specific', label: 'İş özelinde kurumsal' },
+  { id: 'tax_kdv', label: '%20 KDV & şasi faturası' },
+  { id: 'tradein', label: 'Takas & 15 dk ön fiyat' },
+  { id: 'friendly', label: 'Samimi esnaf' },
+  { id: 'exporter_eur', label: 'İhracatçı Euro kredisi' },
 ];
 
 const OPEN_TAB_OPTIONS = [
-  { id: 'catalog', label: 'Fiyat Listesi & Katalog' },
-  { id: 'krediler', label: 'Kredi & Taksit Hesaplayıcı' },
-  { id: 'ustyapi', label: 'Üstyapı & Kasa Örnekleri' },
+  { id: 'catalog', label: 'Fiyat listesi & katalog' },
+  { id: 'krediler', label: 'Kredi & taksit hesaplayıcı' },
+  { id: 'ustyapi', label: 'Üstyapı & kasa örnekleri' },
 ];
 
 function buildConfiguredMessage(cust, cfg, link) {
@@ -179,7 +179,7 @@ export default function VipOutreachPlanner() {
     enableDiscount: false,
     discountType: 'amount',
     discountValue: 50000,
-    discountTitle: 'VIP Müşteri İskontosu',
+    discountTitle: 'VIP müşteri iskontosu',
   });
   const [showGlobalConfig, setShowGlobalConfig] = useState(true);
 
@@ -482,7 +482,7 @@ export default function VipOutreachPlanner() {
       }}>
         <div>
           <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#f8fafc' }}>
-            VIP Link Gönderim & Konfigürasyon Merkezi
+            VIP link gönderim & konfigürasyon merkezi
           </h1>
           <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#94a3b8' }}>
             Her müşteriye kendi işine, tonajına ve araç grubuna özel VIP link &amp; mesaj konfigüre edin — gönderilenler otomatik işaretlenir.
@@ -499,7 +499,7 @@ export default function VipOutreachPlanner() {
               color: '#6ee7b7', fontWeight: 700, fontSize: '13px', cursor: 'pointer',
             }}
           >
-            <FiCheckCircle size={14} /> Toplu Atıldı İşaretle
+            <FiCheckCircle size={14} /> Toplu atıldı işaretle
           </button>
           <button
             type="button"
@@ -513,7 +513,7 @@ export default function VipOutreachPlanner() {
             }}
           >
             <FiRefreshCw className={syncing ? 'spin' : ''} size={14} />
-            {syncing ? 'Taranıyor...' : 'Atılan VIP Linkleri Eşitle'}
+            {syncing ? 'Taranıyor...' : 'Atılan VIP linkleri eşitle'}
           </button>
           <button
             type="button"
@@ -525,7 +525,7 @@ export default function VipOutreachPlanner() {
               color: '#e2e8f0', fontWeight: 600, fontSize: '13px', cursor: 'pointer',
             }}
           >
-            Müşteri Listesi
+            Müşteri listesi
           </button>
         </div>
       </div>
@@ -622,7 +622,7 @@ export default function VipOutreachPlanner() {
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: showGlobalConfig ? '12px' : 0 }}>
           <div style={{ fontSize: '13px', fontWeight: 800, color: '#7dd3fc', display: 'flex', alignItems: 'center', gap: '7px' }}>
-            <FiSliders size={15} />  Varsayılan VIP Link &amp; Mesaj Konfigüratörü
+            <FiSliders size={15} />  Varsayılan VIP link &amp; mesaj konfigüratörü
             <span style={{ fontSize: '12px', fontWeight: 500, color: '#94a3b8' }}>
               (Hızlı gönderimde bunlar kullanılır • Her müşteri için satırdaki &quot;Konfigüre Et&quot; ile tek tek de özelleştirebilirsiniz)
             </span>
@@ -645,7 +645,7 @@ export default function VipOutreachPlanner() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
-                  İş / Sektör Profili
+                  İş / sektör profili
                 </label>
                 <select
                   value={defaultCfg.sector}
@@ -664,7 +664,7 @@ export default function VipOutreachPlanner() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
-                  Mesaj Senaryosu
+                  Mesaj senaryosu
                 </label>
                 <select
                   value={defaultCfg.scenario}
@@ -683,7 +683,7 @@ export default function VipOutreachPlanner() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
-                  Linkte İlk Açılacak Sekme
+                  Linkte ilk açılacak sekme
                 </label>
                 <select
                   value={defaultCfg.openTab}
@@ -704,7 +704,7 @@ export default function VipOutreachPlanner() {
             {/* Satır 2: Araç Grubu Paketleri & Tekli Seçim */}
             <div>
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
-                <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>Linkte Gösterilecek Araçlar:</span>
+                <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>Linkte gösterilecek araçlar:</span>
                 {VEHICLE_PRESETS.map((pr) => {
                   const active = JSON.stringify([...(defaultCfg.groups || [])].sort()) === JSON.stringify([...pr.groups].sort());
                   return (
@@ -753,7 +753,7 @@ export default function VipOutreachPlanner() {
                   checked={defaultCfg.eurLoan}
                   onChange={(e) => setDefaultCfg((p) => ({ ...p, eurLoan: e.target.checked }))}
                 />
-                İhracatçı Euro (€) Kredisi Aktif
+                İhracatçı Euro (€) kredisi aktif
               </label>
 
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', fontWeight: 700, color: '#fcd34d', cursor: 'pointer' }}>
@@ -762,7 +762,7 @@ export default function VipOutreachPlanner() {
                   checked={defaultCfg.enableDiscount}
                   onChange={(e) => setDefaultCfg((p) => ({ ...p, enableDiscount: e.target.checked }))}
                 />
-                Özel VIP İskonto Tanımla
+                Özel VIP iskonto tanımla
               </label>
 
               {defaultCfg.enableDiscount && (
@@ -826,7 +826,7 @@ export default function VipOutreachPlanner() {
               border: `1px solid ${city === 'all' ? '#38bdf8' : 'rgba(255,255,255,0.1)'}`,
             }}
           >
-            Tüm İller ({(summary.ready_gsm_pending || 0).toLocaleString('tr-TR')})
+            Tüm iller ({(summary.ready_gsm_pending || 0).toLocaleString('tr-TR')})
           </button>
           {topCities.map((c) => (
             <button
@@ -861,7 +861,7 @@ export default function VipOutreachPlanner() {
               border: `1px solid ${city === 'other' ? '#38bdf8' : 'rgba(255,255,255,0.1)'}`,
             }}
           >
-            Diğer İller
+            Diğer iller
           </button>
         </div>
       </div>
@@ -896,9 +896,9 @@ export default function VipOutreachPlanner() {
             color: '#f8fafc', fontSize: '13px', fontWeight: 600,
           }}
         >
-          <option value="all">Tüm Kaynaklar</option>
+          <option value="all">Tüm kaynaklar</option>
           <option value="erc_oto_excel">Sadece ERC OTO Excel</option>
-          <option value="crm">Sadece Mevcut CRM</option>
+          <option value="crm">Sadece mevcut CRM</option>
         </select>
 
         <select
@@ -910,9 +910,9 @@ export default function VipOutreachPlanner() {
             color: '#f8fafc', fontSize: '13px', fontWeight: 600,
           }}
         >
-          <option value="ready">Gönderime Hazır (GSM Var)</option>
-          <option value="sent">VIP Link Atıldı / İnceledi</option>
-          <option value="landline_only">Sadece Sabit Hat</option>
+          <option value="ready">Gönderime hazır (GSM var)</option>
+          <option value="sent">VIP link atıldı / inceledi</option>
+          <option value="landline_only">Sadece sabit hat</option>
           <option value="all">Tümü</option>
         </select>
       </div>
@@ -995,12 +995,12 @@ export default function VipOutreachPlanner() {
                       )}
                       {c.vip_link_status === 'opened' && (
                         <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '11px', fontWeight: 800, background: 'rgba(16,185,129,0.2)', color: '#34d399' }}>
-                          VIP Linki İnceledi{formatVipDate(c.vip_link_opened_at)}
+                          VIP linki inceledi{formatVipDate(c.vip_link_opened_at)}
                         </span>
                       )}
                       {c.vip_link_status === 'sent' && (
                         <span style={{ padding: '2px 7px', borderRadius: '99px', fontSize: '11px', fontWeight: 800, background: 'rgba(56,189,248,0.2)', color: '#7dd3fc' }}>
-                          VIP Link Atıldı{formatVipDate(c.vip_link_sent_at)}
+                          VIP link atıldı{formatVipDate(c.vip_link_sent_at)}
                         </span>
                       )}
                       {c.source === 'erc_oto_excel' && (
@@ -1041,7 +1041,7 @@ export default function VipOutreachPlanner() {
                             color: '#7dd3fc', fontWeight: 800, fontSize: '12px',
                           }}
                         >
-                          <FiSliders size={13} /> Konfigüre Et
+                          <FiSliders size={13} /> Konfigüre et
                         </button>
                         <button
                           type="button"
@@ -1055,7 +1055,7 @@ export default function VipOutreachPlanner() {
                             fontWeight: 900, fontSize: '12px',
                           }}
                         >
-                          <FiSend size={13} /> {isSent ? 'Tekrar At' : 'Hızlı VIP At'}
+                          <FiSend size={13} /> {isSent ? 'Tekrar at' : 'Hızlı VIP at'}
                         </button>
                       </>
                     )}
@@ -1070,14 +1070,14 @@ export default function VipOutreachPlanner() {
                           fontWeight: 800, fontSize: '12px',
                         }}
                       >
-                        <FiPhone size={13} /> Sabit Hattan Ara
+                        <FiPhone size={13} /> Sabit hattan ara
                       </a>
                     )}
 
                     <button
                       type="button"
                       onClick={() => handleCopyConfiguredLink(c)}
-                      title="Konfigüre VIP Linki Kopyala"
+                      title="Konfigüre VIP linki kopyala"
                       style={{
                         padding: '8px 9px', borderRadius: '8px',
                         background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)',
@@ -1121,7 +1121,7 @@ export default function VipOutreachPlanner() {
                     <button
                       type="button"
                       onClick={() => navigate(`/customers/${c.id}`)}
-                      title="Müşteri Kartını Aç"
+                      title="Müşteri kartını aç"
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: '4px',
                         padding: '8px 10px', borderRadius: '8px',
@@ -1154,7 +1154,7 @@ export default function VipOutreachPlanner() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '14px' }}>
               <div>
                 <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 900, color: '#f8fafc' }}>
-                  İş Özelinde VIP Link &amp; Mesaj Konfigüratörü
+                  İş özelinde VIP link &amp; mesaj konfigüratörü
                 </h2>
                 <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '3px' }}>
                   {configCustomer.company_name} • {configCustomer.city} • {configCustomer.phone}
@@ -1177,7 +1177,7 @@ export default function VipOutreachPlanner() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
-                    Linkte &amp; Mesajda Görünecek Firma Adı
+                    Linkte &amp; mesajda görünecek firma adı
                   </label>
                   <input
                     type="text"
@@ -1191,7 +1191,7 @@ export default function VipOutreachPlanner() {
                 </div>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
-                    Yetkili Adı (Opsiyonel — örn. Mehmet Bey)
+                    Yetkili adı (opsiyonel — örn. Mehmet Bey)
                   </label>
                   <input
                     type="text"
@@ -1225,7 +1225,7 @@ export default function VipOutreachPlanner() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: '10px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
-                    İş / Sektör Profili
+                    İş / sektör profili
                   </label>
                   <select
                     value={modalCfg.sector}
@@ -1243,7 +1243,7 @@ export default function VipOutreachPlanner() {
 
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
-                    Mesaj Senaryosu
+                    Mesaj senaryosu
                   </label>
                   <select
                     value={modalCfg.scenario}
@@ -1261,7 +1261,7 @@ export default function VipOutreachPlanner() {
 
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '4px' }}>
-                    Açılacak İlk Sekme
+                    Açılacak ilk sekme
                   </label>
                   <select
                     value={modalCfg.openTab}
@@ -1281,7 +1281,7 @@ export default function VipOutreachPlanner() {
               {/* 3. Araç Grupları */}
               <div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', marginBottom: '6px' }}>
-                  <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>Sadece Seçili Araçları Göster:</span>
+                  <span style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700 }}>Sadece seçili araçları göster:</span>
                   {VEHICLE_PRESETS.map((pr) => (
                     <button
                       key={pr.id}
@@ -1335,7 +1335,7 @@ export default function VipOutreachPlanner() {
                     checked={modalCfg.enableDiscount}
                     onChange={(e) => { setIsMessageManuallyEdited(false); setModalCfg((p) => ({ ...p, enableDiscount: e.target.checked })); }}
                   />
-                  Özel VIP İskonto
+                  Özel VIP iskonto
                 </label>
 
                 {modalCfg.enableDiscount && (
@@ -1428,7 +1428,7 @@ export default function VipOutreachPlanner() {
                         border: 'none', color: '#cbd5e1', fontSize: '11px', cursor: 'pointer',
                       }}
                     >
-                      Otomatik Metne Dön
+                      Otomatik metne dön
                     </button>
                   )}
                 </div>
@@ -1464,7 +1464,7 @@ export default function VipOutreachPlanner() {
                     border: '1px solid rgba(56,189,248,0.4)', color: '#7dd3fc', fontWeight: 800, cursor: 'pointer',
                   }}
                 >
-                  Mesajı Kopyala
+                  Mesajı kopyala
                 </button>
                 <button
                   type="button"
@@ -1495,7 +1495,7 @@ export default function VipOutreachPlanner() {
             background: '#0f172a', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#f8fafc',
           }}>
             <h3 style={{ margin: '0 0 6px', fontSize: '16px', fontWeight: 800 }}>
-              Daha Önce VIP Link Attıklarınızı Toplu İşaretleyin
+              Daha önce VIP link attıklarınızı toplu işaretleyin
             </h3>
             <p style={{ margin: '0 0 12px', fontSize: '13px', color: '#94a3b8' }}>
               WhatsApp&apos;tan veya dışarıdan daha önce VIP link attığınız kişilerin <strong>telefon numaralarını veya firma adlarını</strong> alt alta yapıştırın; sistem CRM&apos;de eşleştirip hepsini tek seferde &quot;VIP Atıldı&quot; olarak işaretler.
@@ -1531,7 +1531,7 @@ export default function VipOutreachPlanner() {
                   border: 'none', color: '#052e16', fontWeight: 900, cursor: 'pointer',
                 }}
               >
-                {bulkSubmitting ? 'İşaretleniyor...' : 'Hepsini VIP Atıldı İşaretle'}
+                {bulkSubmitting ? 'İşaretleniyor...' : 'Hepsini VIP atıldı işaretle'}
               </button>
             </div>
           </div>

@@ -12,16 +12,16 @@ const BRANDS = [
 ];
 
 const BODY_TYPES = [
-  'Kapalı Kasa', 'Açık Sac Kasa', 'Damper', 'Frigorifik (Soğutuculu)', 
-  'Çekici (TIR)', 'Tenteli Kasa', 'Platform / Vinç', 'Tanker', 'Çöp / Hizmet Aracı', 'Şasi'
+  'Kapalı Kasa', 'Açık Sac Kasa', 'Damper', 'Frigorifik (soğutuculu)', 
+  'Çekici (TIR)', 'Tenteli Kasa', 'Platform / vinç', 'Tanker', 'Çöp / hizmet aracı', 'Şasi'
 ];
 
 const STATUS_OPTIONS = [
-  { id: 'pending', label: 'Ekspertiz Bekliyor', color: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300' },
-  { id: 'appraised', label: 'Ekspertiz Fiyatlandı', color: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300' },
-  { id: 'accepted', label: 'Takas Anlaşıldı', color: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300' },
-  { id: 'rejected', label: 'Reddedildi / İptal', color: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300' },
-  { id: 'completed', label: 'Satışla Takaslandı', color: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300' },
+  { id: 'pending', label: 'Ekspertiz bekliyor', color: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-900/30 dark:text-amber-300' },
+  { id: 'appraised', label: 'Ekspertiz fiyatlandı', color: 'bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/30 dark:text-blue-300' },
+  { id: 'accepted', label: 'Takas anlaşıldı', color: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-900/30 dark:text-emerald-300' },
+  { id: 'rejected', label: 'Reddedildi / iptal', color: 'bg-red-50 text-red-700 border-red-200 dark:bg-red-900/30 dark:text-red-300' },
+  { id: 'completed', label: 'Satışla takaslandı', color: 'bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-900/30 dark:text-purple-300' },
 ];
 
 export default function TradeInModal({ 
@@ -170,7 +170,7 @@ export default function TradeInModal({
             <div className="flex items-center gap-2">
               <span className="text-xl"></span>
               <h2 className="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100">
-                Takas / 2. El Araç Ekspertiz & Değerleme
+                Takas / 2. el araç ekspertiz & değerleme
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5 truncate max-w-sm sm:max-w-md">
@@ -213,7 +213,7 @@ export default function TradeInModal({
             }`}
           >
             <FiPlus className="w-4 h-4" />
-            {editingId ? 'Kaydı Düzenle' : 'Yeni Takas / Ekspertiz Ekle'}
+            {editingId ? 'Kaydı düzenle' : 'Yeni takas / ekspertiz ekle'}
           </button>
         </div>
 
@@ -253,7 +253,7 @@ export default function TradeInModal({
                     className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-md transition-all"
                   >
                     <FiPlus className="w-4 h-4" />
-                    İlk Takas Aracını Ekle
+                    İlk takas aracını ekle
                   </button>
                 </div>
               ) : (
@@ -312,7 +312,7 @@ export default function TradeInModal({
                               <button
                                 onClick={() => onPhotoRequest(item.id)}
                                 className="p-2 rounded-lg text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"
-                                title="Takas Fotoğrafı Çek / Yükle"
+                                title="Takas fotoğrafı çek / yükle"
                               >
                                 <FiCamera className="w-4 h-4" />
                               </button>
@@ -338,7 +338,7 @@ export default function TradeInModal({
                         <div className="grid grid-cols-2 gap-3 mt-3 pt-3 border-t border-slate-200/70 dark:border-slate-800">
                           <div className="bg-white dark:bg-slate-900/60 p-2.5 rounded-lg border border-slate-200/80 dark:border-slate-800">
                             <span className="text-[10px] text-slate-400 font-medium block">
-                              Müşteri Beklenti Fiyatı
+                              Müşteri beklenti fiyatı
                             </span>
                             <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300">
                               {item.customer_expected_price 
@@ -349,19 +349,19 @@ export default function TradeInModal({
 
                           <div className="bg-emerald-50/70 dark:bg-emerald-950/20 p-2.5 rounded-lg border border-emerald-200/60 dark:border-emerald-900/40">
                             <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-semibold block">
-                              Bayi Ekspertiz Teklifi
+                              Bayi ekspertiz teklifi
                             </span>
                             <span className="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-300">
                               {item.appraised_value 
                                 ? `${item.appraised_value.toLocaleString('tr-TR')} ${item.currency || 'TL'}` 
-                                : 'Henüz Değerlenmedi'}
+                                : 'Henüz değerlenmedi'}
                             </span>
                           </div>
                         </div>
 
                         {item.condition_notes && (
                           <div className="mt-2 text-xs text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/60 p-2 rounded-lg">
-                            <strong className="text-slate-700 dark:text-slate-200">Ekspertiz Notu: </strong>
+                            <strong className="text-slate-700 dark:text-slate-200">Ekspertiz notu: </strong>
                             {item.condition_notes}
                           </div>
                         )}
@@ -396,7 +396,7 @@ export default function TradeInModal({
                 {/* Model */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Model & Tip *
+                    Model & tip *
                   </label>
                   <input
                     type="text"
@@ -411,7 +411,7 @@ export default function TradeInModal({
                 {/* Model Year */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Model Yılı
+                    Model yılı
                   </label>
                   <input
                     type="number"
@@ -455,7 +455,7 @@ export default function TradeInModal({
                 {/* Body Type */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Üst Yapı / Kasa Tipi
+                    Üst yapı / kasa tipi
                   </label>
                   <select
                     value={form.body_type}
@@ -471,7 +471,7 @@ export default function TradeInModal({
                 {/* Customer Expected Price */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Müşterinin İstediği Fiyat (TL)
+                    Müşterinin istediği fiyat (TL)
                   </label>
                   <input
                     type="number"
@@ -487,7 +487,7 @@ export default function TradeInModal({
                 {/* Appraised Value */}
                 <div>
                   <label className="block text-xs font-semibold text-emerald-700 dark:text-emerald-400 mb-1">
-                    Bayi Ekspertiz Değeri (TL)
+                    Bayi ekspertiz değeri (TL)
                   </label>
                   <input
                     type="number"
@@ -503,7 +503,7 @@ export default function TradeInModal({
                 {/* Status */}
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Değerlendirme Durumu
+                    Değerlendirme durumu
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                     {STATUS_OPTIONS.map(opt => (
@@ -528,7 +528,7 @@ export default function TradeInModal({
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
-                    Ekspertiz Notu & Hasar Durumu (Boya, Değişen, Lastik %, Motor)
+                    Ekspertiz notu & hasar durumu (boya, değişen, lastik %, motor)
                   </label>
                   <VoiceInputButton
                     size="sm"
@@ -572,7 +572,7 @@ export default function TradeInModal({
                   ) : (
                     <>
                       <FiCheck className="w-4 h-4" />
-                      {editingId ? 'Güncellemeyi Kaydet' : 'Takas Kaydını Oluştur'}
+                      {editingId ? 'Güncellemeyi kaydet' : 'Takas kaydını oluştur'}
                     </>
                   )}
                 </button>

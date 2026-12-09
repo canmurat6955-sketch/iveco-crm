@@ -68,21 +68,21 @@ export default class ErrorBoundary extends React.Component {
           }}>
             <div style={{ fontSize: '3rem', marginBottom: '1rem' }}></div>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 700, marginBottom: '0.5rem', color: '#f87171' }}>
-              Beklenmeyen Bir Hata Oluştu
+              Beklenmeyen bir hata oluştu
             </h2>
             <p style={{ fontSize: '0.875rem', color: '#94a3b8', marginBottom: '1.5rem', lineHeight: 1.5 }}>
               Uygulama çalışırken beklenmeyen bir aksaklık meydana geldi. Sayfayı yenileyebilir veya ana sayfaya dönebilirsiniz.
             </p>
             {this.state.error && (
               <details open style={{ textAlign: 'left', marginBottom: '1.5rem', background: 'rgba(0, 0, 0, 0.4)', padding: '0.85rem', borderRadius: 8, fontSize: '0.75rem', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.25)' }}>
-                <summary style={{ cursor: 'pointer', color: '#cbd5e1', marginBottom: 6, fontWeight: 700 }}>Teknik Hata Detayı</summary>
+                <summary style={{ cursor: 'pointer', color: '#cbd5e1', marginBottom: 6, fontWeight: 700 }}>Teknik hata detayı</summary>
                 <pre style={{ whiteSpace: 'pre-wrap', wordBreak: 'break-all', margin: '0 0 8px', fontFamily: 'monospace', maxHeight: '160px', overflowY: 'auto' }}>
                   {this.state.error?.toString()}
                 </pre>
                 <button
                   type="button"
                   onClick={() => {
-                    const txt = this.state.error?.stack || this.state.error?.toString() || 'Bilinmeyen Hata';
+                    const txt = this.state.error?.stack || this.state.error?.toString() || 'Bilinmeyen hata';
                     navigator.clipboard.writeText(txt);
                     alert('Hata detayı panoya kopyalandı ');
                   }}
@@ -96,7 +96,7 @@ export default class ErrorBoundary extends React.Component {
                     cursor: 'pointer'
                   }}
                 >
-                  Hatayı Kopyala
+                  Hatayı kopyala
                 </button>
               </details>
             )}
@@ -114,7 +114,7 @@ export default class ErrorBoundary extends React.Component {
                   cursor: 'pointer'
                 }}
               >
-                Sayfayı Yenile
+                Sayfayı yenile
               </button>
               <button
                 onClick={this.handleReset}
@@ -129,7 +129,7 @@ export default class ErrorBoundary extends React.Component {
                   cursor: 'pointer'
                 }}
               >
-                Ana Sayfa
+                Ana sayfa
               </button>
             </div>
           </div>

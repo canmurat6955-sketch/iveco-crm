@@ -11,7 +11,7 @@ import { openWhatsApp, sendCustomerVipPortalWhatsApp } from '../../utils/whatsap
 import VehicleAISearchModal from '../../components/Search/VehicleAISearchModal';
 
 const SEGMENTS = { A: 'badge-green', B: 'badge-blue', C: 'badge-amber', D: 'badge-red' };
-const POTENTIALS = { very_high: 'Çok Yüksek', high: 'Yüksek', medium: 'Orta', low: 'Düşük' };
+const POTENTIALS = { very_high: 'Çok yüksek', high: 'Yüksek', medium: 'Orta', low: 'Düşük' };
 const TARGET_PROVINCES = ['Samsun', 'Ordu', 'Sivas', 'Giresun', 'Çorum', 'Amasya', 'Sinop', 'Tokat', 'Kastamonu'];
 
 export default function CustomerList() {
@@ -257,7 +257,7 @@ export default function CustomerList() {
         flexWrap: 'wrap'
       }}>
         <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent-blue-light)', display: 'inline-flex', alignItems: 'center', gap: 4, marginRight: 4 }}>
-          <FiMapPin size={14} /> Yetki Alanı:
+          <FiMapPin size={14} /> Yetki alanı:
         </span>
         <button
           type="button"
@@ -265,7 +265,7 @@ export default function CustomerList() {
           onClick={() => { setCity('target_9'); setPage(1); }}
           style={{ borderRadius: 12, fontWeight: city === 'target_9' ? 700 : 500, fontSize: '0.75rem' }}
         >
-          Hedef 9 İl (Tümü)
+          Hedef 9 il (tümü)
         </button>
         {TARGET_PROVINCES.map(p => (
           <button
@@ -284,7 +284,7 @@ export default function CustomerList() {
           onClick={() => { setCity('all'); setPage(1); }}
           style={{ borderRadius: 12, fontWeight: city === 'all' ? 700 : 500, fontSize: '0.75rem' }}
         >
-          Tüm İller
+          Tüm iller
         </button>
       </div>
 
@@ -293,7 +293,7 @@ export default function CustomerList() {
         <div className="flex gap-3 customer-toolbar-filters" style={{ flex: 1, maxWidth: 740, flexWrap: 'wrap' }}>
           <input className="form-input" placeholder="Firma adı, telefon veya e-posta ile ara..." value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} style={{ minWidth: 200, flex: 1 }} />
           <select className="form-select" style={{ width: 175 }} value={city} onChange={e => { setCity(e.target.value); setPage(1); }}>
-            <option value="target_9">Hedef 9 İl (Tümü)</option>
+            <option value="target_9">Hedef 9 il (tümü)</option>
             <option value="Samsun">Samsun</option>
             <option value="Ordu">Ordu</option>
             <option value="Sivas">Sivas</option>
@@ -303,29 +303,29 @@ export default function CustomerList() {
             <option value="Sinop">Sinop</option>
             <option value="Tokat">Tokat</option>
             <option value="Kastamonu">Kastamonu</option>
-            <option value="all">Tüm İller (Filtresiz)</option>
-            <option value="Bilinmiyor">Şehir Belirtilmemiş</option>
+            <option value="all">Tüm iller (filtresiz)</option>
+            <option value="Bilinmiyor">Şehir belirtilmemiş</option>
           </select>
           <select className="form-select" style={{ width: 180 }} value={sector} onChange={e => { setSector(e.target.value); setPage(1); }}>
-            <option value="">Tüm Sektörler</option>
-            <option value="Nakliyat">Nakliyat / Lojistik</option>
-            <option value="İnşaat">İnşaat / Yapı</option>
+            <option value="">Tüm sektörler</option>
+            <option value="Nakliyat">Nakliyat / lojistik</option>
+            <option value="İnşaat">İnşaat / yapı</option>
             <option value="Otomotiv">Otomotiv</option>
-            <option value="Gıda">Gıda / Tarım</option>
-            <option value="Tarım">Tarım / Hayvancılık</option>
-            <option value="Metal">Metal / Demir Çelik</option>
-            <option value="Makine">Makine / Ekipman</option>
+            <option value="Gıda">Gıda / tarım</option>
+            <option value="Tarım">Tarım / hayvancılık</option>
+            <option value="Metal">Metal / demir çelik</option>
+            <option value="Makine">Makine / ekipman</option>
             <option value="Tekstil">Tekstil</option>
-            <option value="Petrol">Petrol / Enerji</option>
-            <option value="Elektrik">Elektrik / Enerji</option>
-            <option value="Plastik">Plastik / Ambalaj</option>
-            <option value="Mobilya">Mobilya / Ahşap</option>
-            <option value="Sağlık">Sağlık / İlaç</option>
-            <option value="Turizm">Turizm / Konaklama</option>
+            <option value="Petrol">Petrol / enerji</option>
+            <option value="Elektrik">Elektrik / enerji</option>
+            <option value="Plastik">Plastik / ambalaj</option>
+            <option value="Mobilya">Mobilya / ahşap</option>
+            <option value="Sağlık">Sağlık / ilaç</option>
+            <option value="Turizm">Turizm / konaklama</option>
             <option value="Diğer">Diğer</option>
           </select>
           <select className="form-select" style={{ width: 140 }} value={vehicleGroup} onChange={e => { setVehicleGroup(e.target.value); setPage(1); }}>
-            <option value="">Tüm Araçlar</option>
+            <option value="">Tüm araçlar</option>
             <option value="Daily">Daily</option>
             <option value="Eurocargo">Eurocargo</option>
             <option value="S-Way">S-Way</option>
@@ -333,16 +333,16 @@ export default function CustomerList() {
             <option value="T-Way">T-Way</option>
           </select>
           <select className="form-select" style={{ width: 150 }} value={interestLevel} onChange={e => { setInterestLevel(e.target.value); setPage(1); }}>
-            <option value="">Tüm İlgiler</option>
-            <option value="purchase_ready">Satın Almada</option>
-            <option value="high">Yüksek İlgi</option>
-            <option value="medium">Orta İlgi</option>
-            <option value="low">Düşük İlgi</option>
+            <option value="">Tüm ilgiler</option>
+            <option value="purchase_ready">Satın almada</option>
+            <option value="high">Yüksek ilgi</option>
+            <option value="medium">Orta ilgi</option>
+            <option value="low">Düşük ilgi</option>
           </select>
           <select className="form-select" style={{ width: 175 }} value={pipelineFilter} onChange={e => { setPipelineFilter(e.target.value); setPage(1); }}>
-            <option value="">Tüm Kayıtlar (5.800+)</option>
-            <option value="active">Aktif Pipeline (Fırsatlar)</option>
-            <option value="pool">Yalnızca Havuz (İşlenmemişler)</option>
+            <option value="">Tüm kayıtlar (5.800+)</option>
+            <option value="active">Aktif pipeline (fırsatlar)</option>
+            <option value="pool">Yalnızca havuz (işlenmemişler)</option>
           </select>
           <button
             type="button"
@@ -354,7 +354,7 @@ export default function CustomerList() {
               color: '#38bdf8', fontWeight: 600, padding: '0 12px', whiteSpace: 'nowrap'
             }}
           >
-            <FiZap size={14} /> AI Araç Araması
+            <FiZap size={14} /> AI araç araması
           </button>
         </div>
         <div className="flex gap-3">
@@ -368,11 +368,11 @@ export default function CustomerList() {
               )}
               <button className="btn btn-sm" onClick={deleteSelected} disabled={deleting}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: '#ef4444', color: '#fff', border: 'none' }}>
-                <FiTrash2 size={14} /> {deleting ? 'Siliniyor...' : `${selected.size} Seçili Sil`}
+                <FiTrash2 size={14} /> {deleting ? 'Siliniyor...' : `${selected.size} seçili sil`}
               </button>
             </>
           )}
-          <button className="btn btn-secondary" onClick={() => navigate('/customers/import')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><FiDownload size={16} /> İçe Aktar</button>
+          <button className="btn btn-secondary" onClick={() => navigate('/customers/import')} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><FiDownload size={16} /> İçe aktar</button>
           <button 
             type="button"
             className="btn btn-secondary" 
@@ -387,9 +387,9 @@ export default function CustomerList() {
               fontWeight: 700
             }}
           >
-            <FiCamera size={16} /> Kartvizit Tara
+            <FiCamera size={16} /> Kartvizit tara
           </button>
-          <button className="btn btn-primary" onClick={() => setShowAdd(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><FiPlus size={16} /> Yeni Müşteri</button>
+          <button className="btn btn-primary" onClick={() => setShowAdd(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><FiPlus size={16} /> Yeni müşteri</button>
         </div>
       </div>
 
@@ -408,7 +408,7 @@ export default function CustomerList() {
           <div className="card text-center py-8" style={{ color: '#f87171' }}>
             Sunucuya bağlanılamadı.
             <div style={{ marginTop: 8 }}>
-              <button className="btn btn-sm btn-primary" onClick={load}>Tekrar Dene</button>
+              <button className="btn btn-sm btn-primary" onClick={load}>Tekrar dene</button>
             </div>
           </div>
         ) : customers.items.length > 0 ? (
@@ -451,7 +451,7 @@ export default function CustomerList() {
                             padding: '1px 5px',
                             borderRadius: 4
                           }}>
-                           Kampanya Okundu
+                           Kampanya okundu
                           </span>
                         )}
                       </div>
@@ -627,9 +627,9 @@ export default function CustomerList() {
               <th style={{ width: 40, cursor: 'pointer', textAlign: 'center' }} onClick={toggleAll}>
                 {allChecked ? <FiCheckSquare size={16} style={{ color: 'var(--accent-blue-light)' }} /> : <FiSquare size={16} />}
               </th>
-              <th>Firma Adı</th><th>Şehir</th><th>Sektör</th><th className="hide-on-mobile">Telefon</th>
+              <th>Firma adı</th><th>Şehir</th><th>Sektör</th><th className="hide-on-mobile">Telefon</th>
               <th>Segment</th><th className="hide-on-mobile">Öncelik</th><th>Aşama</th><th className="hide-on-mobile">Skor</th><th className="hide-on-mobile">Kaynak</th>
-              <th style={{ width: 170 }}>Hızlı Aksiyon</th>
+              <th style={{ width: 170 }}>Hızlı aksiyon</th>
             </tr>
           </thead>
           <tbody>
@@ -640,7 +640,7 @@ export default function CustomerList() {
                 <td colSpan={10} className="empty-state py-8" style={{ color: '#f87171' }}>
                   Sunucuya bağlanılamadı. Lütfen CRM backend servisinin (port 8000) açık olduğunu kontrol edin.
                   <div style={{ marginTop: '0.6rem' }}>
-                    <button className="btn btn-sm btn-primary" onClick={load}>Tekrar Dene</button>
+                    <button className="btn btn-sm btn-primary" onClick={load}>Tekrar dene</button>
                   </div>
                 </td>
               </tr>
@@ -663,7 +663,7 @@ export default function CustomerList() {
                         borderRadius: 4,
                         whiteSpace: 'nowrap'
                       }} title={c.pipeline_note}>
-                       Kampanya Okundu
+                       Kampanya okundu
                       </span>
                     )}
                   </div>
@@ -722,7 +722,7 @@ export default function CustomerList() {
                           e.stopPropagation();
                           sendCustomerVipPortalWhatsApp(c);
                         }}
-                        title="Sektöre Özel VIP 2026 Fiyat & Kredi Portalı Linki Gönder"
+                        title="Sektöre özel VIP 2026 fiyat & kredi portalı linki gönder"
                         style={{
                           background: 'rgba(56, 189, 248, 0.14)',
                           border: '1px solid rgba(56, 189, 248, 0.35)',
@@ -749,7 +749,7 @@ export default function CustomerList() {
                           e.stopPropagation();
                           openWhatsApp(c.phone, '', { customer: c });
                         }}
-                        title="WhatsApp ile İletişime Geç & Pipeline'a Ekle"
+                        title="WhatsApp ile iletişime geç & pipeline'a ekle"
                         style={{
                           background: 'rgba(37, 211, 102, 0.12)',
                           border: '1px solid rgba(37, 211, 102, 0.3)',
@@ -777,7 +777,7 @@ export default function CustomerList() {
                         e.stopPropagation();
                         navigate('/proforma/quick', { state: { customer: c } });
                       }}
-                      title="Bu Müşteri İçin Hızlı Proforma Hazırla"
+                      title="Bu müşteri için hızlı proforma hazırla"
                       style={{
                         background: 'rgba(245, 158, 11, 0.12)',
                         border: '1px solid rgba(245, 158, 11, 0.3)',
@@ -827,19 +827,19 @@ export default function CustomerList() {
       {showAdd && (
         <div className="modal-overlay" onClick={() => setShowAdd(false)}>
           <div className="modal" onClick={e => e.stopPropagation()}>
-            <h3 className="modal-title">Yeni Müşteri Ekle</h3>
+            <h3 className="modal-title">Yeni müşteri ekle</h3>
             <form onSubmit={handleAdd}>
               <div className="form-row">
                 <div className="form-group" style={{ flex: 2 }}>
-                  <label className="form-label">Firma Adı *</label>
+                  <label className="form-label">Firma adı *</label>
                   <input className="form-input" required value={form.company_name} onChange={e => setForm({ ...form, company_name: e.target.value })} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Vergi Dairesi</label>
+                  <label className="form-label">Vergi dairesi</label>
                   <input className="form-input" value={form.vergi_dairesi || ''} onChange={e => setForm({ ...form, vergi_dairesi: e.target.value })} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Vergi No</label>
+                  <label className="form-label">Vergi no</label>
                   <input className="form-input" value={form.tax_number || ''} onChange={e => setForm({ ...form, tax_number: e.target.value })} />
                 </div>
               </div>
@@ -862,11 +862,11 @@ export default function CustomerList() {
                   onClick={handleGetLocation}
                   style={{ background: 'rgba(59, 130, 246, 0.12)', borderColor: 'rgba(59, 130, 246, 0.25)', color: '#60a5fa', fontWeight: 'bold', height: 38 }}
                 >
-                  Bulunduğum Noktayı Al (GPS Konumu)
+                  Bulunduğum noktayı al (GPS konumu)
                 </button>
                 {form.latitude && form.longitude ? (
                   <div style={{ fontSize: 11, color: '#34d399', marginTop: 8, textAlign: 'center', fontWeight: '600' }}>
-                    Konum Kaydedildi: Enlem: {parseFloat(form.latitude).toFixed(6)} | Boylam: {parseFloat(form.longitude).toFixed(6)}
+                    Konum kaydedildi: Enlem: {parseFloat(form.latitude).toFixed(6)} | boylam: {parseFloat(form.longitude).toFixed(6)}
                   </div>
                 ) : (
                   <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 8, textAlign: 'center' }}>
@@ -890,7 +890,7 @@ export default function CustomerList() {
                   <input className="form-input" value={form.sector} onChange={e => setForm({ ...form, sector: e.target.value })} />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Web Sitesi</label>
+                  <label className="form-label">Web sitesi</label>
                   <input className="form-input" value={form.website || ''} onChange={e => setForm({ ...form, website: e.target.value })} />
                 </div>
               </div>
@@ -899,7 +899,7 @@ export default function CustomerList() {
                   <label className="form-label">Segment</label>
                   <select className="form-select" value={form.segment || ''} onChange={e => setForm({ ...form, segment: e.target.value })}>
                     <option value="">Belirlenmedi</option>
-                    <option value="A">A — Öncelikli Ziyaret</option>
+                    <option value="A">A — Öncelikli ziyaret</option>
                     <option value="B">B — Yüksek</option>
                     <option value="C">C — Standart</option>
                     <option value="D">D — Düşük</option>
@@ -908,7 +908,7 @@ export default function CustomerList() {
                 <div className="form-group">
                   <label className="form-label">Potansiyel</label>
                   <select className="form-select" value={form.potential_level} onChange={e => setForm({ ...form, potential_level: e.target.value })}>
-                    <option value="very_high">Çok Yüksek</option>
+                    <option value="very_high">Çok yüksek</option>
                     <option value="high">Yüksek</option>
                     <option value="medium">Orta</option>
                     <option value="low">Düşük</option>
@@ -918,12 +918,12 @@ export default function CustomerList() {
 
               {/* İlgilenebileceği / Aradığı Araç */}
               <div style={{ background: 'rgba(59, 130, 246, 0.05)', border: '1px solid rgba(59, 130, 246, 0.25)', borderRadius: 8, padding: '0.85rem 1rem', marginBottom: 15 }}>
-                <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: 1, fontWeight: 700, color: '#60a5fa', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <div style={{ fontSize: '12px', letterSpacing: 1, fontWeight: 700, color: '#60a5fa', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 6 }}>
                   <FiTruck size={15} /> İlgilenebileceği / Aradığı Araç (Opsiyonel)
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Araç Grubu</label>
+                    <label className="form-label">Araç grubu</label>
                     <select
                       className="form-select"
                       value={form.vehicle_group || ''}
@@ -946,7 +946,7 @@ export default function CustomerList() {
                     </select>
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Model / Kasa</label>
+                    <label className="form-label">Model / kasa</label>
                     <select
                       className="form-select"
                       value={form.vehicle_id || ''}
@@ -961,7 +961,7 @@ export default function CustomerList() {
                       }}
                       disabled={!form.vehicle_group && masterVehicles.length === 0}
                     >
-                      <option value="">-- Model Seçin --</option>
+                      <option value="">-- Model seçin --</option>
                       {masterVehicles
                         .filter(v => !form.vehicle_group || v.vehicle_group === form.vehicle_group)
                         .map(v => (
@@ -975,30 +975,30 @@ export default function CustomerList() {
                 {form.vehicle_id && (
                   <div className="form-row" style={{ marginTop: 8 }}>
                     <div className="form-group">
-                      <label className="form-label">İlgi Seviyesi</label>
+                      <label className="form-label">İlgi seviyesi</label>
                       <select
                         className="form-select"
                         value={form.interest_level || 'high'}
                         onChange={e => setForm(prev => ({ ...prev, interest_level: e.target.value }))}
                       >
-                        <option value="purchase_ready">Satın Alma Aşamasında </option>
-                        <option value="high">Yüksek İlgi</option>
-                        <option value="medium">Orta İlgi</option>
-                        <option value="low">Düşük İlgi</option>
+                        <option value="purchase_ready">Satın alma aşamasında </option>
+                        <option value="high">Yüksek ilgi</option>
+                        <option value="medium">Orta ilgi</option>
+                        <option value="low">Düşük ilgi</option>
                       </select>
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Alım Zamanı</label>
+                      <label className="form-label">Alım zamanı</label>
                       <select
                         className="form-select"
                         value={form.purchase_timeframe || '0_30_days'}
                         onChange={e => setForm(prev => ({ ...prev, purchase_timeframe: e.target.value }))}
                       >
                         <option value="immediate">Hemen (Hazır)</option>
-                        <option value="0_30_days">0 - 30 Gün İçi</option>
-                        <option value="1_3_months">1 - 3 Ay İçi</option>
-                        <option value="3_6_months">3 - 6 Ay İçi</option>
-                        <option value="6_12_months">6 - 12 Ay İçi</option>
+                        <option value="0_30_days">0 - 30 gün içi</option>
+                        <option value="1_3_months">1 - 3 ay içi</option>
+                        <option value="3_6_months">3 - 6 ay içi</option>
+                        <option value="6_12_months">6 - 12 ay içi</option>
                         <option value="unknown">Belirsiz</option>
                       </select>
                     </div>
@@ -1035,7 +1035,7 @@ export default function CustomerList() {
           <div className="modal" onClick={e => e.stopPropagation()} style={{ maxWidth: 560 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <h3 className="modal-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiGitMerge size={20} style={{ color: '#8b5cf6' }} /> Kayıtları Birleştir
+                <FiGitMerge size={20} style={{ color: '#8b5cf6' }} /> Kayıtları birleştir
               </h3>
             </div>
             <p className="text-sm text-muted mb-6">Ana firmayı seçin. Diğer kayıtlar bu firmanın <strong>irtibat kişisi</strong> olarak taşınacak.</p>
@@ -1057,7 +1057,7 @@ export default function CustomerList() {
                     </div>
                   </div>
                   <span className="badge" style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: '#fff', fontSize: '11px' }}>
-                    Ana Firma Yap
+                    Ana firma yap
                   </span>
                 </div>
               ))}

@@ -32,7 +32,7 @@ export default function BottomNav({ onVisitStart }) {
         <nav className="bottom-nav">
           <NavLink to="/" end className="bottom-nav-item">
             <FiHome size={20} />
-            <span>Ana Sayfa</span>
+            <span>Ana sayfa</span>
           </NavLink>
           
           <NavLink to="/customers" className="bottom-nav-item">
@@ -54,7 +54,7 @@ export default function BottomNav({ onVisitStart }) {
           
           <button className="bottom-nav-item" onClick={() => setShowMoreMenu(!showMoreMenu)}>
             <FiMoreHorizontal size={20} />
-            <span>Daha Fazla</span>
+            <span>Daha fazla</span>
           </button>
         </nav>
 
@@ -65,7 +65,7 @@ export default function BottomNav({ onVisitStart }) {
 
               <div className="more-menu-header-bar">
                 <div>
-                  <span className="more-menu-title">Saha Operasyon Menüsü</span>
+                  <span className="more-menu-title">Saha operasyon menüsü</span>
                   <span className="more-menu-sub">Hızlı araçlar, teklif ve saha kısayolları</span>
                 </div>
                 <button 
@@ -87,7 +87,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { navigate('/proforma/quick'); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiFileText size={15} color="#38bdf8" /> 1-Tıkla Proforma
+                    <FiFileText size={15} color="#38bdf8" /> 1 tıkla proforma
                   </span>
                   <span className="more-menu-card-sub">WhatsApp & PDF teklif</span>
                 </button>
@@ -98,7 +98,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { setShowTco(true); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiBarChart2 size={15} color="#10b981" /> TCO Kıyaslama
+                    <FiBarChart2 size={15} color="#10b981" /> TCO kıyaslama
                   </span>
                   <span className="more-menu-card-sub">Yakıt & bakım analizi</span>
                 </button>
@@ -109,7 +109,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { setShowBodybuilder(true); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiTruck size={15} color="#f59e0b" /> Şasi & Üst Yapı
+                    <FiTruck size={15} color="#f59e0b" /> Şasi & üst yapı
                   </span>
                   <span className="more-menu-card-sub">İstiap & kasa seçici</span>
                 </button>
@@ -120,7 +120,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { navigate('/vehicles/management'); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiTruck size={15} color="#60a5fa" /> Araç Kataloğu
+                    <FiTruck size={15} color="#60a5fa" /> Araç kataloğu
                   </span>
                   <span className="more-menu-card-sub">Fabrika stok & talep</span>
                 </button>
@@ -135,7 +135,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { setShowRadar(true); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiTarget size={15} color="#06b6d4" /> GPS Radarı
+                    <FiTarget size={15} color="#06b6d4" /> GPS radarı
                   </span>
                   <span className="more-menu-card-sub">5 km'deki müşteriler</span>
                 </button>
@@ -146,7 +146,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { navigate('/scan-card'); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiCamera size={15} color="#ec4899" /> Kartvizit Tara
+                    <FiCamera size={15} color="#ec4899" /> Kartvizit tara
                   </span>
                   <span className="more-menu-card-sub">Kamera ile OCR</span>
                 </button>
@@ -157,7 +157,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { navigate('/routes'); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiNavigation size={15} color="#10b981" /> Saha Rotası
+                    <FiNavigation size={15} color="#10b981" /> Saha rotası
                   </span>
                   <span className="more-menu-card-sub">Güzergah & randevu</span>
                 </button>
@@ -168,7 +168,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { navigate('/discovery'); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiCompass size={15} color="#a855f7" /> Firma Keşfi
+                    <FiCompass size={15} color="#a855f7" /> Firma keşfi
                   </span>
                   <span className="more-menu-card-sub">Yeni potansiyel bul</span>
                 </button>
@@ -183,7 +183,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { navigate('/workbench'); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiPhoneCall size={15} color="#38bdf8" /> Çalışma Masası
+                    <FiPhoneCall size={15} color="#38bdf8" /> Çalışma masası
                   </span>
                   <span className="more-menu-card-sub">Bugün aranacaklar</span>
                 </button>
@@ -194,7 +194,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { setShowVoiceDebrief(true); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiMic size={15} color="#0066FF" /> Sesli Satış Notu
+                    <FiMic size={15} color="#0066FF" /> Sesli satış notu
                   </span>
                   <span className="more-menu-card-sub">Sözlü debrief kaydet</span>
                 </button>
@@ -205,7 +205,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { navigate('/contacts'); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiBookOpen size={15} color="#f59e0b" /> Kişiler Rehberi
+                    <FiBookOpen size={15} color="#f59e0b" /> Kişiler rehberi
                   </span>
                   <span className="more-menu-card-sub">Yetkili listesi</span>
                 </button>
@@ -216,7 +216,7 @@ export default function BottomNav({ onVisitStart }) {
                   onClick={() => { navigate('/sales'); setShowMoreMenu(false); }}
                 >
                   <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiActivity size={15} color="#10b981" /> Satış Takip
+                    <FiActivity size={15} color="#10b981" /> Satış takip
                   </span>
                   <span className="more-menu-card-sub">Fırsatlar & pipeline</span>
                 </button>
@@ -245,7 +245,7 @@ export default function BottomNav({ onVisitStart }) {
                   style={{ flex: 1, minHeight: 44, padding: '8px 12px', color: '#f87171', borderColor: 'rgba(239, 68, 68, 0.3)' }}
                 >
                   <span className="more-menu-card-title" style={{ color: '#f87171', fontSize: '0.75rem', display: 'flex', alignItems: 'center', gap: 6, justifyContent: 'center' }}>
-                    <FiLogOut size={14} /> Çıkış Yap
+                    <FiLogOut size={14} /> Çıkış yap
                   </span>
                 </button>
               </div>

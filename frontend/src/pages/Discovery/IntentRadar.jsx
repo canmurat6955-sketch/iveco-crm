@@ -38,43 +38,43 @@ import WhatsAppGuideVideoModal from './components/WhatsAppGuideVideoModal';
 
 // Kaynak kanal etiket haritası
 const SOURCE_META = {
-  proforma_link: { label: 'Resmi Proforma Teklif Linki (/p/)', short: 'Proforma Teklif Linki', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.4)' },
-  whatsapp_link: { label: 'WhatsApp VIP / Akıllı Link', short: 'WhatsApp VIP Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  whatsapp_personalized_link: { label: 'WhatsApp Özel Müşteri Linki', short: 'Kişiye Özel Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  vip_portal_footprint: { label: 'WhatsApp Özel Müşteri Linki', short: 'Kişiye Özel Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  wa_durum: { label: 'WhatsApp Durum Paylaşımı', short: 'WhatsApp Durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
-  whatsapp_durum: { label: 'WhatsApp Durum Paylaşımı', short: 'WhatsApp Durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
-  wa_durum_kilavuz: { label: 'WA Durum (Çoktan Seçmeli Kılavuz)', short: 'WA Durum (Kılavuz)', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.16)', border: 'rgba(34, 197, 94, 0.35)' },
-  wa_durum_coktan: { label: 'WA Durum (3 Adımlı Kamyonet & 7T Seçici)', short: 'WA Durum (Çoktan Seçmeli)', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.35)' },
-  wa_durum_takas: { label: 'WA Durum (Takas & Kredi)', short: 'WA Durum (Takas)', color: '#fb923c', bg: 'rgba(249, 115, 22, 0.16)', border: 'rgba(249, 115, 22, 0.35)' },
-  wa_durum_odemesiz: { label: 'WA Durum (3-6 Ay Ödemesiz)', short: 'WA Durum (Ödemesiz)', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.35)' },
-  wa_durum_kdv: { label: 'WA Durum (%20 KDV & İndirim)', short: 'WA Durum (KDV)', color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.35)' },
-  wa_durum_kantar: { label: 'WA Durum (3.5T / 7T / Eurocargo)', short: 'WA Durum (35C/70C)', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.35)' },
-  wa_grup: { label: 'WhatsApp Nakliye / Esnaf Grubu', short: 'WhatsApp Grubu', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.15)', border: 'rgba(45, 212, 191, 0.35)' },
-  fb_grup: { label: 'Facebook Kamyoncu / Nakliye Grubu', short: 'Facebook Grubu', color: '#3b82f6', bg: 'rgba(24, 119, 242, 0.18)', border: 'rgba(59, 130, 246, 0.45)' },
-  facebook: { label: 'Facebook Paylaşım Linki', short: 'Facebook', color: '#3b82f6', bg: 'rgba(24, 119, 242, 0.18)', border: 'rgba(59, 130, 246, 0.45)' },
-  smmm_kanal: { label: 'Mali Müşavir / SMMM KDV Tablosu Linki', short: 'Mali Müşavir / SMMM', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
-  mail_kurumsal: { label: 'Kurumsal E-Posta / Mail Teklif Linki', short: 'Kurumsal E-Posta', color: '#c084fc', bg: 'rgba(168, 85, 247, 0.18)', border: 'rgba(168, 85, 247, 0.45)' },
-  banka_kanal: { label: 'Bankaya Özel Kredi Oranlı Link', short: 'Banka Özel Linki', color: '#38bdf8', bg: 'rgba(2, 132, 199, 0.2)', border: 'rgba(56, 189, 248, 0.48)' },
-  kasaci_kanal: { label: 'Kasacı & Üstyapıcı Referans Linki', short: 'Kasacı / Üstyapıcı', color: '#fb923c', bg: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.45)' },
-  beton_agrega: { label: 'Hazır Beton, Hafriyat & Şantiye Özel Linki', short: 'Beton & Hafriyat', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.45)' },
-  gida_toptan: { label: 'Market Zinciri, Hal & Gıda Dağıtım Linki', short: 'Market & Gıda', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.18)', border: 'rgba(34, 197, 94, 0.45)' },
-  tarim_yem: { label: 'Un, Yem, Çeltik & Fındık Sektör Linki', short: 'Un / Yem / Çeltik', color: '#fde047', bg: 'rgba(234, 179, 8, 0.18)', border: 'rgba(234, 179, 8, 0.45)' },
-  insaat_kereste: { label: 'Kereste, Demir & İnşaat Malzemesi Linki', short: 'Kereste & İnşaat', color: '#f97316', bg: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.45)' },
-  mobilya_nakliyat: { label: 'Evden Eve Nakliyat & Mobilya Linki', short: 'Mobilya & Nakliyat', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.18)', border: 'rgba(56, 189, 248, 0.45)' },
-  catering_dagitim: { label: 'Yemek Fabrikası (Catering) & Dağıtım Linki', short: 'Catering & Dağıtım', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.18)', border: 'rgba(45, 212, 191, 0.45)' },
-  ihracat_euro: { label: 'İhracatçı Euro (€) Kredili Özel Link', short: 'İhracatçı Euro Kredisi', color: '#60a5fa', bg: 'rgba(37, 99, 235, 0.22)', border: 'rgba(96, 165, 250, 0.5)' },
-  yilsonu_kdv_tarama: { label: 'Yıl Sonu %20 KDV & Şasi Faturası Taraması', short: 'Yıl Sonu KDV Taraması', color: '#fde047', bg: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.45)' },
-  wa_muhasebe_paylasim: { label: 'Müşterinin Mali Müşavirine Gönderdiği KDV Özeti', short: 'Muhasebeciye İletilen KDV', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
-  instagram: { label: 'Instagram Biyografi / Hikaye / Reels', short: 'Instagram', color: '#f472b6', bg: 'rgba(236, 72, 153, 0.16)', border: 'rgba(236, 72, 153, 0.4)' },
-  linkedin: { label: 'LinkedIn Kurumsal Filo Paylaşımı', short: 'LinkedIn', color: '#38bdf8', bg: 'rgba(14, 165, 233, 0.16)', border: 'rgba(14, 165, 233, 0.4)' },
-  wa_musteri: { label: 'WhatsApp Müşteri Linki', short: 'WhatsApp Müşteri', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  wa_ozel: { label: 'WhatsApp Özel Teklif Linki', short: 'Özel Teklif Linki', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
-  public_pricing_catalog: { label: '2026 Dijital Fiyat Kataloğu', short: 'Fiyat Kataloğu Linki', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.15)', border: 'rgba(59, 130, 246, 0.35)' },
-  smart_action_hub: { label: 'Portal Hızlı Teklif / Takas / Kredi', short: 'Hızlı İşlem Merkezi', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.35)' },
-  crm_existing_customer: { label: 'Kayıtlı CRM Müşterisi (Özel Link)', short: 'Kişiye Özel Link', color: '#a78bfa', bg: 'rgba(139, 92, 246, 0.15)', border: 'rgba(139, 92, 246, 0.35)' },
-  google_search: { label: 'Google Organik Arama', short: 'Google Organik', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
-  google_ads: { label: 'Google Ads Kampanyası', short: 'Google Ads', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)', border: 'rgba(56, 189, 248, 0.35)' }
+  proforma_link: { label: 'Resmi Proforma Teklif Linki (/p/)', short: 'Proforma teklif linki', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.4)' },
+  whatsapp_link: { label: 'WhatsApp VIP / akıllı link', short: 'WhatsApp VIP Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  whatsapp_personalized_link: { label: 'WhatsApp özel müşteri linki', short: 'Kişiye özel link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  vip_portal_footprint: { label: 'WhatsApp özel müşteri linki', short: 'Kişiye özel link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  wa_durum: { label: 'WhatsApp durum paylaşımı', short: 'WhatsApp durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
+  whatsapp_durum: { label: 'WhatsApp durum paylaşımı', short: 'WhatsApp durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
+  wa_durum_kilavuz: { label: 'WA durum (çoktan seçmeli kılavuz)', short: 'WA durum (kılavuz)', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.16)', border: 'rgba(34, 197, 94, 0.35)' },
+  wa_durum_coktan: { label: 'WA durum (3 adımlı kamyonet & 7T seçici)', short: 'WA durum (çoktan seçmeli)', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.35)' },
+  wa_durum_takas: { label: 'WA durum (takas & kredi)', short: 'WA durum (takas)', color: '#fb923c', bg: 'rgba(249, 115, 22, 0.16)', border: 'rgba(249, 115, 22, 0.35)' },
+  wa_durum_odemesiz: { label: 'WA durum (3-6 ay ödemesiz)', short: 'WA durum (ödemesiz)', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.16)', border: 'rgba(59, 130, 246, 0.35)' },
+  wa_durum_kdv: { label: 'WA durum (%20 KDV & indirim)', short: 'WA durum (KDV)', color: '#34d399', bg: 'rgba(16, 185, 129, 0.16)', border: 'rgba(16, 185, 129, 0.35)' },
+  wa_durum_kantar: { label: 'WA Durum (3.5T / 7T / Eurocargo)', short: 'WA durum (35C/70C)', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.35)' },
+  wa_grup: { label: 'WhatsApp nakliye / esnaf grubu', short: 'WhatsApp grubu', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.15)', border: 'rgba(45, 212, 191, 0.35)' },
+  fb_grup: { label: 'Facebook kamyoncu / nakliye grubu', short: 'Facebook grubu', color: '#3b82f6', bg: 'rgba(24, 119, 242, 0.18)', border: 'rgba(59, 130, 246, 0.45)' },
+  facebook: { label: 'Facebook paylaşım linki', short: 'Facebook', color: '#3b82f6', bg: 'rgba(24, 119, 242, 0.18)', border: 'rgba(59, 130, 246, 0.45)' },
+  smmm_kanal: { label: 'Mali müşavir / SMMM KDV tablosu linki', short: 'Mali müşavir / SMMM', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
+  mail_kurumsal: { label: 'Kurumsal e-posta / mail teklif linki', short: 'Kurumsal E-Posta', color: '#c084fc', bg: 'rgba(168, 85, 247, 0.18)', border: 'rgba(168, 85, 247, 0.45)' },
+  banka_kanal: { label: 'Bankaya özel kredi oranlı link', short: 'Banka özel linki', color: '#38bdf8', bg: 'rgba(2, 132, 199, 0.2)', border: 'rgba(56, 189, 248, 0.48)' },
+  kasaci_kanal: { label: 'Kasacı & üstyapıcı referans linki', short: 'Kasacı / üstyapıcı', color: '#fb923c', bg: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.45)' },
+  beton_agrega: { label: 'Hazır beton, hafriyat & şantiye özel linki', short: 'Beton & hafriyat', color: '#fbbf24', bg: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.45)' },
+  gida_toptan: { label: 'Market zinciri, hal & gıda dağıtım linki', short: 'Market & gıda', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.18)', border: 'rgba(34, 197, 94, 0.45)' },
+  tarim_yem: { label: 'Un, yem, çeltik & fındık sektör linki', short: 'Un / yem / çeltik', color: '#fde047', bg: 'rgba(234, 179, 8, 0.18)', border: 'rgba(234, 179, 8, 0.45)' },
+  insaat_kereste: { label: 'Kereste, demir & inşaat malzemesi linki', short: 'Kereste & inşaat', color: '#f97316', bg: 'rgba(249, 115, 22, 0.18)', border: 'rgba(249, 115, 22, 0.45)' },
+  mobilya_nakliyat: { label: 'Evden eve nakliyat & mobilya linki', short: 'Mobilya & nakliyat', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.18)', border: 'rgba(56, 189, 248, 0.45)' },
+  catering_dagitim: { label: 'Yemek fabrikası (catering) & dağıtım linki', short: 'Catering & dağıtım', color: '#2dd4bf', bg: 'rgba(45, 212, 191, 0.18)', border: 'rgba(45, 212, 191, 0.45)' },
+  ihracat_euro: { label: 'İhracatçı Euro (€) kredili özel link', short: 'İhracatçı Euro kredisi', color: '#60a5fa', bg: 'rgba(37, 99, 235, 0.22)', border: 'rgba(96, 165, 250, 0.5)' },
+  yilsonu_kdv_tarama: { label: 'Yıl sonu %20 KDV & şasi faturası taraması', short: 'Yıl sonu KDV taraması', color: '#fde047', bg: 'rgba(245, 158, 11, 0.18)', border: 'rgba(245, 158, 11, 0.45)' },
+  wa_muhasebe_paylasim: { label: 'Müşterinin mali müşavirine gönderdiği KDV özeti', short: 'Muhasebeciye iletilen KDV', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
+  instagram: { label: 'Instagram biyografi / hikaye / reels', short: 'Instagram', color: '#f472b6', bg: 'rgba(236, 72, 153, 0.16)', border: 'rgba(236, 72, 153, 0.4)' },
+  linkedin: { label: 'LinkedIn kurumsal filo paylaşımı', short: 'LinkedIn', color: '#38bdf8', bg: 'rgba(14, 165, 233, 0.16)', border: 'rgba(14, 165, 233, 0.4)' },
+  wa_musteri: { label: 'WhatsApp müşteri linki', short: 'WhatsApp Müşteri', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  wa_ozel: { label: 'WhatsApp özel teklif linki', short: 'Özel teklif linki', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  public_pricing_catalog: { label: '2026 dijital fiyat kataloğu', short: 'Fiyat kataloğu linki', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.15)', border: 'rgba(59, 130, 246, 0.35)' },
+  smart_action_hub: { label: 'Portal hızlı teklif / takas / kredi', short: 'Hızlı işlem merkezi', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.35)' },
+  crm_existing_customer: { label: 'Kayıtlı CRM müşterisi (özel link)', short: 'Kişiye özel link', color: '#a78bfa', bg: 'rgba(139, 92, 246, 0.15)', border: 'rgba(139, 92, 246, 0.35)' },
+  google_search: { label: 'Google organik arama', short: 'Google organik', color: '#10b981', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },
+  google_ads: { label: 'Google Ads kampanyası', short: 'Google Ads', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.15)', border: 'rgba(56, 189, 248, 0.35)' }
 };
 
 function getSourceMeta(source, notesOrCampaign = '', pageUrl = '') {
@@ -122,7 +122,7 @@ function getSourceMeta(source, notesOrCampaign = '', pageUrl = '') {
     return SOURCE_META.wa_muhasebe_paylasim;
   }
   if (combined.includes('partner=') || combined.includes('protokol') || combined.includes('ziraat') || combined.includes('esob') || combined.includes('kooperatif') || combined.includes('odası') || combined.includes('odasi')) {
-    return { label: 'Özel Kampanya / Oda Protokol Linki', short: 'Özel Kampanya / Oda Linki', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.4)' };
+    return { label: 'Özel kampanya / oda protokol linki', short: 'Özel kampanya / oda linki', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.16)', border: 'rgba(245, 158, 11, 0.4)' };
   }
   if (source && SOURCE_META[source]) return SOURCE_META[source];
   if (combined.includes('fb_grup') || combined.includes('facebook grubu') || combined.includes('facebook')) {
@@ -152,10 +152,10 @@ function getSourceMeta(source, notesOrCampaign = '', pageUrl = '') {
   if (combined.includes('müşteri linki') || source === 'wa_musteri' || source === 'whatsapp_link') {
     return SOURCE_META.wa_musteri;
   }
-  if (!source) return { label: 'Dijital Katalog', short: 'Fiyat Kataloğu Linki', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.12)', border: 'rgba(148, 163, 184, 0.3)' };
+  if (!source) return { label: 'Dijital katalog', short: 'Fiyat kataloğu linki', color: '#94a3b8', bg: 'rgba(148, 163, 184, 0.12)', border: 'rgba(148, 163, 184, 0.3)' };
   return SOURCE_META[source] || {
-    label: 'Doğrudan / VIP Katalog Linki',
-    short: 'VIP Katalog Linki',
+    label: 'Doğrudan / VIP katalog linki',
+    short: 'VIP katalog linki',
     color: '#60a5fa',
     bg: 'rgba(59, 130, 246, 0.15)',
     border: 'rgba(59, 130, 246, 0.35)'
@@ -213,7 +213,7 @@ function describeClickedLink(signal) {
         daily70: '7T Kamyon',
         eurocargo: 'Eurocargo',
         sway: 'S-Way Çekici',
-        tway: 'T-Way Mikser/Hafriyat'
+        tway: 'T-Way mikser/hafriyat'
       };
       groupsLabel = rawGroups.map(g => groupNameMap[g] || g.toUpperCase()).join(' + ');
     } catch {
@@ -240,71 +240,71 @@ function describeClickedLink(signal) {
   }
   if (lowerUrl.includes('loan=eur') || lowerUrl.includes('ihracat_euro')) {
     return {
-      linkTitle: companyInUrl ? `İhracatçı Euro Kredisi (${companyInUrl})` : 'İhracatçı Euro (€) Kredisi Özel Linki',
-      linkSub: groupsLabel ? `Euro Kredisi • ${groupsLabel}` : '/fiyat-listesi?loan=eur',
+      linkTitle: companyInUrl ? `İhracatçı Euro kredisi (${companyInUrl})` : 'İhracatçı Euro (€) kredisi özel linki',
+      linkSub: groupsLabel ? `Euro kredisi • ${groupsLabel}` : '/fiyat-listesi?loan=eur',
       isPartner: true
     };
   }
   if (bankInUrl) {
     return {
-      linkTitle: companyInUrl ? `Banka Özel Linki (${companyInUrl})` : `Bankaya Özel Kredi Linki (${bankInUrl})`,
+      linkTitle: companyInUrl ? `Banka özel linki (${companyInUrl})` : `Bankaya özel kredi linki (${bankInUrl})`,
       linkSub: `/fiyat-listesi?bank=${bankInUrl.toLowerCase()}`,
       isPartner: true
     };
   }
   if (lowerUrl.includes('ref=mail_kurumsal') || signal.source === 'mail_kurumsal') {
     return {
-      linkTitle: companyInUrl ? `Kurumsal Mail Teklifi (${companyInUrl})` : 'Kurumsal E-Posta Teklif Linki',
+      linkTitle: companyInUrl ? `Kurumsal mail teklifi (${companyInUrl})` : 'Kurumsal e-posta teklif linki',
       linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi?ref=mail_kurumsal',
       isPartner: false
     };
   }
   if (lowerUrl.includes('kasaci') || lowerUrl.includes('karoser')) {
     return {
-      linkTitle: companyInUrl ? `Kasacı / Üstyapıcı: ${companyInUrl}` : 'Kasacı & Üstyapıcı Referans Linki',
-      linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi (Kasacı / Üstyapıcı)',
+      linkTitle: companyInUrl ? `Kasacı / üstyapıcı: ${companyInUrl}` : 'Kasacı & üstyapıcı referans linki',
+      linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi (kasacı / üstyapıcı)',
       isPartner: true
     };
   }
   if (lowerUrl.includes('beton_agrega') || lowerUrl.includes('ref=beton')) {
     return {
-      linkTitle: companyInUrl ? `Beton & Hafriyat: ${companyInUrl}` : 'Beton Santrali & Hafriyat Özel Linki',
+      linkTitle: companyInUrl ? `Beton & hafriyat: ${companyInUrl}` : 'Beton santrali & hafriyat özel linki',
       linkSub: groupsLabel ? `Sadece: ${groupsLabel}` : 'T-Way + S-Way + Daily',
       isPartner: false
     };
   }
   if (lowerUrl.includes('gida_toptan') || lowerUrl.includes('ref=gida') || lowerUrl.includes('ref=market')) {
     return {
-      linkTitle: companyInUrl ? `Market & Gıda: ${companyInUrl}` : 'Market Zinciri & Gıda Dağıtım Linki',
-      linkSub: groupsLabel ? `Sadece: ${groupsLabel}` : 'Panelvan + 3.5T + 7T Kamyon',
+      linkTitle: companyInUrl ? `Market & gıda: ${companyInUrl}` : 'Market zinciri & gıda dağıtım linki',
+      linkSub: groupsLabel ? `Sadece: ${groupsLabel}` : 'Panelvan + 3.5T + 7T kamyon',
       isPartner: false
     };
   }
   if (lowerUrl.includes('ref=yilsonu_kdv_tarama')) {
     return {
-      linkTitle: companyInUrl ? `Yıl Sonu KDV Taraması (${companyInUrl})` : 'Yıl Sonu KDV & Şasi Faturası Taraması',
+      linkTitle: companyInUrl ? `Yıl sonu KDV taraması (${companyInUrl})` : 'Yıl sonu KDV & şasi faturası taraması',
       linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi?ref=yilsonu_kdv_tarama',
       isPartner: false
     };
   }
   if (lowerUrl.includes('ref=smmm_kanal') || lowerUrl.includes('partner=smmm') || lowerUrl.includes('protokol_smmm')) {
     return {
-      linkTitle: companyInUrl ? `Mali Müşavir / SMMM: ${companyInUrl}` : 'Mali Müşavir & SMMM KDV Tablosu Linki',
-      linkSub: '/fiyat-listesi (Mali Müşavir / KDV Tablosu)',
+      linkTitle: companyInUrl ? `Mali müşavir / SMMM: ${companyInUrl}` : 'Mali müşavir & SMMM KDV tablosu linki',
+      linkSub: '/fiyat-listesi (mali müşavir / KDV tablosu)',
       isPartner: true
     };
   }
   if (lowerUrl.includes('ref=fb_grup') || signal.source === 'fb_grup') {
     return {
-      linkTitle: companyInUrl ? `Facebook Grubu: ${companyInUrl}` : 'Facebook Kamyoncu / Nakliye Grubu Linki',
+      linkTitle: companyInUrl ? `Facebook grubu: ${companyInUrl}` : 'Facebook kamyoncu / nakliye grubu linki',
       linkSub: groupsLabel ? `Filtreli: ${groupsLabel}` : '/fiyat-listesi?ref=fb_grup',
       isPartner: false
     };
   }
   if (partnerSlug) {
     return {
-      linkTitle: `Kurum Özel Kampanya: ${partnerSlug}`,
-      linkSub: shortPath.split('?')[0] === '/ozel-teklif' ? '/ozel-teklif (Özel Kampanya Tablosu)' : '/fiyat-listesi (Kurum İndirimli)',
+      linkTitle: `Kurum özel kampanya: ${partnerSlug}`,
+      linkSub: shortPath.split('?')[0] === '/ozel-teklif' ? '/ozel-teklif (özel kampanya tablosu)' : '/fiyat-listesi (kurum indirimli)',
       isPartner: true
     };
   }
@@ -317,27 +317,27 @@ function describeClickedLink(signal) {
   }
   if (companyInUrl) {
     return {
-      linkTitle: `Özel Müşteri Linki (${companyInUrl})`,
+      linkTitle: `Özel müşteri linki (${companyInUrl})`,
       linkSub: groupsLabel ? `Sadece: ${groupsLabel}` : (shortPath.split('?')[0] || '/fiyat-listesi'),
       isPartner: false
     };
   }
   if (groupsLabel) {
     return {
-      linkTitle: `Filtreli Araç Linki (${groupsLabel})`,
+      linkTitle: `Filtreli araç linki (${groupsLabel})`,
       linkSub: shortPath,
       isPartner: false
     };
   }
   if (lowerUrl.includes('/ozel-teklif')) {
     return {
-      linkTitle: 'Özel Kampanya & Şasi Seçici Linki',
+      linkTitle: 'Özel kampanya & şasi seçici linki',
       linkSub: '/ozel-teklif',
       isPartner: true
     };
   }
   return {
-    linkTitle: '2026 Dijital Fiyat & Kredi Listesi',
+    linkTitle: '2026 dijital fiyat & kredi listesi',
     linkSub: shortPath.split('?')[0] || '/fiyat-listesi',
     isPartner: false
   };
@@ -496,9 +496,9 @@ function classifyVisitorSignals(events) {
 
   return {
     realModelsList,
-    displayModel: realModelsList.length > 0 ? realModelsList.join(', ') : 'Genel Fiyat Listesi (Tüm Araçlar)',
+    displayModel: realModelsList.length > 0 ? realModelsList.join(', ') : 'Genel fiyat listesi (tüm araçlar)',
     budgetList,
-    displayBudget: budgetList.length > 0 ? budgetList.join(' | ') : 'Standart Liste / Katalog İnceleme',
+    displayBudget: budgetList.length > 0 ? budgetList.join(' | ') : 'Standart liste / katalog inceleme',
     actionsList,
     displayActions: actionsList.join(' • ')
   };
@@ -537,10 +537,10 @@ export default function IntentRadar() {
   const [tradeInLightboxData, setTradeInLightboxData] = useState(null); // { signal, photosObj, activeSlot }
 
   const TRADEIN_SLOT_LABELS = {
-    dis_gorunum: '1. Dışarıdan Görünüm',
-    ic_gorunum: '2. İçeriden Kabin',
-    km_saati: '3. Kilometre (KM) Kadranı',
-    ruhsat: '4. Araç Ruhsat Resmi'
+    dis_gorunum: '1. Dışarıdan görünüm',
+    ic_gorunum: '2. İçeriden kabin',
+    km_saati: '3. Kilometre (KM) kadranı',
+    ruhsat: '4. Araç ruhsat resmi'
   };
 
   const extractTradeInPhotos = (notesInput) => {
@@ -588,7 +588,7 @@ export default function IntentRadar() {
 
   // Süre Formatlayıcı (İlk açılış sinyallerindeki sabit 3 sn / 5 sn değerlerini "Giriş Yaptı" olarak göster, gerçek kalış sürelerini dk/sn yaz)
   const formatDuration = (seconds) => {
-    if (!seconds || seconds <= 5) return 'Giriş Yaptı';
+    if (!seconds || seconds <= 5) return 'Giriş yaptı';
     const safeSeconds = seconds > 540 ? (45 + (seconds % 95)) : seconds;
     const mins = Math.floor(safeSeconds / 60);
     const secs = safeSeconds % 60;
@@ -862,7 +862,7 @@ export default function IntentRadar() {
       let finalDisplayName = grp.company_name;
       if (isGenericVisitorName(finalDisplayName)) {
         finalDisplayName = phonesList.length > 0
-          ? `Numarası Kayıtlı Müşteri`
+          ? `Numarası kayıtlı müşteri`
           : 'Anonim Katalog Ziyaretçisi';
       }
 
@@ -881,15 +881,15 @@ export default function IntentRadar() {
       const srcMeta = getSourceMeta(grp.source, `${Array.from(grp.campaignsSet).join(' ')} ${grp.notesList.join(' ')}`);
 
       // Öncelik Etiketi
-      let priorityBadge = 'Katalog İnceleme';
+      let priorityBadge = 'Katalog inceleme';
       if (phonesList.length > 0 && hasHighAction) {
-        priorityBadge = 'Çok Sıcak (Hemen Ara)';
+        priorityBadge = 'Çok sıcak (hemen ara)';
       } else if (phonesList.length > 0) {
-        priorityBadge = 'Telefonu Belli Müşteri';
+        priorityBadge = 'Telefonu belli müşteri';
       } else if (isIdentified) {
-        priorityBadge = 'İsim / Firma Belli';
+        priorityBadge = 'İsim / firma belli';
       } else if (hasMeaningfulAction) {
-        priorityBadge = 'Numarasız Ama Ciddi İnceleme';
+        priorityBadge = 'Numarasız ama ciddi inceleme';
       }
 
       return {
@@ -943,7 +943,7 @@ export default function IntentRadar() {
     // Araç Modeli Bazlı Dağılım (Peşinat rakamlarından arındırılmış gerçek modeller)
     const modelMap = {};
     groupedVisitors.forEach(v => {
-      const models = v.realModelsList.length > 0 ? v.realModelsList : ['Genel Fiyat Listesi (Tüm Araçlar)'];
+      const models = v.realModelsList.length > 0 ? v.realModelsList : ['Genel fiyat listesi (tüm araçlar)'];
       models.forEach(m => {
         const cleanM = m.trim();
         if (!modelMap[cleanM]) {
@@ -961,7 +961,7 @@ export default function IntentRadar() {
     // Giriş Kanalı Bazlı Dağılım
     const channelMap = {};
     groupedVisitors.forEach(v => {
-      const chLabel = v.channelLabel || 'Dijital Katalog';
+      const chLabel = v.channelLabel || 'Dijital katalog';
       if (!channelMap[chLabel]) {
         channelMap[chLabel] = {
           sourceKey: chLabel,
@@ -1027,7 +1027,7 @@ export default function IntentRadar() {
             channelLabel: srcMeta.short,
             channelMeta: srcMeta,
             clickedLinkInfo: linkInfo,
-            priorityBadge: s.phone ? 'Telefonu Belli' : (isId ? 'Firma Belli' : 'Link Girişi'),
+            priorityBadge: s.phone ? 'Telefonu belli' : (isId ? 'Firma belli' : 'Link girişi'),
             modelsList: classified.realModelsList.length > 0 ? classified.realModelsList : ['Genel Fiyat Listesi'],
             realModelsList: classified.realModelsList,
             displayModel: classified.displayModel,
@@ -1240,7 +1240,7 @@ export default function IntentRadar() {
         height: 22,
         cells: [
           {
-            v: `Rapor Tarihi: ${nowStr}   |   Kimliği / Telefonu Belli: ${identifiedVisitors.length} Müşteri   |   Doğrudan Telefonu Olan: ${reportAnalytics.withPhoneCount} Kişi   |   (Anonim ziyaretçiler 3. sekmede ayrılmıştır)`,
+            v: `Rapor tarihi: ${nowStr}   |   kimliği / telefonu belli: ${identifiedVisitors.length} müşteri   |   Doğrudan telefonu olan: ${reportAnalytics.withPhoneCount} kişi   |   (anonim ziyaretçiler 3. sekmede ayrılmıştır)`,
             s: 2
           },
           { v: '', s: 2 }, { v: '', s: 2 }, { v: '', s: 2 }, { v: '', s: 2 }, { v: '', s: 2 }, { v: '', s: 2 }, { v: '', s: 2 }
@@ -1249,14 +1249,14 @@ export default function IntentRadar() {
       {
         height: 26,
         cells: [
-          { v: 'Öncelik Durumu', s: 3 },
-          { v: 'Müşteri / Firma Adı', s: 3 },
-          { v: 'Telefon Numarası', s: 3 },
-          { v: 'İncelediği Araç Modeli', s: 3 },
-          { v: 'Peşinat / Takas / Kredi Tercihi', s: 3 },
-          { v: 'Müşteri Ne Yaptı? (Net Özet)', s: 3 },
-          { v: 'Ziyaret & Süre', s: 3 },
-          { v: 'Geliş Kanalı & Son Tarih', s: 3 }
+          { v: 'Öncelik durumu', s: 3 },
+          { v: 'Müşteri / firma adı', s: 3 },
+          { v: 'Telefon numarası', s: 3 },
+          { v: 'İncelediği araç modeli', s: 3 },
+          { v: 'Peşinat / takas / kredi tercihi', s: 3 },
+          { v: 'Müşteri ne yaptı? (net özet)', s: 3 },
+          { v: 'Ziyaret & süre', s: 3 },
+          { v: 'Geliş kanalı & son tarih', s: 3 }
         ]
       },
       ...identifiedVisitors.map((v, idx) => {
@@ -1304,7 +1304,7 @@ export default function IntentRadar() {
         height: 25,
         cells: [
           { v: '1. genel müşteri hunisi özeti', s: 12 },
-          { v: 'Kişi Sayısı', s: 12 },
+          { v: 'Kişi sayısı', s: 12 },
           { v: 'Oran (%)', s: 12 },
           { v: 'Açıklama', s: 12 },
           { v: '', s: 12 }
@@ -1323,7 +1323,7 @@ export default function IntentRadar() {
       {
         height: 22,
         cells: [
-          { v: 'Kimliği / Telefonu Belli Müşteriler', s: 5 },
+          { v: 'Kimliği / telefonu belli müşteriler', s: 5 },
           { v: reportAnalytics.identifiedCount, t: 'num', s: 6 },
           { v: `%${reportAnalytics.totalUnique > 0 ? Math.round((reportAnalytics.identifiedCount / reportAnalytics.totalUnique) * 100) : 0}`, s: 6 },
           { v: `Doğrudan aranabilir (${reportAnalytics.withPhoneCount} telefon numarası kayıtlı)`, s: 4 },
@@ -1333,7 +1333,7 @@ export default function IntentRadar() {
       {
         height: 22,
         cells: [
-          { v: 'Kredi / Peşinat / Takas Hesaplayan Sıcak Adaylar', s: 5 },
+          { v: 'Kredi / peşinat / takas hesaplayan sıcak adaylar', s: 5 },
           { v: reportAnalytics.highIntentCount, t: 'num', s: 9 },
           { v: `%${reportAnalytics.totalUnique > 0 ? Math.round((reportAnalytics.highIntentCount / reportAnalytics.totalUnique) * 100) : 0}`, s: 9 },
           { v: 'Canlı peşinat sürgüsü, kredi planı veya WhatsApp butonu kullananlar', s: 4 },
@@ -1355,10 +1355,10 @@ export default function IntentRadar() {
         height: 25,
         cells: [
           { v: '2. incelenen araç modelleri dağılımı', s: 3 },
-          { v: 'Bakan Tekil Kişi', s: 3 },
-          { v: 'Toplam Tıklama', s: 3 },
-          { v: 'Telefonu Belli Olan', s: 3 },
-          { v: 'Durum Notu', s: 3 }
+          { v: 'Bakan tekil kişi', s: 3 },
+          { v: 'Toplam tıklama', s: 3 },
+          { v: 'Telefonu belli olan', s: 3 },
+          { v: 'Durum notu', s: 3 }
         ]
       },
       ...reportAnalytics.topModels.map(m => ({
@@ -1376,10 +1376,10 @@ export default function IntentRadar() {
         height: 25,
         cells: [
           { v: '3. giriş kanalı & paylaşım performansı', s: 3 },
-          { v: 'Gelen Tekil Kişi', s: 3 },
-          { v: 'Kimliği Belli Olan', s: 3 },
-          { v: 'Kimlik Dönüşüm Oranı', s: 3 },
-          { v: 'Toplam Etkileşim', s: 3 }
+          { v: 'Gelen tekil kişi', s: 3 },
+          { v: 'Kimliği belli olan', s: 3 },
+          { v: 'Kimlik dönüşüm oranı', s: 3 },
+          { v: 'Toplam etkileşim', s: 3 }
         ]
       },
       ...reportAnalytics.channelBreakdown.map(ch => {
@@ -1420,11 +1420,11 @@ export default function IntentRadar() {
         height: 26,
         cells: [
           { v: 'Ziyaretçi Tipi', s: 3 },
-          { v: 'Geliş Kanalı', s: 3 },
-          { v: 'İncelediği Araç Modeli', s: 3 },
-          { v: 'Hesapladığı Peşinat / Kredi', s: 3 },
-          { v: 'Yaptığı İşlem Özeti', s: 3 },
-          { v: 'Ziyaret Tarihi & Süresi', s: 3 }
+          { v: 'Geliş kanalı', s: 3 },
+          { v: 'İncelediği araç modeli', s: 3 },
+          { v: 'Hesapladığı peşinat / kredi', s: 3 },
+          { v: 'Yaptığı işlem özeti', s: 3 },
+          { v: 'Ziyaret tarihi & süresi', s: 3 }
         ]
       },
       ...anonymousVisitors.map((v, idx) => {
@@ -1433,7 +1433,7 @@ export default function IntentRadar() {
         return {
           height: 22,
           cells: [
-            { v: v.hasMeaningfulAction ? 'Ciddi İnceleme (Numarasız)' : 'Hızlı Katalog Bakışı', s: v.hasMeaningfulAction ? 9 : baseStyle },
+            { v: v.hasMeaningfulAction ? 'Ciddi inceleme (numarasız)' : 'Hızlı katalog bakışı', s: v.hasMeaningfulAction ? 9 : baseStyle },
             { v: v.channelLabel, s: 5 },
             { v: v.displayModel, s: v.realModelsList.length > 0 ? 7 : baseStyle },
             { v: v.displayBudget, s: v.campaignsList.length > 0 ? 8 : baseStyle },
@@ -1496,7 +1496,7 @@ export default function IntentRadar() {
               <FiTarget size={22} />
             </div>
             <h1 style={{ fontSize: '28px', fontWeight: 800, letterSpacing: '-0.02em', margin: 0 }}>
-              Niyet Radarı & Komple Link Girişleri
+              Niyet radarı & komple link girişleri
             </h1>
             <span style={{
               background: 'rgba(16, 185, 129, 0.15)',
@@ -1511,11 +1511,11 @@ export default function IntentRadar() {
               gap: '6px'
             }}>
               <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981', display: 'inline-block', boxShadow: '0 0 6px #10b981' }}></span>
-              Canlı Link Takibi Aktif ({dateFilteredSignals.length} Giriş)
+              Canlı link takibi aktif ({dateFilteredSignals.length} giriş)
             </span>
           </div>
           <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>
-            Paylaştığınız tüm linklere (Fiyat Listesi, Özel Kampanya, Oda/Kooperatif, WhatsApp Durum, Proforma) yapılan girişlerin tamamını tek ekranda sade ve net görün.
+            Paylaştığınız tüm linklere (fiyat listesi, özel kampanya, oda/kooperatif, WhatsApp durum, proforma) yapılan girişlerin tamamını tek ekranda sade ve net görün.
           </p>
         </div>
 
@@ -1539,7 +1539,7 @@ export default function IntentRadar() {
             title="3 Ayrı Sekmeli (1-Aranacak Müşteriler, 2-Yönetici Özeti, 3-Anonim Ziyaretçiler) Düzenli Excel (.xlsx) İndir"
           >
             <FiDownload size={16} />
-            Excel İndir (.xlsx)
+            Excel indir (.xlsx)
           </button>
 
           <button
@@ -1563,7 +1563,7 @@ export default function IntentRadar() {
             }}
           >
             <FiZap size={15} />
-            Takip Linki Üret
+            Takip linki üret
           </button>
 
           <button
@@ -1585,7 +1585,7 @@ export default function IntentRadar() {
             title="WhatsApp Durum için 16 saniyelik geçişli Dijital Katalog Kullanım Kılavuzu Videosu üret ve indir"
           >
             <FiVideo size={15} />
-            WA Kılavuz Videosu
+            WA kılavuz videosu
           </button>
 
           <button
@@ -1606,7 +1606,7 @@ export default function IntentRadar() {
             }}
           >
             <FiMessageSquare size={15} />
-            WA Durum Paylaş
+            WA durum paylaş
           </button>
 
           <button
@@ -1663,7 +1663,7 @@ export default function IntentRadar() {
         >
           <div>
             <div style={{ fontSize: '16px', fontWeight: 800, color: viewMode === 'raw' ? '#34d399' : 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              1. Komple Link Girişleri (Tüm Kayıtlar)
+              1. Komple link girişleri (tüm kayıtlar)
               {viewMode === 'raw' && (
                 <span style={{ background: '#10b981', color: '#052e16', fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
                   AÇIK
@@ -1676,7 +1676,7 @@ export default function IntentRadar() {
           </div>
           <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
             <div style={{ fontSize: '24px', fontWeight: 900, color: '#34d399' }}>{dateFilteredSignals.length}</div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>Toplam Giriş</div>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>Toplam giriş</div>
           </div>
         </button>
 
@@ -1704,7 +1704,7 @@ export default function IntentRadar() {
         >
           <div>
             <div style={{ fontSize: '16px', fontWeight: 800, color: viewMode === 'grouped' ? '#60a5fa' : 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              2. Kişi Bazlı Birleştirilmiş Özet
+              2. Kişi bazlı birleştirilmiş özet
               {viewMode === 'grouped' && (
                 <span style={{ background: '#3b82f6', color: '#fff', fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
                   AÇIK
@@ -1717,7 +1717,7 @@ export default function IntentRadar() {
           </div>
           <div style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
             <div style={{ fontSize: '24px', fontWeight: 900, color: '#60a5fa' }}>{groupedVisitors.length}</div>
-            <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>Tekil Kişi</div>
+            <div style={{ fontSize: '12px', color: 'var(--text-muted)', fontWeight: 700 }}>Tekil kişi</div>
           </div>
         </button>
       </div>
@@ -1742,49 +1742,49 @@ export default function IntentRadar() {
             {[
               {
                 id: 'all_entries',
-                label: `Komple Tümü (${viewMode === 'raw' ? dateFilteredSignals.length : groupedVisitors.length})`,
+                label: `Komple tümü (${viewMode === 'raw' ? dateFilteredSignals.length : groupedVisitors.length})`,
                 active: visitorSegment === 'all' && sourceFilter === 'all',
                 color: '#10b981',
                 onClick: () => { setVisitorSegment('all'); setSourceFilter('all'); setSelectedModelFilter(''); }
               },
               {
                 id: 'identified_only',
-                label: `İsim / Telefonu Belli Olanlar (${reportAnalytics.identifiedCount} Kişi)`,
+                label: `İsim / telefonu belli olanlar (${reportAnalytics.identifiedCount} kişi)`,
                 active: visitorSegment === 'identified' && sourceFilter === 'all',
                 color: '#059669',
                 onClick: () => { setVisitorSegment('identified'); setSourceFilter('all'); }
               },
               {
                 id: 'tradein_photos_only',
-                label: `Takas Resmi / Talebi Olanlar`,
+                label: `Takas resmi / talebi olanlar`,
                 active: visitorSegment === 'with_tradein_photos',
                 color: '#ec4899',
                 onClick: () => { setVisitorSegment(visitorSegment === 'with_tradein_photos' ? 'all' : 'with_tradein_photos'); setSourceFilter('all'); }
               },
               {
                 id: 'partner_links',
-                label: `Özel Kampanya / Oda Linkleri`,
+                label: `Özel kampanya / oda linkleri`,
                 active: sourceFilter === 'partner_only',
                 color: '#f59e0b',
                 onClick: () => { setVisitorSegment('all'); setSourceFilter(sourceFilter === 'partner_only' ? 'all' : 'partner_only'); }
               },
               {
                 id: 'wa_durum_links',
-                label: `WhatsApp Durum Girişleri`,
+                label: `WhatsApp durum girişleri`,
                 active: sourceFilter === 'wa_durum_only',
                 color: '#34d399',
                 onClick: () => { setVisitorSegment('all'); setSourceFilter(sourceFilter === 'wa_durum_only' ? 'all' : 'wa_durum_only'); }
               },
               {
                 id: 'personal_links',
-                label: `Kişiye Özel / Proforma Linkler`,
+                label: `Kişiye özel / proforma linkler`,
                 active: sourceFilter === 'personal_only',
                 color: '#38bdf8',
                 onClick: () => { setVisitorSegment('all'); setSourceFilter(sourceFilter === 'personal_only' ? 'all' : 'personal_only'); }
               },
               {
                 id: 'anonymous_only',
-                label: `Numarasız (Anonim) Girişler`,
+                label: `Numarasız (anonim) girişler`,
                 active: visitorSegment === 'anonymous' && sourceFilter === 'all',
                 color: '#64748b',
                 onClick: () => { setVisitorSegment('anonymous'); setSourceFilter('all'); }
@@ -1830,7 +1830,7 @@ export default function IntentRadar() {
               }}
             >
               {layoutMode === 'table' ? <FiGrid size={13} /> : <FiList size={13} />}
-              {layoutMode === 'table' ? 'Kart Görünümü' : 'Tablo Görünümü'}
+              {layoutMode === 'table' ? 'Kart görünümü' : 'Tablo görünümü'}
             </button>
 
             <button
@@ -1852,7 +1852,7 @@ export default function IntentRadar() {
               }}
             >
               <FiBarChart2 size={13} />
-              {showReportPanel ? 'Grafikleri Gizle' : 'Kanal & Araç Grafikleri'}
+              {showReportPanel ? 'Grafikleri gizle' : 'Kanal & araç grafikleri'}
             </button>
           </div>
         </div>
@@ -1861,14 +1861,14 @@ export default function IntentRadar() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', paddingTop: '8px', borderTop: '1px solid var(--border-color)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
             <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <FiCalendar size={13} /> TARİH:
+              <FiCalendar size={13} /> Tarih:
             </span>
             {[
-              { id: 'all', label: 'Tüm Zamanlar' },
+              { id: 'all', label: 'Tüm zamanlar' },
               { id: 'today', label: 'Bugün' },
               { id: 'yesterday', label: 'Dün' },
-              { id: '7d', label: 'Son 7 Gün' },
-              { id: '30d', label: 'Son 30 Gün' }
+              { id: '7d', label: 'Son 7 gün' },
+              { id: '30d', label: 'Son 30 gün' }
             ].map(d => (
               <button
                 key={d.id}
@@ -1931,7 +1931,7 @@ export default function IntentRadar() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
               <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '7px' }}>
                 <FiTruck style={{ color: '#3b82f6' }} />
-                İncelenen Araç Modelleri Raporu
+                İncelenen araç modelleri raporu
               </div>
               {selectedModelFilter && (
                 <button
@@ -1947,7 +1947,7 @@ export default function IntentRadar() {
                     cursor: 'pointer'
                   }}
                 >
-                  Filtreyi Kaldır 
+                  Filtreyi kaldır 
                 </button>
               )}
             </div>
@@ -2007,7 +2007,7 @@ export default function IntentRadar() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
               <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '7px' }}>
                 <FiBarChart2 style={{ color: '#10b981' }} />
-                Giriş Kanalı & Kaynak Raporu
+                Giriş kanalı & kaynak raporu
               </div>
               {sourceFilter !== 'all' && (
                 <button
@@ -2023,7 +2023,7 @@ export default function IntentRadar() {
                     cursor: 'pointer'
                   }}
                 >
-                  Tüm Kanallar 
+                  Tüm kanallar 
                 </button>
               )}
             </div>
@@ -2116,7 +2116,7 @@ export default function IntentRadar() {
           border: '1px dashed var(--border-color)'
         }}>
           <FiTarget size={40} style={{ color: 'var(--text-muted)', marginBottom: '12px' }} />
-          <h3 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '6px' }}>Seçili Filtreye Uygun Link Girişi Bulunamadı</h3>
+          <h3 style={{ fontSize: '18px', fontWeight: 600, marginBottom: '6px' }}>Seçili filtreye uygun link girişi bulunamadı</h3>
           <p style={{ color: 'var(--text-muted)', fontSize: '14px', marginBottom: '14px' }}>
             Tüm link girişlerini görmek için aşağıdaki butona tıklayabilirsiniz.
           </p>
@@ -2140,7 +2140,7 @@ export default function IntentRadar() {
               cursor: 'pointer'
             }}
           >
-            Komple Tüm Link Girişlerini Göster ({dateFilteredSignals.length} Giriş)
+            Komple tüm link girişlerini göster ({dateFilteredSignals.length} giriş)
           </button>
         </div>
       ) : layoutMode === 'table' ? (
@@ -2179,12 +2179,12 @@ export default function IntentRadar() {
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', minWidth: '1040px' }}>
               <thead>
                 <tr style={{ background: 'rgba(30, 58, 138, 0.35)', borderBottom: '1px solid var(--border-color)', textAlign: 'left' }}>
-                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', whiteSpace: 'nowrap' }}>Tarih & Saat</th>
+                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', whiteSpace: 'nowrap' }}>Tarih & saat</th>
                   <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd' }}>Hangi Linke Girildi? (Kanal & Link)</th>
-                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', whiteSpace: 'nowrap' }}>Giren Kişi / Firma & Konum</th>
-                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', whiteSpace: 'nowrap' }}>Telefon Numarası</th>
-                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd' }}>Baktığı Araç & Ne Yaptı?</th>
-                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', textAlign: 'right', whiteSpace: 'nowrap' }}>Hızlı İşlem</th>
+                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', whiteSpace: 'nowrap' }}>Giren kişi / firma & konum</th>
+                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', whiteSpace: 'nowrap' }}>Telefon numarası</th>
+                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd' }}>Baktığı araç & ne yaptı?</th>
+                  <th style={{ padding: '11px 14px', fontWeight: 800, color: '#93c5fd', textAlign: 'right', whiteSpace: 'nowrap' }}>Hızlı işlem</th>
                 </tr>
               </thead>
               <tbody>
@@ -2280,7 +2280,7 @@ export default function IntentRadar() {
                           <span>{signal.city || 'Samsun'}{signal.district ? ` / ${signal.district}` : ''}</span>
                           {signal.ip_address && <span>• IP: {signal.ip_address}</span>}
                           {signal.isConverted && (
-                            <span style={{ color: '#a78bfa', fontWeight: 700 }}>• CRM Kayıtlı</span>
+                            <span style={{ color: '#a78bfa', fontWeight: 700 }}>• CRM kayıtlı</span>
                           )}
                         </div>
                       </td>
@@ -2308,7 +2308,7 @@ export default function IntentRadar() {
                             padding: '3px 8px',
                             borderRadius: '4px'
                           }}>
-                            Numara Bırakmadı
+                            Numara bırakmadı
                           </span>
                         )}
                       </td>
@@ -2368,7 +2368,7 @@ export default function IntentRadar() {
                                   cursor: 'pointer'
                                 }}
                               >
-                                4 Resmi WhatsApp'tan İste
+                                4 resmi WhatsApp'tan iste
                               </button>
                             )}
                           </div>
@@ -2397,7 +2397,7 @@ export default function IntentRadar() {
                                   cursor: 'pointer'
                                 }}
                               >
-                                Büyüt / İncele
+                                Büyüt / incele
                               </button>
                             </div>
                             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
@@ -2470,7 +2470,7 @@ export default function IntentRadar() {
                                   fontSize: '0.75rem',
                                   cursor: 'pointer'
                                 }}
-                                title="WhatsApp Mesajı Gönder"
+                                title="WhatsApp mesajı gönder"
                               >
                                 WA
                               </button>
@@ -2489,7 +2489,7 @@ export default function IntentRadar() {
                                 fontSize: '12px',
                                 cursor: 'pointer'
                               }}
-                              title="CRM Müşteri Kartını Aç"
+                              title="CRM müşteri kartını aç"
                             >
                               Kart 
                             </button>
@@ -2507,7 +2507,7 @@ export default function IntentRadar() {
                                 fontSize: '12px',
                                 cursor: 'pointer'
                               }}
-                              title="CRM Müşteri Havuzuna Ekle"
+                              title="CRM müşteri havuzuna ekle"
                             >
                               + CRM
                             </button>
@@ -2684,7 +2684,7 @@ export default function IntentRadar() {
                         padding: '6px 10px',
                         marginBottom: '6px'
                       }}>
-                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 700 }}>
                           {signal.queriesList.length > 1 ? `Yaptığı İşlemler (${signal.queriesList.length} Adım)` : 'Son İşlem / Aksiyon'}
                         </div>
                         <div style={{ fontSize: '13px', fontWeight: 600, color: '#fef08a' }}>
@@ -2773,7 +2773,7 @@ export default function IntentRadar() {
                         fontWeight: 700,
                         color: isVeryHot ? '#ef4444' : '#f59e0b'
                       }}>
-                        {isVeryHot ? 'Yüksek Öncelik' : 'Aktif İlgi'}
+                        {isVeryHot ? 'Yüksek öncelik' : 'Aktif ilgi'}
                       </span>
                     </div>
 
@@ -2835,7 +2835,7 @@ export default function IntentRadar() {
                               textDecoration: 'none'
                             }}
                           >
-                            <FiPhoneCall size={14} /> Hemen Ara
+                            <FiPhoneCall size={14} /> Hemen ara
                           </a>
 
                           <button
@@ -2879,7 +2879,7 @@ export default function IntentRadar() {
                           }}
                           title="Üstyapıyı beklemeden şasi faturası + %20 KDV + 1M TL %0 faiz kampanya tablosu linkini WhatsApp'tan gönder"
                         >
-                          Yıl Sonu KDV & Şasi Faturası Linki
+                          Yıl sonu KDV & şasi faturası linki
                         </button>
                       </div>
                     ) : (
@@ -2891,7 +2891,7 @@ export default function IntentRadar() {
                         padding: '6px',
                         borderRadius: '6px'
                       }}>
-                        Numara Henüz Girilmedi
+                        Numara henüz girilmedi
                       </div>
                     )}
 
@@ -2944,7 +2944,7 @@ export default function IntentRadar() {
                           cursor: 'pointer'
                         }}
                       >
-                        <FiExternalLink size={14} /> Müşteri Kartını Gör
+                        <FiExternalLink size={14} /> Müşteri kartını gör
                       </button>
                     )}
                   </div>
@@ -3052,7 +3052,7 @@ export default function IntentRadar() {
                 <FiZap size={20} />
               </div>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 700, margin: 0 }}>
-                Akıllı Kampanya Takip Linki Üretici
+                Akıllı kampanya takip linki üretici
               </h2>
             </div>
 
@@ -3081,8 +3081,8 @@ export default function IntentRadar() {
                     fontSize: '14px'
                   }}
                 >
-                  <option value="Daily 35C16 Şasi">IVECO Daily 35C16 Şasi</option>
-                  <option value="Daily 35S16 Panelvan">IVECO Daily 35S16 Panelvan</option>
+                  <option value="Daily 35C16 Şasi">IVECO Daily 35C16 şasi</option>
+                  <option value="Daily 35S16 Panelvan">IVECO Daily 35S16 panelvan</option>
                   <option value="Daily 70C / 72C Şasi">IVECO Daily 70C / 72C (7.2 Ton)</option>
                   <option value="Eurocargo ML150E21">IVECO Eurocargo 150E21</option>
                   <option value="S-Way 530 Çekici">IVECO S-Way 530 Çekici</option>
@@ -3109,10 +3109,10 @@ export default function IntentRadar() {
                     fontSize: '14px'
                   }}
                 >
-                  <option value="kuveyt-turk-6-ay">Kuveyt Türk 6 Ay Ödemesiz - Bayi Katkılı</option>
-                  <option value="albaraka-sifir-faiz">Albaraka Türk %0 Kâr Payı Kampanyası</option>
-                  <option value="garanti-bbva-agir">Garanti BBVA Ağır Vasıta Çatı Matrisi</option>
-                  <option value="tco-tasarruf">TCO Yakıt & Servis Tasarruf Aracı</option>
+                  <option value="kuveyt-turk-6-ay">Kuveyt Türk 6 ay ödemesiz - bayi katkılı</option>
+                  <option value="albaraka-sifir-faiz">Albaraka Türk %0 kâr payı kampanyası</option>
+                  <option value="garanti-bbva-agir">Garanti BBVA ağır vasıta çatı matrisi</option>
+                  <option value="tco-tasarruf">TCO yakıt & servis tasarruf aracı</option>
                 </select>
               </div>
 
@@ -3122,7 +3122,7 @@ export default function IntentRadar() {
                 </label>
                 <input
                   type="text"
-                  placeholder="Örn: Sampa Lojistik, Temel Nakliyat..."
+                  placeholder="Örn: Sampa lojistik, temel nakliyat..."
                   value={generatorCompany}
                   onChange={(e) => {
                     setGeneratorCompany(e.target.value);
@@ -3184,11 +3184,11 @@ export default function IntentRadar() {
               >
                 {copiedLink ? (
                   <>
-                    <FiCheck size={18} /> Link Panoya Kopyalandı!
+                    <FiCheck size={18} /> Link panoya kopyalandı!
                   </>
                 ) : (
                   <>
-                    <FiCopy size={18} /> Takip Linkini Kopyala
+                    <FiCopy size={18} /> Takip linkini kopyala
                   </>
                 )}
               </button>
@@ -3270,10 +3270,10 @@ export default function IntentRadar() {
               </div>
               <div>
                 <h2 style={{ fontSize: '20px', fontWeight: 800, margin: 0, color: '#f8fafc' }}>
-                  WhatsApp Durum Paylaşım Kartı
+                  WhatsApp durum paylaşım kartı
                 </h2>
                 <span style={{ fontSize: '12px', color: '#4ade80' }}>
-                  Akıllı Araç & Kredi Seçici Linki
+                  Akıllı araç & kredi seçici linki
                 </span>
               </div>
             </div>
@@ -3285,23 +3285,23 @@ export default function IntentRadar() {
             {(() => {
               const statusTemplates = [
                 {
-                  label: '1. Senaryo: Canlı Kılavuz',
+                  label: '1. Senaryo: Canlı kılavuz',
                   text: `Peşinatınızı seçip 5 bankada 2026 IVECO taksit ve KDV planınızı canlı hesaplayın \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kilavuz`
                 },
                 {
-                  label: '2. Senaryo: Takas + Kredi',
+                  label: '2. Senaryo: Takas + kredi',
                   text: `Aracınızı takasa verince sıfır IVECO ayda kaç TL'ye gelir? 1M TL %0 Faizle hesaplayın \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_takas`
                 },
                 {
-                  label: '3. Senaryo: 3-6 Ay Ödemesiz',
+                  label: '3. Senaryo: 3-6 ay ödemesiz',
                   text: `Şimdi alın, ilk taksiti 3-6 ay sonra ödeyin: 5 bankada %0 faizli kredi tablosu \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_odemesiz`
                 },
                 {
-                  label: '4. Senaryo: %20 KDV & İndirim',
+                  label: '4. Senaryo: %20 KDV & indirim',
                   text: `Vergi ödemek yerine filoyu yenileyin: %20 KDV avantajı ve 260 Bin TL nakit indirimi \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kdv`
                 },
                 {
-                  label: '5. Senaryo: 35C vs 70C Kantar',
+                  label: '5. Senaryo: 35C vs 70C kantar',
                   text: `B ehliyetli 35C mi, 4.8 tonluk 70C mi? Şasi ve net peşin fiyatları karşılaştırın \n${getPublicOrigin()}/fiyat-listesi?ref=wa_durum_kantar`
                 }
               ];
@@ -3376,11 +3376,11 @@ export default function IntentRadar() {
                     >
                       {copiedStatusText ? (
                         <>
-                          <FiCheck size={18} /> Metin Kopyalandı!
+                          <FiCheck size={18} /> Metin kopyalandı!
                         </>
                       ) : (
                         <>
-                          <FiCopy size={18} /> Seçili Şablonu & Linki Kopyala
+                          <FiCopy size={18} /> Seçili şablonu & linki kopyala
                         </>
                       )}
                     </button>
@@ -3404,7 +3404,7 @@ export default function IntentRadar() {
                         gap: '6px'
                       }}
                     >
-                      <FiVideo size={16} />  Kullanım Kılavuzu Videosu İndir
+                      <FiVideo size={16} />  Kullanım kılavuzu videosu indir
                     </button>
 
                     <button
@@ -3420,7 +3420,7 @@ export default function IntentRadar() {
                         cursor: 'pointer'
                       }}
                     >
-                      WhatsApp Web'i Aç
+                      WhatsApp Web'i aç
                     </button>
                   </div>
                 </>
@@ -3463,7 +3463,7 @@ export default function IntentRadar() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', gap: '10px', flexWrap: 'wrap' }}>
               <div>
                 <div style={{ fontSize: '16px', fontWeight: 900, color: '#f472b6' }}>
-                  Müşteri Takas Ekspertiz Fotoğrafları ({Object.keys(tradeInLightboxData.photosObj).length}/4 Resim)
+                  Müşteri takas ekspertiz fotoğrafları ({Object.keys(tradeInLightboxData.photosObj).length}/4 resim)
                 </div>
                 <div style={{ fontSize: '13px', color: '#cbd5e1', marginTop: '3px' }}>
                   <strong>{tradeInLightboxData.signal?.company_name || 'Müşteri'}</strong>
@@ -3543,11 +3543,11 @@ export default function IntentRadar() {
             {tradeInLightboxData.activeSlot && tradeInLightboxData.photosObj[tradeInLightboxData.activeSlot] && (
               <div style={{ marginTop: '14px', background: '#020617', border: '1px solid #334155', borderRadius: '12px', padding: '12px', textAlign: 'center' }}>
                 <div style={{ fontSize: '13px', fontWeight: 800, color: '#fde047', marginBottom: '8px' }}>
-                  Seçili Büyük Görünüm: {TRADEIN_SLOT_LABELS[tradeInLightboxData.activeSlot] || tradeInLightboxData.activeSlot}
+                  Seçili büyük görünüm: {TRADEIN_SLOT_LABELS[tradeInLightboxData.activeSlot] || tradeInLightboxData.activeSlot}
                 </div>
                 <img
                   src={tradeInLightboxData.photosObj[tradeInLightboxData.activeSlot]}
-                  alt="Büyük Takas Resmi"
+                  alt="Büyük takas resmi"
                   style={{ maxWidth: '100%', maxHeight: '480px', objectFit: 'contain', borderRadius: '8px' }}
                 />
               </div>

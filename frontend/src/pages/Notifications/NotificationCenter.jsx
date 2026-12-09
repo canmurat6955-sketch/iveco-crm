@@ -59,7 +59,7 @@ export default function NotificationCenter() {
           <button className={`btn btn-sm ${unreadOnly ? 'btn-primary' : 'btn-secondary'}`} onClick={() => setUnreadOnly(true)}>Okunmamış</button>
         </div>
         <button className="btn btn-secondary btn-sm" onClick={markAllRead} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-          <FiCheckCircle size={14} /> Tümünü Okundu İşaretle
+          <FiCheckCircle size={14} /> Tümünü okundu işaretle
         </button>
       </div>
 

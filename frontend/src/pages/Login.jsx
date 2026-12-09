@@ -164,14 +164,14 @@ export default function Login() {
           WebkitTextFillColor: 'transparent',
           marginBottom: 6,
           letterSpacing: '-0.5px'
-        }}>ERC Müşteri Portalı</h1>
+        }}>ERC müşteri portalı</h1>
         
         <p className="login-subtitle" style={{
           fontSize: 13,
           color: '#94a3b8',
           marginBottom: 24
         }}>
-          IVECO Yetkili Satış &amp; Yönetim Paneli
+          IVECO yetkili satış &amp; yönetim paneli
         </p>
 
         {/* Kod Giriş Formu */}
@@ -184,7 +184,7 @@ export default function Login() {
               marginBottom: 8,
               display: 'block'
             }}>
-              Güvenlik Giriş Kodu
+              Güvenlik giriş kodu
             </label>
             
             <div style={{ position: 'relative' }}>
@@ -262,8 +262,8 @@ export default function Login() {
           >
             <FiLock size={16} />
             {loading 
-              ? (waitSeconds > 2 ? `Sunucu Bağlanıyor (${waitSeconds}s)...` : 'Giriş Yapılıyor...') 
-              : 'Sisteme Bağlan'}
+              ? (waitSeconds > 2 ? `Sunucu bağlanıyor (${waitSeconds}s)...` : 'Giriş yapılıyor...') 
+              : 'Sisteme bağlan'}
           </button>
         </form>
 
@@ -283,7 +283,7 @@ export default function Login() {
               cursor: 'pointer'
             }}
           >
-            2026 Fiyat Listesi &amp; Kredi Portalına Geç 
+            2026 fiyat listesi &amp; kredi portalına geç 
           </button>
         </div>
 

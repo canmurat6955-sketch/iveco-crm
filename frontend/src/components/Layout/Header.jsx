@@ -10,16 +10,16 @@ import ThemeToggle from './ThemeToggle';
 
 const PAGE_TITLES = {
   '/': 'Dashboard',
-  '/customers': 'Müşteri Yönetimi',
-  '/customers/import': 'Müşteri İçe Aktar',
-  '/discovery': 'Firma Keşfi',
-  '/sales': 'Satış Takip',
-  '/campaigns': 'Kampanya & Katalog',
+  '/customers': 'Müşteri yönetimi',
+  '/customers/import': 'Müşteri içe aktar',
+  '/discovery': 'Firma keşfi',
+  '/sales': 'Satış takip',
+  '/campaigns': 'Kampanya & katalog',
   '/notifications': 'Bildirimler',
-  '/vehicles/management': 'Araç Yönetimi & Talep Raporları',
+  '/vehicles/management': 'Araç yönetimi & talep raporları',
   '/contacts': 'Kişilerim',
-  '/pipeline': 'Satış Pipeline',
-  '/workbench': 'Çalışma Masası & Operasyon',
+  '/pipeline': 'Satış pipeline',
+  '/workbench': 'Çalışma masası & operasyon',
 };
 
 export default function Header() {
@@ -49,8 +49,8 @@ export default function Header() {
   }, []);
 
   const getTitle = () => {
-    if (location.pathname.match(/^\/customers\/\d+$/)) return 'Müşteri Detayı';
-    return PAGE_TITLES[location.pathname] || 'ERC Müşteri Portalı';
+    if (location.pathname.match(/^\/customers\/\d+$/)) return 'Müşteri detayı';
+    return PAGE_TITLES[location.pathname] || 'ERC müşteri portalı';
   };
 
   return (
@@ -102,7 +102,7 @@ export default function Header() {
             title="Sözlü konuşarak müşteri notu, takas ve takip tarihi ekle"
           >
             <FiMic size={14} color="#38bdf8" />
-            <span>Sesli Not</span>
+            <span>Sesli not</span>
           </button>
 
           <button
@@ -119,10 +119,10 @@ export default function Header() {
             }}
             onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(16, 185, 129, 0.2)'; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(16, 185, 129, 0.1)'; }}
-            title="Resmi Bakım (25.000 / 40.000 / 60.000 km), Yakıt ve TCO Kıyaslama Hesaplayıcı"
+            title="Resmi bakım (25.000 / 40.000 / 60.000 km), yakıt ve TCO kıyaslama hesaplayıcı"
           >
             <FiBarChart2 size={14} color="#10b981" />
-            <span>TCO Kıyaslama</span>
+            <span>TCO kıyaslama</span>
           </button>
 
           <button
@@ -142,7 +142,7 @@ export default function Header() {
             title="Palet / İstiap tonajına göre şasi ve üst yapıcı eşleştir"
           >
             <FiTruck size={14} color="#f59e0b" />
-            <span>Şasi & Üst Yapı</span>
+            <span>Şasi & üst yapı</span>
           </button>
 
           <div
@@ -162,7 +162,7 @@ export default function Header() {
           >
             <FiSearch color="#38bdf8" size={14} />
             <span style={{ color: '#e2e8f0', fontSize: '13px', fontWeight: 600 }}>
-              Model, Şasi veya Müşteri Ara...
+              Model, şasi veya müşteri ara...
             </span>
             <kbd style={{
               background: 'rgba(255, 255, 255, 0.12)',
@@ -210,10 +210,10 @@ export default function Header() {
             }}
             onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(239, 68, 68, 0.2)'; }}
             onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(239, 68, 68, 0.08)'; }}
-            title="Sistemden Güvenli Çıkış Yap"
+            title="Sistemden güvenli çıkış yap"
           >
             <FiLogOut size={13} />
-            <span>Çıkış Yap</span>
+            <span>Çıkış yap</span>
           </button>
         </div>
       </header>

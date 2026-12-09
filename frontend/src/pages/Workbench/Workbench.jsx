@@ -229,7 +229,7 @@ export default function Workbench() {
       <div style={{ marginBottom: '24px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
         <div>
           <h1 style={{ fontSize: '24px', fontWeight: 800, margin: 0, letterSpacing: '-0.5px' }}>
-            Çalışma Masası & Operasyon
+            Çalışma masası & operasyon
           </h1>
           <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: '14px' }}>
             Günlük arama akışı, hızlı sonuç kaydı ve kontrollü veri iyileştirme araçları
@@ -242,10 +242,10 @@ export default function Workbench() {
           borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)', gap: '4px'
         }}>
           {[
-            { id: 'today', label: 'Bugün Aranacaklar', icon: FiPhone, badge: todayData?.total },
-            { id: 'missing_phone', label: 'Eksik Telefonlar', icon: FiAlertCircle, badge: missingPhoneData.total },
-            { id: 'name_cleanup', label: 'Firma Adı Düzeltme', icon: FiEdit2, badge: cleanupData.total },
-            { id: 'duplicates', label: 'Mükerrer Birleştirme', icon: FiLayers, badge: duplicateData.total_groups },
+            { id: 'today', label: 'Bugün aranacaklar', icon: FiPhone, badge: todayData?.total },
+            { id: 'missing_phone', label: 'Eksik telefonlar', icon: FiAlertCircle, badge: missingPhoneData.total },
+            { id: 'name_cleanup', label: 'Firma adı düzeltme', icon: FiEdit2, badge: cleanupData.total },
+            { id: 'duplicates', label: 'Mükerrer birleştirme', icon: FiLayers, badge: duplicateData.total_groups },
           ].map(tab => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -279,7 +279,7 @@ export default function Workbench() {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          TAB 1: Bugün Aranacaklar
+          TAB 1: Bugün aranacaklar
       ───────────────────────────────────────────────────────────── */}
       {activeTab === 'today' && (
         <div>
@@ -322,9 +322,9 @@ export default function Workbench() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
                       <div>
                         <div style={{ fontSize: '14px', fontWeight: 800, color: '#34d399', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span>Ofis Hızlandırıcı: Seri VIP Link Kuyruğu</span>
+                          <span>Ofis hızlandırıcı: Seri VIP link kuyruğu</span>
                           <span style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#a7f3d0', padding: '2px 8px', borderRadius: '999px', fontSize: '11px' }}>
-                            Kuyrukta {vipQueue.length} Firma • Bugün Gönderilen: {sentVipIds.length}
+                            Kuyrukta {vipQueue.length} firma • Bugün gönderilen: {sentVipIds.length}
                           </span>
                         </div>
                         <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
@@ -348,7 +348,7 @@ export default function Workbench() {
                           cursor: 'pointer'
                         }}
                       >
-                        {serialVipOpen ? 'Seri Modu Gizle' : `Seri VIP Link Modunu Başlat (${vipQueue.length})`}
+                        {serialVipOpen ? 'Seri modu gizle' : `Seri VIP link modunu başlat (${vipQueue.length})`}
                       </button>
                     </div>
 
@@ -374,13 +374,13 @@ export default function Workbench() {
                             borderBottom: '1px solid rgba(255,255,255,0.08)'
                           }}>
                             <span style={{ fontSize: '12px', color: '#a7f3d0', fontWeight: 800 }}>
-                              Mesaj Konuşma Dili:
+                              Mesaj konuşma dili:
                             </span>
                             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                               {[
-                                { id: 'friendly', label: 'Samimi / Tanıdık Esnaf ("Abi merhaba...")' },
-                                { id: 'new_lead', label: 'Yeni Müşteri (İlk Temas)' },
-                                { id: 'corporate_fleet', label: 'Kurumsal Filo (%20 KDV & Çoklu Alım)' }
+                                { id: 'friendly', label: 'Samimi / tanıdık esnaf ("abi merhaba...")' },
+                                { id: 'new_lead', label: 'Yeni müşteri (ilk temas)' },
+                                { id: 'corporate_fleet', label: 'Kurumsal filo (%20 KDV & çoklu alım)' }
                               ].map((t) => (
                                 <button
                                   key={t.id}
@@ -411,14 +411,14 @@ export default function Workbench() {
                             gap: '12px'
                           }}>
                             <div>
-                              <div style={{ fontSize: '11px', color: '#34d399', fontWeight: 700, textTransform: 'uppercase' }}>
-                                Sıradaki Firma ({Math.min(serialVipIndex + 1, vipQueue.length)} / {vipQueue.length})
+                              <div style={{ fontSize: '11px', color: '#34d399', fontWeight: 700 }}>
+                                Sıradaki firma ({Math.min(serialVipIndex + 1, vipQueue.length)} / {vipQueue.length})
                               </div>
                               <div style={{ fontSize: '18px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>
                                 {currentVipTarget.company_name}
                               </div>
                               <div style={{ fontSize: '13px', color: '#94a3b8', marginTop: '3px' }}>
-                                {currentVipTarget.city || 'Samsun'}{currentVipTarget.district ? ` / ${currentVipTarget.district}` : ''} • {currentVipTarget.phone} • {currentVipTarget.sector || 'Ticari Filo'}
+                                {currentVipTarget.city || 'Samsun'}{currentVipTarget.district ? ` / ${currentVipTarget.district}` : ''} • {currentVipTarget.phone} • {currentVipTarget.sector || 'Ticari filo'}
                               </div>
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -444,7 +444,7 @@ export default function Workbench() {
                                   boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)'
                                 }}
                               >
-                                <FiSend size={14} />  VIP Link Gönder & Sıradakine Geç 
+                                <FiSend size={14} />  VIP link gönder & sıradakine geç 
                               </button>
                               <button
                                 type="button"
@@ -460,7 +460,7 @@ export default function Workbench() {
                                   cursor: 'pointer'
                                 }}
                               >
-                                Bu Firmayı Atla 
+                                Bu firmayı atla 
                               </button>
                             </div>
                           </div>
@@ -527,7 +527,7 @@ export default function Workbench() {
                 {todayData.stale_pipeline && todayData.stale_pipeline.length > 0 && (
                   <div>
                     <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px', color: '#38bdf8' }}>
-                      <FiClock size={18} /> 7+ Gündür Görüşülmeyen Sıcak Fırsatlar ({todayData.stale_pipeline.length})
+                      <FiClock size={18} /> 7+ gündür görüşülmeyen sıcak fırsatlar ({todayData.stale_pipeline.length})
                     </h3>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))', gap: '12px' }}>
                       {todayData.stale_pipeline.map(c => renderCallCard(c, loadTodayQueue, openWhatsAppModal, openCallModal))}
@@ -539,7 +539,7 @@ export default function Workbench() {
                 {todayData.new_calls && todayData.new_calls.length > 0 && (
                   <div>
                     <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 12px', display: 'flex', alignItems: 'center', gap: '8px', color: '#10b981' }}>
-                      <FiCheckCircle size={18} /> Hedef İllerde Yeni Aranacak Yüksek Öncelikli Firmalar ({todayData.new_calls.length})
+                      <FiCheckCircle size={18} /> Hedef illerde yeni aranacak yüksek öncelikli firmalar ({todayData.new_calls.length})
                     </h3>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))', gap: '12px' }}>
                       {todayData.new_calls.map(c => renderCallCard(c, loadTodayQueue, openWhatsAppModal, openCallModal))}
@@ -566,7 +566,7 @@ export default function Workbench() {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          TAB 2: Eksik Telefonlar
+          TAB 2: Eksik telefonlar
       ───────────────────────────────────────────────────────────── */}
       {activeTab === 'missing_phone' && (
         <div>
@@ -653,7 +653,7 @@ export default function Workbench() {
                           {c.company_name}
                         </Link>
                         <span style={{ fontSize: '11px', padding: '2px 6px', borderRadius: '4px', background: 'rgba(255,255,255,0.1)', color: '#94a3b8' }}>
-                          {c.city || 'İl Yok'} {c.district ? `/ ${c.district}` : ''}
+                          {c.city || 'İl yok'} {c.district ? `/ ${c.district}` : ''}
                         </span>
                       </div>
                       {c.address && (
@@ -698,7 +698,7 @@ export default function Workbench() {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          TAB 3: Firma Adı Düzeltme
+          TAB 3: Firma adı düzeltme
       ───────────────────────────────────────────────────────────── */}
       {activeTab === 'name_cleanup' && (
         <div>
@@ -709,7 +709,7 @@ export default function Workbench() {
           }}>
             <div>
               <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700 }}>
-                Firma Adı İyileştirme Önerileri ({cleanupData.total} Firma)
+                Firma adı iyileştirme önerileri ({cleanupData.total} firma)
               </h3>
               <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: '13px' }}>
                 İçine NACE faaliyet kodu veya adres karışmış ünvanlar temizlenir; eski ad müşteri notlarına güvenle arşivlenir.
@@ -724,7 +724,7 @@ export default function Workbench() {
                   border: '1px solid rgba(255,255,255,0.1)', color: '#cbd5e1', fontSize: '13px', cursor: 'pointer'
                 }}
               >
-                {selectedCleanupIds.size === cleanupData.items.length ? 'Seçimi Kaldır' : 'Tümünü Seç'}
+                {selectedCleanupIds.size === cleanupData.items.length ? 'Seçimi kaldır' : 'Tümünü seç'}
               </button>
               <button
                 onClick={() => handleApplyCleanup()}
@@ -736,7 +736,7 @@ export default function Workbench() {
                 }}
               >
                 <FiCheckCircle size={15} />
-                {applyingCleanup ? 'Uygulanıyor...' : `Seçilenleri Uygula (${selectedCleanupIds.size})`}
+                {applyingCleanup ? 'Uygulanıyor...' : `Seçilenleri uygula (${selectedCleanupIds.size})`}
               </button>
             </div>
           </div>
@@ -769,7 +769,7 @@ export default function Workbench() {
                     <div style={{ flex: 1 }}>
                       {/* Mevcut Ad */}
                       <div style={{ fontSize: '12px', color: '#94a3b8', marginBottom: '4px' }}>
-                        MEVCUT AD ({it.city || 'Şehir Yok'}):
+                        MEVCUT AD ({it.city || 'Şehir yok'}):
                       </div>
                       <div style={{ fontSize: '13px', color: '#f8fafc', marginBottom: '8px', lineHeight: 1.4 }}>
                         {it.current}
@@ -818,7 +818,7 @@ export default function Workbench() {
                         cursor: 'pointer', whiteSpace: 'nowrap', marginTop: '16px'
                       }}
                     >
-                      Tek Başına Uygula
+                      Tek başına uygula
                     </button>
                   </div>
                 );
@@ -829,7 +829,7 @@ export default function Workbench() {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          TAB 4: Mükerrer Birleştirme
+          TAB 4: Mükerrer birleştirme
       ───────────────────────────────────────────────────────────── */}
       {activeTab === 'duplicates' && (
         <div>
@@ -838,7 +838,7 @@ export default function Workbench() {
             border: '1px solid rgba(255,255,255,0.08)', marginBottom: '20px'
           }}>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: 700 }}>
-              Mükerrer Kayıt Birleştirme ({duplicateData.total_groups} Grup / {duplicateData.extra_records} Fazla Kayıt)
+              Mükerrer kayıt birleştirme ({duplicateData.total_groups} grup / {duplicateData.extra_records} fazla kayıt)
             </h3>
             <p style={{ margin: '4px 0 0', color: '#94a3b8', fontSize: '13px' }}>
               Aynı telefon veya aynı ünvanı paylaşan firmalar. Seçtiğiniz ana kayıt kalır, diğer kayıtların tüm teklif, aktivite ve telefonları ana kayda taşınır.
@@ -888,7 +888,7 @@ export default function Workbench() {
                         }}
                       >
                         <FiCheck size={14} />
-                        {mergingGroupId === gIdx ? 'Birleştiriliyor...' : 'Güvenle Birleştir'}
+                        {mergingGroupId === gIdx ? 'Birleştiriliyor...' : 'Güvenle birleştir'}
                       </button>
                     </div>
 
@@ -918,7 +918,7 @@ export default function Workbench() {
                                 fontSize: '11px', fontWeight: 700,
                                 color: isPrimary ? '#10b981' : '#94a3b8'
                               }}>
-                                {isPrimary ? 'Ana Kayıt (Aktif Kalacak)' : 'İkincil (Birleşecek)'}
+                                {isPrimary ? 'Ana kayıt (aktif kalacak)' : 'İkincil (birleşecek)'}
                               </span>
                             </div>
 
@@ -955,7 +955,7 @@ export default function Workbench() {
 function renderCallCard(c, onRefresh, openWhatsAppModal, openCallModal) {
   const stageLabels = {
     lead: 'Lead',
-    contact: 'İlk Görüşme',
+    contact: 'İlk görüşme',
     proposal: 'Teklif',
     negotiation: 'Pazarlık',
     won: 'Kazanıldı',
@@ -989,7 +989,7 @@ function renderCallCard(c, onRefresh, openWhatsAppModal, openCallModal) {
 
         <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', margin: '6px 0' }}>
           <span style={{ fontSize: '11px', padding: '1px 6px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)', color: '#cbd5e1' }}>
-            {c.city || 'İl Yok'}
+            {c.city || 'İl yok'}
           </span>
           {c.pipeline_stage && (
             <span style={{ fontSize: '11px', padding: '1px 6px', borderRadius: '4px', background: 'rgba(16,185,129,0.15)', color: '#34d399', fontWeight: 600 }}>
@@ -1033,7 +1033,7 @@ function renderCallCard(c, onRefresh, openWhatsAppModal, openCallModal) {
         {c.phone && (
           <button
             onClick={() => sendCustomerVipPortalWhatsApp(c, { onSuccess: onRefresh })}
-            title="Sektörüne Özel VIP 2026 Fiyat & Kredi Portalı Linkini WhatsApp'tan Gönder"
+            title="Sektörüne özel VIP 2026 fiyat & kredi portalı linkini WhatsApp'tan gönder"
             style={{
               padding: '7px 10px', borderRadius: '6px',
               background: 'linear-gradient(135deg, rgba(16,185,129,0.2), rgba(5,150,105,0.35))',
@@ -1049,7 +1049,7 @@ function renderCallCard(c, onRefresh, openWhatsAppModal, openCallModal) {
         {c.phone && (
           <button
             onClick={() => openWhatsAppModal({ customer: c, onSuccess: onRefresh })}
-            title="Şablonlu WhatsApp Mesajı Gönder"
+            title="Şablonlu WhatsApp mesajı gönder"
             style={{
               padding: '7px 10px', borderRadius: '6px', background: '#22c55e', border: 'none',
               color: '#fff', fontSize: '12px', fontWeight: 600, cursor: 'pointer',
@@ -1063,7 +1063,7 @@ function renderCallCard(c, onRefresh, openWhatsAppModal, openCallModal) {
         <Link
           to="/proforma/quick"
           state={{ customer: c }}
-          title="Bu Müşteri İçin Tek Tıkla Hızlı Proforma Hazırla"
+          title="Bu müşteri için tek tıkla hızlı proforma hazırla"
           style={{
             padding: '7px 10px', borderRadius: '6px',
             background: 'rgba(59,130,246,0.14)', border: '1px solid rgba(59,130,246,0.35)',
@@ -1082,7 +1082,7 @@ function renderCallCard(c, onRefresh, openWhatsAppModal, openCallModal) {
             fontWeight: 600, cursor: 'pointer'
           }}
         >
-          Sonuç Gir
+          Sonuç gir
         </button>
       </div>
     </div>

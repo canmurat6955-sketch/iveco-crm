@@ -189,7 +189,7 @@ export default function VehicleManagement() {
       }}>
         <div>
           <h2 style={{ margin: 0, fontSize: '24px', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <FiTruck color="#38bdf8" /> IVECO Araç Yönetimi & Talep Zekâsı
+            <FiTruck color="#38bdf8" /> IVECO araç yönetimi & talep zekâsı
           </h2>
           <p style={{ margin: '4px 0 0 0', fontSize: '14px', color: '#94a3b8' }}>
             Merkezi dinamik araç master verileri, bayi fiziksel stok envanteri ve müşteri talep analizleri
@@ -232,7 +232,7 @@ export default function VehicleManagement() {
               color: activeTab === 'reports' ? '#fff' : '#94a3b8'
             }}
           >
-            <FiBarChart2 size={14} /> Talep & Trend Raporları
+            <FiBarChart2 size={14} /> Talep & trend raporları
           </button>
           <button
             type="button"
@@ -245,7 +245,7 @@ export default function VehicleManagement() {
               boxShadow: '0 2px 8px rgba(2, 132, 199, 0.3)'
             }}
           >
-            <FiLayers size={14} /> Şasi & Üstyapı Hesaplayıcı
+            <FiLayers size={14} /> Şasi & üstyapı hesaplayıcı
           </button>
         </div>
       </div>
@@ -261,7 +261,7 @@ export default function VehicleManagement() {
                 value={groupFilter}
                 onChange={e => setGroupFilter(e.target.value)}
               >
-                <option value="">Tüm Gruplar</option>
+                <option value="">Tüm gruplar</option>
                 <option value="Daily">Daily</option>
                 <option value="Eurocargo">Eurocargo</option>
                 <option value="S-Way">S-Way</option>
@@ -271,7 +271,7 @@ export default function VehicleManagement() {
               <input
                 type="text"
                 className="form-input"
-                placeholder="Model Kodu ara (35C16, 150E21...)"
+                placeholder="Model kodu ara (35C16, 150E21...)"
                 value={searchCode}
                 onChange={e => setSearchCode(e.target.value)}
                 style={{ width: 220 }}
@@ -282,7 +282,7 @@ export default function VehicleManagement() {
               onClick={() => { setEditingVehicle(null); setShowAddModal(true); }}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
             >
-              <FiPlus size={14} /> Yeni Model / WBS Ekle
+              <FiPlus size={14} /> Yeni model / WBS ekle
             </button>
           </div>
 
@@ -292,12 +292,12 @@ export default function VehicleManagement() {
                 <tr>
                   <th>Grup</th>
                   <th>Kategori</th>
-                  <th>Model Kodu</th>
-                  <th>Tonaj / Teker</th>
+                  <th>Model kodu</th>
+                  <th>Tonaj / teker</th>
                   <th>Motor (BG)</th>
-                  <th>Dingil / WBS / Hacim</th>
+                  <th>Dingil / WBS / hacim</th>
                   <th>Şanzıman</th>
-                  <th>Donanım / Kullanım</th>
+                  <th>Donanım / kullanım</th>
                   <th>Durum</th>
                   <th style={{ textAlign: 'right' }}>İşlemler</th>
                 </tr>
@@ -333,7 +333,7 @@ export default function VehicleManagement() {
                       <button
                         onClick={() => handleToggleActive(v)}
                         style={{ background: 'none', border: 'none', color: v.active ? '#ef4444' : '#10b981', cursor: 'pointer' }}
-                        title={v.active ? 'Pasife Al' : 'Aktifleştir'}
+                        title={v.active ? 'Pasife al' : 'Aktifleştir'}
                       >
                         {v.active ? <FiTrash2 size={14} /> : <FiCheck size={14} />}
                       </button>
@@ -351,14 +351,14 @@ export default function VehicleManagement() {
         <div className="card">
           <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h3 className="card-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <FiPackage size={18} color="#059669" /> Bayi Araç Envanteri & Müşteri Eşleştirme
+              <FiPackage size={18} color="#059669" /> Bayi araç envanteri & müşteri eşleştirme
             </h3>
             <button
               className="btn btn-success btn-sm"
               onClick={() => setShowAddStockModal(true)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
             >
-              <FiPlus size={14} /> Stok Aracı Ekle
+              <FiPlus size={14} /> Stok aracı ekle
             </button>
           </div>
 
@@ -408,7 +408,7 @@ export default function VehicleManagement() {
                         onClick={() => setSelectedStockForMatch(st.id)}
                         style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: '12px' }}
                       >
-                        <FiUsers size={13} /> Bu Araçla İlgilenen Müşteriler
+                        <FiUsers size={13} /> Bu araçla ilgilenen müşteriler
                       </button>
                       <button
                         onClick={() => handleDeleteStock(st.id)}
@@ -435,10 +435,10 @@ export default function VehicleManagement() {
               {/* Total demand summary bar */}
               <div className="card" style={{ padding: '1.25rem', background: 'linear-gradient(90deg, rgba(30, 58, 138, 0.4), rgba(15, 23, 42, 0.8))' }}>
                 <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <FiBarChart2 size={18} color="#38bdf8" /> IVECO Müşteri Talep Dağılımı ve Trend Analizi
+                  <FiBarChart2 size={18} color="#38bdf8" /> IVECO müşteri talep dağılımı ve trend analizi
                 </h3>
                 <p style={{ margin: '4px 0 0 0', fontSize: '13px', color: '#94a3b8' }}>
-                  Toplam İncelenen Talep: <strong>{reports.total_interests} Araç İhtiyacı</strong>
+                  Toplam incelenen talep: <strong>{reports.total_interests} araç ihtiyacı</strong>
                 </p>
               </div>
 
@@ -446,7 +446,7 @@ export default function VehicleManagement() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1.25rem' }}>
                 {/* 1. By Group */}
                 <div className="card">
-                  <div className="card-header"><h4 className="card-title">Araç Grubuna Göre Talep</h4></div>
+                  <div className="card-header"><h4 className="card-title">Araç grubuna göre talep</h4></div>
                   <div style={{ padding: '1rem' }}>
                     {reports.by_group.map(it => (
                       <div key={it.key} style={{ marginBottom: 10 }}>
@@ -464,7 +464,7 @@ export default function VehicleManagement() {
 
                 {/* 2. By Model */}
                 <div className="card">
-                  <div className="card-header"><h4 className="card-title">Model Bazında Talep</h4></div>
+                  <div className="card-header"><h4 className="card-title">Model bazında talep</h4></div>
                   <div style={{ padding: '1rem' }}>
                     {reports.by_model.slice(0, 6).map(it => (
                       <div key={it.key} style={{ marginBottom: 10 }}>
@@ -482,7 +482,7 @@ export default function VehicleManagement() {
 
                 {/* 3. By Interest Level */}
                 <div className="card">
-                  <div className="card-header"><h4 className="card-title">İlgi Seviyesi Dağılımı</h4></div>
+                  <div className="card-header"><h4 className="card-title">İlgi seviyesi dağılımı</h4></div>
                   <div style={{ padding: '1rem' }}>
                     {reports.by_interest_level.map(it => (
                       <div key={it.key} style={{ marginBottom: 10 }}>
@@ -500,7 +500,7 @@ export default function VehicleManagement() {
 
                 {/* 4. By Purchase Timeframe */}
                 <div className="card">
-                  <div className="card-header"><h4 className="card-title">Satın Alma Zamanı</h4></div>
+                  <div className="card-header"><h4 className="card-title">Satın alma zamanı</h4></div>
                   <div style={{ padding: '1rem' }}>
                     {reports.by_purchase_timeframe.map(it => (
                       <div key={it.key} style={{ marginBottom: 10 }}>
@@ -542,14 +542,14 @@ export default function VehicleManagement() {
           }}>
             <div style={{ padding: '1.25rem', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', justifyContent: 'space-between' }}>
               <h3 style={{ margin: 0, color: '#f8fafc' }}>
-                {editingVehicle ? 'Araç Modelini Düzenle' : 'Yeni Araç Modeli Tanımla'}
+                {editingVehicle ? 'Araç modelini düzenle' : 'Yeni araç modeli tanımla'}
               </h3>
               <button onClick={() => setShowAddModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}><FiX size={20} /></button>
             </div>
             <form onSubmit={handleSaveMaster} style={{ padding: '1.25rem', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
                 <div>
-                  <label className="form-label">Araç Grubu *</label>
+                  <label className="form-label">Araç grubu *</label>
                   <select
                     className="form-control"
                     value={masterForm.vehicle_group}
@@ -563,7 +563,7 @@ export default function VehicleManagement() {
                   </select>
                 </div>
                 <div>
-                  <label className="form-label">Model Kodu *</label>
+                  <label className="form-label">Model kodu *</label>
                   <input
                     type="text"
                     className="form-control"
@@ -655,11 +655,11 @@ export default function VehicleManagement() {
                   />
                 </div>
                 <div>
-                  <label className="form-label">Kasa Tipi / Üst Yapı</label>
+                  <label className="form-label">Kasa tipi / üst yapı</label>
                   <input
                     type="text"
                     className="form-control"
-                    placeholder="Açık Sac Kasa, Damper, Frigo..."
+                    placeholder="Açık sac kasa, damper, frigo..."
                     value={masterForm.body_type}
                     onChange={e => setMasterForm({ ...masterForm, body_type: e.target.value })}
                   />
@@ -685,17 +685,17 @@ export default function VehicleManagement() {
             background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)',
             borderRadius: 12, width: '100%', maxWidth: 540, padding: '1.5rem'
           }}>
-            <h3 style={{ margin: '0 0 1rem 0', color: '#f8fafc' }}>Yeni Stok Aracı Girişi</h3>
+            <h3 style={{ margin: '0 0 1rem 0', color: '#f8fafc' }}>Yeni stok aracı girişi</h3>
             <form onSubmit={handleSaveStock} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div>
-                <label className="form-label">Araç Modeli *</label>
+                <label className="form-label">Araç modeli *</label>
                 <select
                   className="form-control"
                   value={stockForm.vehicle_id}
                   onChange={e => setStockForm({ ...stockForm, vehicle_id: e.target.value })}
                   required
                 >
-                  <option value="">-- Araç Seçin --</option>
+                  <option value="">-- Araç seçin --</option>
                   {masterVehicles.filter(v => v.active).map(v => (
                     <option key={v.id} value={v.id}>
                       {v.display_title || `${v.vehicle_group} ${v.model_code}`}
@@ -716,7 +716,7 @@ export default function VehicleManagement() {
                   />
                 </div>
                 <div>
-                  <label className="form-label">Bulunduğu Yer</label>
+                  <label className="form-label">Bulunduğu yer</label>
                   <input
                     type="text"
                     className="form-control"
@@ -728,7 +728,7 @@ export default function VehicleManagement() {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
                 <div>
-                  <label className="form-label">Model Yılı</label>
+                  <label className="form-label">Model yılı</label>
                   <input
                     type="number"
                     className="form-control"
@@ -750,7 +750,7 @@ export default function VehicleManagement() {
                   <input
                     type="number"
                     className="form-control"
-                    placeholder="Liste Fiyatı"
+                    placeholder="Liste fiyatı"
                     value={stockForm.list_price}
                     onChange={e => setStockForm({ ...stockForm, list_price: e.target.value })}
                   />
@@ -759,7 +759,7 @@ export default function VehicleManagement() {
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 10 }}>
                 <button type="button" className="btn btn-secondary" onClick={() => setShowAddStockModal(false)}>İptal</button>
-                <button type="submit" className="btn btn-success">Stoka Ekle</button>
+                <button type="submit" className="btn btn-success">Stoka ekle</button>
               </div>
             </form>
           </div>

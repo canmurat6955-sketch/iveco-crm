@@ -22,7 +22,7 @@ const RADIUS_OPTIONS = [
   { label: '25 km', value: 25 },
   { label: '50 km', value: 50 },
   { label: '100 km', value: 100 },
-  { label: 'Tüm Bölge (300 km)', value: 300 },
+  { label: 'Tüm bölge (300 km)', value: 300 },
 ];
 
 export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
@@ -239,7 +239,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <h2 style={{ margin: 0, fontSize: '20px', fontWeight: 800, color: '#f8fafc', letterSpacing: '-0.02em' }}>
-                  Yakınımdaki Müşteriler
+                  Yakınımdaki müşteriler
                 </h2>
                 <span style={{
                   background: 'rgba(56, 189, 248, 0.18)',
@@ -255,7 +255,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', marginTop: 3 }}>
-                Merkez: <strong style={{ color: '#38bdf8' }}>{selectedCity === 'GPS' ? 'Canlı Konumunuz' : `${selectedCity} Bayi`}</strong> · Yarıçap: <strong style={{ color: '#f8fafc' }}>{radius} km</strong>
+                Merkez: <strong style={{ color: '#38bdf8' }}>{selectedCity === 'GPS' ? 'Canlı konumunuz' : `${selectedCity} Bayi`}</strong> · Yarıçap: <strong style={{ color: '#f8fafc' }}>{radius} km</strong>
               </p>
             </div>
           </div>
@@ -314,7 +314,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
           overflowX: 'auto',
           scrollbarWidth: 'none'
         }}>
-          <span style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', whiteSpace: 'nowrap', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+          <span style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', whiteSpace: 'nowrap', letterSpacing: '0.04em' }}>
             MERKEZ:
           </span>
 
@@ -343,7 +343,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
             }}
           >
             <FiNavigation size={12} className={locating ? 'animate-spin' : ''} />
-            {locating ? 'GPS Aranıyor...' : 'Canlı GPS Konumum'}
+            {locating ? 'GPS Aranıyor...' : 'Canlı GPS konumum'}
           </button>
 
           {/* Şehir Merkezleri */}
@@ -387,7 +387,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
         }}>
           {/* Yarıçap Butonları */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+            <span style={{ fontSize: '12px', fontWeight: 800, color: '#cbd5e1', letterSpacing: '0.04em' }}>
               YARIÇAP:
             </span>
             {RADIUS_OPTIONS.map(opt => {
@@ -506,7 +506,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                     cursor: 'pointer'
                   }}
                 >
-                  100 km Olarak Genişlet
+                  100 km olarak genişlet
                 </button>
                 <button
                   type="button"
@@ -522,7 +522,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                     cursor: 'pointer'
                   }}
                 >
-                  Samsun Bayi Portföyünü Getir
+                  Samsun bayi portföyünü getir
                 </button>
               </div>
             </div>
@@ -629,7 +629,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                         }}
                         title="Bu firmaya hemen ziyaret kaydı başlat"
                       >
-                        <FiPlay size={12} /> Ziyaret Başlat
+                        <FiPlay size={12} /> Ziyaret başlat
                       </button>
 
                       {/* Telefonla Ara */}
@@ -647,7 +647,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                             alignItems: 'center',
                             textDecoration: 'none'
                           }}
-                          title="Telefonla Ara"
+                          title="Telefonla ara"
                         >
                           <FiPhone size={14} />
                         </a>
@@ -669,7 +669,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                             display: 'flex',
                             alignItems: 'center'
                           }}
-                          title="WhatsApp İle İletişime Geç"
+                          title="WhatsApp ile iletişime geç"
                         >
                           <FiMessageSquare size={14} />
                         </button>
@@ -691,7 +691,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                           alignItems: 'center',
                           textDecoration: 'none'
                         }}
-                        title="Haritada Yol Tarifi Al"
+                        title="Haritada yol tarifi al"
                       >
                         <FiNavigation size={14} />
                       </a>
@@ -713,7 +713,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
                           display: 'flex',
                           alignItems: 'center'
                         }}
-                        title="Müşteri Profiline Git"
+                        title="Müşteri profiline git"
                       >
                         <FiChevronRight size={16} />
                       </button>
@@ -737,7 +737,7 @@ export default function NearbyRadarModal({ isOpen, onClose, onStartVisit }) {
           color: '#cbd5e1'
         }}>
           <span>IVECO saha radarı</span>
-          <span>Haritada görüntülemek için <button type="button" onClick={() => { onClose(); navigate('/map'); }} style={{ color: '#38bdf8', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}>Harita Ekranı</button></span>
+          <span>Haritada görüntülemek için <button type="button" onClick={() => { onClose(); navigate('/map'); }} style={{ color: '#38bdf8', background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'underline' }}>Harita ekranı</button></span>
         </div>
       </div>
       <style>{`

@@ -75,37 +75,37 @@ const SECTOR_PRESETS = [
   { 
     id: 'soguk_zincir', 
     label: 'Soğuk Zincir & Frigo', 
-    desc: 'Et, Balık, Tavuk, Süt & Dondurma',
-    targetVehicle: 'Iveco Daily 35C16 / 50C18 Frigorifik' 
+    desc: 'Et, balık, tavuk, süt & dondurma',
+    targetVehicle: 'Iveco Daily 35C16 / 50C18 frigorifik' 
   },
   { 
     id: 'lojistik_ambar', 
     label: 'Nakliyat & Kargo Ambarı', 
-    desc: 'Şehir İçi Dağıtım & Koli Nakliyesi',
-    targetVehicle: 'Iveco Daily 35S16 Kapalı Sac / Eurocargo' 
+    desc: 'Şehir içi dağıtım & koli nakliyesi',
+    targetVehicle: 'Iveco Daily 35S16 kapalı sac / Eurocargo' 
   },
   { 
     id: 'insaat_nalbur', 
     label: 'İnşaat, Hafriyat & Nalbur', 
-    desc: 'Kereste, Mermer, Hırdavat & Agrega',
-    targetVehicle: 'Iveco Daily 35C16 Sac Kasa / 70C18 Damper' 
+    desc: 'Kereste, mermer, hırdavat & agrega',
+    targetVehicle: 'Iveco Daily 35C16 sac kasa / 70C18 damper' 
   },
   { 
     id: 'oto_kurtarma', 
     label: 'Oto Kurtarma & Çekici', 
-    desc: '7/24 Yol Yardım & Ağır Kurtarıcı',
-    targetVehicle: 'Iveco Daily 70C18 Kayar Kasa Platform' 
+    desc: '7/24 yol yardım & ağır kurtarıcı',
+    targetVehicle: 'Iveco Daily 70C18 kayar kasa platform' 
   },
   { 
     id: 'firin_unlu', 
     label: 'Fırın & Ekmek Dağıtımı', 
-    desc: 'Toplu Ekmek & Unlu Mamul İmalatçıları',
+    desc: 'Toplu ekmek & unlu mamul imalatçıları',
     targetVehicle: 'Iveco Daily 35S14 Panelvan / 35C15 Kasa' 
   },
   { 
     id: 'toptan_gida', 
     label: 'Toptan Gıda & Meşrubat', 
-    desc: 'Su, Meşrubat & Bakliyat Dağıtıcıları',
+    desc: 'Su, meşrubat & bakliyat dağıtıcıları',
     targetVehicle: 'Iveco Daily 35C16 / 70C18 Kasa' 
   },
 ];
@@ -164,7 +164,7 @@ export default function DiscoveryList() {
     customer_phone: '',
     city: 'Samsun',
     requested_chassis: 'Iveco Daily 35C16 Şasi',
-    requested_body: 'Frigorifik Kasa (-18°C)',
+    requested_body: 'Frigorifik kasa (-18°C)',
     notes: ''
   });
   const [newBb, setNewBb] = useState({
@@ -173,7 +173,7 @@ export default function DiscoveryList() {
     phone: '',
     city: 'Samsun',
     district: '',
-    specialty: 'Frigofirik Kasa & Soğutucu',
+    specialty: 'Frigofirik kasa & soğutucu',
     address: '',
     notes: ''
   });
@@ -449,7 +449,7 @@ export default function DiscoveryList() {
       <div className="flex justify-between items-center mb-4">
         <div>
           <h2 className="text-lg sm:text-2xl font-extrabold break-words" style={{ color: 'var(--text-heading)' }}>
-            Müşteri İstihbaratı & Lead Radarı
+            Müşteri istihbaratı & lead radarı
           </h2>
           <p className="text-xs sm:text-sm text-muted">
             Samsun ve Karadeniz bölgesinde ticari araç alım potansiyeli olan sıcak firmaları yakalayın.
@@ -473,14 +473,14 @@ export default function DiscoveryList() {
           onClick={() => setActiveTab('osb_radar')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          <FiTarget size={15} />  OSB & Sektörel Radar
+          <FiTarget size={15} />  OSB & sektörel radar
         </button>
         <button 
           className={`btn btn-sm ${activeTab === 'tenders' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('tenders')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          <FiFileText size={15} /> Kamu & Belediye İhale
+          <FiFileText size={15} /> Kamu & belediye ihale
           {tenders.length > 0 && <span className="badge badge-amber" style={{ marginLeft: 4 }}>{tenders.length}</span>}
         </button>
         <button 
@@ -488,7 +488,7 @@ export default function DiscoveryList() {
           onClick={() => setActiveTab('bodybuilders')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          <FiTool size={15} /> Üst Yapıcı Partnerleri
+          <FiTool size={15} /> Üst yapıcı partnerleri
           {referrals.length > 0 && <span className="badge badge-green" style={{ marginLeft: 4 }}>{referrals.length}</span>}
         </button>
         <button 
@@ -496,21 +496,21 @@ export default function DiscoveryList() {
           onClick={() => setActiveTab('new_registrations')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          <FiBriefcase size={15} />  Yeni Kurulan Şirketler
+          <FiBriefcase size={15} />  Yeni kurulan şirketler
         </button>
         <button 
           className={`btn btn-sm ${activeTab === 'live_search' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('live_search')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
         >
-          <FiSearch size={15} />  Serbest Canlı Arama
+          <FiSearch size={15} />  Serbest canlı arama
         </button>
         <button 
           className="btn btn-sm btn-secondary"
           onClick={() => navigate('/intent-radar')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0, borderColor: 'rgba(245, 158, 11, 0.5)', color: '#f59e0b' }}
         >
-          <FiZap size={15} />  Google Arama & Niyet Radarı
+          <FiZap size={15} />  Google arama & niyet radarı
         </button>
       </div>
 
@@ -548,7 +548,7 @@ export default function DiscoveryList() {
               flexShrink: 0
             }}
           >
-            {prov === 'Tümü' ? 'Tümü (9 İl)' : prov}
+            {prov === 'Tümü' ? 'Tümü (9 il)' : prov}
           </button>
         ))}
       </div>
@@ -559,7 +559,7 @@ export default function DiscoveryList() {
           {/* Radar Filtre Paneli */}
           <div className="card glass-card">
             <div className="card-header">
-              <h3 className="card-title"><FiTarget style={{ marginRight: 8, color: 'var(--accent-blue-light)' }} /> Bölgesel Sanayi & Sektör Avcısı</h3>
+              <h3 className="card-title"><FiTarget style={{ marginRight: 8, color: 'var(--accent-blue-light)' }} /> Bölgesel sanayi & sektör avcısı</h3>
               <span className="text-xs text-muted">Hedefli OSB taraması yaparak doğrudan şasi/kamyonet ihtiyacı olan firmaları bulun (9 İl Kapsamı)</span>
             </div>
 
@@ -633,7 +633,7 @@ export default function DiscoveryList() {
                 disabled={searchingOsb}
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '0.6rem 1.75rem', fontWeight: 600 }}
               >
-                {searchingOsb ? <><FiLoader size={18} className="spin" /> Radar Taranıyor...</> : <><FiTarget size={18} /> Radarı Başlat</>}
+                {searchingOsb ? <><FiLoader size={18} className="spin" /> Radar taranıyor...</> : <><FiTarget size={18} /> Radarı başlat</>}
               </button>
             </div>
           </div>
@@ -642,7 +642,7 @@ export default function DiscoveryList() {
           <div className="card glass-card">
             <div className="card-header">
               <div>
-                <h3 className="card-title">Tespit Edilen Potansiyel Müşteri Listesi</h3>
+                <h3 className="card-title">Tespit edilen potansiyel müşteri listesi</h3>
                 <span className="text-xs text-muted">{selectedOsb} · {SECTOR_PRESETS.find(p => p.id === selectedSector)?.label}</span>
               </div>
               <span className="badge badge-blue">{osbResults.length} Firma</span>
@@ -682,13 +682,13 @@ export default function DiscoveryList() {
                           {biz.phone && <span>{biz.phone}</span>}
                           {biz.google_maps_url && (
                             <a href={biz.google_maps_url} target="_blank" rel="noopener noreferrer" className="ml-3 text-xs" style={{ color: 'var(--accent-blue-light)' }}>
-                              Haritada Aç 
+                              Haritada aç 
                             </a>
                           )}
                         </div>
 
                         <div className="mt-3 text-xs p-2 rounded" style={{ background: 'rgba(245, 158, 11, 0.1)', color: 'var(--accent-amber)', display: 'inline-block' }}>
-                          <strong>Hedef Araç & Kasa:</strong> {biz.recommended_iveco} {biz.target_body_type ? `· [${biz.target_body_type}]` : ''}
+                          <strong>Hedef araç & kasa:</strong> {biz.recommended_iveco} {biz.target_body_type ? `· [${biz.target_body_type}]` : ''}
                         </div>
 
                         {biz.is_existing_customer && (
@@ -728,7 +728,7 @@ export default function DiscoveryList() {
                             onClick={() => navigate(`/customers/${biz.existing_customer_id}`)}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
                           >
-                            Müşteri Detayı <FiArrowRight size={14} />
+                            Müşteri detayı <FiArrowRight size={14} />
                           </button>
                         ) : (
                           <button 
@@ -770,7 +770,7 @@ export default function DiscoveryList() {
         <div className="flex flex-col gap-6">
           <div className="flex justify-between items-center flex-wrap gap-3">
             <div>
-              <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>Belediye & Kamu Araç İhaleleri İzleme Radarı</h3>
+              <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>Belediye & kamu araç ihaleleri izleme radarı</h3>
               <p className="text-xs text-muted">Bölgedeki çöp toplama, fen işleri ve lojistik ihalelerini kazanan yüklenicilere toplu filo şasisi sunun.</p>
             </div>
             <div className="flex items-center gap-2">
@@ -781,10 +781,10 @@ export default function DiscoveryList() {
                 style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
               >
                 {scrapingLiveTenders ? <FiLoader className="spin" size={16} /> : <FiRefreshCw size={16} />}
-                {scrapingLiveTenders ? 'İlanlar Taranıyor...' : 'İlan.gov.tr Canlı İhale Tara'}
+                {scrapingLiveTenders ? 'İlanlar taranıyor...' : 'İlan.gov.tr canlı ihale tara'}
               </button>
               <button className="btn btn-primary btn-sm" onClick={() => setShowTenderModal(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <FiPlus size={16} /> + Yeni İhale Kaydet
+                <FiPlus size={16} /> + Yeni ihale kaydet
               </button>
             </div>
           </div>
@@ -805,7 +805,7 @@ export default function DiscoveryList() {
                           <span className="font-bold text-base" style={{ color: 'var(--text-heading)' }}>{t.title}</span>
                           {t.tender_number && <span className="badge badge-blue">İKN: {t.tender_number}</span>}
                           <span className={`badge ${t.status === 'awarded' ? 'badge-green' : 'badge-amber'}`}>
-                            {t.status === 'awarded' ? 'Sözleşme İmzalandı / Sonuçlandı' : 'Teklif Aşamasında'}
+                            {t.status === 'awarded' ? 'Sözleşme imzalandı / sonuçlandı' : 'Teklif aşamasında'}
                           </span>
                         </div>
 
@@ -814,16 +814,16 @@ export default function DiscoveryList() {
                         </div>
 
                         <div className="mt-2 text-xs flex gap-4 flex-wrap" style={{ color: 'var(--accent-amber)' }}>
-                          <span><strong>Araç İhtiyacı:</strong> {t.estimated_vehicles} Adet</span>
-                          <span><strong>Önerilen Şasi:</strong> {t.suggested_iveco_model || 'Iveco Şasi'}</span>
-                          {t.contract_amount && <span><strong>İhale Bedeli:</strong> {t.contract_amount}</span>}
+                          <span><strong>Araç ihtiyacı:</strong> {t.estimated_vehicles} Adet</span>
+                          <span><strong>Önerilen şasi:</strong> {t.suggested_iveco_model || 'Iveco Şasi'}</span>
+                          {t.contract_amount && <span><strong>İhale bedeli:</strong> {t.contract_amount}</span>}
                         </div>
 
                         {/* Kazanan Yüklenici Bilgileri */}
                         {t.contractor_name ? (
                           <div className="mt-3 p-3 rounded text-xs" style={{ background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.2)' }}>
                             <div className="font-semibold text-sm" style={{ color: 'var(--accent-green)' }}>
-                              Kazanan Yüklenici: {t.contractor_name}
+                              Kazanan yüklenici: {t.contractor_name}
                             </div>
                             <div className="text-secondary mt-1">
                               {t.contractor_phone && <span>Tel: {t.contractor_phone}</span>}
@@ -850,7 +850,7 @@ export default function DiscoveryList() {
                                 phone: t.contractor_phone,
                                 city: t.city,
                                 district: t.district,
-                                sector: t.category || 'Kamu Taşımacılığı',
+                                sector: t.category || 'Kamu taşımacılığı',
                                 sales_notes: `İhale Referansı: ${t.title}. Araç İhtiyacı: ${t.estimated_vehicles} adet ${t.suggested_iveco_model || 'Iveco Şasi'}.`
                               },
                               vehicleTitle: t.suggested_iveco_model || 'Iveco Şasi',
@@ -878,7 +878,7 @@ export default function DiscoveryList() {
                             onClick={() => convertTenderToLead(t.id)}
                             style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
                           >
-                            Kazananı CRM'e Aktar
+                            Kazananı CRM'e aktar
                           </button>
                         ) : null}
                       </div>
@@ -889,7 +889,7 @@ export default function DiscoveryList() {
             ) : (
               <div className="empty-state">
                 <FiInfo size={24} style={{ marginBottom: 8 }} />
-                <p>Seçili il için kayıtlı ihale bulunmuyor. İlan.gov.tr'den canlı kamu ihalelerini taramak için yukarıdaki " İlan.gov.tr Canlı İhale Tara" butonuna tıklayabilirsiniz.</p>
+                <p>Seçili il için kayıtlı ihale bulunmuyor. İlan.gov.tr'den canlı kamu ihalelerini taramak için yukarıdaki " İlan.gov.tr canlı ihale tara" butonuna tıklayabilirsiniz.</p>
               </div>
             )}
           </div>
@@ -903,11 +903,11 @@ export default function DiscoveryList() {
           <div>
             <div className="flex justify-between items-center mb-3">
               <div>
-                <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>Üst Yapıcılardan Gelen Sıcak Şasi Talepleri</h3>
+                <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>Üst yapıcılardan gelen sıcak şasi talepleri</h3>
                 <p className="text-xs text-muted">Kasacı ve frigo ustalarının yönlendirdiği sıcak şasi müşterileri</p>
               </div>
               <button className="btn btn-primary btn-sm" onClick={() => setShowReferralModal(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <FiPlus size={16} /> + Yeni Müşteri Talebi Gir
+                <FiPlus size={16} /> + Yeni müşteri talebi gir
               </button>
             </div>
 
@@ -921,7 +921,7 @@ export default function DiscoveryList() {
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="font-bold text-base" style={{ color: 'var(--text-heading)' }}>{r.customer_name}</span>
                             <span className="badge badge-green">Yönlendiren: {r.bodybuilder_name}</span>
-                            <span className="badge badge-purple">{r.status === 'new' ? 'Yeni Sıcak Talep' : r.status === 'contacted' ? 'Görüşüldü' : r.status}</span>
+                            <span className="badge badge-purple">{r.status === 'new' ? 'Yeni sıcak talep' : r.status === 'contacted' ? 'Görüşüldü' : r.status}</span>
                           </div>
 
                           <div className="text-xs text-muted mt-2">
@@ -929,7 +929,7 @@ export default function DiscoveryList() {
                           </div>
 
                           <div className="mt-2 text-xs" style={{ color: 'var(--accent-amber)' }}>
-                            <strong>Talep Edilen:</strong> {r.requested_chassis || 'Iveco Şasi'} · <strong>Üst Yapı:</strong> {r.requested_body || 'Kasa'}
+                            <strong>Talep edilen:</strong> {r.requested_chassis || 'Iveco Şasi'} · <strong>Üst yapı:</strong> {r.requested_body || 'Kasa'}
                           </div>
 
                           {r.notes && <div className="text-xs text-muted mt-1 italic">Not: {r.notes}</div>}
@@ -981,7 +981,7 @@ export default function DiscoveryList() {
               ) : (
                 <div className="empty-state">
                   <FiInfo size={24} style={{ marginBottom: 8 }} />
-                  <p>Seçili il için henüz üst yapıcı yönlendirmesi bulunmuyor. Yeni müşteri talebi geldiğinde yukarıdaki "+ Yeni Müşteri Talebi Gir" butonunu kullanabilirsiniz.</p>
+                  <p>Seçili il için henüz üst yapıcı yönlendirmesi bulunmuyor. Yeni müşteri talebi geldiğinde yukarıdaki "+ Yeni müşteri talebi gir" butonunu kullanabilirsiniz.</p>
                 </div>
               )}
             </div>
@@ -995,7 +995,7 @@ export default function DiscoveryList() {
                 <p className="text-xs text-muted">Bölgedeki frigo, damper, kurtarıcı ve vinç montajcıları</p>
               </div>
               <button className="btn btn-secondary btn-sm" onClick={() => setShowBbModal(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <FiPlus size={16} /> + Yeni Kasacı Ekle
+                <FiPlus size={16} /> + Yeni kasacı ekle
               </button>
             </div>
 
@@ -1007,7 +1007,7 @@ export default function DiscoveryList() {
                       <div className="font-bold text-base" style={{ color: 'var(--text-heading)' }}>{bb.company_name}</div>
                       <span className="badge badge-blue">{bb.specialty}</span>
                     </div>
-                    <div className="text-xs text-muted mb-2"><strong>Usta / Yetkili:</strong> {bb.contact_person || '—'}</div>
+                    <div className="text-xs text-muted mb-2"><strong>Usta / yetkili:</strong> {bb.contact_person || '—'}</div>
                     <div className="text-xs text-secondary mb-2"><strong>Telefon:</strong> {bb.phone || '—'}</div>
                     <div className="text-xs text-muted mb-3">{bb.address || `${bb.city} / ${bb.district || ''}`}</div>
                     {bb.notes && <div className="text-xs text-muted italic mb-3">"{bb.notes}"</div>}
@@ -1022,7 +1022,7 @@ export default function DiscoveryList() {
                           setShowReferralModal(true);
                         }}
                       >
-                        + Talep Gir
+                        + Talep gir
                       </button>
                     </div>
                   </div>
@@ -1031,7 +1031,7 @@ export default function DiscoveryList() {
             ) : (
               <div className="card glass-card empty-state">
                 <FiTool size={24} style={{ marginBottom: 8 }} />
-                <p>Seçili il için kayıtlı üst yapıcı / kasacı partneri bulunmuyor. Yeni bir usta veya karoser atölyesi kaydetmek için yukarıdaki "+ Yeni Kasacı Ekle" butonuna tıklayabilirsiniz.</p>
+                <p>Seçili il için kayıtlı üst yapıcı / kasacı partneri bulunmuyor. Yeni bir usta veya karoser atölyesi kaydetmek için yukarıdaki "+ Yeni kasacı ekle" butonuna tıklayabilirsiniz.</p>
               </div>
             )}
           </div>
@@ -1042,7 +1042,7 @@ export default function DiscoveryList() {
       {activeTab === 'new_registrations' && (
         <div className="flex flex-col gap-6">
           <div>
-            <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>Ticaret Sicil Yeni Kurulan Şirketler Radarı</h3>
+            <h3 className="text-lg font-semibold" style={{ color: 'var(--text-heading)' }}>Ticaret Sicil yeni kurulan şirketler radarı</h3>
             <p className="text-xs text-muted">Son 30 günde tescil edilen toptancı, hafriyatçı ve lojistik şirketleri (İlk 1-3 ayda araç filosu kurmak zorundalar).</p>
           </div>
 
@@ -1060,7 +1060,7 @@ export default function DiscoveryList() {
                         </div>
 
                         <div className="text-xs text-muted mt-2">
-                          <strong>Faaliyet Alanı:</strong> {c.nace_description || '—'}
+                          <strong>Faaliyet alanı:</strong> {c.nace_description || '—'}
                         </div>
 
                         <div className="text-xs text-secondary mt-1">
@@ -1069,7 +1069,7 @@ export default function DiscoveryList() {
 
                         {c.registration_date && (
                           <div className="text-xs text-muted mt-1">
-                            Tescil Tarihi: {new Date(c.registration_date).toLocaleDateString('tr-TR')}
+                            Tescil tarihi: {new Date(c.registration_date).toLocaleDateString('tr-TR')}
                           </div>
                         )}
                       </div>
@@ -1089,7 +1089,7 @@ export default function DiscoveryList() {
                                 sector: c.nace_description || 'Yeni Kurulan Şirket',
                                 sales_notes: `Ticaret Sicil Tescili (NACE: ${c.nace_code || '-'}). Sermaye: ${c.capital || '-'}`
                               },
-                              vehicleTitle: 'Iveco Daily Şasi / Panelvan',
+                              vehicleTitle: 'Iveco Daily şasi / panelvan',
                               defaultStatus: 'offer_given',
                               onSuccess: () => {
                                 loadNewCompanies();
@@ -1106,7 +1106,7 @@ export default function DiscoveryList() {
                           </button>
                         ) : (
                           <button className="btn btn-primary btn-sm" onClick={() => convertNewCompanyToLead(c.id)}>
-                            CRM'e Aday Ekle
+                            CRM'e aday ekle
                           </button>
                         )}
                       </div>
@@ -1131,14 +1131,14 @@ export default function DiscoveryList() {
             <div className="card-header">
               <div>
                 <h3 className="card-title text-base font-bold flex items-center gap-2" style={{ color: 'var(--text-heading)' }}>
-                  Canlı Firma & Google Places Radarı
+                  Canlı firma & Google Places radarı
                 </h3>
                 <p className="text-xs text-muted mt-1">
                   Samsun ve 9 ildeki tüm ticari işletmeleri, hazır beton tesislerini, lojistik depolarını serbestçe tarayın.
                 </p>
               </div>
               <button className="btn btn-secondary btn-sm" onClick={getLocation} disabled={gpsLoading}>
-                <FiNavigation size={14} className={gpsLoading ? 'spin' : ''} /> {location ? 'Konum Aktif' : 'Konum Al'}
+                <FiNavigation size={14} className={gpsLoading ? 'spin' : ''} /> {location ? 'Konum aktif' : 'Konum al'}
               </button>
             </div>
 
@@ -1201,7 +1201,7 @@ export default function DiscoveryList() {
                 }}
               >
                 {scanning ? <FiLoader size={16} className="spin" /> : <FiSearch size={16} />} 
-                {scanning ? 'Aranıyor...' : 'Firma Ara'}
+                {scanning ? 'Aranıyor...' : 'Firma ara'}
               </button>
             </form>
 
@@ -1220,18 +1220,18 @@ export default function DiscoveryList() {
                 WebkitOverflowScrolling: 'touch'
               }}>
                 {[
-                  { label: 'Gıda Toptan (Samsun & Çorum)', q: 'Gıda toptan' },
-                  { label: 'Un & Bakliyat Fabrikaları', q: 'Un fabrikaları' },
-                  { label: 'Et, Tavuk & Süt Ürünleri', q: 'Süt et toptan' },
-                  { label: 'Samsun Hafriyat & İnşaat', q: 'Samsun hafriyat' },
-                  { label: 'Çorum Hafriyat', q: 'Çorum hafriyat' },
-                  { label: 'Sivas Hafriyat', q: 'Sivas hafriyat' },
-                  { label: 'Ordu Hafriyat', q: 'Ordu hafriyat' },
+                  { label: 'Gıda toptan (Samsun & Çorum)', q: 'Gıda toptan' },
+                  { label: 'Un & bakliyat fabrikaları', q: 'Un fabrikaları' },
+                  { label: 'Et, tavuk & süt ürünleri', q: 'Süt et toptan' },
+                  { label: 'Samsun hafriyat & inşaat', q: 'Samsun hafriyat' },
+                  { label: 'Çorum hafriyat', q: 'Çorum hafriyat' },
+                  { label: 'Sivas hafriyat', q: 'Sivas hafriyat' },
+                  { label: 'Ordu hafriyat', q: 'Ordu hafriyat' },
                   { label: 'Nurkaya Group (Çorum)', q: 'nurkaya' },
-                  { label: 'Samsun Beton Santralleri', q: 'Samsun beton santralleri' },
-                  { label: 'Çarşamba Nakliyat & Lojistik', q: 'Çarşamba nakliyat lojistik' },
-                  { label: 'Bafra Soğuk Hava Deposu', q: 'Bafra soğuk hava deposu' },
-                  { label: 'Samsun OSB Fabrikaları', q: 'Samsun OSB sanayi' },
+                  { label: 'Samsun beton santralleri', q: 'Samsun beton santralleri' },
+                  { label: 'Çarşamba nakliyat & lojistik', q: 'Çarşamba nakliyat lojistik' },
+                  { label: 'Bafra soğuk hava deposu', q: 'Bafra soğuk hava deposu' },
+                  { label: 'Samsun OSB fabrikaları', q: 'Samsun OSB sanayi' },
                 ].map(item => (
                   <button
                     key={item.q}
@@ -1285,7 +1285,7 @@ export default function DiscoveryList() {
                       rel="noopener noreferrer"
                       style={{ color: '#67e8f9', textDecoration: 'underline', fontWeight: 600, marginLeft: 4 }}
                     >
-                      Kartı Projeye Bağla 
+                      Kartı projeye bağla 
                     </a>
                   </div>
                 </div>
@@ -1301,7 +1301,7 @@ export default function DiscoveryList() {
                     padding: '2px 6px',
                     lineHeight: 1
                   }}
-                  title="Bildirimi Kapat"
+                  title="Bildirimi kapat"
                 >
                   
                 </button>
@@ -1312,7 +1312,7 @@ export default function DiscoveryList() {
           {/* Arama Sonuçları */}
           <div className="card glass-card">
             <div className="card-header">
-              <h3 className="card-title">Bulunan İşletmeler</h3>
+              <h3 className="card-title">Bulunan işletmeler</h3>
               <span className="badge badge-blue">{scanResults.length} Firma</span>
             </div>
             {scanResults.length > 0 ? (
@@ -1348,7 +1348,7 @@ export default function DiscoveryList() {
                               className="badge"
                               style={{ fontSize: 11, background: 'rgba(59,130,246,0.15)', color: '#60a5fa', border: '1px solid rgba(59,130,246,0.3)', textDecoration: 'none' }}
                             >
-                              Google'da Doğrula
+                              Google'da doğrula
                             </a>
                           )}
                           {biz.sector && (
@@ -1386,7 +1386,7 @@ export default function DiscoveryList() {
                                   phone: biz.phone,
                                   city: biz.city || OSB_OPTIONS.find(o => o.name === selectedOsb)?.city || '',
                                   district: biz.district || '',
-                                  sector: biz.sector || 'Sanayi / Ticaret',
+                                  sector: biz.sector || 'Sanayi / ticaret',
                                   sales_notes: `OSB Keşfi: ${biz.address || ''}`
                                 },
                                 defaultStatus: 'offer_given'
@@ -1408,7 +1408,7 @@ export default function DiscoveryList() {
                             className="btn btn-secondary btn-sm"
                             style={{ fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4 }}
                           >
-                            <FiMapPin size={12} /> Haritada Gör
+                            <FiMapPin size={12} /> Haritada gör
                           </a>
                         )}
                         <button 
@@ -1445,13 +1445,13 @@ export default function DiscoveryList() {
         <div className="modal-overlay">
           <div className="modal-content glass-card animate-in" style={{ maxWidth: 550 }}>
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Yeni Kamu / Belediye İhalesi Kaydet</h3>
+              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Yeni kamu / belediye ihalesi kaydet</h3>
               <button className="btn-icon" onClick={() => setShowTenderModal(false)}><FiX size={18} /></button>
             </div>
             <form onSubmit={handleCreateTender} className="flex flex-col gap-3">
               <div>
-                <label className="text-xs font-semibold text-muted">İhale Başlığı *</label>
-                <input required className="input" placeholder="Örn: Samsun B.Ş.B. 3 Yıllık Çöp Toplama Alımı" value={newTender.title} onChange={e => setNewTender({ ...newTender, title: e.target.value })} />
+                <label className="text-xs font-semibold text-muted">İhale başlığı *</label>
+                <input required className="input" placeholder="Örn: Samsun B.Ş.B. 3 yıllık çöp toplama alımı" value={newTender.title} onChange={e => setNewTender({ ...newTender, title: e.target.value })} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -1459,7 +1459,7 @@ export default function DiscoveryList() {
                   <input className="input" placeholder="Örn: 2026/145892" value={newTender.tender_number} onChange={e => setNewTender({ ...newTender, tender_number: e.target.value })} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted">İlgili Kurum *</label>
+                  <label className="text-xs font-semibold text-muted">İlgili kurum *</label>
                   <input required className="input" placeholder="Örn: Samsun B.Ş.B. Temizlik" value={newTender.organization} onChange={e => setNewTender({ ...newTender, organization: e.target.value })} />
                 </div>
               </div>
@@ -1473,36 +1473,36 @@ export default function DiscoveryList() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted">İlçe / Bölge</label>
+                  <label className="text-xs font-semibold text-muted">İlçe / bölge</label>
                   <input className="input" placeholder="Örn: Tekkeköy, Fatsa..." value={newTender.district} onChange={e => setNewTender({ ...newTender, district: e.target.value })} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted">Tahmini Araç İhtiyacı</label>
+                  <label className="text-xs font-semibold text-muted">Tahmini araç ihtiyacı</label>
                   <input type="number" className="input" value={newTender.estimated_vehicles} onChange={e => setNewTender({ ...newTender, estimated_vehicles: parseInt(e.target.value) || 1 })} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted">Önerilen Iveco Şasi</label>
-                  <input className="input" placeholder="Örn: Daily 70C18 Çöp Kasası" value={newTender.suggested_iveco_model} onChange={e => setNewTender({ ...newTender, suggested_iveco_model: e.target.value })} />
+                  <label className="text-xs font-semibold text-muted">Önerilen Iveco şasi</label>
+                  <input className="input" placeholder="Örn: Daily 70C18 çöp kasası" value={newTender.suggested_iveco_model} onChange={e => setNewTender({ ...newTender, suggested_iveco_model: e.target.value })} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted">Kazanan Yüklenici Firma</label>
+                  <label className="text-xs font-semibold text-muted">Kazanan yüklenici firma</label>
                   <input className="input" placeholder="Örn: Kuzey Çevre Ltd." value={newTender.contractor_name} onChange={e => setNewTender({ ...newTender, contractor_name: e.target.value })} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted">Yüklenici Telefonu</label>
+                  <label className="text-xs font-semibold text-muted">Yüklenici telefonu</label>
                   <input className="input" placeholder="0362 ..." value={newTender.contractor_phone} onChange={e => setNewTender({ ...newTender, contractor_phone: e.target.value })} />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted">Sözleşme / İhale Bedeli</label>
+                <label className="text-xs font-semibold text-muted">Sözleşme / ihale bedeli</label>
                 <input className="input" placeholder="Örn: 25.000.000 ₺" value={newTender.contract_amount} onChange={e => setNewTender({ ...newTender, contract_amount: e.target.value })} />
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted">İhale Notları</label>
+                <label className="text-xs font-semibold text-muted">İhale notları</label>
                 <textarea className="input" rows={2} placeholder="Şartname gereksinimleri, teslim süreleri..." value={newTender.notes} onChange={e => setNewTender({ ...newTender, notes: e.target.value })} />
               </div>
               <div className="flex justify-end gap-2 mt-4">
@@ -1519,12 +1519,12 @@ export default function DiscoveryList() {
         <div className="modal-overlay">
           <div className="modal-content glass-card animate-in" style={{ maxWidth: 500 }}>
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Üst Yapıcıdan Gelen Müşteri Talebi</h3>
+              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Üst yapıcıdan gelen müşteri talebi</h3>
               <button className="btn-icon" onClick={() => setShowReferralModal(false)}><FiX size={18} /></button>
             </div>
             <form onSubmit={handleCreateReferral} className="flex flex-col gap-3">
               <div>
-                <label className="text-xs font-semibold text-muted">Yönlendiren Üst Yapıcı *</label>
+                <label className="text-xs font-semibold text-muted">Yönlendiren üst yapıcı *</label>
                 <select 
                   required 
                   className="input" 
@@ -1538,11 +1538,11 @@ export default function DiscoveryList() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted">Müşteri / Firma Adı *</label>
+                  <label className="text-xs font-semibold text-muted">Müşteri / firma adı *</label>
                   <input required className="input" placeholder="Örn: Balıkçı Hasan" value={newReferral.customer_name} onChange={e => setNewReferral({ ...newReferral, customer_name: e.target.value })} />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted">Müşteri Telefonu *</label>
+                  <label className="text-xs font-semibold text-muted">Müşteri telefonu *</label>
                   <input required className="input" placeholder="0532 ..." value={newReferral.customer_phone} onChange={e => setNewReferral({ ...newReferral, customer_phone: e.target.value })} />
                 </div>
               </div>
@@ -1556,16 +1556,16 @@ export default function DiscoveryList() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted">Talep Edilen Şasi</label>
+                  <label className="text-xs font-semibold text-muted">Talep edilen şasi</label>
                   <input className="input" placeholder="Örn: Daily 35C16" value={newReferral.requested_chassis} onChange={e => setNewReferral({ ...newReferral, requested_chassis: e.target.value })} />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted">İstenen Üst Yapı / Kasa</label>
-                <input className="input" placeholder="Örn: Frigorifik Kasa" value={newReferral.requested_body} onChange={e => setNewReferral({ ...newReferral, requested_body: e.target.value })} />
+                <label className="text-xs font-semibold text-muted">İstenen üst yapı / kasa</label>
+                <input className="input" placeholder="Örn: Frigorifik kasa" value={newReferral.requested_body} onChange={e => setNewReferral({ ...newReferral, requested_body: e.target.value })} />
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted">Usta Notu</label>
+                <label className="text-xs font-semibold text-muted">Usta notu</label>
                 <textarea className="input" rows={2} placeholder="Müşterinin özel istekleri, bütçesi..." value={newReferral.notes} onChange={e => setNewReferral({ ...newReferral, notes: e.target.value })} />
               </div>
               <div className="flex justify-end gap-2 mt-4">
@@ -1587,12 +1587,12 @@ export default function DiscoveryList() {
             </div>
             <form onSubmit={handleCreateBodybuilder} className="flex flex-col gap-3">
               <div>
-                <label className="text-xs font-semibold text-muted">Firma Adı *</label>
+                <label className="text-xs font-semibold text-muted">Firma adı *</label>
                 <input required className="input" placeholder="Örn: Karadeniz Frigo Kasa Sanayi" value={newBb.company_name} onChange={e => setNewBb({ ...newBb, company_name: e.target.value })} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted">Usta / Yetkili Adı</label>
+                  <label className="text-xs font-semibold text-muted">Usta / yetkili adı</label>
                   <input className="input" placeholder="Örn: Ahmet Usta" value={newBb.contact_person} onChange={e => setNewBb({ ...newBb, contact_person: e.target.value })} />
                 </div>
                 <div>
@@ -1610,13 +1610,13 @@ export default function DiscoveryList() {
                   </select>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-muted">Uzmanlık Alanı *</label>
-                  <input required className="input" placeholder="Örn: Frigorifik, Damper, Vinç" value={newBb.specialty} onChange={e => setNewBb({ ...newBb, specialty: e.target.value })} />
+                  <label className="text-xs font-semibold text-muted">Uzmanlık alanı *</label>
+                  <input required className="input" placeholder="Örn: Frigorifik, damper, vinç" value={newBb.specialty} onChange={e => setNewBb({ ...newBb, specialty: e.target.value })} />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-muted">Adres / Sanayi Sitesi</label>
-                <input className="input" placeholder="Örn: Tekkeköy Sanayi 4. Blok" value={newBb.address} onChange={e => setNewBb({ ...newBb, address: e.target.value })} />
+                <label className="text-xs font-semibold text-muted">Adres / sanayi sitesi</label>
+                <input className="input" placeholder="Örn: Tekkeköy sanayi 4. blok" value={newBb.address} onChange={e => setNewBb({ ...newBb, address: e.target.value })} />
               </div>
               <div className="flex justify-end gap-2 mt-4">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowBbModal(false)}>İptal</button>

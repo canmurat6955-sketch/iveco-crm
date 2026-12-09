@@ -88,7 +88,7 @@ export default function MainLayout() {
             >
               <FiSearch size={15} color="#38bdf8" style={{ flexShrink: 0 }} />
               <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                Hızlı Müşteri, Telefon veya Araç Ara...
+                Hızlı müşteri, telefon veya araç ara...
               </span>
             </div>
 
@@ -110,7 +110,7 @@ export default function MainLayout() {
                 alignItems: 'center',
                 gap: '4px'
               }}
-              title="Hızlı Görüşme Kaydı & Kopya Kağıdı"
+              title="Hızlı görüşme kaydı & kopya kağıdı"
             >
               Kayıt
             </button>

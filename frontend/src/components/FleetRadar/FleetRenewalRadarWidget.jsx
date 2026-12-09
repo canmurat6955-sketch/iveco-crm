@@ -48,7 +48,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
           </div>
           <div>
             <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '700', color: '#0f172a' }}>
-              Filo Yaşam Döngüsü & Yenileme Radarı
+              Filo yaşam döngüsü & yenileme radarı
             </h3>
             <p style={{ margin: 0, fontSize: '12px', color: '#64748b' }}>
               3. yılını veya 160.000 km'yi dolduran müşteri filolarında takas ve yenileme alarmları.
@@ -125,7 +125,7 @@ export default function FleetRenewalRadarWidget({ onOpenWhatsApp = null }) {
                       background: item.urgency === 'urgent' ? '#fee2e2' : '#fef3c7',
                       color: item.urgency === 'urgent' ? '#b91c1c' : '#92400e'
                     }}>
-                      {item.urgency === 'urgent' ? 'Ağır Bakım Eşiği' : 'Garanti Bitimi'}
+                      {item.urgency === 'urgent' ? 'Ağır bakım eşiği' : 'Garanti bitimi'}
                     </span>
                   </div>
 
