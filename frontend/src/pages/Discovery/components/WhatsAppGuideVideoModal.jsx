@@ -2955,18 +2955,8 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.stroke();
     };
 
-    const drawTapFinger = (x, y) => {
-      ctx.save();
-      ctx.textAlign = 'center';
-      ctx.beginPath();
-      ctx.arc(x, y - 30, 26, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,255,255,0.35)';
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#ffffff';
-      ctx.stroke();
-      ctx.restore();
-    };
+    // Tap indicator intentionally not drawn (cleaner corporate look).
+    const drawTapFinger = () => {};
 
     ctx.save();
     ctx.textBaseline = 'alphabetic';
@@ -3934,7 +3924,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const sampleTimes = [0, 1, 2, 3].map(i => i * STEP_DURATION_SEC + 2.2);
+    const sampleTimes = [0, 1, 2, 3].map(i => i * STEP_DURATION_SEC + 4.4);
 
     sampleTimes.forEach((t, idx) => {
       renderFrame(ctx, t, currentScenario);
