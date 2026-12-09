@@ -4,38 +4,38 @@ import { FiLayers, FiCheck, FiTruck, FiMessageSquare, FiInfo, FiSliders } from '
 const BODY_STRUCTURE_LIST = [
   {
     id: 'frigo',
-    title: 'Frigorifik Soğutuculu Kasa (-18°C / +4°C)',
+    title: 'Frigorifik soğutuculu kasa (-18°C / +4°C)',
     icon: '',
-    badge: 'Soğuk Zincir & ATP Sertifikalı',
-    sectors: ['Et & Tavuk Entegre', 'Süt & Peynir Ürünleri', 'Dondurma & Donuk Gıda', 'İlaç & Medikal Dağıtım', 'Yaş Sebze & Meyve'],
+    badge: 'Soğuk zincir & ATP sertifikalı',
+    sectors: ['Et & tavuk entegre', 'Süt & peynir ürünleri', 'Dondurma & donuk gıda', 'İlaç & medikal dağıtım', 'Yaş sebze & meyve'],
     desc: 'CTP kaplı yüksek yoğunluklu poliüretan sandviç paneller ile mükemmel ısı yalıtımı. İsteğe göre çift rejimli (-18°C / +4°C bölmeli) ve et kancalı tavan takviyeli imalat.',
     specs: {
       length: '3.80 m — 7.50 m',
       width: '2.15 m — 2.45 m',
       height: '2.00 m — 2.30 m',
-      pallets: '6 — 16 Euro Palet',
+      pallets: '6 — 16 Euro palet',
       tareWeight: '~950 kg — 1.800 kg',
       coolingUnits: 'Carrier Transicold, Thermo King, Safkar (-18°C / 0°C / +4°C)'
     },
     recommendedChassis: [
       { name: 'Daily 35S16 (3750 mm)', note: 'Hafif yük, şehir içi dar sokak soğuk dağıtım (B Ehliyet)' },
-      { name: 'Daily 35C16 (3750/4100 mm Çift Teker)', note: 'Ağır gıda, karkas et ve süt ürünleri için yüksek taşıma mukavemeti' },
+      { name: 'Daily 35C16 (3750/4100 mm çift teker)', note: 'Ağır gıda, karkas et ve süt ürünleri için yüksek taşıma mukavemeti' },
       { name: 'Daily 72C16 (4750/5100 mm)', note: '4.5 Ton net yük, 10-12 palet kapasitesi, şehirlerarası dağıtım' },
       { name: 'Eurocargo ML 120E / 160E', note: '14-16 palet, havalı süspansiyon, süpermarket zincir lojistiği' }
     ],
     features: [
-      'TSE ve ATP Sertifikalı Isı İzolasyonu',
-      'Kaymaz Alüminyum Taban veya Hijyenik Epoksi Döküm',
-      'Paslanmaz Krom Kapı Kilitleri ve EPDM Çift Contalama',
-      'İç LED Aydınlatma ve Sıcaklık Kayıt Cihazı (Data Logger) Yuvası'
+      'TSE ve ATP sertifikalı ısı izolasyonu',
+      'Kaymaz alüminyum taban veya hijyenik epoksi döküm',
+      'Paslanmaz krom kapı kilitleri ve EPDM çift contalama',
+      'İç LED aydınlatma ve sıcaklık kayıt cihazı (data logger) yuvası'
     ]
   },
   {
     id: 'damper',
-    title: 'Damper Kasa (Hardox Hafriyat & Şantiye)',
+    title: 'Damper kasa (Hardox hafriyat & şantiye)',
     icon: '',
-    badge: 'Ağır Hizmet & Yüksek Mukavemet',
-    sectors: ['Hafriyat & Yıkım', 'Kaya & Taş Ocakları', 'Kum, Çakıl & Agrega', 'Asfalt & Yol İnşaatı', 'Madencilik'],
+    badge: 'Ağır hizmet & yüksek mukavemet',
+    sectors: ['Hafriyat & yıkım', 'Kaya & taş ocakları', 'Kum, çakıl & agrega', 'Asfalt & yol inşaatı', 'Madencilik'],
     desc: 'Zorlu arazi ve dökme malzeme taşımacılığı için Hardox 450/500 aşınmaya dayanıklı çelik sac gövde. Ağır hizmet hidrolik piston ve pnömatik kilitli arka kapak.',
     specs: {
       length: '3.60 m — 6.40 m',
@@ -43,129 +43,129 @@ const BODY_STRUCTURE_LIST = [
       height: '1.20 m — 1.60 m',
       pallets: '16 m³ — 24 m³ Dökme Malzeme',
       tareWeight: '~1.800 kg — 3.800 kg',
-      coolingUnits: 'Ön Teleskopik Hidrolik Silindir (Hyva / Hidromas)'
+      coolingUnits: 'Ön teleskopik hidrolik silindir (Hyva / Hidromas)'
     },
     recommendedChassis: [
-      { name: 'Daily 35C16 (3450/3750 mm Çift Teker)', note: 'Şehir içi dar sokak kum, çakıl ve tadilat hafriyatı' },
-      { name: 'T-Way 10 Teker (6x4 460/540 BG)', note: '26 Ton Karayolları / 41 Ton Şantiye GVW, 16-18 m³ Hardox Damper' },
-      { name: 'T-Way 12 Teker (8x4 460/540 BG)', note: '32 Ton Karayolları / 50 Ton GVW, 22-24 m³ Ağır Kaya Damperi' }
+      { name: 'Daily 35C16 (3450/3750 mm çift teker)', note: 'Şehir içi dar sokak kum, çakıl ve tadilat hafriyatı' },
+      { name: 'T-Way 10 Teker (6x4 460/540 BG)', note: '26 ton karayolları / 41 ton şantiye GVW, 16-18 m³ Hardox damper' },
+      { name: 'T-Way 12 Teker (8x4 460/540 BG)', note: '32 ton karayolları / 50 ton GVW, 22-24 m³ ağır kaya damperi' }
     ],
     features: [
-      'Taban 5 mm, Yanlar 4 mm Hardox 450 Aşınmaz Çelik',
-      'Otomatik Pnömatik Açılır / Kapanır Arka Kapak',
-      'Kabin Koruma Siperliği ve Yan Koruma Bariyerleri',
-      'Devrilme Emniyetli Çift Hızlı Hidrolik Valf Sistemi'
+      'Taban 5 mm, yanlar 4 mm Hardox 450 aşınmaz çelik',
+      'Otomatik pnömatik açılır / kapanır arka kapak',
+      'Kabin koruma siperliği ve yan koruma bariyerleri',
+      'Devrilme emniyetli çift hızlı hidrolik valf sistemi'
     ]
   },
   {
     id: 'kapali_kutu',
-    title: 'Kapalı Kutu & Kargo Kasası (Alüminyum / Sac)',
+    title: 'Kapalı kutu & kargo kasası (alüminyum / sac)',
     icon: '',
-    badge: 'Kargo, Mobilya & E-Ticaret',
-    sectors: ['Kargo & Dağıtım', 'Mobilya & Beyaz Eşya', 'Tekstil & Konfeksiyon', 'Kuru Gıda & Toptan Dağıtım', 'Elektronik & Ambalaj'],
+    badge: 'Kargo, mobilya & e-ticaret',
+    sectors: ['Kargo & dağıtım', 'Mobilya & beyaz eşya', 'Tekstil & konfeksiyon', 'Kuru gıda & toptan dağıtım', 'Elektronik & ambalaj'],
     desc: 'Hafif alüminyum veya dayanıklı sac gövde. Şehir içi ve şehirlerarası taşımacılıkta yüksek yük hacmi ve tam kapalı güvenlik sağlar.',
     specs: {
       length: '3.80 m — 7.80 m',
       width: '2.15 m — 2.45 m',
       height: '2.10 m — 2.60 m',
-      pallets: '8 — 18 Euro Palet',
+      pallets: '8 — 18 Euro palet',
       tareWeight: '~600 kg — 1.200 kg',
-      coolingUnits: 'İsteğe Bağlı Hidrolik Arka Yükleme Kapağı (Lift)'
+      coolingUnits: 'İsteğe bağlı hidrolik arka yükleme kapağı (lift)'
     },
     recommendedChassis: [
       { name: 'Daily 35S16 (3750/4100 mm)', note: 'Kargo ve e-ticaret, B sınıfı ehliyet, şehir içi serbest' },
-      { name: 'Daily 35C16 (4100 mm Çift Teker)', note: 'Mobilya ve ağır koli dağıtımında yüksek mukavemet' },
+      { name: 'Daily 35C16 (4100 mm çift teker)', note: 'Mobilya ve ağır koli dağıtımında yüksek mukavemet' },
       { name: 'Daily 72C16 (5100 mm)', note: 'Dev hacim, 6.20 m kasa boyu, paletli mobilya sevkiyatı' },
       { name: 'Eurocargo ML 150E / 160E', note: '18 palet kapasitesi, 7.80 m kasa, tekstil ve zincir dağıtım' }
     ],
     features: [
-      'Alüminyum Geçme Paneller veya Fiberglas Gövde',
-      'Suya Dayanıklı Kaymaz Plywood Taban (21 mm)',
-      'İki Taraflı Yük Bağlama Rayları ve Askı Boruları',
-      'Çift Kanat Açılır 270° Arka Kapı ve Yan Servis Kapısı'
+      'Alüminyum geçme paneller veya fiberglas gövde',
+      'Suya dayanıklı kaymaz plywood taban (21 mm)',
+      'İki taraflı yük bağlama rayları ve askı boruları',
+      'Çift kanat açılır 270° arka kapı ve yan servis kapısı'
     ]
   },
   {
     id: 'kayar_perde',
-    title: 'Kayar Perde & Tente Kasa (Hızlı Yükleme)',
+    title: 'Kayar perde & tente kasa (hızlı yükleme)',
     icon: '',
-    badge: 'Çift Taraflı Forklift Yükleme',
-    sectors: ['İçecek & Meşrubat', 'Paletli Ürün Lojistiği', 'Çimento & Alçı Çuvalları', 'Oluklu Mukavva & Koli', 'Tarımsal Gübre & Tohum'],
+    badge: 'Çift taraflı forklift yükleme',
+    sectors: ['İçecek & meşrubat', 'Paletli ürün lojistiği', 'Çimento & alçı çuvalları', 'Oluklu mukavva & koli', 'Tarımsal gübre & tohum'],
     desc: 'İki yandan ve tavandan saniyeler içinde forklift ile yükleme imkanı. Gerdirme cırcırlı dayanıklı PVC branda ve alüminyum yan çıtalar.',
     specs: {
       length: '4.50 m — 8.20 m',
       width: '2.25 m — 2.50 m',
       height: '2.20 m — 2.70 m',
-      pallets: '10 — 20 Euro Palet',
+      pallets: '10 — 20 Euro palet',
       tareWeight: '~750 kg — 1.400 kg',
-      coolingUnits: 'Kayar Tavan & Sabit/Kayar Alüminyum Dikmeler'
+      coolingUnits: 'Kayar tavan & sabit/kayar alüminyum dikmeler'
     },
     recommendedChassis: [
       { name: 'Daily 35C16 (4100 mm)', note: 'Şehir içi paletli içecek ve market sevkiyatı' },
       { name: 'Daily 72C16 (4750/5100 mm)', note: '10-12 Euro Palet, paletli un ve yem dağıtımı' },
       { name: 'Eurocargo ML 160 E 32P (5670 mm)', note: '18-20 Palet, havalı süspansiyon, 11 ton net yük' },
-      { name: 'Eurocargo 10 Teker (6x2)', note: '22 Palet, 8.40 m dev kasa, 16 ton net taşıma' }
+      { name: 'Eurocargo 10 teker (6x2)', note: '22 Palet, 8.40 m dev kasa, 16 ton net taşıma' }
     ],
     features: [
-      '900 gr/m² Alev Yürümez Ağır Hizmet Branda',
-      'İki Yandan Bağımsız Gerdirme Mekanizması',
-      'Alüminyum Baba Dikmeleri ve Yük Emniyet Çıtaları',
-      'İsteğe Göre Açılabilir Arka Sac Kapaklar'
+      '900 gr/m² alev yürümez ağır hizmet branda',
+      'İki yandan bağımsız gerdirme mekanizması',
+      'Alüminyum baba dikmeleri ve yük emniyet çıtaları',
+      'İsteğe göre açılabilir arka sac kapaklar'
     ]
   },
   {
     id: 'acik_sac',
-    title: 'Açık Sac & Ahşap İlave Kasa',
+    title: 'Açık sac & ahşap ilave kasa',
     icon: '',
-    badge: 'İnşaat, Profil & Tarım',
-    sectors: ['Demir & Profil Satıcıları', 'İnşaat Malzemeleri & Nalbur', 'Çeltik, Buğday & Tarım', 'Kereste & Ahşap Malzeme', 'Tuğla & Briket Dağıtım'],
+    badge: 'İnşaat, profil & tarım',
+    sectors: ['Demir & profil satıcıları', 'İnşaat malzemeleri & nalbur', 'Çeltik, buğday & tarım', 'Kereste & ahşap malzeme', 'Tuğla & briket dağıtım'],
     desc: 'Açılabilir yan ve arka sac kapaklar, demonte babalar ve isteğe bağlı ahşap/sac ilaveler. Vinçli veya açık yüklemelere uygun esnek yapı.',
     specs: {
       length: '3.60 m — 7.50 m',
       width: '2.10 m — 2.45 m',
       height: '0.40 m — 0.80 m (İlave Dahil)',
-      pallets: 'Serbest Yükleme',
+      pallets: 'Serbest yükleme',
       tareWeight: '~450 kg — 1.000 kg',
-      coolingUnits: 'Ön Kabin Koruma Korkuluğu & Merdiven'
+      coolingUnits: 'Ön kabin koruma korkuluğu & merdiven'
     },
     recommendedChassis: [
       { name: 'Daily 35S16 (3450/3750 mm)', note: 'Nalbur, hırdavat ve hafif inşaat malzemesi (B Ehliyet)' },
-      { name: 'Daily 35C16 (3750/4100 mm Çift Teker)', note: 'Demir, çimento, seramik gibi ağır yükler' },
+      { name: 'Daily 35C16 (3750/4100 mm çift teker)', note: 'Demir, çimento, seramik gibi ağır yükler' },
       { name: 'Daily 72C16 (4350/4750 mm)', note: '4.8 Ton net taşıma, 5.50 metre boy profil demir' },
       { name: 'Eurocargo 120E / 150E / 160E', note: 'Ağır inşaat, kereste ve tarımsal çuval sevkiyatı' }
     ],
     features: [
-      'Pres Baskılı Mukavemetli Sac Kapaklar',
-      'Taban Baklavalı Sac veya Kaymaz Plywood',
-      'Kasa İçi Gömme Yük Sabitleme Mapaları',
-      'Çift Kilitli Emniyet Mandalları'
+      'Pres baskılı mukavemetli sac kapaklar',
+      'Taban baklavalı sac veya kaymaz plywood',
+      'Kasa içi gömme yük sabitleme mapaları',
+      'Çift kilitli emniyet mandalları'
     ]
   },
   {
     id: 'oto_kurtarma',
-    title: 'Kayar Kasa Platform (Oto Kurtarma / Çekici)',
+    title: 'Kayar kasa platform (oto kurtarma / çekici)',
     icon: '',
-    badge: '7/24 Yol Yardım & Araç Nakliyesi',
-    sectors: ['Oto Çekici & Kurtarma', 'Yetkili Servis Filoları', 'Rent a Car Taşıma', 'Sıfır Araç Bayi Sevkiyatı', 'Trafik & Otopark İşletmeleri'],
+    badge: '7/24 yol yardım & araç nakliyesi',
+    sectors: ['Oto çekici & kurtarma', 'Yetkili servis filoları', 'Rent a Car taşıma', 'Sıfır araç bayi sevkiyatı', 'Trafik & otopark işletmeleri'],
     desc: 'Hidrolik kayar platform gövde, güçlü elektrikli/hidrolik çeki vinci, açılır rampa ve isteğe bağlı çiftli taşıma için gözlük aparatı.',
     specs: {
       length: '5.20 m — 6.50 m',
       width: '2.20 m — 2.35 m',
-      height: 'Alçak Yükleme Açısı (8°-10°)',
-      pallets: '1 veya 2 Binek Araç / SUV',
+      height: 'Alçak yükleme açısı (8°-10°)',
+      pallets: '1 veya 2 binek araç / SUV',
       tareWeight: '~1.200 kg — 1.600 kg',
-      coolingUnits: '4.500 — 6.000 kg Tambur Vinç (Warn / ComeUp)'
+      coolingUnits: '4.500 — 6.000 kg tambur vinç (Warn / ComeUp)'
     },
     recommendedChassis: [
-      { name: 'Daily 35C16 (4100 mm Çift Teker)', note: 'Şehir içi kıvrak kurtarıcı, B ehliyet, 1 binek araç taşıma' },
+      { name: 'Daily 35C16 (4100 mm çift teker)', note: 'Şehir içi kıvrak kurtarıcı, B ehliyet, 1 binek araç taşıma' },
       { name: 'Daily 72C16 (4750/5100 mm)', note: 'Gözlüklü çift araç taşıma, SUV ve minibüs kurtarma gücü' },
       { name: 'Eurocargo 100E / 120E', note: 'Ağır ticari, minibüs ve uzun yol filo araç taşımacılığı' }
     ],
     features: [
-      'Alçak Yükleme Açısı Sayesinde Spor Araçlarda Dahi Tampon Sürtmez',
-      'Uzaktan Kumandalı Hidrolik Platform & Vinç Kontrolü',
-      'LED Tepe Çakarları ve Gece Çalışma Projektörleri',
-      'Tekerlek Sabitleme Takozları ve Özel Spanzet Kuşakları'
+      'Alçak yükleme açısı sayesinde spor araçlarda dahi tampon sürtmez',
+      'Uzaktan kumandalı hidrolik platform & vinç kontrolü',
+      'LED tepe çakarları ve gece çalışma projektörleri',
+      'Tekerlek sabitleme takozları ve özel spanzet kuşakları'
     ]
   }
 ];
@@ -198,11 +198,11 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
         gap: '12px'
       }}>
         <div>
-          <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 800, letterSpacing: '0.8px' }}>
             TSE & sanayi bakanlığı projeli üst yapı
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '4px 0 2px', color: '#fff' }}>
-            IVECO Kasa & Üst Yapı Çözümleri Rehberi
+            IVECO kasa & üst yapı çözümleri rehberi
           </h2>
           <p style={{ fontSize: '13px', color: '#94a3b8', margin: 0 }}>
             İşinize özel kasa tipini seçin; ölçüleri, taşıma hacmini ve en uyumlu IVECO şasilerini anahtar teslim inceleyin.
@@ -216,7 +216,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
           textAlign: 'right'
         }}>
           <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>Anahtar teslim</div>
-          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Ruhsata İşli & Garantili</div>
+          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Ruhsata işli & garantili</div>
         </div>
       </div>
 
@@ -288,13 +288,13 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
               boxShadow: '0 4px 14px rgba(34, 197, 94, 0.35)'
             }}
           >
-            <FiMessageSquare size={15} /> Bu Kasa İçin Teklif Al
+            <FiMessageSquare size={15} /> Bu kasa için teklif al
           </button>
         </div>
 
         {/* Suitable Sectors */}
         <div style={{ marginBottom: '18px' }}>
-          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
+          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, marginBottom: '6px' }}>
             En çok tercih edilen sektörler
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -329,26 +329,26 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
           marginBottom: '20px'
         }}>
           <div>
-            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Önerilen Kasa Boyu:</div>
+            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Önerilen kasa boyu:</div>
             <div style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>{activeBody.specs.length}</div>
           </div>
           <div>
-            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Kasa Genişliği:</div>
+            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Kasa genişliği:</div>
             <div style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>{activeBody.specs.width}</div>
           </div>
           <div>
-            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Palet / Hacim Kapasitesi:</div>
+            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Palet / hacim kapasitesi:</div>
             <div style={{ fontSize: '14px', fontWeight: 800, color: '#38bdf8', marginTop: '2px' }}>{activeBody.specs.pallets}</div>
           </div>
           <div>
-            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Kasa Dara Ağırlığı:</div>
+            <div style={{ fontSize: '11px', color: '#94a3b8' }}>Kasa dara ağırlığı:</div>
             <div style={{ fontSize: '14px', fontWeight: 800, color: '#fbbf24', marginTop: '2px' }}>{activeBody.specs.tareWeight}</div>
           </div>
         </div>
 
         {/* Recommended IVECO Chassis Models */}
         <div style={{ marginBottom: '18px' }}>
-          <div style={{ fontSize: '12px', color: '#4ade80', fontWeight: 800, textTransform: 'uppercase', marginBottom: '8px' }}>
+          <div style={{ fontSize: '12px', color: '#4ade80', fontWeight: 800, marginBottom: '8px' }}>
             Bu kasa için en uyumlu IVECO şasileri
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '10px' }}>
@@ -375,7 +375,7 @@ export default function BodyStructureTab({ onSelectBody, onDirectWhatsApp, sales
 
         {/* Key Features Bullet points */}
         <div>
-          <div style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 800, textTransform: 'uppercase', marginBottom: '6px' }}>
+          <div style={{ fontSize: '12px', color: '#cbd5e1', fontWeight: 800, marginBottom: '6px' }}>
             Öne çıkan donanım ve kalite standartları
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '6px' }}>

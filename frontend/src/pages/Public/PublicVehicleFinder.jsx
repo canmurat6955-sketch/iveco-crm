@@ -46,7 +46,7 @@ import BodyworkExamplesGallery from '../../components/Portal/BodyworkExamplesGal
 
 // ── RESMİ SATIŞ SORUMLUSU BİLGİLERİ ─────────────────────────────
 const SALES_REP = {
-  name: 'Satış Sorumlusu Can Murat',
+  name: 'Satış sorumlusu Can Murat',
   title: 'IVECO ERC Samsun Otomotiv',
   dealership: 'IVECO ERC Samsun Otomotiv',
   dealershipShort: 'IVECO ERC Samsun',
@@ -60,39 +60,39 @@ const SALES_REP = {
 
 // Sektör Seçenekleri
 const SECTORS = [
-  { id: 'hafriyat_santiye', icon: '', label: 'Hafriyat, Damper & Şantiye', desc: 'T-Way 10 & 12 teker, kaya, maden, agrega ve hazır beton' },
-  { id: 'gida_frigo', icon: '', label: 'Soğuk Zincir & Gıda', desc: 'Et, süt, tavuk, dondurma, peynir ve medikal' },
-  { id: 'kargo_dagitim', icon: '', label: 'Kargo & Dağıtım', desc: 'Şehir içi koli, e-ticaret, mobilya, beyaz eşya' },
-  { id: 'insaat_malzeme', icon: '', label: 'İnşaat & Nalbur', desc: 'Demir, çimento, kereste, hırdavat, agrega' },
-  { id: 'tarim_yem', icon: '', label: 'Tarım, Un & Yem', desc: 'Çeltik, un çuvalı, fındık, tohum ve gübre' },
-  { id: 'oto_kurtarma', icon: '', label: 'Oto Kurtarma', desc: '7/24 kayar kasa araç taşıma ve yol yardım' },
-  { id: 'agir_nakliye', icon: '', label: 'Ağır Vasıta & Çekici', desc: 'Şehirlerarası ve uluslararası tır taşımacılığı' }
+  { id: 'hafriyat_santiye', icon: '', label: 'Hafriyat, damper & şantiye', desc: 'T-Way 10 & 12 teker, kaya, maden, agrega ve hazır beton' },
+  { id: 'gida_frigo', icon: '', label: 'Soğuk zincir & gıda', desc: 'Et, süt, tavuk, dondurma, peynir ve medikal' },
+  { id: 'kargo_dagitim', icon: '', label: 'Kargo & dağıtım', desc: 'Şehir içi koli, e-ticaret, mobilya, beyaz eşya' },
+  { id: 'insaat_malzeme', icon: '', label: 'İnşaat & nalbur', desc: 'Demir, çimento, kereste, hırdavat, agrega' },
+  { id: 'tarim_yem', icon: '', label: 'Tarım, un & yem', desc: 'Çeltik, un çuvalı, fındık, tohum ve gübre' },
+  { id: 'oto_kurtarma', icon: '', label: 'Oto kurtarma', desc: '7/24 kayar kasa araç taşıma ve yol yardım' },
+  { id: 'agir_nakliye', icon: '', label: 'Ağır vasıta & çekici', desc: 'Şehirlerarası ve uluslararası tır taşımacılığı' }
 ];
 
 // Hızlı Tonaj Seçenekleri
 const QUICK_TONNAGES = [
-  { id: '1_5_ton', label: '1.5 Ton', payloadKg: 1500, badge: 'B Ehliyet Kamyonet', desc: 'Otomobil ehliyeti, takografsız, şehir içine 7/24 serbest' },
-  { id: '3_5_ton', label: '3.5 Ton', payloadKg: 3500, badge: 'B Ehliyet / Çift Teker', desc: '3.5 Ton kamyonet dayanımı, B sınıfı ehliyet, şehir içi serbest dağıtım' },
-  { id: '4_8_ton', label: '4.8 Ton', payloadKg: 4800, badge: 'Daily 72C Kamyon', desc: '7.970 kg kantar geçeri, sınıfının en yüksek net yükü' },
+  { id: '1_5_ton', label: '1.5 Ton', payloadKg: 1500, badge: 'B ehliyet kamyonet', desc: 'Otomobil ehliyeti, takografsız, şehir içine 7/24 serbest' },
+  { id: '3_5_ton', label: '3.5 Ton', payloadKg: 3500, badge: 'B ehliyet / çift teker', desc: '3.5 Ton kamyonet dayanımı, B sınıfı ehliyet, şehir içi serbest dağıtım' },
+  { id: '4_8_ton', label: '4.8 Ton', payloadKg: 4800, badge: 'Daily 72C kamyon', desc: '7.970 kg kantar geçeri, sınıfının en yüksek net yükü' },
   { id: '6_5_ton', label: '6.5 Ton', payloadKg: 6500, badge: 'Eurocargo 100E', desc: '10.875 kg kantar geçeri, şehirlerarası ve bölge dağıtım' },
   { id: '8_0_ton', label: '8.0 Ton', payloadKg: 8000, badge: 'Eurocargo 120E', desc: '12.950 kg kantar geçeri, 6.50 metreye kadar kasa' },
   { id: '10_5_ton', label: '10.5 Ton', payloadKg: 10500, badge: 'Eurocargo 150E', desc: '16.060 kg kantar geçeri, 7.50 metreye kadar dev kasa' },
   { id: '11_0_ton', label: '11.0 Ton', payloadKg: 11000, badge: 'Eurocargo 160', desc: '17.080 kg kantar geçeri, havalı süspansiyon, 320 BG' },
-  { id: '16_0_ton', label: '16.0 Ton (10 Teker Yol)', payloadKg: 16000, badge: 'Eurocargo 10 Teker', desc: '26.000 kg kantar geçeri, 3 dingil 10 teker, 16 ton net yük, 8.40m dev kasa' },
-  { id: '18_0_ton', label: '18.0 Ton (10T T-Way)', payloadKg: 18000, badge: 'T-Way 10 Teker 6x4', desc: '26.000 kg kantar / 41 Ton GVW, 460/540 BG Cursor 13, Hardox Damper' },
+  { id: '16_0_ton', label: '16.0 ton (10 teker yol)', payloadKg: 16000, badge: 'Eurocargo 10 teker', desc: '26.000 kg kantar geçeri, 3 dingil 10 teker, 16 ton net yük, 8.40m dev kasa' },
+  { id: '18_0_ton', label: '18.0 Ton (10T T-Way)', payloadKg: 18000, badge: 'T-Way 10 Teker 6x4', desc: '26.000 kg kantar / 41 ton GVW, 460/540 BG Cursor 13, Hardox damper' },
   { id: '24_0_ton', label: '24.0 Ton (12T T-Way)', payloadKg: 24000, badge: 'T-Way 12 Teker 8x4', desc: '32.000 kg kantar / 50 Ton GVW, 4 aks çift çeker, 460/540 BG Cursor 13' },
-  { id: '25_0_ton', label: '25 Ton+ Çekici', payloadKg: 25000, badge: 'IVECO S-Way', desc: '40.000+ kg çekici katar ağırlığı, 13.60 dorse, 530 HP' },
+  { id: '25_0_ton', label: '25 ton+ çekici', payloadKg: 25000, badge: 'IVECO S-Way', desc: '40.000+ kg çekici katar ağırlığı, 13.60 dorse, 530 HP' },
 ];
 
 // Kasa Seçenekleri ve Dara Ağırlıkları
 const BODY_TYPES = [
-  { id: 'panelvan', icon: '', name: 'Fabrika Orijinal Sac Panelvan', tare: 0, desc: '12 m³, 16 m³ ve 18 m³ orijinal sac kargo gövde (Ek kasa maliyetsiz)' },
-  { id: 'damper', icon: '', name: 'Damper Kasa (Hardox Hafriyat)', tare: 2500, desc: 'Kum, çakıl, hafriyat, kaya, agrega ve dökme malzeme' },
-  { id: 'frigo', icon: '', name: 'Frigorifik Soğutuculu Kasa', tare: 1100, desc: '-18°C dondurucu veya +4°C taze gıda taşımacılığı' },
-  { id: 'kapali_kutu', icon: '', name: 'Kapalı Kutu / Kargo Kasası', tare: 650, desc: 'Mobilya, tekstil, koli ve kuru gıda taşımacılığı' },
-  { id: 'acik_sac', icon: '', name: 'Açık Sac / Ahşap İlave Kasa', tare: 500, desc: 'Demir, profil, inşaat malzemesi ve paletli yük' },
-  { id: 'kayar_perde', icon: '', name: 'Kayar Perde / Tente Kasa', tare: 750, desc: 'Hızlı yan yükleme, paletli kargo ve içecek sevkiyatı' },
-  { id: 'oto_kurtarma', icon: '', name: 'Kayar Kasa Platform', tare: 1200, desc: 'Araç taşıma, vinç ve oto çekici üstyapısı' }
+  { id: 'panelvan', icon: '', name: 'Fabrika orijinal sac panelvan', tare: 0, desc: '12 m³, 16 m³ ve 18 m³ orijinal sac kargo gövde (Ek kasa maliyetsiz)' },
+  { id: 'damper', icon: '', name: 'Damper kasa (Hardox hafriyat)', tare: 2500, desc: 'Kum, çakıl, hafriyat, kaya, agrega ve dökme malzeme' },
+  { id: 'frigo', icon: '', name: 'Frigorifik soğutuculu kasa', tare: 1100, desc: '-18°C dondurucu veya +4°C taze gıda taşımacılığı' },
+  { id: 'kapali_kutu', icon: '', name: 'Kapalı kutu / kargo kasası', tare: 650, desc: 'Mobilya, tekstil, koli ve kuru gıda taşımacılığı' },
+  { id: 'acik_sac', icon: '', name: 'Açık sac / ahşap ilave kasa', tare: 500, desc: 'Demir, profil, inşaat malzemesi ve paletli yük' },
+  { id: 'kayar_perde', icon: '', name: 'Kayar perde / tente kasa', tare: 750, desc: 'Hızlı yan yükleme, paletli kargo ve içecek sevkiyatı' },
+  { id: 'oto_kurtarma', icon: '', name: 'Kayar kasa platform', tare: 1200, desc: 'Araç taşıma, vinç ve oto çekici üstyapısı' }
 ];
 
 // IVECO Resmi Araç Kataloğu (Doğrudan Seçim ve Çoklu Öneriler İçin)
@@ -102,30 +102,30 @@ const VEHICLE_CATALOG = [
     key: 'panelvan_12',
     category: 'panelvan',
     categoryLabel: 'Panelvan',
-    title: 'Daily 35S16 Panelvan 12 m³',
-    fullTitle: 'IVECO Daily 35S16 Panelvan (3520 Şasi - 12 m³)',
-    modelTitle: 'IVECO Daily 35S16 Panelvan (3520 Şasi - 12 m³)',
-    series: 'Daily 35S Panelvan',
+    title: 'Daily 35S16 panelvan 12 m³',
+    fullTitle: 'IVECO Daily 35S16 panelvan (3520 şasi - 12 m³)',
+    modelTitle: 'IVECO Daily 35S16 panelvan (3520 şasi - 12 m³)',
+    series: 'Daily 35S panelvan',
     wheelbase: '3520 mm (3520L H2)',
     payloadKg: 1350,
     volumeM3: 12,
-    badge: 'B Sınıfı • 3.5 Ton Kamyonet • 12 m³ Sac Gövde',
-    license: 'B Sınıfı (Otomobil Ehliyeti)',
+    badge: 'B sınıfı • 3.5 ton kamyonet • 12 m³ sac gövde',
+    license: 'B sınıfı (otomobil ehliyeti)',
     kantarLimit: 4130,
     unladenWeight: 2150,
     kantarStatus: 'exempt',
-    kantarTitle: '3.5 Ton Kamyonet Statüsünde (B Sınıfı Ehliyet)',
+    kantarTitle: '3.5 ton kamyonet statüsünde (B sınıfı ehliyet)',
     kantarDesc: '2.150 kg boş ağırlık (fabrika sac gövde dahil), 3.500 kg azami yüklü ağırlık kapasitesi. Şehir merkezine 7/24 takografsız serbest giriş.',
     dims: {
-      length: '354 cm (İç Yükleme)',
+      length: '354 cm (iç yükleme)',
       width: '174 cm (Davlumbaz: 132 cm)',
-      height: '190 cm (İç Tavan H2)',
+      height: '190 cm (iç tavan H2)',
       volume: '12.0 m³',
-      pallets: '4 - 5 Euro Palet'
+      pallets: '4 - 5 Euro palet'
     },
     pdfUrl: '/specs/daily-kamyonet-35s-35c.pdf',
     pdfName: 'DAILY PANELVAN 12M3 TEKNİK FÖY.pdf',
-    priceRange: '2.150.000 TL (Peşin) / 2.340.000 TL (Kampanyalı)',
+    priceRange: '2.150.000 TL (peşin) / 2.340.000 TL (kampanyalı)',
     campaignPriceText: '2.340.000 TL',
     cashPriceText: '2.150.000 TL',
     cashDiscountText: '190.000 TL',
@@ -136,30 +136,30 @@ const VEHICLE_CATALOG = [
     key: 'panelvan_16',
     category: 'panelvan',
     categoryLabel: 'Panelvan',
-    title: 'Daily 35S16 Panelvan 16 m³',
-    fullTitle: 'IVECO Daily 35S16 Panelvan (4100 Şasi - 16 m³)',
-    modelTitle: 'IVECO Daily 35S16 Panelvan (4100 Şasi - 16 m³)',
-    series: 'Daily 35S Panelvan',
+    title: 'Daily 35S16 panelvan 16 m³',
+    fullTitle: 'IVECO Daily 35S16 panelvan (4100 şasi - 16 m³)',
+    modelTitle: 'IVECO Daily 35S16 panelvan (4100 şasi - 16 m³)',
+    series: 'Daily 35S panelvan',
     wheelbase: '4100 mm (4100L H2)',
     payloadKg: 1250,
     volumeM3: 16,
-    badge: 'B Sınıfı • 3.5 Ton Kamyonet • 16 m³ Sac Gövde',
-    license: 'B Sınıfı (Otomobil Ehliyeti)',
+    badge: 'B sınıfı • 3.5 ton kamyonet • 16 m³ sac gövde',
+    license: 'B sınıfı (otomobil ehliyeti)',
     kantarLimit: 4130,
     unladenWeight: 2280,
     kantarStatus: 'exempt',
-    kantarTitle: '3.5 Ton Kamyonet Statüsünde (B Sınıfı Ehliyet)',
+    kantarTitle: '3.5 ton kamyonet statüsünde (B sınıfı ehliyet)',
     kantarDesc: '2.280 kg boş ağırlık, 3.500 kg azami yüklü ağırlık kapasitesi. 4.68 metre iç yükleme boyu ile kargo ve şehir içi e-ticaret dağıtımında standart belirleyici.',
     dims: {
-      length: '468 cm (İç Yükleme)',
+      length: '468 cm (iç yükleme)',
       width: '174 cm (Davlumbaz: 132 cm)',
-      height: '190 cm (İç Tavan H2)',
+      height: '190 cm (iç tavan H2)',
       volume: '16.0 m³',
-      pallets: '5 - 6 Euro Palet'
+      pallets: '5 - 6 Euro palet'
     },
     pdfUrl: '/specs/daily-kamyonet-35s-35c.pdf',
     pdfName: 'DAILY PANELVAN 16M3 TEKNİK FÖY.pdf',
-    priceRange: '2.180.000 TL (Peşin) / 2.370.000 TL (Kampanyalı)',
+    priceRange: '2.180.000 TL (peşin) / 2.370.000 TL (kampanyalı)',
     campaignPriceText: '2.370.000 TL',
     cashPriceText: '2.180.000 TL',
     cashDiscountText: '190.000 TL',
@@ -170,30 +170,30 @@ const VEHICLE_CATALOG = [
     key: 'panelvan_18',
     category: 'panelvan',
     categoryLabel: 'Panelvan',
-    title: 'Daily 35C16 Panelvan 18 m³ (Çift Teker)',
-    fullTitle: 'IVECO Daily 35C16 Panelvan (4100 Şasi - 18 m³ Çift Teker)',
-    modelTitle: 'IVECO Daily 35C16 Panelvan (4100 Şasi - 18 m³ Çift Teker)',
-    series: 'Daily 35C Panelvan',
-    wheelbase: '4100 mm (4100L H3 Süper Yüksek Tavan)',
+    title: 'Daily 35C16 panelvan 18 m³ (çift teker)',
+    fullTitle: 'IVECO Daily 35C16 panelvan (4100 şasi - 18 m³ çift teker)',
+    modelTitle: 'IVECO Daily 35C16 panelvan (4100 şasi - 18 m³ çift teker)',
+    series: 'Daily 35C panelvan',
+    wheelbase: '4100 mm (4100L H3 süper yüksek tavan)',
     payloadKg: 1350,
     volumeM3: 18,
-    badge: 'B Sınıfı • Çift Teker • 18 m³ Dev Hacim',
-    license: 'B Sınıfı (Kamyonet Ruhsatlı)',
+    badge: 'B sınıfı • Çift teker • 18 m³ dev hacim',
+    license: 'B sınıfı (kamyonet ruhsatlı)',
     kantarLimit: 4130,
     unladenWeight: 2380,
     kantarStatus: 'exempt',
-    kantarTitle: '3.5 Ton Kamyonet Statüsünde (B Sınıfı Ehliyet)',
+    kantarTitle: '3.5 ton kamyonet statüsünde (B sınıfı ehliyet)',
     kantarDesc: '2.380 kg boş ağırlık, 3.500 kg azami yüklü ağırlık kapasitesi. Çift arka tekerlek dayanımı ve 2.10 m iç tavan yüksekliğiyle 18 m³ dev yükleme hacmi.',
     dims: {
-      length: '468 cm (İç Yükleme)',
+      length: '468 cm (iç yükleme)',
       width: '174 cm (Davlumbaz: 103 cm)',
-      height: '210 cm (İç Tavan H3 Süper Yüksek)',
-      volume: '18.0 m³ Dev Hacim',
-      pallets: '6 Euro Palet'
+      height: '210 cm (iç tavan H3 süper yüksek)',
+      volume: '18.0 m³ dev hacim',
+      pallets: '6 Euro palet'
     },
     pdfUrl: '/specs/daily-kamyonet-35s-35c.pdf',
     pdfName: 'DAILY PANELVAN 18M3 ÇİFT TEKER TEKNİK FÖY.pdf',
-    priceRange: '2.340.000 TL (Peşin) / 2.530.000 TL (Kampanyalı)',
+    priceRange: '2.340.000 TL (peşin) / 2.530.000 TL (kampanyalı)',
     campaignPriceText: '2.530.000 TL',
     cashPriceText: '2.340.000 TL',
     cashDiscountText: '190.000 TL',
@@ -206,30 +206,30 @@ const VEHICLE_CATALOG = [
     key: 'chassis_35s',
     category: 'kamyonet',
     categoryLabel: 'Kamyonet (B)',
-    title: 'Daily 35S16 Tek Teker Şasi',
-    fullTitle: 'IVECO Daily 35S16 Tek Teker Şasi (3450 / 3750 mm)',
-    modelTitle: 'IVECO Daily 35S16 Tek Teker Şasi (3450 / 3750 mm)',
+    title: 'Daily 35S16 tek teker şasi',
+    fullTitle: 'IVECO Daily 35S16 tek teker şasi (3450 / 3750 mm)',
+    modelTitle: 'IVECO Daily 35S16 tek teker şasi (3450 / 3750 mm)',
     series: 'Daily 35S',
     wheelbase: '3450 - 3750 mm',
     payloadKg: 1500,
     volumeM3: 16,
-    badge: 'B Sınıfı • 3.5 Ton Kamyonet • Şehir İçi Serbest',
-    license: 'B Sınıfı (Otomobil Ehliyeti)',
+    badge: 'B sınıfı • 3.5 ton kamyonet • Şehir içi serbest',
+    license: 'B sınıfı (otomobil ehliyeti)',
     kantarLimit: 4130,
     unladenWeight: 2000,
     kantarStatus: 'exempt',
-    kantarTitle: '3.5 Ton Kamyonet Statüsünde (B Sınıfı Ehliyet)',
+    kantarTitle: '3.5 ton kamyonet statüsünde (B sınıfı ehliyet)',
     kantarDesc: '2.000 kg şasi boş ağırlığı (üstyapı/kasa ağırlığı hariç), 3.500 kg azami yüklü ağırlık, şehir merkezine 7/24 takografsız serbest giriş. 3.50m - 4.30m kasa seçeneği.',
     dims: {
       length: '350 - 430 cm (Önerilen: 410 cm)',
       width: '215 - 235 cm (Önerilen: 215 cm)',
       height: '160 - 300 cm (Önerilen: 200 cm)',
       volume: '16.0 m³',
-      pallets: '8 Euro Palet'
+      pallets: '8 Euro palet'
     },
     pdfUrl: '/specs/daily-kamyonet-35s-35c.pdf',
     pdfName: 'DAILY KAMYONET TEKNİK FÖY .pdf',
-    priceRange: '1.925.000 TL (Peşin) / 2.115.000 TL (Kampanyalı)',
+    priceRange: '1.925.000 TL (peşin) / 2.115.000 TL (kampanyalı)',
     campaignPriceText: '2.115.000 TL',
     cashPriceText: '1.925.000 TL',
     cashDiscountText: '190.000 TL',
@@ -240,26 +240,26 @@ const VEHICLE_CATALOG = [
     key: 'chassis_35c',
     category: 'kamyonet',
     categoryLabel: 'Kamyonet (B)',
-    title: 'Daily 35C16 Çift Teker Şasi',
-    fullTitle: 'IVECO Daily 35C16 Çift Teker Şasi (3450 / 3750 / 4100 mm)',
-    modelTitle: 'IVECO Daily 35C16 Çift Teker Şasi (3450 / 3750 / 4100 mm)',
+    title: 'Daily 35C16 çift teker şasi',
+    fullTitle: 'IVECO Daily 35C16 çift teker şasi (3450 / 3750 / 4100 mm)',
+    modelTitle: 'IVECO Daily 35C16 çift teker şasi (3450 / 3750 / 4100 mm)',
     series: 'Daily 35C',
     wheelbase: '3450 - 4100 mm',
     payloadKg: 1500,
     volumeM3: 20,
-    badge: 'B Sınıfı • 3.5 Ton Kamyonet • Çift Teker Dayanımı',
-    license: 'B Sınıfı (Otomobil Ehliyeti)',
+    badge: 'B sınıfı • 3.5 ton kamyonet • Çift teker dayanımı',
+    license: 'B sınıfı (otomobil ehliyeti)',
     kantarLimit: 4130,
     unladenWeight: 2200,
     kantarStatus: 'exempt',
-    kantarTitle: '3.5 Ton Kamyonet Statüsünde (B Sınıfı Ehliyet)',
+    kantarTitle: '3.5 ton kamyonet statüsünde (B sınıfı ehliyet)',
     kantarDesc: '2.200 kg şasi boş ağırlığı (üstyapı/kasa ağırlığı hariç), 3.500 kg azami yüklü ağırlık. Çift tekerlekli C-profil ağır hizmet şasisi sayesinde yüksek taşıma mukavemetine sahiptir.',
     dims: {
       length: '350 - 480 cm (Önerilen: 430 cm)',
       width: '215 - 235 cm (Önerilen: 220 cm)',
       height: '160 - 300 cm (Önerilen: 210 cm)',
       volume: '20.0 m³',
-      pallets: '8 - 10 Euro Palet'
+      pallets: '8 - 10 Euro palet'
     },
     pdfUrl: '/specs/daily-kamyonet-35s-35c.pdf',
     pdfName: 'DAILY KAMYONET TEKNİK FÖY .pdf',
@@ -277,15 +277,15 @@ const VEHICLE_CATALOG = [
     key: 'truck_72c',
     category: 'kamyon',
     categoryLabel: 'Kamyon (C)',
-    title: 'Daily 70C16 / 72C16 Şasi Kamyon',
-    fullTitle: 'IVECO Daily 70C16 / 72C16 Şasi Kamyon (3750 / 4350 / 4750 mm)',
-    modelTitle: 'IVECO Daily 70C16 / 72C16 Şasi Kamyon (3750 / 4350 / 4750 mm)',
+    title: 'Daily 70C16 / 72C16 şasi kamyon',
+    fullTitle: 'IVECO Daily 70C16 / 72C16 şasi kamyon (3750 / 4350 / 4750 mm)',
+    modelTitle: 'IVECO Daily 70C16 / 72C16 şasi kamyon (3750 / 4350 / 4750 mm)',
     series: 'Daily 70C / 72C',
     wheelbase: '3750 - 4750 mm',
     payloadKg: 4800,
     volumeM3: 28,
-    badge: '7.970 kg Kantar • ~4.8 Ton Şasi Kapasitesi',
-    license: 'C Sınıfı Kamyon',
+    badge: '7.970 kg kantar • ~4.8 ton şasi kapasitesi',
+    license: 'C sınıfı kamyon',
     kantarLimit: 7970,
     unladenWeight: 2400,
     kantarStatus: 'safe',
@@ -296,11 +296,11 @@ const VEHICLE_CATALOG = [
       width: '215 - 235 cm (Önerilen: 225 cm)',
       height: '160 - 300 cm (Önerilen: 220 cm)',
       volume: '28.0 m³',
-      pallets: '12 - 14 Euro Palet'
+      pallets: '12 - 14 Euro palet'
     },
     pdfUrl: '/specs/daily-kamyon-70c-72c.pdf',
     pdfName: 'DAILY KAMYON TEKNİK FÖY.pdf',
-    priceRange: '2.390.000 TL (3750 Peşin) - 2.680.000 TL (4750 Peşin)',
+    priceRange: '2.390.000 TL (3750 peşin) - 2.680.000 TL (4750 peşin)',
     campaignPriceText: '2.500.000 TL - 3.060.000 TL',
     cashPriceText: '2.390.000 TL - 2.800.000 TL',
     cashDiscountText: '110.000 TL - 260.000 TL',
@@ -312,14 +312,14 @@ const VEHICLE_CATALOG = [
     category: 'kamyon',
     categoryLabel: 'Kamyon (C)',
     title: 'Eurocargo ML 100 E 19',
-    fullTitle: 'IVECO Eurocargo ML 100 E 19 (3690 mm Şasi)',
-    modelTitle: 'IVECO Eurocargo ML 100 E 19 (3690 mm Şasi)',
+    fullTitle: 'IVECO Eurocargo ML 100 E 19 (3690 mm şasi)',
+    modelTitle: 'IVECO Eurocargo ML 100 E 19 (3690 mm şasi)',
     series: 'Eurocargo 100E',
     wheelbase: '3690 mm',
     payloadKg: 6500,
     volumeM3: 35,
-    badge: '10.875 kg Kantar • 6.5 Ton Net Yük',
-    license: 'C Sınıfı Kamyon',
+    badge: '10.875 kg kantar • 6.5 ton net yük',
+    license: 'C sınıfı kamyon',
     kantarLimit: 10875,
     unladenWeight: 3680,
     kantarStatus: 'safe',
@@ -330,11 +330,11 @@ const VEHICLE_CATALOG = [
       width: '225 - 245 cm',
       height: '220 - 240 cm',
       volume: '35.0 m³',
-      pallets: '14 Euro Palet'
+      pallets: '14 Euro palet'
     },
     pdfUrl: '/specs/eurocargo-ml100e19.pdf',
     pdfName: 'ML 100 E 19 TEKNİK FÖY .pdf',
-    priceRange: '3.330.000 TL (Peşin) / 3.590.000 TL (Kampanyalı)',
+    priceRange: '3.330.000 TL (peşin) / 3.590.000 TL (kampanyalı)',
     campaignPriceText: '3.590.000 TL',
     cashPriceText: '3.330.000 TL',
     cashDiscountText: '260.000 TL',
@@ -346,14 +346,14 @@ const VEHICLE_CATALOG = [
     category: 'kamyon',
     categoryLabel: 'Kamyon (C)',
     title: 'Eurocargo ML 120 EL 19',
-    fullTitle: 'IVECO Eurocargo ML 120 EL 19 (3690 / 4185 mm Şasi)',
-    modelTitle: 'IVECO Eurocargo ML 120 EL 19 (3690 / 4185 mm Şasi)',
+    fullTitle: 'IVECO Eurocargo ML 120 EL 19 (3690 / 4185 mm şasi)',
+    modelTitle: 'IVECO Eurocargo ML 120 EL 19 (3690 / 4185 mm şasi)',
     series: 'Eurocargo 120E',
     wheelbase: '3690 - 4185 mm',
     payloadKg: 8000,
     volumeM3: 42,
-    badge: '12.950 kg Kantar • 8.0 Ton Net Yük',
-    license: 'C Sınıfı Kamyon',
+    badge: '12.950 kg kantar • 8.0 ton net yük',
+    license: 'C sınıfı kamyon',
     kantarLimit: 12950,
     unladenWeight: 4000,
     kantarStatus: 'safe',
@@ -364,11 +364,11 @@ const VEHICLE_CATALOG = [
       width: '225 - 245 cm',
       height: '225 - 250 cm',
       volume: '42.0 m³',
-      pallets: '14 - 16 Euro Palet'
+      pallets: '14 - 16 Euro palet'
     },
     pdfUrl: '/specs/eurocargo-ml120el19.pdf',
     pdfName: 'ML 120 EL 19 TEKNİK FÖY .pdf',
-    priceRange: '3.820.000 TL (Peşin) / 4.080.000 TL (Kampanyalı)',
+    priceRange: '3.820.000 TL (peşin) / 4.080.000 TL (kampanyalı)',
     campaignPriceText: '4.080.000 TL',
     cashPriceText: '3.820.000 TL',
     cashDiscountText: '260.000 TL',
@@ -380,14 +380,14 @@ const VEHICLE_CATALOG = [
     category: 'kamyon',
     categoryLabel: 'Kamyon (C)',
     title: 'Eurocargo ML 150 E 21 / 22',
-    fullTitle: 'IVECO Eurocargo ML 150 E 21 / 22 (4185 / 4455 / 5175 mm Şasi)',
-    modelTitle: 'IVECO Eurocargo ML 150 E 21 / 22 (4185 / 4455 / 5175 mm Şasi)',
+    fullTitle: 'IVECO Eurocargo ML 150 E 21 / 22 (4185 / 4455 / 5175 mm şasi)',
+    modelTitle: 'IVECO Eurocargo ML 150 E 21 / 22 (4185 / 4455 / 5175 mm şasi)',
     series: 'Eurocargo 150E',
     wheelbase: '4185 - 5175 mm',
     payloadKg: 10500,
     volumeM3: 48,
-    badge: '16.060 kg Kantar • ~10.5 Ton Şasi Kapasitesi',
-    license: 'C Sınıfı Kamyon',
+    badge: '16.060 kg kantar • ~10.5 ton şasi kapasitesi',
+    license: 'C sınıfı kamyon',
     kantarLimit: 16060,
     unladenWeight: 4750,
     kantarStatus: 'safe',
@@ -398,11 +398,11 @@ const VEHICLE_CATALOG = [
       width: '230 - 250 cm',
       height: '230 - 260 cm',
       volume: '48.0 m³',
-      pallets: '16 - 18 Euro Palet'
+      pallets: '16 - 18 Euro palet'
     },
     pdfUrl: '/specs/eurocargo-ml150e21.pdf',
     pdfName: 'ML 150 E 21 TEKNİK FÖY .pdf',
-    priceRange: '4.080.000 TL (Peşin) / 4.340.000 TL (Kampanyalı)',
+    priceRange: '4.080.000 TL (peşin) / 4.340.000 TL (kampanyalı)',
     campaignPriceText: '4.340.000 TL',
     cashPriceText: '4.080.000 TL',
     cashDiscountText: '260.000 TL',
@@ -414,14 +414,14 @@ const VEHICLE_CATALOG = [
     category: 'kamyon',
     categoryLabel: 'Kamyon (C)',
     title: 'Eurocargo ML 160 E 32P',
-    fullTitle: 'IVECO Eurocargo ML 160 E 32P (5670 mm Şasi)',
-    modelTitle: 'IVECO Eurocargo ML 160 E 32P (5670 mm Şasi)',
+    fullTitle: 'IVECO Eurocargo ML 160 E 32P (5670 mm şasi)',
+    modelTitle: 'IVECO Eurocargo ML 160 E 32P (5670 mm şasi)',
     series: 'Eurocargo 160',
     wheelbase: '5670 mm',
     payloadKg: 11000,
     volumeM3: 54,
-    badge: '17.080 kg Kantar • 11.0 Ton Net Yük',
-    license: 'C Sınıfı Kamyon',
+    badge: '17.080 kg kantar • 11.0 ton net yük',
+    license: 'C sınıfı kamyon',
     kantarLimit: 17080,
     unladenWeight: 5475,
     kantarStatus: 'safe',
@@ -432,11 +432,11 @@ const VEHICLE_CATALOG = [
       width: '230 - 255 cm',
       height: '240 - 270 cm',
       volume: '54.0 m³',
-      pallets: '18 - 20 Euro Palet'
+      pallets: '18 - 20 Euro palet'
     },
     pdfUrl: '/specs/eurocargo-ml160e32p.pdf',
     pdfName: 'ML 160 E 32P TEKNİK FÖY .pdf',
-    priceRange: '4.570.000 TL (Peşin) / 4.830.000 TL (Kampanyalı)',
+    priceRange: '4.570.000 TL (peşin) / 4.830.000 TL (kampanyalı)',
     campaignPriceText: '4.830.000 TL',
     cashPriceText: '4.570.000 TL',
     cashDiscountText: '260.000 TL',
@@ -446,33 +446,33 @@ const VEHICLE_CATALOG = [
   {
     key: 'truck_10teker',
     category: 'kamyon',
-    categoryLabel: '10 Teker Kamyon (C)',
-    title: 'Eurocargo 10 Teker (16 Ton Net Yük)',
+    categoryLabel: '10 teker kamyon (C)',
+    title: 'Eurocargo 10 teker (16 ton net yük)',
     fullTitle: 'IVECO Eurocargo ML 160/180/260 (6x2 - 10 Teker / 3 Dingil)',
-    modelTitle: 'IVECO Eurocargo 10 Teker ML 160/180 (6x2 İlave Dingilli)',
-    series: 'Eurocargo 10 Teker',
-    wheelbase: '4815 - 5670 mm (İlave Dingilli)',
+    modelTitle: 'IVECO Eurocargo 10 teker ML 160/180 (6x2 ilave dingilli)',
+    series: 'Eurocargo 10 teker',
+    wheelbase: '4815 - 5670 mm (ilave dingilli)',
     payloadKg: 16000,
     volumeM3: 60,
-    badge: '26.000 kg Kantar • 16.0 Ton Net Yük • 10 Teker',
-    license: 'C Sınıfı Kamyon',
+    badge: '26.000 kg kantar • 16.0 ton net yük • 10 teker',
+    license: 'C sınıfı kamyon',
     kantarLimit: 26000,
     unladenWeight: 6800,
     kantarStatus: 'safe',
-    kantarTitle: '26.000 kg ile Kantardan Geçer (10 Teker 3 Dingil)',
+    kantarTitle: '26.000 kg ile kantardan geçer (10 teker 3 dingil)',
     kantarDesc: 'Tector 7 motor (320 BG), 6x2 çift dingilli / kaldırılabilir 3. dingil, 16 Ton net taşıma kapasitesi, 8.40m dev kasa boyu.',
     dims: {
       length: '820 - 860 cm (Önerilen: 840 cm)',
       width: '245 - 255 cm',
       height: '240 - 270 cm',
       volume: '60.0 m³',
-      pallets: '20 - 22 Euro Palet'
+      pallets: '20 - 22 Euro palet'
     },
     pdfUrl: '/specs/eurocargo-ml160e32p.pdf',
     pdfName: 'ML 160 E 32P 10 TEKER TEKNİK FÖY .pdf',
-    priceRange: '4.570.000 TL (4x2 Baz Şasi Peşin) / 4.830.000 TL (Kampanyalı — 3. Dingil Üstyapı Hariç)',
-    campaignPriceText: '4.830.000 TL (4x2 Baz Şasi)',
-    cashPriceText: '4.570.000 TL (4x2 Baz Şasi)',
+    priceRange: '4.570.000 TL (4x2 baz şasi peşin) / 4.830.000 TL (kampanyalı — 3. dingil üstyapı hariç)',
+    campaignPriceText: '4.830.000 TL (4x2 baz şasi)',
+    cashPriceText: '4.570.000 TL (4x2 baz şasi)',
     cashDiscountText: '260.000 TL',
     defaultLoan: 2500000,
     bodyType: 'kayar_perde'
@@ -482,97 +482,97 @@ const VEHICLE_CATALOG = [
   {
     key: 'tway_10teker_540',
     category: 'hafriyat',
-    categoryLabel: '10 Teker Hafriyat (T-Way)',
+    categoryLabel: '10 teker hafriyat (T-Way)',
     title: 'T-Way 10 Teker Hafriyat 540 BG (6x4)',
-    fullTitle: 'IVECO T-Way AD 380T 54 (6x4 - 10 Teker 540 BG Damper/Hafriyat)',
-    modelTitle: 'IVECO T-Way AD 380T 54 6x4 (10 Teker 540 BG Hafriyat Damperi)',
+    fullTitle: 'IVECO T-Way AD 380T 54 (6x4 - 10 teker 540 BG damper/hafriyat)',
+    modelTitle: 'IVECO T-Way AD 380T 54 6x4 (10 teker 540 BG hafriyat damperi)',
     series: 'T-Way 10 Teker 540',
     wheelbase: '3500 - 3800 mm (Ağır Hizmet 6x4)',
     payloadKg: 15000,
     volumeM3: 18,
-    badge: '6x4 Çift Çeker • 540 BG Cursor 13 • 10 Teker Hafriyat',
-    license: 'C Sınıfı Kamyon',
+    badge: '6x4 çift çeker • 540 BG Cursor 13 • 10 teker hafriyat',
+    license: 'C sınıfı kamyon',
     kantarLimit: 26000,
     unladenWeight: 11500,
     kantarStatus: 'safe',
-    kantarTitle: '26.000 kg Karayolları Kantarı / 41.000 kg Şantiye GVW',
+    kantarTitle: '26.000 kg karayolları kantarı / 41.000 kg şantiye GVW',
     kantarDesc: 'Cursor 13 (540 BG / 2.500 Nm Tork), 16 ileri Hi-Tronix otomatik şanzıman (Rocking Mode), ağır hizmet poyra redüksiyonlu 6x4 çift çeker akslar, 16-18 m³ Hardox 450 hafriyat damperi.',
     dims: {
-      length: '540 cm (Damper Kasa)',
+      length: '540 cm (damper kasa)',
       width: '240 cm',
       height: '150 cm',
       volume: '18.0 m³',
-      pallets: 'Hardox 450 Damper'
+      pallets: 'Hardox 450 damper'
     },
     pdfUrl: '/specs/t-way-ad380t54-tipper.pdf',
     pdfName: 'Teknik Foy_T-Way_AD380T54_Rigid_6x4_Tipper.pdf',
-    priceRange: "Fiyatlandırma İçin Satış Sorumlusu ile Görüşün",
+    priceRange: "Fiyatlandırma için satış sorumlusu ile görüşün",
     isTway: true,
-    consultPrompt: "Fiyatlandırma İçin Satış Sorumlusu ile Görüşün",
+    consultPrompt: "Fiyatlandırma için satış sorumlusu ile görüşün",
     defaultLoan: 3000000,
     bodyType: 'damper'
   },
   {
     key: 'tway_10teker_460',
     category: 'hafriyat',
-    categoryLabel: '10 Teker Hafriyat (T-Way)',
+    categoryLabel: '10 teker hafriyat (T-Way)',
     title: 'T-Way 10 Teker Hafriyat 460 BG (6x4)',
-    fullTitle: 'IVECO T-Way AD 380T 46 (6x4 - 10 Teker 460 BG Damper/Hafriyat)',
-    modelTitle: 'IVECO T-Way AD 380T 46 6x4 (10 Teker 460 BG Hafriyat Damperi)',
+    fullTitle: 'IVECO T-Way AD 380T 46 (6x4 - 10 teker 460 BG damper/hafriyat)',
+    modelTitle: 'IVECO T-Way AD 380T 46 6x4 (10 teker 460 BG hafriyat damperi)',
     series: 'T-Way 10 Teker 460',
     wheelbase: '3500 - 3800 mm (Ağır Hizmet 6x4)',
     payloadKg: 15000,
     volumeM3: 18,
-    badge: '6x4 Çift Çeker • 460 BG Cursor 11/13 • 10 Teker Hafriyat',
-    license: 'C Sınıfı Kamyon',
+    badge: '6x4 çift çeker • 460 BG Cursor 11/13 • 10 teker hafriyat',
+    license: 'C sınıfı kamyon',
     kantarLimit: 26000,
     unladenWeight: 11200,
     kantarStatus: 'safe',
-    kantarTitle: '26.000 kg Karayolları Kantarı / 41.000 kg Şantiye GVW',
+    kantarTitle: '26.000 kg karayolları kantarı / 41.000 kg şantiye GVW',
     kantarDesc: 'Cursor 11/13 (460 BG / 2.150 Nm Tork), 16 ileri Hi-Tronix, 6x4 çift çeker ağır hizmet poyra redüksiyonlu akslar, 16-18 m³ Hardox hafriyat damperi.',
     dims: {
-      length: '540 cm (Damper Kasa)',
+      length: '540 cm (damper kasa)',
       width: '240 cm',
       height: '150 cm',
       volume: '18.0 m³',
-      pallets: 'Hardox 450 Damper'
+      pallets: 'Hardox 450 damper'
     },
     pdfUrl: '/specs/t-way-ad380t54-tipper.pdf',
     pdfName: 'T-WAY AD 380T 46 6x4 HAFRİYAT TEKNİK FÖY.pdf',
-    priceRange: "Fiyatlandırma İçin Satış Sorumlusu ile Görüşün",
+    priceRange: "Fiyatlandırma için satış sorumlusu ile görüşün",
     isTway: true,
-    consultPrompt: "Fiyatlandırma İçin Satış Sorumlusu ile Görüşün",
+    consultPrompt: "Fiyatlandırma için satış sorumlusu ile görüşün",
     defaultLoan: 3000000,
     bodyType: 'damper'
   },
   {
     key: 'tway_12teker_540',
     category: 'hafriyat',
-    categoryLabel: '12 Teker Hafriyat (T-Way)',
-    title: 'T-Way 12 Teker Ağır Hafriyat 540 BG (8x4)',
-    fullTitle: 'IVECO T-Way AD 410T 54 (8x4 - 12 Teker 540 BG Ağır Hafriyat Damperi)',
-    modelTitle: 'IVECO T-Way AD 410T 54 8x4 (12 Teker 540 BG Ağır Hafriyat)',
+    categoryLabel: '12 teker hafriyat (T-Way)',
+    title: 'T-Way 12 teker ağır hafriyat 540 BG (8x4)',
+    fullTitle: 'IVECO T-Way AD 410T 54 (8x4 - 12 teker 540 BG ağır hafriyat damperi)',
+    modelTitle: 'IVECO T-Way AD 410T 54 8x4 (12 teker 540 BG ağır hafriyat)',
     series: 'T-Way 12 Teker 540',
     wheelbase: '4350 - 4750 mm (10 mm Çelik Şasi)',
     payloadKg: 18000,
     volumeM3: 24,
-    badge: '8x4 Çift Çeker • 540 BG Cursor 13 • 12 Teker Ağır Hafriyat',
-    license: 'C Sınıfı Kamyon',
+    badge: '8x4 çift çeker • 540 BG Cursor 13 • 12 teker ağır hafriyat',
+    license: 'C sınıfı kamyon',
     kantarLimit: 32000,
     unladenWeight: 14000,
     kantarStatus: 'safe',
-    kantarTitle: '32.000 kg Karayolları Kantarı / 50.000 kg Şantiye GVW',
+    kantarTitle: '32.000 kg karayolları kantarı / 50.000 kg şantiye GVW',
     kantarDesc: 'Cursor 13 (540 BG / 2.500 Nm Tork), 16 ileri Hi-Tronix otomatik, 10 mm şasi et kalınlığı, ön çift yönlendirilebilir dümen aksı + arka çift çeker tandem akslar, 22-24 m³ Hardox 450/500 kaya ve hafriyat damperi.',
     dims: {
-      length: '640 cm (Damper Kasa)',
+      length: '640 cm (damper kasa)',
       width: '240 cm',
       height: '160 cm',
       volume: '22.0 - 24.0 m³',
-      pallets: 'Hardox Kaya Damperi'
+      pallets: 'Hardox kaya damperi'
     },
     pdfUrl: '/specs/t-way-ad410t54-tipper.pdf',
     pdfName: 'Teknik Foy_T-Way_AD410T54_Rigid_8x4_Tipper.pdf',
-    priceRange: '5.850.000 TL (Nakit) / 6.175.000 TL (Liste)',
+    priceRange: '5.850.000 TL (nakit) / 6.175.000 TL (liste)',
     campaignPriceText: '6.175.000 TL',
     cashPriceText: '5.850.000 TL',
     cashDiscountText: '325.000 TL',
@@ -584,31 +584,31 @@ const VEHICLE_CATALOG = [
   {
     key: 'tway_12teker_460',
     category: 'hafriyat',
-    categoryLabel: '12 Teker Beton Mikseri (T-Way)',
-    title: 'T-Way 12 Teker Beton Mikseri 460 BG (8x4)',
-    fullTitle: 'IVECO T-Way AD 410T 46 (8x4 - 12 Teker 460 BG Beton Mikseri Şasisi)',
-    modelTitle: 'IVECO T-Way AD 410T 46 8x4 (12 Teker 460 BG Beton Mikseri Şasisi)',
+    categoryLabel: '12 teker beton mikseri (T-Way)',
+    title: 'T-Way 12 teker beton mikseri 460 BG (8x4)',
+    fullTitle: 'IVECO T-Way AD 410T 46 (8x4 - 12 teker 460 BG beton mikseri şasisi)',
+    modelTitle: 'IVECO T-Way AD 410T 46 8x4 (12 teker 460 BG beton mikseri şasisi)',
     series: 'T-Way 12 Teker 460',
     wheelbase: '4350 - 4750 mm (10 mm Şasi)',
     payloadKg: 18000,
     volumeM3: 24,
-    badge: '8x4 Çift Çeker • 460 BG Cursor 11/13 • 12 Teker Beton Mikseri',
-    license: 'C Sınıfı Kamyon',
+    badge: '8x4 çift çeker • 460 BG Cursor 11/13 • 12 teker beton mikseri',
+    license: 'C sınıfı kamyon',
     kantarLimit: 32000,
     unladenWeight: 13800,
     kantarStatus: 'safe',
-    kantarTitle: '32.000 kg Karayolları Kantarı / 50.000 kg Şantiye GVW',
+    kantarTitle: '32.000 kg karayolları kantarı / 50.000 kg şantiye GVW',
     kantarDesc: 'Cursor 11/13 (460 BG / 2.150 Nm Tork), 16 ileri Hi-Tronix, 8x4 çift çeker 4 aks, 10-12 m³ hazır beton mikseri üstyapısına tam uyumlu ağır şantiye şasisi.',
     dims: {
-      length: '10–12 m³ Beton Mikseri',
+      length: '10–12 m³ beton mikseri',
       width: '240 cm',
       height: '160 cm',
       volume: '10 - 12 m³ Mikser',
-      pallets: 'Beton Mikseri Şasisi'
+      pallets: 'Beton mikseri şasisi'
     },
     pdfUrl: '/specs/t-way-ad410t46b-mixer.pdf',
     pdfName: 'Teknik Foy_TW_Rigid_8x4_AD410T46.pdf',
-    priceRange: '5.750.000 TL (Nakit) / 6.075.000 TL (Liste)',
+    priceRange: '5.750.000 TL (nakit) / 6.075.000 TL (liste)',
     campaignPriceText: '6.075.000 TL',
     cashPriceText: '5.750.000 TL',
     cashDiscountText: '325.000 TL',
@@ -624,25 +624,25 @@ const VEHICLE_CATALOG = [
     category: 'cekici',
     categoryLabel: 'Çekici (CE)',
     title: 'IVECO S-Way 500 / 580 Çekici',
-    fullTitle: 'IVECO S-Way 500 / 580 Çekici (Cursor 13)',
-    modelTitle: 'IVECO S-Way 500 / 580 Çekici (Cursor 13)',
+    fullTitle: 'IVECO S-Way 500 / 580 çekici (Cursor 13)',
+    modelTitle: 'IVECO S-Way 500 / 580 çekici (Cursor 13)',
     series: 'S-Way 500',
     wheelbase: '3800 mm',
     payloadKg: 25000,
     volumeM3: 92,
-    badge: '40.000+ kg Uluslararası Tır Katarı',
-    license: 'CE Sınıfı Ehliyet',
+    badge: '40.000+ kg uluslararası tır katarı',
+    license: 'CE sınıfı ehliyet',
     kantarLimit: 40000,
     unladenWeight: 7800,
     kantarStatus: 'safe',
-    kantarTitle: '40.000+ kg Uluslararası Tır Katar Limiti',
+    kantarTitle: '40.000+ kg uluslararası tır katar limiti',
     kantarDesc: 'Cursor 13 motor, Hi-Tronix şanzıman ve yüksek tavan çift yataklı kabin.',
     dims: {
       length: '1360 cm (Dorse)',
       width: '248 cm',
       height: '270 - 300 cm',
       volume: '90 - 100 m³',
-      pallets: '33 Euro Palet'
+      pallets: '33 Euro palet'
     },
     pdfUrl: '/specs/s-way-500-full-plus.pdf',
     pdfName: 'S-WAY 500 FULL PLUS TEKNİK FÖY .pdf',
@@ -910,7 +910,7 @@ export default function PublicVehicleFinder() {
       if (detail?.text) {
         setPartnerShareModal({
           text: detail.text,
-          title: detail.title || 'IVECO 2026 Hesap Özeti'
+          title: detail.title || 'IVECO 2026 hesap özeti'
         });
         toast.success('Tüm hesap özeti hazırlandı ve panoya kopyalandı');
       }
@@ -987,8 +987,8 @@ export default function PublicVehicleFinder() {
           if (item.key !== 'chassis_35c') {
             multiRecs.push({
               key: 'chassis_35c',
-              title: 'Daily 35C16 Çift Teker Kamyonet',
-              badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker',
+              title: 'Daily 35C16 çift teker kamyonet',
+              badge: 'B ehliyet • Kamyonet ruhsatlı • Çift teker',
               reason: 'Kamyonet statüsünde olup B sınıfı ehliyetle kullanılır, takograf muafiyeti vardır. Çift tekerlekli C-şasisiyle yüksek yük dayanımına sahiptir.',
               icon: ''
             });
@@ -997,7 +997,7 @@ export default function PublicVehicleFinder() {
             multiRecs.push({
               key: 'panelvan_16',
               title: 'Daily Panelvan (12 m³ / 16 m³ / 18 m³ Çift Teker)',
-              badge: 'Fabrika Sac Kasa • 3.5 Ton Kamyonet • Hemen Teslim',
+              badge: 'Fabrika sac kasa • 3.5 ton kamyonet • Hemen teslim',
               reason: 'Harici kasa yaptırma masrafı ve süresi olmadan anahtar teslim. Şehir içi dağıtım, kargo ve lojistikte 18 m³e varan dev iç hacim.',
               icon: ''
             });
@@ -1005,8 +1005,8 @@ export default function PublicVehicleFinder() {
             if (item.key !== 'panelvan_18') {
               multiRecs.push({
                 key: 'panelvan_18',
-                title: 'Daily 35C16 Panelvan 18 m³ (Çift Teker)',
-                badge: '18 m³ Dev Hacim • H3 Yüksek Tavan • B Ehliyet',
+                title: 'Daily 35C16 panelvan 18 m³ (çift teker)',
+                badge: '18 m³ dev hacim • H3 yüksek tavan • B ehliyet',
                 reason: 'Süper yüksek tavan (2.10m), çift tekerlekli ağır hizmet yürüyen aksamı ve 18 m³ maksimum yükleme alanı.',
                 icon: ''
               });
@@ -1014,8 +1014,8 @@ export default function PublicVehicleFinder() {
             if (item.key !== 'panelvan_12') {
               multiRecs.push({
                 key: 'panelvan_12',
-                title: 'Daily 35S16 Panelvan 12 m³ (3520 Şasi)',
-                badge: '12 m³ Şehir İçi • B Ehliyet • Kıvrak Gövde',
+                title: 'Daily 35S16 panelvan 12 m³ (3520 şasi)',
+                badge: '12 m³ şehir içi • B ehliyet • Kıvrak gövde',
                 reason: 'Kompakt 3520 mm şasi, dar sokaklarda üstün manevra kabiliyeti ve 12 m³ pratik sac kargo alanı.',
                 icon: ''
               });
@@ -1024,8 +1024,8 @@ export default function PublicVehicleFinder() {
           if (item.key !== 'truck_72c' && item.payloadKg >= 3000) {
             multiRecs.push({
               key: 'truck_72c',
-              title: 'Daily 72C16 Şasi Kamyon (7.970 kg Kantar)',
-              badge: '7.970 kg Kantar • 4.8 Ton Net Yük',
+              title: 'Daily 72C16 şasi kamyon (7.970 kg kantar)',
+              badge: '7.970 kg kantar • 4.8 ton net yük',
               reason: 'Resmi kantar tescili ile 4.8 ton net yük taşımak ve 6.20 metreye kadar kasa koymak isteyenler için sınıfının lideri.',
               icon: ''
             });
@@ -1038,14 +1038,14 @@ export default function PublicVehicleFinder() {
             multiRecs.push({
               key: 'tway_10teker_460',
               title: 'T-Way 10 Teker Hafriyat 460 BG (6x4)',
-              badge: 'Ekonomik 460 BG • 6x4 Çift Çeker',
+              badge: 'Ekonomik 460 BG • 6x4 çift çeker',
               reason: 'Aynı 26.000 kg karayolları kantar geçeri ve çift çeker gücü, daha optimize yakıt tüketimli Cursor 11/13 460 BG motor seçeneği.',
               icon: ''
             });
             multiRecs.push({
               key: 'tway_12teker_540',
               title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
-              badge: '32.000 kg Kantar • 50 Ton GVW • 8x4 Zirve',
+              badge: '32.000 kg kantar • 50 ton GVW • 8x4 zirve',
               reason: '4 aks (ön çift dümen, arka çift tandem çeker) ile 32 ton yasal kantar ve 50 ton şantiye taşıma kapasitesi.',
               icon: ''
             });
@@ -1053,7 +1053,7 @@ export default function PublicVehicleFinder() {
             multiRecs.push({
               key: 'tway_10teker_540',
               title: 'T-Way 10 Teker Hafriyat 540 BG (6x4)',
-              badge: '540 BG Cursor 13 • 2.500 Nm Zirve Tork',
+              badge: '540 BG Cursor 13 • 2.500 Nm zirve tork',
               reason: 'Zorlu rampa, derin çamur ve ağır ocak şartları için sınıfının en yüksek motor gücü ve tork kapasitesi.',
               icon: ''
             });
@@ -1068,14 +1068,14 @@ export default function PublicVehicleFinder() {
             multiRecs.push({
               key: 'tway_12teker_460',
               title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
-              badge: 'Ekonomik 460 BG • 8x4 12 Teker',
+              badge: 'Ekonomik 460 BG • 8x4 12 teker',
               reason: '32 ton yasal kantar geçeri ve 12 teker dengesiyle hafriyat ve hazır beton mikseri için optimize motor.',
               icon: ''
             });
             multiRecs.push({
               key: 'tway_10teker_540',
               title: 'T-Way 10 Teker Hafriyat 540 BG (6x4)',
-              badge: 'Kıvrak 6x4 Şasi • 540 BG Cursor 13',
+              badge: 'Kıvrak 6x4 şasi • 540 BG Cursor 13',
               reason: 'Daha kısa dingil mesafesi, dar şantiye yollarında üstün manevra ve 540 BG güç.',
               icon: ''
             });
@@ -1083,14 +1083,14 @@ export default function PublicVehicleFinder() {
             multiRecs.push({
               key: 'tway_12teker_540',
               title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
-              badge: '540 BG Cursor 13 • 8x4 En Güçlü Şantiye',
+              badge: '540 BG Cursor 13 • 8x4 en güçlü şantiye',
               reason: 'En dik ocak rampalarında ve ağır madencilik şartlarında maksimum çekiş gücü ve dayanım.',
               icon: ''
             });
             multiRecs.push({
               key: 'tway_10teker_460',
               title: 'T-Way 10 Teker Hafriyat 460 BG (6x4)',
-              badge: '6x4 Çift Çeker • 26.000 kg Kantar',
+              badge: '6x4 çift çeker • 26.000 kg kantar',
               reason: '3 akslı kompakt şasi ile hafriyat döküm sahalarında daha pratik dönüş açısı.',
               icon: ''
             });
@@ -1135,21 +1135,21 @@ export default function PublicVehicleFinder() {
       const multiRecs = [
         {
           key: 'chassis_35c',
-          title: 'Daily 35C16 Çift Teker Kamyonet',
-          badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker',
+          title: 'Daily 35C16 çift teker kamyonet',
+          badge: 'B ehliyet • Kamyonet ruhsatlı • Çift teker',
           reason: 'Kamyonet statüsünde olup B sınıfı ehliyetle kullanılır, takograf muafiyeti vardır. Çift tekerlekli C-şasisiyle yüksek yük dayanımına sahiptir.',
           icon: ''
         },
         chosenKey !== 'panelvan_18' ? {
           key: 'panelvan_18',
-          title: 'Daily 35C16 Panelvan 18 m³ Çift Teker',
-          badge: '18 m³ Dev Hacim • H3 Yüksek Tavan • B Ehliyet',
+          title: 'Daily 35C16 panelvan 18 m³ çift teker',
+          badge: '18 m³ dev hacim • H3 yüksek tavan • B ehliyet',
           reason: 'Çift teker dayanımı ve 2.10m iç tavan yüksekliğiyle 18 m³ dev yükleme hacmi.',
           icon: ''
         } : {
           key: 'panelvan_16',
-          title: 'Daily 35S16 Panelvan 16 m³',
-          badge: '16 m³ Kargo • B Ehliyet • Şehir İçi Dağıtım',
+          title: 'Daily 35S16 panelvan 16 m³',
+          badge: '16 m³ kargo • B ehliyet • Şehir içi dağıtım',
           reason: '4.68 m iç yükleme boyu ile uzun koli ve paletli yük dağıtımı.',
           icon: ''
         }
@@ -1175,14 +1175,14 @@ export default function PublicVehicleFinder() {
             {
               key: 'tway_12teker_460',
               title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
-              badge: 'Ekonomik 460 BG • 8x4 12 Teker',
+              badge: 'Ekonomik 460 BG • 8x4 12 teker',
               reason: '32 ton yasal kantar geçeri ve 12 teker dengesiyle hafriyat ve hazır beton mikseri için optimize motor.',
               icon: ''
             },
             {
               key: 'tway_10teker_540',
               title: 'T-Way 10 Teker Hafriyat 540 BG (6x4)',
-              badge: 'Kıvrak 6x4 Şasi • 540 BG Cursor 13',
+              badge: 'Kıvrak 6x4 şasi • 540 BG Cursor 13',
               reason: 'Daha kısa dingil mesafesi, dar şantiye yollarında üstün manevra ve 540 BG güç.',
               icon: ''
             }
@@ -1199,14 +1199,14 @@ export default function PublicVehicleFinder() {
             {
               key: 'tway_10teker_460',
               title: 'T-Way 10 Teker Hafriyat 460 BG (6x4)',
-              badge: 'Ekonomik 460 BG • 6x4 Çift Çeker',
+              badge: 'Ekonomik 460 BG • 6x4 çift çeker',
               reason: 'Aynı 26.000 kg karayolları kantar geçeri ve çift çeker gücü, daha optimize yakıt tüketimli Cursor 11/13 460 BG motor seçeneği.',
               icon: ''
             },
             {
               key: 'tway_12teker_540',
               title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
-              badge: '32.000 kg Kantar • 50 Ton GVW • 8x4 Zirve',
+              badge: '32.000 kg kantar • 50 ton GVW • 8x4 zirve',
               reason: '4 aks (ön çift dümen, arka çift tandem çeker) ile 32 ton yasal kantar ve 50 ton şantiye taşıma kapasitesi.',
               icon: ''
             }
@@ -1225,15 +1225,15 @@ export default function PublicVehicleFinder() {
         multiRecommendations: [
           {
             key: 'truck_10teker',
-            title: 'Eurocargo 10 Teker (16 Ton Net Yük)',
-            badge: '26.000 kg Kantar • 3 Dingil 10 Teker',
+            title: 'Eurocargo 10 teker (16 ton net yük)',
+            badge: '26.000 kg kantar • 3 dingil 10 teker',
             reason: 'Dorse takmadan rijit şasi ile 16 ton net yük taşımak için ekonomik filo alternatifi.',
             icon: ''
           },
           {
             key: 'tway_12teker_540',
             title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
-            badge: '32.000 kg Kantar • 50 Ton GVW • 8x4 Damper',
+            badge: '32.000 kg kantar • 50 ton GVW • 8x4 damper',
             reason: 'Şantiye ve dökme malzeme taşımacılığı için 8x4 çift çeker ağır hizmet şasisi.',
             icon: ''
           }
@@ -1252,15 +1252,15 @@ export default function PublicVehicleFinder() {
         multiRecommendations: [
           {
             key: 'truck_160e',
-            title: 'Eurocargo ML 160 E 32P (Dingilsiz 4x2)',
-            badge: '17.080 kg Kantar • 11.0 Ton Net Yük',
+            title: 'Eurocargo ML 160 E 32P (dingilsiz 4x2)',
+            badge: '17.080 kg kantar • 11.0 ton net yük',
             reason: 'Daha kısa dingil mesafesi ve dar alanlarda manevra kabiliyeti arayanlar için dingilsiz 4x2 seçeneği.',
             icon: ''
           },
           {
             key: 'tractor_sway',
-            title: 'IVECO S-Way 500 Çekici (40 Ton Katar)',
-            badge: '40.000+ kg Uluslararası Tır',
+            title: 'IVECO S-Way 500 çekici (40 ton katar)',
+            badge: '40.000+ kg uluslararası tır',
             reason: '13.60 dorse ile 25 ton ve 90 m³ üzeri ağır yükler için uluslararası çekici.',
             icon: ''
           }
@@ -1279,8 +1279,8 @@ export default function PublicVehicleFinder() {
         multiRecommendations: [
           {
             key: 'truck_10teker',
-            title: 'Eurocargo 10 Teker (16 Ton Net Yük)',
-            badge: '26.000 kg Kantar • İlave Dingilli 10 Teker',
+            title: 'Eurocargo 10 teker (16 ton net yük)',
+            badge: '26.000 kg kantar • İlave dingilli 10 teker',
             reason: '11 ton yerine 16 tona kadar resmi kantar kapasitesi ve 8.40m dev kasa hacmi.',
             icon: ''
           }
@@ -1299,7 +1299,7 @@ export default function PublicVehicleFinder() {
         multiRecommendations: [
           {
             key: 'truck_160e',
-            title: 'Eurocargo ML 160 E 32P (17.080 kg Kantar)',
+            title: 'Eurocargo ML 160 E 32P (17.080 kg kantar)',
             badge: '17.080 kg Kantar • 320 BG',
             reason: 'Daha yüksek motor gücü ve 17 ton kantar kapasitesi.',
             icon: ''
@@ -1319,8 +1319,8 @@ export default function PublicVehicleFinder() {
         multiRecommendations: [
           {
             key: 'truck_100e',
-            title: 'Eurocargo ML 100 E 19 (10.875 kg Kantar)',
-            badge: '10.875 kg Kantar • 6.5 Ton Net Yük',
+            title: 'Eurocargo ML 100 E 19 (10.875 kg kantar)',
+            badge: '10.875 kg kantar • 6.5 ton net yük',
             reason: 'Bölge ve şehirlerarası orta tonaj dağıtımda daha ekonomik işletme maliyeti.',
             icon: ''
           }
@@ -1339,15 +1339,15 @@ export default function PublicVehicleFinder() {
         multiRecommendations: [
           {
             key: 'truck_72c',
-            title: 'Daily 72C16 Şasi Kamyon (7.970 kg Kantar)',
-            badge: '7.970 kg Kantar • 4.8 Ton Net Yük',
+            title: 'Daily 72C16 şasi kamyon (7.970 kg kantar)',
+            badge: '7.970 kg kantar • 4.8 ton net yük',
             reason: 'Daily şasi hafifliği ve esnekliği ile 4.8 ton net yük taşıma avantajı.',
             icon: ''
           },
           {
             key: 'chassis_35c',
-            title: 'Daily 35C16 Çift Teker Kamyonet (B Sınıfı Kamyonet)',
-            badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker',
+            title: 'Daily 35C16 çift teker kamyonet (B sınıfı kamyonet)',
+            badge: 'B ehliyet • Kamyonet ruhsatlı • Çift teker',
             reason: '3.5 Ton kamyonet ruhsatlı, takograf muafiyetli, B sınıfı ehliyet ve şehir içine 7/24 serbest dağıtım.',
             icon: ''
           }
@@ -1367,15 +1367,15 @@ export default function PublicVehicleFinder() {
         multiRecommendations: [
           {
             key: 'chassis_35c',
-            title: 'Daily 35C16 Çift Teker Kamyonet (3.5 Ton Kamyonet)',
-            badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker Dayanımı',
+            title: 'Daily 35C16 çift teker kamyonet (3.5 ton kamyonet)',
+            badge: 'B ehliyet • Kamyonet ruhsatlı • Çift teker dayanımı',
             reason: 'Kamyonet statüsünde olup takograf zorunluluğu yoktur, B sınıfı otomobil ehliyetiyle kullanılır ve şehir içine 7/24 serbest girer. Çift tekerlekli C-kesit ağır şasisi sayesinde yüksek taşıma mukavemetine sahiptir.',
             icon: ''
           },
           {
             key: 'panelvan_18',
-            title: 'Daily 35C16 Panelvan (18 m³ Çift Teker)',
-            badge: '18 m³ Dev Hacim • Fabrika Sac Kasa • B Ehliyet',
+            title: 'Daily 35C16 panelvan (18 m³ çift teker)',
+            badge: '18 m³ dev hacim • Fabrika sac kasa • B ehliyet',
             reason: 'Kasa yaptırma masrafı ve bekleme süresi olmadan hazır sac kargo gövde. 18 m³ dev yükleme alanı.',
             icon: ''
           }
@@ -1393,22 +1393,22 @@ export default function PublicVehicleFinder() {
         multiRecommendations: [
           {
             key: 'panelvan_18',
-            title: 'Daily 35C16 Panelvan 18 m³ (Çift Teker)',
-            badge: '18 m³ Dev Panelvan • 3.5 Ton Kamyonet • Hazır Teslim',
+            title: 'Daily 35C16 panelvan 18 m³ (çift teker)',
+            badge: '18 m³ dev panelvan • 3.5 ton kamyonet • Hazır teslim',
             reason: 'Kasa yaptırma masrafı olmadan 18 m³ orijinal sac kargo gövde, 3.5 ton hafif ticari statüsü, B sınıfı ehliyet.',
             icon: ''
           },
           {
             key: 'panelvan_16',
-            title: 'Daily 35S16 Panelvan 16 m³',
-            badge: '16 m³ Kargo • B Ehliyet • Tek Teker',
+            title: 'Daily 35S16 panelvan 16 m³',
+            badge: '16 m³ kargo • B ehliyet • Tek teker',
             reason: 'Daha düşük yakıt tüketimi ve tek tekerlekli hafif yürüyen aksam ile 16 m³ hacim.',
             icon: ''
           },
           {
             key: 'truck_72c',
-            title: 'Daily 72C16 Şasi Kamyon (7.970 kg Kantar)',
-            badge: '7.970 kg Kantar • 4.8 Ton Net Yük',
+            title: 'Daily 72C16 şasi kamyon (7.970 kg kantar)',
+            badge: '7.970 kg kantar • 4.8 ton net yük',
             reason: 'Resmi kantar tescilli daha yüksek tonaj ve 6.20 metreye varan kasa boyu arayanlara.',
             icon: ''
           }
@@ -1425,22 +1425,22 @@ export default function PublicVehicleFinder() {
       multiRecommendations: [
         {
           key: 'panelvan_12',
-          title: 'Daily 35S16 Panelvan 12 m³ (3520 Şasi)',
-          badge: '12 m³ Sac Gövde • 3.5 Ton Kamyonet • B Ehliyet',
+          title: 'Daily 35S16 panelvan 12 m³ (3520 şasi)',
+          badge: '12 m³ sac gövde • 3.5 ton kamyonet • B ehliyet',
           reason: 'Kasa beklemeden fabrika orijinal sac gövde, şehir içi dar sokaklarda maksimum kıvraklık.',
           icon: ''
         },
         {
           key: 'panelvan_16',
-          title: 'Daily 35S16 Panelvan 16 m³ (4100 Şasi)',
-          badge: '16 m³ Geniş Hacim • B Ehliyet • Şehir İçi Dağıtım',
+          title: 'Daily 35S16 panelvan 16 m³ (4100 şasi)',
+          badge: '16 m³ geniş hacim • B ehliyet • Şehir içi dağıtım',
           reason: '4.68 m iç yükleme boyu ile mobilya, koli ve e-ticaret dağıtımında ideal çözüm.',
           icon: ''
         },
         {
           key: 'chassis_35c',
-          title: 'Daily 35C16 Çift Teker Kamyonet',
-          badge: 'B Ehliyet • Kamyonet Ruhsatlı • Çift Teker Dayanımı',
+          title: 'Daily 35C16 çift teker kamyonet',
+          badge: 'B ehliyet • Kamyonet ruhsatlı • Çift teker dayanımı',
           reason: 'Ağır yük ihtimaline karşı çift tekerlekli C-profil dayanımı, 3.5 ton kamyonet ruhsatı.',
           icon: ''
         }
@@ -1600,7 +1600,7 @@ export default function PublicVehicleFinder() {
       source: String(customerIdParam ? 'crm_existing_customer' : (refCode || 'vip_portal_footprint')).slice(0, 48),
       search_query: `[Canlı Ayak İzi - ${actionLabel}]`.slice(0, 480),
       target_model: String(modelOverride || matched?.modelTitle || 'IVECO 2026 Katalog').slice(0, 98),
-      target_campaign: String(campaignOverride || (isGroupRef && companyParam ? `Grup: ${companyParam}` : (sectorParam ? `Sektör: ${sectorParam}` : (socialSourceLabel || '2026 Fiyat & Kredi Portalı')))).slice(0, 195),
+      target_campaign: String(campaignOverride || (isGroupRef && companyParam ? `Grup: ${companyParam}` : (sectorParam ? `Sektör: ${sectorParam}` : (socialSourceLabel || '2026 fiyat & kredi portalı')))).slice(0, 195),
       company_name: String(visitorLabel).slice(0, 480),
       city: String(customerCity || 'Samsun').slice(0, 95),
       phone: String(effectivePhone).slice(0, 48),
@@ -1731,7 +1731,7 @@ export default function PublicVehicleFinder() {
       ? `${activeEurBankMeta.name} — ${activeEurCampaign.title} (Aylık: €${activeEurCampaign.monthly.toLocaleString('tr-TR')})`
       : activeCampaign
         ? `${currentBankMeta.name} — ${activeCampaign.title} (Aylık: ${activeCampaign.monthly.toLocaleString('tr-TR')} TL)`
-        : `${currentBankMeta.name} (Resmi IVECO Kredi Kampanyası)`;
+        : `${currentBankMeta.name} (resmi IVECO kredi kampanyası)`;
 
     const leadPayload = {
       source: String(customerIdParam ? 'crm_existing_customer' : (refCode || 'whatsapp_link')).slice(0, 48),
@@ -1758,7 +1758,7 @@ export default function PublicVehicleFinder() {
         ...leadPayload,
         timestamp: new Date().toLocaleTimeString('tr-TR')
       });
-      toast.success('VIP TEST: Simülasyon çalıştırıldı. CRM Pipeline kaydı aşağıda gösterilmektedir.', { duration: 5000 });
+      toast.success('VIP test: Simülasyon çalıştırıldı. CRM Pipeline kaydı aşağıda gösterilmektedir.', { duration: 5000 });
       return;
     }
 
@@ -1851,7 +1851,7 @@ END:VCARD`;
 
   // Doğrudan E-Posta Gönderme
   const handleDirectEmail = () => {
-    const subject = `IVECO Araç & Finansman Teklifi Talebi — ${customerCompany || customerName || 'Ticari Müşteri'}`;
+    const subject = `IVECO araç & finansman teklifi talebi — ${customerCompany || customerName || 'Ticari Müşteri'}`;
     const body = `Merhaba Can Murat Bey,\n\nIVECO ERC Samsun Otomotiv üzerinden hazırlanan Akıllı Şasi ve Kredi Portalı'nı inceledim.\n\n` +
       `Seçilen Model: ${matched.modelTitle}\n` +
       `Yük İhtiyacı: ${payloadKg} kg (${matched.kantarTitle})\n` +
@@ -1864,7 +1864,7 @@ END:VCARD`;
   // Sayfayı Paylaş / Linki Kopyala
   const handleShareLink = async () => {
     const shareUrl = window.location.href;
-    const shareTitle = 'IVECO Akıllı Şasi, Kasa & Finansman Seçici';
+    const shareTitle = 'IVECO akıllı şasi, kasa & finansman seçici';
     const shareText = `İşinize en uygun IVECO şasisini, kasa ölçülerini ve anlaşmalı banka kredi kampanyalarını (%0 Faiz vb.) buradan hesaplayabilirsiniz:\n${shareUrl}`;
 
     if (navigator.share) {
@@ -2022,11 +2022,11 @@ Sorularınız için: Can Murat, IVECO ERC Samsun – 0544 622 59 31
       ? `Merhaba ${contactName},`
       : (companyName ? `Sayın ${companyName} yetkilisi, merhaba.` : 'Merhaba,');
     const targetModel = matched.fullTitle || matched.title;
-    const targetKantar = matched.kantarTitle || '26.000 kg Kantar Uygun';
+    const targetKantar = matched.kantarTitle || '26.000 kg kantar uygun';
     const targetPayload = (matched.payloadKg / 1000).toFixed(1);
     const link = currentClientLink;
     const sig = `Can Murat
-IVECO ERC Samsun – Satış Sorumlusu
+IVECO ERC Samsun – satış sorumlusu
 0544 622 59 31
 murat.onay@ercsamsunotomotiv.com`;
 
@@ -2217,20 +2217,20 @@ ${sig}`
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))', gap: '6px' }}>
                 {[
-                  { id: 'panelvan_12', label: '35S16 12 m³', desc: '3520 Şasi (3.5 Ton B Ehliyet)' },
-                  { id: 'panelvan_16', label: '35S16 16 m³', desc: '4100 Şasi (3.5 Ton B Ehliyet)' },
-                  { id: 'panelvan_18', label: '35C16 18 m³', desc: 'Çift Teker H3 (3.5 Ton B Ehliyet)' },
-                  { id: '35s', label: 'Daily 35S Tek Teker', desc: '1.5t / 16 m³ (B Ehliyet)' },
-                  { id: '35c', label: 'Daily 35C Çift Teker', desc: '3.5t / B Ehliyet Çift Teker' },
-                  { id: '72c', label: 'Daily 72C Kamyon', desc: '4.8t / 7.970 kg Kantar' },
+                  { id: 'panelvan_12', label: '35S16 12 m³', desc: '3520 şasi (3.5 ton B ehliyet)' },
+                  { id: 'panelvan_16', label: '35S16 16 m³', desc: '4100 şasi (3.5 ton B ehliyet)' },
+                  { id: 'panelvan_18', label: '35C16 18 m³', desc: 'Çift teker H3 (3.5 ton B ehliyet)' },
+                  { id: '35s', label: 'Daily 35S tek teker', desc: '1.5t / 16 m³ (B Ehliyet)' },
+                  { id: '35c', label: 'Daily 35C çift teker', desc: '3.5t / B ehliyet çift teker' },
+                  { id: '72c', label: 'Daily 72C kamyon', desc: '4.8t / 7.970 kg Kantar' },
                   { id: '100e', label: 'Eurocargo 100E', desc: '6.5t / 10.875 kg Kantar' },
                   { id: '120e', label: 'Eurocargo 120E', desc: '8t / 12.950 kg Kantar' },
-                  { id: '10teker', label: 'Eurocargo 10 Teker', desc: '16 Ton / 26.000 kg Kantar' },
-                  { id: 'tway_10_540', label: 'T-Way 10T 540 BG', desc: '6x4 / 10 Teker / Cursor 13' },
-                  { id: 'tway_10_460', label: 'T-Way 10T 460 BG', desc: '6x4 / 10 Teker Hafriyat' },
+                  { id: '10teker', label: 'Eurocargo 10 teker', desc: '16 ton / 26.000 kg kantar' },
+                  { id: 'tway_10_540', label: 'T-Way 10T 540 BG', desc: '6x4 / 10 teker / Cursor 13' },
+                  { id: 'tway_10_460', label: 'T-Way 10T 460 BG', desc: '6x4 / 10 teker hafriyat' },
                   { id: 'tway_12_540', label: 'T-Way 12T 540 BG', desc: '8x4 / 12 Teker / 32-50t GVW' },
-                  { id: 'tway_12_460', label: 'T-Way 12T 460 BG', desc: '8x4 / 12 Teker Hafriyat' },
-                  { id: 'sway', label: 'IVECO S-Way', desc: '25t+ / 40 Ton Katar' }
+                  { id: 'tway_12_460', label: 'T-Way 12T 460 BG', desc: '8x4 / 12 teker hafriyat' },
+                  { id: 'sway', label: 'IVECO S-Way', desc: '25t+ / 40 ton katar' }
                 ].map(item => (
                   <button
                     key={item.id}
@@ -2262,7 +2262,7 @@ ${sig}`
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '8px' }}>
                 <div>
-                  <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Firma / Müşteri Adı</label>
+                  <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Firma / müşteri adı</label>
                   <input
                     type="text"
                     value={testGenCompany}
@@ -2280,7 +2280,7 @@ ${sig}`
                   />
                 </div>
                 <div>
-                  <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Telefon No</label>
+                  <label style={{ fontSize: '11px', color: '#94a3b8', display: 'block', marginBottom: '2px' }}>Telefon no</label>
                   <input
                     type="text"
                     value={testGenPhone}
@@ -2333,7 +2333,7 @@ ${sig}`
                     gap: '4px'
                   }}
                 >
-                  <FiCopy size={12} /> Linki Kopyala
+                  <FiCopy size={12} /> Linki kopyala
                 </button>
                 <button
                   type="button"
@@ -2352,7 +2352,7 @@ ${sig}`
                     gap: '4px'
                   }}
                 >
-                  <FiMessageSquare size={12} /> WhatsApp VIP Mesajını Kopyala
+                  <FiMessageSquare size={12} /> WhatsApp VIP mesajını kopyala
                 </button>
                 <button
                   type="button"
@@ -2372,7 +2372,7 @@ ${sig}`
                   }}
                   title="LinkedIn'de paylaşılacak hazır profesyonel gönderi metnini kopyala"
                 >
-                  <FiShare2 size={12} />  LinkedIn Gönderisini Kopyala
+                  <FiShare2 size={12} />  LinkedIn gönderisini kopyala
                 </button>
                 <button
                   type="button"
@@ -2388,7 +2388,7 @@ ${sig}`
                     cursor: 'pointer'
                   }}
                 >
-                  Yeni Sekmede Test Et
+                  Yeni sekmede test et
                 </button>
               </div>
             </div>
@@ -2410,7 +2410,7 @@ ${sig}`
             textAlign: 'left'
           }}>
             <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>
-              Can Murat Onay Test Modu Aktif (Satış Sorumlusu)
+              Can Murat Onay test modu aktif (satış sorumlusu)
             </div>
             <button
               type="button"
@@ -2426,7 +2426,7 @@ ${sig}`
                 cursor: 'pointer'
               }}
             >
-              Test Dock'unu Aç
+              Test dock'unu aç
             </button>
           </div>
         )}
@@ -2461,7 +2461,7 @@ ${sig}`
                 CM
               </div>
               <div>
-                <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+                <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, letterSpacing: '0.8px' }}>
                   Firmanıza özel hazırlandı
                 </div>
                 <div style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', lineHeight: 1.25 }}>
@@ -2587,10 +2587,9 @@ ${sig}`
                 border: '1px solid rgba(245, 158, 11, 0.35)',
                 padding: '3px 9px',
                 borderRadius: '12px',
-                letterSpacing: '0.5px',
-                textTransform: 'uppercase'
+                letterSpacing: '0.5px'
               }}>
-                Yetkili Satıcı & Servis
+                Yetkili satıcı & servis
               </span>
             </div>
 
@@ -2660,7 +2659,7 @@ ${sig}`
                   gap: '4px',
                   cursor: 'pointer'
                 }}
-                title="WhatsApp Üzerinden Görüş"
+                title="WhatsApp üzerinden görüş"
               >
                 <FiMessageSquare size={12} /> WhatsApp
               </button>
@@ -2682,7 +2681,7 @@ ${sig}`
                   gap: '4px',
                   cursor: 'pointer'
                 }}
-                title="Resmi Proforma Talebi İçin E-Posta Gönder"
+                title="Resmi proforma talebi için e-posta gönder"
               >
                 <FiMail size={12} /> E-Posta
               </button>
@@ -2704,9 +2703,9 @@ ${sig}`
                   gap: '4px',
                   cursor: 'pointer'
                 }}
-                title="Satış Sorumlusu Can Murat İletişim Kartını Telefona İndir & Rehbere Kaydet"
+                title="Satış sorumlusu Can Murat iletişim kartını telefona indir & rehbere kaydet"
               >
-                <FiDownload size={12} /> Rehbere Ekle
+                <FiDownload size={12} /> Rehbere ekle
               </button>
 
               {/* Yalnızca ?admin=true parametresiyle açtığında görünen dahili araçlar */}
@@ -2732,7 +2731,7 @@ ${sig}`
                     }}
                     title="Müşteriye özel yakışıklı WhatsApp teklif linki ve QR kod hazırla"
                   >
-                    <FiShare2 size={13} />  Müşteriye Gönder
+                    <FiShare2 size={13} />  Müşteriye gönder
                   </button>
 
                   <button
@@ -2752,7 +2751,7 @@ ${sig}`
                     }}
                     title="Sistemin linkini kopyala"
                   >
-                    <FiCopy size={12} /> Linki Kopyala
+                    <FiCopy size={12} /> Linki kopyala
                   </button>
                   <button
                     type="button"
@@ -2770,9 +2769,9 @@ ${sig}`
                       gap: '4px',
                       cursor: 'pointer'
                     }}
-                    title="Satış Sorumlusu Can Murat VIP Test Paneli ve Müşteri Link Üreticisini Aç/Kapat"
+                    title="Satış sorumlusu Can Murat VIP test paneli ve müşteri link üreticisini aç/kapat"
                   >
-                    {showTestPanel ? 'Test Paneli Açık' : 'Test Paneli'}
+                    {showTestPanel ? 'Test paneli açık' : 'Test paneli'}
                   </button>
                 </>
               )}
@@ -2812,7 +2811,7 @@ ${sig}`
               
             </div>
             <div>
-              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+              <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, letterSpacing: '0.8px' }}>
                 LinkedIn bağlantısından hoş geldiniz
               </div>
               <div style={{ fontSize: '16px', fontWeight: 800, color: '#f8fafc', lineHeight: 1.25 }}>
@@ -2892,7 +2891,6 @@ ${sig}`
                 padding: '3px 10px',
                 borderRadius: '999px',
                 marginBottom: '5px',
-                textTransform: 'uppercase',
                 letterSpacing: '0.5px'
               }}>
                 Resmi kurumsal protokol & üye indirim ekranı
@@ -2918,16 +2916,16 @@ ${sig}`
             flexShrink: 0,
             width: isMobileView ? '100%' : 'auto'
           }}>
-            <div style={{ fontSize: '11px', color: '#fde047', fontWeight: 800, textTransform: 'uppercase' }}>
-              AKTİF {activePartner.shortName} AVANTAJI
+            <div style={{ fontSize: '11px', color: '#fde047', fontWeight: 800 }}>
+              Aktif {activePartner.shortName} avantajı
             </div>
             <div style={{ fontSize: isMobileView ? '1.08rem' : '1.15rem', fontWeight: 900, color: '#4ade80', marginTop: '2px' }}>
               {activePartner.discountType === 'percent'
-                ? `%${activePartner.discountValue} Özel İskonto`
+                ? `%${activePartner.discountValue} özel iskonto`
                 : `-${activePartner.discountValue.toLocaleString('tr-TR')} ₺ / Araç`}
             </div>
             <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '2px' }}>
-              Satış Sorumlusu Can Murat Notu 
+              Satış sorumlusu Can Murat notu 
             </div>
           </div>
         </div>
@@ -2971,7 +2969,6 @@ ${sig}`
                 fontSize: isMobileView ? '0.64rem' : '0.7rem',
                 fontWeight: 900,
                 color: lockedBank.color || '#4ade80',
-                textTransform: 'uppercase',
                 letterSpacing: '0.4px'
               }}>
                 {lockedBank.name} {lockedBank.branchName ? `(${lockedBank.branchName}) ` : ''}ticari finansman sayfası
@@ -2983,8 +2980,8 @@ ${sig}`
                 lineHeight: 1.25
               }}>
                 {lockedBank.bankerName
-                  ? `Sayın ${lockedBank.bankerName} Portföyü — Yalnızca ${lockedBank.shortName} Resmi Oranları Aktif`
-                  : `Bu Bağlantıda Yalnızca ${lockedBank.name} Resmi Ticari Kredi Oranları Listelenmektedir`}
+                  ? `Sayın ${lockedBank.bankerName} portföyü — Yalnızca ${lockedBank.shortName} resmi oranları aktif`
+                  : `Bu bağlantıda yalnızca ${lockedBank.name} resmi ticari kredi oranları listelenmektedir`}
               </div>
               {!isMobileView && (
                 <div style={{ fontSize: '0.75rem', color: '#cbd5e1', marginTop: '2px' }}>
@@ -3177,63 +3174,63 @@ ${sig}`
           {
             id: 'kamyonet',
             groupCode: 'daily35_chassis',
-            title: '3.5 Ton Kamyonet',
-            subtitle: 'B Ehliyet • Kasa Konulur',
+            title: '3.5 ton kamyonet',
+            subtitle: 'B ehliyet • Kasa konulur',
             desc: 'Şehir içi serbest girer, otomobil ehliyetiyle kullanılır (1.5 - 3.5 Ton yük)',
             image: '/vehicles/daily-35s-sasi.jpg',
             defaultKey: 'chassis_35c',
             options: [
-              { key: 'chassis_35c', label: 'Çift Teker (Ağır Yük • 35C16)', sub: '2.065.000 TL’den' },
-              { key: 'chassis_35s', label: 'Tek Teker (Hafif Yük • 35S16)', sub: '1.905.000 TL’den' }
+              { key: 'chassis_35c', label: 'Çift teker (ağır yük • 35C16)', sub: '2.065.000 TL’den' },
+              { key: 'chassis_35s', label: 'Tek teker (hafif yük • 35S16)', sub: '1.905.000 TL’den' }
             ]
           },
           {
             id: 'panelvan',
             groupCode: 'daily35_van',
-            title: 'Kapalı Panelvan',
-            subtitle: 'B Ehliyet • Hazır Sac Kasa',
+            title: 'Kapalı panelvan',
+            subtitle: 'B ehliyet • Hazır sac kasa',
             desc: 'Kargo, market, gıda ve koli dağıtımı için hazır kapalı sac gövde',
             image: '/vehicles/daily-panelvan.jpg',
             defaultKey: 'panelvan_16',
             options: [
-              { key: 'panelvan_12', label: 'Orta Boy (12 m³ • Tek Teker)', sub: '1.925.000 TL Peşin' },
-              { key: 'panelvan_16', label: 'Uzun Boy (16 m³ • Tek Teker)', sub: '2.050.000 TL Peşin' },
-              { key: 'panelvan_18', label: 'En Büyük Boy (18 m³ • Çift Teker)', sub: '2.320.000 TL Peşin' }
+              { key: 'panelvan_12', label: 'Orta boy (12 m³ • Tek teker)', sub: '1.925.000 TL Peşin' },
+              { key: 'panelvan_16', label: 'Uzun boy (16 m³ • Tek teker)', sub: '2.050.000 TL Peşin' },
+              { key: 'panelvan_18', label: 'En büyük boy (18 m³ • Çift teker)', sub: '2.320.000 TL Peşin' }
             ]
           },
           {
             id: 'daily70',
             groupCode: 'daily70',
-            title: '7 Ton Kamyon (70C)',
-            subtitle: 'C Ehliyet • 4.8 Ton Net Yük',
+            title: '7 ton kamyon (70C)',
+            subtitle: 'C ehliyet • 4.8 ton net yük',
             desc: 'Resmi kantardan 7.970 kg ile geçer, 6.20 metreye kadar uzun kasa olur',
             image: '/vehicles/daily-35c-72c.jpg',
             defaultKey: 'truck_72c',
             options: [
-              { key: 'truck_72c', label: 'Daily 70C / 72C Şasi Kamyon (4.8 Ton Yük)', sub: '2.390.000 TL Peşin' }
+              { key: 'truck_72c', label: 'Daily 70C / 72C şasi kamyon (4.8 ton yük)', sub: '2.390.000 TL Peşin' }
             ]
           },
           {
             id: 'eurocargo',
             groupCode: 'eurocargo',
             title: 'Eurocargo',
-            subtitle: 'C Ehliyet • 10–18 Ton • 14–20 Palet',
+            subtitle: 'C ehliyet • 10–18 ton • 14–20 palet',
             desc: '6.5 Tondan 16 Tona kadar ağır yük taşıyan 6 teker ve 10 teker Eurocargo kamyonlar',
             image: '/vehicles/eurocargo-100-120.jpg',
             defaultKey: 'truck_150e',
             options: [
-              { key: 'truck_100e', label: '6.5 Ton Yük (Eurocargo 100E)', sub: '3.330.000 TL Peşin' },
-              { key: 'truck_120e', label: '8 Ton Yük (Eurocargo 120E)', sub: '3.820.000 TL Peşin' },
-              { key: 'truck_150e', label: '10.5 Ton Yük (Eurocargo 150E)', sub: '4.450.000 TL Peşin' },
-              { key: 'truck_160e', label: '11 Ton Yük (Eurocargo 160E)', sub: '5.100.000 TL Peşin' },
-              { key: 'truck_10teker', label: '16 Ton Yük (10 Teker Eurocargo)', sub: '5.350.000 TL Peşin' }
+              { key: 'truck_100e', label: '6.5 ton yük (Eurocargo 100E)', sub: '3.330.000 TL Peşin' },
+              { key: 'truck_120e', label: '8 ton yük (Eurocargo 120E)', sub: '3.820.000 TL Peşin' },
+              { key: 'truck_150e', label: '10.5 ton yük (Eurocargo 150E)', sub: '4.450.000 TL Peşin' },
+              { key: 'truck_160e', label: '11 ton yük (Eurocargo 160E)', sub: '5.100.000 TL Peşin' },
+              { key: 'truck_10teker', label: '16 ton yük (10 teker Eurocargo)', sub: '5.350.000 TL Peşin' }
             ]
           },
           {
             id: 'cekici',
             groupCode: 'sway',
-            title: 'Tır Çekici (S-Way)',
-            subtitle: 'CE Ehliyet • Uzun Yol Tır',
+            title: 'Tır çekici (S-Way)',
+            subtitle: 'CE ehliyet • Uzun yol tır',
             desc: '40 Ton dorse çekici • Yurtiçi ve uluslararası nakliye filoları (500 / 530 / 580 BG)',
             image: '/vehicles/sway-cekici.jpg?v=2',
             defaultKey: 'tractor_sway',
@@ -3244,16 +3241,16 @@ ${sig}`
           {
             id: 'hafriyat',
             groupCode: 'tway',
-            title: 'Mikser & Hafriyat (T-Way)',
-            subtitle: '12 Teker & 10 Teker Şantiye',
-            desc: '12 Teker Beton Mikseri (5.750.000 TL Nakit) ve 12 Teker Hafriyat Damperi (5.850.000 TL Nakit)',
+            title: 'Mikser & hafriyat (T-Way)',
+            subtitle: '12 teker & 10 teker şantiye',
+            desc: '12 teker beton mikseri (5.750.000 TL nakit) ve 12 teker hafriyat damperi (5.850.000 TL nakit)',
             image: '/vehicles/tway-damper.jpg',
             defaultKey: 'tway_12teker_460',
             options: [
-              { key: 'tway_12teker_460', label: '12 Teker Beton Mikseri 460 BG (8x4)', sub: '5.750.000 TL Nakit / 6.075.000 TL Liste' },
-              { key: 'tway_12teker_540', label: '12 Teker Ağır Hafriyat 540 BG (8x4)', sub: '5.850.000 TL Nakit / 6.175.000 TL Liste' },
-              { key: 'tway_10teker_540', label: '10 Teker Hafriyat 540 BG (6x4)', sub: '26 Ton Kantar (Özel Proje)' },
-              { key: 'tway_10teker_460', label: '10 Teker Hafriyat 460 BG (6x4)', sub: '26 Ton Kantar (Özel Proje)' }
+              { key: 'tway_12teker_460', label: '12 teker beton mikseri 460 BG (8x4)', sub: '5.750.000 TL nakit / 6.075.000 TL liste' },
+              { key: 'tway_12teker_540', label: '12 teker ağır hafriyat 540 BG (8x4)', sub: '5.850.000 TL nakit / 6.175.000 TL liste' },
+              { key: 'tway_10teker_540', label: '10 teker hafriyat 540 BG (6x4)', sub: '26 ton kantar (özel proje)' },
+              { key: 'tway_10teker_460', label: '10 teker hafriyat 460 BG (6x4)', sub: '26 ton kantar (özel proje)' }
             ]
           }
         ];
@@ -3282,7 +3279,7 @@ ${sig}`
             }}>
               <div style={{ marginBottom: '10px', textAlign: 'left' }}>
                 <div style={{ fontSize: isMobileView ? '1rem' : '1.12rem', fontWeight: 900, color: '#ffffff' }}>
-                  1. Hangi Tip Araç Bakıyorsunuz? (Üzerine Dokunun)
+                  1. Hangi tip araç bakıyorsunuz? (üzerine dokunun)
                 </div>
                 <div style={{ fontSize: '12px', color: '#bae6fd', marginTop: '2px' }}>
                   Karmaşık ayarlarla uğraşmayın; sadece baktığınız araç tipine dokunun, fiyatı ve kredi taksiti hemen aşağıda açılsın:
@@ -3371,7 +3368,7 @@ ${sig}`
                           padding: '2px 8px',
                           borderRadius: '999px'
                         }}>
-                         SEÇİLİ
+                         Seçili
                         </span>
                       )}
                     </button>
@@ -3545,11 +3542,11 @@ ${sig}`
                     gap: '10px'
                   }}>
                     <div>
-                      <div style={{ fontSize: '11px', fontWeight: 800, color: '#fcd34d', textTransform: 'uppercase' }}>
+                      <div style={{ fontSize: '11px', fontWeight: 800, color: '#fcd34d' }}>
                         T-Way şantiye & hafriyat özel fiyatlandırma
                       </div>
                       <div style={{ fontSize: '16px', fontWeight: 900, color: '#fef08a', marginTop: '3px' }}>
-                        Proje & Filo Fiyatı İçin Satış Sorumlusu Can Murat ile Görüşün
+                        Proje & filo fiyatı için satış sorumlusu Can Murat ile görüşün
                       </div>
                     </div>
                     <button
@@ -3569,7 +3566,7 @@ ${sig}`
                         gap: '6px'
                       }}
                     >
-                      <FiPhoneCall size={15} /> WhatsApp'tan Fiyat Sor
+                      <FiPhoneCall size={15} /> WhatsApp'tan fiyat sor
                     </button>
                   </div>
                 ) : matched.currency === 'EUR' ? (
@@ -3580,7 +3577,7 @@ ${sig}`
                     padding: '12px 14px',
                     marginBottom: '12px'
                   }}>
-                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#93c5fd', textTransform: 'uppercase' }}>
+                    <div style={{ fontSize: '11px', fontWeight: 800, color: '#93c5fd' }}>
                       2026 S-Way çekici liste fiyatları (1 € = {tcmbEurRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL)
                     </div>
                     <div style={{ fontSize: '18px', fontWeight: 900, color: '#60a5fa', marginTop: '3px' }}>
@@ -3640,8 +3637,8 @@ ${sig}`
                       <strong>{matched.kantarTitle}:</strong> {matched.kantarDesc}
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '12px', color: '#cbd5e1', marginBottom: '10px' }}>
-                      <span>Kasa Boyu: <strong style={{ color: '#38bdf8' }}>{matched.dims?.length}</strong></span>
-                      <span>Kasa Eni: <strong style={{ color: '#38bdf8' }}>{matched.dims?.width}</strong></span>
+                      <span>Kasa boyu: <strong style={{ color: '#38bdf8' }}>{matched.dims?.length}</strong></span>
+                      <span>Kasa eni: <strong style={{ color: '#38bdf8' }}>{matched.dims?.width}</strong></span>
                       <span>Palet: <strong style={{ color: '#4ade80' }}>{matched.dims?.pallets}</strong></span>
                     </div>
                     <a
@@ -3678,7 +3675,7 @@ ${sig}`
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '6px' }}>
                   <div style={{ fontSize: '14px', fontWeight: 900, color: '#f8fafc' }}>
-                    2. Bu Aracın Kredi & Taksit Seçenekleri
+                    2. Bu aracın kredi & taksit seçenekleri
                   </div>
                   {(!lockedBank || lockedBank.hasEurCampaigns) && (
                     <div style={{ display: 'flex', gap: '4px', background: 'rgba(2, 6, 23, 0.7)', padding: '3px', borderRadius: '8px' }}>
@@ -3712,7 +3709,7 @@ ${sig}`
                           cursor: 'pointer'
                         }}
                       >
-                        Euro Kredisi
+                        Euro kredisi
                       </button>
                     </div>
                   )}
@@ -3782,7 +3779,7 @@ ${sig}`
                     {!lockedBank && (
                       <div style={{ marginBottom: '10px' }}>
                         <div style={{ fontSize: '12px', color: '#94a3b8', fontWeight: 700, marginBottom: '6px' }}>
-                          Çalıştığınız Bankayı Seçin:
+                          Çalıştığınız bankayı seçin:
                         </div>
                         <div style={{
                           display: 'grid',
@@ -3853,11 +3850,11 @@ ${sig}`
                             <div>
                               <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc' }}>{camp.title}</div>
                               <div style={{ fontSize: '11px', color: camp.rate === 0 ? '#4ade80' : '#94a3b8', fontWeight: 700, marginTop: '2px' }}>
-                                {camp.rateLabel} {camp.gracePeriodMonths ? `• İlk ${camp.gracePeriodMonths} Ay Ödemesiz` : ''}
+                                {camp.rateLabel} {camp.gracePeriodMonths ? `• İlk ${camp.gracePeriodMonths} ay ödemesiz` : ''}
                               </div>
                             </div>
                             <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                              <div style={{ fontSize: '11px', color: '#94a3b8' }}>Aylık Taksit</div>
+                              <div style={{ fontSize: '11px', color: '#94a3b8' }}>Aylık taksit</div>
                               <div style={{ fontSize: '18px', fontWeight: 900, color: '#fbbf24' }}>
                                 {camp.monthly.toLocaleString('tr-TR')} TL
                               </div>
@@ -3884,7 +3881,7 @@ ${sig}`
                           cursor: 'pointer'
                         }}
                       >
-                        {showAllLoansMobile ? 'Daha Az Vade Göster ▴' : `Diğer Vade & Tutarları Gör (${availableCampaigns.length} Seçenek) ▾`}
+                        {showAllLoansMobile ? 'Daha az vade göster ▴' : `Diğer vade & tutarları gör (${availableCampaigns.length} seçenek) ▾`}
                       </button>
                     )}
                   </div>
@@ -3913,19 +3910,19 @@ ${sig}`
                   marginBottom: '12px'
                 }}
               >
-                <FiMessageSquare size={19} /> Bu Araç İçin WhatsApp'tan Hemen Fiyat & Bilgi Al
+                <FiMessageSquare size={19} /> Bu araç için WhatsApp'tan hemen fiyat & bilgi al
               </button>
 
               <button
                 type="button"
                 onClick={() => {
                   const activeBankObj = visibleFinderBanks.find(b => b.id === activeFinderBankId);
-                  const bankTitle = lockedBank?.name || activeBankObj?.name || 'IVECO Anlaşmalı Banka';
+                  const bankTitle = lockedBank?.name || activeBankObj?.name || 'IVECO anlaşmalı banka';
                   const campLine = loanCurrencyMode === 'EUR' && activeEurCampaign
-                    ? `• Seçilen Euro Kredisi: ${activeEurCampaign.title} — Aylık €${(activeEurCampaign.monthly || 0).toLocaleString('tr-TR')} / Ay (Toplam: €${(activeEurCampaign.total || 0).toLocaleString('tr-TR')})`
+                    ? `• Seçilen Euro kredisi: ${activeEurCampaign.title} — aylık €${(activeEurCampaign.monthly || 0).toLocaleString('tr-TR')} / ay (toplam: €${(activeEurCampaign.total || 0).toLocaleString('tr-TR')})`
                     : activeCampaign
-                      ? `• Seçilen Kredi Planı (${bankTitle}): ${activeCampaign.title} — Aylık ${(activeCampaign.monthly || 0).toLocaleString('tr-TR')} TL / Ay (Toplam: ${(activeCampaign.total || (activeCampaign.monthly * activeCampaign.term) || 0).toLocaleString('tr-TR')} TL)`
-                      : `• Kredi Kampanyası: 1.000.000 TL 12 Ay %0 Faiz (83.333 TL/Ay) veya 6 Ay Ödemesiz Ticari Kredi`;
+                      ? `• Seçilen kredi planı (${bankTitle}): ${activeCampaign.title} — aylık ${(activeCampaign.monthly || 0).toLocaleString('tr-TR')} TL / ay (toplam: ${(activeCampaign.total || (activeCampaign.monthly * activeCampaign.term) || 0).toLocaleString('tr-TR')} TL)`
+                      : `• Kredi kampanyası: 1.000.000 TL 12 ay %0 faiz (83.333 TL/ay) veya 6 ay ödemesiz ticari kredi`;
                   recordCustomerFootprint('Hesap Özeti Ortağa / Muhasebeciye Gönderildi', matched?.modelTitle, campLine);
                   const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_ortak_muhasebe_secici${lockedBank ? `&bank=${lockedBank.id}` : ''}`;
                   const msg =
@@ -3956,18 +3953,18 @@ ${sig}`
                   marginBottom: '12px'
                 }}
               >
-                Tüm Hesabı Ortağıma / Muhasebecime Gönder (WhatsApp)
+                Tüm hesabı ortağıma / muhasebecime gönder (WhatsApp)
               </button>
 
               {!submitted ? (
                 <form onSubmit={handleSubmitLead} style={{ background: 'rgba(15, 23, 42, 0.78)', border: '1px solid rgba(56, 189, 248, 0.28)', borderRadius: '12px', padding: '12px' }}>
                   <div style={{ fontSize: '13px', fontWeight: 800, color: '#f8fafc', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <FiPhone size={14} color="#38bdf8" /> Veya Numaranızı Yazın, Sizi Arayıp Anlatalım:
+                    <FiPhone size={14} color="#38bdf8" /> Veya numaranızı yazın, sizi arayıp anlatalım:
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: isMobileView ? '1fr' : '1.2fr 0.9fr auto', gap: '8px', alignItems: 'center' }}>
                     <input
                       type="tel"
-                      placeholder="Cep Telefonunuz (05XX XXX XX XX) *"
+                      placeholder="Cep telefonunuz (05XX XXX XX XX) *"
                       required
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(formatPhoneInput(e.target.value))}
@@ -3984,7 +3981,7 @@ ${sig}`
                     />
                     <input
                       type="text"
-                      placeholder="Adınız / Firma (İsteğe Bağlı)"
+                      placeholder="Adınız / firma (isteğe bağlı)"
                       value={customerName}
                       onChange={(e) => {
                         setCustomerName(e.target.value);
@@ -4015,7 +4012,7 @@ ${sig}`
                         whiteSpace: 'nowrap'
                       }}
                     >
-                      {submitting ? 'İletiliyor...' : 'Beni Arayın'}
+                      {submitting ? 'İletiliyor...' : 'Beni arayın'}
                     </button>
                   </div>
                 </form>
@@ -4029,7 +4026,7 @@ ${sig}`
                 }}>
                   <FiCheckCircle size={28} style={{ color: '#10b981', marginBottom: '4px' }} />
                   <div style={{ fontSize: '14px', fontWeight: 800, color: '#f8fafc' }}>
-                    Numaranız Satış Sorumlusu Can Murat'a Ulaştı
+                    Numaranız satış sorumlusu Can Murat'a ulaştı
                   </div>
                 </div>
               )}
@@ -4070,7 +4067,7 @@ ${sig}`
                     CRM pipeline simülasyonu başarılı
                   </h3>
                   <div style={{ fontSize: '12px', color: '#94a3b8' }}>
-                    Satış Sorumlusu Can Murat Test Önizleme Raporu ({testSimulationResult.timestamp})
+                    Satış sorumlusu Can Murat test önizleme raporu ({testSimulationResult.timestamp})
                   </div>
                 </div>
               </div>
@@ -4092,13 +4089,13 @@ ${sig}`
             </div>
 
             <div style={{ background: 'rgba(0, 0, 0, 0.4)', borderRadius: '8px', padding: '12px', marginBottom: '12px', fontSize: '12px', lineHeight: 1.6 }}>
-              <div style={{ color: '#38bdf8', fontWeight: 800, marginBottom: '6px' }}>CRM Lead Verisi:</div>
+              <div style={{ color: '#38bdf8', fontWeight: 800, marginBottom: '6px' }}>CRM lead verisi:</div>
               <div><strong>Firma / İsim:</strong> {testSimulationResult.company_name}</div>
               <div><strong>Telefon:</strong> {testSimulationResult.phone} ({testSimulationResult.city})</div>
               <div><strong>Model & Şasi:</strong> {testSimulationResult.target_model}</div>
-              <div><strong>Kredi Kampanyası:</strong> {testSimulationResult.target_campaign}</div>
-              <div><strong>Lead Kaynağı:</strong> {testSimulationResult.source}</div>
-              <div><strong>Niyet Skoru:</strong> %{testSimulationResult.intent_score} ({testSimulationResult.intent_level.toUpperCase()})</div>
+              <div><strong>Kredi kampanyası:</strong> {testSimulationResult.target_campaign}</div>
+              <div><strong>Lead kaynağı:</strong> {testSimulationResult.source}</div>
+              <div><strong>Niyet skoru:</strong> %{testSimulationResult.intent_score} ({testSimulationResult.intent_level.toUpperCase()})</div>
             </div>
 
             <div style={{ background: 'rgba(0, 0, 0, 0.3)', borderRadius: '8px', padding: '10px', marginBottom: '14px', fontSize: '12px', color: '#cbd5e1', whiteSpace: 'pre-wrap', fontFamily: 'monospace', maxHeight: '140px', overflowY: 'auto' }}>
@@ -4128,7 +4125,7 @@ ${sig}`
                   gap: '6px'
                 }}
               >
-                <FiMessageSquare size={14} /> WhatsApp'ta Test Mesajını Gör
+                <FiMessageSquare size={14} /> WhatsApp'ta test mesajını gör
               </button>
               <button
                 type="button"
@@ -4197,7 +4194,7 @@ ${sig}`
                 </div>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    Müşteriye Prestijli Teklif & Link Gönder
+                    Müşteriye prestijli teklif & link gönder
                     <span style={{ fontSize: '11px', background: '#f59e0b', color: '#0f172a', padding: '2px 8px', borderRadius: '12px', fontWeight: 800 }}>
                       Canlı WhatsApp simülasyonu
                     </span>
@@ -4233,14 +4230,14 @@ ${sig}`
               
               {/* SOL KOLON: Müşteri Bilgileri & Gönderim Butonları */}
               <div>
-                <div style={{ fontSize: '12px', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', letterSpacing: '0.8px', marginBottom: '10px' }}>
-                  1. Müşteri & Firma Bilgileri
+                <div style={{ fontSize: '12px', fontWeight: 800, color: '#38bdf8', letterSpacing: '0.8px', marginBottom: '10px' }}>
+                  1. Müşteri & firma bilgileri
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '14px' }}>
                   <div>
                     <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
-                      Firma / Müşteri Ünvanı
+                      Firma / müşteri ünvanı
                     </label>
                     <input
                       type="text"
@@ -4262,7 +4259,7 @@ ${sig}`
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                     <div>
                       <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
-                        Müşteri Telefonu (WhatsApp)
+                        Müşteri telefonu (WhatsApp)
                       </label>
                       <input
                         type="text"
@@ -4282,7 +4279,7 @@ ${sig}`
                     </div>
                     <div>
                       <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
-                        Yetkili Adı (Opsiyonel)
+                        Yetkili adı (opsiyonel)
                       </label>
                       <input
                         type="text"
@@ -4304,7 +4301,7 @@ ${sig}`
 
                   <div>
                     <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '4px', fontWeight: 600 }}>
-                      Müşteri E-Posta Adresi (Opsiyonel — Outlook / Webmail İçin)
+                      Müşteri e-posta adresi (opsiyonel — Outlook / webmail için)
                     </label>
                     <input
                       type="email"
@@ -4327,13 +4324,13 @@ ${sig}`
                 {/* Mesaj Şablonu Seçimi */}
                 <div style={{ marginBottom: '14px' }}>
                   <label style={{ fontSize: '12px', color: '#cbd5e1', display: 'block', marginBottom: '6px', fontWeight: 600 }}>
-                    Mesaj Şablonu Seçin:
+                    Mesaj şablonu seçin:
                   </label>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px' }}>
                     {[
-                      { id: 'vip', icon: '', label: 'VIP Prestij', desc: 'Kapsamlı Sunum' },
-                      { id: 'quick', icon: '', label: 'Hızlı Özet', desc: 'Net 3 Madde' },
-                      { id: 'heavy', icon: '', label: 'Ağır Şantiye', desc: 'T-Way & Damper' }
+                      { id: 'vip', icon: '', label: 'VIP Prestij', desc: 'Kapsamlı sunum' },
+                      { id: 'quick', icon: '', label: 'Hızlı özet', desc: 'Net 3 madde' },
+                      { id: 'heavy', icon: '', label: 'Ağır şantiye', desc: 'T-Way & Damper' }
                     ].map(tpl => (
                       <button
                         key={tpl.id}
@@ -4366,8 +4363,8 @@ ${sig}`
                   marginBottom: '14px'
                 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
-                    <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>Müşteriye Gidecek Özel Link:</span>
-                    <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 700 }}>Aktif Araç: {matched.title}</span>
+                    <span style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>Müşteriye gidecek özel link:</span>
+                    <span style={{ fontSize: '11px', color: '#34d399', fontWeight: 700 }}>Aktif araç: {matched.title}</span>
                   </div>
                   <div style={{
                     fontSize: '12px',
@@ -4403,7 +4400,7 @@ ${sig}`
                       boxShadow: '0 4px 16px rgba(34, 197, 94, 0.4)'
                     }}
                   >
-                    <FiMessageSquare size={16} />  WhatsApp'tan Hemen Gönder
+                    <FiMessageSquare size={16} />  WhatsApp'tan hemen gönder
                   </button>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -4471,7 +4468,7 @@ ${sig}`
                         gap: '6px'
                       }}
                     >
-                      <FiCopy size={13} /> Mesajı Kopyala
+                      <FiCopy size={13} /> Mesajı kopyala
                     </button>
 
                     <button
@@ -4492,7 +4489,7 @@ ${sig}`
                         gap: '6px'
                       }}
                     >
-                      <FiCopy size={13} /> Linki Kopyala
+                      <FiCopy size={13} /> Linki kopyala
                     </button>
                   </div>
 
@@ -4514,7 +4511,7 @@ ${sig}`
                       gap: '6px'
                     }}
                   >
-                    <FiSmartphone size={13} /> {showQrCode ? 'Karekodu Gizle' : 'Showroom / Yüzyüze Karekod (QR Kod) Aç'}
+                    <FiSmartphone size={13} /> {showQrCode ? 'Karekodu gizle' : 'Showroom / yüzyüze karekod (QR kod) aç'}
                   </button>
 
                   {/* QR Kod Kutusu (Showroom için) */}
@@ -4529,11 +4526,11 @@ ${sig}`
                       boxShadow: '0 8px 24px rgba(0,0,0,0.5)'
                     }}>
                       <div style={{ fontSize: '12px', fontWeight: 800, marginBottom: '8px', color: '#0f172a' }}>
-                        Müşteriniz Telefon Kamerasından Okutsun:
+                        Müşteriniz telefon kamerasından okutsun:
                       </div>
                       <img
                         src={`https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentClientLink)}`}
-                        alt="Müşteri QR Kodu"
+                        alt="Müşteri QR kodu"
                         style={{ width: '160px', height: '160px', display: 'block', margin: '0 auto', borderRadius: '8px' }}
                       />
                       <div style={{ fontSize: '11px', color: '#cbd5e1', marginTop: '6px', fontWeight: 600 }}>
@@ -4578,7 +4575,7 @@ ${sig}`
                   </div>
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 700, color: '#e9edef' }}>
-                      {sendCompany || 'Müşteri Sohbeti'}
+                      {sendCompany || 'Müşteri sohbeti'}
                     </div>
                     <div style={{ fontSize: '11px', color: '#00a884' }}>
                       çevrimiçi • WhatsApp Business
@@ -4623,11 +4620,11 @@ ${sig}`
                         onError={(e) => { e.target.style.display = 'none'; }}
                       />
                       <div style={{ padding: '8px 10px' }}>
-                        <div style={{ fontSize: '11px', color: '#8696a0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+                        <div style={{ fontSize: '11px', color: '#8696a0', letterSpacing: '0.5px' }}>
                           erc-iveco.com/ozel-teklif
                         </div>
                         <div style={{ fontSize: '12px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>
-                          IVECO ERC Otomotiv | Firmanıza Özel Şasi & Kredi Teklifi
+                          IVECO ERC Otomotiv | Firmanıza özel şasi & kredi teklifi
                         </div>
                         <div style={{ fontSize: '11px', color: '#aebac1', marginTop: '2px', lineHeight: 1.3 }}>
                           İşletmenize özel şasi ölçüleri, karayolları kantar analizi ve 2026 güncel %0 faizli kredi planları.
@@ -4680,8 +4677,8 @@ ${sig}`
               fontWeight: 800
             }}
           >
-            <span>Şasi Üzeri Yapılmış 24 Örnek Kasa Fotoğrafı</span>
-            <span style={{ color: '#38bdf8' }}>{showBodyworkGallery ? 'Gizle ▴' : 'Fotoğrafları Aç ▾'}</span>
+            <span>Şasi üzeri yapılmış 24 örnek kasa fotoğrafı</span>
+            <span style={{ color: '#38bdf8' }}>{showBodyworkGallery ? 'Gizle ▴' : 'Fotoğrafları aç ▾'}</span>
           </button>
 
           <button
@@ -4702,7 +4699,7 @@ ${sig}`
               fontWeight: 800
             }}
           >
-            <span>4 Resimle Takas & 24 Saat Fiyat Kilitleme</span>
+            <span>4 resimle takas & 24 saat fiyat kilitleme</span>
             <span style={{ color: '#fbbf24' }}>{showSmartHub ? 'Gizle ▴' : 'Aç ▾'}</span>
           </button>
         </div>
@@ -4726,7 +4723,7 @@ ${sig}`
         {showSmartHub && (
           <div id="smart-customer-action-hub">
             <CustomerSmartActionHub
-              activeModelTitle={matched?.modelTitle || 'IVECO 2026 Ticari Araç'}
+              activeModelTitle={matched?.modelTitle || 'IVECO 2026 ticari araç'}
               activePrice={matched?.cashPrice || matched?.campaignPrice || 2150000}
               customerCompany={customerCompany || customerName}
               customerPhone={customerPhone}
@@ -4753,7 +4750,7 @@ ${sig}`
         lineHeight: 1.5
       }}>
         <div style={{ color: '#f1f5f9', fontWeight: 800, marginBottom: '4px', fontSize: '0.75rem' }}>
-          IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş. • Yetkili Satıcı & Servis
+          IVECO ERC Samsun Otomotiv San. ve Tic. A.Ş. • Yetkili satıcı & servis
         </div>
         <p style={{ margin: 0, color: '#94a3b8', fontSize: '11px' }}>
           Bu ekrandaki fiyatlar ve kredi hesaplamaları bilgilendirme amaçlıdır. Kesin proforma fatura ve teslimat tarihi için Satış Sorumlusu Can Murat (0544 622 59 31) ile iletişime geçebilirsiniz.
@@ -4886,7 +4883,7 @@ ${sig}`
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px' }}>
               <div>
-                <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', textTransform: 'uppercase' }}>
+                <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80' }}>
                   Ortağa / mali müşavire WhatsApp hesap aktarımı
                 </div>
                 <h3 style={{ margin: '2px 0 0', fontSize: isMobileView ? '1rem' : '1.08rem', fontWeight: 900, color: '#ffffff' }}>
@@ -4937,14 +4934,14 @@ ${sig}`
               }}
             >
               <label style={{ fontSize: '12px', fontWeight: 900, color: '#6ee7b7' }}>
-                Ortağınızın veya Muhasebecinizin WhatsApp Numarasını Yazıp Direkt Gönderin:
+                Ortağınızın veya muhasebecinizin WhatsApp numarasını yazıp direkt gönderin:
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                 <input
                   type="tel"
                   value={partnerTargetPhone}
                   onChange={(e) => setPartnerTargetPhone(formatPhoneInput(e.target.value))}
-                  placeholder="05XX XXX XX XX (Ortak / Muhasebeci Tel)"
+                  placeholder="05XX XXX XX XX (ortak / muhasebeci tel)"
                   autoFocus={!isMobileView}
                   style={{
                     flex: '1 1 200px',
@@ -4976,7 +4973,7 @@ ${sig}`
                     boxShadow: '0 4px 14px rgba(34, 197, 94, 0.4)'
                   }}
                 >
-                  Numaraya WhatsApp'tan Gönder
+                  Numaraya WhatsApp'tan gönder
                 </button>
               </div>
               <div style={{ fontSize: '11px', color: '#a7f3d0' }}>
@@ -5015,7 +5012,7 @@ ${sig}`
                   gap: '6px'
                 }}
               >
-                {isMobileView ? 'Rehberden Kişi Seçerek Gönder' : 'WhatsApp Web’den Kişi Seç'}
+                {isMobileView ? 'Rehberden kişi seçerek gönder' : 'WhatsApp Web’den kişi seç'}
               </button>
 
               <button
@@ -5043,7 +5040,7 @@ ${sig}`
                   gap: '6px'
                 }}
               >
-                Tüm Hesabı Kopyala (Yapıştır)
+                Tüm hesabı kopyala (yapıştır)
               </button>
             </div>
 
@@ -5051,7 +5048,7 @@ ${sig}`
             <div>
               <div style={{ fontSize: '11px', fontWeight: 800, color: '#94a3b8', marginBottom: '4px', display: 'flex', justifyContent: 'space-between' }}>
                 <span>Gönderilecek tam hesap dökümü:</span>
-                <span style={{ color: '#4ade80' }}>Otomatik Kopyalandı</span>
+                <span style={{ color: '#4ade80' }}>Otomatik kopyalandı</span>
               </div>
               <textarea
                 readOnly

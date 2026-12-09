@@ -5,83 +5,83 @@ const FAQ_ITEMS = [
   {
     id: 'ehliyet_kamyonet',
     category: 'ehliyet',
-    categoryLabel: 'Ehliyet & Kantar',
+    categoryLabel: 'Ehliyet & kantar',
     question: 'Daily 35 kamyoneti B sınıfı (otomobil) ehliyetiyle kullanabilir miyim? Takograf ve şehir içi yasağı var mı?',
     answer: 'Evet, kesinlikle. IVECO Daily 35 serisi (35S ve 35C) 3.500 kg azami yüklü ağırlığa sahip olduğu için Karayolları Trafik Yönetmeliği uyarınca kamyonet statüsündedir.\n\n• Ehliyet: Standart B sınıfı (binek otomobil) ehliyeti olan herkes kullanabilir.\n• Takograf: Kamyonet statüsünde olduğu için takograf cihazı taktırma veya kullanma zorunluluğu yoktur.\n• Şehir İçi Giriş: Kamyonlara uygulanan saatlik şehir içi giriş yasaklarından muaftır; günün 24 saati şehir merkezlerinde, caddelerde ve dar sokaklarda serbestçe dağıtım yapabilirsiniz.'
   },
   {
     id: 'tek_vs_cift_teker',
     category: 'model_secimi',
-    categoryLabel: 'Tek Teker vs Çift Teker',
+    categoryLabel: 'Tek teker vs çift teker',
     question: 'Daily 35S (Tek Teker) ile Daily 35C (Çift Teker) arasındaki fark nedir? Hangisini seçmeliyim?',
     answer: 'İki model arasındaki temel fark arka dingil yapısı ve şasi profilidir:\n\n1. Daily 35S (Tek Teker):\n• Arka aksta tek teker bulunur. Boş ağırlığı yaklaşık 200 kg daha hafiftir.\n• Yakıt tüketimi daha düşüktür, süspansiyonu yumuşaktır ve dar sokaklarda manevra kabiliyeti binek araç gibidir.\n• Kimler için ideal: Koli kargo, mobilya, e-ticaret, hafif gıda ve hacimli fakat tonajı 1.5 tonu geçmeyen yükler.\n\n2. Daily 35C (Çift Teker):\n• Arka aksta çift teker (toplam 4 arka tekerlek) bulunur ve ağır hizmet C-profil kamyon şasisine sahiptir.\n• Ağır yüklerde çökme yapmaz, virajlarda savrulmaz ve yüksek taşıma mukavemeti sağlar.\n• Kimler için ideal: Ağır dökme malzeme, demir/profil, süt ve et frigo kasaları, damper, oto kurtarma ve zorlu şantiye/yol şartları.'
   },
   {
     id: 'kantar_ceza_tolerans',
     category: 'ehliyet',
-    categoryLabel: 'Ehliyet & Kantar',
+    categoryLabel: 'Ehliyet & kantar',
     question: 'Kantarda ceza durumu nedir? Karayolları yasal toleransı ve net yük kapasiteleri ne kadardır?',
     answer: 'Karayolları Genel Müdürlüğü kantar denetimlerinde araç ruhsatındaki Azami Yüklü Ağırlık (AYA) esas alınır:\n\n• Daily 35 Serisi: Ruhsat AYA 3.500 kg\'dır. Karayolları mevzuatında tanınan %3.75 - %5 yasal toleransla birlikte kantardan yaklaşık 3.650 - 3.700 kg ile cezasız geçiş yapılabilir. Boş araç + kasa ağırlığı düşüldüğünde net yük kapasitesi 1.300 - 1.600 kg civarındadır.\n• Daily 72C Serisi: 7.200 kg AYA kapasitesine sahiptir ve 4.800 kg net yük taşır (C sınıfı ehliyet gerektirir).\n• Eurocargo 160: 17.080 kg kantar tescili ile 11 ton net yük taşır.\n• Eurocargo 10 Teker (6x2): 26.000 kg karayolları yasal kantar geçeriyle 16 ton net yük taşır.\n\nSistemimizdeki "Akıllı Şasi Seçici" taşımak istediğiniz net yükü girdiğinizde kantar aşımı olup olmayacağını otomatik renk kodlarıyla (Yeşil: Güvenli, Kırmızı: Aşım) gösterir.'
   },
   {
     id: 'anahtar_teslim_kasa',
     category: 'ust_yapi',
-    categoryLabel: 'Üst Yapı & Kasa',
+    categoryLabel: 'Üst yapı & kasa',
     question: 'Aracı yalnızca şasi olarak mı almalıyım, yoksa kasası (üst yapısı) yapılmış anahtar teslim alabilir miyim?',
     answer: 'Her iki seçenek de mevcuttur.\n\nIVECO ERC Samsun Otomotiv olarak Sanayi ve Teknoloji Bakanlığı ile TSE onaylı projelendirme yetkisine sahibiz. İhtiyacınıza göre:\n1. Şasi Teslimat: Aracı sıfır şasi olarak fatura edip dilediğiniz üst yapıcıda kasa yaptırabilirsiniz.\n2. Anahtar Teslim Üst Yapılı Teslimat: Frigorifik soğutuculu, damperli, kapalı sac kutu, kayar perde tente veya oto kurtarma platformunuzu ERC Samsun garantili üst yapı partnerlerimize yaptırıp, TSE onayı ve ruhsata işletme işlemleri tamamlanmış halde doğrudan plakalı & anahtar teslim alabilirsiniz.'
   },
   {
     id: 'kredi_kampanyalari',
     category: 'kredi',
-    categoryLabel: 'Kredi & Finansman',
+    categoryLabel: 'Kredi & finansman',
     question: '%0 Faiz ve anlaşmalı banka ticari kredi kampanyalarının şartları nelerdir? Kimler başvurabilir?',
     answer: 'IVECO distribütörümüzün resmi anlaşmalı olduğu finansman kurumları (TEB Cetelem, Yapı Kredi, Garanti BBVA, Akbank, Kuveyt Türk, İş Bankası, Vakıf Katılım) ile yürütülen özel ticari kampanyalardır:\n\n• Kimler Faydalanabilir: Vergi levhası bulunan tüm şahıs işletmeleri, limited/anonim şirketler, KOBİ\'ler, esnaf ve sanatkarlar.\n• Limitler: Daily modellerinde 800.000 TL - 1.000.000 TL %0 Faiz (12 Ay), Eurocargo ve S-Way modellerinde 2.500.000 TL - 5.000.000 TL\'ye varan filo kredisi imkanı.\n• Katılım Bankacılığı: Faizsiz katılım prensipleriyle Kuveyt Türk üzerinden İlk 6 Ay Ödemesiz esnek finansman imkanı sağlanmaktadır.\n• Başvuru Süreci: Şirket vergi levhası, imza sirküleri ve son dönem mizanınız ile 1 saat içinde ön onay sonucu alınabilmektedir.'
   },
   {
     id: 'takas_imkani',
     category: 'teslimat',
-    categoryLabel: 'Takas & Teslimat',
+    categoryLabel: 'Takas & teslimat',
     question: 'Eski ticari aracımı takasa verebilir miyim? Ekspertiz süreci nasıl işler?',
     answer: 'Evet, eski aracınızı değerinde takasa alıyoruz.\n\nMarkası veya modeli ne olursa olsun mevcut ticari aracınızı (Ford Transit, Mercedes Sprinter/Atego, Isuzu, Renault Master vb.) uzman ekspertiz ekibimizle piyasa rayiç bedelinde değerlendiriyoruz. Plazaya gelmeden 15 dakikada ön fiyat almak için aracınızın 4 resmini (1 adet dışarıdan, 1 adet içeriden, 1 adet KM kadranı ve 1 adet ruhsat resmi) sistemden yüklemeniz veya WhatsApp\'tan iletmeniz yeterlidir. Takas bedelini yeni IVECO aracınızın peşinatı olarak sayıyor, kalan tutara %0 faizli veya düşük oranlı kredi tanımlayabiliyoruz.'
   },
   {
     id: 'turkiye_teslimat',
     category: 'teslimat',
-    categoryLabel: 'Takas & Teslimat',
+    categoryLabel: 'Takas & teslimat',
     question: 'Samsun ERC Otomotiv\'den Türkiye\'nin her yerine teslimat yapıyor musunuz? Teslimat süresi ne kadardır?',
     answer: 'Evet, Türkiye\'nin 81 iline resmi teslimat yapıyoruz.\n\n• Hazır Stoktaki Araçlar: Şasi araçlarımız tescil, plaka ve sigorta işlemlerinin tamamlanmasını takiben 2-3 iş günü içerisinde teslime hazır hale gelir.\n• Üst Yapılı Araçlar: Seçilen kasa tipine (frigo, damper, kutu) bağlı olarak üst yapı imalat süresi ortalama 10-18 iş günüdür.\n• Sevkiyat: Aracınızı Samsun tesislerimizden anahtar teslim alabileceğiniz gibi, profesyonel araç nakliye filomuzla Türkiye\'nin istediğiniz ilindeki adresinize veya şirketinize de teslim edebiliyoruz.'
   },
   {
     id: 'motor_omru_yakit',
     category: 'teknik',
-    categoryLabel: 'Teknik & Motor',
+    categoryLabel: 'Teknik & motor',
     question: 'IVECO\'nun motor gücü, yakıt tüketimi ve servis bakım aralıkları diğer markalara göre nasıldır?',
     answer: 'IVECO motorları, hafif ve ağır ticari araç segmentinde dayanıklılık standardını belirleyen FPT (Fiat Powertrain Technologies) tarafından üretilir:\n\n• F1A (2.3 Litre - Daily 35S/35C): 156 HP güç ve 400 Nm tork üretir. Çift sıra çelik zincirli triger sistemine sahiptir; bazı rakiplerdeki yağ içi ıslak triger kayışı (wet belt) gibi erken kopma veya ağır revizyon masrafı çıkarmaz.\n• F1C (3.0 Litre - Daily 70C/72C): 180 HP güç ve 430 Nm tork (üst versiyonda 207 HP / 470 Nm) üretir. Ağır hizmet C-profil şasi ve çelik zincirli motor bloğu ile 1.000.000 km üzerinde sorunsuz çalışacak şekilde tasarlanmıştır.\n• Resmi Periyodik Bakım Aralıkları: Daily hafif ticari serisinde 25.000 km / 1 Yıl (rakiplerle aynı km periyodunda, ancak çok daha ekonomik yetkili servis faturasıyla), Eurocargo orta ağır kamyon serisinde 40.000 km / 1 Yıl (10T rakiplerin 20.000 km periyodunun 2 katı), S-Way çekici serisinde ise 60.000 - 80.000 km bakım aralığı sunar.'
   },
   {
     id: 'himatic_otomatik',
     category: 'teknik',
-    categoryLabel: 'Teknik & Motor',
+    categoryLabel: 'Teknik & motor',
     question: 'Hi-Matic 8 ileri tam otomatik vites ticari araçta nasıldır, arıza yapar mı?',
     answer: 'IVECO Hi-Matic şanzıman, dünyanın 1 numaralı şanzıman üreticisi ZF tarafından tasarlanan 8 İleri Tork Konvertörlü tam otomatik şanzımandır.\n\n• Robotize veya çift kavramalı (kuru kavrama) DEĞİLDİR; gerçek yağlı tork konvertörlüdür.\n• Dur-kalk trafikte veya dik rampalarda debriyaj balatası yanması ya da ısınma riski kesinlikle yoktur.\n• 200 milisaniyeden kısa sürede pürüzsüz vites geçişi sağlar; sürücü yorgunluğunu sıfıra indirir ve debriyaj masrafını tamamen ortadan kaldırır.'
   },
   {
     id: 'vergi_avantajlari',
     category: 'kredi',
-    categoryLabel: 'Kredi & Finansman',
+    categoryLabel: 'Kredi & finansman',
     question: 'Sıfır ticari araç alımında şirketimize hangi vergi ve KDV avantajları sağlanır?',
     answer: 'Şirketler ve vergi mükellefleri için ticari araç alımı çok güçlü vergi kalkanı sunar:\n\n1. %20 KDV İndirimi: Faturada ödenen KDV\'nin tamamı ödenecek KDV\'den doğrudan düşülür (Binek araçlardaki gibi KDV maliyete atılmaz, anında nakit mahsubu yapılır).\n2. %100 Amortisman: Aracın KDV hariç bedelinin tamamı 5 yıl boyunca yıllık %20 oranında kurumlar/gelir vergisinden doğrudan gider olarak düşülür.\n3. Kredi Faizleri: Kredi faiz ve dosya masraflarının tamamı şirkete finansman gideri yazılır.\n4. MTV Avantajı: Kamyonet statüsündeki araçların Motorlu Taşıtlar Vergisi binek araçlara göre oldukça düşüktür.'
   }
 ];
 
 const FAQ_CATEGORIES = [
-  { id: 'all', label: 'Tüm Sorular' },
-  { id: 'ehliyet', label: 'Ehliyet & Kantar' },
-  { id: 'model_secimi', label: 'Tek vs Çift Teker' },
-  { id: 'ust_yapi', label: 'Üst Yapı (Kasa)' },
-  { id: 'kredi', label: 'Kredi & Finansman' },
-  { id: 'teslimat', label: 'Takas & Teslimat' },
-  { id: 'teknik', label: 'Teknik & Motor' }
+  { id: 'all', label: 'Tüm sorular' },
+  { id: 'ehliyet', label: 'Ehliyet & kantar' },
+  { id: 'model_secimi', label: 'Tek vs çift teker' },
+  { id: 'ust_yapi', label: 'Üst yapı (kasa)' },
+  { id: 'kredi', label: 'Kredi & finansman' },
+  { id: 'teslimat', label: 'Takas & teslimat' },
+  { id: 'teknik', label: 'Teknik & motor' }
 ];
 
 export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
@@ -129,11 +129,11 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
         gap: '12px'
       }}>
         <div>
-          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, letterSpacing: '0.8px' }}>
             IVECO ERC Samsun — müşteri bilgi & danışma merkezi
           </div>
           <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: '4px 0 2px', color: '#fff' }}>
-            Ticari Araç Alıcılarının En Çok Merak Ettiği 10 Soru & Yanıtları
+            Ticari araç alıcılarının en çok merak ettiği 10 soru & yanıtları
           </h2>
           <p style={{ fontSize: '13px', color: '#94a3b8', margin: 0 }}>
             Ehliyetten kantara, çift teker mukavemetinden %0 faizli kredilere kadar tüm sorularınızın şeffaf yanıtları.
@@ -147,7 +147,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
           textAlign: 'right'
         }}>
           <div style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 700 }}>Şeffaf danışmanlık</div>
-          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Satış Sorumlusu Can Murat</div>
+          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Satış sorumlusu Can Murat</div>
         </div>
       </div>
 
@@ -293,7 +293,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
                         gap: '6px'
                       }}
                     >
-                      <FiMessageSquare size={13} /> Satış Sorumlusu Can Murat Sizinle İletişime Geçsin
+                      <FiMessageSquare size={13} /> Satış sorumlusu Can Murat sizinle iletişime geçsin
                     </button>
                   </div>
                 </div>
@@ -313,7 +313,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
       }}>
         <div style={{ fontSize: '1.5rem', marginBottom: '4px' }}></div>
         <h3 style={{ fontSize: '18px', fontWeight: 800, color: '#f8fafc', margin: '0 0 6px' }}>
-          Aklınıza Takılan Başka Bir Soru mu Var?
+          Aklınıza takılan başka bir soru mu var?
         </h3>
         <p style={{ fontSize: '13px', color: '#94a3b8', margin: '0 auto 14px', maxWidth: '520px', lineHeight: 1.45 }}>
           Filo yapınız, rotalarınız, özel kasa projeleriniz veya takas teklifleriniz için <strong>Satış Sorumlusu Can Murat</strong> sizinle iletişime geçsin.
@@ -338,7 +338,7 @@ export default function FaqLinkedInTab({ onDirectWhatsApp, salesRep }) {
               boxShadow: '0 4px 16px rgba(34, 197, 94, 0.35)'
             }}
           >
-            <FiMessageSquare size={15} /> WhatsApp'tan Hemen Sor
+            <FiMessageSquare size={15} /> WhatsApp'tan hemen sor
           </button>
 
           <a

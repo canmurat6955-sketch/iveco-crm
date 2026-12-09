@@ -31,11 +31,11 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
         boxShadow: '0 8px 30px rgba(0, 75, 147, 0.25)'
       }}>
         <div>
-          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+          <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 800, letterSpacing: '0.8px' }}>
             Katalog verileri ve toplam sahip olma maliyeti (TCO)
           </div>
           <h2 style={{ fontSize: '20px', fontWeight: 800, margin: '4px 0 3px', color: '#fff' }}>
-            Neden IVECO? Rakip Karşılaştırma & TCO Analizi
+            Neden IVECO? Rakip karşılaştırma & TCO analizi
           </h2>
           <p style={{ fontSize: '13px', color: '#cbd5e1', margin: 0, maxWidth: '680px', lineHeight: 1.45 }}>
             Araç satın alma bedeli buzdağının sadece görünen kısmıdır. Resmi bakım periyotları, çelik zincirli motor ömrü, tork konvertörlü ZF şanzıman, 3 parçalı modüler tampon ve yasal istiap kapasitesiyle IVECO'nun sunduğu gerçek maliyet avantajlarını inceleyin.
@@ -49,7 +49,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           textAlign: 'right'
         }}>
           <div style={{ fontSize: '11px', color: '#4ade80', fontWeight: 700 }}>5 yıllık TCO avantajı</div>
-          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Doğrulanmış Resmi Verilerle Tasarruf</div>
+          <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>Doğrulanmış resmi verilerle tasarruf</div>
         </div>
       </div>
 
@@ -65,10 +65,10 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
         border: '1px solid rgba(255, 255, 255, 0.1)'
       }}>
         {[
-          { id: 'daily_my26', label: 'Hafif Ticari (Daily vs Rakip F. & M.)', icon: '' },
-          { id: 'eurocargo_15t', label: '15T Orta Ağır (Eurocargo vs Rakip M. 1518)', icon: '' },
-          { id: 'eurocargo_10t', label: '10T Dağıtım (Eurocargo vs 10T Rakip)', icon: '' },
-          { id: 'sway_heavy', label: 'Çekici & Ağır Vasıta (S-Way vs Rakip F. & M.)', icon: '' }
+          { id: 'daily_my26', label: 'Hafif ticari (Daily vs rakip F. & M.)', icon: '' },
+          { id: 'eurocargo_15t', label: '15T orta ağır (Eurocargo vs rakip M. 1518)', icon: '' },
+          { id: 'eurocargo_10t', label: '10T dağıtım (Eurocargo vs 10T rakip)', icon: '' },
+          { id: 'sway_heavy', label: 'Çekici & ağır vasıta (S-Way vs rakip F. & M.)', icon: '' }
         ].map((sub) => {
           const isActive = activeSubTab === sub.id;
           return (
@@ -107,15 +107,15 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>Şanzıman & baskı-balata</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>ZF 8AP Tam Otomatik</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>ZF 8AP tam otomatik</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
-                Tork konvertörlüdür, kuru kavrama baskı-balata <strong>YOKTUR</strong>. Rakip M. 1518'in 6 ileri robotize şanzımanındaki gibi balata aşınması ve 65.000 TL+ değişim maliyeti sıfırdır.
+                Tork konvertörlüdür, kuru kavrama baskı-balata <strong>yoktur</strong>. Rakip M. 1518'in 6 ileri robotize şanzımanındaki gibi balata aşınması ve 65.000 TL+ değişim maliyeti sıfırdır.
               </p>
             </div>
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>Net yük kapasitesi</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>+163 kg Daha Fazla İstiap</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>+163 kg daha fazla istiap</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 4.519 kg boş ağırlığı ile Rakip M. 1518'den (4.682 kg) 163 kg daha hafiftir. Her seferde 10.481 kg net yük taşıyarak karayolları kantarında kazandırır.
               </p>
@@ -123,7 +123,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>Şehir içi manevra</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>88 cm Daha Dar Dönüş</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>88 cm daha dar dönüş</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Daha uzun dingil mesafesine (4.185 mm) sahip olmasına rağmen 14.72 m dönüş çapı ile Rakip M.'den (15.60 m) dar sokaklarda çok daha kıvraktır.
               </p>
@@ -131,7 +131,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.3)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>HI-SCR (EGR'siz) & 210 HP</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>210 HP • 750 Nm • 40.000 km Bakım</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>210 HP • 750 Nm • 40.000 km bakım</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 4.5L Tector 5 motor 210 HP üretirken Rakip M. 5.1L 177 HP'de kalır. EGR valfi içermeyen HI-SCR teknolojisi ile kurum tıkanması yaşatmaz.
               </p>
@@ -156,9 +156,9 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>Resmi katalog verileri (PTC 2026 MDT)</span>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800 }}>Resmi katalog verileri (PTC 2026 MDT)</span>
                 <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
-                  15T Eurocargo MLC 150 E 21 vs Rakip M. (1518 / 42)
+                  15T Eurocargo MLC 150 E 21 vs rakip M. (1518 / 42)
                 </h3>
               </div>
               <button
@@ -178,7 +178,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                   gap: '6px'
                 }}
               >
-                <FiMessageSquare size={13} /> Eurocargo Teklifi Al
+                <FiMessageSquare size={13} /> Eurocargo teklifi al
               </button>
             </div>
 
@@ -186,7 +186,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'rgba(15, 28, 50, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.16)' }}>
-                    <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '22%' }}>Özellik / Parametre</th>
+                    <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '22%' }}>Özellik / parametre</th>
                     <th style={{ padding: '12px 16px', color: '#38bdf8', fontWeight: 800, width: '28%', background: 'rgba(2, 132, 199, 0.16)' }}>
                       IVECO Eurocargo MLC 150 E 21
                     </th>
@@ -194,100 +194,100 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       Rakip M. (1518 / 42)
                     </th>
                     <th style={{ padding: '12px 16px', color: '#4ade80', fontWeight: 800, width: '26%' }}>
-                      TCO & İşletme Avantajı
+                      TCO & işletme avantajı
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {[
                     {
-                      feature: 'Şanzıman Tipi',
-                      iveco: 'Full Otomatik (8 İleri ZF 8AP Tork Konvertörlü)',
-                      competitor: 'Otomatikleştirilmiş / Robotize (6 İleri)',
+                      feature: 'Şanzıman tipi',
+                      iveco: 'Full otomatik (8 ileri ZF 8AP tork konvertörlü)',
+                      competitor: 'Otomatikleştirilmiş / robotize (6 ileri)',
                       advantage: 'Kuru kavrama baskı-balata yok. Balata aşınması ve 65.000 TL+ değişim maliyeti sıfır.',
                       highlight: true
                     },
                     {
-                      feature: 'Motor Gücü, Tork & Hacim',
-                      iveco: '210 HP • 750 Nm Tork • 4.5L FPT Tector 5',
-                      competitor: '177 HP • 750 Nm Tork • 5.1L',
+                      feature: 'Motor gücü, tork & hacim',
+                      iveco: '210 HP • 750 Nm tork • 4.5L FPT Tector 5',
+                      competitor: '177 HP • 750 Nm tork • 5.1L',
                       advantage: '+33 HP daha yüksek beygir gücü. Düşük motor hacmiyle %8-12 yakıt tasarrufu.',
                       highlight: true
                     },
                     {
-                      feature: 'Emisyon Teknolojisi (EGR / DPF)',
-                      iveco: 'HI-SCR (EGR Valfi Yok - Saf SCR Sistemi)',
+                      feature: 'Emisyon teknolojisi (EGR / DPF)',
+                      iveco: 'HI-SCR (EGR valfi yok - saf SCR sistemi)',
                       competitor: 'EGR + SCR + DPF',
                       advantage: 'EGR olmadığı için motora kurum dönmez; şehir içi dağıtımda DPF tıkanması ve rejenerasyon duruşu yaşanmaz.',
                       highlight: true
                     },
                     {
-                      feature: 'Periyodik Bakım Aralığı',
-                      iveco: '40.000 km / 1 Yıl (800 Saat)',
+                      feature: 'Periyodik bakım aralığı',
+                      iveco: '40.000 km / 1 yıl (800 saat)',
                       competitor: '30.000 - 40.000 km (Ağır Hizmette 20.000-30.000 km)',
                       advantage: 'Uzun bakım periyodu ve Rakip M. Servis A/B faturalarına kıyasla %35 daha ekonomik yetkili servis maliyeti.',
                       highlight: true
                     },
                     {
-                      feature: 'Yük Kapasitesi (İstiap)',
-                      iveco: '10.481 kg Net Yük Kapasitesi',
-                      competitor: '10.318 kg Net Yük Kapasitesi',
+                      feature: 'Yük kapasitesi (istiap)',
+                      iveco: '10.481 kg net yük kapasitesi',
+                      competitor: '10.318 kg net yük kapasitesi',
                       advantage: '+163 kg daha fazla net yük. Yılda tonlarca ilave navlun geliri.',
                       highlight: true
                     },
                     {
-                      feature: 'Boş Ağırlık (Şasi)',
-                      iveco: '4.519 kg (Hafif ve Dayanıklı Şasi)',
+                      feature: 'Boş ağırlık (şasi)',
+                      iveco: '4.519 kg (hafif ve dayanıklı şasi)',
                       competitor: '4.682 kg',
                       advantage: '163 kg daha hafif şasi = Daha az yakıt ve daha çok yük imkanı.',
                       highlight: false
                     },
                     {
-                      feature: 'Dönüş Çapı (Manevra)',
-                      iveco: '14.720 mm (Kaldırımdan Kaldırıma)',
+                      feature: 'Dönüş çapı (manevra)',
+                      iveco: '14.720 mm (kaldırımdan kaldırıma)',
                       competitor: '15.600 mm',
                       advantage: '88 cm daha dar alanda döner. Şehir içi dağıtımda sıfır manevra zorluğu.',
                       highlight: true
                     },
                     {
-                      feature: 'Dingil Mesafesi',
+                      feature: 'Dingil mesafesi',
                       iveco: '4.185 mm',
                       competitor: '4.160 mm',
                       advantage: 'Daha dengeli yük dağılımı ve karoseri uyumu.',
                       highlight: false
                     },
                     {
-                      feature: 'Ön Aks Kapasitesi',
-                      iveco: '5.3 Ton (Ağır Hizmet Aksı)',
+                      feature: 'Ön aks kapasitesi',
+                      iveco: '5.3 ton (ağır hizmet aksı)',
                       competitor: '5.1 Ton',
                       advantage: 'Önde +200 kg daha yüksek taşıma ve vinç/kar küreme dayanımı.',
                       highlight: false
                     },
                     {
-                      feature: 'Arka Aks Kapasitesi',
+                      feature: 'Arka aks kapasitesi',
                       iveco: '10.7 Ton',
                       competitor: '10.5 Ton',
                       advantage: 'Arkada +200 kg daha yüksek yük taşıma mukavemeti.',
                       highlight: false
                     },
                     {
-                      feature: 'Yakıt Tankı Kapasitesi',
+                      feature: 'Yakıt tankı kapasitesi',
                       iveco: '200 Litre',
                       competitor: '120 Litre',
                       advantage: '+80 Litre yakıt kapasitesi. Şehirlerarası yolda istasyon arama derdi yok.',
                       highlight: false
                     },
                     {
-                      feature: 'Kabin Genişliği',
+                      feature: 'Kabin genişliği',
                       iveco: '2.40 m',
                       competitor: '2.30 m',
                       advantage: '+10 cm daha geniş yaşam alanı, çift kişilik rahat oturma.',
                       highlight: false
                     },
                     {
-                      feature: 'Dijital Kadran & Multimedya',
-                      iveco: '10" Tam Renkli Dijital Kadran + 7" Multimedya',
-                      competitor: '5" Küçük Ekran / Opsiyonel Radyo',
+                      feature: 'Dijital kadran & multimedya',
+                      iveco: '10" tam renkli dijital kadran + 7" multimedya',
+                      competitor: '5" küçük ekran / opsiyonel radyo',
                       advantage: 'Standart Apple CarPlay & Android Auto, tüm telematik ve filo verileri göz önünde.',
                       highlight: true
                     }
@@ -345,7 +345,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>Diferansiyel & otoyol seyri</div>
-              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.73 Seri Arka Aks Oranı</div>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.73 seri arka aks oranı</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Rakibin 4.78 oranına kıyasla Eurocargo seri diferansiyeli sayesinde 90 km/s hızda düşük devirde akar, motor bağırmaz, yakıt tasarrufu sağlar.
               </p>
@@ -353,7 +353,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.3)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>Kıvraklık & dönüş çapı</div>
-              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>1.07 Metre Daha Dar Dönüş</div>
+              <div style={{ fontSize: '16px', fontWeight: 800, color: '#fff', margin: '4px 0' }}>1.07 metre daha dar dönüş</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Eurocargo 14.20 m duvardan duvara dönüş çapı ile dar sokak aralarında rakip kamyonların geri manevra yapmak zorunda kaldığı yerlerden tek hamlede döner.
               </p>
@@ -378,9 +378,9 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>Resmi katalog verileri (PTC 2026 MDT)</span>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800 }}>Resmi katalog verileri (PTC 2026 MDT)</span>
                 <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
-                  10T Eurocargo MLC 100 E 19 vs 10T Rakip Kamyon
+                  10T Eurocargo MLC 100 E 19 vs 10T rakip kamyon
                 </h3>
               </div>
               <button
@@ -400,7 +400,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                   gap: '6px'
                 }}
               >
-                <FiMessageSquare size={13} /> 10T Teklifi Al
+                <FiMessageSquare size={13} /> 10T teklifi al
               </button>
             </div>
 
@@ -408,94 +408,94 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'rgba(15, 28, 50, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.16)' }}>
-                    <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '22%' }}>Özellik / Parametre</th>
+                    <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '22%' }}>Özellik / parametre</th>
                     <th style={{ padding: '12px 16px', color: '#38bdf8', fontWeight: 800, width: '28%', background: 'rgba(2, 132, 199, 0.16)' }}>
                       IVECO Eurocargo MLC 100 E 19
                     </th>
                     <th style={{ padding: '12px 16px', color: '#e2e8f0', fontWeight: 800, width: '24%' }}>
-                      10T Rakip Kamyon
+                      10T rakip kamyon
                     </th>
                     <th style={{ padding: '12px 16px', color: '#4ade80', fontWeight: 800, width: '26%' }}>
-                      TCO & İşletme Avantajı
+                      TCO & işletme avantajı
                     </th>
                   </tr>
                 </thead>
                 <tbody>
                   {[
                     {
-                      feature: 'Periyodik Bakım Aralığı',
+                      feature: 'Periyodik bakım aralığı',
                       iveco: '40.000 km veya 800 Saat',
                       competitor: '20.000 km / 1 Yıl',
                       advantage: '%50 daha az servis ziyareti. Servis ve iş kaybı maliyetleri yarı yarıya düşer',
                       highlight: true
                     },
                     {
-                      feature: 'Maksimum Tork',
+                      feature: 'Maksimum tork',
                       iveco: '680 Nm Tork (1.250 - 1.900 d/d)',
                       competitor: '510 Nm Tork (1.600 - 2.600 d/d)',
                       advantage: '+170 Nm tork avantajı ve çok daha alt devirde gelen çekiş gücü ile düşük yakıt.',
                       highlight: true
                     },
                     {
-                      feature: 'Motor Hacmi, Güç & Emisyon',
+                      feature: 'Motor hacmi, güç & emisyon',
                       iveco: '4.485 cc • 190 HP • HI-SCR (EGR Yok)',
                       competitor: '5.193 cc • 190 PS • EGR + DPD',
                       advantage: 'Daha düşük hacimle +170 Nm fazla tork; EGR olmadığı için DPD/DPF kurum tıkanması yok.',
                       highlight: true
                     },
                     {
-                      feature: 'Şanzıman Seçeneği',
-                      iveco: 'ZF 8AP 8 İleri Tork Konvertörlü Tam Otomatik / 6 İleri',
-                      competitor: '6 İleri Manuel veya Robotize (Kuru Kavrama)',
+                      feature: 'Şanzıman seçeneği',
+                      iveco: 'ZF 8AP 8 ileri tork konvertörlü tam otomatik / 6 ileri',
+                      competitor: '6 ileri manuel veya robotize (kuru kavrama)',
                       advantage: 'Tam otomatik versiyonda baskı-balata bitme ve debriyaj ısınma sorunu yaşanmaz.',
                       highlight: true
                     },
                     {
-                      feature: 'Dönüş Çapı (Manevra)',
-                      iveco: '14.200 mm (Duvardan Duvara)',
+                      feature: 'Dönüş çapı (manevra)',
+                      iveco: '14.200 mm (duvardan duvara)',
                       competitor: '15.270 mm',
                       advantage: '1.07 metre daha dar dönüş. Dar şehir sokaklarında üstün kıvraklık.',
                       highlight: true
                     },
                     {
-                      feature: 'Arka Aks Oranı',
-                      iveco: '3.73 Seri Diferansiyel',
+                      feature: 'Arka aks oranı',
+                      iveco: '3.73 seri diferansiyel',
                       competitor: '4.78',
                       advantage: 'Otoyolda düşük motor devri, daha sessiz kabin ve %10+ yakıt tasarrufu.',
                       highlight: true
                     },
                     {
-                      feature: 'Ön Aks Kapasitesi',
+                      feature: 'Ön aks kapasitesi',
                       iveco: '3.600 kg',
                       competitor: '3.400 kg',
                       advantage: 'Önde +200 kg daha yüksek taşıma direnci.',
                       highlight: false
                     },
                     {
-                      feature: 'Yakıt Deposu',
+                      feature: 'Yakıt deposu',
                       iveco: '120 Litre',
                       competitor: '100 Litre',
                       advantage: '+20 Litre daha fazla menzil.',
                       highlight: false
                     },
                     {
-                      feature: 'Kabin Yüksekliği & Hacim',
+                      feature: 'Kabin yüksekliği & hacim',
                       iveco: '2.553 mm Yükseklik (2.16 m Genişlik)',
                       competitor: '2.275 mm Yükseklik (2.04 m Genişlik)',
                       advantage: '+28 cm yüksek tavan ile kabin içinde rahat hareket alanı ve gerçek kamyon konforu.',
                       highlight: false
                     },
                     {
-                      feature: 'Geri Görüş Kamerası & Hız Sabitleyici',
-                      iveco: 'Standart Donanım',
-                      competitor: 'Opsiyonel / Yok',
+                      feature: 'Geri görüş kamerası & hız sabitleyici',
+                      iveco: 'Standart donanım',
+                      competitor: 'Opsiyonel / yok',
                       advantage: 'Geri yanaşma kazalarını önler, uzun yolda yakıtı optimize eder.',
                       highlight: true
                     },
                     {
-                      feature: 'Dijital Kadran & Ekran',
-                      iveco: '10 inç Dijital Kadran & 7 inç Multimedya',
-                      competitor: 'Analog Göstergeler / Basit Panel',
+                      feature: 'Dijital kadran & ekran',
+                      iveco: '10 inç dijital kadran & 7 inç multimedya',
+                      competitor: 'Analog göstergeler / basit panel',
                       advantage: 'Tüm araç sağlığı ve telematik verilerini sürücüye eksiksiz sunar.',
                       highlight: true
                     }
@@ -537,7 +537,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(16, 185, 129, 0.4)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#34d399', fontWeight: 700 }}>Resmi bakım aralığı</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>25.000 km / 1 Yıl Periyot</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>25.000 km / 1 yıl periyot</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Hem IVECO Daily'de hem tüm rakiplerde (Rakip F., M., Ft., R.) resmi bakım aralığı <strong>25.000 km / 1 Yıl</strong>'dır. Daily, ekonomik filtre/servis faturası ve sıfır sürpriz arıza ile TCO'da öne geçer.
               </p>
@@ -553,7 +553,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(168, 85, 247, 0.35)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#c084fc', fontWeight: 700 }}>ZF 8 ileri HI-MATIC otomatik</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>Tork Konvertörlü Tam Otomatik</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>Tork konvertörlü tam otomatik</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Kuru kavrama baskı-balata yoktur. Dur-kalk şehir içi dağıtımda ve dik rampalarda debriyaj ısınması veya balata bitme masrafı sıfırdır.
               </p>
@@ -561,7 +561,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
 
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(245, 158, 11, 0.35)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#fbbf24', fontWeight: 700 }}>3 parça tampon & c-şasi</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.5T - 7.2T Kamyon Şasisi</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>3.5T - 7.2T kamyon şasisi</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 Gerçek C-kesit kamyon şasisi ağır yükte esnemez. 3 parçalı modüler ön tampon sayesinde köşe darbesinde komple tampon yerine sadece ilgili köşe düşük maliyetle değişir.
               </p>
@@ -577,9 +577,9 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '16px' }}>
               <div>
-                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>Resmi katalog & rekabet verileri (Daily MY26)</span>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800 }}>Resmi katalog & rekabet verileri (Daily MY26)</span>
                 <h3 style={{ margin: '2px 0 0', fontSize: '18px', fontWeight: 800, color: '#fff' }}>
-                  Daily MY26 Hafif Ticari Segment Rekabet Analizi
+                  Daily MY26 hafif ticari segment rekabet analizi
                 </h3>
               </div>
               <button
@@ -599,7 +599,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                   gap: '6px'
                 }}
               >
-                <FiMessageSquare size={13} /> Daily Teklifi Al
+                <FiMessageSquare size={13} /> Daily teklifi al
               </button>
             </div>
 
@@ -608,29 +608,29 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'center' }}>
                 <thead>
                   <tr style={{ background: 'rgba(15, 28, 50, 0.9)', borderBottom: '1px solid rgba(255, 255, 255, 0.16)' }}>
-                    <th style={{ padding: '12px 14px', textAlign: 'left', color: '#f1f5f9', fontWeight: 800, width: '25%' }}>Teknik / Tasarım Donanımı</th>
+                    <th style={{ padding: '12px 14px', textAlign: 'left', color: '#f1f5f9', fontWeight: 800, width: '25%' }}>Teknik / tasarım donanımı</th>
                     <th style={{ padding: '12px 14px', color: '#38bdf8', fontWeight: 800, background: 'rgba(2, 132, 199, 0.16)', width: '15%' }}>
                       IVECO Daily
                     </th>
                     <th style={{ padding: '12px 14px', color: '#e2e8f0', fontWeight: 700, width: '15%' }}>Rakip F.</th>
                     <th style={{ padding: '12px 14px', color: '#e2e8f0', fontWeight: 700, width: '15%' }}>Rakip M.</th>
-                    <th style={{ padding: '12px 14px', color: '#e2e8f0', fontWeight: 700, width: '15%' }}>Rakip Ft.</th>
+                    <th style={{ padding: '12px 14px', color: '#e2e8f0', fontWeight: 700, width: '15%' }}>Rakip ft.</th>
                     <th style={{ padding: '12px 14px', color: '#e2e8f0', fontWeight: 700, width: '15%' }}>Rakip R.</th>
                   </tr>
                 </thead>
                 <tbody>
                   {[
                     {
-                      name: 'Periyodik Bakım Aralığı & Birim Maliyet',
+                      name: 'Periyodik bakım aralığı & birim maliyet',
                       desc: 'Tüm hafif ticari rakiplerde resmi bakım periyodu 25.000 km / 1 Yıl olarak eşittir',
-                      iveco: { status: 'check', text: '25.000 km / 1 Yıl (Ekonomik)' },
+                      iveco: { status: 'check', text: '25.000 km / 1 yıl (ekonomik)' },
                       f: { status: 'opt', text: '25.000 km / 1 Yıl' },
-                      m: { status: 'opt', text: '25.000 km (Pahalı Servis A/B)' },
+                      m: { status: 'opt', text: '25.000 km (pahalı servis A/B)' },
                       fiat: { status: 'opt', text: '25.000 km / 1 Yıl' },
                       renault: { status: 'opt', text: '25.000 km / 1 Yıl' }
                     },
                     {
-                      name: 'Motor Hacmi, Güç & Tork',
+                      name: 'Motor hacmi, güç & tork',
                       desc: 'Yüksek hacimli endüstriyel blok ile rampada bayılmayan yüksek tork ve uzun motor ömrü',
                       iveco: { status: 'check', text: '2.3L (156 HP/400 Nm) & 3.0L (180 HP/430 Nm)' },
                       f: { status: 'opt', text: '2.0L (165-170 HP / 390 Nm)' },
@@ -639,67 +639,67 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                       renault: { status: 'opt', text: '2.0L / 2.3L (150-170 HP)' }
                     },
                     {
-                      name: 'Triger Sistemi (Motor Güvenliği)',
+                      name: 'Triger sistemi (motor güvenliği)',
                       desc: 'Çift sıra çelik zincirli FPT motor vs Yağ içinde çalışan hassas ıslak triger kayışı',
-                      iveco: { status: 'check', text: 'Çelik Zincirli FPT (Ömür Boyu)' },
-                      f: { status: 'cross', text: 'Yağ İçi Islak Kayış (Wet Belt)' },
+                      iveco: { status: 'check', text: 'Çelik zincirli FPT (ömür boyu)' },
+                      f: { status: 'cross', text: 'Yağ içi ıslak kayış (Wet Belt)' },
                       m: { status: 'check', text: 'Zincirli' },
-                      fiat: { status: 'cross', text: 'Triger Kayışlı' },
+                      fiat: { status: 'cross', text: 'Triger kayışlı' },
                       renault: { status: 'check', text: 'Zincirli' }
                     },
                     {
-                      name: 'C-Profil Gerçek Kamyon Şasisi (3.5T - 7.2T)',
+                      name: 'C-Profil gerçek kamyon şasisi (3.5T - 7.2T)',
                       desc: 'Ağır tonajda bükülmeyen, kantar yüküne ve özel üstyapıya dayanıklı merdiven şasi',
-                      iveco: { status: 'check', text: 'C-Kesit Kamyon Şasi' },
-                      f: { status: 'cross', text: 'Monokok / Entegre Sac Gövde' },
-                      m: { status: 'cross', text: 'Entegre Kutu Profil Gövde' },
-                      fiat: { status: 'cross', text: 'Monokok Sac (Önden Çekiş)' },
-                      renault: { status: 'cross', text: 'Monokok Sac' }
+                      iveco: { status: 'check', text: 'C-Kesit kamyon şasi' },
+                      f: { status: 'cross', text: 'Monokok / entegre sac gövde' },
+                      m: { status: 'cross', text: 'Entegre kutu profil gövde' },
+                      fiat: { status: 'cross', text: 'Monokok sac (önden çekiş)' },
+                      renault: { status: 'cross', text: 'Monokok sac' }
                     },
                     {
-                      name: 'ZF 8 İleri Tork Konvertörlü Otomatik (Hi-Matic)',
+                      name: 'ZF 8 ileri tork konvertörlü otomatik (Hi-Matic)',
                       desc: 'Baskı balata yok, debriyaj maliyeti sıfır, 200 ms altında sarsıntısız geçiş',
-                      iveco: { status: 'check', text: '8 İleri ZF Tork Konvertör' },
-                      f: { status: 'opt', text: '10 İleri Otomatik' },
-                      m: { status: 'opt', text: '9 İleri Otomatik' },
-                      fiat: { status: 'opt', text: '8/9 İleri Otomatik' },
-                      renault: { status: 'opt', text: '9 İleri / Robotize' }
+                      iveco: { status: 'check', text: '8 ileri ZF tork konvertör' },
+                      f: { status: 'opt', text: '10 ileri otomatik' },
+                      m: { status: 'opt', text: '9 ileri otomatik' },
+                      fiat: { status: 'opt', text: '8/9 ileri otomatik' },
+                      renault: { status: 'opt', text: '9 ileri / robotize' }
                     },
                     {
-                      name: '3 Parça Modüler Ön Tampon',
+                      name: '3 parça modüler ön tampon',
                       desc: 'Köşe çarpmalarında komple tampon yerine sadece hasarlı parçanın değişimi (%65 tasarruf)',
-                      iveco: { status: 'check', text: '3 Parça Modüler' },
-                      f: { status: 'cross', text: 'Tek Parça Yekpare' },
-                      m: { status: 'cross', text: 'Tek Parça Yekpare' },
+                      iveco: { status: 'check', text: '3 parça modüler' },
+                      f: { status: 'cross', text: 'Tek parça yekpare' },
+                      m: { status: 'cross', text: 'Tek parça yekpare' },
                       fiat: { status: 'check', text: '3 Parça' },
-                      renault: { status: 'cross', text: 'Tek Parça' }
+                      renault: { status: 'cross', text: 'Tek parça' }
                     },
                     {
-                      name: 'Viraj Aydınlatmalı Ön Sis Farları',
+                      name: 'Viraj aydınlatmalı ön sis farları',
                       desc: 'Standart donanımda kavşak ve viraj içi gece aydınlatması',
-                      iveco: { status: 'check', text: 'STANDART' },
-                      f: { status: 'opt', text: 'Opsiyonel (Ek Ücret)' },
-                      m: { status: 'opt', text: 'Opsiyonel (Ek Ücret)' },
-                      fiat: { status: 'cross', text: 'Yok / Opsiyonel' },
+                      iveco: { status: 'check', text: 'Standart' },
+                      f: { status: 'opt', text: 'Opsiyonel (ek ücret)' },
+                      m: { status: 'opt', text: 'Opsiyonel (ek ücret)' },
+                      fiat: { status: 'cross', text: 'Yok / opsiyonel' },
                       renault: { status: 'opt', text: 'Opsiyonel' }
                     },
                     {
-                      name: '270° Açılan Arka Kapılar & Yük Gözlem Camı',
+                      name: '270° açılan arka kapılar & yük gözlem camı',
                       desc: 'Dar alanlarda ergonomik rampa yanaşması ve kabinden yük bölmesini izleme imkanı',
-                      iveco: { status: 'check', text: 'STANDART' },
-                      f: { status: 'opt', text: 'Kapı Mevcut / Cam Yok' },
-                      m: { status: 'opt', text: 'Opsiyonel (Ek Ücret)' },
-                      fiat: { status: 'opt', text: 'Opsiyonel (Ek Ücret)' },
+                      iveco: { status: 'check', text: 'Standart' },
+                      f: { status: 'opt', text: 'Kapı mevcut / cam yok' },
+                      m: { status: 'opt', text: 'Opsiyonel (ek ücret)' },
+                      fiat: { status: 'opt', text: 'Opsiyonel (ek ücret)' },
                       renault: { status: 'opt', text: 'Opsiyonel' }
                     },
                     {
-                      name: 'Hi-Adaptive Akıllı Hafızalı Koltuklar',
+                      name: 'Hi-Adaptive akıllı hafızalı koltuklar',
                       desc: 'Vücut şeklini alan visco sünger, kaza anında boyun kamçı etkisini -%15 azaltır',
-                      iveco: { status: 'check', text: 'STANDART' },
-                      f: { status: 'cross', text: 'Standart Sünger' },
-                      m: { status: 'cross', text: 'Standart Sünger' },
-                      fiat: { status: 'cross', text: 'Standart Sünger' },
-                      renault: { status: 'cross', text: 'Standart Sünger' }
+                      iveco: { status: 'check', text: 'Standart' },
+                      f: { status: 'cross', text: 'Standart sünger' },
+                      m: { status: 'cross', text: 'Standart sünger' },
+                      fiat: { status: 'cross', text: 'Standart sünger' },
+                      renault: { status: 'cross', text: 'Standart sünger' }
                     }
                   ].map((row, idx) => (
                     <tr
@@ -781,7 +781,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               <div style={{ fontSize: '2rem' }}></div>
               <div style={{ flex: 1, minWidth: 'min(100%, 280px)' }}>
                 <div style={{ fontSize: '14px', fontWeight: 800, color: '#fbbf24', marginBottom: '3px' }}>
-                  Filo Yöneticileri İçin 25.000 km Bakım, Çelik Zincir ve 3 Parça Tamponun Gerçek TCO Etkisi
+                  Filo yöneticileri için 25.000 km bakım, çelik zincir ve 3 parça tamponun gerçek TCO etkisi
                 </div>
                 <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.45 }}>
                   Hafif ticari araç segmentinde hem IVECO Daily hem de rakipler (Rakip F., Rakip M., Rakip Ft., Rakip R.) yılda bir veya <strong>25.000 km'de bir periyodik bakıma</strong> girer. Ancak TCO farkını yaratan 3 ana unsur vardır: <strong>(1)</strong> Rakip F.'nin 2.0L motorundaki yağ içi ıslak triger kayışı (wet belt) ağır revizyon maliyeti doğururken, Daily'nin <strong>çelik zincirli 2.3L ve 3.0L FPT motorları</strong> triger değişimi istemez. <strong>(2)</strong> Rakip M.'nin yetkili servis A/B bakım faturaları çok yüksekken Daily yetkili servis bakımı ekonomiktir. <strong>(3)</strong> Köşe sürtmelerinde rakiplerde yekpare tampon komple değişirken, Daily'de <strong>3 parçalı modüler tamponun</strong> sadece ilgili köşesi dakikalar içinde düşük maliyetle yenilenir.
@@ -799,7 +799,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', border: '1px solid rgba(56, 189, 248, 0.35)', borderRadius: '12px', padding: '14px' }}>
               <div style={{ fontSize: '12px', color: '#38bdf8', fontWeight: 700 }}>HI-SCR (EGR'siz motor)</div>
-              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>EGR Valfi & Soğutucusu Yok</div>
+              <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '4px 0' }}>EGR valfi & soğutucusu yok</div>
               <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.4 }}>
                 S-Way 12.9L Cursor 13 motor egzoz gazını silindire geri basmaz. Rakip F. ve Rakip M. çekicilerde görülen EGR valfi/soğutucusu arızası ve kurum birikimi S-Way'de sıfırdır.
               </p>
@@ -848,7 +848,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               gap: '10px'
             }}>
               <div>
-                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800, textTransform: 'uppercase' }}>Ağır vasıta çekici segmenti doğrulanmış veriler</span>
+                <span style={{ fontSize: '11px', color: '#38bdf8', fontWeight: 800 }}>Ağır vasıta çekici segmenti doğrulanmış veriler</span>
                 <h3 style={{ margin: '2px 0 0', fontSize: '16px', fontWeight: 800, color: '#fff' }}>
                   IVECO S-Way (AS440S500 / 530) vs Rakip F. (500 PS) vs Rakip M. (1848 / 1851)
                 </h3>
@@ -870,7 +870,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                   gap: '6px'
                 }}
               >
-                <FiMessageSquare size={13} /> S-Way Teklifi Al
+                <FiMessageSquare size={13} /> S-Way teklifi al
               </button>
             </div>
 
@@ -878,7 +878,7 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', textAlign: 'left' }}>
                 <thead>
                   <tr style={{ background: 'rgba(15, 28, 50, 0.85)', borderBottom: '1px solid rgba(255, 255, 255, 0.16)' }}>
-                    <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '20%' }}>Özellik / Parametre</th>
+                    <th style={{ padding: '12px 16px', color: '#f1f5f9', fontWeight: 800, width: '20%' }}>Özellik / parametre</th>
                     <th style={{ padding: '12px 16px', color: '#38bdf8', fontWeight: 800, width: '28%', background: 'rgba(2, 132, 199, 0.16)' }}>
                       IVECO S-Way (Cursor 13)
                     </th>
@@ -893,38 +893,38 @@ export default function TcoCompetitorTab({ onDirectWhatsApp, salesRep }) {
                 <tbody>
                   {[
                     {
-                      feature: 'Motor Hacmi, Güç & Tork',
+                      feature: 'Motor hacmi, güç & tork',
                       iveco: '12.9L Cursor 13 • 490 / 530 / 580 HP (2.500 - 2.800 Nm)',
                       fmax: '12.7L • 500 PS (2.500 Nm)',
                       actros: '12.8L • 476 - 510 PS (2.300 - 2.500 Nm)',
                       highlight: true
                     },
                     {
-                      feature: 'Emisyon & Yanma Teknolojisi',
-                      iveco: 'HI-SCR (EGR Valfi Yok - %100 Temiz Hava Yanması)',
+                      feature: 'Emisyon & yanma teknolojisi',
+                      iveco: 'HI-SCR (EGR valfi yok - %100 temiz hava yanması)',
                       fmax: 'EGR + SCR + DPF',
                       actros: 'EGR + SCR + DPF',
                       highlight: true
                     },
                     {
-                      feature: 'Şanzıman Sistemi',
-                      iveco: '12 İleri ZF HI-TRONIX Otomatikleştirilmiş',
-                      fmax: '16 İleri Otomatikleştirilmiş',
-                      actros: '12 İleri Otomatikleştirilmiş',
+                      feature: 'Şanzıman sistemi',
+                      iveco: '12 ileri ZF HI-TRONIX otomatikleştirilmiş',
+                      fmax: '16 ileri otomatikleştirilmiş',
+                      actros: '12 ileri otomatikleştirilmiş',
                       highlight: false
                     },
                     {
-                      feature: 'Periyodik Bakım Aralığı (TR)',
-                      iveco: '60.000 - 80.000 km / 1 Yıl (Ekonomik Parça)',
+                      feature: 'Periyodik bakım aralığı (TR)',
+                      iveco: '60.000 - 80.000 km / 1 yıl (ekonomik parça)',
                       fmax: '60.000 - 80.000 km / 1 Yıl',
-                      actros: '60.000 - 80.000 km / 1 Yıl (Yüksek Servis Maliyeti)',
+                      actros: '60.000 - 80.000 km / 1 yıl (yüksek servis maliyeti)',
                       highlight: true
                     },
                     {
-                      feature: 'Ön Tampon & Gövde Onarımı',
-                      iveco: 'Çok Parçalı Modüler Tampon (Bölgesel Değişim)',
-                      fmax: 'Yüksek Maliyetli Ön Gövde Parçaları',
-                      actros: 'Yüksek Yetkili Servis Hasar Faturası',
+                      feature: 'Ön tampon & gövde onarımı',
+                      iveco: 'Çok parçalı modüler tampon (bölgesel değişim)',
+                      fmax: 'Yüksek maliyetli ön gövde parçaları',
+                      actros: 'Yüksek yetkili servis hasar faturası',
                       highlight: true
                     }
                   ].map((row, idx) => (

@@ -11,77 +11,77 @@ const APPOINTMENT_TYPES = [
   {
     id: 'showroom_coffee',
     icon: '',
-    title: "Showroom'da Kahve & Araç İnceleme",
+    title: "Showroom'da kahve & araç inceleme",
     sub: 'ERC Samsun Plaza’da aracı yakından inceleyin, kahvemizi için',
-    badge: 'Showroom VIP Davet'
+    badge: 'Showroom VIP davet'
   },
   {
     id: 'tradein_appraisal',
     icon: '',
-    title: 'Takas Aracımla Ekspertize Gelmek İstiyorum',
+    title: 'Takas aracımla ekspertize gelmek istiyorum',
     sub: 'Mevcut aracınızı getirin, 15 dk’da değerleyip net farkı çıkaralım',
-    badge: 'Takas & Ekspertiz'
+    badge: 'Takas & ekspertiz'
   },
   {
     id: 'video_tour',
     icon: '',
-    title: 'Uzaktayım — WhatsApp Görüntülü Araç Turu',
+    title: 'Uzaktayım — WhatsApp görüntülü araç turu',
     sub: 'Showroom’a gelemiyorsanız kabini ve şasiyi canlı görüntülü gösterelim',
-    badge: 'Canlı Görüntülü Tur'
+    badge: 'Canlı görüntülü tur'
   },
   {
     id: 'workplace_or_call',
     icon: '',
-    title: 'İş Yerimde Ziyaret / Saatli Telefon Randevusu',
+    title: 'İş yerimde ziyaret / saatli telefon randevusu',
     sub: 'İş yerinizde ziyaret edelim veya tam seçtiğiniz saatte sizi arayalım',
-    badge: 'İş Yeri Ziyareti / Çağrı'
+    badge: 'İş yeri ziyareti / çağrı'
   }
 ];
 
-const DAY_SLOTS = ['Bugün', 'Yarın', 'Bu Hafta İçi', 'Cumartesi'];
+const DAY_SLOTS = ['Bugün', 'Yarın', 'Bu hafta içi', 'Cumartesi'];
 const TIME_SLOTS = ['09:30 - 11:30', '12:00 - 14:00', '14:30 - 16:30', '16:30 - 18:00'];
 
 const BODY_PACKAGES = [
-  'Frigorifik (Soğutuculu) Kasa Dahil',
-  'Kayar Perde / Tenteli Kasa Dahil',
-  'Kapalı Sac / Kompozit Kutu Kasa Dahil',
-  'Kayar Kasa Oto Kurtarıcı Dahil',
-  'Hardox Damper / Ahşap Damper Dahil'
+  'Frigorifik (soğutuculu) kasa dahil',
+  'Kayar perde / tenteli kasa dahil',
+  'Kapalı sac / kompozit kutu kasa dahil',
+  'Kayar kasa oto kurtarıcı dahil',
+  'Hardox damper / ahşap damper dahil'
 ];
 
 const SECOND_HAND_SEGMENTS = [
-  'Temiz 2. El Daily Kamyonet / Panelvan (3.5t - 7t)',
-  'Temiz 2. El S-Way / Stralis Çekici',
-  'Temiz 2. El Eurocargo Kamyon',
-  'Temiz 2. El T-Way / Trakker İnşaat & Damper'
+  'Temiz 2. el Daily kamyonet / panelvan (3.5t - 7t)',
+  'Temiz 2. el S-Way / Stralis çekici',
+  'Temiz 2. el Eurocargo kamyon',
+  'Temiz 2. el T-Way / Trakker inşaat & damper'
 ];
 
 const REQUIRED_TRADEIN_PHOTOS = [
   {
     id: 'dis_gorunum',
-    label: '1. Dışarıdan Görünüm Resmi',
-    shortLabel: 'Dıştan Resim',
+    label: '1. Dışarıdan görünüm resmi',
+    shortLabel: 'Dıştan resim',
     icon: '',
     desc: 'Aracın dışarıdan genel görünümü ve kasa durumu (1 adet)'
   },
   {
     id: 'ic_gorunum',
-    label: '2. İçeriden Kabin Resmi',
-    shortLabel: 'İçten Resim',
+    label: '2. İçeriden kabin resmi',
+    shortLabel: 'İçten resim',
     icon: '',
     desc: 'Kabin içi, direksiyon, koltuk ve göğüs durumu (1 adet)'
   },
   {
     id: 'km_saati',
-    label: '3. Kilometre (KM) Resmi',
+    label: '3. Kilometre (KM) resmi',
     shortLabel: 'KM Resmi',
     icon: '',
     desc: 'Güncel kilometreyi net gösteren kadran resmi (1 adet)'
   },
   {
     id: 'ruhsat',
-    label: '4. Araç Ruhsat Resmi',
-    shortLabel: 'Ruhsat Resmi',
+    label: '4. Araç ruhsat resmi',
+    shortLabel: 'Ruhsat resmi',
     icon: '',
     desc: 'Model yılı, motor/şasi ve tescil yaprağı resmi (1 adet)'
   }
@@ -120,13 +120,13 @@ function compressImageToDataUrl(file, maxDim = 720, quality = 0.68) {
 }
 
 export default function CustomerSmartActionHub({
-  activeModelTitle = 'IVECO 2026 Ticari Araç',
+  activeModelTitle = 'IVECO 2026 ticari araç',
   activePrice = 2150000,
   customerCompany = '',
   customerPhone = '',
   customerCity = 'Samsun',
   customerId = '',
-  salesRep = { name: 'Satış Sorumlusu Can Murat', phoneDisplay: '0544 622 59 31', phoneWhatsapp: '905446225931' },
+  salesRep = { name: 'Satış sorumlusu Can Murat', phoneDisplay: '0544 622 59 31', phoneWhatsapp: '905446225931' },
   onTrackFootprint
 }) {
   const [selectedAction, setSelectedAction] = useState('appointment'); // 'appointment' | 'option24h' | 'tradein_photo' | 'tax_summary' | 'body_pkg' | 'second_hand'
@@ -258,7 +258,7 @@ export default function CustomerSmartActionHub({
     await sendSignalToCrm({
       tag: `24 saat şasi opsiyonu (${code})`,
       model: activeModelTitle,
-      campaign: `24 Saat Fiyat & Kredi Opsiyonu #${code}`,
+      campaign: `24 saat fiyat & kredi opsiyonu #${code}`,
       notes: `Müşteri muhasebecisi/ortağıyla görüşene kadar "${activeModelTitle}" modelini 24 saat adına opsiyonladı. Opsiyon Kodu: ${code}`
     });
     setOptionCode(code);
@@ -293,7 +293,7 @@ export default function CustomerSmartActionHub({
           sendSignalToCrm({
             tag: `4 resimle takas fiyat talebi (${count}/4 Resim)`,
             model: activeModelTitle,
-            campaign: `Takas Ekspertizi (${count}/4 Resim Yüklendi)`,
+            campaign: `Takas ekspertizi (${count}/4 resim yüklendi)`,
             notes:
               `Müşteri Takas Fotoğrafı Yükledi (${count}/4)\n` +
               `• Hedef Sıfır Araç: ${activeModelTitle}\n` +
@@ -338,7 +338,7 @@ export default function CustomerSmartActionHub({
     const crmSaved = await sendSignalToCrm({
       tag: `4 resimle takas fiyat talebi (${uploadedTradeInCount}/4 Resim)`,
       model: activeModelTitle,
-      campaign: `Takas Ekspertizi (${uploadedTradeInCount}/4 Resim Yüklendi)`,
+      campaign: `Takas ekspertizi (${uploadedTradeInCount}/4 resim yüklendi)`,
       notes:
         `Müşteri 4 Resimle Takas Ön Fiyat Talebi Gönderdi\n` +
         `• Hedef Sıfır Araç: ${activeModelTitle}\n` +
@@ -379,7 +379,7 @@ export default function CustomerSmartActionHub({
     await sendSignalToCrm({
       tag: 'Mali müşavir vergi kalkanı özeti',
       model: activeModelTitle,
-      campaign: `%20 KDV (${kdvAmount.toLocaleString('tr-TR')} TL) İndirim Özeti`,
+      campaign: `%20 KDV (${kdvAmount.toLocaleString('tr-TR')} TL) indirim özeti`,
       notes: `Müşteri mali müşavirine göndermek üzere %20 KDV ve Amortisman vergi özeti talep etti.`
     });
     const msg =
@@ -465,7 +465,7 @@ export default function CustomerSmartActionHub({
             Size özel hızlı işlemler • Can Murat
           </span>
           <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 900, color: '#f8fafc' }}>
-            Nasıl İlerlemek İstersiniz? (10 Saniyede Seçin)
+            Nasıl ilerlemek istersiniz? (10 saniyede seçin)
           </h3>
           <p style={{ margin: '3px 0 0', fontSize: '13px', color: '#94a3b8' }}>
             İster showroom’da kahvemizi içmeye gelin, ister iş yerinizde ziyaret edelim, isterseniz fiyatı 24 saat adınıza kilitleyin.
@@ -481,12 +481,12 @@ export default function CustomerSmartActionHub({
         marginBottom: '16px'
       }}>
         {[
-          { id: 'appointment', icon: '', title: 'Randevu / Ziyaret İste', sub: 'Showroom, İş Yeri veya Görüntülü' },
-          { id: 'option24h', icon: '', title: '24 Saat Adıma Ayır', sub: 'Ortağıma/Muhasebeye Soracağım' },
-          { id: 'tradein_photo', icon: '', title: '4 Resimle Takasla Fiyat Al', sub: 'Dıştan, İçten, KM & Ruhsat (15 Dk)' },
-          { id: 'tax_summary', icon: '', title: 'Muhasebecime Vergi Özeti', sub: '%20 KDV & Amortisman Tablosu' },
-          { id: 'body_pkg', icon: '', title: 'Kasa + Şasi Anahtar Teslim', sub: 'Frigo, Tenteli, Damper, Kurtarıcı' },
-          { id: 'second_hand', icon: '', title: 'Takastan 2. El Habercisi', sub: 'Sıfır Bütçemi Aşıyor Diyenlere' }
+          { id: 'appointment', icon: '', title: 'Randevu / ziyaret iste', sub: 'Showroom, iş yeri veya görüntülü' },
+          { id: 'option24h', icon: '', title: '24 saat adıma ayır', sub: 'Ortağıma/muhasebeye soracağım' },
+          { id: 'tradein_photo', icon: '', title: '4 resimle takasla fiyat al', sub: 'Dıştan, içten, KM & ruhsat (15 dk)' },
+          { id: 'tax_summary', icon: '', title: 'Muhasebecime vergi özeti', sub: '%20 KDV & amortisman tablosu' },
+          { id: 'body_pkg', icon: '', title: 'Kasa + şasi anahtar teslim', sub: 'Frigo, tenteli, damper, kurtarıcı' },
+          { id: 'second_hand', icon: '', title: 'Takastan 2. el habercisi', sub: 'Sıfır bütçemi aşıyor diyenlere' }
         ].map(tab => {
           const active = selectedAction === tab.id;
           return (
@@ -544,7 +544,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'appointment' && (
         <form onSubmit={handleBookAppointment} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.08)' }}>
           <div style={{ fontSize: '13px', fontWeight: 800, color: '#38bdf8', marginBottom: '10px' }}>
-            1. Görüşme Tercihinizi Seçin:
+            1. Görüşme tercihinizi seçin:
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '8px', marginBottom: '14px' }}>
             {APPOINTMENT_TYPES.map(t => {
@@ -575,7 +575,7 @@ export default function CustomerSmartActionHub({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px', marginBottom: '12px' }}>
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
-                2. Hangi Gün Uygun?
+                2. Hangi gün uygun?
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {DAY_SLOTS.map(d => (
@@ -602,7 +602,7 @@ export default function CustomerSmartActionHub({
 
             <div>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: '#cbd5e1', marginBottom: '5px' }}>
-                3. Hangi Saat Aralığı?
+                3. Hangi saat aralığı?
               </label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                 {TIME_SLOTS.map(ts => (
@@ -633,7 +633,7 @@ export default function CustomerSmartActionHub({
               type="tel"
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="Cep Telefonunuz (05XX...) *"
+              placeholder="Cep telefonunuz (05XX...) *"
               required
               style={{ padding: '11px 12px', borderRadius: '8px', background: '#0f172a', border: '1.5px solid rgba(56, 189, 248, 0.5)', color: '#fff', fontSize: '14px', fontWeight: 700 }}
             />
@@ -652,7 +652,7 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              {submitting ? 'Kaydediliyor...' : `Randevumu Oluştur (${apptDay} • ${apptTime})`}
+              {submitting ? 'Kaydediliyor...' : `Randevumu oluştur (${apptDay} • ${apptTime})`}
             </button>
           </div>
         </form>
@@ -662,7 +662,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'option24h' && (
         <form onSubmit={handleLock24Hours} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(245, 158, 11, 0.35)' }}>
           <div style={{ fontSize: '14px', fontWeight: 900, color: '#fbbf24', marginBottom: '6px' }}>
-            Ortağınızla veya Muhasebecinizle Görüşene Kadar Bu Fiyatı 24 Saat Adınıza Ayıralım
+            Ortağınızla veya muhasebecinizle görüşene kadar bu fiyatı 24 saat adınıza ayıralım
           </div>
           <p style={{ fontSize: '12px', color: '#cbd5e1', margin: '0 0 12px', lineHeight: 1.45 }}>
             İncelediğiniz <strong>{activeModelTitle}</strong> modelinin mevcut kampanya fiyatını ve <strong>1.000.000 TL %0 Faiz</strong> kredi kontenjanını hiçbir kapora ödemeden <strong>24 saat boyunca</strong> rezerve etmek için sadece numaranızı yazın:
@@ -672,7 +672,7 @@ export default function CustomerSmartActionHub({
               type="tel"
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="Cep Telefonunuz (05XX...) *"
+              placeholder="Cep telefonunuz (05XX...) *"
               required
               style={{ padding: '11px 12px', borderRadius: '8px', background: '#0f172a', border: '1.5px solid rgba(245, 158, 11, 0.55)', color: '#fff', fontSize: '14px', fontWeight: 700 }}
             />
@@ -691,12 +691,12 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              {submitting ? 'Tanımlanıyor...' : '24 Saat Adıma Opsiyonla (Ücretsiz)'}
+              {submitting ? 'Tanımlanıyor...' : '24 saat adıma opsiyonla (ücretsiz)'}
             </button>
           </div>
           {optionCode && (
             <div style={{ marginTop: '10px', fontSize: '13px', color: '#fde68a', fontWeight: 800, textAlign: 'center' }}>
-              Resmi Opsiyon Kodunuz: #{optionCode} — Satış Sorumlusu Can Murat şasinizi 24 saat bloke etmiştir.
+              Resmi opsiyon kodunuz: #{optionCode} — satış sorumlusu Can Murat şasinizi 24 saat bloke etmiştir.
             </div>
           )}
         </form>
@@ -707,7 +707,7 @@ export default function CustomerSmartActionHub({
         <div style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(16, 185, 129, 0.35)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
             <div style={{ fontSize: '16px', fontWeight: 900, color: '#34d399' }}>
-              Sanayiye veya Plazaya Gelmeden 4 Resimle 15 Dakikada Takasla Fiyat Alın
+              Sanayiye veya plazaya gelmeden 4 resimle 15 dakikada takasla fiyat alın
             </div>
             <span style={{
               background: uploadedTradeInCount === 4 ? 'rgba(16, 185, 129, 0.25)' : 'rgba(245, 158, 11, 0.2)',
@@ -718,7 +718,7 @@ export default function CustomerSmartActionHub({
               padding: '4px 10px',
               borderRadius: '999px'
             }}>
-              {uploadedTradeInCount === 4 ? '4 / 4 Resim Hazır' : `${uploadedTradeInCount} / 4 Gerekli Resim Eklendi`}
+              {uploadedTradeInCount === 4 ? '4 / 4 resim hazır' : `${uploadedTradeInCount} / 4 gerekli resim eklendi`}
             </span>
           </div>
 
@@ -836,7 +836,7 @@ export default function CustomerSmartActionHub({
                         marginTop: '2px'
                       }}
                     >
-                      <FiCamera size={14} /> Resim Çek / Seç
+                      <FiCamera size={14} /> Resim çek / seç
                       <input
                         type="file"
                         accept="image/*"
@@ -856,7 +856,7 @@ export default function CustomerSmartActionHub({
               type="tel"
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="Cep Telefonunuz (05XX... — İsteğe Bağlı)"
+              placeholder="Cep telefonunuz (05XX... — İsteğe bağlı)"
               style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', background: '#0f172a', border: '1px solid rgba(56, 189, 248, 0.4)', color: '#fff', fontSize: '13px' }}
             />
           </div>
@@ -884,8 +884,8 @@ export default function CustomerSmartActionHub({
             >
               <FiCamera size={17} />
               {uploadedTradeInCount === 4
-                ? '4 Resmi Gönder & 15 Dk’da Takas Fiyatı Al (Satış Sorumlusu Can Murat)'
-                : `4 Resmi Tamamla & Takasla Fiyat Al (${uploadedTradeInCount}/4 Resim Eklendi)`}
+                ? '4 resmi gönder & 15 dk’da takas fiyatı al (satış sorumlusu Can Murat)'
+                : `4 resmi tamamla & takasla fiyat al (${uploadedTradeInCount}/4 resim eklendi)`}
             </button>
 
             <button
@@ -904,7 +904,7 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              4 Resmi (Dıştan, İçten, KM, Ruhsat) Doğrudan WhatsApp Sohbetinden Göndermek İstiyorum
+              4 resmi (dıştan, içten, KM, ruhsat) doğrudan WhatsApp sohbetinden göndermek istiyorum
             </button>
           </div>
         </div>
@@ -914,11 +914,11 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'tax_summary' && (
         <div style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
           <div style={{ fontSize: '14px', fontWeight: 900, color: '#38bdf8', marginBottom: '8px' }}>
-            Mali Müşavirinize Gönderebileceğiniz Resmi Vergi Avantajı Özeti ({activeModelTitle})
+            Mali müşavirinize gönderebileceğiniz resmi vergi avantajı özeti ({activeModelTitle})
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px', marginBottom: '12px' }}>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ fontSize: '11px', color: '#94a3b8' }}>İndirilecek %20 KDV Avantajı</div>
+              <div style={{ fontSize: '11px', color: '#94a3b8' }}>İndirilecek %20 KDV avantajı</div>
               <div style={{ fontSize: '1rem', fontWeight: 900, color: '#34d399', marginTop: '2px' }}>
                 {kdvShield.toLocaleString('tr-TR')} TL
               </div>
@@ -932,11 +932,11 @@ export default function CustomerSmartActionHub({
               <div style={{ fontSize: '11px', color: '#64748b' }}>Vergi matrahından gider indirimi</div>
             </div>
             <div style={{ background: 'rgba(15, 23, 42, 0.85)', padding: '10px 12px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ fontSize: '11px', color: '#94a3b8' }}>Toplam 1. Yıl Vergi Avantajı</div>
+              <div style={{ fontSize: '11px', color: '#94a3b8' }}>Toplam 1. yıl vergi avantajı</div>
               <div style={{ fontSize: '1rem', fontWeight: 900, color: '#fbbf24', marginTop: '2px' }}>
                 {(kdvShield + Math.round(firstYearDepr * 0.25)).toLocaleString('tr-TR')} TL
               </div>
-              <div style={{ fontSize: '11px', color: '#64748b' }}>KDV + Amortisman Avantajı</div>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>KDV + amortisman avantajı</div>
             </div>
           </div>
           <button
@@ -954,7 +954,7 @@ export default function CustomerSmartActionHub({
               cursor: 'pointer'
             }}
           >
-            Muhasebecime İletmek İçin Bu Vergi & Proforma Tablosunu WhatsApp'ıma Gönderin
+            Muhasebecime iletmek için bu vergi & proforma tablosunu WhatsApp'ıma gönderin
           </button>
         </div>
       )}
@@ -963,7 +963,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'body_pkg' && (
         <form onSubmit={handleBodyPackageRequest} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
           <div style={{ fontSize: '14px', fontWeight: 900, color: '#38bdf8', marginBottom: '8px' }}>
-            Şasi + Üstyapı (Kasa) Dahil Anahtar Teslim Teklif İste ({activeModelTitle})
+            Şasi + üstyapı (kasa) dahil anahtar teslim teklif iste ({activeModelTitle})
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '12px' }}>
             {BODY_PACKAGES.map(pkg => (
@@ -991,7 +991,7 @@ export default function CustomerSmartActionHub({
               type="tel"
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="Cep Telefonunuz (05XX...) *"
+              placeholder="Cep telefonunuz (05XX...) *"
               required
               style={{ padding: '11px 12px', borderRadius: '8px', background: '#0f172a', border: '1.5px solid rgba(56, 189, 248, 0.5)', color: '#fff', fontSize: '14px', fontWeight: 700 }}
             />
@@ -1020,7 +1020,7 @@ export default function CustomerSmartActionHub({
       {selectedAction === 'second_hand' && (
         <form onSubmit={handleSecondHandAlert} style={{ background: 'rgba(2, 6, 23, 0.55)', padding: '16px', borderRadius: '12px', border: '1px solid rgba(168, 85, 247, 0.4)' }}>
           <div style={{ fontSize: '14px', fontWeight: 900, color: '#c084fc', marginBottom: '6px' }}>
-            Sıfır Araç Bütçenizi Aşıyorsa: Takasa Temiz 2. El IVECO Geldiğinde İlk Size Haber Verelim
+            Sıfır araç bütçenizi aşıyorsa: Takasa temiz 2. el IVECO geldiğinde ilk size haber verelim
           </div>
           <p style={{ fontSize: '12px', color: '#cbd5e1', margin: '0 0 10px' }}>
             Aradığınız modeli seçip sadece telefon numaranızı bırakın; yetkili servis ekspertizli temiz takas aracı geldiği gün ilk sizi arayalım:
@@ -1051,7 +1051,7 @@ export default function CustomerSmartActionHub({
               type="tel"
               value={phoneInput}
               onChange={(e) => setPhoneInput(e.target.value)}
-              placeholder="Cep Telefonunuz (05XX...) *"
+              placeholder="Cep telefonunuz (05XX...) *"
               required
               style={{ padding: '11px 12px', borderRadius: '8px', background: '#0f172a', border: '1.5px solid rgba(168, 85, 247, 0.55)', color: '#fff', fontSize: '14px', fontWeight: 700 }}
             />
@@ -1070,7 +1070,7 @@ export default function CustomerSmartActionHub({
                 cursor: 'pointer'
               }}
             >
-              Temiz Araç Geldiğinde Haber Verin
+              Temiz araç geldiğinde haber verin
             </button>
           </div>
         </form>

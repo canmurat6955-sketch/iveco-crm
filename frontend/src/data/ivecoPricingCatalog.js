@@ -8,7 +8,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35s16-3450-h',
     segment: 'Daily 35',
-    category: 'Şasi Kamyonet',
+    category: 'Şasi kamyonet',
     model: 'IVECO DAILY 35 S 16 CC 3450 H 2.3',
     engine: '2.3 F1A',
     power: '2287 CM3 115 KW (156 BG)',
@@ -27,7 +27,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35s16-3450-himatic',
     segment: 'Daily 35',
-    category: 'Şasi Kamyonet',
+    category: 'Şasi kamyonet',
     model: 'IVECO DAILY 35 S 16 H A 8 CC 3450 2.3 Hi-Matic',
     engine: '2.3 F1A',
     power: '2287 CM3 115 KW (156 BG)',
@@ -46,7 +46,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35s16-3750-h',
     segment: 'Daily 35',
-    category: 'Şasi Kamyonet',
+    category: 'Şasi kamyonet',
     model: 'IVECO DAILY 35 S 16 CC 3750 H 2.3',
     engine: '2.3 F1A',
     power: '2287 CM3 115 KW (156 BG)',
@@ -65,13 +65,13 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35s16-3450-dc-himatic',
     segment: 'Daily 35',
-    category: 'Çift Kabin Şasi Kamyonet',
+    category: 'Çift kabin şasi kamyonet',
     model: 'IVECO DAILY 35 S 16 H A 8 DC 3450 2.3 Çift Kabin Hi-Matic',
     engine: '2.3 F1A',
     power: '2287 CM3 115 KW (156 BG)',
     transmission: 'Hi-Matic (8 İleri Otomatik)',
     wheelbase: 3450,
-    bodyLength: '2.80 – 3.10 m Kasa (Çift Kabin)',
+    bodyLength: '2.80 – 3.10 m kasa (çift kabin)',
     tonnage: '3500 KG',
     year: '2026',
     campaignPrice: 2480000,
@@ -84,7 +84,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35c16-3450-30',
     segment: 'Daily 35',
-    category: 'Çift Teker Şasi Kamyonet',
+    category: 'Çift teker şasi kamyonet',
     model: 'IVECO DAILY 35 C 16 CC 3450 H 3.0 Motor',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -103,7 +103,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35c16-3450-30-himatic',
     segment: 'Daily 35',
-    category: 'Çift Teker Şasi Kamyonet',
+    category: 'Çift teker şasi kamyonet',
     model: 'IVECO DAILY 35 C 16 H 3.0 A8 CC 3450 Hi-Matic',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -122,7 +122,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35c16-3750-30',
     segment: 'Daily 35',
-    category: 'Çift Teker Şasi Kamyonet',
+    category: 'Çift teker şasi kamyonet',
     model: 'IVECO DAILY 35 C 16 CC 3750 H 3.0 Motor',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -141,7 +141,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35c16-3750-30-himatic',
     segment: 'Daily 35',
-    category: 'Çift Teker Şasi Kamyonet',
+    category: 'Çift teker şasi kamyonet',
     model: 'IVECO DAILY 35 C 16 H 3.0 A8 CC 3750 Hi-Matic',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -160,7 +160,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35c16-4100-30',
     segment: 'Daily 35',
-    category: 'Çift Teker Şasi Kamyonet',
+    category: 'Çift teker şasi kamyonet',
     model: 'IVECO DAILY 35 C 16 CC 4100 H 3.0 Motor',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -179,7 +179,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35c16-4100-30-himatic',
     segment: 'Daily 35',
-    category: 'Çift Teker Şasi Kamyonet',
+    category: 'Çift teker şasi kamyonet',
     model: 'IVECO DAILY 35 C 16 H 3.0 A 8 CC 4100 Hi-Matic',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -242,7 +242,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35c16-van-4100-h2',
     segment: 'Daily 35',
-    category: 'Çift Teker Panelvan (16 m³)',
+    category: 'Çift teker panelvan (16 m³)',
     model: 'IVECO DAILY 35 C 16A8 H VAN 4100 H2 Hi-Matic 3.0 (Çift Teker 16 m³)',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -262,7 +262,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-35c16-van-4100-h3',
     segment: 'Daily 35',
-    category: 'Çift Teker Yüksek Tavan Panelvan (18 m³)',
+    category: 'Çift teker yüksek tavan panelvan (18 m³)',
     model: 'IVECO DAILY 35 C 16A8 H VAN 4100 H3 Hi-Matic 3.0 (Çift Teker 18 m³)',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -286,7 +286,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-70c16-3750-klima',
     segment: 'Daily 70 C',
-    category: '7 Ton Kamyon Şasi',
+    category: '7 ton kamyon şasi',
     model: 'IVECO DAILY 70 C 16 CC 3750 H 3.0 Klimalı',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -305,7 +305,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-70c16-3750-himatic-klima',
     segment: 'Daily 70 C',
-    category: '7 Ton Kamyon Şasi',
+    category: '7 ton kamyon şasi',
     model: 'IVECO DAILY 70 C 16 H A 8 CC 3750 Hi-Matic Klimalı',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -324,7 +324,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-70c16-4350-klima',
     segment: 'Daily 70 C',
-    category: '7 Ton Kamyon Şasi',
+    category: '7 ton kamyon şasi',
     model: 'IVECO DAILY 70 C 16 CC 4350 H 3.0 Klimalı',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -343,7 +343,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-70c16-4350-himatic-klima',
     segment: 'Daily 70 C',
-    category: '7 Ton Kamyon Şasi',
+    category: '7 ton kamyon şasi',
     model: 'IVECO DAILY 70 C 16 H A 8 CC 4350 Hi-Matic Klimalı',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -362,7 +362,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-70c16-4750-klima',
     segment: 'Daily 70 C',
-    category: '7 Ton Kamyon Şasi',
+    category: '7 ton kamyon şasi',
     model: 'IVECO DAILY 70 C 16 CC 4750 H 3.0 Klimalı',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -381,7 +381,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-70c16-4750-himatic-klima',
     segment: 'Daily 70 C',
-    category: '7 Ton Kamyon Şasi',
+    category: '7 ton kamyon şasi',
     model: 'IVECO DAILY 70 C 16 H A 8 CC 4750 Hi-Matic Klimalı',
     engine: '3.0 F1C',
     power: '2998 CM3 118 KW (160 BG)',
@@ -400,7 +400,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-70c18-van-4100-klima',
     segment: 'Daily 70 C',
-    category: '7 Ton Panelvan (19.6 m³)',
+    category: '7 ton panelvan (19.6 m³)',
     model: 'IVECO DAILY 70 C 18 VAN 4100 H Klimalı',
     engine: '3.0 F1C',
     power: '2998 CM3 132 KW (180 BG)',
@@ -420,7 +420,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'daily-70c18-van-a8-4100-klima',
     segment: 'Daily 70 C',
-    category: '7 Ton Panelvan (19.6 m³)',
+    category: '7 ton panelvan (19.6 m³)',
     model: 'IVECO DAILY 70 C 18 VAN A8 4100 H Hi-Matic Klimalı',
     engine: '3.0 F1C',
     power: '2998 CM3 132 KW (180 BG)',
@@ -445,7 +445,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'eurocargo-mlc-100e19-3690',
     segment: 'Eurocargo',
-    category: '10 Ton Dağıtım Kamyonu',
+    category: '10 ton dağıtım kamyonu',
     model: 'IVECO EUROCARGO MLC 100 E 19 3690 MANUEL',
     engine: 'Tector 4 (3.9L)',
     power: '3920 CM3 140 KW (190 BG)',
@@ -465,7 +465,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'eurocargo-mlc-120el19-4185',
     segment: 'Eurocargo',
-    category: '12 Ton Kamyon',
+    category: '12 ton kamyon',
     model: 'IVECO EUROCARGO MLC 120 EL 19 4185 MANUEL',
     engine: 'Tector 4 (3.9L)',
     power: '3920 CM3 140 KW (190 BG)',
@@ -485,7 +485,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'eurocargo-mlc-150e21-4185',
     segment: 'Eurocargo',
-    category: '15 Ton Kamyon',
+    category: '15 ton kamyon',
     model: 'IVECO EUROCARGO MLC 150 E 21 4185-4455 MANUEL',
     engine: 'Tector 5 (4.5L)',
     power: '4485 CM3 154 KW (210 BG)',
@@ -505,7 +505,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'eurocargo-mll-150e22-5175',
     segment: 'Eurocargo',
-    category: '15 Ton Yataklı Kabin Kamyon',
+    category: '15 ton yataklı kabin kamyon',
     model: 'IVECO EUROCARGO MLL 150 E 22 5175 MANUEL (Yataklı Kabin)',
     engine: 'Tector 7 (6.7L)',
     power: '6728 CM3 162 KW (220 BG)',
@@ -525,7 +525,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'eurocargo-mll-160e32-5175',
     segment: 'Eurocargo',
-    category: '16 Ton Ağır Dağıtım & Nakliye',
+    category: '16 ton ağır dağıtım & nakliye',
     model: 'IVECO EUROCARGO MLL 160 E 32/P 5175-5670 MANUEL',
     engine: 'Tector 7 (6.7L)',
     power: '6728 CM3 235 KW (320 BG)',
@@ -549,13 +549,13 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'sway-500-full-plus',
     segment: 'S-Way',
-    category: '4x2 Çekici',
+    category: '4x2 çekici',
     model: 'IVECO S-WAY 500 FULL PLUS ÇEKİCİ',
     engine: 'Cursor 13 (12.9L)',
     power: '12882 CM3 368 KW (500 BG)',
     transmission: 'HI-TRONIX (12 İleri Otomatik)',
     wheelbase: 3800,
-    bodyLength: '13.60 m Standart Treyler',
+    bodyLength: '13.60 m standart treyler',
     tonnage: '18000 KG / 44000 KG',
     year: '2026',
     eurPrice: 123000,
@@ -569,13 +569,13 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'sway-580-full-plus',
     segment: 'S-Way',
-    category: '4x2 Çekici',
+    category: '4x2 çekici',
     model: 'IVECO S-WAY 580 FULL PLUS ÇEKİCİ',
     engine: 'Cursor 13 (12.9L)',
     power: '12882 CM3 427 KW (580 BG)',
     transmission: 'HI-TRONIX (12 İleri Otomatik)',
     wheelbase: 3800,
-    bodyLength: '13.60 m Standart Treyler',
+    bodyLength: '13.60 m standart treyler',
     tonnage: '18000 KG / 44000 KG',
     year: '2026',
     eurPrice: 126000,
@@ -589,13 +589,13 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'sway-580-diamond',
     segment: 'S-Way',
-    category: '4x2 Çekici (Diamond Edition)',
+    category: '4x2 çekici (Diamond Edition)',
     model: 'IVECO S-WAY 580 DIAMOND EDİTİON ÇEKİCİ',
     engine: 'Cursor 13 (12.9L)',
     power: '12882 CM3 427 KW (580 BG)',
     transmission: 'HI-TRONIX (12 İleri Otomatik)',
     wheelbase: 3800,
-    bodyLength: '13.60 m Standart Treyler',
+    bodyLength: '13.60 m standart treyler',
     tonnage: '18000 KG / 44000 KG',
     year: '2026',
     eurPrice: 131000,
@@ -615,13 +615,13 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'tway-ad410t46-8x4',
     segment: 'T-Way',
-    category: '8x4 Beton Mikseri Şasisi (12 Teker)',
+    category: '8x4 beton mikseri şasisi (12 teker)',
     model: 'IVECO T-WAY AD 410T 46 8x4 (12 Teker 460 BG Beton Mikseri Şasisi)',
     engine: 'Cursor 11/13 (11.1L)',
     power: '11120 CM3 338 KW (460 BG) - 2150 Nm',
     transmission: '16 İleri Hi-Tronix (Rocking Mode)',
     wheelbase: 4350,
-    bodyLength: '10–12 m³ Beton Mikseri Şasisi',
+    bodyLength: '10–12 m³ beton mikseri şasisi',
     tonnage: '32000 KG (Kantar) / 50000 KG (GVW)',
     year: '2026',
     campaignPrice: 6075000,
@@ -636,7 +636,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'tway-ad410t54-8x4',
     segment: 'T-Way',
-    category: '8x4 Ağır Hafriyat Damperi (12 Teker)',
+    category: '8x4 ağır hafriyat damperi (12 teker)',
     model: 'IVECO T-WAY AD 410T 54 8x4 (12 Teker 540 BG Ağır Hafriyat / Kaya Damperi)',
     engine: 'Cursor 13 (12.9L)',
     power: '12882 CM3 397 KW (540 BG) - 2500 Nm',
@@ -657,7 +657,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'tway-ad380t54-6x4',
     segment: 'T-Way',
-    category: '6x4 Ağır Şantiye (10 Teker Damper)',
+    category: '6x4 ağır şantiye (10 teker damper)',
     model: 'IVECO T-WAY AD 380T 54 6x4 (10 Teker 540 BG Damper)',
     engine: 'Cursor 13 (12.9L)',
     power: '12882 CM3 397 KW (540 BG) - 2500 Nm',
@@ -676,7 +676,7 @@ export const IVECO_PRICING_CATALOG = [
   {
     id: 'tway-ad380t46-6x4',
     segment: 'T-Way',
-    category: '6x4 Şantiye (10 Teker Damper)',
+    category: '6x4 şantiye (10 teker damper)',
     model: 'IVECO T-WAY AD 380T 46 6x4 (10 Teker 460 BG Damper)',
     engine: 'Cursor 11/13 (11.1L)',
     power: '11120 CM3 338 KW (460 BG) - 2150 Nm',
@@ -712,7 +712,7 @@ export function calculatePricing(vehicle, paymentType = 'cash', options = {}) {
     return {
       currency: 'EUR',
       isCustomPrice: true,
-      customPricePrompt: "Özel Proje & Filo Fiyatı İçin Satış Sorumlusu ile Görüşün",
+      customPricePrompt: "Özel proje & filo fiyatı için satış sorumlusu ile görüşün",
       basePrice: null,
       finalPrice: null
     };
@@ -791,10 +791,10 @@ export function getVehicleSticker(vehicleOrKey) {
       return { src: '/vehicles/sway-cekici.jpg?v=2', label: 'IVECO S-Way Çekici' };
     }
     if (k.includes('panelvan') || k.includes('van')) {
-      return { src: '/vehicles/daily-panelvan.jpg', label: 'IVECO Daily Panelvan' };
+      return { src: '/vehicles/daily-panelvan.jpg', label: 'IVECO Daily panelvan' };
     }
     if (k === 'daily35_chassis' || k.includes('35s')) {
-      return { src: '/vehicles/daily-35s-sasi.jpg', label: 'IVECO Daily 35S Şasi' };
+      return { src: '/vehicles/daily-35s-sasi.jpg', label: 'IVECO Daily 35S şasi' };
     }
     if (k === 'daily70' || k.includes('35c') || k.includes('70c') || k.includes('72c')) {
       return { src: '/vehicles/daily-35c-72c.jpg', label: 'IVECO Daily 35C / 72C' };
@@ -835,7 +835,7 @@ export function getVehicleSticker(vehicleOrKey) {
     model.includes('35s') ||
     segment.includes('35s')
   ) {
-    return { src: '/vehicles/daily-35s-sasi.jpg', label: 'Daily 35S Tek Teker Şasi' };
+    return { src: '/vehicles/daily-35s-sasi.jpg', label: 'Daily 35S tek teker şasi' };
   }
 
   // 5. Daily 35C & Daily 70C / 72C Çift Teker Şasi
@@ -853,7 +853,7 @@ export function getVehicleSticker(vehicleOrKey) {
     segment.includes('70 c') ||
     segment.includes('72c')
   ) {
-    return { src: '/vehicles/daily-35c-72c.jpg', label: 'Daily 35C / 72C Çift Teker' };
+    return { src: '/vehicles/daily-35c-72c.jpg', label: 'Daily 35C / 72C çift teker' };
   }
 
   // 6. Eurocargo 150E21, 150E22, 160E32 ve 10 Teker
