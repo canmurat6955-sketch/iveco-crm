@@ -797,7 +797,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '%20', h: 'KDV avantajı',
       rows: [{ label: 'Net fiyat', value: '2.170.000 TL' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }],
       button: { text: 'Muhasebecime Gönder', ok: 'Hesap muhasebecinize gitti' } },
-    { type: 'close', keyword: 'FİYAT', sub: 'özel fiyatı hemen gönderelim', photo: 'hero_daily35_box' }
+    { type: 'close', keyword: 'Fiyat', sub: 'özel fiyatı hemen gönderelim', photo: 'hero_daily35_box' }
   ],
   kilavuz: [
     { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: '3 adımda • Telefondan', line1: 'Aracını seç,', line2: 'taksiti gör', sub: 'Daily, Eurocargo, S-Way ve T-Way tek ekranda' },
@@ -810,7 +810,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '0 TL', h: 'ilk 6 ay ödeme',
       rows: [{ label: 'Kalan kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }],
       button: { text: 'Ortağıma Gönder', ok: 'Hesap ortağınıza gitti' } },
-    { type: 'close', keyword: 'FİYAT', sub: 'size özel hesabı hemen gönderelim', photo: 'hero_daily35_front' }
+    { type: 'close', keyword: 'Fiyat', sub: 'size özel hesabı hemen gönderelim', photo: 'hero_daily35_front' }
   ],
   coktan_secmeli: [
     { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: 'Daily 3.5 ton & 7 ton', line1: 'Uzun liste yok', line2: '3 adımda hazır', sub: 'Kaybolmadan, adım adım aracınızı seçin' },
@@ -822,7 +822,7 @@ const CINE_SCENES = {
       ] },
     { type: 'stat', big: '2.170.000 TL', h: 'net fiyat anında',
       rows: [{ label: 'Daily 3.5T • Orta şasi', value: 'Otomatik' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }] },
-    { type: 'close', keyword: 'FİYAT', sub: 'işinize uygun Iveco’yu birlikte seçelim', photo: 'hero_daily35_box' }
+    { type: 'close', keyword: 'Fiyat', sub: 'işinize uygun Iveco’yu birlikte seçelim', photo: 'hero_daily35_box' }
   ],
   takas: [
     { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: 'Takas + kredi', line1: 'Eski aracın', line2: 'peşinat olsun', sub: 'Ayda kaç liraya sıfır Iveco’ya geçeceğinizi görün' },
@@ -831,7 +831,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '%0', h: 'faiz veya 6 ay erteleme',
       rows: [{ label: '12 ay %0 taksit', value: '~99.167 TL/ay', color: '#4ade80' }, { label: 'Ekspertiz', value: '4 fotoğraf' }],
       button: { text: 'Fotoğrafları Gönder', ok: 'Ekspertiz talebiniz alındı' } },
-    { type: 'close', keyword: 'TAKAS', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily72_box' }
+    { type: 'close', keyword: 'Takas', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily72_box' }
   ],
   odemesiz: [
     { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: 'Ödemesiz kredi', line1: 'Şimdi al,', line2: '6 ay sonra öde', sub: 'Aracınız bugün çalışsın, ilk taksit 7. ayda' },
@@ -845,7 +845,7 @@ const CINE_SCENES = {
         { icon: '', title: 'TEB & Cetelem', value: '1.0M %0' },
         { icon: '', title: 'Akbank & İş Bankası', value: '5M’ye kadar' }
       ] },
-    { type: 'close', keyword: 'KREDİ', sub: 'en uygun bankayı birlikte seçelim', photo: 'hero_daily35_box' }
+    { type: 'close', keyword: 'Kredi', sub: 'en uygun bankayı birlikte seçelim', photo: 'hero_daily35_box' }
   ],
   kdv: [
     { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: 'Yıl sonu vergi kalkanı', line1: '%20 KDV', line2: 'verginden düş', sub: 'Vergi yerine filonuzu yenileyin' },
@@ -866,7 +866,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '%0', h: 'kâr payı • 6 ay erteleme',
       rows: [{ label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }, { label: 'Liste fiyatı', value: '€129.000' }],
       button: { text: 'Ortağıma Gönder', ok: 'Plan ortağınıza gitti' } },
-    { type: 'close', keyword: 'EURO', sub: 'Euro taksit planınızı gönderelim', photo: 'hero_eurocargo' }
+    { type: 'close', keyword: 'Euro', sub: 'Euro taksit planınızı gönderelim', photo: 'hero_eurocargo' }
   ],
   santiye_tway: [
     { type: 'hook', photo: 'tway', photoMode: 'contain', chip: 'Mikser • Hafriyat • Çekici', line1: '12 teker', line2: 'T-Way', sub: 'Hazır beton, hafriyat ve ağır nakliyeye özel' },
@@ -879,7 +879,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '~975 bin TL', h: 'KDV kalkanı (hafriyat)',
       rows: [{ label: 'Mikser KDV', value: '~958.333 TL', color: '#4ade80' }, { label: 'Hafriyat KDV', value: '~975.000 TL', color: '#4ade80' }],
       button: { text: 'Ortağıma Gönder', ok: 'Şantiye hesabı ortağınıza gitti' } },
-    { type: 'close', keyword: 'FİYAT', sub: 'şantiye teklifini hemen hazırlayalım', photo: 'hero_eurocargo' }
+    { type: 'close', keyword: 'Fiyat', sub: 'şantiye teklifini hemen hazırlayalım', photo: 'hero_eurocargo' }
   ],
   kantar: [
     { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: 'Doğru tonajı seçin', line1: '3.5 ton mu,', line2: '7 ton mu?', sub: 'B ehliyetli kamyonetten güçlü kamyona' },
@@ -896,7 +896,7 @@ const CINE_SCENES = {
         { photo: 'tway', title: 'T-Way 12 Teker', value: '5.750.000 TL' },
         { photo: 'sway', title: 'S-Way Çekici', value: '€123.000' }
       ] },
-    { type: 'close', keyword: 'FİYAT', sub: 'tonajınıza uygun aracı birlikte seçelim', photo: 'hero_eurocargo' }
+    { type: 'close', keyword: 'Fiyat', sub: 'tonajınıza uygun aracı birlikte seçelim', photo: 'hero_eurocargo' }
   ],
   promo_sifir_faiz_radar: [
     { type: 'hook', photo: 'hero_daily35_front', focusX: 0.1, chip: '5 banka tek ekranda', line1: 'Şube şube', line2: 'gezmeyin', sub: 'Beş bankanın taksitini telefonda kıyaslayın' },
@@ -904,7 +904,7 @@ const CINE_SCENES = {
       rows: [{ label: 'Kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }] },
     { type: 'stat', big: '%0', h: 'kâr paylı Euro kredisi',
       rows: [{ label: 'İhracatçıya özel', value: 'Tek tuşla' }, { label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }] },
-    { type: 'close', keyword: 'KREDİ', sub: 'ödeme planınızı hemen çıkaralım', photo: 'hero_daily72_box' }
+    { type: 'close', keyword: 'Kredi', sub: 'ödeme planınızı hemen çıkaralım', photo: 'hero_daily72_box' }
   ],
   promo_takas_motoru: [
     { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: 'Takas motoru', line1: 'Eski aracı düş,', line2: 'farkı öde', sub: 'Değeri sıfır araç fiyatından anında düşsün' },
@@ -913,7 +913,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '15 dk', h: 'içinde takas fiyatı',
       rows: [{ label: 'Gerekenler', value: '4 fotoğraf' }, { label: 'Dış • İç • KM • Ruhsat', value: 'WhatsApp’tan' }],
       button: { text: 'Fotoğrafları Gönder', ok: 'Ekspertiz talebiniz alındı' } },
-    { type: 'close', keyword: 'TAKAS', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily35_front' }
+    { type: 'close', keyword: 'Takas', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily35_front' }
   ],
   promo_vergi_kalkani: [
     { type: 'hook', photo: 'hero_eurocargo', focusX: 0.3, chip: '+ %20 KDV avantajı', line1: '325 bin TL', line2: 'nakit indirim', sub: 'Yıl sonu vergisi yerine sıfır Iveco' },
