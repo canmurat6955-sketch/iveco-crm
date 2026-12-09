@@ -50,14 +50,14 @@ const SOCIAL_CHANNELS = [
   {
     id: 'wa_durum',
     label: 'WhatsApp durum',
-    shortDesc: 'WhatsApp Durum (Status) hikayesi için takip linki',
+    shortDesc: 'WhatsApp durum (status) hikayesi için takip linki',
     refCode: 'wa_durum',
     badgeText: 'WhatsApp Durum Ziyaretçisi',
     color: '#22c55e'
   },
   {
     id: 'wa_musteri',
-    label: 'WhatsApp Müşteri',
+    label: 'WhatsApp müşteri',
     shortDesc: 'Fiyat soran müşteriye anında atılacak genel katalog & kredi linki',
     refCode: 'wa_musteri',
     badgeText: 'WhatsApp Müşteri Linki Ziyaretçisi',
@@ -1515,7 +1515,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       ? 'Paylaşılacak Facebook grubu adı (opsiyonel - hangi gruptan geldiğini görmek için):'
                       : selectedChannelId === 'banka_kanal'
                         ? `${selectedBankObj.name} şube veya portföy yöneticisi adı (opsiyonel):`
-                        : `Müşteri / Firma Bilgisi ${selectedChannelId === 'wa_ozel' ? '(Müşteriye Özel Açılış Başlığı)' : '(Opsiyonel - Doğrudan WA Gönderimi İçin)'}:`}
+                        : `Müşteri / firma bilgisi ${selectedChannelId === 'wa_ozel' ? '(müşteriye özel açılış başlığı)' : '(opsiyonel - doğrudan WA gönderimi için)'}:`}
                   </div>
 
                   {/* CRM'den Hızlı Müşteri Bul veya Facebook Grubu / Banka Şubesi Hızlı Etiketleri */}
@@ -1663,7 +1663,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       }}
                       placeholder={
                         selectedChannelId === 'fb_grup'
-                          ? 'Facebook Grup Adı yazın veya boş bırakın (Opsiyonel)'
+                          ? 'Facebook grup adını yazın veya boş bırakın (opsiyonel)'
                           : selectedChannelId === 'banka_kanal'
                             ? `${selectedBankObj.shortName} şube veya bankacı adı (opsiyonel)`
                             : selectedChannelId === 'mail_kurumsal'

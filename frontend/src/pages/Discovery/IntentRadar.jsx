@@ -68,7 +68,7 @@ const SOURCE_META = {
   wa_muhasebe_paylasim: { label: 'Müşterinin mali müşavirine gönderdiği KDV özeti', short: 'Muhasebeciye iletilen KDV', color: '#34d399', bg: 'rgba(16, 185, 129, 0.18)', border: 'rgba(16, 185, 129, 0.45)' },
   instagram: { label: 'Instagram biyografi / hikaye / reels', short: 'Instagram', color: '#f472b6', bg: 'rgba(236, 72, 153, 0.16)', border: 'rgba(236, 72, 153, 0.4)' },
   linkedin: { label: 'LinkedIn kurumsal filo paylaşımı', short: 'LinkedIn', color: '#38bdf8', bg: 'rgba(14, 165, 233, 0.16)', border: 'rgba(14, 165, 233, 0.4)' },
-  wa_musteri: { label: 'WhatsApp müşteri linki', short: 'WhatsApp Müşteri', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  wa_musteri: { label: 'WhatsApp müşteri linki', short: 'WhatsApp müşteri', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
   wa_ozel: { label: 'WhatsApp özel teklif linki', short: 'Özel teklif linki', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
   public_pricing_catalog: { label: '2026 dijital fiyat kataloğu', short: 'Fiyat kataloğu linki', color: '#60a5fa', bg: 'rgba(59, 130, 246, 0.15)', border: 'rgba(59, 130, 246, 0.35)' },
   smart_action_hub: { label: 'Portal hızlı teklif / takas / kredi', short: 'Hızlı işlem merkezi', color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.35)' },
@@ -1666,7 +1666,7 @@ export default function IntentRadar() {
               1. Komple link girişleri (tüm kayıtlar)
               {viewMode === 'raw' && (
                 <span style={{ background: '#10b981', color: '#052e16', fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
-                  AÇIK
+                  Açık
                 </span>
               )}
             </div>
@@ -1707,7 +1707,7 @@ export default function IntentRadar() {
               2. Kişi bazlı birleştirilmiş özet
               {viewMode === 'grouped' && (
                 <span style={{ background: '#3b82f6', color: '#fff', fontSize: '11px', padding: '2px 8px', borderRadius: '12px', fontWeight: 900 }}>
-                  AÇIK
+                  Açık
                 </span>
               )}
             </div>
