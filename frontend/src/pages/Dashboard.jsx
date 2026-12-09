@@ -246,7 +246,7 @@ export default function Dashboard() {
           <div className="mobile-welcome-top">
             <div className="mobile-welcome-brand">
               <span className="brand-dot-pulse" />
-              <span className="brand-title">IVECO ERC SAMSUN</span>
+              <span className="brand-title">IVECO ERC Samsun</span>
             </div>
             {/* Hızlı Şehir / Bölge Seçici */}
             <div className="mobile-city-pill">
@@ -267,7 +267,7 @@ export default function Dashboard() {
           <div className="mobile-welcome-main">
             <div className="mobile-welcome-greeting">
               <div className="mobile-welcome-text">
-                Hoş Geldiniz, <strong>{displayName}</strong>
+                Hoş geldiniz, <strong>{displayName}</strong>
               </div>
               <div className="mobile-welcome-sub">
                 Satış sorumlusu Can Murat · 0544 622 59 31
@@ -314,7 +314,7 @@ export default function Dashboard() {
             }}
             style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', borderRadius: '12px', border: '1px solid rgba(37,211,102,0.45)', background: 'rgba(37,211,102,0.14)', color: '#4ade80', fontWeight: 800, fontSize: '14px' }}
           >
-            <FiMessageSquare size={16} /> Fiyat Listesini WhatsApp'tan Paylaş
+            <FiMessageSquare size={16} /> Fiyat listesini WhatsApp'tan paylaş
           </button>
           <button
             type="button"

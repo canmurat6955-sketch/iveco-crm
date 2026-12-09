@@ -421,7 +421,7 @@ export default function MapPage() {
             { key: 'A', label: 'A Segment', count: aCount, color: '#10b981' },
             { key: 'B', label: 'B Segment', count: bCount, color: '#3b82f6' },
             { key: 'OVERDUE', label: '30+ gün ziyaretsiz', count: overdueCount, color: '#ef4444' },
-            { key: 'DISCOVERY', label: 'Yeni Keşifler', count: discoveryCount, color: '#a855f7' },
+            { key: 'DISCOVERY', label: 'Yeni keşifler', count: discoveryCount, color: '#a855f7' },
           ].map(tab => {
             const active = segmentFilter === tab.key;
             return (

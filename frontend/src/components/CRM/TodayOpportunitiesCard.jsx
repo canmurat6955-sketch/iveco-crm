@@ -27,7 +27,7 @@ export default function TodayOpportunitiesCard({
     { key: 'unvisited_a', label: 'Ziyaretsiz (A)', fullLabel: 'Ziyaret bekleyen (A-Segment)', count: unvisitedACount, color: unvisitedACount > 0 ? '#f87171' : '#cbd5e1' },
     { key: 'quote_pending', label: 'Teklif bekleyen', fullLabel: 'Teklif & proforma bekleyenler', count: quotePendingCount, color: '#60a5fa' },
     { key: 'follow_ups', label: 'Takip günü', fullLabel: 'Takip tarihi gelenler', count: followUpsCount, color: '#fbbf24' },
-    { key: 'new_discoveries', label: 'Yeni Keşifler', fullLabel: 'Yeni kurulan / keşifler', count: newDiscoveriesCount, color: '#a78bfa' },
+    { key: 'new_discoveries', label: 'Yeni keşifler', fullLabel: 'Yeni kurulan / keşifler', count: newDiscoveriesCount, color: '#a78bfa' },
     { key: 'hot_leads', label: 'Sıcak / stok', fullLabel: 'Sıcak müşteri & stok eşleşmesi', count: hotLeadsCount, color: '#34d399' },
   ];
 

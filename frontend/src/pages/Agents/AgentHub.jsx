@@ -349,7 +349,7 @@ export default function AgentHub() {
             value: `$${Number(stats.today_cost_usd || 0).toFixed(4)} / $${Number(stats.cost_limit_usd || 2).toFixed(1)}`,
             color: '#67e8f9',
           },
-          { label: 'Ort. Süre', value: `${stats.avg_duration_ms ?? 0} ms`, color: '#cbd5e1' },
+          { label: 'Ort. süre', value: `${stats.avg_duration_ms ?? 0} ms`, color: '#cbd5e1' },
         ].map((k, idx) => (
           <div
             key={idx}

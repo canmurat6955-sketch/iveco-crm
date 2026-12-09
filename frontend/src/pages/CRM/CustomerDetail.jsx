@@ -613,7 +613,7 @@ export default function CustomerDetail() {
                                     customer.pipeline_stage === 'proposal' ? 'negotiation' : 'won';
                   try {
                     await crmApi.updateCustomer(id, { pipeline_stage: nextStage });
-                    toast.success(`Pipeline aşaması güncellendi: ${nextStage}`);
+                    toast.success(`Pipeline aşaması güncellendi: ${({ lead: 'Lead', contact: 'İlk temas', proposal: 'Teklif', negotiation: 'Pazarlık', won: 'Kazanıldı', lost: 'Kaybedildi' })[nextStage] || nextStage}`);
                     crmApi.getCustomer(id).then(r => setCustomer(r.data));
                   } catch { toast.error('Güncellenemedi'); }
                 }}
@@ -626,7 +626,7 @@ export default function CustomerDetail() {
                 }}
                 title="Tıklayarak Pipeline aşamasını ilerletebilirsiniz"
               >
-                <FiLayers size={14} /> {customer.pipeline_stage ? `Aşama: ${customer.pipeline_stage}` : '+ Pipeline\'a ekle'}
+                <FiLayers size={14} /> {customer.pipeline_stage ? `Aşama: ${({ lead: 'Lead', contact: 'İlk temas', proposal: 'Teklif', negotiation: 'Pazarlık', won: 'Kazanıldı', lost: 'Kaybedildi' })[customer.pipeline_stage] || customer.pipeline_stage}` : '+ Pipeline\'a ekle'}
               </button>
 
               {customer.phone && (
@@ -709,7 +709,7 @@ export default function CustomerDetail() {
                   }}
                   title="Müşteriye gidecek VIP portal linkinde hangi sektör araçlarının süzüleceğini seçin"
                 >
-                  <option value="auto">Otomatik Sektör ({detectCustomerSectorKey(customer) === 'all' ? 'Tümü' : detectCustomerSectorKey(customer)})</option>
+                  <option value="auto">Otomatik sektör ({({ all: 'Tümü', gida_frigo: 'Gıda & soğuk zincir', kargo_dagitim: 'Kargo, dağıtım & nakliye', insaat_malzeme: 'İnşaat, nalbur & sanayi', tarim_yem: 'Tarım, yem & tonajlı yük', oto_kurtarma: 'Oto kurtarma & yol yardım', hafriyat_santiye: 'Hafriyat & şantiye', agir_nakliye: 'Uzun yol & çekici' })[detectCustomerSectorKey(customer)] || detectCustomerSectorKey(customer)})</option>
                   <option value="all">Tüm iş kolları</option>
                   <option value="gida_frigo">Gıda & soğuk zincir</option>
                   <option value="kargo_dagitim">Kargo, dağıtım & nakliye</option>
