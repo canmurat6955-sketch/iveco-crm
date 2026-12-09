@@ -139,9 +139,9 @@ const VIDEO_SCENARIOS = [
       },
       {
         badge: 'Çoktan seçmeli 4 / 4 • Hemen deneyin',
-        title: 'Aşağıdaki linke tıklayın, 3 adımda İveco’nuzu seçin',
+        title: 'Aşağıdaki linke tıklayın, 3 adımda IVECO’nuzu seçin',
         subtitle: 'İster 3.5 Ton Kamyonet ister 7 Ton Kamyon; kendi şasi boyunuzu seçip dip fiyat isteyin.',
-        voiceover: 'Aşağıdaki linke tıklayın, üç adımda işinize en uygun İveco’yu hemen bulun.',
+        voiceover: 'Aşağıdaki linke tıklayın, üç adımda işinize en uygun IVECO’yu hemen bulun.',
         audioUrl: '/audio/wa-scenarios/coktan_secmeli_4.mp3',
         accent: '#22c55e',
         accentBg: 'rgba(34, 197, 94, 0.25)'
@@ -163,7 +163,7 @@ const VIDEO_SCENARIOS = [
         badge: 'Takas adım 1 / 4 • Kart içinde peşinat seçin',
         title: "'Taksit & takas hesapla' tuşuna basıp takası seçin",
         subtitle: '500 Bin, 1 Milyon, 1.5 Milyon veya 2 Milyon TL takas değerinizi tek dokunuşla seçin.',
-        voiceover: 'Mevcut ticari aracınızı takasa verip sıfır İveco’ya ayda kaç liraya geçeceğinizi canlı görün.',
+        voiceover: 'Mevcut ticari aracınızı takasa verip sıfır IVECO’ya ayda kaç liraya geçeceğinizi canlı görün.',
         audioUrl: '/audio/wa-scenarios/takas_1.mp3',
         accent: '#f59e0b',
         accentBg: 'rgba(245, 158, 11, 0.22)'
@@ -822,10 +822,10 @@ const CINE_SCENES = {
       ] },
     { type: 'stat', big: '2.170.000 TL', h: 'net fiyat anında',
       rows: [{ label: 'Daily 3.5T • Orta şasi', value: 'Otomatik' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }] },
-    { type: 'close', keyword: 'Fiyat', sub: 'işinize uygun Iveco’yu birlikte seçelim', photo: 'hero_daily35_box' }
+    { type: 'close', keyword: 'Fiyat', sub: 'işinize uygun IVECO’yu birlikte seçelim', photo: 'hero_daily35_box' }
   ],
   takas: [
-    { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: 'Takas + kredi', line1: 'Eski aracın', line2: 'peşinat olsun', sub: 'Ayda kaç liraya sıfır Iveco’ya geçeceğinizi görün' },
+    { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: 'Takas + kredi', line1: 'Eski aracın', line2: 'peşinat olsun', sub: 'Ayda kaç liraya sıfır IVECO’ya geçeceğinizi görün' },
     { type: 'slider', photo: 'hero_daily35_box', focusX: 0.1, h1: 'Takas düşsün,', h2: 'sadece farkı öde', label: 'Takas değeri', from: 1000000, to: 1200000, round: 10000, suffix: ' TL',
       rows: [{ label: 'Kalan fark', value: '1.190.000 TL', big: true }, { label: 'Sıfır 2026 IVECO', value: '2.390.000 TL' }] },
     { type: 'stat', big: '%0', h: 'faiz veya 6 ay erteleme',
@@ -916,7 +916,7 @@ const CINE_SCENES = {
     { type: 'close', keyword: 'Takas', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily35_front' }
   ],
   promo_vergi_kalkani: [
-    { type: 'hook', photo: 'hero_eurocargo', focusX: 0.3, chip: '+ %20 KDV avantajı', line1: '325 bin TL', line2: 'nakit indirim', sub: 'Yıl sonu vergisi yerine sıfır Iveco' },
+    { type: 'hook', photo: 'hero_eurocargo', focusX: 0.3, chip: '+ %20 KDV avantajı', line1: '325 bin TL', line2: 'nakit indirim', sub: 'Yıl sonu vergisi yerine sıfır IVECO' },
     { type: 'stat', big: '%20', h: 'KDV + tam amortisman',
       rows: [{ label: 'Daily 7 Ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 Teker KDV', value: '958.333 TL', color: '#4ade80' }] },
     { type: 'stat', big: '1 tuş', h: 'mali müşavire rapor',
