@@ -796,7 +796,7 @@ const CINE_SCENES = {
       rows: [{ label: 'İlk 6 ay', value: '0 TL', big: true }, { label: '7. aydan itibaren', value: '~61.825 TL/ay' }] },
     { type: 'stat', big: '%20', h: 'KDV avantajı',
       rows: [{ label: 'Net fiyat', value: '2.170.000 TL' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }],
-      button: { text: 'Muhasebecime Gönder', ok: 'Hesap muhasebecinize gitti' } },
+      button: { text: 'Muhasebecime gönder', ok: 'Hesap muhasebecinize gitti' } },
     { type: 'close', keyword: 'Fiyat', sub: 'özel fiyatı hemen gönderelim', photo: 'hero_daily35_box' }
   ],
   kilavuz: [
@@ -809,15 +809,15 @@ const CINE_SCENES = {
       ] },
     { type: 'stat', big: '0 TL', h: 'ilk 6 ay ödeme',
       rows: [{ label: 'Kalan kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }],
-      button: { text: 'Ortağıma Gönder', ok: 'Hesap ortağınıza gitti' } },
+      button: { text: 'Ortağıma gönder', ok: 'Hesap ortağınıza gitti' } },
     { type: 'close', keyword: 'Fiyat', sub: 'size özel hesabı hemen gönderelim', photo: 'hero_daily35_front' }
   ],
   coktan_secmeli: [
     { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: 'Daily 3.5 ton & 7 ton', line1: 'Uzun liste yok', line2: '3 adımda hazır', sub: 'Kaybolmadan, adım adım aracınızı seçin' },
     { type: 'list', h1: 'Teker ve şasi', h2: 'tek dokunuşla',
       rows: [
-        { photo: 'daily35_sasi', title: '35S Tek Teker', value: '1.905.000 TL’den' },
-        { photo: 'daily70', title: '35C Çift Teker', value: '2.035.000 TL' },
+        { photo: 'daily35_sasi', title: '35S tek teker', value: '1.905.000 TL’den' },
+        { photo: 'daily70', title: '35C çift teker', value: '2.035.000 TL' },
         { icon: '', title: 'Şasi boyu', value: 'Kısa / Orta / Uzun' }
       ] },
     { type: 'stat', big: '2.170.000 TL', h: 'net fiyat anında',
@@ -830,7 +830,7 @@ const CINE_SCENES = {
       rows: [{ label: 'Kalan fark', value: '1.190.000 TL', big: true }, { label: 'Sıfır 2026 IVECO', value: '2.390.000 TL' }] },
     { type: 'stat', big: '%0', h: 'faiz veya 6 ay erteleme',
       rows: [{ label: '12 ay %0 taksit', value: '~99.167 TL/ay', color: '#4ade80' }, { label: 'Ekspertiz', value: '4 fotoğraf' }],
-      button: { text: 'Fotoğrafları Gönder', ok: 'Ekspertiz talebiniz alındı' } },
+      button: { text: 'Fotoğrafları gönder', ok: 'Ekspertiz talebiniz alındı' } },
     { type: 'close', keyword: 'Takas', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily72_box' }
   ],
   odemesiz: [
@@ -851,12 +851,12 @@ const CINE_SCENES = {
     { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: 'Yıl sonu vergi kalkanı', line1: '%20 KDV', line2: 'verginden düş', sub: 'Vergi yerine filonuzu yenileyin' },
     { type: 'list', h1: 'Nakit indirim', h2: 'KDV’ye ek olarak',
       rows: [
-        { photo: 'daily70', title: 'Daily 7 Ton', value: '-260.000 TL' },
-        { photo: 'tway', title: 'T-Way 12 Teker', value: '-325.000 TL' }
+        { photo: 'daily70', title: 'Daily 7 ton', value: '-260.000 TL' },
+        { photo: 'tway', title: 'T-Way 12 teker', value: '-325.000 TL' }
       ] },
     { type: 'stat', big: '%20', h: 'KDV + %20 amortisman',
-      rows: [{ label: 'Daily 7 Ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 Teker KDV', value: '958.333 TL', color: '#4ade80' }],
-      button: { text: 'Muhasebecime Gönder', ok: 'Tablo muhasebecinize gitti' } },
+      rows: [{ label: 'Daily 7 ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 teker KDV', value: '958.333 TL', color: '#4ade80' }],
+      button: { text: 'Muhasebecime gönder', ok: 'Tablo muhasebecinize gitti' } },
     { type: 'close', keyword: 'KDV', sub: 'şirketinize özel tabloyu gönderelim', photo: 'hero_daily72_tall' }
   ],
   ihracat_euro: [
@@ -865,36 +865,36 @@ const CINE_SCENES = {
       rows: [{ label: '12 ay %0 kâr payı', value: '~€7.750/ay', big: true }, { label: 'Net fiyat', value: '€123.000' }] },
     { type: 'stat', big: '%0', h: 'kâr payı • 6 ay erteleme',
       rows: [{ label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }, { label: 'Liste fiyatı', value: '€129.000' }],
-      button: { text: 'Ortağıma Gönder', ok: 'Plan ortağınıza gitti' } },
+      button: { text: 'Ortağıma gönder', ok: 'Plan ortağınıza gitti' } },
     { type: 'close', keyword: 'Euro', sub: 'Euro taksit planınızı gönderelim', photo: 'hero_eurocargo' }
   ],
   santiye_tway: [
-    { type: 'hook', photo: 'tway', photoMode: 'contain', chip: 'Mikser • Hafriyat • Çekici', line1: '12 teker', line2: 'T-Way', sub: 'Hazır beton, hafriyat ve ağır nakliyeye özel' },
+    { type: 'hook', photo: 'tway', photoMode: 'contain', chip: 'Mikser • hafriyat • çekici', line1: '12 teker', line2: 'T-Way', sub: 'Hazır beton, hafriyat ve ağır nakliyeye özel' },
     { type: 'list', h1: 'Nakit fiyatlar', h2: '325 bin TL indirimle',
       rows: [
-        { photo: 'tway', title: 'T-Way Mikser', value: '5.750.000 TL' },
-        { photo: 'tway', title: 'T-Way Hafriyat', value: '5.850.000 TL' },
-        { photo: 'sway', title: 'S-Way Çekici', value: '€123.000' }
+        { photo: 'tway', title: 'T-Way mikser', value: '5.750.000 TL' },
+        { photo: 'tway', title: 'T-Way hafriyat', value: '5.850.000 TL' },
+        { photo: 'sway', title: 'S-Way çekici', value: '€123.000' }
       ] },
     { type: 'stat', big: '~975 bin TL', h: 'KDV kalkanı (hafriyat)',
       rows: [{ label: 'Mikser KDV', value: '~958.333 TL', color: '#4ade80' }, { label: 'Hafriyat KDV', value: '~975.000 TL', color: '#4ade80' }],
-      button: { text: 'Ortağıma Gönder', ok: 'Şantiye hesabı ortağınıza gitti' } },
+      button: { text: 'Ortağıma gönder', ok: 'Şantiye hesabı ortağınıza gitti' } },
     { type: 'close', keyword: 'Fiyat', sub: 'şantiye teklifini hemen hazırlayalım', photo: 'hero_eurocargo' }
   ],
   kantar: [
     { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: 'Doğru tonajı seçin', line1: '3.5 ton mu,', line2: '7 ton mu?', sub: 'B ehliyetli kamyonetten güçlü kamyona' },
     { type: 'list', h1: 'Eurocargo mu,', h2: 'T-Way mi?',
       rows: [
-        { photo: 'eurocargo', title: 'Eurocargo 10–18 Ton', value: '3.330.000 TL’den' },
-        { photo: 'tway', title: 'T-Way 12 Teker', value: '5.750.000 TL' }
+        { photo: 'eurocargo', title: 'Eurocargo 10–18 ton', value: '3.330.000 TL’den' },
+        { photo: 'tway', title: 'T-Way 12 teker', value: '5.750.000 TL' }
       ] },
     { type: 'list', h1: 'Tüm modeller', h2: 'tek ekranda',
       rows: [
-        { photo: 'daily35_sasi', title: 'Daily 3.5 Ton', value: '1.905.000 TL’den' },
-        { photo: 'daily70', title: 'Daily 7 Ton', value: '2.390.000 TL' },
+        { photo: 'daily35_sasi', title: 'Daily 3.5 ton', value: '1.905.000 TL’den' },
+        { photo: 'daily70', title: 'Daily 7 ton', value: '2.390.000 TL' },
         { photo: 'eurocargo', title: 'Eurocargo', value: '3.330.000 TL’den' },
-        { photo: 'tway', title: 'T-Way 12 Teker', value: '5.750.000 TL' },
-        { photo: 'sway', title: 'S-Way Çekici', value: '€123.000' }
+        { photo: 'tway', title: 'T-Way 12 teker', value: '5.750.000 TL' },
+        { photo: 'sway', title: 'S-Way çekici', value: '€123.000' }
       ] },
     { type: 'close', keyword: 'Fiyat', sub: 'tonajınıza uygun aracı birlikte seçelim', photo: 'hero_eurocargo' }
   ],
@@ -911,17 +911,17 @@ const CINE_SCENES = {
     { type: 'slider', photo: 'hero_daily35_front', focusX: 0.1, h1: 'Sadece farka', h2: '%0 faiz', label: 'Takas değeri', from: 1000000, to: 1200000, round: 10000, suffix: ' TL',
       rows: [{ label: '12 ay %0 taksit', value: '~99.167 TL/ay', big: true }, { label: 'Kalan fark', value: '1.190.000 TL' }] },
     { type: 'stat', big: '15 dk', h: 'içinde takas fiyatı',
-      rows: [{ label: 'Gerekenler', value: '4 fotoğraf' }, { label: 'Dış • İç • KM • Ruhsat', value: 'WhatsApp’tan' }],
-      button: { text: 'Fotoğrafları Gönder', ok: 'Ekspertiz talebiniz alındı' } },
+      rows: [{ label: 'Gerekenler', value: '4 fotoğraf' }, { label: 'Dış, iç, km, ruhsat', value: 'WhatsApp’tan' }],
+      button: { text: 'Fotoğrafları gönder', ok: 'Ekspertiz talebiniz alındı' } },
     { type: 'close', keyword: 'Takas', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily35_front' }
   ],
   promo_vergi_kalkani: [
     { type: 'hook', photo: 'hero_eurocargo', focusX: 0.3, chip: '+ %20 KDV avantajı', line1: '325 bin TL', line2: 'nakit indirim', sub: 'Yıl sonu vergisi yerine sıfır IVECO' },
     { type: 'stat', big: '%20', h: 'KDV + tam amortisman',
-      rows: [{ label: 'Daily 7 Ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 Teker KDV', value: '958.333 TL', color: '#4ade80' }] },
+      rows: [{ label: 'Daily 7 ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 teker KDV', value: '958.333 TL', color: '#4ade80' }] },
     { type: 'stat', big: '1 tuş', h: 'mali müşavire rapor',
       rows: [{ label: 'Şasi faturası', value: 'Hemen' }, { label: 'KDV tablosu', value: 'WhatsApp’tan' }],
-      button: { text: 'Muhasebecime Gönder', ok: 'KDV raporu gönderildi' } },
+      button: { text: 'Muhasebecime gönder', ok: 'KDV raporu gönderildi' } },
     { type: 'close', keyword: 'KDV', sub: 'vergi kalkanınızı hemen hesaplayalım', photo: 'hero_daily35_box' }
   ]
 };
@@ -1031,7 +1031,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
     const cats = [
       { key: 'daily35_sasi', title: '3.5 Ton Kamyonet', sub: 'B ehliyet • Tek/çift teker' },
-      { key: 'daily_van', title: 'Kapalı Panelvan', sub: 'B Ehliyet • 12-18 m³' },
+      { key: 'daily_van', title: 'Kapalı panelvan', sub: 'B ehliyet • 12-18 m³' },
       { key: 'daily70', title: '7 Ton Kamyon', sub: 'Daily 70C • Kısa/orta/uzun' },
       { key: 'eurocargo', title: 'Eurocargo', sub: '10–18 Ton • 14–20 Palet' },
       { key: 'sway', title: 'S-Way çekici (tır)', sub: '500–580 BG • Uzun Yol' },
@@ -1172,9 +1172,9 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     ctx.fillText('3. adım (son seçim): vites tipini seçin', contentX + 24, topY + 338);
 
     const step3Opts = [
-      { title: 'Manuel Vites', sub: '6 ileri manuel şanzıman', active: stepLocalT < 0.45 },
+      { title: 'Manuel vites', sub: '6 ileri manuel şanzıman', active: stepLocalT < 0.45 },
       { title: 'Otomatik (Hi-Matic)', sub: '8 ileri tam otomatik', active: stepLocalT >= 0.45 },
-      { title: 'İkisini Karşılaştır', sub: 'Manuel & otomatik yan yana', active: false }
+      { title: 'İkisini karşılaştır', sub: 'Manuel & otomatik yan yana', active: false }
     ];
 
     step3Opts.forEach((o, i) => {
@@ -2062,7 +2062,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         ctx.font = '900 27px "Segoe UI", Inter, Arial, sans-serif';
         ctx.fillText('Daily 7 ton / 3.5 ton çift teker şasi', contentX + 30, phoneY + 190);
 
-        const quickBtns = ['Peşinatsız', '500 Bin', '1 Milyon', '1.2 Milyon', '1.5 Milyon'];
+        const quickBtns = ['Peşinatsız', '500 bin', '1 milyon', '1.2 milyon', '1.5 milyon'];
         quickBtns.forEach((qb, idx) => {
           const qx = contentX + 30 + idx * 168;
           const qy = phoneY + 228;
@@ -2295,7 +2295,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         const timelineRows = [
           { m: '1. – 6. ay arası (ilk 6 ay):', v: '0 TL taksit (hiç ödeme yok)', c: '#fde047' },
           { m: '7. Aydan itibaren (24 taksit):', v: '1.000.000 TL İçin ~61.825 TL / Ay', c: '#4ade80' },
-          { m: 'Geçerli Bankalar:', v: '5 anlaşmalı bankanın resmi kampanyası', c: '#93c5fd' }
+          { m: 'Geçerli bankalar:', v: '5 anlaşmalı bankanın resmi kampanyası', c: '#93c5fd' }
         ];
         timelineRows.forEach((tr, idx) => {
           const ty = phoneY + 538 + idx * 88;
