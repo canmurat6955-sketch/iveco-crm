@@ -2279,3 +2279,8 @@ html[data-theme="light"].lt-init *, html[data-theme="light"].lt-init *::before {
   }
   .main-content-mobile .btn { max-width: 100%; white-space: normal; text-align: left; }
 }
+
+@media (max-width: 640px) {
+  .vip-sector-box { width: 100%; }
+  .vip-sector-select { flex: 1 1 100%; }
+}

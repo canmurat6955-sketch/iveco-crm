@@ -680,7 +680,7 @@ export default function CustomerDetail() {
                 <FiTruck size={14} /> Şasi & kasa seçici
               </button>
 
-              <div style={{
+              <div className="vip-sector-box" style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 flexWrap: 'wrap',
@@ -691,7 +691,7 @@ export default function CustomerDetail() {
                 borderRadius: 8,
                 padding: '2px 4px'
               }}>
-                <select
+                <select className="vip-sector-select"
                   value={selectedVipSector}
                   onChange={(e) => setSelectedVipSector(e.target.value)}
                   style={{
@@ -709,7 +709,7 @@ export default function CustomerDetail() {
                   }}
                   title="Müşteriye gidecek VIP portal linkinde hangi sektör araçlarının süzüleceğini seçin"
                 >
-                  <option value="auto">Otomatik sektör ({({ all: 'Tümü', gida_frigo: 'Gıda & soğuk zincir', kargo_dagitim: 'Kargo, dağıtım & nakliye', insaat_malzeme: 'İnşaat, nalbur & sanayi', tarim_yem: 'Tarım, yem & tonajlı yük', oto_kurtarma: 'Oto kurtarma & yol yardım', hafriyat_santiye: 'Hafriyat & şantiye', agir_nakliye: 'Uzun yol & çekici' })[detectCustomerSectorKey(customer)] || detectCustomerSectorKey(customer)})</option>
+                  <option value="auto">Otomatik ({({ all: 'Tümü', gida_frigo: 'Gıda & soğuk zincir', kargo_dagitim: 'Kargo, dağıtım & nakliye', insaat_malzeme: 'İnşaat, nalbur & sanayi', tarim_yem: 'Tarım, yem & tonajlı yük', oto_kurtarma: 'Oto kurtarma & yol yardım', hafriyat_santiye: 'Hafriyat & şantiye', agir_nakliye: 'Uzun yol & çekici' })[detectCustomerSectorKey(customer)] || detectCustomerSectorKey(customer)})</option>
                   <option value="all">Tüm iş kolları</option>
                   <option value="gida_frigo">Gıda & soğuk zincir</option>
                   <option value="kargo_dagitim">Kargo, dağıtım & nakliye</option>
