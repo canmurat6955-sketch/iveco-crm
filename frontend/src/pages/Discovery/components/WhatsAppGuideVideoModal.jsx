@@ -797,7 +797,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '%20', h: 'KDV AVANTAJI',
       rows: [{ label: 'Net fiyat', value: '2.170.000 TL' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }],
       button: { text: '💬 Muhasebecime Gönder', ok: '✅ Hesap muhasebecinize gitti' } },
-    { type: 'close', keyword: 'FİYAT', sub: 'özel fiyatı hemen göndereyim', photo: 'hero_daily35_box' }
+    { type: 'close', keyword: 'FİYAT', sub: 'özel fiyatı hemen gönderelim', photo: 'hero_daily35_box' }
   ],
   kilavuz: [
     { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: '📲 3 ADIMDA • TELEFONDAN', line1: 'ARACINI SEÇ,', line2: 'TAKSİTİ GÖR', sub: 'Daily, Eurocargo, S-Way ve T-Way tek ekranda' },
@@ -810,7 +810,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '0 TL', h: 'İLK 6 AY ÖDEME',
       rows: [{ label: 'Kalan kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }],
       button: { text: '💬 Ortağıma Gönder', ok: '✅ Hesap ortağınıza gitti' } },
-    { type: 'close', keyword: 'FİYAT', sub: 'size özel hesabı hemen göndereyim', photo: 'hero_daily35_front' }
+    { type: 'close', keyword: 'FİYAT', sub: 'size özel hesabı hemen gönderelim', photo: 'hero_daily35_front' }
   ],
   coktan_secmeli: [
     { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: '🛻 DAILY 3.5 TON & 7 TON', line1: 'UZUN LİSTE YOK', line2: '3 ADIMDA HAZIR', sub: 'Kaybolmadan, adım adım aracınızı seçin' },
@@ -831,7 +831,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '%0', h: 'FAİZ VEYA 6 AY ERTELEME',
       rows: [{ label: '12 ay %0 taksit', value: '~99.167 TL/ay', color: '#4ade80' }, { label: 'Ekspertiz', value: '4 fotoğraf' }],
       button: { text: '📸 Fotoğrafları Gönder', ok: '✅ Ekspertiz talebiniz alındı' } },
-    { type: 'close', keyword: 'TAKAS', sub: 'aracınızın değerini hemen söyleyeyim', photo: 'hero_daily72_box' }
+    { type: 'close', keyword: 'TAKAS', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily72_box' }
   ],
   odemesiz: [
     { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: '⏳ ÖDEMESİZ KREDİ', line1: 'ŞİMDİ AL,', line2: '6 AY SONRA ÖDE', sub: 'Aracınız bugün çalışsın, ilk taksit 7. ayda' },
@@ -857,7 +857,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '%20', h: 'KDV + %20 AMORTİSMAN',
       rows: [{ label: 'Daily 7 Ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 Teker KDV', value: '958.333 TL', color: '#4ade80' }],
       button: { text: '💬 Muhasebecime Gönder', ok: '✅ Tablo muhasebecinize gitti' } },
-    { type: 'close', keyword: 'KDV', sub: 'şirketinize özel tabloyu göndereyim', photo: 'hero_daily72_tall' }
+    { type: 'close', keyword: 'KDV', sub: 'şirketinize özel tabloyu gönderelim', photo: 'hero_daily72_tall' }
   ],
   ihracat_euro: [
     { type: 'hook', photo: 'sway', photoMode: 'contain', chip: '💶 İHRACATÇIYA ÖZEL', line1: 'EURO İLE', line2: 'S-WAY ALIN', sub: 'S-Way çekici ve tüm seride Euro kredisi' },
@@ -866,7 +866,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '%0', h: 'KÂR PAYI • 6 AY ERTELEME',
       rows: [{ label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }, { label: 'Liste fiyatı', value: '€129.000' }],
       button: { text: '💬 Ortağıma Gönder', ok: '✅ Plan ortağınıza gitti' } },
-    { type: 'close', keyword: 'EURO', sub: 'Euro taksit planınızı göndereyim', photo: 'hero_eurocargo' }
+    { type: 'close', keyword: 'EURO', sub: 'Euro taksit planınızı gönderelim', photo: 'hero_eurocargo' }
   ],
   santiye_tway: [
     { type: 'hook', photo: 'tway', photoMode: 'contain', chip: '🏗️ MİKSER • HAFRİYAT • ÇEKİCİ', line1: '12 TEKER', line2: 'T-WAY', sub: 'Hazır beton, hafriyat ve ağır nakliyeye özel' },
@@ -879,7 +879,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '~975 BİN TL', h: 'KDV KALKANI (HAFRİYAT)',
       rows: [{ label: 'Mikser KDV', value: '~958.333 TL', color: '#4ade80' }, { label: 'Hafriyat KDV', value: '~975.000 TL', color: '#4ade80' }],
       button: { text: '💬 Ortağıma Gönder', ok: '✅ Şantiye hesabı ortağınıza gitti' } },
-    { type: 'close', keyword: 'FİYAT', sub: 'şantiye teklifini hemen hazırlayayım', photo: 'hero_eurocargo' }
+    { type: 'close', keyword: 'FİYAT', sub: 'şantiye teklifini hemen hazırlayalım', photo: 'hero_eurocargo' }
   ],
   kantar: [
     { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: '⚖️ DOĞRU TONAJI SEÇİN', line1: '3.5 TON MU,', line2: '7 TON MU?', sub: 'B ehliyetli kamyonetten güçlü kamyona' },
@@ -904,7 +904,7 @@ const CINE_SCENES = {
       rows: [{ label: 'Kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }] },
     { type: 'stat', big: '%0', h: 'KÂR PAYLI EURO KREDİSİ',
       rows: [{ label: 'İhracatçıya özel', value: 'Tek tuşla' }, { label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }] },
-    { type: 'close', keyword: 'KREDİ', sub: 'ödeme planınızı hemen çıkarayım', photo: 'hero_daily72_box' }
+    { type: 'close', keyword: 'KREDİ', sub: 'ödeme planınızı hemen çıkaralım', photo: 'hero_daily72_box' }
   ],
   promo_takas_motoru: [
     { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: '🔄 TAKAS MOTORU', line1: 'ESKİ ARACI DÜŞ,', line2: 'FARKI ÖDE', sub: 'Değeri sıfır araç fiyatından anında düşsün' },
@@ -913,7 +913,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '15 DK', h: 'İÇİNDE TAKAS FİYATI',
       rows: [{ label: 'Gerekenler', value: '4 fotoğraf' }, { label: 'Dış • İç • KM • Ruhsat', value: 'WhatsApp’tan' }],
       button: { text: '📸 Fotoğrafları Gönder', ok: '✅ Ekspertiz talebiniz alındı' } },
-    { type: 'close', keyword: 'TAKAS', sub: 'aracınızın değerini hemen söyleyeyim', photo: 'hero_daily35_front' }
+    { type: 'close', keyword: 'TAKAS', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily35_front' }
   ],
   promo_vergi_kalkani: [
     { type: 'hook', photo: 'hero_eurocargo', focusX: 0.3, chip: '🧾 + %20 KDV AVANTAJI', line1: '325 BİN TL', line2: 'NAKİT İNDİRİM', sub: 'Yıl sonu vergisi yerine sıfır Iveco' },
@@ -922,7 +922,7 @@ const CINE_SCENES = {
     { type: 'stat', big: '1 TUŞ', h: 'MALİ MÜŞAVİRE RAPOR',
       rows: [{ label: 'Şasi faturası', value: 'Hemen' }, { label: 'KDV tablosu', value: 'WhatsApp’tan' }],
       button: { text: '💬 Muhasebecime Gönder', ok: '✅ KDV raporu gönderildi' } },
-    { type: 'close', keyword: 'KDV', sub: 'vergi kalkanınızı hemen hesaplayayım', photo: 'hero_daily35_box' }
+    { type: 'close', keyword: 'KDV', sub: 'vergi kalkanınızı hemen hesaplayalım', photo: 'hero_daily35_box' }
   ]
 };
 
