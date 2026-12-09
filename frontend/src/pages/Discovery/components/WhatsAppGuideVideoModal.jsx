@@ -3799,7 +3799,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     if (!canvas || isRecording) return;
 
     if (typeof canvas.captureStream !== 'function' || typeof window.MediaRecorder === 'undefined') {
-      toast.error('Tarayıcınız doğrudan video kaydını desteklemiyor, 4 Adımlı Görsel İndir butonunu kullanabilirsiniz.');
+      toast.error('Tarayıcınız doğrudan video kaydını desteklemiyor, 4 sahneyi resim olarak indir butonunu kullanabilirsiniz.');
       return;
     }
 
@@ -3908,7 +3908,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       URL.revokeObjectURL(url);
       setIsRecording(false);
       setIsPlaying(true);
-      toast.success(`"${currentScenario.shortTitle}" (${voiceMode === 'muted' ? 'Sessiz' : 'Tok Erkek Spiker Sesli'}) videosu indirildi`);
+      toast.success(`"${currentScenario.shortTitle}" (${voiceMode === 'muted' ? 'sessiz' : 'spiker sesli'}) videosu indirildi`);
     };
 
     recorder.start();
@@ -3954,7 +3954,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   const handleCopyCaption = () => {
     navigator.clipboard.writeText(currentScenario.caption);
     setCopiedCaption(true);
-    toast.success('Seçili senaryonun WhatsApp Durum açıklaması ve özel takip linki kopyalandı');
+    toast.success('Seçili senaryonun WhatsApp durum metni ve takip linki kopyalandı');
     setTimeout(() => setCopiedCaption(false), 3000);
   };
 
@@ -4002,7 +4002,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
             </div>
             <div>
               <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800 }}>
-                WhatsApp Durum Video Stüdyosu • 12 Hazır Video (Sesli & Hareketli)
+                WhatsApp durum videoları • 12 hazır video (sesli ve hareketli)
               </h2>
               <p style={{ margin: 0, fontSize: '0.79rem', color: 'var(--text-secondary)' }}>
                 Çoktan seçmeli yeni ekran görselleri, gerçek IVECO araç fotoğrafları, Ahmet AI erkek spiker sesi ve takip linki
@@ -4028,9 +4028,9 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         {/* ── VİDEO KATEGORİ SEKMELERİ + KOMPAKT SENARYO SEÇİCİ ─────────────── */}
         {(() => {
           const CATS = [
-            { id: 'promo', label: 'Sistem Tanıtım', hint: 'Müşteriyi sisteme çeken hareketli tanıtımlar', color: '#34d399' },
-            { id: 'guide', label: 'Kullanım Kılavuzu', hint: 'Ekranı nasıl kullanacağını gösteren kısa rehber', color: '#38bdf8' },
-            { id: 'campaign', label: 'Kampanya & Fiyat', hint: 'Takas, KDV, Euro, şantiye ve fiyat odaklı', color: '#fbbf24' },
+            { id: 'promo', label: 'Sistem tanıtımı', hint: 'Müşteriyi sisteme çeken hareketli tanıtımlar', color: '#34d399' },
+            { id: 'guide', label: 'Kullanım kılavuzu', hint: 'Ekranı nasıl kullanacağını gösteren kısa rehber', color: '#38bdf8' },
+            { id: 'campaign', label: 'Kampanya ve fiyat', hint: 'Takas, KDV, Euro, şantiye ve fiyat odaklı', color: '#fbbf24' },
           ];
           const catOf = (sc) => (sc.category === 'promo' ? 'promo' : (sc.id === 'kilavuz' || sc.id === 'coktan_secmeli') ? 'guide' : 'campaign');
           const activeCat = catOf(currentScenario);
@@ -4198,7 +4198,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                 }}
               >
                 {liveAudioPreview ? <FiVolume2 size={14} /> : <FiVolumeX size={14} />}
-                {liveAudioPreview ? 'Ses Açık' : 'Sesli Dinle'}
+                {liveAudioPreview ? 'Ses açık' : 'Sesli dinle'}
               </button>
 
               {[0, 1, 2, 3].map(idx => (
@@ -4248,13 +4248,13 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#34d399', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <FiVolume2 size={15} />
-                  Erkek Spiker Tonu:
+                  Spiker sesi:
                 </span>
 
                 {[
-                  { id: 'male_ahmet', label: 'Doğal Erkek Spiker (Ahmet AI)' },
-                  { id: 'male_baritone', label: 'Ekstra Tok Radyo Spikeri (Bariton)' },
-                  { id: 'muted', label: 'Spiker Kapalı' }
+                  { id: 'male_ahmet', label: 'Doğal erkek spiker (Ahmet AI)' },
+                  { id: 'male_baritone', label: 'Tok radyo spikeri (bariton)' },
+                  { id: 'muted', label: 'Spiker kapalı' }
                 ].map(opt => (
                   <button
                     key={opt.id}
@@ -4301,7 +4301,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                 }}
               >
                 <FiMusic size={13} />
-                {bgMusicEnabled ? 'Kurumsal Fon & Geçiş Sesi: Açık' : 'Fon Sesi: Kapalı'}
+                {bgMusicEnabled ? 'Fon müziği: açık' : 'Fon müziği: kapalı'}
               </button>
             </div>
 
@@ -4314,7 +4314,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <div style={{ fontSize: '0.83rem', fontWeight: 800, color: 'var(--text-heading)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <FiLayers style={{ color: '#10b981' }} />
-                  {currentScenario.shortTitle} — 4 Sahne & Spiker Metni (Dinlemek İçin Sahneye Tıklayın):
+                  {currentScenario.shortTitle}: 4 sahne ve spiker metni (dinlemek için sahneye tıklayın)
                 </div>
                 <span style={{ fontSize: '0.71rem', color: '#34d399', fontWeight: 700 }}>
                   Takip: {currentScenario.refCode}
@@ -4382,8 +4382,8 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
               >
                 <FiDownload size={18} />
                 {isRecording
-                  ? `Sesli Video Kaydediliyor (%${recordProgress})...`
-                  : `"${currentScenario.shortTitle}" (${voiceMode === 'muted' ? 'Sessiz' : 'AI Sesli'}) İndir`}
+                  ? `Sesli video kaydediliyor (%${recordProgress})...`
+                  : `"${currentScenario.shortTitle}" (${voiceMode === 'muted' ? 'sessiz' : 'sesli'}) indir`}
               </button>
 
               <button
@@ -4405,7 +4405,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                 }}
               >
                 <FiImage size={16} />
-                4 Sahneyi Resim İndir (PNG)
+                4 sahneyi resim olarak indir (PNG)
               </button>
             </div>
 
@@ -4420,10 +4420,10 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <span style={{ fontSize: '0.79rem', fontWeight: 800, color: '#34d399', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <FiSmartphone size={14} />
-                    Android & iPhone Uyumlu Kısa Durum Metni + Link:
+                    Android ve iPhone uyumlu kısa durum metni ve link:
                   </span>
                   <span style={{ fontSize: '0.7rem', color: '#94a3b8' }}>
-                    ✓ {currentScenario.caption.length} / 180 Karakter — Android'de "...devamını oku" çıkmaz ve önizleme kartı kaybolmaz
+                    ✓ {currentScenario.caption.length} / 180 karakter. Android'de "...devamını oku" çıkmaz ve önizleme kartı kaybolmaz
                   </span>
                 </div>
 
@@ -4446,14 +4446,14 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                     }}
                   >
                     {copiedCaption ? <FiCheck size={13} /> : <FiCopy size={13} />}
-                    {copiedCaption ? 'Kopyalandı' : 'Kısa Metin + Link Kopyala'}
+                    {copiedCaption ? 'Kopyalandı' : 'Kısa metin ve linki kopyala'}
                   </button>
 
                   <button
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(currentScenario.onlyLink);
-                      toast.success('Sadece takip linki kopyalandı (WhatsApp Bağlantı Etiketi için hazır)');
+                      toast.success('Takip linki kopyalandı');
                     }}
                     style={{
                       background: 'var(--bg-card)',
@@ -4470,7 +4470,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                     }}
                   >
                     <FiCopy size={12} />
-                    Sadece Linki Kopyala
+                    Sadece linki kopyala
                   </button>
                 </div>
               </div>
