@@ -713,7 +713,7 @@ export default function CustomerList() {
                     </div>
                   </div>
                 </td>
-                <td className="hide-on-mobile"><span className="badge badge-blue" title={c.source}>{sourceLabel(c.source)}</span></td>
+                <td className="hide-on-mobile"><span className="badge badge-blue" style={{ whiteSpace: 'nowrap' }} title={c.source}>{sourceLabel(c.source)}</span></td>
                 <td onClick={e => e.stopPropagation()}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                     {c.phone && (
