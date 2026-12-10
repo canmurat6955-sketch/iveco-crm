@@ -338,7 +338,7 @@ export default function RoutePlanner() {
           }}
           onClick={() => setActiveTab('plans')}
         >
-          <FiMap size={16} /> Bugünün Sahası & Rotalar ({routes.length})
+          <FiMap size={16} /> Bugünün sahası & rotalar ({routes.length})
         </button>
         <button 
           style={{
@@ -716,7 +716,7 @@ export default function RoutePlanner() {
               <div className="form-group">
                 <label className="form-label">Yoldan koridor sapma mesafesi</label>
                 <select className="form-select" value={alongThreshold} onChange={e => setAlongThreshold(parseInt(e.target.value))}>
-                  <option value={2000}>2 km (Ana Yol Kenarı)</option>
+                  <option value={2000}>2 km (ana yol kenarı)</option>
                   <option value={3000}>3 km (Yakın Koridor)</option>
                   <option value={5000}>5 km (Önerilen - 10 Dk Sapma)</option>
                   <option value={10000}>10 km (Geniş Bölge)</option>
