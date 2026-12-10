@@ -620,7 +620,7 @@ export default function DiscoveryList() {
               <div className="flex-1">
                 <input 
                   type="text" 
-                  className="input" 
+                  className="form-input" 
                   placeholder="İsteğe bağlı ek arama terimi (Örn: balık toptan, kereste, hazır beton)..."
                   value={customOsbQuery}
                   onChange={e => setCustomOsbQuery(e.target.value)}
@@ -1451,22 +1451,22 @@ export default function DiscoveryList() {
             <form onSubmit={handleCreateTender} className="flex flex-col gap-3">
               <div>
                 <label className="text-xs font-semibold text-muted">İhale başlığı *</label>
-                <input required className="input" placeholder="Örn: Samsun B.Ş.B. 3 yıllık çöp toplama alımı" value={newTender.title} onChange={e => setNewTender({ ...newTender, title: e.target.value })} />
+                <input required className="form-input" placeholder="Örn: Samsun B.Ş.B. 3 yıllık çöp toplama alımı" value={newTender.title} onChange={e => setNewTender({ ...newTender, title: e.target.value })} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-muted">İhale Kayıt No (İKN)</label>
-                  <input className="input" placeholder="Örn: 2026/145892" value={newTender.tender_number} onChange={e => setNewTender({ ...newTender, tender_number: e.target.value })} />
+                  <input className="form-input" placeholder="Örn: 2026/145892" value={newTender.tender_number} onChange={e => setNewTender({ ...newTender, tender_number: e.target.value })} />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-muted">İlgili kurum *</label>
-                  <input required className="input" placeholder="Örn: Samsun B.Ş.B. Temizlik" value={newTender.organization} onChange={e => setNewTender({ ...newTender, organization: e.target.value })} />
+                  <input required className="form-input" placeholder="Örn: Samsun B.Ş.B. Temizlik" value={newTender.organization} onChange={e => setNewTender({ ...newTender, organization: e.target.value })} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-muted">Şehir (Hedef 9 İl) *</label>
-                  <select className="input" value={newTender.city} onChange={e => setNewTender({ ...newTender, city: e.target.value })}>
+                  <select className="form-select" value={newTender.city} onChange={e => setNewTender({ ...newTender, city: e.target.value })}>
                     {ALLOWED_PROVINCES.map(p => (
                       <option key={p} value={p}>{p}</option>
                     ))}
@@ -1474,36 +1474,36 @@ export default function DiscoveryList() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-muted">İlçe / bölge</label>
-                  <input className="input" placeholder="Örn: Tekkeköy, Fatsa..." value={newTender.district} onChange={e => setNewTender({ ...newTender, district: e.target.value })} />
+                  <input className="form-input" placeholder="Örn: Tekkeköy, Fatsa..." value={newTender.district} onChange={e => setNewTender({ ...newTender, district: e.target.value })} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-muted">Tahmini araç ihtiyacı</label>
-                  <input type="number" className="input" value={newTender.estimated_vehicles} onChange={e => setNewTender({ ...newTender, estimated_vehicles: parseInt(e.target.value) || 1 })} />
+                  <input type="number" className="form-input" value={newTender.estimated_vehicles} onChange={e => setNewTender({ ...newTender, estimated_vehicles: parseInt(e.target.value) || 1 })} />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-muted">Önerilen Iveco şasi</label>
-                  <input className="input" placeholder="Örn: Daily 70C18 çöp kasası" value={newTender.suggested_iveco_model} onChange={e => setNewTender({ ...newTender, suggested_iveco_model: e.target.value })} />
+                  <input className="form-input" placeholder="Örn: Daily 70C18 çöp kasası" value={newTender.suggested_iveco_model} onChange={e => setNewTender({ ...newTender, suggested_iveco_model: e.target.value })} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-muted">Kazanan yüklenici firma</label>
-                  <input className="input" placeholder="Örn: Kuzey Çevre Ltd." value={newTender.contractor_name} onChange={e => setNewTender({ ...newTender, contractor_name: e.target.value })} />
+                  <input className="form-input" placeholder="Örn: Kuzey Çevre Ltd." value={newTender.contractor_name} onChange={e => setNewTender({ ...newTender, contractor_name: e.target.value })} />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-muted">Yüklenici telefonu</label>
-                  <input className="input" placeholder="0362 ..." value={newTender.contractor_phone} onChange={e => setNewTender({ ...newTender, contractor_phone: e.target.value })} />
+                  <input className="form-input" placeholder="0362 ..." value={newTender.contractor_phone} onChange={e => setNewTender({ ...newTender, contractor_phone: e.target.value })} />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted">Sözleşme / ihale bedeli</label>
-                <input className="input" placeholder="Örn: 25.000.000 ₺" value={newTender.contract_amount} onChange={e => setNewTender({ ...newTender, contract_amount: e.target.value })} />
+                <input className="form-input" placeholder="Örn: 25.000.000 ₺" value={newTender.contract_amount} onChange={e => setNewTender({ ...newTender, contract_amount: e.target.value })} />
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted">İhale notları</label>
-                <textarea className="input" rows={2} placeholder="Şartname gereksinimleri, teslim süreleri..." value={newTender.notes} onChange={e => setNewTender({ ...newTender, notes: e.target.value })} />
+                <textarea className="form-textarea" rows={2} placeholder="Şartname gereksinimleri, teslim süreleri..." value={newTender.notes} onChange={e => setNewTender({ ...newTender, notes: e.target.value })} />
               </div>
               <div className="flex justify-end gap-2 mt-4">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowTenderModal(false)}>İptal</button>
@@ -1527,7 +1527,7 @@ export default function DiscoveryList() {
                 <label className="text-xs font-semibold text-muted">Yönlendiren üst yapıcı *</label>
                 <select 
                   required 
-                  className="input" 
+                  className="form-select" 
                   value={newReferral.bodybuilder_id} 
                   onChange={e => setNewReferral({ ...newReferral, bodybuilder_id: parseInt(e.target.value) })}
                 >
@@ -1539,17 +1539,17 @@ export default function DiscoveryList() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-muted">Müşteri / firma adı *</label>
-                  <input required className="input" placeholder="Örn: Balıkçı Hasan" value={newReferral.customer_name} onChange={e => setNewReferral({ ...newReferral, customer_name: e.target.value })} />
+                  <input required className="form-input" placeholder="Örn: Balıkçı Hasan" value={newReferral.customer_name} onChange={e => setNewReferral({ ...newReferral, customer_name: e.target.value })} />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-muted">Müşteri telefonu *</label>
-                  <input required className="input" placeholder="0532 ..." value={newReferral.customer_phone} onChange={e => setNewReferral({ ...newReferral, customer_phone: e.target.value })} />
+                  <input required className="form-input" placeholder="0532 ..." value={newReferral.customer_phone} onChange={e => setNewReferral({ ...newReferral, customer_phone: e.target.value })} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-muted">Şehir (Hedef 9 İl)</label>
-                  <select className="input" value={newReferral.city} onChange={e => setNewReferral({ ...newReferral, city: e.target.value })}>
+                  <select className="form-select" value={newReferral.city} onChange={e => setNewReferral({ ...newReferral, city: e.target.value })}>
                     {ALLOWED_PROVINCES.map(p => (
                       <option key={p} value={p}>{p}</option>
                     ))}
@@ -1557,16 +1557,16 @@ export default function DiscoveryList() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-muted">Talep edilen şasi</label>
-                  <input className="input" placeholder="Örn: Daily 35C16" value={newReferral.requested_chassis} onChange={e => setNewReferral({ ...newReferral, requested_chassis: e.target.value })} />
+                  <input className="form-input" placeholder="Örn: Daily 35C16" value={newReferral.requested_chassis} onChange={e => setNewReferral({ ...newReferral, requested_chassis: e.target.value })} />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted">İstenen üst yapı / kasa</label>
-                <input className="input" placeholder="Örn: Frigorifik kasa" value={newReferral.requested_body} onChange={e => setNewReferral({ ...newReferral, requested_body: e.target.value })} />
+                <input className="form-input" placeholder="Örn: Frigorifik kasa" value={newReferral.requested_body} onChange={e => setNewReferral({ ...newReferral, requested_body: e.target.value })} />
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted">Usta notu</label>
-                <textarea className="input" rows={2} placeholder="Müşterinin özel istekleri, bütçesi..." value={newReferral.notes} onChange={e => setNewReferral({ ...newReferral, notes: e.target.value })} />
+                <textarea className="form-textarea" rows={2} placeholder="Müşterinin özel istekleri, bütçesi..." value={newReferral.notes} onChange={e => setNewReferral({ ...newReferral, notes: e.target.value })} />
               </div>
               <div className="flex justify-end gap-2 mt-4">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowReferralModal(false)}>İptal</button>
@@ -1588,22 +1588,22 @@ export default function DiscoveryList() {
             <form onSubmit={handleCreateBodybuilder} className="flex flex-col gap-3">
               <div>
                 <label className="text-xs font-semibold text-muted">Firma adı *</label>
-                <input required className="input" placeholder="Örn: Karadeniz Frigo Kasa Sanayi" value={newBb.company_name} onChange={e => setNewBb({ ...newBb, company_name: e.target.value })} />
+                <input required className="form-input" placeholder="Örn: Karadeniz Frigo Kasa Sanayi" value={newBb.company_name} onChange={e => setNewBb({ ...newBb, company_name: e.target.value })} />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-muted">Usta / yetkili adı</label>
-                  <input className="input" placeholder="Örn: Ahmet Usta" value={newBb.contact_person} onChange={e => setNewBb({ ...newBb, contact_person: e.target.value })} />
+                  <input className="form-input" placeholder="Örn: Ahmet Usta" value={newBb.contact_person} onChange={e => setNewBb({ ...newBb, contact_person: e.target.value })} />
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-muted">Telefon</label>
-                  <input className="input" placeholder="0362 ..." value={newBb.phone} onChange={e => setNewBb({ ...newBb, phone: e.target.value })} />
+                  <input className="form-input" placeholder="0362 ..." value={newBb.phone} onChange={e => setNewBb({ ...newBb, phone: e.target.value })} />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-semibold text-muted">Şehir (Hedef 9 İl) *</label>
-                  <select className="input" value={newBb.city} onChange={e => setNewBb({ ...newBb, city: e.target.value })}>
+                  <select className="form-select" value={newBb.city} onChange={e => setNewBb({ ...newBb, city: e.target.value })}>
                     {ALLOWED_PROVINCES.map(p => (
                       <option key={p} value={p}>{p}</option>
                     ))}
@@ -1611,12 +1611,12 @@ export default function DiscoveryList() {
                 </div>
                 <div>
                   <label className="text-xs font-semibold text-muted">Uzmanlık alanı *</label>
-                  <input required className="input" placeholder="Örn: Frigorifik, damper, vinç" value={newBb.specialty} onChange={e => setNewBb({ ...newBb, specialty: e.target.value })} />
+                  <input required className="form-input" placeholder="Örn: Frigorifik, damper, vinç" value={newBb.specialty} onChange={e => setNewBb({ ...newBb, specialty: e.target.value })} />
                 </div>
               </div>
               <div>
                 <label className="text-xs font-semibold text-muted">Adres / sanayi sitesi</label>
-                <input className="input" placeholder="Örn: Tekkeköy sanayi 4. blok" value={newBb.address} onChange={e => setNewBb({ ...newBb, address: e.target.value })} />
+                <input className="form-input" placeholder="Örn: Tekkeköy sanayi 4. blok" value={newBb.address} onChange={e => setNewBb({ ...newBb, address: e.target.value })} />
               </div>
               <div className="flex justify-end gap-2 mt-4">
                 <button type="button" className="btn btn-secondary" onClick={() => setShowBbModal(false)}>İptal</button>
