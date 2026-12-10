@@ -58,7 +58,7 @@ export default function Header() {
       <header className="header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <h2 className="header-title">{getTitle()}</h2>
-          <div style={{
+          <div className="header-status" style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
@@ -102,7 +102,7 @@ export default function Header() {
             title="Sözlü konuşarak müşteri notu, takas ve takip tarihi ekle"
           >
             <FiMic size={14} color="#38bdf8" />
-            <span>Sesli not</span>
+            <span className="header-btn-label">Sesli not</span>
           </button>
 
           <button
@@ -122,7 +122,7 @@ export default function Header() {
             title="Resmi bakım (25.000 / 40.000 / 60.000 km), yakıt ve TCO kıyaslama hesaplayıcı"
           >
             <FiBarChart2 size={14} color="#10b981" />
-            <span>TCO kıyaslama</span>
+            <span className="header-btn-label">TCO kıyaslama</span>
           </button>
 
           <button
@@ -142,7 +142,7 @@ export default function Header() {
             title="Palet / İstiap tonajına göre şasi ve üst yapıcı eşleştir"
           >
             <FiTruck size={14} color="#f59e0b" />
-            <span>Şasi & üst yapı</span>
+            <span className="header-btn-label">Şasi & üst yapı</span>
           </button>
 
           <div
@@ -161,7 +161,7 @@ export default function Header() {
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--border-color)'; }}
           >
             <FiSearch color="#38bdf8" size={14} />
-            <span style={{ color: '#e2e8f0', fontSize: '13px', fontWeight: 600 }}>
+            <span className="header-search-text" style={{ color: '#e2e8f0', fontSize: '13px', fontWeight: 600 }}>
               Model, şasi veya müşteri ara...
             </span>
             <kbd style={{

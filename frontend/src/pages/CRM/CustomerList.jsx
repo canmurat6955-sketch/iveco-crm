@@ -8,6 +8,7 @@ import {
   FiCamera, FiSend, FiFileText
 } from 'react-icons/fi';
 import { openWhatsApp, sendCustomerVipPortalWhatsApp } from '../../utils/whatsapp';
+import { sourceLabel } from '../../utils/sourceLabel';
 import VehicleAISearchModal from '../../components/Search/VehicleAISearchModal';
 
 const SEGMENTS = { A: 'badge-green', B: 'badge-blue', C: 'badge-amber', D: 'badge-red' };
@@ -339,7 +340,7 @@ export default function CustomerList() {
             <option value="medium">Orta ilgi</option>
             <option value="low">Düşük ilgi</option>
           </select>
-          <select className="form-select" style={{ width: 175 }} value={pipelineFilter} onChange={e => { setPipelineFilter(e.target.value); setPage(1); }}>
+          <select className="form-select" style={{ width: 200 }} value={pipelineFilter} onChange={e => { setPipelineFilter(e.target.value); setPage(1); }}>
             <option value="">Tüm kayıtlar (5.800+)</option>
             <option value="active">Aktif pipeline (fırsatlar)</option>
             <option value="pool">Yalnızca havuz (işlenmemişler)</option>
@@ -670,7 +671,7 @@ export default function CustomerList() {
                 </td>
                 <td>{c.city || '—'} {c.district ? `/ ${c.district}` : ''}</td>
                 <td className="text-muted">{c.sector || '—'}</td>
-                <td className="hide-on-mobile">{c.phone || '—'}</td>
+                <td className="hide-on-mobile" style={{ whiteSpace: 'nowrap' }}>{c.phone || '—'}</td>
                 <td>
                   {c.segment ? (
                     <span className={`badge ${SEGMENTS[c.segment] || 'badge-blue'}`}>{c.segment}</span>
@@ -712,7 +713,7 @@ export default function CustomerList() {
                     </div>
                   </div>
                 </td>
-                <td className="hide-on-mobile"><span className="badge badge-blue">{c.source}</span></td>
+                <td className="hide-on-mobile"><span className="badge badge-blue" title={c.source}>{sourceLabel(c.source)}</span></td>
                 <td onClick={e => e.stopPropagation()}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
                     {c.phone && (

@@ -21,6 +21,7 @@ import {
   FiTrendingUp, FiArchive, FiTarget, FiPhoneCall
 } from 'react-icons/fi';
 import { getPublicOrigin } from '../../utils/publicUrl';
+import { sourceLabel } from '../../utils/sourceLabel';
 
 
 const INTERACTION_ICONS = {
@@ -1182,7 +1183,7 @@ export default function CustomerDetail() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-sm text-muted">Kaynak</span>
-                <span className="badge badge-blue">{customer.source}</span>
+                <span className="badge badge-blue" title={customer.source}>{sourceLabel(customer.source)}</span>
               </div>
 
               <div className="flex items-center justify-between">
