@@ -316,3 +316,28 @@ class VoiceDebriefCommitResponse(BaseModel):
 
 
 
+
+
+# ── Gönderilenler (Sent Items) ─────────────────────────────────────
+
+class SentItemCreate(BaseModel):
+    kind: str = Field(..., max_length=30)
+    channel: str = Field(..., max_length=30)
+    status: str = Field("sent", max_length=20)
+    customer_id: Optional[int] = None
+    recipient_name: Optional[str] = Field(None, max_length=255)
+    recipient_phone: Optional[str] = Field(None, max_length=50)
+    recipient_email: Optional[str] = Field(None, max_length=255)
+    subject: Optional[str] = Field(None, max_length=500)
+    body: Optional[str] = None
+    link: Optional[str] = None
+    source: Optional[str] = Field(None, max_length=100)
+
+
+class SentItemResponse(SentItemCreate):
+    id: int
+    created_at: Optional[datetime] = None
+    company_name: Optional[str] = None
+
+    class Config:
+        from_attributes = True

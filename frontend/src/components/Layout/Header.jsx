@@ -14,6 +14,7 @@ const PAGE_TITLES = {
   '/customers/import': 'Müşteri içe aktar',
   '/discovery': 'Firma keşfi',
   '/sales': 'Satış takip',
+  '/gonderilenler': 'Gönderilenler',
   '/campaigns': 'Kampanya & katalog',
   '/notifications': 'Bildirimler',
   '/vehicles/management': 'Araç yönetimi & talep raporları',

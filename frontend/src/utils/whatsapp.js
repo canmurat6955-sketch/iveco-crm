@@ -6,6 +6,7 @@
 import { getPublicOrigin } from './publicUrl';
 import { crmApi } from '../api/client';
 import { openWhatsAppChat } from './openExternal';
+import { logSent } from './sentLog';
 
 export function getWhatsAppUrl(phone, text = '') {
   if (!phone) return '#';
@@ -228,6 +229,18 @@ export function sendCustomerVipPortalWhatsApp(cust, options = {}) {
       note: `[WhatsApp] VIP Dijital Showroom Linki gönderildi${sectorNote}.`,
     }).catch(() => {});
   }
+
+  const linkMatch = msg.match(/https?:\/\/\S+/);
+  logSent({
+    kind: 'vip_link',
+    channel: 'whatsapp',
+    customer_id: cid || null,
+    recipient_name: cust.company_name || cust.name || null,
+    recipient_phone: cust.phone,
+    body: msg,
+    link: linkMatch ? linkMatch[0] : null,
+    source: options.source || 'VIP link',
+  });
 
   openWhatsApp(cust.phone, msg, {
     customer: cust,

@@ -3,7 +3,7 @@ import {
   FiHome, FiUsers, FiMapPin, FiMap, FiMoreHorizontal, FiLogOut,
   FiFileText, FiBarChart2, FiTruck, FiTarget, FiCamera,
   FiNavigation, FiCompass, FiPhoneCall, FiMic, FiBookOpen,
-  FiActivity, FiBell
+  FiActivity, FiBell, FiSend
 } from 'react-icons/fi';
 import { useState } from 'react';
 import NearbyRadarModal from '../CRM/NearbyRadarModal';
@@ -219,6 +219,17 @@ export default function BottomNav({ onVisitStart }) {
                     <FiActivity size={15} color="#10b981" /> Satış takip
                   </span>
                   <span className="more-menu-card-sub">Fırsatlar & pipeline</span>
+                </button>
+
+                <button 
+                  type="button"
+                  className="more-menu-card" 
+                  onClick={() => { navigate('/gonderilenler'); setShowMoreMenu(false); }}
+                >
+                  <span className="more-menu-card-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <FiSend size={15} color="#0ea5e9" /> Gönderilenler
+                  </span>
+                  <span className="more-menu-card-sub">Link ve mail kayıtları</span>
                 </button>
               </div>
 

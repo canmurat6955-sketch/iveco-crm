@@ -416,6 +416,11 @@ export const salesApi = {
   logWhatsAppMessage: (data) => api.post('/sales/whatsapp/log', data),
   getWhatsAppMessages: (params) => api.get('/sales/whatsapp/messages', { params }),
 
+  // ── Gönderilenler ──
+  getSentItems: (params) => api.get('/sales/sent-items', { params }),
+  createSentItem: (data) => api.post('/sales/sent-items', data),
+  deleteSentItem: (id) => api.delete(`/sales/sent-items/${id}`),
+
   // ── Birleşik İletişim Zaman Tüneli ──
   getCommunicationsTimeline: (customerId, limit = 50) => api.get(`/sales/communications/timeline/${customerId}`, { params: { limit } }),
 

@@ -12,6 +12,7 @@ import { REGIONAL_PROSPECTS_DIRECTORY, PROSPECT_CATEGORY_TABS } from '../../data
 import { crmApi, discoveryApi } from '../../api/client';
 import { getPublicOrigin } from '../../utils/publicUrl';
 import { openWhatsAppChat } from '../../utils/openExternal';
+import { logSent } from '../../utils/sentLog';
 import {
   FiCopy, FiExternalLink, FiPlus, FiCheck, FiSend, FiTag,
   FiTrash2, FiChevronDown, FiChevronUp, FiShare2, FiUsers, FiSearch
@@ -224,6 +225,28 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     () => SOCIAL_CHANNELS.find(c => c.id === selectedChannelId) || SOCIAL_CHANNELS[0],
     [selectedChannelId]
   );
+
+  const logVipSent = (channel, status, extra = {}) => {
+    const isMail = selectedChannelId === 'mail_kurumsal';
+    const sameCustomer =
+      vipSelectedCustomer?.id &&
+      vipCompanyName.trim() &&
+      vipCompanyName.trim().toLowerCase() === (vipSelectedCustomer.company_name || '').trim().toLowerCase();
+    logSent({
+      kind: isMail ? 'mail' : 'vip_link',
+      channel,
+      status,
+      customer_id: sameCustomer ? vipSelectedCustomer.id : null,
+      recipient_name: vipCompanyName.trim() || null,
+      recipient_phone: isMail ? null : (vipPhone.trim() || null),
+      recipient_email: isMail ? (vipEmail.trim() || null) : null,
+      subject: isMail ? mailSubject : null,
+      body: channelGeneratedMessage,
+      link: channelGeneratedLink,
+      source: `Dashboard · ${activeChannel.label}`,
+      ...extra,
+    });
+  };
 
   const selectedBankObj = useMemo(
     () => BANK_LIST.find(b => b.id === selectedBankChannelId) || BANK_LIST[0],
@@ -968,6 +991,16 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       names: [target.name].filter(Boolean),
       note: '[Dashboard Vergi Radarı] VIP link WhatsApp ile gönderildi.'
     }).catch(() => {});
+    logSent({
+      kind: 'vip_link',
+      channel: 'whatsapp',
+      customer_id: target.customerId || null,
+      recipient_name: target.name,
+      recipient_phone: target.phone || target.phoneKey,
+      body: msg,
+      link: buildTaxRadarCustomerLink(target),
+      source: 'Dashboard · Vergi radarı',
+    });
     toast.success(`${target.name} için özel mesaj WhatsApp'ta açıldı`);
   };
 
@@ -988,6 +1021,18 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     const subject = `${hasRealName ? `${target.name} – ` : ''}IVECO 2026 fiyatları, KDV avantajı ve finansman`;
     const mailtoUrl = `mailto:${encodeURIComponent(target.email || '')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(cleanBody)}`;
     window.location.href = mailtoUrl;
+    logSent({
+      kind: 'mail',
+      channel: 'mail_app',
+      status: 'prepared',
+      customer_id: target.customerId || null,
+      recipient_name: target.name,
+      recipient_email: target.email,
+      subject,
+      body: cleanBody,
+      link,
+      source: 'Dashboard · Vergi radarı',
+    });
     const updated = { ...sentTaxPhones, [target.phoneKey]: new Date().toISOString() };
     setSentTaxPhones(updated);
     try {
@@ -1121,11 +1166,28 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(generatedLink);
+    logSent({
+      kind: 'ozel_link',
+      recipient_name: currentConfig.shortName,
+      link: generatedLink,
+      source: `Dashboard · ${currentConfig.shortName} özel link`,
+      channel: 'copy',
+      status: 'prepared',
+    });
     toast.success(`${currentConfig.shortName} indirimli takip linki kopyalandı`);
   };
 
   const handleCopyAnnouncement = () => {
     navigator.clipboard.writeText(generatedAnnouncement);
+    logSent({
+      kind: 'ozel_link',
+      recipient_name: currentConfig.shortName,
+      link: generatedLink,
+      source: `Dashboard · ${currentConfig.shortName} özel link`,
+      channel: 'copy',
+      status: 'prepared',
+      body: generatedAnnouncement,
+    });
     toast.success(`${currentConfig.shortName} hazır WhatsApp grup duyuru metni ve linki kopyalandı`);
   };
 
@@ -1159,6 +1221,15 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       return;
     }
     openWhatsAppChat(clean, generatedAnnouncement);
+    logSent({
+      kind: 'ozel_link',
+      recipient_name: currentConfig.shortName,
+      link: generatedLink,
+      source: `Dashboard · ${currentConfig.shortName} özel link`,
+      channel: 'whatsapp',
+      recipient_phone: clean,
+      body: generatedAnnouncement,
+    });
     toast.success(`WhatsApp açılıyor...`);
   };
 
@@ -2089,6 +2160,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         type="button"
                         onClick={() => {
                           navigator.clipboard.writeText(mailSubject);
+                          logVipSent('copy', 'prepared');
                           toast.success('E-Posta konu başlığı kopyalandı');
                         }}
                         style={{
@@ -2174,6 +2246,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(channelGeneratedLink);
+                      logVipSent('copy', 'prepared', { body: null });
                       toast.success(`${activeChannel.label} linki kopyalandı`);
                     }}
                     style={{
@@ -2198,6 +2271,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                     type="button"
                     onClick={() => {
                       navigator.clipboard.writeText(channelGeneratedMessage);
+                      logVipSent('copy', 'prepared');
                       toast.success(`${activeChannel.label} hazır metni + linki kopyalandı`);
                     }}
                     style={{
@@ -2226,6 +2300,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           const toAddr = vipEmail.trim();
                           const mailtoUrl = `mailto:${encodeURIComponent(toAddr)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(channelGeneratedMessage)}`;
                           window.location.href = mailtoUrl;
+                          logVipSent('mail_app', 'prepared');
                           toast.success('Varsayılan E-Posta uygulamanız (Outlook / Mail) konu ve metin hazır olarak açılıyor...');
                         }}
                         style={{
@@ -2252,6 +2327,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           const toAddr = vipEmail.trim();
                           const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toAddr)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(channelGeneratedMessage)}`;
                           window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+                          logVipSent('gmail', 'prepared');
                           toast.success('Gmail yeni mesaj ekranı konu + metin + link hazır olarak açıldı');
                         }}
                         style={{
@@ -2280,11 +2356,13 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           navigator.clipboard.writeText(channelGeneratedMessage);
                           toast.success('Gönderi metni kopyalandı. Facebook grubunda "Ctrl+V / Yapıştır" yapabilirsiniz.');
                           window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(channelGeneratedLink)}`, '_blank', 'noopener,noreferrer');
+                          logVipSent('facebook', 'sent');
                           return;
                         }
                         const clean = vipPhone.replace(/\D/g, '');
                         if (clean.length >= 10) {
                           openWhatsAppChat(clean, channelGeneratedMessage);
+                          logVipSent('whatsapp', 'sent', { recipient_phone: clean });
                           if (vipSelectedCustomer?.id) {
                             crmApi.markVipLinkSent(vipSelectedCustomer.id, {
                               status: 'sent',
@@ -2300,6 +2378,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                           toast.success('WhatsApp açılıyor ve CRM\'de "VIP Atıldı" işaretlendi...');
                         } else {
                           navigator.clipboard.writeText(channelGeneratedMessage);
+                          logVipSent('copy', 'prepared');
                           toast.success('Metin kopyalandı. (Doğrudan kişiye açmak için yukarıya telefon numarası yazabilirsin)');
                         }
                       }}
@@ -3012,6 +3091,17 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               type="button"
                               onClick={() => {
                                 navigator.clipboard.writeText(buildTaxRadarCustomerMessage(target));
+                                logSent({
+                                  kind: 'vip_link',
+                                  channel: 'copy',
+                                  status: 'prepared',
+                                  customer_id: target.customerId || null,
+                                  recipient_name: target.name,
+                                  recipient_phone: target.phone || target.phoneKey,
+                                  body: buildTaxRadarCustomerMessage(target),
+                                  link: buildTaxRadarCustomerLink(target),
+                                  source: 'Dashboard · Vergi radarı',
+                                });
                                 toast.success(`${target.name} için mesaj + özel takip linki kopyalandı`);
                               }}
                               style={{

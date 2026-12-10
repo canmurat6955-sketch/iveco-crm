@@ -17,6 +17,7 @@ from app.modules.sales_activity.schemas import (
     WhatsAppMessageCreate, WhatsAppSendRequest, WhatsAppMessageResponse,
     CommunicationsTimelineItem,
     VoiceDebriefParseRequest, VoiceDebriefCommitRequest, VoiceDebriefCommitResponse,
+    SentItemCreate, SentItemResponse,
 )
 
 
@@ -316,3 +317,73 @@ def commit_voice_debrief(
 
 
 
+
+
+# ── Gönderilenler (Sent Items) ──
+
+@router.post("/sent-items", response_model=SentItemResponse)
+def create_sent_item(
+    data: SentItemCreate,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Gönderilen veya hazırlanan VIP link / özel link / e-postayı kaydeder."""
+    from app.modules.sales_activity.models import SentItem
+    item = SentItem(**data.model_dump(), user_id=current_user.id)
+    db.add(item)
+    db.commit()
+    db.refresh(item)
+    return SentItemResponse.model_validate(item)
+
+
+@router.get("/sent-items", response_model=List[SentItemResponse])
+def list_sent_items(
+    kind: Optional[str] = Query(None),
+    status: Optional[str] = Query(None),
+    q: Optional[str] = Query(None),
+    limit: int = Query(200, le=1000),
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Gönderilenler listesini en yeniden eskiye getirir."""
+    from sqlalchemy import or_
+    from app.modules.sales_activity.models import SentItem
+    from app.modules.crm.models import Customer
+    query = db.query(SentItem, Customer.company_name).outerjoin(Customer, Customer.id == SentItem.customer_id)
+    if kind:
+        query = query.filter(SentItem.kind == kind)
+    if status:
+        query = query.filter(SentItem.status == status)
+    if q:
+        like = f"%{q.strip()}%"
+        query = query.filter(or_(
+            SentItem.recipient_name.ilike(like),
+            SentItem.recipient_phone.ilike(like),
+            SentItem.recipient_email.ilike(like),
+            SentItem.subject.ilike(like),
+            Customer.company_name.ilike(like),
+        ))
+    rows = query.order_by(SentItem.created_at.desc()).limit(limit).all()
+    out = []
+    for item, company in rows:
+        resp = SentItemResponse.model_validate(item)
+        resp.company_name = company
+        out.append(resp)
+    return out
+
+
+@router.delete("/sent-items/{item_id}")
+def delete_sent_item(
+    item_id: int,
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Gönderilenler listesinden tek kaydı siler."""
+    from fastapi import HTTPException
+    from app.modules.sales_activity.models import SentItem
+    item = db.query(SentItem).filter(SentItem.id == item_id).first()
+    if not item:
+        raise HTTPException(status_code=404, detail="Kayıt bulunamadı")
+    db.delete(item)
+    db.commit()
+    return {"ok": True}

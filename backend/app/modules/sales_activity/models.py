@@ -142,3 +142,23 @@ class WhatsAppMessage(Base):
     user = relationship("User", foreign_keys=[user_id])
 
 
+
+
+class SentItem(Base):
+    """Dashboard'dan gönderilen / hazırlanan VIP link, özel link ve e-postaların kaydı (gönderilenler)."""
+    __tablename__ = "sent_items"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    kind = Column(String(30), nullable=False, index=True)  # vip_link, ozel_link, mail, duyuru
+    channel = Column(String(30), nullable=False)  # whatsapp, mail_app, gmail, copy, facebook
+    status = Column(String(20), nullable=False, default="sent", index=True)  # sent, prepared
+    customer_id = Column(Integer, ForeignKey("customers.id", ondelete="SET NULL"), nullable=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=True)
+    recipient_name = Column(String(255), nullable=True)
+    recipient_phone = Column(String(50), nullable=True)
+    recipient_email = Column(String(255), nullable=True)
+    subject = Column(String(500), nullable=True)
+    body = Column(Text, nullable=True)
+    link = Column(Text, nullable=True)
+    source = Column(String(100), nullable=True)  # hangi kart/bölüm
+    created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), index=True)

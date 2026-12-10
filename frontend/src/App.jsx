@@ -38,6 +38,7 @@ const CustomerDetail = lazyWithRetry(() => import('./pages/CRM/CustomerDetail'))
 const ImportCustomers = lazyWithRetry(() => import('./pages/CRM/ImportCustomers'));
 const CampaignList = lazyWithRetry(() => import('./pages/Campaigns/CampaignList'));
 const SalesActivity = lazyWithRetry(() => import('./pages/Sales/SalesActivity'));
+const SentItems = lazyWithRetry(() => import('./pages/Sales/SentItems'));
 const Pipeline = lazyWithRetry(() => import('./pages/Sales/Pipeline'));
 const NotificationCenter = lazyWithRetry(() => import('./pages/Notifications/NotificationCenter'));
 const DiscoveryList = lazyWithRetry(() => import('./pages/Discovery/DiscoveryList'));
@@ -166,6 +167,7 @@ export default function App() {
                 <Route path="contacts" element={page(PersonalContacts)} />
                 <Route path="campaigns" element={page(CampaignList)} />
                 <Route path="sales" element={page(SalesActivity)} />
+                <Route path="gonderilenler" element={page(SentItems)} />
                 <Route path="pipeline" element={page(Pipeline)} />
                 <Route path="notifications" element={page(NotificationCenter)} />
                 <Route path="discovery" element={page(DiscoveryList)} />

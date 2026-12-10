@@ -1,11 +1,11 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { notificationsApi } from '../../api/client';
-import { FiHome, FiUsers, FiActivity, FiFolder, FiBell, FiColumns, FiCompass, FiFileText, FiTruck, FiBookOpen, FiPhoneCall, FiCamera, FiTarget, FiEye, FiLogOut, FiMessageSquare, FiChevronDown, FiChevronUp, FiTool } from 'react-icons/fi';
+import { FiHome, FiUsers, FiActivity, FiFolder, FiBell, FiColumns, FiCompass, FiFileText, FiTruck, FiBookOpen, FiPhoneCall, FiCamera, FiTarget, FiEye, FiLogOut, FiMessageSquare, FiSend, FiChevronDown, FiChevronUp, FiTool } from 'react-icons/fi';
 import { useAuth } from '../../contexts/AuthContext';
 import WhatsAppIntegrationModal from '../CRM/WhatsAppIntegrationModal';
 
-const SECONDARY_PATHS = ['/scan-card', '/sales', '/contacts', '/campaigns', '/vehicles/management'];
+const SECONDARY_PATHS = ['/scan-card', '/sales', '/gonderilenler', '/contacts', '/campaigns', '/vehicles/management'];
 
 export default function Sidebar() {
   const location = useLocation();
@@ -147,6 +147,10 @@ export default function Sidebar() {
               <NavLink to="/sales" className={`nav-item ${isActive('/sales') ? 'active' : ''}`}>
                 <span className="nav-icon"><FiActivity size={17} /></span>
                 Satış takip
+              </NavLink>
+              <NavLink to="/gonderilenler" className={`nav-item ${isActive('/gonderilenler') ? 'active' : ''}`}>
+                <span className="nav-icon"><FiSend size={17} /></span>
+                Gönderilenler
               </NavLink>
               <NavLink to="/contacts" className={`nav-item ${isActive('/contacts') ? 'active' : ''}`}>
                 <span className="nav-icon"><FiBookOpen size={17} /></span>
