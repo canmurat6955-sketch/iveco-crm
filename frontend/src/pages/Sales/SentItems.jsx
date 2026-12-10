@@ -152,7 +152,8 @@ export default function SentItems() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {items.map(item => {
             const isOpen = openId === item.id;
-            const title = item.company_name || item.recipient_name || item.recipient_phone || item.recipient_email || 'Alıcı belirtilmedi';
+            const title = item.company_name || item.recipient_name || item.recipient_phone || item.recipient_email
+              || (item.source ? `${item.source.replace(/^Dashboard · /, '')} paylaşımı` : 'Genel paylaşım');
             const contact = [item.recipient_phone, item.recipient_email].filter(Boolean).join(' · ');
             return (
               <div key={item.id} className="card" style={{ padding: '12px 14px' }}>
