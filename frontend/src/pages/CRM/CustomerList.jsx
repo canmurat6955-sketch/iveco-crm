@@ -629,7 +629,7 @@ export default function CustomerList() {
                 {allChecked ? <FiCheckSquare size={16} style={{ color: 'var(--accent-blue-light)' }} /> : <FiSquare size={16} />}
               </th>
               <th>Firma adı</th><th>Şehir</th><th>Sektör</th><th className="hide-on-mobile">Telefon</th>
-              <th>Segment</th><th className="hide-on-mobile">Öncelik</th><th>Aşama</th><th className="hide-on-mobile">Skor</th><th className="hide-on-mobile">Kaynak</th>
+              <th className="col-narrow-hide">Segment</th><th className="hide-on-mobile">Öncelik</th><th>Aşama</th><th className="hide-on-mobile col-narrow-hide">Skor</th><th className="hide-on-mobile">Kaynak</th>
               <th style={{ width: 170 }}>Hızlı aksiyon</th>
             </tr>
           </thead>
@@ -672,7 +672,7 @@ export default function CustomerList() {
                 <td>{c.city || '—'} {c.district ? `/ ${c.district}` : ''}</td>
                 <td className="text-muted">{c.sector || '—'}</td>
                 <td className="hide-on-mobile" style={{ whiteSpace: 'nowrap' }}>{c.phone || '—'}</td>
-                <td>
+                <td className="col-narrow-hide">
                   {c.segment ? (
                     <span className={`badge ${SEGMENTS[c.segment] || 'badge-blue'}`}>{c.segment}</span>
                   ) : (
@@ -704,7 +704,7 @@ export default function CustomerList() {
                     <span className="badge" style={{ background: 'rgba(148, 163, 184, 0.12)', color: '#94a3b8', fontSize: '11px', padding: '2px 6px' }}>Havuz</span>
                   )}
                 </td>
-                <td className="hide-on-mobile">
+                <td className="hide-on-mobile col-narrow-hide">
                   <div className="flex items-center gap-2">
                     <span className="font-semibold">{c.potential_score}</span>
                     <div className="score-bar" style={{ width: 50 }}>
