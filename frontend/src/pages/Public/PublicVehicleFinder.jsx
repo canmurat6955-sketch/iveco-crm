@@ -1936,9 +1936,9 @@ END:VCARD`;
     const link = getGeneratedVipLink(false);
     if (navigator.clipboard) {
       navigator.clipboard.writeText(link);
-      toast.success('Müşteri VIP Linki Kopyalandı');
+      toast.success('Müşteri VIP linki kopyalandı');
     } else {
-      prompt('Müşteri VIP Linki:', link);
+      prompt('Müşteri VIP linki:', link);
     }
   };
 

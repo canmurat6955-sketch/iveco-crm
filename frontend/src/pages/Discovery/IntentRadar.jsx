@@ -39,7 +39,7 @@ import WhatsAppGuideVideoModal from './components/WhatsAppGuideVideoModal';
 // Kaynak kanal etiket haritası
 const SOURCE_META = {
   proforma_link: { label: 'Resmi Proforma Teklif Linki (/p/)', short: 'Proforma teklif linki', color: '#38bdf8', bg: 'rgba(56, 189, 248, 0.16)', border: 'rgba(56, 189, 248, 0.4)' },
-  whatsapp_link: { label: 'WhatsApp VIP / akıllı link', short: 'WhatsApp VIP Link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
+  whatsapp_link: { label: 'WhatsApp VIP / akıllı link', short: 'WhatsApp VIP link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
   whatsapp_personalized_link: { label: 'WhatsApp özel müşteri linki', short: 'Kişiye özel link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
   vip_portal_footprint: { label: 'WhatsApp özel müşteri linki', short: 'Kişiye özel link', color: '#4ade80', bg: 'rgba(34, 197, 94, 0.15)', border: 'rgba(34, 197, 94, 0.35)' },
   wa_durum: { label: 'WhatsApp durum paylaşımı', short: 'WhatsApp durum', color: '#34d399', bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.35)' },

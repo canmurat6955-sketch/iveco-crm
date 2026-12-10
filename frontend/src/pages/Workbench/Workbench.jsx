@@ -328,7 +328,7 @@ export default function Workbench() {
                           </span>
                         </div>
                         <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
-                          Tek tek uğraşmadan sıradaki firmaya kişiye özel 2026 Fiyat + Takas/Kredi VIP Linkini gönder, otomatik 48 saat takip kurulsun ve sıradakine geçsin.
+                          Tek tek uğraşmadan sıradaki firmaya kişiye özel 2026 Fiyat + Takas/Kredi VIP linkini gönder, otomatik 48 saat takip kurulsun ve sıradakine geçsin.
                         </div>
                       </div>
                       <button
@@ -1042,7 +1042,7 @@ function renderCallCard(c, onRefresh, openWhatsAppModal, openCallModal) {
               display: 'flex', alignItems: 'center', gap: '4px'
             }}
           >
-            <FiSend size={12} /> VIP Link
+            <FiSend size={12} /> VIP link
           </button>
         )}
 

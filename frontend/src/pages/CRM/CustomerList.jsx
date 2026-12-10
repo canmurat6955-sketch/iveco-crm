@@ -538,7 +538,7 @@ export default function CustomerList() {
                       }}
                       title="Müşterinin sektörüne göre süzülmüş VIP 2026 Fiyat & Kredi Portalı linkini gönder"
                     >
-                      <FiSend size={12} /> VIP Link
+                      <FiSend size={12} /> VIP link
                     </button>
                   )}
 
@@ -740,7 +740,7 @@ export default function CustomerList() {
                         }}
                       >
                         <FiSend size={11} />
-                        <span>VIP Link</span>
+                        <span>VIP link</span>
                       </button>
                     )}
                     {c.phone && (

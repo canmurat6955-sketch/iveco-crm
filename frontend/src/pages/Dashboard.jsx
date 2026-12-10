@@ -773,7 +773,7 @@ export default function Dashboard() {
                         color: '#34d399', fontSize: '12px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 4
                       }}
                     >
-                      <FiSend size={11} /> VIP Link
+                      <FiSend size={11} /> VIP link
                     </button>
                   )}
                   <button
@@ -851,7 +851,7 @@ export default function Dashboard() {
                       style={{ padding: '3px 7px', fontSize: '11px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', border: '1px solid rgba(56, 189, 248, 0.35)', display: 'inline-flex', alignItems: 'center', gap: 3, fontWeight: 700 }}
                       title="Sektöre özel VIP portal linki gönder"
                     >
-                      <FiSend size={11} /> VIP Link
+                      <FiSend size={11} /> VIP link
                     </button>
                     <button
                       type="button"

@@ -243,7 +243,7 @@ export default function VehicleAISearchModal({ isOpen, onClose }) {
                           }}
                           title="Sektörüne özel VIP 2026 fiyat & kredi portalı linkini gönder"
                         >
-                          <FiSend size={12} /> VIP Link
+                          <FiSend size={12} /> VIP link
                         </button>
                       )}
                       <button
