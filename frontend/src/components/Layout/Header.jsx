@@ -21,6 +21,14 @@ const PAGE_TITLES = {
   '/contacts': 'Kişilerim',
   '/pipeline': 'Satış pipeline',
   '/workbench': 'Çalışma masası & operasyon',
+  '/dashboard': 'Dashboard',
+  '/vip-planlama': 'VIP link planlama',
+  '/ai-ekip': 'AI satış ekibi',
+  '/intent-radar': 'Canlı niyet radarı',
+  '/routes': 'Rota planlama',
+  '/scan-card': 'Kartvizit tara',
+  '/map': 'Harita',
+  '/proforma/quick': 'Hızlı proforma',
 };
 
 export default function Header() {
@@ -51,6 +59,8 @@ export default function Header() {
 
   const getTitle = () => {
     if (location.pathname.match(/^\/customers\/\d+$/)) return 'Müşteri detayı';
+    if (location.pathname.match(/^\/customers\/\d+\/proforma\/new$/)) return 'Yeni proforma';
+    if (location.pathname.match(/^\/proformas\/\d+$/)) return 'Proforma detayı';
     return PAGE_TITLES[location.pathname] || 'ERC müşteri portalı';
   };
 
