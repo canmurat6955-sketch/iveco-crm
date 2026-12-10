@@ -531,7 +531,7 @@ export default function DiscoveryList() {
         }}
       >
         <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--accent-blue-light)', display: 'inline-flex', alignItems: 'center', gap: 5, whiteSpace: 'nowrap', flexShrink: 0 }}>
-          <FiMapPin size={14} /> İL:
+          <FiMapPin size={14} /> İl:
         </span>
         {['Tümü', ...ALLOWED_PROVINCES].map(prov => (
           <button
@@ -560,7 +560,7 @@ export default function DiscoveryList() {
           <div className="card glass-card">
             <div className="card-header">
               <h3 className="card-title"><FiTarget style={{ marginRight: 8, color: 'var(--accent-blue-light)' }} /> Bölgesel sanayi & sektör avcısı</h3>
-              <span className="text-xs text-muted">Hedefli OSB taraması yaparak doğrudan şasi/kamyonet ihtiyacı olan firmaları bulun (9 İl Kapsamı)</span>
+              <span className="text-xs text-muted">Hedefli OSB taraması yaparak doğrudan şasi/kamyonet ihtiyacı olan firmaları bulun (9 il kapsamı)</span>
             </div>
 
             {/* OSB Hızlı Seçim Hapları */}
