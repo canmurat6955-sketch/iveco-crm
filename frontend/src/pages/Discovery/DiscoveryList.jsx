@@ -616,8 +616,8 @@ export default function DiscoveryList() {
             </div>
 
             {/* Özel Arama Terimi & Buton */}
-            <div className="flex gap-3 items-center pt-3" style={{ borderTop: '1px solid var(--border-color)' }}>
-              <div className="flex-1">
+            <div className="flex gap-3 items-center pt-3" style={{ borderTop: '1px solid var(--border-color)', flexWrap: 'wrap' }}>
+              <div style={{ flex: '1 1 260px', minWidth: 0 }}>
                 <input 
                   type="text" 
                   className="form-input" 
