@@ -133,6 +133,47 @@ const SOCIAL_CHANNELS = [
 const QUICK_TL_DISCOUNTS = [25000, 40000, 50000, 75000, 100000];
 const QUICK_PCT_DISCOUNTS = [1.5, 2, 3, 4, 5];
 const TAX_OUTREACH_SENT_KEY = 'iveco_year_end_tax_sent_v1';
+const ADR_OUTREACH_PASTE_KEY = 'iveco_adr_outreach_paste_v1';
+const ADR_OUTREACH_SENT_KEY = 'iveco_adr_outreach_sent_v1';
+
+// "Firma adı; Yetkili adı; 05xx xxx xx xx" satırlarını hedef listesine çevirir.
+// Telefon satırın herhangi bir yerinde olabilir; yetkili adı boş bırakılabilir.
+function parseAdrPaste(text) {
+  const lines = String(text || '').split(/\r?\n/);
+  const targets = [];
+  let skipped = 0;
+  const seen = new Set();
+  lines.forEach((raw, idx) => {
+    const line = raw.trim();
+    if (!line) return;
+    const emailMatch = line.match(/[\w.+-]+@[\w-]+\.[\w.-]+/);
+    const email = emailMatch ? emailMatch[0] : '';
+    let rest = email ? line.replace(email, ' ') : line;
+    const phoneMatch = rest.match(/(\+?\d[\d\s().-]{8,}\d)/);
+    const digits = phoneMatch ? phoneMatch[1].replace(/\D/g, '') : '';
+    const phoneKey = digits.length >= 10 ? digits.slice(-10) : '';
+    if (!phoneKey) { skipped += 1; return; }
+    rest = rest.replace(phoneMatch[1], ' ');
+    const parts = rest.split(/\t|;|\||,| - /).map(p => p.trim()).filter(Boolean);
+    const name = parts[0] || '';
+    const contact = parts[1] || '';
+    const lower = line.toLowerCase();
+    const isAccountant = /muhasebe|smmm|mali m/.test(lower);
+    if (seen.has(phoneKey)) return;
+    seen.add(phoneKey);
+    targets.push({
+      key: `adr_${phoneKey}_${idx}`,
+      phoneKey,
+      phone: `0${phoneKey.slice(0, 3)} ${phoneKey.slice(3, 6)} ${phoneKey.slice(6, 8)} ${phoneKey.slice(8)}`,
+      isGsm: phoneKey.startsWith('5'),
+      email,
+      name,
+      contact,
+      isAccountant
+    });
+  });
+  return { targets, skipped };
+}
 
 export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = false }) {
   const [viewportMobile, setViewportMobile] = useState(() =>
@@ -199,6 +240,37 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       return {};
     }
   });
+
+  // --- SEKME 4: ADR'Lİ ARAÇ (AKARYAKIT İSTASYONU) TOPLU GÖNDERİM STATE'LERİ ---
+  const [adrPasteText, setAdrPasteText] = useState(() => {
+    try { return window.localStorage.getItem(ADR_OUTREACH_PASTE_KEY) || ''; } catch { return ''; }
+  });
+  const [adrTemplate, setAdrTemplate] = useState('auto'); // 'auto' | 'sahip' | 'muhasebeci'
+  const [adrFilter, setAdrFilter] = useState('unsent'); // 'unsent' | 'all'
+  const [adrSearch, setAdrSearch] = useState('');
+  const [sentAdrPhones, setSentAdrPhones] = useState(() => {
+    try {
+      const raw = window.localStorage.getItem(ADR_OUTREACH_SENT_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  useEffect(() => {
+    try { window.localStorage.setItem(ADR_OUTREACH_PASTE_KEY, adrPasteText); } catch {}
+  }, [adrPasteText]);
+
+  const adrParsed = useMemo(() => parseAdrPaste(adrPasteText), [adrPasteText]);
+
+  const filteredAdrTargets = useMemo(() => {
+    const q = adrSearch.trim().toLowerCase();
+    return adrParsed.targets.filter(t => {
+      if (adrFilter === 'unsent' && sentAdrPhones[t.phoneKey]) return false;
+      if (!q) return true;
+      return [t.name, t.contact, t.phone, t.email].some(v => String(v || '').toLowerCase().includes(q));
+    });
+  }, [adrParsed, adrFilter, adrSearch, sentAdrPhones]);
 
   const origin = getPublicOrigin();
 
@@ -978,6 +1050,96 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     );
   };
 
+  const buildAdrLink = (target) => {
+    const baseOrigin = (origin || 'https://iveco-crm.onrender.com').replace(/\/$/, '');
+    const params = new URLSearchParams();
+    if (target.name) params.set('company', target.name);
+    if (target.contact) params.set('yetkili', target.contact);
+    if (target.phoneKey) params.set('phone', target.phoneKey);
+    params.set('groups', 'sway,eurocargo');
+    params.set('ref', 'adr_akaryakit');
+    return `${baseOrigin}/fiyat-listesi?${params.toString()}`;
+  };
+
+  const buildAdrMessage = (target) => {
+    const link = buildAdrLink(target);
+    const greeting = target.contact ? `Sayın ${target.contact},` : 'Sayın yetkili,';
+    const firm = target.name ? `${target.name} için` : 'İstasyonunuz için';
+    const sig = `Saygılarımla,\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
+    const useAccountant = adrTemplate === 'muhasebeci' || (adrTemplate === 'auto' && target.isAccountant);
+
+    if (useAccountant) {
+      return (
+        `${greeting}\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+        `${firm} akaryakıt taşımasına yönelik ADR sertifikalı araçlarımız hakkında kısa bir bilgi paylaşmak istedim. Stoklarımızda hazır teslim ADR'li S-Way çekici ve Eurocargo 150E21 şasi bulunuyor.\n\n` +
+        `- Araç faturasındaki %20 KDV'nin tamamı ödenecek KDV'den tek seferde mahsup edilir.\n` +
+        `- Ticari araçta kıst amortisman sınırı yok; 1. yıl amortisman gider yazılır.\n` +
+        `- Tanker üst yapısını beklemeden şasi faturasını hemen kesebiliyoruz.\n` +
+        `- 24-60 ay vadeli banka taksitleri ve ihracatçılar için Euro kredisi mevcut.\n\n` +
+        `Fiyatlar, KDV tablosu ve taksit seçenekleri aşağıdaki sayfada; müvekkilinize iletebilirsiniz:\n\n` +
+        `${link}\n\n` +
+        sig
+      );
+    }
+
+    return (
+      `${greeting}\n\n` +
+      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+      `${firm} akaryakıt taşımasına uygun, ADR sertifikalı 2026 model araçlarımızı bilgilendirmek istedim. Stoklarımızda hazır teslim ADR'li S-Way çekici ve Eurocargo 150E21 şasi bulunuyor.\n\n` +
+      `- S-Way ADR çekici: tanker treyler çekimi için.\n` +
+      `- Eurocargo 150E21 ADR şasi: 15 ton, akaryakıt tankeri üst yapısına uygun.\n` +
+      `- Tanker üst yapısını beklemeden şasi faturasını kesip %20 KDV'yi bu dönem mahsup edebilirsiniz.\n` +
+      `- 24-60 ay vadeli banka taksitleri ve takas imkânı mevcut.\n\n` +
+      `Fiyatlar, KDV tablosu ve taksit seçenekleri aşağıdaki sayfada:\n\n` +
+      `${link}\n\n` +
+      sig
+    );
+  };
+
+  const markAdrSent = (target) => {
+    const updated = { ...sentAdrPhones, [target.phoneKey]: new Date().toISOString() };
+    setSentAdrPhones(updated);
+    try { window.localStorage.setItem(ADR_OUTREACH_SENT_KEY, JSON.stringify(updated)); } catch {}
+  };
+
+  const handleSendAdrToTarget = (target) => {
+    const msg = buildAdrMessage(target);
+    openWhatsAppChat(target.phoneKey, msg);
+    markAdrSent(target);
+    crmApi.bulkMarkVipSent({
+      phones: [target.phoneKey],
+      names: [target.name].filter(Boolean),
+      note: '[Dashboard ADR akaryakıt] ADR araç linki WhatsApp ile gönderildi.'
+    }).catch(() => {});
+    logSent({
+      kind: 'vip_link',
+      channel: 'whatsapp',
+      recipient_name: target.name || target.contact || null,
+      recipient_phone: target.phone,
+      body: msg,
+      link: buildAdrLink(target),
+      source: 'Dashboard · ADR akaryakıt',
+    });
+    toast.success(`${target.name || target.contact || target.phone} için ADR mesajı WhatsApp'ta açıldı`);
+  };
+
+  const handleCopyAdrMessage = (target) => {
+    const msg = buildAdrMessage(target);
+    navigator.clipboard.writeText(msg);
+    logSent({
+      kind: 'vip_link',
+      channel: 'copy',
+      status: 'prepared',
+      recipient_name: target.name || target.contact || null,
+      recipient_phone: target.phone,
+      body: msg,
+      link: buildAdrLink(target),
+      source: 'Dashboard · ADR akaryakıt',
+    });
+    toast.success('ADR mesajı ve özel link kopyalandı');
+  };
+
   const handleSendTaxRadarToTarget = (target) => {
     const msg = buildTaxRadarCustomerMessage(target);
     openWhatsAppChat(target.phoneKey || target.phone, msg);
@@ -1323,7 +1485,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
           {/* Üç Ana Mod Sekmesi */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: isMobile ? '1fr' : '1.1fr 1fr 1.15fr',
+            gridTemplateColumns: isMobile ? '1fr' : '1.1fr 1fr 1.15fr 1fr',
             gap: '8px',
             background: 'rgba(2, 6, 23, 0.65)',
             padding: '5px',
@@ -1395,6 +1557,28 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
               }}
             >
               3. Yıl sonu KDV & eski müşteri taraması (CRM+radar)
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioMode('adr_akaryakit')}
+              style={{
+                padding: '10px 10px',
+                borderRadius: '8px',
+                border: studioMode === 'adr_akaryakit' ? '1.5px solid #f97316' : 'none',
+                background: studioMode === 'adr_akaryakit'
+                  ? 'linear-gradient(135deg, rgba(249, 115, 22, 0.38) 0%, rgba(15, 23, 42, 0.9) 100%)'
+                  : 'transparent',
+                color: studioMode === 'adr_akaryakit' ? '#fdba74' : '#94a3b8',
+                fontWeight: 900,
+                fontSize: isMobile ? '0.76rem' : '0.79rem',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px'
+              }}
+            >
+              4. ADR akaryakıt (çekici & 150E21) toplu liste
             </button>
           </div>
 
@@ -2845,6 +3029,318 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       <FiSend size={13} /> WA Gönder
                     </button>
                   </div>
+                </div>
+              </div>
+            </div>
+          ) : studioMode === 'adr_akaryakit' ? (
+            /* =====================================================================
+               Mod 4: ADR'li araç (akaryakıt istasyonu & muhasebeci) toplu liste
+               ===================================================================== */
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{
+                background: 'rgba(249, 115, 22, 0.12)',
+                border: '1px solid rgba(249, 115, 22, 0.4)',
+                borderRadius: '12px',
+                padding: '10px 12px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '8px'
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                  <div>
+                    <div style={{ fontSize: '13px', fontWeight: 900, color: '#fdba74' }}>
+                      ADR sertifikalı araç duyurusu — akaryakıt istasyonu sahipleri ve muhasebecileri
+                    </div>
+                    <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
+                      Listeyi yapıştırın; her satır bir kayıt. Yetkili adı yazılırsa mesaj o isimle başlar, yazılmazsa "Sayın yetkili" ile başlar. Link S-Way çekici ve Eurocargo 150E21 ile açılır.
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span style={{
+                      background: 'rgba(15, 23, 42, 0.9)',
+                      border: '1px solid rgba(249, 115, 22, 0.4)',
+                      color: '#fdba74',
+                      fontSize: '12px',
+                      fontWeight: 800,
+                      padding: '4px 10px',
+                      borderRadius: '999px'
+                    }}>
+                      Toplam: {adrParsed.targets.length} kayıt • Gönderilen: {adrParsed.targets.filter(t => sentAdrPhones[t.phoneKey]).length}
+                      {adrParsed.skipped > 0 ? ` • Numarasız satır: ${adrParsed.skipped}` : ''}
+                    </span>
+                    {Object.keys(sentAdrPhones).length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSentAdrPhones({});
+                          try { window.localStorage.removeItem(ADR_OUTREACH_SENT_KEY); } catch {}
+                          toast.success('Gönderildi işaretleri sıfırlandı.');
+                        }}
+                        style={{
+                          background: 'rgba(239, 68, 68, 0.16)',
+                          border: '1px solid rgba(239, 68, 68, 0.4)',
+                          color: '#fca5a5',
+                          fontSize: '11px',
+                          fontWeight: 800,
+                          padding: '4px 8px',
+                          borderRadius: '6px',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        İşaretleri sıfırla
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Şablon seçici */}
+                <div>
+                  <div style={{ fontSize: '12px', fontWeight: 800, color: '#fde047', marginBottom: '5px' }}>
+                    1. Mesaj şablonu:
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '6px' }}>
+                    {[
+                      { id: 'auto', label: 'Otomatik (satırda "muhasebe" veya "SMMM" geçiyorsa muhasebeci şablonu)' },
+                      { id: 'sahip', label: 'İstasyon sahibi (ADR çekici & 150E21, KDV, taksit)' },
+                      { id: 'muhasebeci', label: 'Muhasebeci / mali müşavir (KDV mahsubu, amortisman, şasi faturası)' }
+                    ].map(tpl => {
+                      const active = adrTemplate === tpl.id;
+                      return (
+                        <button
+                          key={tpl.id}
+                          type="button"
+                          onClick={() => setAdrTemplate(tpl.id)}
+                          style={{
+                            padding: '8px 10px',
+                            borderRadius: '8px',
+                            border: active ? '1.5px solid #f97316' : '1px solid rgba(255,255,255,0.12)',
+                            background: active ? 'rgba(249, 115, 22, 0.24)' : 'rgba(2, 6, 23, 0.78)',
+                            color: active ? '#fdba74' : '#cbd5e1',
+                            fontSize: '12px',
+                            fontWeight: active ? 900 : 700,
+                            cursor: 'pointer',
+                            textAlign: 'left'
+                          }}
+                        >
+                          {tpl.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Liste yapıştırma */}
+                <div>
+                  <div style={{ fontSize: '12px', fontWeight: 800, color: '#fde047', marginBottom: '5px' }}>
+                    2. Listeyi yapıştırın (Firma adı; Yetkili adı; Telefon — yetkili boş bırakılabilir):
+                  </div>
+                  <textarea
+                    value={adrPasteText}
+                    onChange={(e) => setAdrPasteText(e.target.value)}
+                    rows={isMobile ? 6 : 5}
+                    placeholder={'Örnek:\nKaradeniz Petrol; Ahmet Yılmaz; 0532 111 22 33\nSahil Akaryakıt; ; 0542 444 55 66\nAkçay Muhasebe (SMMM); Fatma Demir; 0533 777 88 99'}
+                    style={{
+                      width: '100%',
+                      padding: '8px 10px',
+                      borderRadius: '8px',
+                      background: 'rgba(2, 6, 23, 0.88)',
+                      border: '1px solid rgba(148, 163, 184, 0.3)',
+                      color: '#fff',
+                      fontSize: '0.75rem',
+                      fontFamily: 'inherit',
+                      resize: 'vertical'
+                    }}
+                  />
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '6px', marginTop: '4px' }}>
+                    <span style={{ fontSize: '11px', color: '#94a3b8' }}>
+                      Liste bu tarayıcıda saklanır; sayfayı kapatsanız da kalır.
+                    </span>
+                    {adrPasteText.trim() && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (window.confirm('Yapıştırılan liste silinsin mi?')) setAdrPasteText('');
+                        }}
+                        style={{
+                          background: 'transparent',
+                          border: '1px solid rgba(148, 163, 184, 0.3)',
+                          color: '#cbd5e1',
+                          fontSize: '11px',
+                          fontWeight: 800,
+                          padding: '4px 8px',
+                          borderRadius: '6px',
+                          cursor: 'pointer'
+                        }}
+                      >
+                        Listeyi temizle
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Filtre & arama */}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
+                  <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap' }}>
+                    {[
+                      { id: 'unsent', label: 'Gönderilmeyenler' },
+                      { id: 'all', label: 'Tümü' }
+                    ].map(f => (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => setAdrFilter(f.id)}
+                        style={{
+                          padding: '6px 9px',
+                          borderRadius: '6px',
+                          border: adrFilter === f.id ? '1.5px solid #f97316' : '1px solid rgba(255,255,255,0.1)',
+                          background: adrFilter === f.id ? 'rgba(249, 115, 22, 0.24)' : 'rgba(2, 6, 23, 0.7)',
+                          color: adrFilter === f.id ? '#fdba74' : '#cbd5e1',
+                          fontSize: '11px',
+                          fontWeight: 800,
+                          cursor: 'pointer'
+                        }}
+                      >
+                        {f.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div style={{ position: 'relative', width: '100%' }}>
+                    <FiSearch style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} size={13} />
+                    <input
+                      type="text"
+                      value={adrSearch}
+                      onChange={(e) => setAdrSearch(e.target.value)}
+                      placeholder="Firma, yetkili veya telefona göre ara..."
+                      style={{
+                        width: '100%',
+                        padding: '7px 10px 7px 28px',
+                        borderRadius: '8px',
+                        background: 'rgba(2, 6, 23, 0.88)',
+                        border: '1px solid rgba(148, 163, 184, 0.3)',
+                        color: '#fff',
+                        fontSize: '0.75rem'
+                      }}
+                    />
+                  </div>
+                </div>
+
+                {/* Hedef listesi */}
+                <div style={{
+                  maxHeight: '360px',
+                  overflowY: 'auto',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                  paddingRight: '4px'
+                }}>
+                  {adrParsed.targets.length === 0 ? (
+                    <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '12px' }}>
+                      Henüz kayıt yok. Yukarıdaki kutuya listeyi yapıştırın.
+                    </div>
+                  ) : filteredAdrTargets.length === 0 ? (
+                    <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '12px' }}>
+                      Bu filtrede kayıt kalmadı. "Tümü" sekmesine geçebilirsiniz.
+                    </div>
+                  ) : (
+                    filteredAdrTargets.map(target => {
+                      const isSent = Boolean(sentAdrPhones[target.phoneKey]);
+                      const useAccountant = adrTemplate === 'muhasebeci' || (adrTemplate === 'auto' && target.isAccountant);
+                      return (
+                        <div
+                          key={target.key}
+                          style={{
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            flexWrap: 'wrap',
+                            gap: '8px',
+                            padding: '8px 11px',
+                            borderRadius: '8px',
+                            background: isSent ? 'rgba(16, 185, 129, 0.08)' : 'rgba(2, 6, 23, 0.85)',
+                            border: isSent ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid rgba(148, 163, 184, 0.2)'
+                          }}
+                        >
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
+                              <span style={{ fontSize: '13px', fontWeight: 900, color: '#f8fafc', overflowWrap: 'anywhere' }}>
+                                {target.name || target.contact || target.phone}
+                              </span>
+                              <span style={{
+                                fontSize: '11px',
+                                fontWeight: 800,
+                                padding: '1px 6px',
+                                borderRadius: '999px',
+                                background: useAccountant ? 'rgba(168, 85, 247, 0.22)' : 'rgba(249, 115, 22, 0.22)',
+                                color: useAccountant ? '#e9d5ff' : '#fdba74'
+                              }}>
+                                {useAccountant ? 'Muhasebeci' : 'İstasyon sahibi'}
+                              </span>
+                              {isSent && (
+                                <span style={{
+                                  fontSize: '11px',
+                                  fontWeight: 900,
+                                  color: '#4ade80',
+                                  background: 'rgba(16, 185, 129, 0.2)',
+                                  padding: '1px 6px',
+                                  borderRadius: '999px'
+                                }}>
+                                  Gönderildi
+                                </span>
+                              )}
+                            </div>
+                            <div style={{ fontSize: '11px', color: '#94a3b8', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                              <span style={{ color: target.isGsm ? '#4ade80' : '#93c5fd', fontWeight: 800 }}>
+                                {target.isGsm ? 'GSM:' : 'Sabit:'} {target.phone}
+                              </span>
+                              <span>• Hitap: {target.contact ? `Sayın ${target.contact}` : 'Sayın yetkili'}</span>
+                              {target.email && <span style={{ color: '#d8b4fe', fontWeight: 800 }}>{target.email}</span>}
+                            </div>
+                          </div>
+
+                          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              onClick={() => handleCopyAdrMessage(target)}
+                              style={{
+                                padding: '7px 10px',
+                                borderRadius: '8px',
+                                background: 'rgba(56, 189, 248, 0.16)',
+                                border: '1px solid rgba(56, 189, 248, 0.4)',
+                                color: '#7dd3fc',
+                                fontSize: '11px',
+                                fontWeight: 800,
+                                cursor: 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px'
+                              }}
+                            >
+                              <FiCopy size={12} /> Kopyala
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleSendAdrToTarget(target)}
+                              style={{
+                                padding: '7px 12px',
+                                borderRadius: '8px',
+                                background: isSent ? 'rgba(16, 185, 129, 0.25)' : '#22c55e',
+                                border: isSent ? '1px solid #10b981' : 'none',
+                                color: isSent ? '#4ade80' : '#052e16',
+                                fontSize: '12px',
+                                fontWeight: 900,
+                                cursor: 'pointer',
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '5px'
+                              }}
+                            >
+                              <FiSend size={12} /> {isSent ? 'Tekrar WA' : 'WhatsApp gönder'}
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
                 </div>
               </div>
             </div>
