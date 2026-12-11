@@ -70,6 +70,7 @@ OPEN_STATUSES = ("WAITING_FOR_APPROVAL", "pending_approval")
 
 # Sıcak sinyaller diğer görevlerden uzun bekler; arşivden 2 gün önce telefona hatırlatma gider.
 HOT_TASK_TYPES = ("hot_intent_followup", "tradein_finance_pack")
+LONG_KEEP_TASK_TYPES = HOT_TASK_TYPES + ("proforma_draft",)  # 14 gün bekler (aktif satış fırsatı)
 DEFAULT_ARCHIVE_DAYS = 7
 HOT_ARCHIVE_DAYS = 14
 HOT_REMINDER_DAYS = 12
@@ -1042,37 +1043,91 @@ def run_emre(db: Session) -> Dict[str, int]:
 
 
 # ── 5. KEREM: Takas, Finansman & Vergi (KDV/TCO) Uzmanı ──────────────────────
-def run_kerem(db: Session) -> Dict[str, int]:
+def _kerem_price_estimate(model: str) -> int:
+    m = (model or "").lower()
+    if "t-way" in m:
+        return 5800000
+    if "s-way" in m:
+        return 4800000
+    if "eurocargo" in m:
+        return 3600000
+    if "70c" in m:
+        return 2950000
+    return 2150000
+
+
+KEREM_LOOKBACK_DAYS = 14
+
+
+def run_kerem(db: Session, signal_id: Optional[int] = None) -> Dict[str, int]:
     """
-    SADECE gerçekten 4 takas fotoğrafı yükleyen veya somut takas talebi bırakan sıcak müşteriler için
-    finans + %20 KDV + amortisman ön özeti hazırlar (ilk kez tıklayan soğuk ziyaretçilerle ekranı şişirmez).
+    SADECE müşteri takas fotoğrafı yüklediğinde çalışır (sinyal notunda TRADEIN_PHOTOS_JSON).
+    Sinyali doğrudan okur: müşterinin daha önce açık bir sıcak görevi olsa bile (ör. önce kredi
+    hesabı yapıp sonra resim yükledi) takas paketi kaçmaz. Mevcut sıcak görev 'kritik'e yükseltilir.
     """
     created = 0
     msgs = 0
-    hot_tasks = db.query(AgentTask).filter(
-        AgentTask.task_type == "hot_intent_followup",
-        AgentTask.status.in_(OPEN_STATUSES),
-        AgentTask.priority == "critical",
-    ).order_by(desc(AgentTask.id)).limit(5).all()
+    since = datetime.utcnow() - timedelta(days=KEREM_LOOKBACK_DAYS)
+    try:
+        with db.begin_nested():
+            if signal_id:
+                rows = db.execute(text(
+                    "SELECT id, company_name, city, phone, target_model, matched_customer_id, notes, created_at, search_query, duration_seconds "
+                    "FROM web_intent_signals WHERE id = :sid"
+                ), {"sid": signal_id}).fetchall()
+            else:
+                rows = db.execute(text(
+                    "SELECT id, company_name, city, phone, target_model, matched_customer_id, notes, created_at, search_query, duration_seconds "
+                    "FROM web_intent_signals WHERE created_at >= :since AND notes LIKE :mk "
+                    "ORDER BY id DESC LIMIT 40"
+                ), {"since": since, "mk": "%TRADEIN_PHOTOS_JSON%"}).fetchall()
+    except Exception:
+        rows = []
 
-    for ht in hot_tasks:
-        try:
-            hp = json.loads(ht.payload_json or "{}")
-        except Exception:
-            hp = {}
-        if not hp.get("has_tradein_photos"):
+    seen = set()
+    for r in rows:
+        sid, cname, ccity, cphone, model, mcid, notes, cat, squery, dur = r
+        if classify_signal_heat(squery, notes or "", dur) != "critical":
+            continue  # takas resmi yok -> Kerem devreye girmez
+        d10 = clean_phone_10(cphone)
+        if not d10 and not mcid:
             continue
-        if _has_open_task(db, "tradein_finance_pack", customer_id=ht.customer_id, phone=ht.phone):
+        key = f"cid:{mcid}" if mcid else f"p:{d10}"
+        if key in seen:
             continue
+        seen.add(key)
+        if _has_open_task(db, "tradein_finance_pack", customer_id=mcid, phone=cphone):
+            continue
+        if _has_task_since(db, "tradein_finance_pack", cat, customer_id=mcid, phone=cphone):
+            continue  # bu resimli talep zaten işlendi
 
-        model = hp.get("target_model") or "Daily 35C / 70C"
-        est_price = 5800000 if "t-way" in model.lower() else (
-            4800000 if "s-way" in model.lower() else (
-                3600000 if "eurocargo" in model.lower() else (
-                    2950000 if "70c" in model.lower() else 2150000
-                )
-            )
-        )
+        clean_cname = re.sub(r"\s*\([^)]*WhatsApp[^)]*\)\s*", "", cname or "").strip() or "Sıcak Ziyaretçi"
+
+        # Aynı kişinin açık sıcak görevini bul ve kritik seviyeye çek
+        hot = None
+        hq = db.query(AgentTask).filter(
+            AgentTask.task_type == "hot_intent_followup",
+            AgentTask.status.in_(OPEN_STATUSES),
+        ).order_by(desc(AgentTask.id)).limit(200).all()
+        for ht in hq:
+            if (mcid and ht.customer_id == mcid) or (d10 and clean_phone_10(ht.phone) == d10):
+                hot = ht
+                break
+        if hot is not None:
+            try:
+                hp = json.loads(hot.payload_json or "{}")
+            except Exception:
+                hp = {}
+            if not hp.get("has_tradein_photos"):
+                hp["has_tradein_photos"] = True
+                hp["tradein_signal_id"] = sid
+                hot.payload_json = json.dumps(hp, ensure_ascii=False)
+                hot.priority = "critical"
+                hot.summary = f"📸 Resimli Takas Talebi • {hot.summary or ''}".strip(" •")
+            model = model or hp.get("target_model")
+
+        model = model or "Daily 35C / 70C"
+        est_price = _kerem_price_estimate(model)
         kdv_shield = round(est_price * 0.20 / 1.20)
         amortisman_y1 = round((est_price - kdv_shield) * 0.20)
         zero_rate_monthly = round(1000000 / 12)
@@ -1080,58 +1135,103 @@ def run_kerem(db: Session) -> Dict[str, int]:
         t = AgentTask(
             agent_key="kerem",
             target_agent_key="emre",
-            customer_id=ht.customer_id,
-            company_name=ht.company_name,
-            city=ht.city,
-            phone=ht.phone,
+            customer_id=mcid,
+            company_name=clean_cname,
+            city=norm_city_tr(ccity) if ccity else (hot.city if hot else None),
+            phone=cphone or (hot.phone if hot else None),
             task_type="tradein_finance_pack",
             priority="critical",
             status=WAITING,
-            title=f"💰 Takas + KDV Konuşma Notu: {ht.company_name}",
+            title=f"💰 Takas + KDV Konuşma Notu: {clean_cname}",
             summary=(
-                f"4 takas resmi geldi! Ararken kullanılacak özet: {model} için ~{kdv_shield:,} TL %20 KDV + "
+                f"Takas resmi geldi! Ararken kullanılacak özet: {model} için ~{kdv_shield:,} TL %20 KDV + "
                 f"~{amortisman_y1:,} TL 1. yıl amortisman + 1M TL %0 faiz ({zero_rate_monthly:,} TL/ay)."
             ).replace(",", "."),
             payload_json=json.dumps({
-                "source_task_id": ht.id,
+                "signal_id": sid,
+                "source_task_id": hot.id if hot else None,
                 "target_model": model,
                 "kdv_shield_tl": kdv_shield,
                 "amortisman_y1_tl": amortisman_y1,
                 "zero_rate_monthly_tl": zero_rate_monthly,
                 "has_tradein_photos": True,
+                "trigger": "tradein_photos",
             }, ensure_ascii=False),
         )
         db.add(t)
         db.flush()
         _log_msg(
             db, "kerem", "emre",
-            f"📸 {ht.company_name} 4 takas resmi yüklemiş! Ararken söyleyeceğin KDV (~{kdv_shield:,} TL) ve 1M %0 faiz notunu hazırladım.".replace(",", "."),
-            "handoff", customer_id=ht.customer_id, task_id=t.id,
+            f"📸 {clean_cname} takas resmi yükledi! Ararken söyleyeceğin KDV (~{kdv_shield:,} TL) ve 1M %0 faiz notunu hazırladım.".replace(",", "."),
+            "handoff", customer_id=mcid, task_id=t.id,
+        )
+        _notify_safe(
+            db,
+            title=f"Takas resmi geldi: {clean_cname}",
+            message=f"{model} • KDV ~{kdv_shield:,} TL, 1M TL %0 faiz notu hazır.".replace(",", "."),
+            notification_type="tradein_pack",
+            url="/dashboard",
+            related_entity_type="agent_task",
+            related_entity_id=t.id,
+            tag=f"tradein-{t.id}",
         )
         created += 1
         msgs += 1
+        if created >= 5:
+            break
 
     return {"tasks": created, "messages": msgs}
 
 
 # ── 6. BUSE: Satış Destek, Proforma & Üstyapı Koordinatörü ───────────────────
-def run_buse(db: Session) -> Dict[str, int]:
+BUSE_STAGES = ("proposal", "negotiation")
+BUSE_SCAN_DAYS = 3  # tarama modunda sadece son 3 günde aşamaya geçenler (eski kayıtlar şişirmesin)
+STAGE_LABELS_TR = {"proposal": "Teklif", "negotiation": "Pazarlık"}
+
+
+def _has_recent_proforma(db: Session, customer_id: int, days: int = 14) -> bool:
+    try:
+        from app.modules.crm.models import ProformaInvoice
+        cutoff = datetime.utcnow() - timedelta(days=days)
+        rows = db.query(ProformaInvoice.created_at).filter(ProformaInvoice.customer_id == customer_id).all()
+        for (ca,) in rows:
+            if ca is None:
+                continue
+            if getattr(ca, "tzinfo", None) is not None:
+                ca = ca.astimezone(timezone.utc).replace(tzinfo=None)
+            if ca >= cutoff:
+                return True
+    except Exception:
+        return False
+    return False
+
+
+def run_buse(db: Session, customer_id: Optional[int] = None) -> Dict[str, int]:
     """
     ÖNCE KONUŞMA KURALI: Buse soğuk ziyaretçiye proforma çıkarmaz!
-    Yalnızca senin konuşup Pipeline'da 'proposal' (Teklif) veya 'negotiation' (Pazarlık)
-    aşamasına aldığın müşteriler için proforma & üstyapı taslağı hazırlar.
+    Müşteri Pipeline'da 'proposal' (Teklif) veya 'negotiation' (Pazarlık) aşamasına GEÇTİĞİ ANDA
+    (customer_id ile) o müşteri için proforma & üstyapı taslağı hazırlar ve telefona bildirir.
+    customer_id verilmezse yalnızca son 3 günde aşamaya geçmiş, gerçek proforması olmayan müşterileri tarar.
     """
     created = 0
     msgs = 0
-    ready_deals = db.query(Customer).filter(
+    q = db.query(Customer).filter(
         Customer.is_active == True,
-        Customer.pipeline_stage.in_(["proposal", "negotiation"]),
-    ).order_by(desc(Customer.updated_at)).limit(5).all()
+        Customer.pipeline_stage.in_(list(BUSE_STAGES)),
+    )
+    if customer_id:
+        ready_deals = q.filter(Customer.id == customer_id).all()
+    else:
+        cutoff = datetime.utcnow() - timedelta(days=BUSE_SCAN_DAYS)
+        ready_deals = q.filter(Customer.updated_at >= cutoff).order_by(desc(Customer.updated_at)).limit(5).all()
 
     for c in ready_deals:
         if _has_open_task(db, "proforma_draft", customer_id=c.id):
             continue
+        if _has_recent_proforma(db, c.id):
+            continue  # resmi proforma zaten düzenlenmiş
         prof = classify_business_profile(c.company_name, c.sector)
+        stage_tr = STAGE_LABELS_TR.get(c.pipeline_stage, c.pipeline_stage)
         t = AgentTask(
             agent_key="buse",
             target_agent_key="hakan",
@@ -1142,24 +1242,61 @@ def run_buse(db: Session) -> Dict[str, int]:
             task_type="proforma_draft",
             priority="high",
             status=WAITING,
-            title=f"📋 Proforma Hazır (Teklif Aşaması): {c.company_name}",
-            summary=f"Müşteri '{c.pipeline_stage}' aşamasında • Önerilen: {prof['vehicle_label']} + {prof['bodywork']}.",
+            title=f"📋 Proforma Hazır ({stage_tr} Aşaması): {c.company_name}",
+            summary=f"Müşteri {stage_tr.lower()} aşamasına geçti • Önerilen: {prof['vehicle_label']} + {prof['bodywork']}.",
             payload_json=json.dumps({
                 "recommended_bodywork": prof["bodywork"],
+                "recommended_vehicle": prof["vehicle_label"],
                 "proforma_url": f"/customers/{c.id}/proforma/new",
+                "stage": c.pipeline_stage,
+                "trigger": "stage_change" if customer_id else "scan",
             }, ensure_ascii=False),
         )
         db.add(t)
         db.flush()
         _log_msg(
             db, "buse", "hakan",
-            f"Teklif/Pazarlık aşamasındaki {c.company_name} için proforma kısayolu ve üstyapı önerisi hazır.",
+            f"{stage_tr} aşamasına geçen {c.company_name} için proforma kısayolu ve üstyapı önerisi hazır.",
             "handoff", customer_id=c.id, task_id=t.id,
+        )
+        _notify_safe(
+            db,
+            title=f"Proforma taslağı hazır: {c.company_name}",
+            message=f"{stage_tr} aşaması • {prof['vehicle_label']} + {prof['bodywork']}.",
+            notification_type="proforma_draft",
+            url=f"/customers/{c.id}",
+            related_entity_type="agent_task",
+            related_entity_id=t.id,
+            tag=f"proforma-{t.id}",
         )
         created += 1
         msgs += 1
 
     return {"tasks": created, "messages": msgs}
+
+
+def _buse_worker(customer_id: int) -> None:
+    from app.core.database import SessionLocal
+    db = SessionLocal()
+    try:
+        run_buse(db, customer_id=customer_id)
+        db.commit()
+    except Exception as exc:
+        db.rollback()
+        print(f"[Buse Trigger] Hata: {exc}")
+    finally:
+        db.close()
+
+
+def trigger_buse_on_stage_change(customer_id: Optional[int], old_stage: Optional[str], new_stage: Optional[str]) -> bool:
+    """
+    Pipeline aşaması teklif/pazarlık'a GEÇTİĞİNDE (önceden bu aşamalarda değilse) Buse'yi arka planda
+    tek müşteri için çalıştırır. Çağıran taraf commit'ten SONRA çağırmalı.
+    """
+    if not customer_id or new_stage not in BUSE_STAGES or old_stage in BUSE_STAGES:
+        return False
+    _threading.Thread(target=_buse_worker, args=(customer_id,), daemon=True).start()
+    return True
 
 
 # ── 7. MERVE: Filo Yenileme & Müşteri Sadakat Sorumlusu ──────────────────────
@@ -1238,7 +1375,7 @@ def run_hakan(db: Session) -> Dict[str, Any]:
         AgentTask.created_at < stale_cutoff,
     ).all()
     for st in stale_tasks:
-        is_hot = st.task_type in HOT_TASK_TYPES
+        is_hot = st.task_type in LONG_KEEP_TASK_TYPES
         if is_hot and st.created_at >= hot_cutoff:
             continue
         st.status = "rejected"
@@ -1281,9 +1418,19 @@ def run_hakan(db: Session) -> Dict[str, Any]:
     for pt in premature:
         if pt.task_type == "proforma_draft":
             cust = db.query(Customer).filter(Customer.id == pt.customer_id).first() if pt.customer_id else None
-            if not cust or cust.pipeline_stage not in ("proposal", "negotiation"):
+            if cust and cust.pipeline_stage in ("won", "lost"):
+                pt.status = "rejected"
+                pt.audit_note = f"Hakan (Müdür): Müşteri {'kazanıldı' if cust.pipeline_stage == 'won' else 'kaybedildi'}, proforma taslağı kapatıldı."
+                pt.resolved_at = datetime.utcnow()
+                audited_block += 1
+            elif not cust or cust.pipeline_stage not in ("proposal", "negotiation"):
                 pt.status = "rejected"
                 pt.audit_note = "Hakan (Müdür): Müşteriyle önce konuşulmalı, erken proforma kaldırıldı."
+                pt.resolved_at = datetime.utcnow()
+                audited_block += 1
+            elif _has_recent_proforma(db, cust.id, days=max(1, (datetime.utcnow() - (pt.created_at or datetime.utcnow())).days + 1)):
+                pt.status = "rejected"
+                pt.audit_note = "Hakan (Müdür): Resmi proforma düzenlendi, taslak görevi kapatıldı."
                 pt.resolved_at = datetime.utcnow()
                 audited_block += 1
         elif pt.task_type == "tradein_finance_pack":

@@ -142,6 +142,8 @@ def get_agents_overview(
         "merve": "48 saat açılmayan VIP linkler için her sabah takip mesajı hazırlar.",
         "hakan": "Her sabah 08:00'de tek özet yazar; sıcak müşterileri 14 gün tutar.",
         "deniz": "Her sabah 08:00'de en fazla 10 VIP paketi hazırlar.",
+        "kerem": "Sadece müşteri takas resmi yüklediğinde anında çalışır: KDV + %0 faiz notu ve telefona bildirim.",
+        "buse": "Sadece müşteri teklif/pazarlık aşamasına geçtiğinde anında proforma taslağı hazırlar ve bildirir.",
     }
 
     agents = []

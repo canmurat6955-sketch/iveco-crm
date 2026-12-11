@@ -37,6 +37,15 @@ def normalize_phone(phone: Optional[str]) -> str:
 
 
 
+
+def _buse_stage_hook(customer_id, old_stage, new_stage):
+    try:
+        from app.modules.agents.engine import trigger_buse_on_stage_change
+        trigger_buse_on_stage_change(customer_id, old_stage, new_stage)
+    except Exception as exc:
+        print(f"[Buse Hook] Hata: {exc}")
+
+
 class SalesActivityService:
     def __init__(self, db: Session):
         self.db = db
@@ -67,6 +76,7 @@ class SalesActivityService:
         self.db.add(activity)
 
         # Pipeline aşamasını ve son iletişim tarihini otomatik güncelle
+        _old_stage = customer.pipeline_stage
         customer.last_contact_date = datetime.now(timezone.utc).date()
         customer.updated_at = datetime.utcnow()
         if data.status in ["offer_given", "proposal", "quoted"]:
@@ -86,6 +96,7 @@ class SalesActivityService:
 
         self.db.commit()
         self.db.refresh(activity)
+        _buse_stage_hook(customer.id, _old_stage, customer.pipeline_stage)
 
         resp = SalesActivityResponse.model_validate(activity)
         resp.customer_name = customer.company_name
@@ -98,9 +109,11 @@ class SalesActivityService:
         for field, value in data.model_dump(exclude_unset=True).items():
             setattr(activity, field, value)
 
+        _stage_change = None
         if data.status:
             customer = self.db.query(Customer).filter(Customer.id == activity.customer_id).first()
             if customer:
+                _stage_change = (customer.id, customer.pipeline_stage)
                 customer.updated_at = datetime.utcnow()
                 if data.status in ["offer_given", "proposal", "quoted"]:
                     customer.pipeline_stage = "proposal"
@@ -111,9 +124,12 @@ class SalesActivityService:
                     customer.potential_score = 100
                 elif data.status == "lost":
                     customer.pipeline_stage = "lost"
+                _stage_change = (customer.id, _stage_change[1], customer.pipeline_stage)
 
         self.db.commit()
         self.db.refresh(activity)
+        if _stage_change and len(_stage_change) == 3:
+            _buse_stage_hook(*_stage_change)
 
         resp = SalesActivityResponse.model_validate(activity)
         customer = self.db.query(Customer).filter(Customer.id == activity.customer_id).first()
@@ -261,6 +277,7 @@ class SalesActivityService:
         
         # 1. CRM Müşterisine Son Ziyaret Tarihini ve Son Aşamayı Yaz
         customer = self.db.query(Customer).filter(Customer.id == visit.customer_id).first()
+        _visit_old_stage = customer.pipeline_stage if customer else None
         if customer:
             customer.last_contact_date = datetime.now(timezone.utc).date()
             if data.outcome == "Teklif Verildi":
@@ -287,6 +304,8 @@ class SalesActivityService:
         self.db.add(interaction)
         self.db.commit()
         self.db.refresh(visit)
+        if customer:
+            _buse_stage_hook(customer.id, _visit_old_stage, customer.pipeline_stage)
         return visit
 
     # ── Rota Planlayıcı (Route Planner) ──
@@ -1049,6 +1068,7 @@ class SalesActivityService:
 
         # 3. Müşteri güncellemesi (last_contact_date, pipeline_stage, vehicle)
         customer.last_contact_date = date.today()
+        _voice_old_stage = customer.pipeline_stage
         if data.pipeline_stage:
             customer.pipeline_stage = data.pipeline_stage
             customer.pipeline_note = data.cleaned_summary
@@ -1095,6 +1115,7 @@ class SalesActivityService:
             reminder_id = reminder.id
 
         self.db.commit()
+        _buse_stage_hook(customer.id, _voice_old_stage, customer.pipeline_stage)
 
         return {
             "success": True,

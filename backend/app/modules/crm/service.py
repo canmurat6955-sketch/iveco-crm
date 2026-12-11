@@ -193,10 +193,16 @@ class CRMService:
 
     def update_customer(self, customer_id: int, data: CustomerUpdate) -> Customer:
         customer = self.get_customer(customer_id)
+        _old_stage = customer.pipeline_stage
         for field, value in data.model_dump(exclude_unset=True).items():
             setattr(customer, field, value)
         self.db.commit()
         self.db.refresh(customer)
+        try:
+            from app.modules.agents.engine import trigger_buse_on_stage_change
+            trigger_buse_on_stage_change(customer.id, _old_stage, customer.pipeline_stage)
+        except Exception as exc:
+            print(f"[Buse Hook] Hata: {exc}")
         return customer
 
     def _detach_customer_refs(self, customer_id: int):

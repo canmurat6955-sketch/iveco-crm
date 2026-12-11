@@ -192,6 +192,7 @@ def log_call_outcome(data: CallOutcome, db: Session = Depends(get_db), current_u
 
     today = date.today()
     follow = data.next_follow_up
+    _old_stage = c.pipeline_stage
     status = "sent"
     if data.outcome == "no_answer":
         status = "follow_up"
@@ -231,6 +232,11 @@ def log_call_outcome(data: CallOutcome, db: Session = Depends(get_db), current_u
         c.pipeline_note = note
     c.potential_score = CRMService.calculate_priority_score(c)
     db.commit()
+    try:
+        from app.modules.agents.engine import trigger_buse_on_stage_change
+        trigger_buse_on_stage_change(c.id, _old_stage, c.pipeline_stage)
+    except Exception as exc:
+        print(f"[Buse Hook] Hata: {exc}")
     return {"ok": True, "activity_id": act.id, "pipeline_stage": c.pipeline_stage,
             "next_follow_up": str(follow) if follow else None, "label": label}
 
