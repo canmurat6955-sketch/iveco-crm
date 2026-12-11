@@ -17,6 +17,7 @@ import QuickVisitModal from '../components/CRM/QuickVisitModal';
 import NearbyRadarModal from '../components/CRM/NearbyRadarModal';
 import FleetRenewalRadarWidget from '../components/FleetRadar/FleetRenewalRadarWidget';
 import PartnerLinkGeneratorCard from '../components/CRM/PartnerLinkGeneratorCard';
+import HotLeadsStrip from '../components/CRM/HotLeadsStrip';
 
 
 const STAT_CARDS = [
@@ -278,6 +279,9 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
+
+        {/* ── DÖNÜŞ BEKLEYEN SICAK MÜŞTERİLER (AI ekip) ── */}
+        <HotLeadsStrip isMobile={true} />
 
         {/* ── HIZLI TEKLİF & PROFORMA KARTI (MOBİL ÖNCELİKLİ) ── */}
         <div 
@@ -582,6 +586,9 @@ export default function Dashboard() {
   // ── DESKTOP DASHBOARD (Mevcut Görünüm) ─────────────────────────────
   return (
     <div className="animate-in">
+      {/* DÖNÜŞ BEKLEYEN SICAK MÜŞTERİLER (AI ekip) */}
+      <HotLeadsStrip isMobile={false} />
+
       {/* SAHA SATIST ASİSTANI (Desktop Hero) */}
       <FieldAssistantHero
         stats={fieldAssistant?.counts || {}}

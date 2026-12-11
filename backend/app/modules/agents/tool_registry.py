@@ -258,6 +258,66 @@ def _tool_search_crm_customers(db: Session, args: Dict[str, Any], dry_run: bool 
     }
 
 
+_PLACES_STATUS_CACHE: Dict[str, Any] = {}
+_PLACES_STATUS_TTL = timedelta(hours=12)
+
+
+def _humanize_places_error(raw: str) -> str:
+    low = (raw or "").lower()
+    if "billing" in low:
+        return "Google Cloud projesinde faturalandırma (billing) kapalı."
+    if "not activated" in low or "has not been used" in low or "permission" in low or "denied" in low:
+        return "Google Places API bu anahtar için etkin değil veya anahtarın yetkisi yok."
+    return (raw or "Google Places API yanıt vermedi.")[:200]
+
+
+def places_access_status(force: bool = False) -> Dict[str, Any]:
+    """
+    Kaan'ın dış kaynak (Google Places) erişimi açık mı? Sonuç 12 saat önbellekte tutulur.
+    Önce Places API (New), olmazsa eski Text Search denenir.
+    Dönüş: {ok, api: 'new'|'legacy'|None, message, checked_at}
+    """
+    now = datetime.utcnow()
+    cached = _PLACES_STATUS_CACHE.get("status")
+    if cached and not force and now - cached["_at"] < _PLACES_STATUS_TTL:
+        return {k: v for k, v in cached.items() if k != "_at"}
+
+    api_key = (getattr(settings, "GOOGLE_MAPS_API_KEY", "") or "").strip()
+    if not api_key or api_key == "MOCK_GOOGLE_MAPS_API_KEY":
+        status = {"ok": False, "api": None, "message": "GOOGLE_MAPS_API_KEY tanımlı değil."}
+    else:
+        status = {"ok": False, "api": None, "message": ""}
+        try:
+            import httpx
+            r = httpx.post(
+                "https://places.googleapis.com/v1/places:searchText",
+                headers={"Content-Type": "application/json", "X-Goog-Api-Key": api_key, "X-Goog-FieldMask": "places.id"},
+                json={"textQuery": "Samsun nakliye", "languageCode": "tr", "maxResultCount": 1},
+                timeout=8.0,
+            )
+            if r.status_code == 200:
+                status = {"ok": True, "api": "new", "message": "Google Places API (New) erişimi açık."}
+            else:
+                new_err = r.text[:300]
+                r2 = httpx.get(
+                    "https://maps.googleapis.com/maps/api/place/textsearch/json",
+                    params={"query": "Samsun nakliye", "language": "tr", "region": "tr", "key": api_key},
+                    timeout=8.0,
+                )
+                d2 = r2.json() if r2.status_code == 200 else {}
+                if d2.get("status") in ("OK", "ZERO_RESULTS"):
+                    status = {"ok": True, "api": "legacy", "message": "Google Places (eski Text Search) erişimi açık."}
+                else:
+                    raw = d2.get("error_message") or new_err
+                    status = {"ok": False, "api": None, "message": _humanize_places_error(raw)}
+        except Exception as exc:
+            status = {"ok": False, "api": None, "message": f"Google Places erişim kontrolü başarısız: {str(exc)[:120]}"}
+
+    status["checked_at"] = now.isoformat()
+    _PLACES_STATUS_CACHE["status"] = {**status, "_at": now}
+    return status
+
+
 def _tool_search_discovery_sources(db: Session, args: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
     city = norm_city_tr(args.get("city") or "Samsun")
     sector = (args.get("sector") or "nakliye").strip()
@@ -336,7 +396,37 @@ def _tool_search_discovery_sources(db: Session, args: Dict[str, Any], dry_run: b
                         "source": "google_places",
                     })
             else:
-                api_warnings.append(f"Google Places API HTTP {r.status_code} (servis yetkisi kapalı)")
+                # Yedek: eski Places Text Search (discovery ekranı da bunu kullanıyor)
+                r2 = httpx.get(
+                    "https://maps.googleapis.com/maps/api/place/textsearch/json",
+                    params={"query": f"{city} {sector} firmaları", "language": "tr", "region": "tr", "key": api_key},
+                    timeout=12.0,
+                )
+                d2 = r2.json() if r2.status_code == 200 else {}
+                if d2.get("status") in ("OK", "ZERO_RESULTS"):
+                    sources_used.append("api://maps.googleapis.com/place/textsearch")
+                    for pl in (d2.get("results") or [])[:limit]:
+                        cname = (pl.get("name") or "").strip()
+                        if not cname:
+                            continue
+                        nk = norm_company_strict(cname)
+                        in_crm = bool(len(nk) >= 4 and nk in crm_names)
+                        discovered_new.append({
+                            "company_name": cname,
+                            "city": city,
+                            "address": pl.get("formatted_address") or None,
+                            "phone": None,
+                            "website": None,
+                            "google_place_id": pl.get("place_id"),
+                            "source_url": f"https://www.google.com/maps/place/?q=place_id:{pl.get('place_id')}" if pl.get("place_id") else None,
+                            "already_in_crm": in_crm,
+                            "source": "google_places",
+                        })
+                else:
+                    api_warnings.append(
+                        f"Google Places erişilemedi (HTTP {r.status_code}): "
+                        + _humanize_places_error(d2.get("error_message") or r.text[:300])
+                    )
         except Exception as exc:
             api_warnings.append(f"Google Places erişim hatası: {str(exc)[:120]}")
 

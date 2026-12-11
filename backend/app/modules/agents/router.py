@@ -114,8 +114,10 @@ def get_agents_overview(
         .filter(DiscoveredCompany.discovered_at >= datetime.utcnow() - timedelta(days=7))
         .scalar() or 0
     )  # son 7 günde keşif havuzuna giren yeni firma
+    last_brief = db.query(AgentTask).filter(AgentTask.task_type == "daily_brief").order_by(desc(AgentTask.id)).first()
     last_selin = next((t for t in all_recent_tasks if t.agent_key == "selin" and t.status in COMPLETED_STATUSES), None)
-    dedup_proposals = int((_parse_json_safe(last_selin.payload_json, {}) if last_selin else {}).get("duplicate_proposals_count") or 0)
+    dedup_src = last_brief if (last_brief and (not last_selin or last_brief.id > last_selin.id)) else last_selin
+    dedup_proposals = int((_parse_json_safe(dedup_src.payload_json, {}) if dedup_src else {}).get("duplicate_proposals_count") or 0)
     vip_drafts = sum(1 for t in pending_tasks if t.task_type in VIP_LINK_TASK_TYPES)  # onay bekleyen VIP paketi
     opportunities_found = sum(1 for t in pending_tasks if t.task_type == "hot_intent_followup")  # bekleyen sıcak fırsat
     proforma_drafts = sum(1 for t in pending_tasks if t.task_type in ("proforma_draft", "scheduled_proforma"))
@@ -124,8 +126,23 @@ def get_agents_overview(
     avg_duration_ms = int(sum(durations) / len(durations)) if durations else 0
     today_cost = get_today_ai_cost_usd(db)
 
-    last_run = db.query(AgentRunLog).order_by(desc(AgentRunLog.id)).first()
-    recent_runs = db.query(AgentRunLog).order_by(desc(AgentRunLog.id)).limit(10).all()
+    run_q = db.query(AgentRunLog).filter(AgentRunLog.trigger_type != "migration")
+    last_run = run_q.order_by(desc(AgentRunLog.id)).first()
+    recent_runs = run_q.order_by(desc(AgentRunLog.id)).limit(10).all()
+
+    try:
+        from app.modules.agents.tool_registry import places_access_status
+        places = places_access_status()
+    except Exception:
+        places = {"ok": False, "message": "Google Places durumu okunamadı."}
+    AGENT_NOTICES = {
+        "kaan": None if places.get("ok") else f"Otomatik tarama durduruldu: {places.get('message')} Açıldığında kendiliğinden devam eder.",
+        "selin": "Mükerrer kayıt sayısı her sabah özette.",
+        "emre": "Sıcak portal hareketinde anında görev açar ve telefona bildirim yollar.",
+        "merve": "48 saat açılmayan VIP linkler için her sabah takip mesajı hazırlar.",
+        "hakan": "Her sabah 08:00'de tek özet yazar; sıcak müşterileri 14 gün tutar.",
+        "deniz": "Her sabah 08:00'de en fazla 10 VIP paketi hazırlar.",
+    }
 
     agents = []
     for key, prof in AGENT_PROFILES.items():
@@ -164,6 +181,8 @@ def get_agents_overview(
             "last_summary": last_t.summary if last_t else None,
             "last_message": last_msg.message if last_msg else None,
             "last_active_at": (last_t.created_at.isoformat() if last_t else (last_msg.created_at.isoformat() if last_msg else None)),
+            "notice": AGENT_NOTICES.get(key),
+            "notice_level": "warning" if (key == "kaan" and not places.get("ok")) else "info",
             "schedule": {
                 "enabled": sc.enabled if sc else True,
                 "trigger_mode": sc.trigger_mode if sc else "interval",
@@ -198,6 +217,17 @@ def get_agents_overview(
             "total_messages": db.query(func.count(AgentMessage.id)).scalar() or 0,
         },
         "agents": agents,
+        "daily_brief": (
+            {
+                "id": last_brief.id,
+                "title": last_brief.title,
+                "summary": last_brief.summary,
+                "payload": _parse_json_safe(last_brief.payload_json, {}),
+                "created_at": last_brief.created_at.isoformat() if last_brief.created_at else None,
+            }
+            if last_brief else None
+        ),
+        "google_places": {"ok": bool(places.get("ok")), "message": places.get("message")},
         "recent_runs": [
             {
                 "id": r.id,
@@ -211,6 +241,67 @@ def get_agents_overview(
             for r in recent_runs
         ],
     }
+
+
+@router.get("/hot-leads")
+def list_hot_leads(
+    limit: int = Query(8, ge=1, le=30),
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Dashboard şeridi: onay bekleyen sıcak müşteriler (arşive kalan gün ile) + son sabah özeti."""
+    from app.modules.agents.engine import HOT_TASK_TYPES, HOT_ARCHIVE_DAYS
+    rows = (
+        db.query(AgentTask)
+        .filter(AgentTask.status.in_(APPROVAL_STATUSES), AgentTask.task_type.in_(HOT_TASK_TYPES))
+        .order_by(desc(AgentTask.id))
+        .limit(60)
+        .all()
+    )
+    PRIO_RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+    rows.sort(key=lambda t: (PRIO_RANK.get(t.priority, 5), -t.id))
+    now = datetime.utcnow()
+    items = []
+    for t in rows[:limit]:
+        pl = _normalize_payload(_parse_json_safe(t.payload_json, {}))
+        age_days = max(0, (now - t.created_at).days) if t.created_at else 0
+        items.append({
+            "id": t.id,
+            "task_type": t.task_type,
+            "priority": t.priority,
+            "customer_id": t.customer_id,
+            "company_name": t.company_name,
+            "city": t.city,
+            "phone": t.phone,
+            "title": t.title,
+            "summary": t.summary,
+            "target_model": pl.get("target_model"),
+            "whatsapp_message": pl.get("whatsapp_message"),
+            "created_at": t.created_at.isoformat() if t.created_at else None,
+            "age_days": age_days,
+            "days_left": max(0, HOT_ARCHIVE_DAYS - age_days),
+        })
+    brief = db.query(AgentTask).filter(AgentTask.task_type == "daily_brief").order_by(desc(AgentTask.id)).first()
+    return {
+        "items": items,
+        "total": len(rows),
+        "daily_brief": (
+            {"id": brief.id, "title": brief.title, "summary": brief.summary, "created_at": brief.created_at.isoformat() if brief.created_at else None}
+            if brief else None
+        ),
+    }
+
+
+@router.post("/daily-brief/run")
+def run_daily_brief_now(
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Sabah özetini elle yeniden üretir."""
+    from app.modules.agents.engine import build_daily_brief
+    res = build_daily_brief(db, force=True)
+    db.commit()
+    return {"ok": True, **(res or {})}
 
 
 @router.get("/tasks")

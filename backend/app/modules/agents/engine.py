@@ -68,6 +68,22 @@ PUBLIC_PORTAL_BASE = "https://iveco-crm.onrender.com/fiyat-listesi"
 WAITING = "WAITING_FOR_APPROVAL"
 OPEN_STATUSES = ("WAITING_FOR_APPROVAL", "pending_approval")
 
+# Sıcak sinyaller diğer görevlerden uzun bekler; arşivden 2 gün önce telefona hatırlatma gider.
+HOT_TASK_TYPES = ("hot_intent_followup", "tradein_finance_pack")
+DEFAULT_ARCHIVE_DAYS = 7
+HOT_ARCHIVE_DAYS = 14
+HOT_REMINDER_DAYS = 12
+DAILY_BRIEF_HOUR_UTC = 5  # 08:00 Türkiye
+
+
+def _notify_safe(db: Session, **kwargs) -> None:
+    try:
+        from app.modules.notifications.push import notify
+        notify(db, **kwargs)
+    except Exception as exc:
+        print(f"[Agent Notify] Hata: {exc}")
+
+
 # Global runtime state for autonomous background loop
 AUTONOMOUS_STATE = {
     "enabled": True,
@@ -1007,6 +1023,16 @@ def run_emre(db: Session) -> Dict[str, int]:
             f"🔥 Sıcak müşteri yakaladım: {clean_cname} ({reason} — {model or 'IVECO'}). Takas/kredi ve %20 KDV özetini çıkarır mısın?",
             "alert", customer_id=mcid, task_id=t.id,
         )
+        _notify_safe(
+            db,
+            title=f"Sıcak müşteri: {clean_cname}",
+            message=f"{reason} • {model or 'Genel katalog'}. Dashboard'dan tek dokunuşla WhatsApp'tan dönebilirsiniz.",
+            notification_type="hot_lead",
+            url="/dashboard",
+            related_entity_type="agent_task",
+            related_entity_id=t.id,
+            tag=f"hot-{t.id}",
+        )
         created += 1
         msgs += 1
         if created >= 6:
@@ -1202,17 +1228,50 @@ def run_hakan(db: Session) -> Dict[str, Any]:
     audited_pass = 0
     audited_block = 0
 
-    # 7 günden eski onaylanmamış bayat görevleri otomatik kapat (onay kutusu şişmesin)
-    stale_cutoff = datetime.utcnow() - timedelta(days=7)
+    # Bayat görevleri otomatik kapat (onay kutusu şişmesin).
+    # Sıcak sinyaller 14 gün bekler; 12. günde telefona "2 gün sonra arşivlenecek" hatırlatması gider.
+    now_utc = datetime.utcnow()
+    stale_cutoff = now_utc - timedelta(days=DEFAULT_ARCHIVE_DAYS)
+    hot_cutoff = now_utc - timedelta(days=HOT_ARCHIVE_DAYS)
     stale_tasks = db.query(AgentTask).filter(
         AgentTask.status.in_(OPEN_STATUSES),
         AgentTask.created_at < stale_cutoff,
     ).all()
     for st in stale_tasks:
+        is_hot = st.task_type in HOT_TASK_TYPES
+        if is_hot and st.created_at >= hot_cutoff:
+            continue
         st.status = "rejected"
-        st.audit_note = "Hakan (Müdür): 7 günü geçtiği için otomatik arşivlendi."
-        st.resolved_at = datetime.utcnow()
+        st.audit_note = f"Hakan (Müdür): {HOT_ARCHIVE_DAYS if is_hot else DEFAULT_ARCHIVE_DAYS} günü geçtiği için otomatik arşivlendi."
+        st.resolved_at = now_utc
         audited_block += 1
+
+    reminder_cutoff = now_utc - timedelta(days=HOT_REMINDER_DAYS)
+    to_remind = db.query(AgentTask).filter(
+        AgentTask.status.in_(OPEN_STATUSES),
+        AgentTask.task_type.in_(HOT_TASK_TYPES),
+        AgentTask.created_at < reminder_cutoff,
+        AgentTask.created_at >= hot_cutoff,
+    ).all()
+    for rt in to_remind:
+        try:
+            rp = json.loads(rt.payload_json or "{}")
+        except Exception:
+            rp = {}
+        if rp.get("archive_reminder_sent"):
+            continue
+        rp["archive_reminder_sent"] = now_utc.isoformat()
+        rt.payload_json = json.dumps(rp, ensure_ascii=False)
+        _notify_safe(
+            db,
+            title=f"2 gün sonra arşivlenecek: {rt.company_name or 'sıcak müşteri'}",
+            message=f"{rt.summary or rt.title} — {HOT_REMINDER_DAYS} gündür dönüş yapılmadı.",
+            notification_type="hot_lead_reminder",
+            url="/dashboard",
+            related_entity_type="agent_task",
+            related_entity_id=rt.id,
+            tag=f"hot-reminder-{rt.id}",
+        )
 
     # Önce konuşma kuralı: Daha konuşulmamış soğuk ziyaretçilere açılmış eski proforma/finans taslaklarını temizle
     premature = db.query(AgentTask).filter(
@@ -1244,6 +1303,8 @@ def run_hakan(db: Session) -> Dict[str, Any]:
     ).all()
 
     for t in unaudited:
+        if t.status not in OPEN_STATUSES:
+            continue  # bu turda arşivlendi/kaldırıldı (oturum autoflush kapalı olabilir)
         if t.task_type == "vip_outreach_ready" and t.customer_id:
             cust = db.query(Customer).filter(Customer.id == t.customer_id).first()
             if cust and cust.vip_link_status in ("sent", "opened"):
@@ -1299,6 +1360,118 @@ def run_hakan(db: Session) -> Dict[str, Any]:
         "briefing": briefing_text,
         "pending_total": pending_total,
     }
+
+
+def build_daily_brief(db: Session, force: bool = False) -> Optional[Dict[str, Any]]:
+    """
+    Ajanların ayrı ayrı yazdığı raporların yerine her sabah tek bir özet üretir (Gemini kullanmaz).
+    Gün içinde bir kez oluşturulur; force=True ile yeniden üretilebilir.
+    """
+    now = datetime.utcnow()
+    day_start = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    if not force:
+        exists = db.query(AgentTask.id).filter(
+            AgentTask.task_type == "daily_brief",
+            AgentTask.created_at >= day_start,
+        ).first()
+        if exists:
+            return None
+
+    open_q = db.query(AgentTask).filter(AgentTask.status.in_(OPEN_STATUSES))
+    hot = open_q.filter(AgentTask.task_type.in_(HOT_TASK_TYPES)).order_by(desc(AgentTask.id)).all()
+    followups = open_q.filter(AgentTask.task_type == "fleet_renewal").count()
+    vip_ready = open_q.filter(AgentTask.task_type.in_(("vip_outreach_ready", "scheduled_vip_draft"))).count()
+    proformas = open_q.filter(AgentTask.task_type.in_(("proforma_draft", "scheduled_proforma"))).count()
+
+    since_24h = now - timedelta(hours=24)
+    visits_24h = 0
+    hot_24h = 0
+    try:
+        rows = db.execute(text(
+            "SELECT search_query, notes, duration_seconds FROM web_intent_signals WHERE created_at >= :since"
+        ), {"since": since_24h}).fetchall()
+        visits_24h = len(rows)
+        hot_24h = sum(1 for r in rows if classify_signal_heat(r[0], r[1], r[2]))
+    except Exception:
+        pass
+    vip_sent_24h = db.query(Customer).filter(Customer.vip_link_sent_at >= since_24h).count()
+
+    dup_count = 0
+    try:
+        from app.modules.agents.tool_registry import _tool_deduplicate_and_standardize_records
+        dup_count = int(_tool_deduplicate_and_standardize_records(db, {"limit": 20}, dry_run=True).get("duplicate_proposals_count") or 0)
+    except Exception:
+        pass
+
+    kaan_line = ""
+    try:
+        from app.modules.agents.tool_registry import places_access_status
+        from app.modules.discovery.models import DiscoveredCompany
+        ps = places_access_status()
+        new_disc = db.query(DiscoveredCompany).filter(DiscoveredCompany.discovered_at >= now - timedelta(days=7)).count()
+        kaan_line = (
+            f"Kaan: son 7 günde {new_disc} yeni firma keşfedildi."
+            if ps.get("ok") else f"Kaan durduruldu: {ps.get('message')}"
+        )
+    except Exception:
+        pass
+
+    hot_names = [f"{t.company_name or 'İsimsiz'}" for t in hot[:3]]
+    lines = [
+        f"Sıcak müşteri bekliyor: {len(hot)}" + (f" ({', '.join(hot_names)}{'...' if len(hot) > 3 else ''})" if hot else ""),
+        f"48 saat takip mesajı: {followups}",
+        f"Hazır VIP paketi: {vip_ready}",
+        f"Proforma taslağı: {proformas}",
+        f"Son 24 saatte portal hareketi: {visits_24h} (sıcak: {hot_24h}), gönderilen VIP link: {vip_sent_24h}",
+        f"Olası mükerrer kayıt: {dup_count}",
+    ]
+    if kaan_line:
+        lines.append(kaan_line)
+    summary = "\n".join(lines)
+    title = f"Sabah özeti — {(now + timedelta(hours=3)).strftime('%d.%m.%Y')}"
+
+    payload = {
+        "hot_pending": len(hot),
+        "hot_names": hot_names,
+        "followups_pending": followups,
+        "vip_ready": vip_ready,
+        "proformas_pending": proformas,
+        "portal_visits_24h": visits_24h,
+        "portal_hot_24h": hot_24h,
+        "vip_sent_24h": vip_sent_24h,
+        "duplicate_proposals_count": dup_count,
+        "kaan": kaan_line,
+    }
+    t = AgentTask(
+        agent_key="hakan",
+        target_agent_key="can_murat",
+        task_type="daily_brief",
+        priority="medium",
+        status="COMPLETED",
+        audited_by_manager=True,
+        title=title,
+        summary=summary,
+        payload_json=json.dumps(payload, ensure_ascii=False),
+        evidence_json=json.dumps(["db://agent_tasks", "db://web_intent_signals", "db://customers"], ensure_ascii=False),
+        model_id="deterministic",
+        resolved_at=now,
+    )
+    db.add(t)
+    db.flush()
+    _log_msg(db, "hakan", "can_murat", f"{title}\n{summary}", "report", task_id=t.id)
+
+    push_body = f"{len(hot)} sıcak müşteri, {followups} takip mesajı, {vip_ready} VIP paketi bekliyor."
+    _notify_safe(
+        db,
+        title=title,
+        message=push_body,
+        notification_type="daily_brief",
+        url="/ai-ekip",
+        related_entity_type="agent_task",
+        related_entity_id=t.id,
+        tag="daily-brief",
+    )
+    return {"task_id": t.id, "summary": summary}
 
 
 def run_agent_cycle(db: Session, trigger_type: str = "manual", agent_scope: str = "all") -> Dict[str, Any]:

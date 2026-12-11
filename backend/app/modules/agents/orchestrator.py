@@ -63,6 +63,25 @@ def ensure_schedule_configs(db: Session) -> List[AgentScheduleConfig]:
             created = True
     if created:
         db.commit()
+
+    # Tek seferlik: Deniz "sadece olay" modundan her sabah 10 VIP paketine alınır (kullanıcı sonra değiştirebilir)
+    marker = db.query(AgentRunLog.id).filter(
+        AgentRunLog.trigger_type == "migration",
+        AgentRunLog.agent_scope == "deniz_daily_v1",
+    ).first()
+    if not marker:
+        dn = existing.get("deniz")
+        if dn is not None and dn.trigger_mode == "event_only":
+            dn.trigger_mode = "daily"
+            dn.interval_minutes = 1440
+            dn.run_hour_utc = 5
+        now = datetime.utcnow()
+        db.add(AgentRunLog(
+            trigger_type="migration", agent_scope="deniz_daily_v1", tasks_created=0, messages_logged=0,
+            summary="Deniz her sabah 08:00'de 10 VIP paketi hazırlayacak şekilde ayarlandı.",
+            started_at=now, finished_at=now,
+        ))
+        db.commit()
     return [existing[k] for k in AGENT_PROFILES.keys() if k in existing]
 
 
@@ -595,6 +614,20 @@ def _real_data_runners() -> Dict[str, Any]:
     return {"deniz": run_deniz, "kerem": run_kerem, "buse": run_buse}
 
 
+def _scheduled_rule_runners() -> Dict[str, Any]:
+    """
+    Otomatik (zamanlanmış) modda Gemini rapor görevi YAZILMAZ; sadece aksiyon üreten kurallar çalışır.
+    Raporların yerini her sabah tek bir özet alır (build_daily_brief).
+    """
+    from app.modules.agents.engine import run_emre, run_merve, run_hakan, run_deniz
+    return {
+        "emre": run_emre,                                # sıcak portal hareketi -> onay kutusu + bildirim
+        "merve": run_merve,                              # 48 saat açılmayan VIP linke takip mesajı
+        "hakan": run_hakan,                              # arşiv, hatırlatma, çift gönderim kalkanı
+        "deniz": lambda db: run_deniz(db, batch_limit=10),  # her sabah 10 VIP paketi
+    }
+
+
 def _followup_runners() -> Dict[str, Any]:
     """Rapor görevine EK olarak çalışan gerçek iş kuralları."""
     from app.modules.agents.engine import run_emre, run_merve, run_hakan
@@ -668,6 +701,42 @@ def run_smart_scheduler_tick(db: Session, force_scope: Optional[str] = None) -> 
                     skipped_agents.append({"agent": key, "reason": "veri_degismedi"})
                     continue
 
+        if not force_scope:
+            if key == "selin":
+                # Mükerrer kayıt sayısı sabah özetinde; ayrı rapor yazılmaz
+                cfg.last_run_at = now
+                db.commit()
+                skipped_agents.append({"agent": key, "reason": "sabah_ozetinde"})
+                continue
+            if key == "kaan":
+                from app.modules.agents.tool_registry import places_access_status
+                ps = places_access_status(force=True)
+                if not ps.get("ok"):
+                    cfg.last_run_at = now
+                    db.commit()
+                    skipped_agents.append({"agent": key, "reason": f"google_places_kapali: {ps.get('message')}"})
+                    continue
+            rule_runner = _scheduled_rule_runners().get(key)
+            if rule_runner:
+                try:
+                    r = rule_runner(db)
+                    db.commit()
+                    n_new = int(r.get("tasks") or 0)
+                    extra = ""
+                    if key == "hakan" and (r.get("audited_block") or 0):
+                        extra = f", {r['audited_block']} bayat/mükerrer görev kapatıldı"
+                    ran_agents.append({
+                        "agent": key, "task_id": None, "status": "COMPLETED",
+                        "summary": (f"{n_new} yeni aksiyon" if n_new else "Yeni aksiyon yok") + extra,
+                    })
+                except Exception as exc:
+                    db.rollback()
+                    ran_agents.append({"agent": key, "task_id": None, "status": "FAILED", "summary": f"Hata: {str(exc)[:160]}"})
+                cfg.last_run_at = now
+                cfg.last_data_fingerprint = fingerprint
+                db.commit()
+                continue
+
         real_runner = _real_data_runners().get(key)
         if real_runner:
             # Deniz / Kerem / Buse: sadece gerçek müşteri tetikleyicisi varsa görev açar (örnek veri yok)
@@ -718,6 +787,18 @@ def run_smart_scheduler_tick(db: Session, force_scope: Optional[str] = None) -> 
         cfg.last_data_fingerprint = fingerprint
         db.commit()
         ran_agents.append({"agent": key, "task_id": res.get("task_id"), "status": res.get("status"), "summary": (res.get("summary") or "") + extra_summary})
+
+    brief = None
+    from app.modules.agents.engine import build_daily_brief, DAILY_BRIEF_HOUR_UTC
+    if not force_scope and now.hour >= DAILY_BRIEF_HOUR_UTC:
+        try:
+            brief = build_daily_brief(db)
+            db.commit()
+            if brief:
+                ran_agents.append({"agent": "hakan", "task_id": brief["task_id"], "status": "COMPLETED", "summary": "Sabah özeti hazırlandı"})
+        except Exception as exc:
+            db.rollback()
+            print(f"[Sabah özeti] Hata: {exc}")
 
     if ran_agents:
         log = AgentRunLog(

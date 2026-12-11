@@ -60,6 +60,16 @@ async def lifespan(app: FastAPI):
     create_all_tables()
     _seed_initial_data()
     os.makedirs(settings.FILE_STORAGE_PATH, exist_ok=True)
+    # Telefon bildirimleri için VAPID anahtarını açılışta hazırla (ajan işlemleri sırasında commit olmasın)
+    try:
+        from app.modules.notifications.push import get_public_key
+        _db = SessionLocal()
+        try:
+            get_public_key(_db)
+        finally:
+            _db.close()
+    except Exception as exc:
+        print(f"[WebPush] VAPID hazırlanamadı: {exc}")
     agent_bg_task = asyncio.create_task(_autonomous_agents_loop())
     yield
     # Shutdown: cleanup background loop
@@ -104,12 +114,14 @@ from app.modules.contacts.router import router as contacts_router
 from app.modules.workbench.router import router as workbench_router
 from app.modules.whatsapp.router import router as whatsapp_router
 from app.modules.agents.router import router as agents_router
+from app.modules.notifications.push_router import router as push_router
 
 app.include_router(auth_router)
 app.include_router(crm_router)
 app.include_router(discovery_router)
 app.include_router(enrichment_router)
 app.include_router(notifications_router)
+app.include_router(push_router)
 app.include_router(campaigns_router)
 app.include_router(sales_router)
 app.include_router(dashboard_router)

@@ -19,3 +19,4 @@ pypdf==6.16.2
 Pillow==11.1.0
 
 
+pywebpush==2.0.3

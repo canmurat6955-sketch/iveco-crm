@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { agentsApi } from '../../api/client';
 import { openExternal } from '../../utils/openExternal';
+import { enablePush, disablePush, getPushState } from '../../utils/pushNotifications';
 
 const STATE_META = {
   IDLE: { label: 'Hazır', bg: 'rgba(148,163,184,0.14)', border: 'rgba(148,163,184,0.35)', color: '#cbd5e1' },
@@ -21,7 +22,10 @@ const RISK_META = {
 function fmtTime(iso) {
   if (!iso) return '—';
   try {
-    return new Date(iso).toLocaleString('tr-TR', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
+    // Backend saatleri saat dilimi olmadan UTC yazar; yerel saate çevirmek için UTC olarak oku
+    const s = String(iso);
+    const utc = /[zZ]|[+-]\d{2}:?\d{2}$/.test(s) ? s : `${s}Z`;
+    return new Date(utc).toLocaleString('tr-TR', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
   } catch {
     return iso;
   }
@@ -67,6 +71,14 @@ export default function AgentHub() {
   const [testRunning, setTestRunning] = useState(false);
   const [testAgentScope, setTestAgentScope] = useState('all');
   const [testResult, setTestResult] = useState(null);
+
+  // Telefon bildirimleri
+  const [pushState, setPushState] = useState('unknown');
+  const [briefRunning, setBriefRunning] = useState(false);
+
+  useEffect(() => {
+    getPushState().then(setPushState).catch(() => setPushState('unsupported'));
+  }, []);
 
   const showToast = (msg, type = 'info') => {
     setToast({ msg, type });
@@ -232,7 +244,47 @@ export default function AgentHub() {
     }
   };
 
+  const handleTogglePush = async () => {
+    try {
+      if (pushState === 'enabled') {
+        await disablePush();
+        setPushState('off');
+        showToast('Bu cihazda bildirimler kapatıldı.', 'info');
+      } else {
+        await enablePush();
+        setPushState('enabled');
+        showToast('Bildirimler bu cihazda açıldı. Deneme bildirimi gönderildi.', 'success');
+      }
+    } catch (err) {
+      showToast(err?.message || 'Bildirim ayarı değiştirilemedi.', 'error');
+      getPushState().then(setPushState).catch(() => {});
+    }
+  };
+
+  const handleRunBrief = async () => {
+    setBriefRunning(true);
+    try {
+      await agentsApi.runDailyBrief();
+      showToast('Sabah özeti yeniden hazırlandı.', 'success');
+      await loadAll();
+    } catch {
+      showToast('Özet hazırlanamadı.', 'error');
+    } finally {
+      setBriefRunning(false);
+    }
+  };
+
+  const PUSH_LABEL = {
+    enabled: 'Telefon bildirimi: açık',
+    off: 'Telefon bildirimlerini aç',
+    denied: 'Bildirim izni reddedildi',
+    ios_needs_install: 'Bildirim için ana ekrana ekleyin',
+    unsupported: 'Bildirim desteklenmiyor',
+    unknown: 'Telefon bildirimi',
+  };
+
   const stats = overview?.stats || {};
+  const brief = overview?.daily_brief;
   const auto = overview?.autonomous || {};
   const agents = overview?.agents || [];
 
@@ -293,6 +345,23 @@ export default function AgentHub() {
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          <button
+            onClick={handleTogglePush}
+            disabled={pushState === 'unsupported' || pushState === 'denied'}
+            title={pushState === 'ios_needs_install' ? "iPhone'da Paylaş > Ana Ekrana Ekle ile yükleyip oradan açın." : undefined}
+            style={{
+              padding: '8px 14px',
+              borderRadius: 8,
+              border: '1px solid rgba(245,158,11,0.45)',
+              background: pushState === 'enabled' ? 'rgba(245,158,11,0.18)' : 'rgba(15,23,42,0.6)',
+              color: pushState === 'enabled' ? '#fcd34d' : '#e2e8f0',
+              fontWeight: 700,
+              fontSize: 12,
+              cursor: pushState === 'unsupported' || pushState === 'denied' ? 'not-allowed' : 'pointer',
+            }}
+          >
+            {PUSH_LABEL[pushState] || PUSH_LABEL.unknown}
+          </button>
           <button
             onClick={handleToggleAutonomous}
             style={{
@@ -366,6 +435,51 @@ export default function AgentHub() {
         ))}
       </div>
 
+      {/* Sabah özeti (ajan raporlarının yerine tek özet) */}
+      <div
+        style={{
+          marginBottom: 16,
+          padding: '12px 14px',
+          borderRadius: 12,
+          background: 'rgba(15,23,42,0.85)',
+          border: '1px solid rgba(234,179,8,0.35)',
+        }}
+      >
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          <div>
+            <div style={{ fontWeight: 800, fontSize: 14, color: '#fde68a' }}>{brief?.title || 'Sabah özeti'}</div>
+            <div style={{ fontSize: 11, color: '#94a3b8', marginTop: 2 }}>
+              Her sabah 08:00'de hazırlanır ve telefona bildirim olarak gelir.{brief?.created_at ? ` Son: ${fmtTime(brief.created_at)}` : ''}
+            </div>
+          </div>
+          <button
+            onClick={handleRunBrief}
+            disabled={briefRunning}
+            style={{
+              padding: '6px 12px',
+              borderRadius: 6,
+              border: '1px solid rgba(234,179,8,0.5)',
+              background: 'transparent',
+              color: '#fde68a',
+              fontWeight: 700,
+              fontSize: 12,
+              cursor: briefRunning ? 'wait' : 'pointer',
+            }}
+          >
+            {briefRunning ? 'Hazırlanıyor...' : 'Şimdi yenile'}
+          </button>
+        </div>
+        {brief?.summary ? (
+          <ul style={{ margin: '10px 0 0', paddingLeft: 18, fontSize: 13, color: '#e2e8f0', lineHeight: 1.6 }}>
+            {brief.summary.split(/\r?\n/).filter(Boolean).map((line, i) => (
+              <li key={i}>{line}</li>
+            ))}
+          </ul>
+        ) : (
+          <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 8 }}>Henüz özet yok. İlki yarın sabah 08:00'de hazırlanacak.</div>
+        )}
+      </div>
+
       {/* 8 Ajan Kartları */}
       <div
         style={{
@@ -424,7 +538,22 @@ export default function AgentHub() {
                 {a.last_summary ? a.last_summary.slice(0, 95) : 'Henüz doğrulanmış görev kaydı yok.'}
               </div>
 
-              {a.last_error && (
+              {a.notice && (
+                <div
+                  style={{
+                    fontSize: 11,
+                    marginTop: 6,
+                    padding: '5px 7px',
+                    borderRadius: 6,
+                    color: a.notice_level === 'warning' ? '#fcd34d' : '#bae6fd',
+                    background: a.notice_level === 'warning' ? 'rgba(245,158,11,0.14)' : 'rgba(56,189,248,0.1)',
+                  }}
+                >
+                  {a.notice}
+                </div>
+              )}
+
+              {a.last_error && a.notice_level !== 'warning' && (
                 <div style={{ fontSize: 11, color: '#fca5a5', marginTop: 4 }}>
                   {a.last_error.slice(0, 85)}
                 </div>

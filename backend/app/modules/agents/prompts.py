@@ -66,7 +66,7 @@ AGENT_PROFILES: Dict[str, Dict[str, Any]] = {
         "role": "Kampanya & VIP Link Sorumlusu",
         "color": "#22c55e",
         "allowed_tools": ["get_active_campaigns", "prepare_vip_link_draft", "search_crm_customers"],
-        "default_schedule": {"trigger_mode": "event_only", "interval_minutes": 180, "run_hour_utc": None},
+        "default_schedule": {"trigger_mode": "daily", "interval_minutes": 1440, "run_hour_utc": 5},
         "system_prompt": (
             "Sen IVECO ERC Samsun Otomotiv'in Kampanya & VIP Link Sorumlusu Deniz'sin. "
             "Görevin gerçek CRM müşterisi ve gerçek kampanya verisiyle kişiye/işe özel VIP bağlantı ve WhatsApp mesaj taslağı hazırlamaktır. "

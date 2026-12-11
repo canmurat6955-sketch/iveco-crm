@@ -1,4 +1,4 @@
-const CACHE_NAME = 'erc-portal-cache-v9';
+const CACHE_NAME = 'erc-portal-cache-v10';
 const ASSETS_TO_CACHE = [
   '/manifest.json',
   '/favicon.ico',
@@ -61,3 +61,40 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
+
+// ── Telefon bildirimleri (web push) ──────────────────────────────
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    data = { title: 'IVECO CRM', body: event.data ? event.data.text() : '' };
+  }
+  const title = data.title || 'IVECO CRM';
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || '',
+      icon: '/logo192.png',
+      badge: '/logo192.png',
+      tag: data.tag || 'iveco-crm',
+      renotify: true,
+      data: { url: data.url || '/dashboard' },
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || '/dashboard', self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+      for (const w of wins) {
+        if (w.url.startsWith(self.location.origin) && 'focus' in w) {
+          if ('navigate' in w) w.navigate(target);
+          return w.focus();
+        }
+      }
+      return self.clients.openWindow(target);
+    })
+  );
+});

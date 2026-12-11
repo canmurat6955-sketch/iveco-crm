@@ -600,4 +600,14 @@ export const agentsApi = {
   updateSchedule: (agent_key, data) => api.put(`/agents/schedules/${agent_key}`, data || {}),
   getTestScenarios: () => api.get('/agents/test-center/scenarios'),
   runTestCenter: (agent_key = 'all') => api.post('/agents/test-center/run', { agent_key }),
+  getHotLeads: (params) => api.get('/agents/hot-leads', { params }),
+  runDailyBrief: () => api.post('/agents/daily-brief/run'),
+};
+
+export const pushApi = {
+  getPublicKey: () => api.get('/push/public-key'),
+  getStatus: (endpoint) => api.get('/push/status', { params: endpoint ? { endpoint } : {} }),
+  subscribe: (subscription) => api.post('/push/subscribe', { subscription }),
+  unsubscribe: (endpoint) => api.post('/push/unsubscribe', { endpoint }),
+  test: () => api.post('/push/test'),
 };
