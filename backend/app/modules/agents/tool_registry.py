@@ -11,12 +11,12 @@ from urllib.parse import urlencode
 from typing import Dict, Any, List, Optional
 
 from sqlalchemy.orm import Session
-from sqlalchemy import desc, text
+from sqlalchemy import desc
 
 from app.core.config import settings
 from app.modules.agents.models import AgentTask
 from app.modules.agents.prompts import AGENT_PROFILES
-from app.modules.crm.models import Customer, CustomerContact, CustomerFleetVehicle
+from app.modules.crm.models import Customer, CustomerFleetVehicle
 from app.modules.crm.service import CRMService
 from app.modules.crm.vip_outreach_service import (
     clean_phone_10,

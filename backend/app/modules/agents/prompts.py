@@ -2,7 +2,7 @@
 8 Ajan için ayrılmış System Prompt tanımları, yetkili tool listeleri ve güvenlik sınırları.
 """
 
-from typing import Dict, Any, List
+from typing import Dict, Any
 
 STANDARD_OUTPUT_CONTRACT = """
 ZORUNLU ÇIKTI FORMATI (yalnızca geçerli JSON döndür):
@@ -150,5 +150,3 @@ AGENT_PROFILES: Dict[str, Dict[str, Any]] = {
         ),
     },
 }
-
-AGENT_ORDER: List[str] = ["kaan", "selin", "deniz", "emre", "kerem", "buse", "merve", "hakan"]

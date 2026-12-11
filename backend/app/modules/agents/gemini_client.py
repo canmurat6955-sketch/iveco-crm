@@ -9,7 +9,6 @@ Destekler:
 - GEMINI_API_KEY eksik/kota dolu olduğunda sahte başarı ÜRETMEDEN gerçek backend tool'larını çalıştıran Deterministik Tool-Backed Fallback
 """
 
-from datetime import datetime
 import json
 import re
 import time
@@ -30,23 +29,6 @@ MODEL_PRICING_PER_1M: Dict[str, Tuple[float, float]] = {
     "gemini-2.5-pro": (1.25, 10.00),
     "gemini-2.0-flash": (0.10, 0.40),
 }
-
-REQUIRED_OUTPUT_KEYS = (
-    "task_id",
-    "agent_id",
-    "status",
-    "summary",
-    "records_found",
-    "records_created",
-    "records_updated",
-    "evidence",
-    "source_references",
-    "confidence",
-    "next_agent",
-    "approval_required",
-    "errors",
-)
-
 
 class GeminiAPIError(Exception):
     """7 ayrı hata sınıfını taşıyan yapısal Gemini hatası."""
