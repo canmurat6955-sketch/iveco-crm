@@ -1,6 +1,9 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { IVECO_PRICING_CATALOG, getVehicleSticker } from '../../../data/ivecoPricingCatalog';
 import { calculatePartnerVehiclePricing } from '../../../data/partnerProtocols';
+import { BANK_LIST } from '../../../data/bankCampaigns';
+
+const PARTNER_BANK_NAMES = BANK_LIST.filter(b => b.id !== 'diger_yok').map(b => b.shortName).join(', ');
 import { fetchTcmbEurRate } from '../../../api/client';
 import { openWhatsAppChat, openWhatsAppPartnerShare } from '../../../utils/openExternal';
 import { FiTruck, FiSearch, FiFilter, FiCheck, FiMessageSquare, FiExternalLink, FiDollarSign, FiTag, FiCamera } from 'react-icons/fi';
@@ -784,7 +787,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
     const bankQuery = lockedBank ? `&bank=${lockedBank.id}` : '';
     const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_ortak_muhasebe_hesap${bankQuery}`;
-    const bankNameLabel = lockedBank ? lockedBank.name : 'IVECO anlaşmalı banka (Kuveyt Türk / Albaraka / Garanti / TEB)';
+    const bankNameLabel = lockedBank ? lockedBank.name : `IVECO anlaşmalı banka (${PARTNER_BANK_NAMES})`;
 
     let priceBlock = '';
     if (vehicle.isCustomPrice) {
@@ -3404,7 +3407,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             <strong style={{ color: isZeroInterestEligible ? '#4ade80' : '#fde047' }}>
                               {isZeroInterestEligible
                                 ? '%0 faiz / kâr payı (sübvansiyonlu)'
-                                : `Aylık %${appliedTlRatePct.toFixed(2)} (Kuveyt Türk / Albaraka / Garanti / TEB)`}
+                                : `Aylık %${appliedTlRatePct.toFixed(2)} (${PARTNER_BANK_NAMES})`}
                             </strong>
                           </div>
                         )}
