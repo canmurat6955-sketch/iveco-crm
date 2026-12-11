@@ -1444,9 +1444,9 @@ export default function DiscoveryList() {
       {showTenderModal && (
         <div className="modal-overlay">
           <div className="modal animate-in" style={{ maxWidth: 550 }}>
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Yeni kamu / belediye ihalesi kaydet</h3>
-              <button className="btn-icon" onClick={() => setShowTenderModal(false)}><FiX size={18} /></button>
+            <div className="flex justify-between items-center mb-4" style={{ gap: 12 }}>
+              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)', flex: 1, minWidth: 0, margin: 0 }}>Yeni kamu / belediye ihalesi kaydet</h3>
+              <button className="btn-icon" style={{ flexShrink: 0 }} onClick={() => setShowTenderModal(false)}><FiX size={18} /></button>
             </div>
             <form onSubmit={handleCreateTender} className="flex flex-col gap-3">
               <div>
@@ -1518,9 +1518,9 @@ export default function DiscoveryList() {
       {showReferralModal && (
         <div className="modal-overlay">
           <div className="modal animate-in" style={{ maxWidth: 500 }}>
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Üst yapıcıdan gelen müşteri talebi</h3>
-              <button className="btn-icon" onClick={() => setShowReferralModal(false)}><FiX size={18} /></button>
+            <div className="flex justify-between items-center mb-4" style={{ gap: 12 }}>
+              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)', flex: 1, minWidth: 0, margin: 0 }}>Üst yapıcıdan gelen müşteri talebi</h3>
+              <button className="btn-icon" style={{ flexShrink: 0 }} onClick={() => setShowReferralModal(false)}><FiX size={18} /></button>
             </div>
             <form onSubmit={handleCreateReferral} className="flex flex-col gap-3">
               <div>
@@ -1581,9 +1581,9 @@ export default function DiscoveryList() {
       {showBbModal && (
         <div className="modal-overlay">
           <div className="modal animate-in" style={{ maxWidth: 500 }}>
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Yeni üst yapıcı (kasacı) ekle</h3>
-              <button className="btn-icon" onClick={() => setShowBbModal(false)}><FiX size={18} /></button>
+            <div className="flex justify-between items-center mb-4" style={{ gap: 12 }}>
+              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)', flex: 1, minWidth: 0, margin: 0 }}>Yeni üst yapıcı (kasacı) ekle</h3>
+              <button className="btn-icon" style={{ flexShrink: 0 }} onClick={() => setShowBbModal(false)}><FiX size={18} /></button>
             </div>
             <form onSubmit={handleCreateBodybuilder} className="flex flex-col gap-3">
               <div>
