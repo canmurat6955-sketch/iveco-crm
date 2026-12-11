@@ -3404,7 +3404,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         {remainingAfterTradeIn > 0 && (
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.69rem', color: '#cbd5e1' }}>
                             <span>IVECO kampanya oranı:</span>
-                            <strong style={{ color: isZeroInterestEligible ? '#4ade80' : '#fde047' }}>
+                            <strong style={{ color: isZeroInterestEligible ? '#4ade80' : '#fde047', textAlign: 'right', marginLeft: '8px' }}>
                               {isZeroInterestEligible
                                 ? '%0 faiz / kâr payı (sübvansiyonlu)'
                                 : `Aylık %${appliedTlRatePct.toFixed(2)} (${PARTNER_BANK_NAMES})`}
