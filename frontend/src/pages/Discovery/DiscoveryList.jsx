@@ -144,7 +144,7 @@ export default function DiscoveryList() {
     district: '',
     category: 'Temizlik & Çöp',
     estimated_vehicles: 8,
-    suggested_iveco_model: 'Iveco Daily 70C18 Çöp Kasası',
+    suggested_iveco_model: 'Iveco Daily 70C18 çöp kasası',
     contractor_name: '',
     contractor_phone: '',
     contractor_contact: '',
@@ -784,7 +784,7 @@ export default function DiscoveryList() {
                 {scrapingLiveTenders ? 'İlanlar taranıyor...' : 'İlan.gov.tr canlı ihale tara'}
               </button>
               <button className="btn btn-primary btn-sm" onClick={() => setShowTenderModal(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <FiPlus size={16} /> + Yeni ihale kaydet
+                <FiPlus size={16} /> Yeni ihale kaydet
               </button>
             </div>
           </div>
@@ -907,7 +907,7 @@ export default function DiscoveryList() {
                 <p className="text-xs text-muted">Kasacı ve frigo ustalarının yönlendirdiği sıcak şasi müşterileri</p>
               </div>
               <button className="btn btn-primary btn-sm" onClick={() => setShowReferralModal(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <FiPlus size={16} /> + Yeni müşteri talebi gir
+                <FiPlus size={16} /> Yeni müşteri talebi gir
               </button>
             </div>
 
@@ -981,7 +981,7 @@ export default function DiscoveryList() {
               ) : (
                 <div className="empty-state">
                   <FiInfo size={24} style={{ marginBottom: 8 }} />
-                  <p>Seçili il için henüz üst yapıcı yönlendirmesi bulunmuyor. Yeni müşteri talebi geldiğinde yukarıdaki "+ Yeni müşteri talebi gir" butonunu kullanabilirsiniz.</p>
+                  <p>Seçili il için henüz üst yapıcı yönlendirmesi bulunmuyor. Yeni müşteri talebi geldiğinde yukarıdaki "Yeni müşteri talebi gir" butonunu kullanabilirsiniz.</p>
                 </div>
               )}
             </div>
@@ -995,7 +995,7 @@ export default function DiscoveryList() {
                 <p className="text-xs text-muted">Bölgedeki frigo, damper, kurtarıcı ve vinç montajcıları</p>
               </div>
               <button className="btn btn-secondary btn-sm" onClick={() => setShowBbModal(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <FiPlus size={16} /> + Yeni kasacı ekle
+                <FiPlus size={16} /> Yeni kasacı ekle
               </button>
             </div>
 
@@ -1031,7 +1031,7 @@ export default function DiscoveryList() {
             ) : (
               <div className="card glass-card empty-state">
                 <FiTool size={24} style={{ marginBottom: 8 }} />
-                <p>Seçili il için kayıtlı üst yapıcı / kasacı partneri bulunmuyor. Yeni bir usta veya karoser atölyesi kaydetmek için yukarıdaki "+ Yeni kasacı ekle" butonuna tıklayabilirsiniz.</p>
+                <p>Seçili il için kayıtlı üst yapıcı / kasacı partneri bulunmuyor. Yeni bir usta veya karoser atölyesi kaydetmek için yukarıdaki "Yeni kasacı ekle" butonuna tıklayabilirsiniz.</p>
               </div>
             )}
           </div>
@@ -1443,7 +1443,7 @@ export default function DiscoveryList() {
       {/* ── MODAL: YENİ İHALE EKLE ────────────────────────────────────────── */}
       {showTenderModal && (
         <div className="modal-overlay">
-          <div className="modal-content glass-card animate-in" style={{ maxWidth: 550 }}>
+          <div className="modal animate-in" style={{ maxWidth: 550 }}>
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Yeni kamu / belediye ihalesi kaydet</h3>
               <button className="btn-icon" onClick={() => setShowTenderModal(false)}><FiX size={18} /></button>
@@ -1455,7 +1455,7 @@ export default function DiscoveryList() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted">İhale Kayıt No (İKN)</label>
+                  <label className="text-xs font-semibold text-muted">İhale kayıt no (İKN)</label>
                   <input className="form-input" placeholder="Örn: 2026/145892" value={newTender.tender_number} onChange={e => setNewTender({ ...newTender, tender_number: e.target.value })} />
                 </div>
                 <div>
@@ -1465,7 +1465,7 @@ export default function DiscoveryList() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted">Şehir (Hedef 9 İl) *</label>
+                  <label className="text-xs font-semibold text-muted">Şehir (hedef 9 il) *</label>
                   <select className="form-select" value={newTender.city} onChange={e => setNewTender({ ...newTender, city: e.target.value })}>
                     {ALLOWED_PROVINCES.map(p => (
                       <option key={p} value={p}>{p}</option>
@@ -1517,7 +1517,7 @@ export default function DiscoveryList() {
       {/* ── MODAL: YENİ MÜŞTERİ TALEBİ (REFERRAL) ─────────────────────────── */}
       {showReferralModal && (
         <div className="modal-overlay">
-          <div className="modal-content glass-card animate-in" style={{ maxWidth: 500 }}>
+          <div className="modal animate-in" style={{ maxWidth: 500 }}>
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Üst yapıcıdan gelen müşteri talebi</h3>
               <button className="btn-icon" onClick={() => setShowReferralModal(false)}><FiX size={18} /></button>
@@ -1548,7 +1548,7 @@ export default function DiscoveryList() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted">Şehir (Hedef 9 İl)</label>
+                  <label className="text-xs font-semibold text-muted">Şehir (hedef 9 il)</label>
                   <select className="form-select" value={newReferral.city} onChange={e => setNewReferral({ ...newReferral, city: e.target.value })}>
                     {ALLOWED_PROVINCES.map(p => (
                       <option key={p} value={p}>{p}</option>
@@ -1580,9 +1580,9 @@ export default function DiscoveryList() {
       {/* ── MODAL: YENİ ÜST YAPICI EKLE ─────────────────────────────────── */}
       {showBbModal && (
         <div className="modal-overlay">
-          <div className="modal-content glass-card animate-in" style={{ maxWidth: 500 }}>
+          <div className="modal animate-in" style={{ maxWidth: 500 }}>
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Yeni Üst Yapıcı (Kasacı) Ekle</h3>
+              <h3 className="text-lg font-bold" style={{ color: 'var(--text-heading)' }}>Yeni üst yapıcı (kasacı) ekle</h3>
               <button className="btn-icon" onClick={() => setShowBbModal(false)}><FiX size={18} /></button>
             </div>
             <form onSubmit={handleCreateBodybuilder} className="flex flex-col gap-3">
@@ -1602,7 +1602,7 @@ export default function DiscoveryList() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-muted">Şehir (Hedef 9 İl) *</label>
+                  <label className="text-xs font-semibold text-muted">Şehir (hedef 9 il) *</label>
                   <select className="form-select" value={newBb.city} onChange={e => setNewBb({ ...newBb, city: e.target.value })}>
                     {ALLOWED_PROVINCES.map(p => (
                       <option key={p} value={p}>{p}</option>
