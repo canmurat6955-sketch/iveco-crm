@@ -2777,9 +2777,17 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       flexWrap: 'wrap'
                     }}>
                       {vatShieldTl > 0 ? (
-                        <span style={{ fontSize: '11px', color: '#fcd34d', fontWeight: 800 }}>
-                          Vergiden düşülen %20 KDV: ~{vatShieldTl.toLocaleString('tr-TR')} TL
-                        </span>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0 }}>
+                          <span style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 800 }}>
+                            KDV'yi geri aldığınızda size net maliyeti:
+                          </span>
+                          <span style={{ fontSize: isMobileView ? '1.12rem' : '1.06rem', color: '#fde047', fontWeight: 900, lineHeight: 1.2 }}>
+                            ~{Math.round(effectiveTlPrice - vatShieldTl).toLocaleString('tr-TR')} TL
+                          </span>
+                          <span style={{ fontSize: '10.5px', color: '#94a3b8', fontWeight: 700 }}>
+                            %20 KDV (~{vatShieldTl.toLocaleString('tr-TR')} TL) vergiden düşülür • KDV mükellefi firmalar için
+                          </span>
+                        </div>
                       ) : (
                         <span style={{ fontSize: '11px', color: '#93c5fd', fontWeight: 700 }}>
                           TCMB Kur: 1 € = {tcmbEurRate.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} TL
@@ -2796,8 +2804,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           fontSize: '0.69rem',
                           fontWeight: 800,
                           cursor: 'pointer',
-                          padding: isMobileView ? '0 4px' : 0,
-                          minHeight: isMobileView ? '44px' : undefined
+                          padding: '0 4px',
+                          minHeight: '44px'
                         }}
                       >
                         {isDetailOpen ? 'Detayı gizle ▴' : 'Teknik & KDV detayı ▾'}
@@ -3693,7 +3701,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         <button
                           type="button"
                           onClick={() => onOpenBodyworkGallery(vehicle.model)}
-                          style={{ background: 'transparent', border: 'none', color: '#38bdf8', fontSize: '11px', fontWeight: 900, cursor: 'pointer', padding: '6px 0', minHeight: '32px' }}
+                          style={{ background: 'transparent', border: 'none', color: '#38bdf8', fontSize: '11px', fontWeight: 900, cursor: 'pointer', padding: '6px 4px', minHeight: '44px' }}
                         >
                           Tümü ({all.length}) ›
                         </button>
@@ -3830,7 +3838,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     border: '1px solid rgba(16, 185, 129, 0.42)',
                     borderRadius: '8px',
                     padding: '7px 8px',
-                    minHeight: isMobileView ? '44px' : undefined,
+                    minHeight: '44px',
                     fontSize: '11px',
                     fontWeight: 800,
                     cursor: 'pointer',

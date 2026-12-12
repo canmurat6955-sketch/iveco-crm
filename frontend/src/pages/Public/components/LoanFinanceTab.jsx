@@ -200,6 +200,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             type="button"
             onClick={() => setCurrencyMode('TRY')}
             style={{
+              minHeight: '44px',
               background: currencyMode === 'TRY' ? '#0284c7' : 'transparent',
               color: currencyMode === 'TRY' ? '#fff' : '#94a3b8',
               border: 'none',
@@ -221,6 +222,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             type="button"
             onClick={() => setCurrencyMode('EUR')}
             style={{
+              minHeight: '44px',
               background: currencyMode === 'EUR' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'transparent',
               color: currencyMode === 'EUR' ? '#fff' : '#94a3b8',
               border: 'none',
@@ -536,6 +538,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                 type="button"
                 onClick={() => handleWhatsAppLoan()}
                 style={{
+                  minHeight: '44px',
                   background: '#22c55e',
                   color: '#fff',
                   border: 'none',
@@ -572,6 +575,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                       type="button"
                       onClick={() => setSelectedVehicleCategory(cat.id)}
                       style={{
+                        minHeight: '44px',
                         background: isSel ? 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' : 'rgba(35, 58, 94, 0.85)',
                         border: isSel ? '1px solid #38bdf8' : '1px solid rgba(148, 163, 184, 0.25)',
                         color: isSel ? '#fff' : '#e2e8f0',
@@ -603,6 +607,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                       type="button"
                       onClick={() => setCampaignTypeFilter(f.id)}
                       style={{
+                        minHeight: '44px',
                         background: isSel ? 'linear-gradient(135deg, #059669 0%, #10b981 100%)' : 'rgba(35, 58, 94, 0.85)',
                         border: isSel ? '1.5px solid #4ade80' : '1px solid rgba(148, 163, 184, 0.28)',
                         color: '#ffffff',
@@ -650,6 +655,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                     }
                   }}
                   style={{
+                    minHeight: '44px',
                     background: '#f59e0b',
                     color: '#0f172a',
                     border: 'none',
@@ -745,6 +751,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                             }
                           }}
                           style={{
+                            minHeight: '44px',
                             background: 'rgba(34, 197, 94, 0.15)',
                             border: '1px solid rgba(34, 197, 94, 0.35)',
                             color: '#4ade80',

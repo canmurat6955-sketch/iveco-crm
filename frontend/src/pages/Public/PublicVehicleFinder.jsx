@@ -2628,6 +2628,7 @@ ${sig}`
               <a
                 href={`tel:${SALES_REP.phoneClean}`}
                 style={{
+                  minHeight: '44px',
                   background: '#0284c7',
                   color: '#fff',
                   borderRadius: '20px',
@@ -2649,6 +2650,7 @@ ${sig}`
                 type="button"
                 onClick={handleDirectWhatsApp}
                 style={{
+                  minHeight: '44px',
                   background: '#22c55e',
                   color: '#fff',
                   border: 'none',
@@ -2671,6 +2673,7 @@ ${sig}`
                 type="button"
                 onClick={handleDirectEmail}
                 style={{
+                  minHeight: '44px',
                   background: 'rgba(56, 189, 248, 0.15)',
                   color: '#38bdf8',
                   border: '1px solid rgba(56, 189, 248, 0.35)',
@@ -2693,6 +2696,7 @@ ${sig}`
                 type="button"
                 onClick={handleDownloadVCard}
                 style={{
+                  minHeight: '44px',
                   background: 'rgba(245, 158, 11, 0.15)',
                   color: '#fbbf24',
                   border: '1px solid rgba(245, 158, 11, 0.4)',
@@ -3000,6 +3004,7 @@ ${sig}`
               recordCustomerFootprint('Banka Özel Linki', `${lockedBank.name} Kredi Tablosu Açıldı`, 'Banka Özel Banner');
             }}
             style={{
+              minHeight: '44px',
               background: lockedBank.color || '#10b981',
               color: '#020617',
               border: 'none',
@@ -3036,6 +3041,7 @@ ${sig}`
             recordCustomerFootprint('Başlangıç Kutusu', '2026 Fiyat Listesi', 'Hızlı Başlangıç');
           }}
           style={{
+            minHeight: '44px',
             padding: isMobileView ? '10px 8px' : '11px 14px',
             borderRadius: '8px',
             background: activeMainTab === 'fiyatlar'
@@ -3063,6 +3069,7 @@ ${sig}`
             recordCustomerFootprint('Başlangıç Kutusu', lockedBank ? `${lockedBank.name} Kredi Tablosu` : 'Banka Kredi & Taksit Tablosu', 'Hızlı Başlangıç');
           }}
           style={{
+            minHeight: '44px',
             padding: isMobileView ? '10px 8px' : '11px 14px',
             borderRadius: '8px',
             background: activeMainTab === 'krediler'
@@ -4673,6 +4680,7 @@ ${sig}`
             type="button"
             onClick={() => setShowBodyworkGallery(prev => !prev)}
             style={{
+              minHeight: '44px',
               width: '100%',
               background: showBodyworkGallery ? 'rgba(2, 132, 199, 0.3)' : 'rgba(15, 28, 50, 0.85)',
               border: showBodyworkGallery ? '1.5px solid #38bdf8' : '1px solid rgba(125, 211, 252, 0.28)',
@@ -4695,6 +4703,7 @@ ${sig}`
             type="button"
             onClick={() => setShowSmartHub(prev => !prev)}
             style={{
+              minHeight: '44px',
               width: '100%',
               background: showSmartHub ? 'rgba(245, 158, 11, 0.25)' : 'rgba(15, 28, 50, 0.85)',
               border: showSmartHub ? '1.5px solid #f59e0b' : '1px solid rgba(251, 191, 36, 0.3)',
