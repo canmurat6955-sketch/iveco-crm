@@ -336,6 +336,10 @@ const STEP_GRID_MOBILE_CSS = `
 
 export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery, onLeavePhone, knownPhone = '' }) {
   const hasGroupRestriction = Array.isArray(allowedGroups) && allowedGroups.length > 0;
+  // Katılım bankası linkinde (Kuveyt Türk / Albaraka / Vakıf Katılım) "faiz" değil "kâr payı" yazılır.
+  const isParticipationBank = !!lockedBank && ['kuveyt_turk', 'albaraka', 'vakif_katilim'].includes(lockedBank.id);
+  const zeroRateWord = isParticipationBank ? '%0 kâr payı' : '%0 faiz';
+  const zeroRateBoth = isParticipationBank ? '%0 kâr payı' : '%0 faiz / kâr payı';
   const [selectedCategory, setSelectedCategory] = useState(() =>
     resolveDefaultCategory(hasGroupRestriction, allowedGroups, initialSector)
   );
@@ -721,7 +725,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       monthlyPayment = Math.round(remainingPrincipal / term);
       isZeroInterest = true;
       appliedRatePct = 0;
-      rateExplain = '%0 faiz / kâr payı (IVECO sübvansiyonlu resmi kampanya)';
+      rateExplain = `${zeroRateBoth} (IVECO sübvansiyonlu resmi kampanya)`;
     } else {
       // IVECO Kasım 2026 Resmi Banka Tablosu Kademeli Sübvansiyon Oranları (Kuveyt Türk / Albaraka / Garanti / TEB)
       if (term <= 12) {
@@ -886,7 +890,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           `• Toplam geri ödeme: ~€${(calcDetails.eurTotal || 0).toLocaleString('tr-TR')}`;
       } else if (remainingAfterTradeIn > 0) {
         const graceText = activeGrace === 6 ? 'İlk 6 ay 0 TL ödemesiz + ' : '';
-        const rateText = activeRatePct === 0 ? '%0 faiz / kâr payı (sübvansiyonlu)' : `Aylık %${activeRatePct.toFixed(2)}`;
+        const rateText = activeRatePct === 0 ? `${zeroRateBoth} (sübvansiyonlu)` : `Aylık %${activeRatePct.toFixed(2)}`;
         loanBlock =
           `\n\nTakas ve kredi ödeme planı\n` +
           `• Finansman Kurumu: ${bankNameLabel}\n` +
@@ -1347,7 +1351,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   padding: isMobileView ? '5px 8px' : '6px 12px'
                 }}>
                   <div style={{ fontSize: '11px', color: '#6ee7b7', fontWeight: 800 }}>
-                    {tradeInCalc.graceMonths === 6 ? `6 ay erteleme + ${tradeInCalc.term} taksit` : `${tradeInCalc.term} ay taksit`} {tradeInCalc.isZeroInterest ? '(%0 faiz)' : `(%${tradeInCalc.appliedRatePct.toFixed(2)})`}
+                    {tradeInCalc.graceMonths === 6 ? `6 ay erteleme + ${tradeInCalc.term} taksit` : `${tradeInCalc.term} ay taksit`} {tradeInCalc.isZeroInterest ? `(${zeroRateWord})` : `(%${tradeInCalc.appliedRatePct.toFixed(2)})`}
                   </div>
                   <div style={{ fontSize: isMobileView ? '0.9rem' : '1.02rem', fontWeight: 900, color: '#34d399' }}>
                     {tradeInCalc.remainingPrincipal > 0 ? `~${tradeInCalc.monthlyPayment.toLocaleString('tr-TR')} TL/Ay` : 'Kredi yok'}
@@ -1727,7 +1731,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         maxWidth: '100%',
                         marginTop: '1px'
                       }}>
-                        %0 faizle ayda {zeroRateMonthlyText(...CATEGORY_ZERO_RATE_SEGMENT[cat.id])}
+                        {isParticipationBank ? '%0 kâr payıyla' : '%0 faizle'} ayda {zeroRateMonthlyText(...CATEGORY_ZERO_RATE_SEGMENT[cat.id])}
                       </span>
                     )}
                   </div>
@@ -2854,7 +2858,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           }}
                         >
                           <span style={{ fontSize: isMobileView ? '1.02rem' : '0.98rem', fontWeight: 900, color: '#4ade80' }}>
-                            %0 faizle ayda {zeroRateMonthlyText(vehicle.segment, vehicle.currency)}
+                            {isParticipationBank ? '%0 kâr payıyla' : '%0 faizle'} ayda {zeroRateMonthlyText(vehicle.segment, vehicle.currency)}
                           </span>
                           <span style={{ fontSize: '11px', fontWeight: 700, color: '#cbd5e1' }}>
                             {capText} {isEurVeh ? 'Euro kredisi' : 'kredi'} × 12 ay • kalanı peşin veya takasla • hesabı aç ›
@@ -3517,7 +3521,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               border: inlineGraceMonths === 0 ? '1.5px solid #38bdf8' : '1px solid rgba(255,255,255,0.12)'
                             }}
                           >
-                            Hemen başlasın (%0 faiz avantajı)
+                            Hemen başlasın ({zeroRateWord} avantajı)
                           </button>
                           <button
                             type="button"
@@ -3623,7 +3627,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             <span>IVECO kampanya oranı:</span>
                             <strong style={{ color: isZeroInterestEligible ? '#4ade80' : '#fde047', textAlign: 'right', marginLeft: '8px' }}>
                               {isZeroInterestEligible
-                                ? '%0 faiz / kâr payı (sübvansiyonlu)'
+                                ? `${zeroRateBoth} (sübvansiyonlu)`
                                 : `Aylık %${appliedTlRatePct.toFixed(2)} (${PARTNER_BANK_NAMES})`}
                             </strong>
                           </div>
@@ -3646,7 +3650,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           <span style={{ fontSize: '12px', fontWeight: 900, color: '#6ee7b7' }}>
                             {inlineGraceMonths === 6
                               ? `7. Aydan itibaren (${activeTerm} taksit):`
-                              : `${activeTerm} ay aylık taksit ${isZeroInterestEligible ? '(%0 Faiz!)' : ''}:`}
+                              : `${activeTerm} ay aylık taksit ${isZeroInterestEligible ? (isParticipationBank ? '(%0 Kâr Payı!)' : '(%0 Faiz!)') : ''}:`}
                           </span>
                           <span style={{ fontSize: '16px', fontWeight: 900, color: '#4ade80' }}>
                             {remainingAfterTradeIn > 0 ? `~${monthlyPaymentEst.toLocaleString('tr-TR')} TL/Ay` : 'Kredi yok'}
@@ -4071,18 +4075,18 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           return pp ? pp.finalCash : (item.cashPrice || item.campaignPrice || fallback);
         };
         const summaryRows = [
-          { label: 'Daily 35S16 / 35C16 şasi (B ehliyet)', gross: getCatalogPrice('daily-35s16-3450-h', 1925000), campaign: `${bankTag}800.000 TL • 8 ay %0 faiz (100.000 ₺/ay)` },
-          { label: 'Daily 35S16 Panelvan (12m³ - 16m³)', gross: getCatalogPrice('daily-35s16-van-3520l-h2', 2150000), campaign: `${bankTag}800.000 TL • 8 ay %0 faiz (100.000 ₺/ay)` },
-          { label: 'Daily 70C16 / 72C16 şasi (7.2 ton)', gross: getCatalogPrice('daily-70c16-3750-klima', 2390000), campaign: `${bankTag}1.000.000 TL • 12 ay %0 faiz (83.333 ₺/ay)` },
-          { label: 'Eurocargo 150E21 / 160E32 şasi', gross: getCatalogPrice('eurocargo-mlc-150e21-4185', 4080000), campaign: lockedBank ? `${lockedBank.name} özel ticari kredisi` : 'Anlaşmalı banka & katılım kredisi' },
+          { label: 'Daily 35S16 / 35C16 şasi (B ehliyet)', gross: getCatalogPrice('daily-35s16-3450-h', 1925000), campaign: `${bankTag}800.000 TL • 8 ay ${zeroRateWord} (100.000 ₺/ay)` },
+          { label: 'Daily 35S16 Panelvan (12m³ - 16m³)', gross: getCatalogPrice('daily-35s16-van-3520l-h2', 2150000), campaign: `${bankTag}800.000 TL • 8 ay ${zeroRateWord} (100.000 ₺/ay)` },
+          { label: 'Daily 70C16 / 72C16 şasi (7.2 ton)', gross: getCatalogPrice('daily-70c16-3750-klima', 2390000), campaign: `${bankTag}1.000.000 TL • 12 ay ${zeroRateWord} (83.333 ₺/ay)` },
+          { label: 'Eurocargo 150E21 / 160E32 şasi', gross: getCatalogPrice('eurocargo-mlc-150e21-4185', 4080000), campaign: lockedBank ? `${lockedBank.name} özel ticari ${isParticipationBank ? 'finansmanı' : 'kredisi'}` : 'Anlaşmalı banka & katılım kredisi' },
           { label: 'T-Way 12 teker beton mikseri (8x4)', gross: getCatalogPrice('tway-ad410t46-8x4', 5750000), campaign: `${bankTag}5.750.000 TL nakit / 6.075.000 TL liste` },
           { label: 'T-Way 12 teker hafriyat damper (8x4)', gross: getCatalogPrice('tway-ad410t54-8x4', 5850000), campaign: `${bankTag}5.850.000 TL nakit / 6.175.000 TL liste` },
           { label: 'S-Way 500 / 580 4x2 Çekici (Euro)', gross: Math.round(123000 * tcmbEurRate), campaign: lockedBank ? `${lockedBank.name} filo finansmanı` : 'İhracatçı Euro & TL filo finansmanı' }
         ];
 
         const activeLoanShareSummary = selectedModalVeh?.segment === 'Daily 35'
-          ? '800.000 TL 8 ay %0 faiz (100.000 TL/ay)'
-          : '1.000.000 TL 12 ay %0 faiz (83.333 TL/ay)';
+          ? `800.000 TL 8 ay ${zeroRateWord} (100.000 TL/ay)`
+          : `1.000.000 TL 12 ay ${zeroRateWord} (83.333 TL/ay)`;
 
         const handleShareFullTaxTable = () => {
           if (onTrackFootprint) {

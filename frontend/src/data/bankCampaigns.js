@@ -498,10 +498,10 @@ export const BANK_CAMPAIGNS = {
     "daily35": [
       {
         "id": "kt_35_800_6",
-        "title": "800.000 TL — 6 ay (%0 kar payı)",
+        "title": "800.000 TL — 6 ay (%0 kâr payı)",
         "principal": 800000,
         "term": 6,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 133333,
         "total": 800000,
@@ -510,10 +510,10 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_800_8",
-        "title": "800.000 TL — 8 ay (%0 kar payı)",
+        "title": "800.000 TL — 8 ay (%0 kâr payı)",
         "principal": 800000,
         "term": 8,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 100000,
         "total": 800000,
@@ -522,7 +522,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_1000_6",
-        "title": "1.000.000 TL — 6 ay (%0.01 kar payı)",
+        "title": "1.000.000 TL — 6 ay (%0.01 kâr payı)",
         "principal": 1000000,
         "term": 6,
         "rateLabel": "%0.01",
@@ -534,7 +534,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_800_12",
-        "title": "800.000 TL — 12 ay (%0.98 kar payı)",
+        "title": "800.000 TL — 12 ay (%0.98 kâr payı)",
         "principal": 800000,
         "term": 12,
         "rateLabel": "%0.98",
@@ -544,7 +544,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_800_24",
-        "title": "800.000 TL — 24 ay (%1.83 kar payı)",
+        "title": "800.000 TL — 24 ay (%1.83 kâr payı)",
         "principal": 800000,
         "term": 24,
         "rateLabel": "%1.83",
@@ -554,7 +554,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_1000_9",
-        "title": "1.000.000 TL — 9 ay (%0.96 kar payı)",
+        "title": "1.000.000 TL — 9 ay (%0.96 kâr payı)",
         "principal": 1000000,
         "term": 9,
         "rateLabel": "%0.96",
@@ -565,7 +565,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_1000_12",
-        "title": "1.000.000 TL — 12 ay (%1.49 kar payı)",
+        "title": "1.000.000 TL — 12 ay (%1.49 kâr payı)",
         "principal": 1000000,
         "term": 12,
         "rateLabel": "%1.49",
@@ -575,7 +575,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_1000_24",
-        "title": "1.000.000 TL — 24 ay (%2.11 kar payı)",
+        "title": "1.000.000 TL — 24 ay (%2.11 kâr payı)",
         "principal": 1000000,
         "term": 24,
         "rateLabel": "%2.11",
@@ -586,7 +586,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_1400_12",
-        "title": "1.400.000 TL — 12 ay (%2.07 kar payı)",
+        "title": "1.400.000 TL — 12 ay (%2.07 kâr payı)",
         "principal": 1400000,
         "term": 12,
         "rateLabel": "%2.07",
@@ -596,7 +596,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_1400_24",
-        "title": "1.400.000 TL — 24 ay (%2.43 kar payı)",
+        "title": "1.400.000 TL — 24 ay (%2.43 kâr payı)",
         "principal": 1400000,
         "term": 24,
         "rateLabel": "%2.43",
@@ -607,7 +607,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_2000_24",
-        "title": "2.000.000 TL — 24 ay (%2.67 kar payı)",
+        "title": "2.000.000 TL — 24 ay (%2.67 kâr payı)",
         "principal": 2000000,
         "term": 24,
         "rateLabel": "%2.67",
@@ -618,7 +618,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_2000_36",
-        "title": "2.000.000 TL — 36 ay (%2.76 kar payı)",
+        "title": "2.000.000 TL — 36 ay (%2.76 kâr payı)",
         "principal": 2000000,
         "term": 36,
         "rateLabel": "%2.76",
@@ -628,7 +628,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_grace_1000_24",
-        "title": "1.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.36 kar payı)",
+        "title": "1.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.36 kâr payı)",
         "principal": 1000000,
         "term": 24,
         "gracePeriod": 6,
@@ -643,7 +643,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_35_grace_2000_24",
-        "title": "2.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.76 kar payı)",
+        "title": "2.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.76 kâr payı)",
         "principal": 2000000,
         "term": 24,
         "gracePeriod": 6,
@@ -660,10 +660,10 @@ export const BANK_CAMPAIGNS = {
     "daily70": [
       {
         "id": "kt_70_1000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kar payı)",
+        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
         "principal": 1000000,
         "term": 12,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 83333,
         "total": 1000000,
@@ -672,10 +672,10 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_1250_9",
-        "title": "1.250.000 TL — 9 ay (%0 kar payı)",
+        "title": "1.250.000 TL — 9 ay (%0 kâr payı)",
         "principal": 1250000,
         "term": 9,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 138889,
         "total": 1250000,
@@ -684,10 +684,10 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_1500_6",
-        "title": "1.500.000 TL — 6 ay (%0 kar payı)",
+        "title": "1.500.000 TL — 6 ay (%0 kâr payı)",
         "principal": 1500000,
         "term": 6,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 250000,
         "total": 1500000,
@@ -696,7 +696,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_1000_24",
-        "title": "1.000.000 TL — 24 ay (%1.27 kar payı)",
+        "title": "1.000.000 TL — 24 ay (%1.27 kâr payı)",
         "principal": 1000000,
         "term": 24,
         "rateLabel": "%1.27",
@@ -706,7 +706,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_1500_12",
-        "title": "1.500.000 TL — 12 ay (%1.18 kar payı)",
+        "title": "1.500.000 TL — 12 ay (%1.18 kâr payı)",
         "principal": 1500000,
         "term": 12,
         "rateLabel": "%1.18",
@@ -716,7 +716,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_1500_24",
-        "title": "1.500.000 TL — 24 ay (%1.94 kar payı)",
+        "title": "1.500.000 TL — 24 ay (%1.94 kâr payı)",
         "principal": 1500000,
         "term": 24,
         "rateLabel": "%1.94",
@@ -727,7 +727,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_2000_24",
-        "title": "2.000.000 TL — 24 ay (%2.27 kar payı)",
+        "title": "2.000.000 TL — 24 ay (%2.27 kâr payı)",
         "principal": 2000000,
         "term": 24,
         "rateLabel": "%2.27",
@@ -738,7 +738,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_3000_24",
-        "title": "3.000.000 TL — 24 ay (%2.58 kar payı)",
+        "title": "3.000.000 TL — 24 ay (%2.58 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "rateLabel": "%2.58",
@@ -749,7 +749,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_3000_36",
-        "title": "3.000.000 TL — 36 ay (%2.70 kar payı)",
+        "title": "3.000.000 TL — 36 ay (%2.70 kâr payı)",
         "principal": 3000000,
         "term": 36,
         "rateLabel": "%2.70",
@@ -759,7 +759,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_grace_1500_24",
-        "title": "1.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.24 kar payı)",
+        "title": "1.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.24 kâr payı)",
         "principal": 1500000,
         "term": 24,
         "gracePeriod": 6,
@@ -774,7 +774,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_70_grace_3000_24",
-        "title": "3.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.70 kar payı)",
+        "title": "3.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.70 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "gracePeriod": 6,
@@ -791,10 +791,10 @@ export const BANK_CAMPAIGNS = {
     "eurocargo": [
       {
         "id": "kt_ec_1000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kar payı)",
+        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
         "principal": 1000000,
         "term": 12,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 83333,
         "total": 1000000,
@@ -803,10 +803,10 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_1250_9",
-        "title": "1.250.000 TL — 9 ay (%0 kar payı)",
+        "title": "1.250.000 TL — 9 ay (%0 kâr payı)",
         "principal": 1250000,
         "term": 9,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 138889,
         "total": 1250000,
@@ -815,10 +815,10 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_1500_6",
-        "title": "1.500.000 TL — 6 ay (%0 kar payı)",
+        "title": "1.500.000 TL — 6 ay (%0 kâr payı)",
         "principal": 1500000,
         "term": 6,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 250000,
         "total": 1500000,
@@ -827,7 +827,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_1000_24",
-        "title": "1.000.000 TL — 24 ay (%1.27 kar payı)",
+        "title": "1.000.000 TL — 24 ay (%1.27 kâr payı)",
         "principal": 1000000,
         "term": 24,
         "rateLabel": "%1.27",
@@ -837,7 +837,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_1500_12",
-        "title": "1.500.000 TL — 12 ay (%1.18 kar payı)",
+        "title": "1.500.000 TL — 12 ay (%1.18 kâr payı)",
         "principal": 1500000,
         "term": 12,
         "rateLabel": "%1.18",
@@ -847,7 +847,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_1500_24",
-        "title": "1.500.000 TL — 24 ay (%1.94 kar payı)",
+        "title": "1.500.000 TL — 24 ay (%1.94 kâr payı)",
         "principal": 1500000,
         "term": 24,
         "rateLabel": "%1.94",
@@ -858,7 +858,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_2000_24",
-        "title": "2.000.000 TL — 24 ay (%2.27 kar payı)",
+        "title": "2.000.000 TL — 24 ay (%2.27 kâr payı)",
         "principal": 2000000,
         "term": 24,
         "rateLabel": "%2.27",
@@ -869,7 +869,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_3000_24",
-        "title": "3.000.000 TL — 24 ay (%2.58 kar payı)",
+        "title": "3.000.000 TL — 24 ay (%2.58 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "rateLabel": "%2.58",
@@ -880,7 +880,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_3000_36",
-        "title": "3.000.000 TL — 36 ay (%2.70 kar payı)",
+        "title": "3.000.000 TL — 36 ay (%2.70 kâr payı)",
         "principal": 3000000,
         "term": 36,
         "rateLabel": "%2.70",
@@ -890,7 +890,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_grace_1500_24",
-        "title": "1.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.24 kar payı)",
+        "title": "1.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.24 kâr payı)",
         "principal": 1500000,
         "term": 24,
         "gracePeriod": 6,
@@ -905,7 +905,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "kt_ec_grace_3000_24",
-        "title": "3.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.70 kar payı)",
+        "title": "3.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.70 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "gracePeriod": 6,
@@ -924,10 +924,10 @@ export const BANK_CAMPAIGNS = {
     "daily35": [
       {
         "id": "alb_35_800_8",
-        "title": "800.000 TL — 8 ay (%0 kar payı)",
+        "title": "800.000 TL — 8 ay (%0 kâr payı)",
         "principal": 800000,
         "term": 8,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 100000,
         "total": 800000,
@@ -936,10 +936,10 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_35_1000_6",
-        "title": "1.000.000 TL — 6 ay (%0 kar payı)",
+        "title": "1.000.000 TL — 6 ay (%0 kâr payı)",
         "principal": 1000000,
         "term": 6,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 166667,
         "total": 1000000,
@@ -950,10 +950,10 @@ export const BANK_CAMPAIGNS = {
     "daily70": [
       {
         "id": "alb_70_1000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kar payı)",
+        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
         "principal": 1000000,
         "term": 12,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 83333,
         "total": 1000000,
@@ -962,10 +962,10 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_1500_6",
-        "title": "1.500.000 TL — 6 ay (%0 kar payı)",
+        "title": "1.500.000 TL — 6 ay (%0 kâr payı)",
         "principal": 1500000,
         "term": 6,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 250000,
         "total": 1500000,
@@ -974,7 +974,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_1000_24",
-        "title": "1.000.000 TL — 24 ay (%1.29 kar payı)",
+        "title": "1.000.000 TL — 24 ay (%1.29 kâr payı)",
         "principal": 1000000,
         "term": 24,
         "rateLabel": "%1.29",
@@ -984,7 +984,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_1500_12",
-        "title": "1.500.000 TL — 12 ay (%1.20 kar payı)",
+        "title": "1.500.000 TL — 12 ay (%1.20 kâr payı)",
         "principal": 1500000,
         "term": 12,
         "rateLabel": "%1.20",
@@ -994,7 +994,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_1500_24",
-        "title": "1.500.000 TL — 24 ay (%1.95 kar payı)",
+        "title": "1.500.000 TL — 24 ay (%1.95 kâr payı)",
         "principal": 1500000,
         "term": 24,
         "rateLabel": "%1.95",
@@ -1005,7 +1005,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_2000_24",
-        "title": "2.000.000 TL — 24 ay (%2.28 kar payı)",
+        "title": "2.000.000 TL — 24 ay (%2.28 kâr payı)",
         "principal": 2000000,
         "term": 24,
         "rateLabel": "%2.28",
@@ -1016,7 +1016,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_3000_24",
-        "title": "3.000.000 TL — 24 ay (%2.59 kar payı)",
+        "title": "3.000.000 TL — 24 ay (%2.59 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "rateLabel": "%2.59",
@@ -1027,7 +1027,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_3000_36",
-        "title": "3.000.000 TL — 36 ay (%2.71 kar payı)",
+        "title": "3.000.000 TL — 36 ay (%2.71 kâr payı)",
         "principal": 3000000,
         "term": 36,
         "rateLabel": "%2.71",
@@ -1037,7 +1037,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_4000_36",
-        "title": "4.000.000 TL — 36 ay (%2.82 kar payı)",
+        "title": "4.000.000 TL — 36 ay (%2.82 kâr payı)",
         "principal": 4000000,
         "term": 36,
         "rateLabel": "%2.82",
@@ -1047,7 +1047,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_70_grace_1500_24",
-        "title": "1.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.28 kar payı)",
+        "title": "1.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.28 kâr payı)",
         "principal": 1500000,
         "term": 24,
         "gracePeriod": 6,
@@ -1064,10 +1064,10 @@ export const BANK_CAMPAIGNS = {
     "eurocargo": [
       {
         "id": "alb_ec_1000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kar payı)",
+        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
         "principal": 1000000,
         "term": 12,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 83333,
         "total": 1000000,
@@ -1076,10 +1076,10 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_1500_6",
-        "title": "1.500.000 TL — 6 ay (%0 kar payı)",
+        "title": "1.500.000 TL — 6 ay (%0 kâr payı)",
         "principal": 1500000,
         "term": 6,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 250000,
         "total": 1500000,
@@ -1088,7 +1088,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_1000_24",
-        "title": "1.000.000 TL — 24 ay (%1.29 kar payı)",
+        "title": "1.000.000 TL — 24 ay (%1.29 kâr payı)",
         "principal": 1000000,
         "term": 24,
         "rateLabel": "%1.29",
@@ -1098,7 +1098,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_1500_12",
-        "title": "1.500.000 TL — 12 ay (%1.20 kar payı)",
+        "title": "1.500.000 TL — 12 ay (%1.20 kâr payı)",
         "principal": 1500000,
         "term": 12,
         "rateLabel": "%1.20",
@@ -1108,7 +1108,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_1500_24",
-        "title": "1.500.000 TL — 24 ay (%1.95 kar payı)",
+        "title": "1.500.000 TL — 24 ay (%1.95 kâr payı)",
         "principal": 1500000,
         "term": 24,
         "rateLabel": "%1.95",
@@ -1119,7 +1119,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_2000_24",
-        "title": "2.000.000 TL — 24 ay (%2.28 kar payı)",
+        "title": "2.000.000 TL — 24 ay (%2.28 kâr payı)",
         "principal": 2000000,
         "term": 24,
         "rateLabel": "%2.28",
@@ -1130,7 +1130,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_3000_24",
-        "title": "3.000.000 TL — 24 ay (%2.59 kar payı)",
+        "title": "3.000.000 TL — 24 ay (%2.59 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "rateLabel": "%2.59",
@@ -1141,7 +1141,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_3000_36",
-        "title": "3.000.000 TL — 36 ay (%2.71 kar payı)",
+        "title": "3.000.000 TL — 36 ay (%2.71 kâr payı)",
         "principal": 3000000,
         "term": 36,
         "rateLabel": "%2.71",
@@ -1151,7 +1151,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_4000_36",
-        "title": "4.000.000 TL — 36 ay (%2.82 kar payı)",
+        "title": "4.000.000 TL — 36 ay (%2.82 kâr payı)",
         "principal": 4000000,
         "term": 36,
         "rateLabel": "%2.82",
@@ -1161,7 +1161,7 @@ export const BANK_CAMPAIGNS = {
       },
       {
         "id": "alb_ec_grace_1500_24",
-        "title": "1.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.28 kar payı)",
+        "title": "1.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.28 kâr payı)",
         "principal": 1500000,
         "term": 24,
         "gracePeriod": 6,
@@ -2453,10 +2453,10 @@ export const BANK_CAMPAIGNS = {
     "daily35": [
       {
         "id": "vk_35_800_8",
-        "title": "800.000 TL — 8 ay (%0 kar payı — Vakıf Katılım 35C)",
+        "title": "800.000 TL — 8 ay (%0 kâr payı — Vakıf Katılım 35C)",
         "principal": 800000,
         "term": 8,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 100000,
         "total": 800000,
@@ -2467,10 +2467,10 @@ export const BANK_CAMPAIGNS = {
     "daily70": [
       {
         "id": "vk_70_1000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kar payı)",
+        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
         "principal": 1000000,
         "term": 12,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 83333,
         "total": 1000000,
@@ -2481,10 +2481,10 @@ export const BANK_CAMPAIGNS = {
     "eurocargo": [
       {
         "id": "vk_ec_1000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kar payı)",
+        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
         "principal": 1000000,
         "term": 12,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "rate": 0,
         "monthly": 83333,
         "total": 1000000,
@@ -3247,33 +3247,33 @@ export function getCampaignsForVehicleAndBank(modelKey = 'daily35', bankId = 'te
 export const EUR_LOAN_PRESETS = [
   {
     "id": "kuveyt_turk_h_eur_esit_60000_24",
-    "title": "€60.000 — 24 ay (%0 kar payı)",
+    "title": "€60.000 — 24 ay (%0 kâr payı)",
     "principal": 60000,
     "term": 24,
     "rate": 0,
-    "rateLabel": "%0 Faiz",
+    "rateLabel": "%0 Kâr Payı",
     "monthly": 2500,
     "total": 60000,
     "currency": "EUR",
-    "tag": "%0 faiz",
+    "tag": "%0 kâr payı",
     "bankId": "kuveyt_turk"
   },
   {
     "id": "kuveyt_turk_h_eur_esit_80000_12",
-    "title": "€80.000 — 12 ay (%0 kar payı)",
+    "title": "€80.000 — 12 ay (%0 kâr payı)",
     "principal": 80000,
     "term": 12,
     "rate": 0,
-    "rateLabel": "%0 Faiz",
+    "rateLabel": "%0 Kâr Payı",
     "monthly": 6667,
     "total": 80000,
     "currency": "EUR",
-    "tag": "%0 faiz",
+    "tag": "%0 kâr payı",
     "bankId": "kuveyt_turk"
   },
   {
     "id": "kuveyt_turk_h_eur_esit_80000_24",
-    "title": "€80.000 — 24 ay (%0.09 kar payı)",
+    "title": "€80.000 — 24 ay (%0.09 kâr payı)",
     "principal": 80000,
     "term": 24,
     "rate": 0.09,
@@ -3285,20 +3285,20 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "kuveyt_turk_h_eur_esit_100000_12",
-    "title": "€100.000 — 12 ay (%0 kar payı)",
+    "title": "€100.000 — 12 ay (%0 kâr payı)",
     "principal": 100000,
     "term": 12,
     "rate": 0,
-    "rateLabel": "%0 Faiz",
+    "rateLabel": "%0 Kâr Payı",
     "monthly": 8333,
     "total": 100000,
     "currency": "EUR",
-    "tag": "%0 faiz",
+    "tag": "%0 kâr payı",
     "bankId": "kuveyt_turk"
   },
   {
     "id": "kuveyt_turk_h_eur_esit_100000_24",
-    "title": "€100.000 — 24 ay (%0.19 kar payı)",
+    "title": "€100.000 — 24 ay (%0.19 kâr payı)",
     "principal": 100000,
     "term": 24,
     "rate": 0.19,
@@ -3310,7 +3310,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "kuveyt_turk_h_eur_esit_100000_36",
-    "title": "€100.000 — 36 ay (%0.32 kar payı)",
+    "title": "€100.000 — 36 ay (%0.32 kâr payı)",
     "principal": 100000,
     "term": 36,
     "rate": 0.32,
@@ -3322,20 +3322,20 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "kuveyt_turk_h_eur_esit_110000_12",
-    "title": "€110.000 — 12 ay (%0 kar payı)",
+    "title": "€110.000 — 12 ay (%0 kâr payı)",
     "principal": 110000,
     "term": 12,
     "rate": 0,
-    "rateLabel": "%0 Faiz",
+    "rateLabel": "%0 Kâr Payı",
     "monthly": 9167,
     "total": 110000,
     "currency": "EUR",
-    "tag": "%0 faiz",
+    "tag": "%0 kâr payı",
     "bankId": "kuveyt_turk"
   },
   {
     "id": "kuveyt_turk_h_eur_esit_120000_24",
-    "title": "€120.000 — 24 ay (%0.26 kar payı)",
+    "title": "€120.000 — 24 ay (%0.26 kâr payı)",
     "principal": 120000,
     "term": 24,
     "rate": 0.26,
@@ -3347,7 +3347,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "kuveyt_turk_h_eur_esit_130000_36",
-    "title": "€130.000 — 36 ay (%0.38 kar payı)",
+    "title": "€130.000 — 36 ay (%0.38 kâr payı)",
     "principal": 130000,
     "term": 36,
     "rate": 0.38,
@@ -3359,7 +3359,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "kuveyt_turk_h_eur_odemesiz_100000_24_g6",
-    "title": "€100.000 — 6 ay ödemesiz + 24 eşit taksit (%0.32 kar payı)",
+    "title": "€100.000 — 6 ay ödemesiz + 24 eşit taksit (%0.32 kâr payı)",
     "principal": 100000,
     "term": 24,
     "rate": 0.32,
@@ -3376,7 +3376,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "kuveyt_turk_h_eur_odemesiz_120000_36_g6",
-    "title": "€120.000 — 6 ay ödemesiz + 36 eşit taksit (%0.42 kar payı)",
+    "title": "€120.000 — 6 ay ödemesiz + 36 eşit taksit (%0.42 kâr payı)",
     "principal": 120000,
     "term": 36,
     "rate": 0.42,
@@ -3470,33 +3470,33 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "albaraka_h_eur_esit_100000_6",
-    "title": "€100.000 — 6 ay (%0 kar payı)",
+    "title": "€100.000 — 6 ay (%0 kâr payı)",
     "principal": 100000,
     "term": 6,
     "rate": 0,
-    "rateLabel": "%0 Faiz",
+    "rateLabel": "%0 Kâr Payı",
     "monthly": 16667,
     "total": 100000,
     "currency": "EUR",
-    "tag": "%0 faiz",
+    "tag": "%0 kâr payı",
     "bankId": "albaraka"
   },
   {
     "id": "albaraka_h_eur_esit_100000_12",
-    "title": "€100.000 — 12 ay (%0 kar payı)",
+    "title": "€100.000 — 12 ay (%0 kâr payı)",
     "principal": 100000,
     "term": 12,
     "rate": 0,
-    "rateLabel": "%0 Faiz",
+    "rateLabel": "%0 Kâr Payı",
     "monthly": 8333,
     "total": 100000,
     "currency": "EUR",
-    "tag": "%0 faiz",
+    "tag": "%0 kâr payı",
     "bankId": "albaraka"
   },
   {
     "id": "albaraka_h_eur_esit_100000_18",
-    "title": "€100.000 — 18 ay (%0.03 kar payı)",
+    "title": "€100.000 — 18 ay (%0.03 kâr payı)",
     "principal": 100000,
     "term": 18,
     "rate": 0.03,
@@ -3508,7 +3508,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "albaraka_h_eur_esit_100000_24",
-    "title": "€100.000 — 24 ay (%0.15 kar payı)",
+    "title": "€100.000 — 24 ay (%0.15 kâr payı)",
     "principal": 100000,
     "term": 24,
     "rate": 0.15,
@@ -3520,7 +3520,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "albaraka_h_eur_esit_100000_36",
-    "title": "€100.000 — 36 ay (%0.29 kar payı)",
+    "title": "€100.000 — 36 ay (%0.29 kâr payı)",
     "principal": 100000,
     "term": 36,
     "rate": 0.29,
@@ -3532,7 +3532,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "albaraka_h_eur_esit_100000_48",
-    "title": "€100.000 — 48 ay (%0.38 kar payı)",
+    "title": "€100.000 — 48 ay (%0.38 kâr payı)",
     "principal": 100000,
     "term": 48,
     "rate": 0.38,
@@ -3544,11 +3544,11 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "albaraka_h_eur_odemesiz_100000_6_g6",
-    "title": "€100.000 — 6 ay ödemesiz + 6 eşit taksit (%0 kar payı)",
+    "title": "€100.000 — 6 ay ödemesiz + 6 eşit taksit (%0 kâr payı)",
     "principal": 100000,
     "term": 6,
     "rate": 0,
-    "rateLabel": "%0 Faiz",
+    "rateLabel": "%0 Kâr Payı",
     "monthly": 16667,
     "total": 100000,
     "currency": "EUR",
@@ -3561,7 +3561,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "albaraka_h_eur_odemesiz_100000_12_g6",
-    "title": "€100.000 — 6 ay ödemesiz + 12 eşit taksit (%0.12 kar payı)",
+    "title": "€100.000 — 6 ay ödemesiz + 12 eşit taksit (%0.12 kâr payı)",
     "principal": 100000,
     "term": 12,
     "rate": 0.12,
@@ -3578,7 +3578,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "albaraka_h_eur_odemesiz_100000_24_g6",
-    "title": "€100.000 — 6 ay ödemesiz + 24 eşit taksit (%0.28 kar payı)",
+    "title": "€100.000 — 6 ay ödemesiz + 24 eşit taksit (%0.28 kâr payı)",
     "principal": 100000,
     "term": 24,
     "rate": 0.28,
@@ -3595,7 +3595,7 @@ export const EUR_LOAN_PRESETS = [
   },
   {
     "id": "albaraka_h_eur_odemesiz_100000_36_g6",
-    "title": "€100.000 — 6 ay ödemesiz + 36 eşit taksit (%0.37 kar payı)",
+    "title": "€100.000 — 6 ay ödemesiz + 36 eşit taksit (%0.37 kâr payı)",
     "principal": 100000,
     "term": 36,
     "rate": 0.37,
@@ -3844,7 +3844,7 @@ export const HEAVY_CAMPAIGNS = {
     "esitTaksitTL": [
       {
         "id": "kuveyt_turk_h_try_esit_2500000_6",
-        "title": "2.500.000 TL — 6 ay (%0.52 kar payı)",
+        "title": "2.500.000 TL — 6 ay (%0.52 kâr payı)",
         "principal": 2500000,
         "term": 6,
         "rate": 0.52,
@@ -3855,7 +3855,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_2500000_12",
-        "title": "2.500.000 TL — 12 ay (%1.78 kar payı)",
+        "title": "2.500.000 TL — 12 ay (%1.78 kâr payı)",
         "principal": 2500000,
         "term": 12,
         "rate": 1.78,
@@ -3866,7 +3866,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_2500000_24",
-        "title": "2.500.000 TL — 24 ay (%2.27 kar payı)",
+        "title": "2.500.000 TL — 24 ay (%2.27 kâr payı)",
         "principal": 2500000,
         "term": 24,
         "rate": 2.27,
@@ -3877,7 +3877,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_3000000_12",
-        "title": "3.000.000 TL — 12 ay (%2.07 kar payı)",
+        "title": "3.000.000 TL — 12 ay (%2.07 kâr payı)",
         "principal": 3000000,
         "term": 12,
         "rate": 2.07,
@@ -3888,7 +3888,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_3000000_24",
-        "title": "3.000.000 TL — 24 ay (%2.43 kar payı)",
+        "title": "3.000.000 TL — 24 ay (%2.43 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "rate": 2.43,
@@ -3899,7 +3899,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_3000000_36",
-        "title": "3.000.000 TL — 36 ay (%2.59 kar payı)",
+        "title": "3.000.000 TL — 36 ay (%2.59 kâr payı)",
         "principal": 3000000,
         "term": 36,
         "rate": 2.59,
@@ -3910,7 +3910,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_4000000_24",
-        "title": "4.000.000 TL — 24 ay (%2.63 kar payı)",
+        "title": "4.000.000 TL — 24 ay (%2.63 kâr payı)",
         "principal": 4000000,
         "term": 24,
         "rate": 2.63,
@@ -3921,7 +3921,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_4000000_36",
-        "title": "4.000.000 TL — 36 ay (%2.74 kar payı)",
+        "title": "4.000.000 TL — 36 ay (%2.74 kâr payı)",
         "principal": 4000000,
         "term": 36,
         "rate": 2.74,
@@ -3932,7 +3932,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_5000000_36",
-        "title": "5.000.000 TL — 36 ay (%2.82 kar payı)",
+        "title": "5.000.000 TL — 36 ay (%2.82 kâr payı)",
         "principal": 5000000,
         "term": 36,
         "rate": 2.82,
@@ -3943,7 +3943,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_esit_6000000_48",
-        "title": "6.000.000 TL — 48 ay (%2.88 kar payı)",
+        "title": "6.000.000 TL — 48 ay (%2.88 kâr payı)",
         "principal": 6000000,
         "term": 48,
         "rate": 2.88,
@@ -3956,7 +3956,7 @@ export const HEAVY_CAMPAIGNS = {
     "odemesiz6AyTL": [
       {
         "id": "kuveyt_turk_h_try_odemesiz_2500000_24_g6",
-        "title": "2.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.48 kar payı)",
+        "title": "2.500.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.48 kâr payı)",
         "principal": 2500000,
         "term": 24,
         "rate": 2.48,
@@ -3972,7 +3972,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_odemesiz_3000000_24_g6",
-        "title": "3.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.59 kar payı)",
+        "title": "3.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.59 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "rate": 2.59,
@@ -3988,7 +3988,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_try_odemesiz_5000000_36_g6",
-        "title": "5.000.000 TL — 6 ay ödemesiz + 36 eşit taksit (%2.83 kar payı)",
+        "title": "5.000.000 TL — 6 ay ödemesiz + 36 eşit taksit (%2.83 kâr payı)",
         "principal": 5000000,
         "term": 36,
         "rate": 2.83,
@@ -4006,55 +4006,55 @@ export const HEAVY_CAMPAIGNS = {
     "esitTaksitEUR": [
       {
         "id": "kuveyt_turk_h_eur_esit_50000_9",
-        "title": "€50.000 — 9 ay (%0 kar payı)",
+        "title": "€50.000 — 9 ay (%0 kâr payı)",
         "principal": 50000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 5556,
         "total": 50000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_12",
-        "title": "€50.000 — 12 ay (%0 kar payı)",
+        "title": "€50.000 — 12 ay (%0 kâr payı)",
         "principal": 50000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 4167,
         "total": 50000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_18",
-        "title": "€50.000 — 18 ay (%0 kar payı)",
+        "title": "€50.000 — 18 ay (%0 kâr payı)",
         "principal": 50000,
         "term": 18,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 2778,
         "total": 50000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_24",
-        "title": "€50.000 — 24 ay (%0 kar payı)",
+        "title": "€50.000 — 24 ay (%0 kâr payı)",
         "principal": 50000,
         "term": 24,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 2083,
         "total": 50000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_36",
-        "title": "€50.000 — 36 ay (%0.04 kar payı)",
+        "title": "€50.000 — 36 ay (%0.04 kâr payı)",
         "principal": 50000,
         "term": 36,
         "rate": 0.04,
@@ -4065,7 +4065,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_50000_48",
-        "title": "€50.000 — 48 ay (%0.17 kar payı)",
+        "title": "€50.000 — 48 ay (%0.17 kâr payı)",
         "principal": 50000,
         "term": 48,
         "rate": 0.17,
@@ -4076,55 +4076,55 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_9",
-        "title": "€60.000 — 9 ay (%0 kar payı)",
+        "title": "€60.000 — 9 ay (%0 kâr payı)",
         "principal": 60000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 6667,
         "total": 60000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_12",
-        "title": "€60.000 — 12 ay (%0 kar payı)",
+        "title": "€60.000 — 12 ay (%0 kâr payı)",
         "principal": 60000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 5000,
         "total": 60000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_18",
-        "title": "€60.000 — 18 ay (%0 kar payı)",
+        "title": "€60.000 — 18 ay (%0 kâr payı)",
         "principal": 60000,
         "term": 18,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 3333,
         "total": 60000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_24",
-        "title": "€60.000 — 24 ay (%0 kar payı)",
+        "title": "€60.000 — 24 ay (%0 kâr payı)",
         "principal": 60000,
         "term": 24,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 2500,
         "total": 60000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_36",
-        "title": "€60.000 — 36 ay (%0.13 kar payı)",
+        "title": "€60.000 — 36 ay (%0.13 kâr payı)",
         "principal": 60000,
         "term": 36,
         "rate": 0.13,
@@ -4135,7 +4135,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_60000_48",
-        "title": "€60.000 — 48 ay (%0.24 kar payı)",
+        "title": "€60.000 — 48 ay (%0.24 kâr payı)",
         "principal": 60000,
         "term": 48,
         "rate": 0.24,
@@ -4146,43 +4146,43 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_9",
-        "title": "€70.000 — 9 ay (%0 kar payı)",
+        "title": "€70.000 — 9 ay (%0 kâr payı)",
         "principal": 70000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 7778,
         "total": 70000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_12",
-        "title": "€70.000 — 12 ay (%0 kar payı)",
+        "title": "€70.000 — 12 ay (%0 kâr payı)",
         "principal": 70000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 5833,
         "total": 70000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_18",
-        "title": "€70.000 — 18 ay (%0 kar payı)",
+        "title": "€70.000 — 18 ay (%0 kâr payı)",
         "principal": 70000,
         "term": 18,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 3889,
         "total": 70000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_24",
-        "title": "€70.000 — 24 ay (%0.02 kar payı)",
+        "title": "€70.000 — 24 ay (%0.02 kâr payı)",
         "principal": 70000,
         "term": 24,
         "rate": 0.02,
@@ -4193,7 +4193,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_36",
-        "title": "€70.000 — 36 ay (%0.20 kar payı)",
+        "title": "€70.000 — 36 ay (%0.20 kâr payı)",
         "principal": 70000,
         "term": 36,
         "rate": 0.2,
@@ -4204,7 +4204,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_70000_48",
-        "title": "€70.000 — 48 ay (%0.29 kar payı)",
+        "title": "€70.000 — 48 ay (%0.29 kâr payı)",
         "principal": 70000,
         "term": 48,
         "rate": 0.29,
@@ -4215,31 +4215,31 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_80000_9",
-        "title": "€80.000 — 9 ay (%0 kar payı)",
+        "title": "€80.000 — 9 ay (%0 kâr payı)",
         "principal": 80000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 8889,
         "total": 80000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_80000_12",
-        "title": "€80.000 — 12 ay (%0 kar payı)",
+        "title": "€80.000 — 12 ay (%0 kâr payı)",
         "principal": 80000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 6667,
         "total": 80000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_80000_18",
-        "title": "€80.000 — 18 ay (%0.02 kar payı)",
+        "title": "€80.000 — 18 ay (%0.02 kâr payı)",
         "principal": 80000,
         "term": 18,
         "rate": 0.02,
@@ -4250,7 +4250,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_80000_24",
-        "title": "€80.000 — 24 ay (%0.09 kar payı)",
+        "title": "€80.000 — 24 ay (%0.09 kâr payı)",
         "principal": 80000,
         "term": 24,
         "rate": 0.09,
@@ -4261,7 +4261,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_80000_36",
-        "title": "€80.000 — 36 ay (%0.25 kar payı)",
+        "title": "€80.000 — 36 ay (%0.25 kâr payı)",
         "principal": 80000,
         "term": 36,
         "rate": 0.25,
@@ -4272,7 +4272,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_80000_48",
-        "title": "€80.000 — 48 ay (%0.33 kar payı)",
+        "title": "€80.000 — 48 ay (%0.33 kâr payı)",
         "principal": 80000,
         "term": 48,
         "rate": 0.33,
@@ -4283,31 +4283,31 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_90000_9",
-        "title": "€90.000 — 9 ay (%0 kar payı)",
+        "title": "€90.000 — 9 ay (%0 kâr payı)",
         "principal": 90000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 10000,
         "total": 90000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_90000_12",
-        "title": "€90.000 — 12 ay (%0 kar payı)",
+        "title": "€90.000 — 12 ay (%0 kâr payı)",
         "principal": 90000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 7500,
         "total": 90000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_90000_18",
-        "title": "€90.000 — 18 ay (%0.10 kar payı)",
+        "title": "€90.000 — 18 ay (%0.10 kâr payı)",
         "principal": 90000,
         "term": 18,
         "rate": 0.1,
@@ -4318,7 +4318,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_90000_24",
-        "title": "€90.000 — 24 ay (%0.15 kar payı)",
+        "title": "€90.000 — 24 ay (%0.15 kâr payı)",
         "principal": 90000,
         "term": 24,
         "rate": 0.15,
@@ -4329,7 +4329,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_90000_36",
-        "title": "€90.000 — 36 ay (%0.29 kar payı)",
+        "title": "€90.000 — 36 ay (%0.29 kâr payı)",
         "principal": 90000,
         "term": 36,
         "rate": 0.29,
@@ -4340,7 +4340,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_90000_48",
-        "title": "€90.000 — 48 ay (%0.36 kar payı)",
+        "title": "€90.000 — 48 ay (%0.36 kâr payı)",
         "principal": 90000,
         "term": 48,
         "rate": 0.36,
@@ -4351,31 +4351,31 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_100000_9",
-        "title": "€100.000 — 9 ay (%0 kar payı)",
+        "title": "€100.000 — 9 ay (%0 kâr payı)",
         "principal": 100000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 11111,
         "total": 100000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_100000_12",
-        "title": "€100.000 — 12 ay (%0 kar payı)",
+        "title": "€100.000 — 12 ay (%0 kâr payı)",
         "principal": 100000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 8333,
         "total": 100000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_100000_18",
-        "title": "€100.000 — 18 ay (%0.16 kar payı)",
+        "title": "€100.000 — 18 ay (%0.16 kâr payı)",
         "principal": 100000,
         "term": 18,
         "rate": 0.16,
@@ -4386,7 +4386,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_100000_24",
-        "title": "€100.000 — 24 ay (%0.19 kar payı)",
+        "title": "€100.000 — 24 ay (%0.19 kâr payı)",
         "principal": 100000,
         "term": 24,
         "rate": 0.19,
@@ -4397,7 +4397,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_100000_36",
-        "title": "€100.000 — 36 ay (%0.32 kar payı)",
+        "title": "€100.000 — 36 ay (%0.32 kâr payı)",
         "principal": 100000,
         "term": 36,
         "rate": 0.32,
@@ -4408,7 +4408,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_100000_48",
-        "title": "€100.000 — 48 ay (%0.38 kar payı)",
+        "title": "€100.000 — 48 ay (%0.38 kâr payı)",
         "principal": 100000,
         "term": 48,
         "rate": 0.38,
@@ -4419,31 +4419,31 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_110000_9",
-        "title": "€110.000 — 9 ay (%0 kar payı)",
+        "title": "€110.000 — 9 ay (%0 kâr payı)",
         "principal": 110000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 12222,
         "total": 110000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_110000_12",
-        "title": "€110.000 — 12 ay (%0 kar payı)",
+        "title": "€110.000 — 12 ay (%0 kâr payı)",
         "principal": 110000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 9167,
         "total": 110000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_110000_18",
-        "title": "€110.000 — 18 ay (%0.21 kar payı)",
+        "title": "€110.000 — 18 ay (%0.21 kâr payı)",
         "principal": 110000,
         "term": 18,
         "rate": 0.21,
@@ -4454,7 +4454,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_110000_24",
-        "title": "€110.000 — 24 ay (%0.23 kar payı)",
+        "title": "€110.000 — 24 ay (%0.23 kâr payı)",
         "principal": 110000,
         "term": 24,
         "rate": 0.23,
@@ -4465,7 +4465,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_110000_36",
-        "title": "€110.000 — 36 ay (%0.34 kar payı)",
+        "title": "€110.000 — 36 ay (%0.34 kâr payı)",
         "principal": 110000,
         "term": 36,
         "rate": 0.34,
@@ -4476,7 +4476,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_110000_48",
-        "title": "€110.000 — 48 ay (%0.40 kar payı)",
+        "title": "€110.000 — 48 ay (%0.40 kâr payı)",
         "principal": 110000,
         "term": 48,
         "rate": 0.4,
@@ -4487,19 +4487,19 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_120000_9",
-        "title": "€120.000 — 9 ay (%0 kar payı)",
+        "title": "€120.000 — 9 ay (%0 kâr payı)",
         "principal": 120000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 13333,
         "total": 120000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_120000_12",
-        "title": "€120.000 — 12 ay (%0.05 kar payı)",
+        "title": "€120.000 — 12 ay (%0.05 kâr payı)",
         "principal": 120000,
         "term": 12,
         "rate": 0.05,
@@ -4510,7 +4510,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_120000_18",
-        "title": "€120.000 — 18 ay (%0.25 kar payı)",
+        "title": "€120.000 — 18 ay (%0.25 kâr payı)",
         "principal": 120000,
         "term": 18,
         "rate": 0.25,
@@ -4521,7 +4521,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_120000_24",
-        "title": "€120.000 — 24 ay (%0.26 kar payı)",
+        "title": "€120.000 — 24 ay (%0.26 kâr payı)",
         "principal": 120000,
         "term": 24,
         "rate": 0.26,
@@ -4532,7 +4532,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_120000_36",
-        "title": "€120.000 — 36 ay (%0.36 kar payı)",
+        "title": "€120.000 — 36 ay (%0.36 kâr payı)",
         "principal": 120000,
         "term": 36,
         "rate": 0.36,
@@ -4543,7 +4543,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_120000_48",
-        "title": "€120.000 — 48 ay (%0.42 kar payı)",
+        "title": "€120.000 — 48 ay (%0.42 kâr payı)",
         "principal": 120000,
         "term": 48,
         "rate": 0.42,
@@ -4554,19 +4554,19 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_130000_9",
-        "title": "€130.000 — 9 ay (%0 kar payı)",
+        "title": "€130.000 — 9 ay (%0 kâr payı)",
         "principal": 130000,
         "term": 9,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 14444,
         "total": 130000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "kuveyt_turk_h_eur_esit_130000_12",
-        "title": "€130.000 — 12 ay (%0.10 kar payı)",
+        "title": "€130.000 — 12 ay (%0.10 kâr payı)",
         "principal": 130000,
         "term": 12,
         "rate": 0.1,
@@ -4577,7 +4577,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_130000_18",
-        "title": "€130.000 — 18 ay (%0.28 kar payı)",
+        "title": "€130.000 — 18 ay (%0.28 kâr payı)",
         "principal": 130000,
         "term": 18,
         "rate": 0.28,
@@ -4588,7 +4588,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_130000_24",
-        "title": "€130.000 — 24 ay (%0.28 kar payı)",
+        "title": "€130.000 — 24 ay (%0.28 kâr payı)",
         "principal": 130000,
         "term": 24,
         "rate": 0.28,
@@ -4599,7 +4599,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_130000_36",
-        "title": "€130.000 — 36 ay (%0.38 kar payı)",
+        "title": "€130.000 — 36 ay (%0.38 kâr payı)",
         "principal": 130000,
         "term": 36,
         "rate": 0.38,
@@ -4610,7 +4610,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_esit_130000_48",
-        "title": "€130.000 — 48 ay (%0.43 kar payı)",
+        "title": "€130.000 — 48 ay (%0.43 kâr payı)",
         "principal": 130000,
         "term": 48,
         "rate": 0.43,
@@ -4623,7 +4623,7 @@ export const HEAVY_CAMPAIGNS = {
     "odemesiz6AyEUR": [
       {
         "id": "kuveyt_turk_h_eur_odemesiz_60000_24_g6",
-        "title": "€60.000 — 6 ay ödemesiz + 24 eşit taksit (%0.13 kar payı)",
+        "title": "€60.000 — 6 ay ödemesiz + 24 eşit taksit (%0.13 kâr payı)",
         "principal": 60000,
         "term": 24,
         "rate": 0.13,
@@ -4639,7 +4639,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_60000_36_g6",
-        "title": "€60.000 — 6 ay ödemesiz + 36 eşit taksit (%0.24 kar payı)",
+        "title": "€60.000 — 6 ay ödemesiz + 36 eşit taksit (%0.24 kâr payı)",
         "principal": 60000,
         "term": 36,
         "rate": 0.24,
@@ -4655,7 +4655,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_80000_24_g6",
-        "title": "€80.000 — 6 ay ödemesiz + 24 eşit taksit (%0.25 kar payı)",
+        "title": "€80.000 — 6 ay ödemesiz + 24 eşit taksit (%0.25 kâr payı)",
         "principal": 80000,
         "term": 24,
         "rate": 0.25,
@@ -4671,7 +4671,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_80000_36_g6",
-        "title": "€80.000 — 6 ay ödemesiz + 36 eşit taksit (%0.33 kar payı)",
+        "title": "€80.000 — 6 ay ödemesiz + 36 eşit taksit (%0.33 kâr payı)",
         "principal": 80000,
         "term": 36,
         "rate": 0.33,
@@ -4687,7 +4687,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_90000_24_g6",
-        "title": "€90.000 — 6 ay ödemesiz + 24 eşit taksit (%0.29 kar payı)",
+        "title": "€90.000 — 6 ay ödemesiz + 24 eşit taksit (%0.29 kâr payı)",
         "principal": 90000,
         "term": 24,
         "rate": 0.29,
@@ -4703,7 +4703,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_90000_36_g6",
-        "title": "€90.000 — 6 ay ödemesiz + 36 eşit taksit (%0.36 kar payı)",
+        "title": "€90.000 — 6 ay ödemesiz + 36 eşit taksit (%0.36 kâr payı)",
         "principal": 90000,
         "term": 36,
         "rate": 0.36,
@@ -4719,7 +4719,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_100000_24_g6",
-        "title": "€100.000 — 6 ay ödemesiz + 24 eşit taksit (%0.32 kar payı)",
+        "title": "€100.000 — 6 ay ödemesiz + 24 eşit taksit (%0.32 kâr payı)",
         "principal": 100000,
         "term": 24,
         "rate": 0.32,
@@ -4735,7 +4735,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_100000_36_g6",
-        "title": "€100.000 — 6 ay ödemesiz + 36 eşit taksit (%0.38 kar payı)",
+        "title": "€100.000 — 6 ay ödemesiz + 36 eşit taksit (%0.38 kâr payı)",
         "principal": 100000,
         "term": 36,
         "rate": 0.38,
@@ -4751,7 +4751,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_110000_24_g6",
-        "title": "€110.000 — 6 ay ödemesiz + 24 eşit taksit (%0.34 kar payı)",
+        "title": "€110.000 — 6 ay ödemesiz + 24 eşit taksit (%0.34 kâr payı)",
         "principal": 110000,
         "term": 24,
         "rate": 0.34,
@@ -4767,7 +4767,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_110000_36_g6",
-        "title": "€110.000 — 6 ay ödemesiz + 36 eşit taksit (%0.40 kar payı)",
+        "title": "€110.000 — 6 ay ödemesiz + 36 eşit taksit (%0.40 kâr payı)",
         "principal": 110000,
         "term": 36,
         "rate": 0.4,
@@ -4783,7 +4783,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_120000_24_g6",
-        "title": "€120.000 — 6 ay ödemesiz + 24 eşit taksit (%0.36 kar payı)",
+        "title": "€120.000 — 6 ay ödemesiz + 24 eşit taksit (%0.36 kâr payı)",
         "principal": 120000,
         "term": 24,
         "rate": 0.36,
@@ -4799,7 +4799,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_120000_36_g6",
-        "title": "€120.000 — 6 ay ödemesiz + 36 eşit taksit (%0.42 kar payı)",
+        "title": "€120.000 — 6 ay ödemesiz + 36 eşit taksit (%0.42 kâr payı)",
         "principal": 120000,
         "term": 36,
         "rate": 0.42,
@@ -4815,7 +4815,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_130000_24_g6",
-        "title": "€130.000 — 6 ay ödemesiz + 24 eşit taksit (%0.38 kar payı)",
+        "title": "€130.000 — 6 ay ödemesiz + 24 eşit taksit (%0.38 kâr payı)",
         "principal": 130000,
         "term": 24,
         "rate": 0.38,
@@ -4831,7 +4831,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "kuveyt_turk_h_eur_odemesiz_130000_36_g6",
-        "title": "€130.000 — 6 ay ödemesiz + 36 eşit taksit (%0.43 kar payı)",
+        "title": "€130.000 — 6 ay ödemesiz + 36 eşit taksit (%0.43 kâr payı)",
         "principal": 130000,
         "term": 36,
         "rate": 0.43,
@@ -4853,48 +4853,48 @@ export const HEAVY_CAMPAIGNS = {
     "sifirFaizTL": [
       {
         "id": "albaraka_h_try_esit_1000000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kar payı)",
+        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
         "principal": 1000000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 83333,
         "total": 1000000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "albaraka_h_try_esit_1500000_6",
-        "title": "1.500.000 TL — 6 ay (%0 kar payı)",
+        "title": "1.500.000 TL — 6 ay (%0 kâr payı)",
         "principal": 1500000,
         "term": 6,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 250000,
         "total": 1500000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "albaraka_h_try_esit_2000000_6",
-        "title": "2.000.000 TL — 6 ay (%0 kar payı)",
+        "title": "2.000.000 TL — 6 ay (%0 kâr payı)",
         "principal": 2000000,
         "term": 6,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 333333,
         "total": 2000000,
         "currency": "TRY",
         "highlight": true,
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       }
     ],
     "esitTaksitTL": [
       {
         "id": "albaraka_h_try_esit_1500000_12",
-        "title": "1.500.000 TL — 12 ay (%0.77 kar payı)",
+        "title": "1.500.000 TL — 12 ay (%0.77 kâr payı)",
         "principal": 1500000,
         "term": 12,
         "rate": 0.77,
@@ -4905,7 +4905,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_try_esit_2000000_24",
-        "title": "2.000.000 TL — 24 ay (%2.17 kar payı)",
+        "title": "2.000.000 TL — 24 ay (%2.17 kâr payı)",
         "principal": 2000000,
         "term": 24,
         "rate": 2.17,
@@ -4916,7 +4916,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_try_esit_3000000_24",
-        "title": "3.000.000 TL — 24 ay (%2.55 kar payı)",
+        "title": "3.000.000 TL — 24 ay (%2.55 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "rate": 2.55,
@@ -4927,7 +4927,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_try_esit_4000000_24",
-        "title": "4.000.000 TL — 24 ay (%2.74 kar payı)",
+        "title": "4.000.000 TL — 24 ay (%2.74 kâr payı)",
         "principal": 4000000,
         "term": 24,
         "rate": 2.74,
@@ -4938,7 +4938,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_try_esit_4000000_36",
-        "title": "4.000.000 TL — 36 ay (%2.80 kar payı)",
+        "title": "4.000.000 TL — 36 ay (%2.80 kâr payı)",
         "principal": 4000000,
         "term": 36,
         "rate": 2.8,
@@ -4949,7 +4949,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_try_esit_5000000_36",
-        "title": "5.000.000 TL — 36 ay (%2.88 kar payı)",
+        "title": "5.000.000 TL — 36 ay (%2.88 kâr payı)",
         "principal": 5000000,
         "term": 36,
         "rate": 2.88,
@@ -4960,7 +4960,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_try_esit_6000000_48",
-        "title": "6.000.000 TL — 48 ay (%2.98 kar payı)",
+        "title": "6.000.000 TL — 48 ay (%2.98 kâr payı)",
         "principal": 6000000,
         "term": 48,
         "rate": 2.98,
@@ -4973,7 +4973,7 @@ export const HEAVY_CAMPAIGNS = {
     "odemesiz6AyTL": [
       {
         "id": "albaraka_h_try_odemesiz_3000000_24_g6",
-        "title": "3.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.68 kar payı)",
+        "title": "3.000.000 TL — 6 ay ödemesiz + 24 eşit taksit (%2.68 kâr payı)",
         "principal": 3000000,
         "term": 24,
         "rate": 2.68,
@@ -4989,7 +4989,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_try_odemesiz_5000000_36_g6",
-        "title": "5.000.000 TL — 6 ay ödemesiz + 36 eşit taksit (%2.96 kar payı)",
+        "title": "5.000.000 TL — 6 ay ödemesiz + 36 eşit taksit (%2.96 kâr payı)",
         "principal": 5000000,
         "term": 36,
         "rate": 2.96,
@@ -5007,31 +5007,31 @@ export const HEAVY_CAMPAIGNS = {
     "esitTaksitEUR": [
       {
         "id": "albaraka_h_eur_esit_100000_6",
-        "title": "€100.000 — 6 ay (%0 kar payı)",
+        "title": "€100.000 — 6 ay (%0 kâr payı)",
         "principal": 100000,
         "term": 6,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 16667,
         "total": 100000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "albaraka_h_eur_esit_100000_12",
-        "title": "€100.000 — 12 ay (%0 kar payı)",
+        "title": "€100.000 — 12 ay (%0 kâr payı)",
         "principal": 100000,
         "term": 12,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 8333,
         "total": 100000,
         "currency": "EUR",
-        "tag": "%0 faiz"
+        "tag": "%0 kâr payı"
       },
       {
         "id": "albaraka_h_eur_esit_100000_18",
-        "title": "€100.000 — 18 ay (%0.03 kar payı)",
+        "title": "€100.000 — 18 ay (%0.03 kâr payı)",
         "principal": 100000,
         "term": 18,
         "rate": 0.03,
@@ -5042,7 +5042,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_eur_esit_100000_24",
-        "title": "€100.000 — 24 ay (%0.15 kar payı)",
+        "title": "€100.000 — 24 ay (%0.15 kâr payı)",
         "principal": 100000,
         "term": 24,
         "rate": 0.15,
@@ -5053,7 +5053,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_eur_esit_100000_36",
-        "title": "€100.000 — 36 ay (%0.29 kar payı)",
+        "title": "€100.000 — 36 ay (%0.29 kâr payı)",
         "principal": 100000,
         "term": 36,
         "rate": 0.29,
@@ -5064,7 +5064,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_eur_esit_100000_48",
-        "title": "€100.000 — 48 ay (%0.38 kar payı)",
+        "title": "€100.000 — 48 ay (%0.38 kâr payı)",
         "principal": 100000,
         "term": 48,
         "rate": 0.38,
@@ -5077,11 +5077,11 @@ export const HEAVY_CAMPAIGNS = {
     "odemesiz6AyEUR": [
       {
         "id": "albaraka_h_eur_odemesiz_100000_6_g6",
-        "title": "€100.000 — 6 ay ödemesiz + 6 eşit taksit (%0 kar payı)",
+        "title": "€100.000 — 6 ay ödemesiz + 6 eşit taksit (%0 kâr payı)",
         "principal": 100000,
         "term": 6,
         "rate": 0,
-        "rateLabel": "%0 Faiz",
+        "rateLabel": "%0 Kâr Payı",
         "monthly": 16667,
         "total": 100000,
         "currency": "EUR",
@@ -5093,7 +5093,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_eur_odemesiz_100000_12_g6",
-        "title": "€100.000 — 6 ay ödemesiz + 12 eşit taksit (%0.12 kar payı)",
+        "title": "€100.000 — 6 ay ödemesiz + 12 eşit taksit (%0.12 kâr payı)",
         "principal": 100000,
         "term": 12,
         "rate": 0.12,
@@ -5109,7 +5109,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_eur_odemesiz_100000_24_g6",
-        "title": "€100.000 — 6 ay ödemesiz + 24 eşit taksit (%0.28 kar payı)",
+        "title": "€100.000 — 6 ay ödemesiz + 24 eşit taksit (%0.28 kâr payı)",
         "principal": 100000,
         "term": 24,
         "rate": 0.28,
@@ -5125,7 +5125,7 @@ export const HEAVY_CAMPAIGNS = {
       },
       {
         "id": "albaraka_h_eur_odemesiz_100000_36_g6",
-        "title": "€100.000 — 6 ay ödemesiz + 36 eşit taksit (%0.37 kar payı)",
+        "title": "€100.000 — 6 ay ödemesiz + 36 eşit taksit (%0.37 kâr payı)",
         "principal": 100000,
         "term": 36,
         "rate": 0.37,

@@ -76,6 +76,11 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
   const activeBank = BANK_LIST.find(b => b.id === effectiveBankId) || visibleBanks[0] || BANK_LIST[0];
   const activeEurBank = EUR_PARTNER_BANKS.find(b => b.id === effectiveEurBankId) || visibleEurBanks[0] || EUR_PARTNER_BANKS[0];
+  // Katılım bankaları faizsiz çalışır: onların ekranında "faiz" yerine "kâr payı" yazılır.
+  const PARTICIPATION_BANK_IDS = ['kuveyt_turk', 'albaraka', 'vakif_katilim'];
+  const isParticipationLocked = !!lockedBank && PARTICIPATION_BANK_IDS.includes(lockedBank.id);
+  const isParticipationTry = PARTICIPATION_BANK_IDS.includes(activeBank.id);
+  const isParticipationEur = PARTICIPATION_BANK_IDS.includes(activeEurBank.id);
 
   const eurPackages = useMemo(() => {
     let list = EUR_LOAN_PRESETS.filter(p => p.bankId === activeEurBank.id);
@@ -178,7 +183,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
             {lockedBank ? `Yalnızca ${lockedBank.shortName}` : (currencyMode === 'EUR' ? '32 sayılı karar' : '1 saatte ön onay')}
           </div>
           <div style={{ fontSize: '14px', color: '#fff', fontWeight: 800 }}>
-            {lockedBank ? 'Aynı gün şasi proforma' : (currencyMode === 'EUR' ? 'Döviz gelirine özel düşük faiz' : 'Kefilsiz & hızlı başvuru')}
+            {lockedBank ? 'Aynı gün şasi proforma' : (currencyMode === 'EUR' ? 'Döviz gelirine özel düşük faiz / kâr payı' : 'Kefilsiz & hızlı başvuru')}
           </div>
         </div>
       </div>
@@ -239,7 +244,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
           >
             {lockedBank ? `${lockedBank.shortName} Euro (EUR) kredisi` : 'İhracatçıya özel Euro (EUR) kredisi'}
             <span style={{ fontSize: '11px', background: '#f59e0b', color: '#000', padding: '1px 6px', borderRadius: '4px', fontWeight: 900 }}>
-              Düşük faiz
+              {isParticipationLocked ? 'Düşük kâr payı' : 'Düşük faiz'}
             </span>
           </button>
         </div>
@@ -270,7 +275,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                 </>
               ) : (
                 <>
-                  Uluslararası taşımacılık (TIR/Lojistik), ihracat taahhüdü veya döviz geliri olan şirketler, Türk Parasını Koruma Kanunu (32 Sayılı Karar) uyarınca <strong>dövizle (Euro) borçlanma hakkına</strong> sahiptir. Örneğin Kuveyt Türk'te <strong>€50.000 - €60.000 için 24 aya kadar, €80.000 - €110.000 için 12 aya kadar %0 kâr payı</strong> ve 6 ay ödemesiz dönem; Garanti BBVA, Albaraka Türk ve DenizBank'ta ise <strong>60 aya kadar çok düşük faizli sabit Euro taksit</strong> imkanı vardır.
+                  Uluslararası taşımacılık (TIR/Lojistik), ihracat taahhüdü veya döviz geliri olan şirketler, Türk Parasını Koruma Kanunu (32 Sayılı Karar) uyarınca <strong>dövizle (Euro) borçlanma hakkına</strong> sahiptir. Örneğin Kuveyt Türk'te <strong>€50.000 - €60.000 için 24 aya kadar, €80.000 - €110.000 için 12 aya kadar %0 kâr payı</strong> ve 6 ay ödemesiz dönem; Albaraka Türk'te <strong>düşük kâr paylı</strong>, Garanti BBVA ve DenizBank'ta ise <strong>60 aya kadar çok düşük faizli sabit Euro taksit</strong> imkanı vardır.
                 </>
               )}
             </div>
@@ -368,7 +373,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                 {activeEurBank.shortName} Euro paketleri ({eurPackages.length} seçenek) – S-Way ve T-Way
               </div>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                {[['all', 'Tümü'], ['zero', '%0 faiz / kâr payı'], ['grace', '6 ay ödemesiz'], ['equal', 'Eşit taksit']].map(([key, label]) => (
+                {[['all', 'Tümü'], ['zero', isParticipationEur ? '%0 kâr payı' : '%0 faiz / kâr payı'], ['grace', '6 ay ödemesiz'], ['equal', 'Eşit taksit']].map(([key, label]) => (
                   <button
                     key={key}
                     type="button"
@@ -597,7 +602,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
                 {[
                   { id: 'all', label: 'Tüm kampanyalar' },
-                  { id: 'zero', label: 'Sadece %0 faizli paketler' },
+                  { id: 'zero', label: isParticipationTry ? 'Sadece %0 kâr paylı paketler' : 'Sadece %0 faizli paketler' },
                   { id: 'grace', label: 'Şimdi al, 6 ay sonra öde (ödemesiz dönem)' }
                 ].map(f => {
                   const isSel = campaignTypeFilter === f.id;
@@ -725,7 +730,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
                               <strong style={{ color: '#fff' }}>{(camp.principal || 0).toLocaleString('tr-TR')} TL</strong>
                             </div>
                             <div>
-                              <div style={{ color: '#cbd5e1', fontWeight: 600 }}>Faiz / kar payı:</div>
+                              <div style={{ color: '#cbd5e1', fontWeight: 600 }}>{isParticipationTry ? 'Kâr payı:' : 'Faiz / kâr payı:'}</div>
                               <strong style={{ color: isZero ? '#4ade80' : '#38bdf8' }}>{camp.rateLabel || `%${camp.rate}`}</strong>
                             </div>
                             <div>
@@ -821,10 +826,12 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
           <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
             <div style={{ fontSize: '14px', fontWeight: 800, color: '#fbbf24', marginBottom: '4px' }}>
-              3. Kredi faizleri ve masrafların gider gösterilmesi
+              {isParticipationLocked ? '3. Kâr payı ve masrafların gider gösterilmesi' : '3. Kredi faizleri ve masrafların gider gösterilmesi'}
             </div>
             <p style={{ fontSize: '12px', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
-              Ticari taşıt kredisinde ödenen faiz tutarları ve finansman giderleri şirketin finansman gideri olarak kaydedilir ve vergi matrahından düşülür.
+              {isParticipationLocked
+                ? 'Ticari taşıt finansmanında ödenen kâr payı tutarları ve masraflar şirketin finansman gideri olarak kaydedilir ve vergi matrahından düşülür.'
+                : 'Ticari taşıt kredisinde ödenen faiz tutarları ve finansman giderleri şirketin finansman gideri olarak kaydedilir ve vergi matrahından düşülür.'}
             </p>
           </div>
 
@@ -839,10 +846,12 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
 
           <div style={{ background: 'rgba(16, 185, 129, 0.06)', padding: '14px', borderRadius: '8px', border: '1px solid rgba(16, 185, 129, 0.25)' }}>
             <div style={{ fontSize: '14px', fontWeight: 800, color: '#34d399', marginBottom: '4px' }}>
-              5. İhracatçılar için düşük faizli Euro kredisi & kur koruması
+              {isParticipationLocked ? '5. İhracatçılar için düşük kâr paylı Euro finansmanı & kur koruması' : '5. İhracatçılar için düşük faizli Euro kredisi & kur koruması'}
             </div>
             <p style={{ fontSize: '12px', color: '#cbd5e1', margin: 0, lineHeight: 1.45 }}>
-              Döviz kazandırıcı faaliyeti olan lojistik ve ihracat şirketleri, 32 Sayılı Karar kapsamında yıllık %4.50 - %6.00 arası çok düşük Euro faiziyle kredi kullanarak navlun gelirleriyle taksitlerini döviz olarak kur riski olmadan doğrudan ödeyebilir.
+              {isParticipationLocked
+                ? 'Döviz kazandırıcı faaliyeti olan lojistik ve ihracat şirketleri, 32 Sayılı Karar kapsamında çok düşük kâr paylı Euro finansmanı kullanarak navlun gelirleriyle taksitlerini döviz olarak kur riski olmadan doğrudan ödeyebilir.'
+                : 'Döviz kazandırıcı faaliyeti olan lojistik ve ihracat şirketleri, 32 Sayılı Karar kapsamında yıllık %4.50 - %6.00 arası çok düşük Euro faiziyle kredi kullanarak navlun gelirleriyle taksitlerini döviz olarak kur riski olmadan doğrudan ödeyebilir.'}
             </p>
           </div>
         </div>
