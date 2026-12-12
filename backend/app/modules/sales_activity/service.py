@@ -50,6 +50,18 @@ class SalesActivityService:
     def __init__(self, db: Session):
         self.db = db
 
+    def _customer_brief_map(self, customer_ids):
+        """PERFORMANS: kayıt başına ayrı müşteri sorgusu yerine tek sorguda ad/il/telefon."""
+        ids = {cid for cid in customer_ids if cid}
+        if not ids:
+            return {}
+        rows = (
+            self.db.query(Customer.id, Customer.company_name, Customer.city, Customer.phone)
+            .filter(Customer.id.in_(ids))
+            .all()
+        )
+        return {r.id: r for r in rows}
+
     def get_activities(self, customer_id: Optional[int] = None, status_filter: Optional[str] = None, limit: int = 50):
         query = self.db.query(SalesActivity)
         if customer_id:
@@ -58,10 +70,11 @@ class SalesActivityService:
             query = query.filter(SalesActivity.status == status_filter)
         activities = query.order_by(desc(SalesActivity.created_at)).limit(limit).all()
 
+        customers = self._customer_brief_map(a.customer_id for a in activities)
         result = []
         for a in activities:
             resp = SalesActivityResponse.model_validate(a)
-            customer = self.db.query(Customer).filter(Customer.id == a.customer_id).first()
+            customer = customers.get(a.customer_id)
             resp.customer_name = customer.company_name if customer else None
             result.append(resp)
         return result
@@ -162,9 +175,10 @@ class SalesActivityService:
             .order_by(SalesActivity.next_follow_up)
             .all()
         )
+        customers = self._customer_brief_map(a.customer_id for a in activities)
         result = []
         for a in activities:
-            customer = self.db.query(Customer).filter(Customer.id == a.customer_id).first()
+            customer = customers.get(a.customer_id)
             result.append({
                 "activity_id": a.id,
                 "customer_id": a.customer_id,

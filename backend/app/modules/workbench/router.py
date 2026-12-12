@@ -68,16 +68,38 @@ def today_queue(
         .order_by(SalesActivity.next_follow_up)
         .all()
     )
+    # 1b) Hatırlatıcılar (müşterileri tek sorguda yükleyebilmek için burada çekiliyor)
+    rems = (
+        db.query(CustomerReminder)
+        .filter(CustomerReminder.is_completed == False, func.date(CustomerReminder.reminder_date) <= today)
+        .order_by(CustomerReminder.reminder_date)
+        .all()
+    )
+
+    # PERFORMANS: takip başına ayrı "daha yeni aktivite var mı" + ayrı müşteri sorgusu yerine
+    # müşteri başına son aktivite tarihi ve müşteriler tek seferde çekilir (N+1 -> 2 sorgu).
+    act_cids = {a.customer_id for a in acts if a.customer_id}
+    latest_by_cid = {}
+    if act_cids:
+        latest_by_cid = dict(
+            db.query(SalesActivity.customer_id, func.max(SalesActivity.created_at))
+            .filter(SalesActivity.customer_id.in_(act_cids))
+            .group_by(SalesActivity.customer_id)
+            .all()
+        )
+    all_cids = act_cids | {r.customer_id for r in rems if r.customer_id}
+    customers_by_id = (
+        {c.id: c for c in db.query(Customer).filter(Customer.id.in_(all_cids)).all()} if all_cids else {}
+    )
+
     for a in acts:
         if a.customer_id in seen:
             continue
         # Bu takipten SONRA yeni bir aktivite girildiyse takip yapılmış sayılır
-        newer = db.query(SalesActivity.id).filter(
-            SalesActivity.customer_id == a.customer_id, SalesActivity.created_at > a.created_at
-        ).first()
-        if newer:
+        latest = latest_by_cid.get(a.customer_id)
+        if latest is not None and a.created_at is not None and latest > a.created_at:
             continue
-        c = db.get(Customer, a.customer_id)
+        c = customers_by_id.get(a.customer_id)
         if not c or not c.is_active:
             continue
         seen.add(c.id)
@@ -85,17 +107,10 @@ def today_queue(
         followups.append(_brief(c, "Takip günü geldi" if overdue == 0 else f"Takip {overdue} gün gecikti",
                                 {"due_date": str(a.next_follow_up), "note": a.notes}))
 
-    # 1b) Hatırlatıcılar
-    rems = (
-        db.query(CustomerReminder)
-        .filter(CustomerReminder.is_completed == False, func.date(CustomerReminder.reminder_date) <= today)
-        .order_by(CustomerReminder.reminder_date)
-        .all()
-    )
     for r in rems:
         if r.customer_id in seen:
             continue
-        c = db.get(Customer, r.customer_id)
+        c = customers_by_id.get(r.customer_id)
         if not c or not c.is_active:
             continue
         seen.add(c.id)
