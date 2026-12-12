@@ -99,9 +99,12 @@ def get_agents_overview(
         .scalar()
         or 0
     )
+    # Eski (çözülmüş) hatalar kartlarda kalmasın: yalnızca son 48 saatteki hatalar sayılır/gösterilir
+    from datetime import timedelta as _td
+    error_since = datetime.utcnow() - _td(hours=48)
     failed_count = (
         db.query(func.count(AgentTask.id))
-        .filter(AgentTask.status == "FAILED")
+        .filter(AgentTask.status == "FAILED", AgentTask.created_at >= error_since)
         .scalar()
         or 0
     )
@@ -151,10 +154,16 @@ def get_agents_overview(
         a_tasks = [t for t in all_recent_tasks if t.agent_key == key]
         a_pending = sum(1 for t in a_tasks if t.status in APPROVAL_STATUSES)
         a_completed = sum(1 for t in a_tasks if t.status in COMPLETED_STATUSES)
-        a_failed = sum(1 for t in a_tasks if t.status == "FAILED")
+        a_failed = sum(1 for t in a_tasks if t.status == "FAILED" and t.created_at and t.created_at >= error_since)
         last_t = a_tasks[0] if a_tasks else None
         last_ok = next((t for t in a_tasks if t.status in (*COMPLETED_STATUSES, *APPROVAL_STATUSES)), None)
         last_err_t = next((t for t in a_tasks if t.status == "FAILED" and t.error_message), None)
+        if last_err_t and (
+            not last_err_t.created_at
+            or last_err_t.created_at < error_since
+            or (last_ok and last_ok.created_at and last_ok.created_at > last_err_t.created_at)
+        ):
+            last_err_t = None
         a_cost = round(sum(float(t.cost_usd or 0.0) for t in a_tasks), 6)
         a_durs = [int(t.duration_ms) for t in a_tasks if (t.duration_ms or 0) > 0]
         last_msg = (
