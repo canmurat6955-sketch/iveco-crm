@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { IVECO_PRICING_CATALOG, getVehicleSticker } from '../../../data/ivecoPricingCatalog';
 import { calculatePartnerVehiclePricing } from '../../../data/partnerProtocols';
 import { BANK_LIST } from '../../../data/bankCampaigns';
+import { BODYWORK_EXAMPLES } from '../../../data/bodyworkExamples';
 
 const PARTNER_BANK_NAMES = BANK_LIST.filter(b => b.id !== 'diger_yok').map(b => b.shortName).join(', ');
 import { fetchTcmbEurRate } from '../../../api/client';
@@ -273,7 +274,67 @@ function resolveDefaultCategory(hasGroupRestriction, allowedGroups, initialSecto
   return 'daily35_chassis';
 }
 
-export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep }) {
+// %0 faizli 12 ay kampanya tavanları (kart içi hesapla birebir aynı kurallar)
+const ZERO_RATE_CAP_12M_TL = { light: 800000, mid: 1000000, heavy: 1250000 };
+const ZERO_RATE_CAP_12M_EUR = 110000;
+
+function zeroRateTierForSegment(segment) {
+  const seg = String(segment || '');
+  if (seg === 'S-Way' || seg === 'T-Way') return 'heavy';
+  if (seg === 'Daily 70 C' || seg === 'Eurocargo') return 'mid';
+  return 'light';
+}
+
+function zeroRateMonthlyText(segment, currency) {
+  if (currency === 'EUR') {
+    return `€${Math.round(ZERO_RATE_CAP_12M_EUR / 12).toLocaleString('tr-TR')}`;
+  }
+  const cap = ZERO_RATE_CAP_12M_TL[zeroRateTierForSegment(segment)];
+  return `${Math.round(cap / 12).toLocaleString('tr-TR')} TL`;
+}
+
+const CATEGORY_ZERO_RATE_SEGMENT = {
+  daily35_chassis: ['Daily 35', 'TRY'],
+  daily35_van: ['Daily 35', 'TRY'],
+  daily70: ['Daily 70 C', 'TRY'],
+  eurocargo: ['Eurocargo', 'TRY'],
+  sway: ['S-Way', 'EUR'],
+  tway: ['T-Way', 'TRY'],
+};
+
+// Aralık ayında yıl sonu vergi hatırlatması (gerçek takvim; Ocak'ta kendiliğinden kalkar)
+function yearEndInfo() {
+  const now = new Date();
+  if (now.getMonth() !== 11) return null;
+  const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+  const days = Math.max(0, Math.ceil((end - now) / 86400000));
+  return { days, year: now.getFullYear() };
+}
+
+function bodyworkSeriesForVehicle(vehicle) {
+  const cat = String(vehicle?.category || '').toLowerCase();
+  if (cat.includes('panelvan') || String(vehicle?.id || '').includes('-van-')) return null;
+  if (vehicle?.segment === 'Daily 35') return 'daily35';
+  if (vehicle?.segment === 'Daily 70 C') return 'daily72';
+  if (vehicle?.segment === 'Eurocargo') return 'eurocargo';
+  return null;
+}
+
+const STEP_GRID_MOBILE_CSS = `
+@media (max-width: 768px) {
+  .pw-step-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+  .pw-step-grid.pw-step-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .pw-step-grid > button { padding: 8px 6px !important; min-height: 52px; justify-content: center; }
+  .pw-step-grid > button > div:first-child { justify-content: flex-start !important; }
+  .pw-step-grid > button > div:first-child > span:first-child { font-size: 12px !important; line-height: 1.2; }
+  .pw-step-grid > button > div:first-child > span:nth-child(2) { display: none !important; }
+  .pw-step-grid > button > div:nth-child(2):last-child { display: none !important; }
+  .pw-step-grid > button > div:nth-child(3) { display: none !important; }
+  .pw-step-grid > button > div:nth-child(2) { font-size: 10.5px !important; }
+}
+`;
+
+export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery }) {
   const hasGroupRestriction = Array.isArray(allowedGroups) && allowedGroups.length > 0;
   const [selectedCategory, setSelectedCategory] = useState(() =>
     resolveDefaultCategory(hasGroupRestriction, allowedGroups, initialSector)
@@ -282,13 +343,13 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
   const [searchQuery, setSearchQuery] = useState('');
   const [onlyDoubleWheels, setOnlyDoubleWheels] = useState(false);
   // 3.5 Ton Kamyonet (daily35_chassis) Çoktan Seçmeli 3 Adımlı Seçici State'leri
-  const [kamyonetWheelType, setKamyonetWheelType] = useState(null); // 'cift_teker' | 'tek_teker' | 'cift_kabin' | null
-  const [kamyonetChassisLen, setKamyonetChassisLen] = useState(null); // '3450' | '3750' | '4100' | null
-  const [kamyonetGearType, setKamyonetGearType] = useState(null); // 'manuel' | 'otomatik' | 'both' | null
+  const [kamyonetWheelType, setKamyonetWheelType] = useState('cift_teker'); // 'cift_teker' | 'tek_teker' | 'cift_kabin' (varsayılan: en çok tercih edilen)
+  const [kamyonetChassisLen, setKamyonetChassisLen] = useState('3750'); // '3450' | '3750' | '4100' | null
+  const [kamyonetGearType, setKamyonetGearType] = useState('manuel'); // 'manuel' | 'otomatik' | 'both' | null
   const [showAllKamyonetList, setShowAllKamyonetList] = useState(false);
   // 7 Ton Daily Kamyon (daily70) Çoktan Seçmeli (Kısa / Orta / Uzun Şasi) State'leri
-  const [daily70ChassisLen, setDaily70ChassisLen] = useState(null); // '3750' | '4350' | '4750' | 'van' | null
-  const [daily70GearType, setDaily70GearType] = useState(null); // 'manuel' | 'otomatik' | 'both' | null
+  const [daily70ChassisLen, setDaily70ChassisLen] = useState('4350'); // '3750' | '4350' | '4750' | 'van' | null
+  const [daily70GearType, setDaily70GearType] = useState('manuel'); // 'manuel' | 'otomatik' | 'both' | null
   const [showAllDaily70List, setShowAllDaily70List] = useState(false);
   const [activeInlineCalcId, setActiveInlineCalcId] = useState(null);
   const [showInlinePhotoUpload, setShowInlinePhotoUpload] = useState(false);
@@ -330,6 +391,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
   const [eurLoanTerm, setEurLoanTerm] = useState(36);
   const [inlineEurGraceMonths, setInlineEurGraceMonths] = useState(0); // 0 = Hemen Eşit Taksit | 6 = 6 Ay Ödemesiz Euro Kredisi
   const [showSmartNudge, setShowSmartNudge] = useState(false);
+  const [kasaPreview, setKasaPreview] = useState(null);
   const [dismissedSmartNudge, setDismissedSmartNudge] = useState(false);
 
   const referralBannerInfo = useMemo(() => {
@@ -367,19 +429,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         desc: 'Sektörünüze özel fiyatı her araç kartındaki yeşil düğmeyle sorabilirsiniz.'
       };
     }
-    return {
-      badge: 'Ek indirim ve takas desteği',
-      title: `${company ? `${company} — ` : ''}Size özel fiyatı sorun`,
-      desc: 'Ekrandaki rakamlar kampanya fiyatlarıdır. Peşin, kredili ya da takaslı alımda size özel indirimi karttaki yeşil "Fiyat sor" düğmesiyle öğrenebilirsiniz.'
-    };
+    return null; // Genel durumda ayrı yeşil şerit yok: tek "Fiyat sor" (mobilde alt bar, masaüstünde kart)
   }, []);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSmartNudge(true);
-    }, 12000);
-    return () => clearTimeout(timer);
-  }, []);
 
   const visibleCategories = useMemo(() => {
     if (!hasGroupRestriction) return CATEGORIES.filter(c => c.id !== 'all');
@@ -604,6 +656,19 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       return true;
     });
   }, [hasGroupRestriction, allowedGroups, selectedSectorFilter, selectedCategory, searchQuery, onlyDoubleWheels, showAllKamyonetList, kamyonetWheelType, kamyonetChassisLen, kamyonetGearType, showAllDaily70List, daily70ChassisLen, daily70GearType]);
+
+  useEffect(() => {
+    if (typeof onFocusVehicleChange !== 'function') return undefined;
+    const focusVeh = filteredVehicles.length === 1 ? filteredVehicles[0] : null;
+    onFocusVehicleChange(focusVeh ? { id: focusVeh.id, quote: () => handleVehicleQuote(focusVeh) } : null);
+    return undefined;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [filteredVehicles, partnerProtocol, lockedBank, tcmbEurRate]);
+
+  useEffect(() => () => {
+    if (typeof onFocusVehicleChange === 'function') onFocusVehicleChange(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const tradeInCatalogModels = useMemo(() => {
     return IVECO_PRICING_CATALOG.filter(v => !v.isCustomPrice && (v.campaignPrice || v.cashPrice || v.eurPrice));
@@ -1518,9 +1583,10 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 background: selectedCategory === 'all' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(15, 23, 42, 0.7)',
                 color: selectedCategory === 'all' ? '#7dd3fc' : '#cbd5e1',
                 border: '1px solid rgba(148, 163, 184, 0.3)',
-                borderRadius: '6px',
-                padding: '3px 9px',
-                fontSize: '11px',
+                borderRadius: '8px',
+                padding: '6px 12px',
+                minHeight: '44px',
+                fontSize: '12px',
                 fontWeight: 800,
                 cursor: 'pointer'
               }}
@@ -1528,6 +1594,12 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               {selectedCategory === 'all' ? 'Tümü açık' : 'Tümünü listele'}
             </button>
           </div>
+
+          {yearEndInfo() && (
+            <div style={{ fontSize: isMobileView ? '0.68rem' : '0.72rem', fontWeight: 800, color: '#fbbf24', marginTop: '-2px' }}>
+              Yıl sonuna {yearEndInfo().days} gün: bu yıl faturalanan şasinin KDV ve amortismanı {yearEndInfo().year} vergisinden düşer
+            </div>
+          )}
 
           <div style={isMobileView ? {
             display: 'grid',
@@ -1551,7 +1623,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     }
                     if (isMobileView) {
                       setTimeout(() => {
-                        const anchor = document.getElementById('vehicle-cards-grid-anchor');
+                        const anchor = (cat.id === 'daily35_chassis' || cat.id === 'daily70')
+                          ? document.getElementById('kamyonet-result-anchor')
+                          : document.getElementById('vehicle-cards-grid-anchor');
                         if (anchor) {
                           anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
                         }
@@ -1639,6 +1713,21 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     }}>
                       {cat.licenseBadge}
                     </span>
+                    {CATEGORY_ZERO_RATE_SEGMENT[cat.id] && (
+                      <span style={{
+                        fontSize: isMobileView ? '0.62rem' : '0.64rem',
+                        fontWeight: 900,
+                        color: isSelected ? '#fde047' : '#4ade80',
+                        lineHeight: 1.15,
+                        whiteSpace: 'nowrap',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        maxWidth: '100%',
+                        marginTop: '1px'
+                      }}>
+                        %0 faizle ayda {zeroRateMonthlyText(...CATEGORY_ZERO_RATE_SEGMENT[cat.id])}
+                      </span>
+                    )}
                   </div>
                 </button>
               );
@@ -1677,32 +1766,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             )}
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              const firstVeh = filteredVehicles[0] || IVECO_PRICING_CATALOG[0];
-              if (firstVeh) handleVehicleQuote(firstVeh);
-            }}
-            style={{
-              background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
-              color: '#ffffff',
-              border: 'none',
-              borderRadius: '8px',
-              padding: isMobileView ? '7px 10px' : '9px 14px',
-              fontSize: isMobileView ? '0.7rem' : '0.76rem',
-              fontWeight: 900,
-              cursor: 'pointer',
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '4px',
-              whiteSpace: 'nowrap',
-              flexShrink: 0,
-              boxShadow: '0 3px 10px rgba(34, 197, 94, 0.35)'
-            }}
-          >
-            <FiMessageSquare size={13} /> {isMobileView ? 'Fiyat sor' : 'Bana özel fiyatı sor'}
-          </button>
-        </div>
+                  </div>
       )}
 
       {/* 3.5 TON KAMYONET GRUBU — ADIM ADIM ÇOKTAN SEÇMELİ SİHİRBAZ */}
@@ -1721,20 +1785,20 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
             <div>
               <div style={{ fontSize: isMobileView ? '0.84rem' : '0.95rem', fontWeight: 900, color: '#fde047' }}>
-                3,5 ton kamyonet – 3 adımda aracınızı seçin
+                3,5 ton kamyonet – en çok tercih edilen hazır
               </div>
               <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
-                Önce teker tipini, sonra şasi boyunu, en son vites tipini seçin; aradığınız aracın net fiyatı ve taksiti anında açılsın.
+                Fiyat aşağıda hazır. Teker, şasi boyu veya vitesi değiştirdikçe fiyat ve taksit anında güncellenir.
               </div>
             </div>
             <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              {(kamyonetWheelType || kamyonetChassisLen || kamyonetGearType) && !showAllKamyonetList && (
+              {(kamyonetWheelType !== 'cift_teker' || kamyonetChassisLen !== '3750' || kamyonetGearType !== 'manuel') && !showAllKamyonetList && (
                 <button
                   type="button"
                   onClick={() => {
-                    setKamyonetWheelType(null);
-                    setKamyonetChassisLen(null);
-                    setKamyonetGearType(null);
+                    setKamyonetWheelType('cift_teker');
+                    setKamyonetChassisLen('3750');
+                    setKamyonetGearType('manuel');
                   }}
                   style={{
                     background: 'rgba(255,255,255,0.08)',
@@ -1757,9 +1821,10 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   background: showAllKamyonetList ? 'rgba(16, 185, 129, 0.25)' : 'rgba(15, 23, 42, 0.85)',
                   border: showAllKamyonetList ? '1.5px solid #10b981' : '1px solid rgba(148, 163, 184, 0.35)',
                   color: showAllKamyonetList ? '#4ade80' : '#93c5fd',
-                  borderRadius: '6px',
-                  padding: '5px 10px',
-                  fontSize: '0.69rem',
+                  borderRadius: '8px',
+                  padding: '6px 12px',
+                  minHeight: '44px',
+                  fontSize: '12px',
                   fontWeight: 800,
                   cursor: 'pointer'
                 }}
@@ -1774,9 +1839,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               {/* 1. ADIM: TEKER / KABİN TİPİ */}
               <div>
                 <div style={{ fontSize: '12px', fontWeight: 900, color: '#38bdf8', marginBottom: '6px' }}>
-                  1. Adım — teker / kabin tipi seçin:
+                  Teker / kabin tipi:
                 </div>
-                <div style={{
+                <div className="pw-step-grid" style={{
                   display: 'grid',
                   gridTemplateColumns: isMobileView ? '1fr' : 'repeat(3, 1fr)',
                   gap: '8px'
@@ -1822,8 +1887,15 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                               if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                             }, 80);
                           } else {
-                            setKamyonetChassisLen(null);
-                            setKamyonetGearType(null);
+                            const keepLen = (!kamyonetChassisLen || (opt.id === 'tek_teker' && kamyonetChassisLen === '4100'))
+                              ? '3750'
+                              : kamyonetChassisLen;
+                            setKamyonetChassisLen(keepLen);
+                            setKamyonetGearType(
+                              opt.id === 'tek_teker' && keepLen === '3750'
+                                ? 'manuel'
+                                : (kamyonetGearType || 'manuel')
+                            );
                             if (onTrackFootprint) {
                               onTrackFootprint('Kamyonet Seçimi Yapıldı', opt.title, opt.sub);
                             }
@@ -1876,9 +1948,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
                 }}>
                   <div style={{ fontSize: '12px', fontWeight: 900, color: '#fde047', marginBottom: '6px' }}>
-                    2. Adım — şasi boyu (kasa uzunluğu) seçin:
+                    Şasi boyu (kasa uzunluğu):
                   </div>
-                  <div style={{
+                  <div className="pw-step-grid" style={{
                     display: 'grid',
                     gridTemplateColumns: isMobileView ? '1fr' : 'repeat(3, 1fr)',
                     gap: '8px'
@@ -1914,7 +1986,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             if (kamyonetWheelType === 'tek_teker' && sOpt.len === '4100') {
                               setKamyonetWheelType('cift_teker');
                               setKamyonetChassisLen('4100');
-                              setKamyonetGearType(null);
+                              setKamyonetGearType(prev => prev || 'manuel');
                               if (onTrackFootprint) {
                                 onTrackFootprint('Kamyonet Şasi Seçimi Yapıldı', '35C Çift Teker Uzun Şasi (4100mm)', sOpt.kasa);
                               }
@@ -1933,7 +2005,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                               }, 80);
                             } else {
-                              setKamyonetGearType(null);
+                              setKamyonetGearType(prev => prev || 'manuel');
                               if (onTrackFootprint) {
                                 onTrackFootprint(
                                   'Kamyonet Şasi Seçimi Yapıldı',
@@ -1989,9 +2061,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
                 }}>
                   <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', marginBottom: '6px' }}>
-                    3. Adım (son seçim) — vites tipini seçin:
+                    Vites:
                   </div>
-                  <div style={{
+                  <div className="pw-step-grid" style={{
                     display: 'grid',
                     gridTemplateColumns: isMobileView ? '1fr' : 'repeat(3, 1fr)',
                     gap: '8px'
@@ -2103,16 +2175,16 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 Daily 7 ton kamyon (70C) — Şasi boyu ve vites seçin
               </div>
               <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
-                Önce Kısa / Orta / Uzun şasi boyunu (veya 19.6 m³ Panelvanı), ardından vites tipini seçin; aradığınız aracın net fiyatı ve taksiti anında açılsın.
+                Fiyat aşağıda hazır. Şasi boyunu veya vitesi değiştirdikçe fiyat ve taksit anında güncellenir.
               </div>
             </div>
             <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              {(daily70ChassisLen || daily70GearType) && !showAllDaily70List && (
+              {(daily70ChassisLen !== '4350' || daily70GearType !== 'manuel') && !showAllDaily70List && (
                 <button
                   type="button"
                   onClick={() => {
-                    setDaily70ChassisLen(null);
-                    setDaily70GearType(null);
+                    setDaily70ChassisLen('4350');
+                    setDaily70GearType('manuel');
                   }}
                   style={{
                     background: 'rgba(255,255,255,0.08)',
@@ -2152,9 +2224,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               {/* 1. ADIM: KISA / ORTA / UZUN ŞASİ (VEYA DEV PANELVAN) SEÇİMİ */}
               <div>
                 <div style={{ fontSize: '12px', fontWeight: 900, color: '#38bdf8', marginBottom: '6px' }}>
-                  1. Adım — şasi boyu (kısa / orta / uzun) seçin:
+                  Şasi boyu:
                 </div>
-                <div style={{
+                <div className="pw-step-grid pw-step-grid-4" style={{
                   display: 'grid',
                   gridTemplateColumns: isMobileView ? '1fr' : 'repeat(4, 1fr)',
                   gap: '8px'
@@ -2196,7 +2268,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         type="button"
                         onClick={() => {
                           setDaily70ChassisLen(sOpt.len);
-                          setDaily70GearType(null);
+                          setDaily70GearType(prev => prev || 'manuel');
                           if (onTrackFootprint) {
                             onTrackFootprint('Daily 70C Kamyon Seçimi Yapıldı', `Daily 70C ${sOpt.title}`, sOpt.kasa);
                           }
@@ -2251,9 +2323,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
                 }}>
                   <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', marginBottom: '6px' }}>
-                    2. Adım (son seçim) — vites tipini seçin:
+                    Vites:
                   </div>
-                  <div style={{
+                  <div className="pw-step-grid" style={{
                     display: 'grid',
                     gridTemplateColumns: isMobileView ? '1fr' : 'repeat(3, 1fr)',
                     gap: '8px'
@@ -2340,7 +2412,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       <div id="kamyonet-result-anchor" style={{ scrollMarginTop: '12px' }} />
 
       {/* Seçilen Kamyonet / Daily 70C Kamyon Başlığı */}
-      {((selectedCategory === 'daily35_chassis' && !showAllKamyonetList) || (selectedCategory === 'daily70' && !showAllDaily70List)) && !searchQuery.trim() && filteredVehicles.length > 0 && (
+      {!isMobileView && ((selectedCategory === 'daily35_chassis' && !showAllKamyonetList) || (selectedCategory === 'daily70' && !showAllDaily70List)) && !searchQuery.trim() && filteredVehicles.length > 0 && (
         <div style={{
           marginBottom: '10px',
           padding: '8px 12px',
@@ -2724,7 +2796,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                           fontSize: '0.69rem',
                           fontWeight: 800,
                           cursor: 'pointer',
-                          padding: 0
+                          padding: isMobileView ? '0 4px' : 0,
+                          minHeight: isMobileView ? '44px' : undefined
                         }}
                       >
                         {isDetailOpen ? 'Detayı gizle ▴' : 'Teknik & KDV detayı ▾'}
@@ -2745,18 +2818,70 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       </div>
                     )}
 
-                    <div
-                      onClick={() => handleVehicleQuote(vehicle)}
-                      style={{
-                        fontSize: '11px',
-                        color: '#86efac',
-                        fontWeight: 800,
-                        cursor: 'pointer',
-                        lineHeight: 1.3
-                      }}
-                    >
-                      Peşin, takaslı ya da referanslı alımda ek indirim için yeşil düğmeye dokunun 
-                    </div>
+                    {(() => {
+                      const isEurVeh = vehicle.currency === 'EUR';
+                      const capVal = isEurVeh ? ZERO_RATE_CAP_12M_EUR : ZERO_RATE_CAP_12M_TL[zeroRateTierForSegment(vehicle.segment)];
+                      const capText = isEurVeh ? `€${capVal.toLocaleString('tr-TR')}` : `${capVal.toLocaleString('tr-TR')} TL`;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveInlineCalcId(vehicle.id);
+                            if (isExporterUrl || isEurVeh) setInlineCalcCurrency('EUR');
+                            if (onTrackFootprint) onTrackFootprint('%0 Faiz Taksit Kancasına Dokundu', vehicle.model, `${capText} / 12 ay`);
+                          }}
+                          style={{
+                            textAlign: 'left',
+                            background: 'rgba(16, 185, 129, 0.14)',
+                            border: '1px solid rgba(16, 185, 129, 0.45)',
+                            borderRadius: '8px',
+                            padding: '8px 10px',
+                            minHeight: '44px',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '1px'
+                          }}
+                        >
+                          <span style={{ fontSize: isMobileView ? '1.02rem' : '0.98rem', fontWeight: 900, color: '#4ade80' }}>
+                            %0 faizle ayda {zeroRateMonthlyText(vehicle.segment, vehicle.currency)}
+                          </span>
+                          <span style={{ fontSize: '11px', fontWeight: 700, color: '#cbd5e1' }}>
+                            {capText} {isEurVeh ? 'Euro kredisi' : 'kredi'} × 12 ay • kalanı peşin veya takasla • hesabı aç ›
+                          </span>
+                        </button>
+                      );
+                    })()}
+
+                    {(() => {
+                      const ye = yearEndInfo();
+                      if (!ye || vatShieldTl <= 0) return null;
+                      const amortY1 = Math.round((effectiveTlPrice - vatShieldTl) * 0.20);
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenTaxModal(vehicle)}
+                          style={{
+                            textAlign: 'left',
+                            background: 'rgba(245, 158, 11, 0.12)',
+                            border: '1px solid rgba(245, 158, 11, 0.45)',
+                            borderRadius: '8px',
+                            padding: '7px 10px',
+                            minHeight: '44px',
+                            cursor: 'pointer',
+                            fontSize: '11px',
+                            color: '#fde68a',
+                            fontWeight: 700,
+                            lineHeight: 1.35
+                          }}
+                        >
+                          <strong style={{ color: '#fbbf24' }}>Yıl sonuna {ye.days} gün:</strong>{' '}
+                          31 Aralık'a kadar faturalanan bu şasinin ~{vatShieldTl.toLocaleString('tr-TR')} TL KDV'si indirilir;
+                          {amortY1 === vatShieldTl ? ' aynı tutarda' : ` ~${amortY1.toLocaleString('tr-TR')} TL`} 1. yıl amortismanı da {ye.year} giderine tam yazılır (kıst yok).
+                          <span style={{ color: '#94a3b8' }}> Mali müşavirinize danışın ›</span>
+                        </button>
+                      );
+                    })()}
                   </div>
                 )}
 
@@ -3550,8 +3675,52 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 </div>
               )}
 
+              {/* BU ŞASİYE YAPILMIŞ KASA ÖRNEKLERİ (3 küçük fotoğraf, dokununca büyür) */}
+              {(() => {
+                const series = bodyworkSeriesForVehicle(vehicle);
+                if (!series) return null;
+                const all = BODYWORK_EXAMPLES.filter(it => it.series === series);
+                const seenTypes = new Set();
+                const picks = [];
+                all.forEach(it => { if (picks.length < 3 && !seenTypes.has(it.bodyType)) { seenTypes.add(it.bodyType); picks.push(it); } });
+                all.forEach(it => { if (picks.length < 3 && !picks.includes(it)) picks.push(it); });
+                if (!picks.length) return null;
+                return (
+                  <div style={{ marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px', gap: '6px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 900, color: '#93c5fd' }}>Bu şasiye yapılmış kasa örnekleri</span>
+                      {typeof onOpenBodyworkGallery === 'function' && all.length > 3 && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenBodyworkGallery(vehicle.model)}
+                          style={{ background: 'transparent', border: 'none', color: '#38bdf8', fontSize: '11px', fontWeight: 900, cursor: 'pointer', padding: '6px 0', minHeight: '32px' }}
+                        >
+                          Tümü ({all.length}) ›
+                        </button>
+                      )}
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '6px' }}>
+                      {picks.map(it => (
+                        <button
+                          key={it.id}
+                          type="button"
+                          onClick={() => {
+                            setKasaPreview(it);
+                            if (onTrackFootprint) onTrackFootprint(`Örnek Üstyapı İnceledi: ${it.title}`, vehicle.model, it.bodyTypeLabel);
+                          }}
+                          style={{ padding: 0, border: '1px solid rgba(148, 163, 184, 0.3)', borderRadius: '8px', overflow: 'hidden', cursor: 'pointer', background: '#0f172a', aspectRatio: '4 / 3' }}
+                          title={it.bodyTypeLabel}
+                        >
+                          <img src={it.image} alt={it.bodyTypeLabel} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* SADECE 2 NET ANA BUTON (Müşteri Hiç Karıştırmaz!) */}
-              <div style={{ display: 'grid', gridTemplateColumns: vehicle.isCustomPrice ? '1fr' : '1fr 1fr', gap: '8px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: (vehicle.isCustomPrice || (isMobileView && filteredVehicles.length === 1)) ? '1fr' : '1fr 1fr', gap: '8px' }}>
                 {!vehicle.isCustomPrice && (
                   <button
                     type="button"
@@ -3561,7 +3730,6 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       if (nextId && (isExporterUrl || vehicle.currency === 'EUR')) {
                         setInlineCalcCurrency('EUR');
                       }
-                      setShowSmartNudge(true);
                       if (nextId && onTrackFootprint) {
                         onTrackFootprint('Taksit & Takas Hesapla Açıldı', vehicle.model, friendlyInfo.title);
                       }
@@ -3574,8 +3742,9 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                       color: '#fff',
                       border: isInlineCalcOpen ? '1.5px solid #38bdf8' : 'none',
                       borderRadius: '8px',
+                      minHeight: '44px',
                       padding: isMobileView ? '10px 6px' : '10px 8px',
-                      fontSize: isMobileView ? '0.74rem' : '0.75rem',
+                      fontSize: isMobileView ? '0.8rem' : '0.75rem',
                       fontWeight: 900,
                       cursor: 'pointer',
                       display: 'flex',
@@ -3591,11 +3760,13 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   </button>
                 )}
 
+                {!(isMobileView && filteredVehicles.length === 1 && !vehicle.isCustomPrice) && (
                 <button
                   type="button"
                   onClick={() => handleVehicleQuote(vehicle)}
                   style={{
                     minWidth: 0,
+                    minHeight: '44px',
                     background: vehicle.isCustomPrice
                       ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)'
                       : 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)',
@@ -3619,6 +3790,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   <FiMessageSquare size={14} style={{ flexShrink: 0 }} />
                   Fiyat sor
                 </button>
+                )}
               </div>
 
               {!vehicle.isCustomPrice && (
@@ -3658,6 +3830,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                     border: '1px solid rgba(16, 185, 129, 0.42)',
                     borderRadius: '8px',
                     padding: '7px 8px',
+                    minHeight: isMobileView ? '44px' : undefined,
                     fontSize: '11px',
                     fontWeight: 800,
                     cursor: 'pointer',
@@ -3685,7 +3858,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       )}
 
       {/* 12. SANİYEDE ALTTAN ÇIKAN AKILLI CAN MURAT ÖZEL TEKLİF ÇUBUĞU (Sadece Masaüstünde; Mobilde Sabit Alt Barda Entegre) */}
-      {showSmartNudge && !dismissedSmartNudge && !isMobileView && (
+      {false && showSmartNudge && !dismissedSmartNudge && !isMobileView && (
         <div style={{
           position: 'fixed',
           bottom: '16px',
@@ -3758,6 +3931,26 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             >
               
             </button>
+          </div>
+        </div>
+      )}
+
+      <style>{STEP_GRID_MOBILE_CSS}</style>
+
+      {kasaPreview && (
+        <div
+          onClick={() => setKasaPreview(null)}
+          style={{ position: 'fixed', inset: 0, background: 'rgba(2, 6, 23, 0.88)', zIndex: 10050, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '16px' }}
+        >
+          <div onClick={(e) => e.stopPropagation()} style={{ background: '#0f172a', borderRadius: '12px', overflow: 'hidden', maxWidth: '640px', width: '100%', border: '1px solid rgba(148, 163, 184, 0.3)' }}>
+            <img src={kasaPreview.image} alt={kasaPreview.bodyTypeLabel} style={{ width: '100%', maxHeight: '62vh', objectFit: 'contain', display: 'block', background: '#020617' }} />
+            <div style={{ padding: '10px 12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+              <div style={{ fontSize: '13px', fontWeight: 900, color: '#f8fafc' }}>{kasaPreview.bodyTypeLabel}</div>
+              <div style={{ fontSize: '11px', color: '#94a3b8' }}>Örnek uygulamadır; kasa fiyata dahil değildir, şasinin üzerine işinize göre yaptırılır.</div>
+              <button type="button" onClick={() => setKasaPreview(null)} style={{ marginTop: '6px', minHeight: '44px', borderRadius: '8px', border: '1px solid rgba(148, 163, 184, 0.35)', background: 'rgba(255,255,255,0.06)', color: '#e2e8f0', fontWeight: 800, cursor: 'pointer' }}>
+                Kapat
+              </button>
+            </div>
           </div>
         </div>
       )}

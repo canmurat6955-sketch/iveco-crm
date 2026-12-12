@@ -741,6 +741,8 @@ export default function PublicVehicleFinder() {
   const [showAllLoansMobile, setShowAllLoansMobile] = useState(false);
   const [showSmartHub, setShowSmartHub] = useState(false);
   const [showBodyworkGallery, setShowBodyworkGallery] = useState(false);
+  // Fiyat listesinde ekranda tek araç açıksa mobil alt bardaki 'Fiyat sor' o aracı sorar
+  const catalogFocusRef = React.useRef(null);
 
   useEffect(() => {
     const handleOpenSmartHub = () => setShowSmartHub(true);
@@ -3107,6 +3109,14 @@ ${sig}`
             onDirectWhatsApp={(customMsg) => handleDirectWhatsApp(customMsg)}
             onTrackFootprint={recordCustomerFootprint}
             salesRep={SALES_REP}
+            onFocusVehicleChange={(f) => { catalogFocusRef.current = f; }}
+            onOpenBodyworkGallery={() => {
+              setShowBodyworkGallery(true);
+              setTimeout(() => {
+                const g = document.getElementById('bodywork-examples-gallery');
+                if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 120);
+            }}
           />
         </div>
       )}
@@ -4801,6 +4811,7 @@ ${sig}`
                 color: '#fff',
                 borderRadius: '8px',
                 padding: '10px 8px',
+                minHeight: '44px',
                 fontSize: '12px',
                 fontWeight: 900,
                 textDecoration: 'none',
@@ -4817,6 +4828,11 @@ ${sig}`
             <button
               type="button"
               onClick={() => {
+                const focus = activeMainTab === 'fiyatlar' ? catalogFocusRef.current : null;
+                if (focus && typeof focus.quote === 'function') {
+                  focus.quote(); // ekrandaki aracın adı ve fiyatıyla WhatsApp mesajı + ayak izi
+                  return;
+                }
                 recordCustomerFootprint('Mobil Alt Bar: Son Dip Fiyat Soruldu', matched?.modelTitle, 'Doğrudan WhatsApp');
                 handleDirectWhatsApp(
                   `Merhaba Can Murat Bey, 2026 fiyat listesindeki araçlarınızı inceledim. Peşin, kredili veya takaslı alımda bana özel yapabileceğiniz en iyi fiyat ve ek iskonto ne olur?`
@@ -4828,6 +4844,7 @@ ${sig}`
                 border: 'none',
                 borderRadius: '8px',
                 padding: '10px 8px',
+                minHeight: '44px',
                 fontSize: '12px',
                 fontWeight: 900,
                 cursor: 'pointer',
