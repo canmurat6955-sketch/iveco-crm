@@ -1279,14 +1279,16 @@ class DiscoveryService:
                                     recent_sig.notes = data.notes
                             else:
                                 recent_sig.notes = data.notes
+                    phone_added = False
                     if data.phone and not recent_sig.phone and not is_mail_open:
                         recent_sig.phone = data.phone
+                        phone_added = True  # ziyaretçi numarasını bu adımda bıraktı -> Emre anında görsün
                     if data.company_name and "Ziyaretçisi" not in data.company_name:
                         recent_sig.company_name = data.company_name
                     if data.intent_score and data.intent_score > (recent_sig.intent_score or 0):
                         recent_sig.intent_score = data.intent_score
                     self.db.commit()
-                    if not is_new_generic_open and (data.notes and ("TRADEIN_PHOTOS_JSON" in data.notes or "takas" in data.notes.lower() or "kredi" in data.notes.lower())):
+                    if phone_added or (not is_new_generic_open and (data.notes and ("TRADEIN_PHOTOS_JSON" in data.notes or "takas" in data.notes.lower() or "kredi" in data.notes.lower()))):
                         try:
                             from app.modules.agents.engine import trigger_instant_signal_agents_async
                             trigger_instant_signal_agents_async(recent_sig.id)

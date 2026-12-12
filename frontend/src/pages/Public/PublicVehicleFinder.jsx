@@ -1620,7 +1620,7 @@ export default function PublicVehicleFinder() {
   };
 
   // WhatsApp Durum / Grup ziyaretçisi 1 dokunuşla numarasını seçtiğinde anında bot bildirimi gönder ve cihaz hafızasına kaydet
-  const handleQuickPhoneIdentify = (rawPhone, rawName, triggerReason = 'Ziyaretçi Numarasını Tanımladı (Özel İndirim & Tablo Kilidi)') => {
+  const handleQuickPhoneIdentify = (rawPhone, rawName, triggerReason = 'Ziyaretçi Numarasını Tanımladı (Özel İndirim & Tablo Kilidi)', modelOverride = '', successText = '') => {
     const digits = String(rawPhone || '').replace(/\D/g, '');
     if (digits.length < 10) {
       toast.error('Lütfen geçerli bir cep telefonu numarası girin (Örn: 05XX XXX XX XX)');
@@ -1646,12 +1646,12 @@ export default function PublicVehicleFinder() {
     }
     recordCustomerFootprint(
       triggerReason,
-      selectedModelKey ? (matched?.modelTitle || selectedModelKey) : '2026 Fiyat & Kredi Listesi',
+      modelOverride || (selectedModelKey ? (matched?.modelTitle || selectedModelKey) : '2026 Fiyat & Kredi Listesi'),
       socialSourceLabel || 'WhatsApp Durum / Özel İskonto Aktivasyonu',
       cleanPhone,
       cleanName
     );
-    toast.success('Numaranız tanımlandı. Size özel nakit ve kredi avantajları aktif edildi.');
+    toast.success(successText || 'Numaranız tanımlandı. Size özel nakit ve kredi avantajları aktif edildi.');
     return true;
   };
 
@@ -3117,6 +3117,14 @@ ${sig}`
             onTrackFootprint={recordCustomerFootprint}
             salesRep={SALES_REP}
             onFocusVehicleChange={(f) => { catalogFocusRef.current = f; }}
+            knownPhone={quickPhoneUnlocked ? customerPhone : ''}
+            onLeavePhone={(phone, vehicleLabel) => handleQuickPhoneIdentify(
+              phone,
+              '',
+              `Özel İskonto Talebi — Numarasını Tanımladı (${vehicleLabel})`.slice(0, 200),
+              vehicleLabel,
+              'Numaranız Can Murat\'a iletildi. Size özel rakamı WhatsApp\'tan yazacak.'
+            )}
             onOpenBodyworkGallery={() => {
               setShowBodyworkGallery(true);
               setTimeout(() => {

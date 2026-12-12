@@ -334,7 +334,7 @@ const STEP_GRID_MOBILE_CSS = `
 }
 `;
 
-export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery }) {
+export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery, onLeavePhone, knownPhone = '' }) {
   const hasGroupRestriction = Array.isArray(allowedGroups) && allowedGroups.length > 0;
   const [selectedCategory, setSelectedCategory] = useState(() =>
     resolveDefaultCategory(hasGroupRestriction, allowedGroups, initialSector)
@@ -392,6 +392,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
   const [inlineEurGraceMonths, setInlineEurGraceMonths] = useState(0); // 0 = Hemen Eşit Taksit | 6 = 6 Ay Ödemesiz Euro Kredisi
   const [showSmartNudge, setShowSmartNudge] = useState(false);
   const [kasaPreview, setKasaPreview] = useState(null);
+  const [leadPhones, setLeadPhones] = useState({});
+  const [leadSent, setLeadSent] = useState({});
   const [dismissedSmartNudge, setDismissedSmartNudge] = useState(false);
 
   const referralBannerInfo = useMemo(() => {
@@ -2858,6 +2860,88 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             {capText} {isEurVeh ? 'Euro kredisi' : 'kredi'} × 12 ay • kalanı peşin veya takasla • hesabı aç ›
                           </span>
                         </button>
+                      );
+                    })()}
+
+                    {typeof onLeavePhone === 'function' && !vehicle.isCustomPrice && (() => {
+                      const sent = Boolean(leadSent[vehicle.id]);
+                      const val = leadPhones[vehicle.id] ?? '';
+                      const label = `${friendlyInfo.title} (${vehicle.model})`;
+                      const submit = () => {
+                        const okSent = onLeavePhone(val || knownPhone, label);
+                        if (okSent) setLeadSent(prev => ({ ...prev, [vehicle.id]: true }));
+                      };
+                      return (
+                        <div style={{
+                          background: 'rgba(56, 189, 248, 0.1)',
+                          border: '1px solid rgba(56, 189, 248, 0.4)',
+                          borderRadius: '8px',
+                          padding: '8px 10px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '6px'
+                        }}>
+                          <div>
+                            <div style={{ fontSize: isMobileView ? '0.9rem' : '0.86rem', fontWeight: 900, color: '#7dd3fc' }}>
+                              Size özel ek indirim
+                            </div>
+                            <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 700, lineHeight: 1.35 }}>
+                              Numaranızı bırakın, Can Murat bu araç için size özel rakamı WhatsApp'tan iletsin.
+                            </div>
+                          </div>
+                          {sent ? (
+                            <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', minHeight: '44px', display: 'flex', alignItems: 'center' }}>
+                              ✓ Numaranız iletildi. Can Murat size WhatsApp'tan yazacak.
+                            </div>
+                          ) : (
+                            <form
+                              onSubmit={(e) => { e.preventDefault(); submit(); }}
+                              style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: '6px' }}
+                            >
+                              <input
+                                type="tel"
+                                inputMode="tel"
+                                autoComplete="tel"
+                                placeholder={knownPhone || '05XX XXX XX XX'}
+                                value={val}
+                                onChange={(e) => setLeadPhones(prev => ({ ...prev, [vehicle.id]: e.target.value }))}
+                                aria-label="Cep telefonu numaranız"
+                                style={{
+                                  minWidth: 0,
+                                  minHeight: '44px',
+                                  padding: '8px 10px',
+                                  fontSize: '16px',
+                                  borderRadius: '8px',
+                                  border: '1px solid rgba(148, 163, 184, 0.45)',
+                                  background: 'rgba(15, 23, 42, 0.85)',
+                                  color: '#f8fafc'
+                                }}
+                              />
+                              <button
+                                type="submit"
+                                style={{
+                                  minHeight: '44px',
+                                  padding: '8px 14px',
+                                  borderRadius: '8px',
+                                  border: 'none',
+                                  background: 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)',
+                                  color: '#ffffff',
+                                  fontSize: '13px',
+                                  fontWeight: 900,
+                                  cursor: 'pointer',
+                                  whiteSpace: 'nowrap'
+                                }}
+                              >
+                                Gönder
+                              </button>
+                            </form>
+                          )}
+                          {!sent && (
+                            <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 600 }}>
+                              Numaranız yalnızca bu fiyat teklifi için kullanılır.
+                            </div>
+                          )}
+                        </div>
                       );
                     })()}
 
