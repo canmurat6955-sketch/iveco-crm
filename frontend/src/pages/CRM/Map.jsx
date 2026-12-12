@@ -12,6 +12,10 @@ import {
 } from 'react-icons/fi';
 
 // Haversine km hesaplama
+// Google Cloud faturalandırması kapalı olduğu için harita ücretsiz OpenStreetMap (Leaflet) ile açılır.
+// Google ödemesi düzelince true yapılırsa Google Haritalar'a geri döner.
+const USE_GOOGLE_MAPS = false;
+
 function calculateDistance(lat1, lon1, lat2, lon2) {
   if (!lat1 || !lon1 || !lat2 || !lon2) return null;
   const R = 6371; // km
@@ -92,11 +96,12 @@ export default function MapPage() {
 
     const initMap = async () => {
       try {
+        if (!USE_GOOGLE_MAPS) throw new Error('OpenStreetMap kullanılıyor');
         const googleMaps = await mapService.loadGoogleMaps();
         setMapType('google');
         renderGoogleMap(googleMaps);
       } catch (err) {
-        console.warn('Google Maps yüklenemedi, Leaflet haritasına geçiliyor...', err);
+        if (USE_GOOGLE_MAPS) console.warn('Google Maps yüklenemedi, Leaflet haritasına geçiliyor...', err);
         try {
           await loadLeafletScripts();
           setMapType('leaflet');
@@ -282,10 +287,9 @@ export default function MapPage() {
       : [41.2797, 36.3361];
 
     const map = window.L.map(mapContainerRef.current).setView(defaultCenter, 9);
-    window.L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap &copy; CartoDB',
-      subdomains: 'abcd',
-      maxZoom: 20
+    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap',
+      maxZoom: 19
     }).addTo(map);
 
     mapInstanceRef.current = map;
@@ -580,7 +584,7 @@ export default function MapPage() {
                 <a
                   href={`tel:${selectedCustomer.phone}`}
                   className="btn btn-sm btn-primary"
-                  style={{ padding: '6px', fontSize: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8 }}
+                  style={{ padding: '6px', fontSize: '12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, borderRadius: 8, color: '#ffffff' }}
                 >
                   <FiPhone size={13} />
                   <span>Ara</span>
