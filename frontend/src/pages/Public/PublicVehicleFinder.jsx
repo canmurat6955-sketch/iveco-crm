@@ -1837,7 +1837,7 @@ ORG:IVECO ERC Samsun Otomotiv
 TITLE:Satış Sorumlusu Can Murat
 TEL;TYPE=CELL,VOICE;VALUE=uri:tel:+905446225931
 EMAIL;TYPE=WORK,INTERNET:murat.onay@ercsamsunotomotiv.com
-URL:https://erc-iveco.com/ozel-teklif
+URL:https://iveco-crm.onrender.com/fiyat-listesi
 NOTE:IVECO ERC Samsun Otomotiv Satış Sorumlusu Can Murat
 END:VCARD`;
     const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8;' });
@@ -2432,6 +2432,43 @@ ${sig}`
             </button>
           </div>
         )}
+
+        {/* Gerçek bina fotoğrafı + adres: müşteri linkin kimden geldiğini ilk bakışta görsün */}
+        <div style={{
+          borderRadius: '12px',
+          overflow: 'hidden',
+          marginBottom: isMobileView ? '8px' : '16px',
+          background: '#0f172a',
+          border: '1px solid rgba(56, 189, 248, 0.42)'
+        }}>
+          <img
+            src="/erc-samsun-plaza.jpg"
+            alt="IVECO ERC Samsun Otomotiv binası"
+            width="1152"
+            height="360"
+            style={{ width: '100%', height: isMobileView ? '108px' : '205px', objectFit: 'cover', objectPosition: 'center 60%', display: 'block' }}
+          />
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '8px',
+            padding: '0 4px 0 12px',
+            textAlign: 'left'
+          }}>
+            <span style={{ fontSize: '12px', fontWeight: 600, color: '#e2e8f0', lineHeight: 1.3 }}>
+              Atatürk Bulvarı No:122/3, Çarşamba / Samsun
+            </span>
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent('IVECO ERC Otomotiv, Atatürk Bulvarı No:122/3, Çarşamba, Samsun')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ minHeight: '44px', padding: '0 8px', display: 'inline-flex', alignItems: 'center', fontSize: '12px', fontWeight: 800, color: '#7dd3fc', textDecoration: 'none', whiteSpace: 'nowrap' }}
+            >
+              Yol tarifi
+            </a>
+          </div>
+        </div>
 
         {/* VIP Karşılama Kartı (Linkten Müşteri / Firma Bilgisi Gelmişse) */}
         {isVipCustomer && !isMobileView && (
@@ -4639,20 +4676,20 @@ ${sig}`
                       border: '1px solid rgba(255, 255, 255, 0.1)'
                     }}>
                       <img
-                        src="/og-iveco-preview.png"
+                        src="/og-erc-samsun.jpg"
                         alt="IVECO Önizleme"
                         style={{ width: '100%', height: '140px', objectFit: 'cover', display: 'block' }}
                         onError={(e) => { e.target.style.display = 'none'; }}
                       />
                       <div style={{ padding: '8px 10px' }}>
                         <div style={{ fontSize: '11px', color: '#8696a0', letterSpacing: '0.5px' }}>
-                          erc-iveco.com/ozel-teklif
+                          iveco-crm.onrender.com
                         </div>
                         <div style={{ fontSize: '12px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>
-                          IVECO ERC Otomotiv | Firmanıza özel şasi & kredi teklifi
+                          IVECO ERC Samsun – 2026 Fiyat Listesi
                         </div>
                         <div style={{ fontSize: '11px', color: '#aebac1', marginTop: '2px', lineHeight: 1.3 }}>
-                          İşletmenize özel şasi ölçüleri, karayolları kantar analizi ve 2026 güncel %0 faizli kredi planları.
+                          Daily, Eurocargo, T-Way ve S-Way güncel fiyatları. Satış Sorumlusu Can Murat, 0544 622 59 31
                         </div>
                       </div>
                     </div>
