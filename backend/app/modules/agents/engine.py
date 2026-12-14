@@ -16,6 +16,7 @@ from sqlalchemy import desc, text
 from app.core.config import settings
 from app.modules.agents.models import AgentTask, AgentMessage
 from app.modules.crm.models import Customer, CustomerContact
+from app.modules.agents.customer_links import clean_link_name, ensure_message_link, participation_wording, refresh_customer_links
 from app.modules.crm.vip_outreach_service import (
     clean_phone_10,
     is_gsm_10,
@@ -306,14 +307,17 @@ def run_deniz(db: Session, batch_limit: int = 8) -> Dict[str, int]:
         if _has_open_task(db, "vip_outreach_ready", customer_id=c.id, phone=d10):
             continue
 
+        company = clean_link_name(c.company_name)
         prof = classify_business_profile(c.company_name, c.sector)
         # İlk yetkiliyi bul
         ct = db.query(CustomerContact).filter(CustomerContact.customer_id == c.id).first()
-        contact_name = ct.contact_name.strip() if (ct and ct.contact_name) else ""
+        contact_name = clean_link_name(ct.contact_name) if (ct and ct.contact_name) else ""
+        if contact_name == company:
+            contact_name = ""
 
         params = {
             "cid": str(c.id),
-            "company": c.company_name,
+            "company": company,
             "phone": f"0{d10}",
             "ref": "wa_ozel",
         }
@@ -321,9 +325,9 @@ def run_deniz(db: Session, batch_limit: int = 8) -> Dict[str, int]:
             params["name"] = contact_name
         if prof["groups"]:
             params["groups"] = ",".join(prof["groups"])
-        vip_link = f"{PUBLIC_PORTAL_BASE}?{urlencode(params)}"
+        vip_link = refresh_customer_links(f"{PUBLIC_PORTAL_BASE}?{urlencode(params)}")
 
-        greeting = f"Sayın *{contact_name}* ({c.company_name})" if contact_name else f"Sayın *{c.company_name}* Yetkilisi"
+        greeting = f"Sayın *{contact_name}* ({company})" if contact_name else f"Sayın *{company}* Yetkilisi"
         fallback_msg = (
             f"{greeting},\n\n"
             f"Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n"
@@ -334,12 +338,13 @@ def run_deniz(db: Session, batch_limit: int = 8) -> Dict[str, int]:
             f"İyi çalışmalar dilerim.\n*Satış Sorumlusu Can Murat — 0544 622 59 31*"
         )
         wa_message = generate_ai_whatsapp_message(
-            f"IVECO ERC Samsun Satış Sorumlusu Can Murat (0544 622 59 31) adına '{c.company_name}' ({c.city}) firmasına "
+            f"IVECO ERC Samsun Satış Sorumlusu Can Murat (0544 622 59 31) adına '{company}' ({c.city}) firmasına "
             f"({contact_name or 'Yetkili'}) kısa, samimi ama kurumsal, baskısız ve merak uyandıran Türkçe WhatsApp mesajı yaz. "
             f"İş alanı: {prof['job_desc']}. Uygun araç: {prof['vehicle_label']}. Kampanya: {prof['campaign']}. "
             f"Mesajın içinde mutlaka şu link aynen yer alsın: {vip_link}. En fazla 5 kısa satır olsun, gereksiz süsleme yapma.",
             fallback_msg,
         )
+        wa_message = participation_wording(ensure_message_link(wa_message, vip_link), company)
 
         t = AgentTask(
             agent_key="deniz",

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { crmApi } from '../../api/client';
 import {
   buildCustomerVipPortalLink,
+  cleanCompanyName,
   detectCustomerSectorKey,
   launchNativeWhatsApp,
 } from '../../utils/whatsapp';
@@ -69,7 +70,7 @@ const OPEN_TAB_OPTIONS = [
 ];
 
 function buildConfiguredMessage(cust, cfg, link) {
-  const companyName = (cfg.companyName || cust?.company_name || '').trim();
+  const companyName = cleanCompanyName(cfg.companyName || cust?.company_name);
   const contactName = (cfg.contactName || '').trim();
   const greeting = contactName
     ? `Merhaba ${contactName}`

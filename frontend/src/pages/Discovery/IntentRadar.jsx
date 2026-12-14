@@ -33,6 +33,7 @@ import {
   FiVideo
 } from 'react-icons/fi';
 import { getPublicOrigin, PUBLIC_ORIGIN } from '../../utils/publicUrl';
+import { shortenPortalLink } from '../../utils/shortLink';
 import { downloadStyledWorkbook } from '../../utils/excelWorkbookBuilder';
 import WhatsAppGuideVideoModal from './components/WhatsAppGuideVideoModal';
 
@@ -1173,7 +1174,7 @@ export default function IntentRadar() {
     if (signal.company_name && !isGenericVisitorName(signal.company_name)) params.set('company', signal.company_name);
     if (last10) params.set('phone', last10);
     params.set('ref', 'yilsonu_kdv_tarama');
-    const trackLink = `${baseOrigin}/fiyat-listesi?${params.toString()}`;
+    const trackLink = shortenPortalLink(`${baseOrigin}/fiyat-listesi?${params.toString()}`);
     const hasName = signal.company_name && !isGenericVisitorName(signal.company_name);
     const prefix = hasName ? `${signal.company_name} — ` : '';
     const message =

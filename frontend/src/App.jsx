@@ -54,6 +54,8 @@ const VehicleManagement = lazyWithRetry(() => import('./pages/Vehicles/VehicleMa
 const PersonalContacts = lazyWithRetry(() => import('./pages/Contacts/PersonalContacts'));
 const Workbench = lazyWithRetry(() => import('./pages/Workbench/Workbench'));
 const PublicProposalView = lazyWithRetry(() => import('./pages/Public/PublicProposalView'));
+const CustomerShortLink = lazyWithRetry(() => import('./pages/Public/ShortLinkGate').then((m) => ({ default: m.CustomerShortLink })));
+const BankShortLink = lazyWithRetry(() => import('./pages/Public/ShortLinkGate').then((m) => ({ default: m.BankShortLink })));
 const PublicVehicleFinder = lazyWithRetry(() => import('./pages/Public/PublicVehicleFinder'));
 
 const PageLoader = () => (
@@ -118,6 +120,8 @@ export default function App() {
   if (isCatalogDomain) {
     return (
       <Routes>
+        <Route path="/m/:token" element={page(CustomerShortLink)} />
+        <Route path="/b/:bank" element={page(BankShortLink)} />
         <Route path="/p/:token" element={page(PublicProposalView)} />
         <Route path="/proformas/view/:token" element={page(PublicProposalView)} />
         <Route path="*" element={page(PublicVehicleFinder)} />
@@ -136,6 +140,8 @@ export default function App() {
               <Route path="/panel" element={<Login />} />
               <Route path="/admin" element={<Login />} />
               <Route path="/crm" element={<Login />} />
+              <Route path="/m/:token" element={page(CustomerShortLink)} />
+              <Route path="/b/:bank" element={page(BankShortLink)} />
               <Route path="/p/:token" element={page(PublicProposalView)} />
               <Route path="/proformas/view/:token" element={page(PublicProposalView)} />
               <Route path="/arac-secici" element={page(PublicVehicleFinder)} />

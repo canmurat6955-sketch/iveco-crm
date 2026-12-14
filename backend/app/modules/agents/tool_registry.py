@@ -18,6 +18,7 @@ from app.modules.agents.models import AgentTask
 from app.modules.agents.prompts import AGENT_PROFILES
 from app.modules.crm.models import Customer, CustomerFleetVehicle
 from app.modules.crm.service import CRMService
+from app.modules.agents.customer_links import clean_link_name, participation_wording, refresh_customer_links
 from app.modules.crm.vip_outreach_service import (
     clean_phone_10,
     is_gsm_10,
@@ -776,7 +777,7 @@ def _tool_prepare_vip_link_draft(db: Session, args: Dict[str, Any], dry_run: boo
     active_mat = db.query(FinancingMatrix).filter(FinancingMatrix.is_active == True).first()
     campaign_note = f"{active_mat.campaign_name} ({active_mat.bank_name})" if active_mat else "2026 güncel liste fiyatları"
 
-    target_name = cust.company_name if cust else (cname or "Değerli İş Ortağımız")
+    target_name = clean_link_name(cust.company_name if cust else (cname or "Değerli İş Ortağımız"))
     d10 = clean_phone_10(cust.phone) if cust else ""
     fam = _classify_vehicle_family(model or (cust.sector if cust else ""))
     group_map = {"daily35": "daily35_chassis", "daily70": "daily70", "eurocargo": "eurocargo", "sway": "sway", "tway": "tway"}
@@ -790,7 +791,7 @@ def _tool_prepare_vip_link_draft(db: Session, args: Dict[str, Any], dry_run: boo
     if grp:
         params["groups"] = grp
 
-    vip_link = f"{PUBLIC_PORTAL_BASE}?{urlencode(params)}"
+    vip_link = refresh_customer_links(f"{PUBLIC_PORTAL_BASE}?{urlencode(params)}")
     wa_draft = (
         f"Sayın *{target_name}* Yetkilisi,\n\n"
         f"Ben IVECO ERC Samsun Otomotiv *Satış Sorumlusu Can Murat* (0544 622 59 31).\n\n"
@@ -799,6 +800,7 @@ def _tool_prepare_vip_link_draft(db: Session, args: Dict[str, Any], dry_run: boo
         f"👉 {vip_link}\n\n"
         f"İyi çalışmalar dilerim."
     )
+    wa_draft = participation_wording(wa_draft, target_name)
 
     return {
         "records_found": 1 if cust else 0,

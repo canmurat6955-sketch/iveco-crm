@@ -7,6 +7,9 @@ import { getPublicOrigin } from './publicUrl';
 import { crmApi } from '../api/client';
 import { openWhatsAppChat } from './openExternal';
 import { logSent } from './sentLog';
+import { cleanCompanyName, shortenPortalLink } from './shortLink';
+
+export { cleanCompanyName };
 
 export function getWhatsAppUrl(phone, text = '') {
   if (!phone) return '#';
@@ -124,12 +127,13 @@ export function buildCustomerVipPortalLink(cust, sectorOverride, config = {}) {
   const origin = getPublicOrigin();
   const cleanPhone = cust.phone ? String(cust.phone).replace(/\D/g, '') : '';
   const secKey = sectorOverride !== undefined ? sectorOverride : detectCustomerSectorKey(cust);
-  const companyName = (config.companyName !== undefined ? config.companyName : (cust.company_name || cust.customer_name || '')).trim();
+  const companyName = cleanCompanyName(config.companyName !== undefined ? config.companyName : (cust.company_name || cust.customer_name));
   const cid = cust.id || cust.customer_id || '';
   const params = new URLSearchParams();
   if (cid) params.set('cid', String(cid));
   if (companyName) params.set('company', companyName);
-  if (config.contactName && config.contactName.trim()) params.set('name', config.contactName.trim());
+  const contactName = cleanCompanyName(config.contactName);
+  if (contactName && contactName !== companyName) params.set('name', contactName);
   if (cleanPhone.length >= 10) params.set('phone', cleanPhone);
 
   const groups = Array.isArray(config.groups) ? config.groups.filter(Boolean) : [];
@@ -154,7 +158,7 @@ export function buildCustomerVipPortalLink(cust, sectorOverride, config = {}) {
     params.set('picon', '');
   }
   params.set('ref', config.refCode || 'wa_ozel');
-  return `${origin}/fiyat-listesi?${params.toString()}`;
+  return shortenPortalLink(`${origin}/fiyat-listesi?${params.toString()}`, cust);
 }
 
 const SECTOR_TITLES = {
@@ -169,7 +173,7 @@ const SECTOR_TITLES = {
 };
 
 export function buildVipPortalMessageByTone(cust, tone = 'new_lead', sectorOverride) {
-  const companyName = cust?.company_name || cust?.customer_name || 'Yetkili';
+  const companyName = cleanCompanyName(cust?.company_name || cust?.customer_name) || 'Yetkili';
   const secKey = sectorOverride || detectCustomerSectorKey(cust);
   const secLabel = SECTOR_TITLES[secKey] ? `${SECTOR_TITLES[secKey].toLocaleLowerCase('tr-TR')} işinize uygun ` : '';
   const sig = `Can Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;

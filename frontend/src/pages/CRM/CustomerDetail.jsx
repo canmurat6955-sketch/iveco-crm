@@ -21,6 +21,7 @@ import {
   FiTrendingUp, FiArchive, FiTarget, FiPhoneCall
 } from 'react-icons/fi';
 import { getPublicOrigin } from '../../utils/publicUrl';
+import { shortenPortalLink } from '../../utils/shortLink';
 import { sourceLabel } from '../../utils/sourceLabel';
 
 
@@ -154,7 +155,7 @@ export default function CustomerDetail() {
     const cleanPhone = customer.phone ? customer.phone.replace(/\D/g, '') : '';
     const secKey = sectorOverride || getEffectiveVipSector();
     const secParam = secKey && secKey !== 'all' ? `&sector=${encodeURIComponent(secKey)}` : '';
-    return `${origin}/fiyat-listesi?cid=${customer.id}&company=${encodeURIComponent(customer.company_name)}&phone=${cleanPhone}${secParam}&ref=muratonay`;
+    return shortenPortalLink(`${origin}/fiyat-listesi?cid=${customer.id}&company=${encodeURIComponent(customer.company_name)}&phone=${cleanPhone}${secParam}&ref=muratonay`);
   };
 
   const handleCopyPersonalizedLink = () => {
@@ -1442,7 +1443,7 @@ export default function CustomerDetail() {
               onClick={() => {
                 const cleanPhone = customer?.phone ? customer.phone.replace(/\D/g, '') : '';
                 const recipientPhone = cleanPhone ? (cleanPhone.startsWith('90') ? cleanPhone : `90${cleanPhone.replace(/^0/, '')}`) : '';
-                const catalogUrl = `${getPublicOrigin()}/fiyat-listesi?company=${encodeURIComponent(customer.company_name || '')}&phone=${cleanPhone}&ref=muratonay`;
+                const catalogUrl = shortenPortalLink(`${getPublicOrigin()}/fiyat-listesi?cid=${customer.id}&company=${encodeURIComponent(customer.company_name || '')}&phone=${cleanPhone}&ref=muratonay`);
                 const msg = `${customer?.company_name ? `Sayın ${customer.company_name} yetkilisi, merhaba.` : 'Merhaba,'}\n\nIVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. 2026 model Daily, Eurocargo ve S-Way fiyat listesi ile banka kredi seçenekleri aşağıdaki sayfada:\n\n${catalogUrl}\n\nStoktaki araçlar, teslim süreleri ve filo iskontosu için yazmanız yeterli.\n\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
                 const wp = recipientPhone
                   ? `https://api.whatsapp.com/send?phone=${recipientPhone}&text=${encodeURIComponent(msg)}`

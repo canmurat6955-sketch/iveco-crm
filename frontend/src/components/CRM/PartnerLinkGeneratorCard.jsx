@@ -1,3 +1,4 @@
+import { cleanCompanyName, shortenPortalLink } from '../../utils/shortLink';
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   DEFAULT_PARTNER_PROTOCOLS,
@@ -303,7 +304,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
     const sameCustomer =
       vipSelectedCustomer?.id &&
       vipCompanyName.trim() &&
-      vipCompanyName.trim().toLowerCase() === (vipSelectedCustomer.company_name || '').trim().toLowerCase();
+      vipCompanyName.trim().toLowerCase() === cleanCompanyName(vipSelectedCustomer.company_name).toLowerCase();
     logSent({
       kind: isMail ? 'mail' : 'vip_link',
       channel,
@@ -370,13 +371,13 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
         params.set('picon', selectedBankObj.icon || '');
       }
       params.set('ref', `banka_${selectedBankObj.id}`);
-      return `${baseOrigin}/fiyat-listesi?${params.toString()}`;
+      return shortenPortalLink(`${baseOrigin}/fiyat-listesi?${params.toString()}`);
     }
 
     const isSameSelectedCustomer =
       vipSelectedCustomer?.id &&
       vipCompanyName.trim() &&
-      vipCompanyName.trim().toLowerCase() === (vipSelectedCustomer.company_name || '').trim().toLowerCase();
+      vipCompanyName.trim().toLowerCase() === cleanCompanyName(vipSelectedCustomer.company_name).toLowerCase();
 
     if (isSameSelectedCustomer && selectedChannelId !== 'fb_grup' && selectedChannelId !== 'mail_kurumsal') {
       params.set('cid', String(vipSelectedCustomer.id));
@@ -408,7 +409,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       params.set('picon', '');
     }
     params.set('ref', activeChannel.refCode);
-    return `${baseOrigin}/fiyat-listesi?${params.toString()}`;
+    return shortenPortalLink(`${baseOrigin}/fiyat-listesi?${params.toString()}`, vipSelectedCustomer || {});
   }, [
     origin,
     selectedChannelId,
@@ -975,7 +976,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       params.set('loan', 'eur');
     }
     params.set('ref', target.category === 'smmm_odalar' ? 'smmm_kanal' : taxRadarTemplate === 'ihracat_euro' ? 'ihracat_euro' : 'yilsonu_kdv_tarama');
-    return `${baseOrigin}/fiyat-listesi?${params.toString()}`;
+    return shortenPortalLink(`${baseOrigin}/fiyat-listesi?${params.toString()}`);
   };
 
   const buildTaxRadarCustomerMessage = (target) => {
@@ -1865,7 +1866,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               key={c.id}
                               onClick={() => {
                                 setVipSelectedCustomer(c);
-                                setVipCompanyName(c.company_name || '');
+                                setVipCompanyName(cleanCompanyName(c.company_name));
                                 setVipPhone(c.phone || '');
                                 if (c.email) setVipEmail(c.email);
                                 setVipCustomerSearch('');
@@ -1908,7 +1909,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                         if (
                           !nextVal ||
                           (vipSelectedCustomer &&
-                            nextVal.trim().toLowerCase() !== (vipSelectedCustomer.company_name || '').trim().toLowerCase())
+                            nextVal.trim().toLowerCase() !== cleanCompanyName(vipSelectedCustomer.company_name).toLowerCase())
                         ) {
                           setVipSelectedCustomer(null);
                           if (selectedChannelId === 'mail_kurumsal' || vipSelectedCustomer) {

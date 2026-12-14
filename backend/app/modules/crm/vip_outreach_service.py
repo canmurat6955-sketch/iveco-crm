@@ -239,7 +239,7 @@ def safe_merge_customer(db: Session, primary: Customer, sec: Customer) -> None:
 
 # Bir etkileşim/aktivite notunun gerçekten VIP link gönderimi olduğunu gösteren işaretler
 # (sadece "whatsapp" türü yetmez: sıradan WhatsApp mesajları VIP link sayılmamalı)
-VIP_SENT_MARKERS = ("vip link", "[vip", "fiyat-listesi", "dijital showroom")
+VIP_SENT_MARKERS = ("vip link", "[vip", "fiyat-listesi", "onrender.com/m/", "dijital showroom")
 
 
 def _is_vip_sent_text(*texts: Optional[str]) -> bool:

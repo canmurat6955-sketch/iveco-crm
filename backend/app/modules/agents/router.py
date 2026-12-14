@@ -14,6 +14,7 @@ from app.core.config import settings
 from app.core.database import get_db
 from app.modules.auth.router import get_current_user
 from app.modules.agents.models import AgentTask, AgentMessage, AgentRunLog, AgentScheduleConfig
+from app.modules.agents.customer_links import ensure_message_link, participation_wording, refresh_customer_links
 from app.modules.agents.prompts import AGENT_PROFILES
 from app.modules.agents.engine import AUTONOMOUS_STATE
 from app.modules.agents.orchestrator import (
@@ -50,13 +51,17 @@ WA_MESSAGE_TASK_LABELS = {
 }
 
 
-def _normalize_payload(pl: dict) -> dict:
+def _normalize_payload(pl: dict, company_name: Optional[str] = None) -> dict:
     """Eski motor mesajı 'wa_message', yeni motor 'whatsapp_message' / vip_drafts altında tutar: tek alana topla."""
     if not isinstance(pl, dict):
         return {}
     if not pl.get("whatsapp_message"):
         drafts = pl.get("vip_drafts") if isinstance(pl.get("vip_drafts"), list) else []
         pl["whatsapp_message"] = pl.get("wa_message") or (drafts[0].get("whatsapp_message") if drafts and isinstance(drafts[0], dict) else None)
+    pl = refresh_customer_links(pl)
+    for key in ("whatsapp_message", "wa_message"):
+        if isinstance(pl.get(key), str):
+            pl[key] = participation_wording(ensure_message_link(pl[key], pl.get("vip_link")), company_name)
     return pl
 
 
@@ -274,7 +279,7 @@ def list_hot_leads(
     now = datetime.utcnow()
     items = []
     for t in rows[:limit]:
-        pl = _normalize_payload(_parse_json_safe(t.payload_json, {}))
+        pl = _normalize_payload(_parse_json_safe(t.payload_json, {}), t.company_name)
         age_days = max(0, (now - t.created_at).days) if t.created_at else 0
         items.append({
             "id": t.id,
@@ -368,8 +373,8 @@ def list_agent_tasks(
             "audit_note": t.audit_note,
             "title": t.title,
             "summary": t.summary,
-            "payload": _normalize_payload(_parse_json_safe(t.payload_json, {})),
-            "structured_output": _parse_json_safe(t.output_data_json, {}),
+            "payload": _normalize_payload(_parse_json_safe(t.payload_json, {}), t.company_name),
+            "structured_output": refresh_customer_links(_parse_json_safe(t.output_data_json, {})),
             "evidence": _parse_json_safe(t.evidence_json, []),
             "tool_calls": _parse_json_safe(t.tool_calls_json, []),
             "model_id": t.model_id,

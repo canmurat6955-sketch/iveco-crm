@@ -15,7 +15,9 @@ from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import get_current_user
 from app.core.deps import PaginationParams, CustomerFilterParams
+from app.modules.crm.models import Customer, CustomerContact
 from app.modules.crm.service import CRMService
+from app.modules.crm.short_links import clean_link_name, short_code
 from app.modules.crm.import_service import import_from_file, import_vehicles_from_file
 from app.modules.crm.schemas import (
     CustomerCreate, CustomerUpdate, CustomerResponse,
@@ -309,6 +311,23 @@ def create_proforma_tracking_link(
 ):
     """Müşteriye gönderilecek akıllı takip linki ve token'ı üretir."""
     return CRMService(db).get_or_create_proforma_tracking(proforma_id, current_user.id)
+
+
+@router.get("/short-link/{customer_id}/{code}")
+def resolve_short_link(customer_id: int, code: str, db: Session = Depends(get_db)):
+    """Kısa müşteri linkini (/m/...) açar: kod müşterinin telefonuyla uyuşuyorsa firma ve yetkili adını verir."""
+    customer = db.query(Customer).filter(Customer.id == customer_id).first()
+    contacts = (
+        db.query(CustomerContact).filter(CustomerContact.customer_id == customer_id).order_by(CustomerContact.id).all()
+        if customer else []
+    )
+    phones = [customer.phone, customer.landline_phone, *(c.phone for c in contacts)] if customer else []
+    phone = next((p for p in phones if p and short_code(customer_id, p) == code), None)
+    if not phone:
+        raise HTTPException(status_code=404, detail="Link bulunamadı")
+    company = clean_link_name(customer.company_name)
+    name = clean_link_name(contacts[0].contact_name) if contacts else ""
+    return {"company": company, "name": name if name != company else "", "phone": phone}
 
 
 @router.get("/proformas/public-view/{token}")
