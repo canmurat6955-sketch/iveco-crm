@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { crmApi } from '../../api/client';
 import { BANK_LIST } from '../../data/bankCampaigns';
+import { ADR_REF } from '../../data/adrVehicles';
 import { parseCustomerCode } from '../../utils/shortLink';
 
 const toPortal = (params, search) => {
@@ -46,6 +47,23 @@ export function CustomerShortLink() {
       .catch(() => go(parsed.params));
     return () => { active = false; clearTimeout(timer); };
   }, [token, search, navigate]);
+
+  return <Loader />;
+}
+
+/** /adr?t=5xxxxxxxxx — ADR'li taşıma yapan firmalara giden kısa link. */
+export function AdrShortLink() {
+  const { search } = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const rest = new URLSearchParams(search);
+    const params = { groups: 'eurocargo,sway', ref: ADR_REF };
+    const phone = rest.get('t');
+    rest.delete('t');
+    if (phone) params.phone = phone;
+    navigate(toPortal(params, rest.toString()), { replace: true });
+  }, [search, navigate]);
 
   return <Loader />;
 }

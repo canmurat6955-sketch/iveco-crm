@@ -38,6 +38,8 @@ import { openWhatsAppChat, openWhatsAppPartnerShare, openExternal } from '../../
 import { getVehicleSticker } from '../../data/ivecoPricingCatalog';
 import PricingCatalogTab from './components/PricingCatalogTab';
 import BodyStructureTab from './components/BodyStructureTab';
+import AdrTaxPanel from './components/AdrTaxPanel';
+import { ADR_MODEL_IDS, isAdrRef } from '../../data/adrVehicles';
 import LoanFinanceTab from './components/LoanFinanceTab';
 import FaqLinkedInTab from './components/FaqLinkedInTab';
 import TcoCompetitorTab from './components/TcoCompetitorTab';
@@ -1551,6 +1553,7 @@ export default function PublicVehicleFinder() {
       return `${activePartner.icon || ''} ${activePartner.shortName} Üyesi Ziyaretçisi`;
     }
     if (code.includes('mail') || code.includes('eposta')) return 'Kurumsal E-Posta Ziyaretçisi';
+    if (isAdrRef(code)) return 'ADR Akaryakıt Linki Ziyaretçisi';
     if (code.includes('smmm')) return 'Mali Müşavir / SMMM Linki Ziyaretçisi';
     if (code.includes('fb_grup')) return 'Facebook Grubu Ziyaretçisi';
     if (code.includes('face') || code.includes('fb')) return 'Facebook Ziyaretçisi';
@@ -2553,7 +2556,7 @@ ${sig}`
                 color: '#f8fafc',
                 textAlign: 'left'
               }}>
-                Hoş geldiniz, <strong style={{ color: '#38bdf8' }}>{customerCompany || customerName}</strong>
+                Hoş geldiniz, <strong style={{ color: '#38bdf8' }}>{customerCompany || customerName || 'değerli müşterimiz'}</strong>
               </div>
             )}
             <div style={{
@@ -3128,6 +3131,14 @@ ${sig}`
         </button>
       </div>
 
+      {activeMainTab === 'fiyatlar' && isAdrRef(refCode) && (
+        <AdrTaxPanel
+          eurRate={tcmbEurRate}
+          onDirectWhatsApp={handleDirectWhatsApp}
+          onTrackFootprint={recordCustomerFootprint}
+        />
+      )}
+
       {/* Öne çıkan Kuveyt Türk kampanyası: fiyat listesindeyken tabloya götürür */}
       {activeMainTab === 'fiyatlar' && (!lockedBank || lockedBank.id === 'kuveyt_turk') && (
         <button
@@ -3169,6 +3180,7 @@ ${sig}`
           <PricingCatalogTab
             initialSector={sectorParam || activePartner?.defaultSector || ''}
             allowedGroups={allowedGroups}
+            allowedModelIds={isAdrRef(refCode) ? ADR_MODEL_IDS : null}
             partnerProtocol={activePartner}
             lockedBank={lockedBank}
             onOpenLoanTab={() => {

@@ -1,4 +1,5 @@
 import { cleanCompanyName, shortenPortalLink } from '../../utils/shortLink';
+import { ADR_VEHICLES, splitVehicleTaxes } from '../../data/adrVehicles';
 import React, { useState, useMemo, useEffect } from 'react';
 import {
   DEFAULT_PARTNER_PROTOCOLS,
@@ -1053,32 +1054,28 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
   const buildAdrLink = (target) => {
     const baseOrigin = (origin || PUBLIC_ORIGIN).replace(/\/$/, '');
-    const params = new URLSearchParams();
-    if (target.name) params.set('company', target.name);
-    if (target.contact) params.set('yetkili', target.contact);
-    if (target.phoneKey) params.set('phone', target.phoneKey);
-    params.set('groups', 'sway,eurocargo');
-    params.set('ref', 'adr_akaryakit');
-    return `${baseOrigin}/fiyat-listesi?${params.toString()}`;
+    return `${baseOrigin}/adr${target.phoneKey ? `?t=${target.phoneKey}` : ''}`;
   };
 
   const buildAdrMessage = (target) => {
     const link = buildAdrLink(target);
     const greeting = target.contact ? `Sayın ${target.contact},` : 'Sayın yetkili,';
-    const firm = target.name ? `${target.name} için` : 'İstasyonunuz için';
     const sig = `Saygılarımla,\nCan Murat\nIVECO ERC Samsun – Satış Sorumlusu\n0544 622 59 31`;
     const useAccountant = adrTemplate === 'muhasebeci' || (adrTemplate === 'auto' && target.isAccountant);
+    const year = new Date().getFullYear();
+    const sample = splitVehicleTaxes(ADR_VEHICLES[0]);
+    const tl = (n) => `${n.toLocaleString('tr-TR')} TL`;
 
     if (useAccountant) {
       return (
         `${greeting}\n\n` +
-        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
-        `${firm} akaryakıt taşımasına yönelik ADR sertifikalı araçlarımız hakkında kısa bir bilgi paylaşmak istedim. Stoklarımızda hazır teslim ADR'li S-Way çekici ve Eurocargo 150E21 şasi bulunuyor.\n\n` +
-        `- Araç faturasındaki %20 KDV'nin tamamı ödenecek KDV'den tek seferde mahsup edilir.\n` +
-        `- Ticari araçta kıst amortisman sınırı yok; 1. yıl amortisman gider yazılır.\n` +
-        `- Tanker üst yapısını beklemeden şasi faturasını hemen kesebiliyoruz.\n` +
-        `- 24-60 ay vadeli banka taksitleri ve ihracatçılar için Euro kredisi mevcut.\n\n` +
-        `Fiyatlar, KDV tablosu ve taksit seçenekleri aşağıdaki sayfada; müvekkilinize iletebilirsiniz:\n\n` +
+        `IVECO ERC Samsun'dan Can Murat. ADR'li taşıma yapan müşterileriniz için yıl sonu araç alımının vergi tablosunu paylaşmak istedim.\n\n` +
+        `*31 Aralık ${year} tarihine kadar kesilen faturada:*\n` +
+        `• %20 KDV'nin tamamı indirilir\n` +
+        `• %4 ÖTV gider yazılabilir veya maliyete eklenebilir (VUK 262)\n` +
+        `• Kamyon ve çekicide kıst amortisman yok, %20 tam yıl ayrılır\n\n` +
+        `Örnek, Eurocargo 150E21: KDV ${tl(sample.kdv)}, ÖTV ${tl(sample.otv)}.\n\n` +
+        `S-Way çekici, Eurocargo 150E21 ve 160E32 için KDV ve ÖTV ayrı tablo:\n` +
         `${link}\n\n` +
         sig
       );
@@ -1086,13 +1083,14 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
     return (
       `${greeting}\n\n` +
-      `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
-      `${firm} akaryakıt taşımasına uygun, ADR sertifikalı 2026 model araçlarımızı bilgilendirmek istedim. Stoklarımızda hazır teslim ADR'li S-Way çekici ve Eurocargo 150E21 şasi bulunuyor.\n\n` +
-      `- S-Way ADR çekici: tanker treyler çekimi için.\n` +
-      `- Eurocargo 150E21 ADR şasi: 15 ton, akaryakıt tankeri üst yapısına uygun.\n` +
-      `- Tanker üst yapısını beklemeden şasi faturasını kesip %20 KDV'yi bu dönem mahsup edebilirsiniz.\n` +
-      `- 24-60 ay vadeli banka taksitleri ve takas imkânı mevcut.\n\n` +
-      `Fiyatlar, KDV tablosu ve taksit seçenekleri aşağıdaki sayfada:\n\n` +
+      `IVECO ERC Samsun'dan Can Murat. ADR'li taşımaya uyumlu araçlarımız için yıl sonu vergi avantajını kısaca paylaşmak istedim.\n\n` +
+      `*31 Aralık ${year} tarihine kadar faturalanan araçta:*\n` +
+      `• %20 KDV'nin tamamını indirirsiniz\n` +
+      `• %4 ÖTV'yi gider yazabilirsiniz\n` +
+      `• 1. yıl amortismanını tam ayırırsınız\n\n` +
+      `Örnek, Eurocargo 150E21: KDV ${tl(sample.kdv)}, ÖTV ${tl(sample.otv)}.\n\n` +
+      `ADR uyumlu modeller: Eurocargo 150E21, S-Way çekici (tüm modeller) ve Eurocargo 160E32.\n\n` +
+      `Fiyatlar, KDV ve ÖTV ayrı ayrı:\n` +
       `${link}\n\n` +
       sig
     );
@@ -1579,7 +1577,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 gap: '6px'
               }}
             >
-              4. ADR akaryakıt (çekici & 150E21) toplu liste
+              4. ADR'li firmalar (S-Way, 150E21, 160E32) toplu liste
             </button>
           </div>
 
@@ -3050,10 +3048,10 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 900, color: '#fdba74' }}>
-                      ADR sertifikalı araç duyurusu — akaryakıt istasyonu sahipleri ve muhasebecileri
+                      ADR uyumlu araçlar: yıl sonu KDV ve ÖTV avantajı mesajı
                     </div>
                     <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
-                      Listeyi yapıştırın; her satır bir kayıt. Yetkili adı yazılırsa mesaj o isimle başlar, yazılmazsa "Sayın yetkili" ile başlar. Link S-Way çekici ve Eurocargo 150E21 ile açılır.
+                      Yalnızca telefon numarası yapıştırmanız yeterli; isim yoksa mesaj "Sayın yetkili" ile başlar. Link 150E21, 160E32 ve S-Way modellerini KDV ve ÖTV ayrı gösterir.
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -3102,8 +3100,8 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '6px' }}>
                     {[
                       { id: 'auto', label: 'Otomatik (satırda "muhasebe" veya "SMMM" geçiyorsa muhasebeci şablonu)' },
-                      { id: 'sahip', label: 'İstasyon sahibi (ADR çekici & 150E21, KDV, taksit)' },
-                      { id: 'muhasebeci', label: 'Muhasebeci / mali müşavir (KDV mahsubu, amortisman, şasi faturası)' }
+                      { id: 'sahip', label: 'Firma yetkilisi (yıl sonu KDV, ÖTV, amortisman)' },
+                      { id: 'muhasebeci', label: 'Muhasebeci / mali müşavir (VUK 262, kıst amortisman)' }
                     ].map(tpl => {
                       const active = adrTemplate === tpl.id;
                       return (
@@ -3133,13 +3131,13 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 {/* Liste yapıştırma */}
                 <div>
                   <div style={{ fontSize: '12px', fontWeight: 800, color: '#fde047', marginBottom: '5px' }}>
-                    2. Listeyi yapıştırın (Firma adı; Yetkili adı; Telefon — yetkili boş bırakılabilir):
+                    2. Numaraları yapıştırın (her satıra bir numara; firma ve yetkili adı isteğe bağlı):
                   </div>
                   <textarea
                     value={adrPasteText}
                     onChange={(e) => setAdrPasteText(e.target.value)}
                     rows={isMobile ? 6 : 5}
-                    placeholder={'Örnek:\nKaradeniz Petrol; Ahmet Yılmaz; 0532 111 22 33\nSahil Akaryakıt; ; 0542 444 55 66\nAkçay Muhasebe (SMMM); Fatma Demir; 0533 777 88 99'}
+                    placeholder={'Örnek:\n0532 000 11 22\nKaradeniz Petrol; Ahmet Yılmaz; 0532 111 22 33\nSahil Akaryakıt; ; 0542 444 55 66\nAkçay Muhasebe (SMMM); Fatma Demir; 0533 777 88 99'}
                     style={{
                       width: '100%',
                       padding: '8px 10px',
@@ -3274,7 +3272,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                                 background: useAccountant ? 'rgba(168, 85, 247, 0.22)' : 'rgba(249, 115, 22, 0.22)',
                                 color: useAccountant ? '#e9d5ff' : '#fdba74'
                               }}>
-                                {useAccountant ? 'Muhasebeci' : 'İstasyon sahibi'}
+                                {useAccountant ? 'Muhasebeci' : 'Firma yetkilisi'}
                               </span>
                               {isSent && (
                                 <span style={{

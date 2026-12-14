@@ -335,7 +335,7 @@ const STEP_GRID_MOBILE_CSS = `
 }
 `;
 
-export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery, onLeavePhone, knownPhone = '' }) {
+export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], allowedModelIds = null, partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery, onLeavePhone, knownPhone = '' }) {
   const hasGroupRestriction = Array.isArray(allowedGroups) && allowedGroups.length > 0;
   // Katılım bankası linkinde (Kuveyt Türk / Albaraka / Vakıf Katılım) "faiz" değil "kâr payı" yazılır.
   const isParticipationBank = !!lockedBank && ['kuveyt_turk', 'albaraka', 'vakif_katilim'].includes(lockedBank.id);
@@ -552,6 +552,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
   const filteredVehicles = useMemo(() => {
     return IVECO_PRICING_CATALOG.filter(v => {
+      if (allowedModelIds && !allowedModelIds.includes(v.id)) return false;
       // Linkten belirli araç grupları seçildiyse (?groups=sway,tway,daily35_chassis vb.) sadece o grupları göster
       if (hasGroupRestriction) {
         const vGroup = getVehicleGroupKey(v);
@@ -662,7 +663,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
       return true;
     });
-  }, [hasGroupRestriction, allowedGroups, selectedSectorFilter, selectedCategory, searchQuery, onlyDoubleWheels, showAllKamyonetList, kamyonetWheelType, kamyonetChassisLen, kamyonetGearType, showAllDaily70List, daily70ChassisLen, daily70GearType]);
+  }, [hasGroupRestriction, allowedGroups, allowedModelIds, selectedSectorFilter, selectedCategory, searchQuery, onlyDoubleWheels, showAllKamyonetList, kamyonetWheelType, kamyonetChassisLen, kamyonetGearType, showAllDaily70List, daily70ChassisLen, daily70GearType]);
 
   useEffect(() => {
     if (typeof onFocusVehicleChange !== 'function') return undefined;
