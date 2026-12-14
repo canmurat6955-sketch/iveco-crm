@@ -1,3 +1,4 @@
+import { PUBLIC_ORIGIN } from '../../utils/publicUrl';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { notificationsApi } from '../../api/client';
@@ -93,7 +94,7 @@ export default function Sidebar() {
             Pipeline & fırsatlar
           </NavLink>
           <a
-            href="/fiyat-listesi"
+            href={`${PUBLIC_ORIGIN}/fiyat-listesi`}
             target="_blank"
             rel="noopener noreferrer"
             className="nav-item"
