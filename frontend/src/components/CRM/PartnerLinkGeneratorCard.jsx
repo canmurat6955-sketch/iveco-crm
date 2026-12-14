@@ -581,7 +581,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       const bankerGreeting = vipCompanyName.trim()
         ? `Sayın ${vipCompanyName.trim()} (${selectedBankObj.name}),`
         : `Merhaba,`;
-      const isParticipation = ['kuveyt_turk', 'albaraka', 'vakif_katilim'].includes(selectedBankObj.id);
+      const isParticipation = ['kuveyt_turk', 'albaraka'].includes(selectedBankObj.id);
       const graceLine = GRACE_BANKS[selectedBankObj.id]
         ? `Öne çıkan kampanya: ilk 6 ay ödeme yok, sonra 18 aya kadar eşit taksit. Daily 35 ve Eurocargo'da 1–4 milyon TL, S-Way ve T-Way'de 3–6 milyon TL.\n\n`
         : '';

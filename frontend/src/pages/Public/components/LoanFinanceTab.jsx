@@ -79,7 +79,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
   const activeBank = BANK_LIST.find(b => b.id === effectiveBankId) || visibleBanks[0] || BANK_LIST[0];
   const activeEurBank = EUR_PARTNER_BANKS.find(b => b.id === effectiveEurBankId) || visibleEurBanks[0] || EUR_PARTNER_BANKS[0];
   // Katılım bankaları faizsiz çalışır: onların ekranında "faiz" yerine "kâr payı" yazılır.
-  const PARTICIPATION_BANK_IDS = ['kuveyt_turk', 'albaraka', 'vakif_katilim'];
+  const PARTICIPATION_BANK_IDS = ['kuveyt_turk', 'albaraka'];
   const isParticipationLocked = !!lockedBank && PARTICIPATION_BANK_IDS.includes(lockedBank.id);
   const isParticipationTry = PARTICIPATION_BANK_IDS.includes(activeBank.id);
   const isParticipationEur = PARTICIPATION_BANK_IDS.includes(activeEurBank.id);

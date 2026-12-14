@@ -141,17 +141,6 @@ export const BANK_LIST = [
     "description": "Daily 35'te 1.24M TL 6 ay / 715K TL 12 ay %0, 70C'de 593K TL 24 ay %0 ve 4M TL'ye kadar Kasım tablosu"
   },
   {
-    "id": "vakif_katilim",
-    "name": "Vakıf Katılım",
-    "shortName": "Vakıf Katılım",
-    "badge": "%0 kâr payı",
-    "color": "#f59e0b",
-    "bg": "rgba(245, 158, 11, 0.15)",
-    "border": "rgba(251, 191, 36, 0.4)",
-    "icon": "",
-    "description": "800K TL 8 ay (Daily 35) ve 1M TL 12 ay (Daily 70 & Eurocargo) %0 kâr payı"
-  },
-  {
     "id": "denizbank",
     "name": "DenizBank",
     "shortName": "DenizBank",
@@ -2449,50 +2438,6 @@ export const BANK_CAMPAIGNS = {
       }
     ]
   },
-  "vakif_katilim": {
-    "daily35": [
-      {
-        "id": "vk_35_800_8",
-        "title": "800.000 TL — 8 ay (%0 kâr payı — Vakıf Katılım 35C)",
-        "principal": 800000,
-        "term": 8,
-        "rateLabel": "%0 Kâr Payı",
-        "rate": 0,
-        "monthly": 100000,
-        "total": 800000,
-        "highlight": true,
-        "tag": "Sıfır kâr payı"
-      }
-    ],
-    "daily70": [
-      {
-        "id": "vk_70_1000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
-        "principal": 1000000,
-        "term": 12,
-        "rateLabel": "%0 Kâr Payı",
-        "rate": 0,
-        "monthly": 83333,
-        "total": 1000000,
-        "highlight": true,
-        "tag": "12 ay sıfır kâr payı"
-      }
-    ],
-    "eurocargo": [
-      {
-        "id": "vk_ec_1000_12",
-        "title": "1.000.000 TL — 12 ay (%0 kâr payı)",
-        "principal": 1000000,
-        "term": 12,
-        "rateLabel": "%0 Kâr Payı",
-        "rate": 0,
-        "monthly": 83333,
-        "total": 1000000,
-        "highlight": true,
-        "tag": "12 ay sıfır kâr payı"
-      }
-    ]
-  },
   "denizbank": {
     "daily35": [
       {
@@ -3150,9 +3095,6 @@ const BANK_QUERY_ALIASES = {
   yapi_kredi: 'yapi_kredi',
   yapikredi: 'yapi_kredi',
   yk: 'yapi_kredi',
-  vakif: 'vakif_katilim',
-  vakif_katilim: 'vakif_katilim',
-  vakifkatilim: 'vakif_katilim',
   bnp: 'teb_cetelem',
   bnp_paribas: 'teb_cetelem',
   bnpparibas: 'teb_cetelem'

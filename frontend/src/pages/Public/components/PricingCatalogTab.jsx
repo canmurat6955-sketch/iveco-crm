@@ -337,8 +337,8 @@ const STEP_GRID_MOBILE_CSS = `
 
 export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], allowedModelIds = null, partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery, onLeavePhone, knownPhone = '' }) {
   const hasGroupRestriction = Array.isArray(allowedGroups) && allowedGroups.length > 0;
-  // Katılım bankası linkinde (Kuveyt Türk / Albaraka / Vakıf Katılım) "faiz" değil "kâr payı" yazılır.
-  const isParticipationBank = !!lockedBank && ['kuveyt_turk', 'albaraka', 'vakif_katilim'].includes(lockedBank.id);
+  // Katılım bankası linkinde (Kuveyt Türk / Albaraka) "faiz" değil "kâr payı" yazılır.
+  const isParticipationBank = !!lockedBank && ['kuveyt_turk', 'albaraka'].includes(lockedBank.id);
   const zeroRateWord = isParticipationBank ? '%0 kâr payı' : '%0 faiz';
   const zeroRateBoth = isParticipationBank ? '%0 kâr payı' : '%0 faiz / kâr payı';
   const [selectedCategory, setSelectedCategory] = useState(() =>
