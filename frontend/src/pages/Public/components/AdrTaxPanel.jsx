@@ -6,6 +6,11 @@ import { PUBLIC_ORIGIN } from '../../../utils/publicUrl';
 
 const BLUE = '#1d4ed8';
 
+const PHOTOS = {
+  Eurocargo: { src: '/vehicles/adr-eurocargo.jpg', text: 'Örnek: Eurocargo 150E21 üzerine akaryakıt tankeri' },
+  'S-Way': { src: '/vehicles/adr-sway.jpg', text: 'Örnek: S-Way çekici ve akaryakıt tankeri' }
+};
+
 const Row = ({ label, note, value, strong }) => (
   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px', padding: '8px 0', borderBottom: '1px solid #e2e8f0' }}>
     <span style={{ fontSize: '14px', fontWeight: strong ? 800 : 600, color: '#0f172a' }}>
@@ -21,6 +26,7 @@ export default function AdrTaxPanel({ eurRate, onDirectWhatsApp, onTrackFootprin
   const [id, setId] = useState(ADR_VEHICLES[0].id);
   const v = ADR_VEHICLES.find((x) => x.id === id);
   const t = splitVehicleTaxes(v);
+  const photo = PHOTOS[v.segment];
   const year = new Date().getFullYear();
   const isEur = v.currency === 'EUR';
   const money = (n) => (isEur ? `${n.toLocaleString('tr-TR')} €` : `${n.toLocaleString('tr-TR')} TL`);
@@ -82,6 +88,17 @@ export default function AdrTaxPanel({ eurRate, onDirectWhatsApp, onTrackFootprin
         })}
       </div>
 
+      <figure style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '0 0 14px' }}>
+        <img
+          src={photo.src}
+          alt={photo.text}
+          width="720"
+          height="480"
+          style={{ width: 'clamp(132px, 38%, 210px)', height: 'auto', aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: '8px', flexShrink: 0 }}
+        />
+        <figcaption style={{ fontSize: '13px', color: '#334155', lineHeight: 1.45 }}>{photo.text}</figcaption>
+      </figure>
+
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '14px 28px' }}>
         <div>
           <div style={{ fontSize: '13px', fontWeight: 800, color: BLUE }}>Faturada</div>
@@ -107,7 +124,7 @@ export default function AdrTaxPanel({ eurRate, onDirectWhatsApp, onTrackFootprin
         </button>
       </div>
       <p style={{ fontSize: '12px', color: '#475569', margin: '12px 0 0', lineHeight: 1.5 }}>
-        ADR donanımı ve tanker üstyapısı proformada ayrıca yazılır. Amortisman, araç kullanıma hazır olduğunda başlar; ÖTV'yi gider yazma tercihini mali müşavirinizle netleştirin.
+        {isEur ? 'Tanker dorsesi fiyata dahil değildir; aracın ADR donanımı proformada belirtilir.' : 'ADR donanımı ve tanker üstyapısı proformada ayrıca yazılır.'} Amortisman, araç kullanıma hazır olduğunda başlar; ÖTV'yi gider yazma tercihini mali müşavirinizle netleştirin.
       </p>
     </section>
   );
