@@ -1065,11 +1065,11 @@ def build_daily_brief(db: Session, force: bool = False) -> Optional[Dict[str, An
     kaan_line = ""
     try:
         from app.modules.agents.tool_registry import places_access_status
-        from app.modules.discovery.models import DiscoveredCompany
+        from app.modules.agents.kaan_finder import list_leads
         ps = places_access_status()
-        new_disc = db.query(DiscoveredCompany).filter(DiscoveredCompany.discovered_at >= now - timedelta(days=7)).count()
+        waiting = sum(1 for x in list_leads(db)["items"] if x["status"] == "new")
         kaan_line = (
-            f"Kaan: son 7 günde {new_disc} yeni firma keşfedildi."
+            f"Kaan: aranmayı bekleyen {waiting} yeni müşteri adayı var (son 7 gün)."
             if ps.get("ok") else f"Kaan durduruldu: {ps.get('message')}"
         )
     except Exception:

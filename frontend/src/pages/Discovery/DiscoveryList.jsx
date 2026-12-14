@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import KaanLeads from './components/KaanLeads';
 import { discoveryApi, scannerApi, crmApi, enrichmentApi } from '../../api/client';
 import useGeolocation from '../../hooks/useGeolocation';
 import { searchIntentParser } from '../../services/searchIntentParser';
@@ -119,7 +120,8 @@ export default function DiscoveryList() {
     : 'Can Murat Onay';
 
   // Ana Navigasyon Tabları
-  const [activeTab, setActiveTab] = useState('osb_radar'); // osb_radar | tenders | bodybuilders | new_registrations | live_search | sources
+  const [searchParams] = useSearchParams();
+  const [activeTab, setActiveTab] = useState(searchParams.get('tab') || 'kaan'); // kaan | osb_radar | tenders | bodybuilders | new_registrations | live_search | sources
 
   // ── Bölge Filtresi (Sadece Hedef 9 İl) ──────────────────────────────
   const [selectedProvinceFilter, setSelectedProvinceFilter] = useState('Tümü');
@@ -197,8 +199,6 @@ export default function DiscoveryList() {
 
   // İlk yüklemede verileri çek
   useEffect(() => {
-    // OSB Radarı ilk aramayı otomatik yap
-    handleOsbSearch();
     loadTenders();
     loadBodybuildersAndReferrals();
     loadNewCompanies();
@@ -210,6 +210,11 @@ export default function DiscoveryList() {
       loadCompanies();
     }
   }, [page, statusFilter, activeTab]);
+
+  // OSB Radarı ilk aramayı sekme ilk açıldığında yapar
+  useEffect(() => {
+    if (activeTab === 'osb_radar' && osbResults.length === 0 && !searchingOsb) handleOsbSearch();
+  }, [activeTab]);
 
   // ── OSB Radar Arama Fonksiyonu ─────────────────────────────────────
   const handleOsbSearch = async () => {
@@ -469,6 +474,13 @@ export default function DiscoveryList() {
         }}
       >
         <button 
+          className={`btn btn-sm ${activeTab === 'kaan' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => setActiveTab('kaan')}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
+        >
+          <FiAward size={15} /> Günün adayları
+        </button>
+        <button 
           className={`btn btn-sm ${activeTab === 'osb_radar' ? 'btn-primary' : 'btn-secondary'}`}
           onClick={() => setActiveTab('osb_radar')}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap', flexShrink: 0 }}
@@ -552,6 +564,8 @@ export default function DiscoveryList() {
           </button>
         ))}
       </div>
+
+      {activeTab === 'kaan' && <KaanLeads city={selectedProvinceFilter} />}
 
       {/* ── TAB 1: AKILCI OSB & SEKTÖREL RADAR ───────────────────────────── */}
       {activeTab === 'osb_radar' && (

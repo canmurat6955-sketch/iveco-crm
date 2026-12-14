@@ -603,6 +603,9 @@ export const agentsApi = {
   runTestCenter: (agent_key = 'all') => api.post('/agents/test-center/run', { agent_key }),
   getHotLeads: (params) => api.get('/agents/hot-leads', { params }),
   runDailyBrief: () => api.post('/agents/daily-brief/run'),
+  getKaanLeads: () => api.get('/agents/kaan/leads'),
+  runKaan: () => api.post('/agents/kaan/run'),
+  convertKaanLead: (id) => api.post(`/agents/kaan/leads/${id}/convert`),
 };
 
 export const pushApi = {

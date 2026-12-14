@@ -538,6 +538,12 @@ export default function AgentHub() {
                 {a.last_summary ? a.last_summary.slice(0, 95) : 'Henüz doğrulanmış görev kaydı yok.'}
               </div>
 
+              {a.key === 'kaan' && (
+                <Link to="/discovery?tab=kaan" onClick={(e) => e.stopPropagation()} style={{ display: 'inline-block', marginTop: 6, fontSize: 12, fontWeight: 700, color: a.color }}>
+                  Günün adaylarını aç
+                </Link>
+              )}
+
               {a.notice && (
                 <div
                   style={{

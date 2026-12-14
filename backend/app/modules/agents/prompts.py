@@ -30,7 +30,7 @@ AGENT_PROFILES: Dict[str, Dict[str, Any]] = {
         "key": "kaan",
         "name": "Kaan",
         "emoji": "🔍",
-        "role": "Data & Pazar İstihbarat Avcısı",
+        "role": "Müşteri Bulucu",
         "color": "#38bdf8",
         "allowed_tools": ["search_discovery_sources", "search_crm_customers"],
         "default_schedule": {"trigger_mode": "daily", "interval_minutes": 1440, "run_hour_utc": 6},

@@ -119,7 +119,7 @@ def get_agents_overview(
     from app.modules.discovery.models import DiscoveredCompany
     new_discoveries = (
         db.query(func.count(DiscoveredCompany.id))
-        .filter(DiscoveredCompany.discovered_at >= datetime.utcnow() - timedelta(days=7))
+        .filter(DiscoveredCompany.discovered_at >= datetime.utcnow() - timedelta(days=7), DiscoveredCompany.status != "pool")
         .scalar() or 0
     )  # son 7 günde keşif havuzuna giren yeni firma
     last_brief = db.query(AgentTask).filter(AgentTask.task_type == "daily_brief").order_by(desc(AgentTask.id)).first()
@@ -144,7 +144,7 @@ def get_agents_overview(
     except Exception:
         places = {"ok": False, "message": "Google Places durumu okunamadı."}
     AGENT_NOTICES = {
-        "kaan": None if places.get("ok") else f"Otomatik tarama durduruldu: {places.get('message')} Açıldığında kendiliğinden devam eder.",
+        "kaan": "Her sabah 09:00'da Orta Karadeniz'den 30 yeni müşteri adayı bulur ve bildirim yollar." if places.get("ok") else f"Otomatik tarama durduruldu: {places.get('message')} Açıldığında kendiliğinden devam eder.",
         "selin": "Mükerrer kayıt sayısı her sabah özette.",
         "emre": "Sıcak portal hareketinde anında görev açar ve telefona bildirim yollar.",
         "merve": "48 saat açılmayan VIP linkler için her sabah takip mesajı hazırlar.",
@@ -306,6 +306,33 @@ def list_hot_leads(
             if brief else None
         ),
     }
+
+
+@router.get("/kaan/leads")
+def kaan_leads(
+    days: int = Query(7, ge=1, le=60),
+    db: Session = Depends(get_db),
+    current_user=Depends(get_current_user),
+):
+    """Kaan'ın günlük müşteri adayları."""
+    from app.modules.agents.kaan_finder import list_leads
+    return list_leads(db, days)
+
+
+@router.post("/kaan/run")
+def kaan_run(current_user=Depends(get_current_user)):
+    """Bugünün listesini şimdi hazırlar (arka planda)."""
+    from app.modules.agents.kaan_finder import start_background
+    return {"started": start_background(), "running": True}
+
+
+@router.post("/kaan/leads/{lead_id}/convert")
+def kaan_convert(lead_id: int, db: Session = Depends(get_db), current_user=Depends(get_current_user)):
+    from app.modules.agents.kaan_finder import convert_lead
+    res = convert_lead(db, lead_id)
+    if res.get("error"):
+        raise HTTPException(status_code=404, detail=res["error"])
+    return res
 
 
 @router.post("/daily-brief/run")
