@@ -1055,7 +1055,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
   const buildAdrLink = (target) => {
     const baseOrigin = (origin || PUBLIC_ORIGIN).replace(/\/$/, '');
-    return `${baseOrigin}/adr${target.phoneKey ? `?t=${target.phoneKey}` : ''}`;
+    return `${baseOrigin}/adr/${target.phoneKey ? `?t=${target.phoneKey}` : ''}`;
   };
 
   const buildAdrMessage = (target) => {

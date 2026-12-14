@@ -50,7 +50,7 @@ export default function AdrTaxPanel({ eurRate, onDirectWhatsApp, onTrackFootprin
       `İndirilecek KDV: ${money(t.kdv)}\n` +
       `Gider yazılabilecek ÖTV (VUK 262): ${money(t.otv)}\n` +
       `1. yıl amortismanı (%20): ${money(t.depreciation)}\n\n` +
-      `${PUBLIC_ORIGIN}/adr\n` +
+      `${PUBLIC_ORIGIN}/adr/\n` +
       `Can Murat, IVECO ERC Samsun – 0544 622 59 31`,
       `${v.label} vergi tablosu`
     );
