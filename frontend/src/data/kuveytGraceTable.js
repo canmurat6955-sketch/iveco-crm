@@ -1,6 +1,17 @@
-// Kuveyt Türk — 6 ay ödemesiz + eşit taksit (TL). Kaynak: "ERC SAMSUN Kampanya Tablosu 2".
+// Kuveyt Türk ve Albaraka Türk (aynı şartlar) — 6 ay ödemesiz + eşit taksit (TL). Kaynak: "ERC SAMSUN Kampanya Tablosu 2".
 // Satır: [taksit adedi, taksit tutarı, toplam geri ödeme, aylık kâr payı %].
 // Bu dosya müşteriye açıktır: bayi içi maliyet bilgisi yazılmaz.
+export const GRACE_BANKS = {
+  kuveyt_turk: 'Kuveyt Türk',
+  albaraka: 'Albaraka Türk'
+};
+
+// Kampanyada yazılacak banka adı: tek banka linkinde o banka, genel linkte ikisi; kampanyası olmayan bankada boş.
+export const graceBankName = (lockedBank, selectedBankId) => {
+  if (lockedBank) return GRACE_BANKS[lockedBank.id] || '';
+  return GRACE_BANKS[selectedBankId] || 'Kuveyt Türk ve Albaraka Türk';
+};
+
 export const KUVEYT_GRACE_TABLE = {
   daily35: [
     { principal: 1000000, rows: [[1, 1130592, 1130592, 1.76], [3, 388870, 1166610, 1.92], [6, 204727, 1228365, 2.16], [9, 142779, 1285008, 2.28], [12, 111927, 1343121, 2.37], [18, 80830, 1454947, 2.45]] },

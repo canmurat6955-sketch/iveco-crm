@@ -1,4 +1,5 @@
 import { cleanCompanyName, shortenPortalLink } from '../../utils/shortLink';
+import { GRACE_BANKS } from '../../data/kuveytGraceTable';
 import { ADR_VEHICLES, splitVehicleTaxes } from '../../data/adrVehicles';
 import React, { useState, useMemo, useEffect } from 'react';
 import {
@@ -580,12 +581,16 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       const bankerGreeting = vipCompanyName.trim()
         ? `Sayın ${vipCompanyName.trim()} (${selectedBankObj.name}),`
         : `Merhaba,`;
-      const isParticipation = selectedBankObj.type === 'Katılım';
+      const isParticipation = ['kuveyt_turk', 'albaraka', 'vakif_katilim'].includes(selectedBankObj.id);
+      const graceLine = GRACE_BANKS[selectedBankObj.id]
+        ? `Öne çıkan kampanya: ilk 6 ay ödeme yok, sonra 18 aya kadar eşit taksit. Daily 35 ve Eurocargo'da 1–4 milyon TL, S-Way ve T-Way'de 3–6 milyon TL.\n\n`
+        : '';
       const rateTermLabel = isParticipation ? 'kâr payı ve finansman' : 'faiz ve ticari kredi';
       if (hookStyle === 'curiosity_short') {
         return (
           `${bankerGreeting} kolay gelsin.\n\n` +
           `IVECO ERC Samsun'dan Satış Sorumlusu Can Murat. Ticari araç almak isteyen müşterileriniz için yalnızca ${selectedBankObj.name} ${rateTermLabel} oranlarının göründüğü bir fiyat ve taksit sayfası hazırladım${discountShortNote}. Müşterinizle doğrudan paylaşabilirsiniz; proformayı aynı gün hazırlıyoruz.\n\n` +
+          graceLine +
           eurBonusLine +
           `${link}\n\n` +
           sig
@@ -594,7 +599,8 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       return (
         `${bankerGreeting}\n\n` +
         `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
-        `Ticari araç alımı veya filo yenileme düşünen müşterileriniz için yalnızca ${selectedBankObj.name} ${rateTermLabel} paketlerinin göründüğü bir hesaplama sayfası hazırladım${discountShortNote}; diğer bankalar bu sayfada yer almıyor. Kredi onayı çıkan müşterileriniz için üstyapıyı beklemeden aynı gün şasi proforması ve faturası kesebiliyoruz.\n\n` +
+        `Ticari araç alımı veya filo yenileme düşünen müşterileriniz için yalnızca ${selectedBankObj.name} ${rateTermLabel} paketlerinin göründüğü bir hesaplama sayfası hazırladım${discountShortNote}; diğer bankalar bu sayfada yer almıyor. ${isParticipation ? 'Finansman' : 'Kredi'} onayı çıkan müşterileriniz için üstyapıyı beklemeden aynı gün şasi proforması ve faturası kesebiliyoruz.\n\n` +
+        graceLine +
         discountLine +
         eurBonusLine +
         `${link}\n\n` +

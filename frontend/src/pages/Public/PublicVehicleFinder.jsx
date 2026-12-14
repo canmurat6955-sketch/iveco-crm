@@ -40,6 +40,7 @@ import PricingCatalogTab from './components/PricingCatalogTab';
 import BodyStructureTab from './components/BodyStructureTab';
 import AdrTaxPanel from './components/AdrTaxPanel';
 import { ADR_MODEL_IDS, isAdrRef } from '../../data/adrVehicles';
+import { graceBankName } from '../../data/kuveytGraceTable';
 import LoanFinanceTab from './components/LoanFinanceTab';
 import FaqLinkedInTab from './components/FaqLinkedInTab';
 import TcoCompetitorTab from './components/TcoCompetitorTab';
@@ -3139,14 +3140,15 @@ ${sig}`
         />
       )}
 
-      {/* Öne çıkan Kuveyt Türk kampanyası: fiyat listesindeyken tabloya götürür */}
-      {activeMainTab === 'fiyatlar' && (!lockedBank || lockedBank.id === 'kuveyt_turk') && (
+      {/* Öne çıkan 6 ay ödemesiz kampanya (Kuveyt Türk / Albaraka): fiyat listesindeyken tabloya götürür */}
+      {activeMainTab === 'fiyatlar' && graceBankName(lockedBank) && (
         <button
           type="button"
           data-testid="kuveyt-strip"
           onClick={() => {
             setActiveMainTab('krediler');
-            recordCustomerFootprint('Kuveyt Türk 6 Ay Ödemesiz Açıldı', 'Kuveyt Türk', 'Öne Çıkan Kampanya');
+            const bankName = graceBankName(lockedBank);
+            recordCustomerFootprint(`${bankName} 6 Ay Ödemesiz Açıldı`, bankName, 'Öne Çıkan Kampanya');
           }}
           style={{
             display: 'flex',
@@ -3167,7 +3169,7 @@ ${sig}`
           }}
         >
           <span>
-            <span style={{ display: 'block', fontSize: '14px', fontWeight: 900 }}>Kuveyt Türk: ilk 6 ay ödeme yok</span>
+            <span style={{ display: 'block', fontSize: '14px', fontWeight: 900 }}>{graceBankName(lockedBank)}: ilk 6 ay ödeme yok</span>
             <span style={{ display: 'block', fontSize: '12px', color: '#d1fae5', marginTop: '2px' }}>1–6 milyon TL, sonra 18 aya kadar eşit taksit</span>
           </span>
           <span style={{ flexShrink: 0, fontSize: '13px', fontWeight: 900, color: '#6ee7b7' }}>Taksitleri gör</span>

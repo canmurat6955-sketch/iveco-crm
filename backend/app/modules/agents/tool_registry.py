@@ -875,12 +875,29 @@ def _tool_calculate_financing_deterministic(db: Session, args: Dict[str, Any], d
         if matched_tier:
             break
 
+    # Aynı planı aynı taksitle veren tüm bankalar (ör. Kuveyt Türk ve Albaraka aynı şartlarda)
+    plan_banks = []
+    for m in matrices if matched_tier else []:
+        try:
+            tiers = json.loads(m.tiers_json or "[]")
+        except Exception:
+            continue
+        same = any(
+            abs(float(t.get("principal", 0)) - principal) <= 1000
+            and int(q.get("months", 0)) == months
+            and int(q.get("grace_months", 0)) == grace
+            and float(q.get("monthly_payment", 0)) == float(matched_tier["monthly_payment"])
+            for t in tiers for q in (t.get("terms") or [])
+        )
+        if same and m.bank_name not in plan_banks:
+            plan_banks.append(m.bank_name)
+
     # 2. Standart %0 faiz / DB matrisi / kullanıcı tarafından açıkça verilen oranla deterministik annuity hesabı
     if matched_tier and matched_matrix and explicit_rate is None:
         monthly_payment = round(float(matched_tier["monthly_payment"]), 2)
         total_payment = round(float(matched_tier["total_payment"]), 2)
         rate_label = str(matched_tier.get("rate", "Resmi Matris"))
-        source_ref = f"db://financing_matrices#{matched_matrix.id} ({matched_matrix.bank_name} - {matched_matrix.campaign_name})"
+        source_ref = f"db://financing_matrices#{matched_matrix.id} ({' / '.join(sorted(plan_banks, reverse=True))} - {matched_matrix.campaign_name})"
         verified_rate = True
     elif explicit_rate is not None:
         r = float(explicit_rate) / 100.0
@@ -936,6 +953,7 @@ def _tool_calculate_financing_deterministic(db: Session, args: Dict[str, Any], d
         "months": months,
         "grace_months": grace,
         "rate_label": rate_label,
+        "banks": sorted(plan_banks, reverse=True) if source_ref.startswith("db://") else [],
         "monthly_payment_tl": monthly_payment,
         "monthly_installment_tl": monthly_payment,
         "total_payment_tl": total_payment,

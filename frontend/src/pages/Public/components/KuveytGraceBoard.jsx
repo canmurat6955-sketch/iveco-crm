@@ -26,8 +26,8 @@ const chip = (on) => ({
   cursor: 'pointer'
 });
 
-// Kuveyt Türk 6 ay ödemesiz tablo: tutarı seç → taksit seçeneklerini gör → WhatsApp'tan sor.
-export default function KuveytGraceBoard({ category, onCategoryChange, onDirectWhatsApp }) {
+// Kuveyt Türk / Albaraka Türk 6 ay ödemesiz tablo: tutarı seç → taksit seçeneklerini gör → WhatsApp'tan sor.
+export default function KuveytGraceBoard({ bankName, category, onCategoryChange, onDirectWhatsApp }) {
   const [group, setGroup] = useState(hasKuveytGrace(category) ? category : 'daily35');
   const [principal, setPrincipal] = useState(null);
   const [term, setTerm] = useState(18);
@@ -44,7 +44,7 @@ export default function KuveytGraceBoard({ category, onCategoryChange, onDirectW
   const ask = () => {
     const [n, monthly, total, rate] = row;
     onDirectWhatsApp?.(
-      `Merhaba Can Murat Bey, IVECO ${groupLabel} için Kuveyt Türk 6 ay ödemesiz finansman hakkında bilgi almak istiyorum.\n\n` +
+      `Merhaba Can Murat Bey, IVECO ${groupLabel} için ${bankName} 6 ay ödemesiz finansman hakkında bilgi almak istiyorum.\n\n` +
       `• Tutar: ${tl(active.principal)}\n` +
       (n === 1
         ? `• Plan: ilk 6 ay ödeme yok, sonra tek ödeme ${tl(monthly)}\n`
@@ -67,7 +67,7 @@ export default function KuveytGraceBoard({ category, onCategoryChange, onDirectW
         textAlign: 'left'
       }}
     >
-      <div style={{ fontSize: '12px', fontWeight: 800, color: '#a7f3d0' }}>Öne çıkan kampanya • Kuveyt Türk</div>
+      <div style={{ fontSize: '12px', fontWeight: 800, color: '#a7f3d0' }}>Öne çıkan kampanya • {bankName}</div>
       <h3 style={{ fontSize: '1.2rem', fontWeight: 900, margin: '2px 0 4px', color: '#fff' }}>
         İlk 6 ay ödeme yok, sonra 18 aya kadar eşit taksit
       </h3>

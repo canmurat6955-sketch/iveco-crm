@@ -89,12 +89,12 @@ export const BANK_LIST = [
     "id": "albaraka",
     "name": "Albaraka Türk",
     "shortName": "Albaraka",
-    "badge": "%0 kâr payı & ödemesiz",
+    "badge": "6 ay ödemesiz öne çıkan",
     "color": "#f97316",
     "bg": "rgba(249, 115, 22, 0.15)",
     "border": "rgba(251, 146, 60, 0.4)",
     "icon": "",
-    "description": "800K-2M TL %0 kâr payı, €100K 12 ay %0 Euro finansman ve 6 ay ödemesiz Kasım 2026 seçenekleri"
+    "description": "1M-6M TL 6 ay ödemesiz + 18 aya kadar eşit taksit, 800K-2M TL %0 kâr payı ve €100K 12 ay %0 Euro finansman"
   },
   {
     "id": "garanti",
