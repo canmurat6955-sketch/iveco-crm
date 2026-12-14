@@ -206,11 +206,24 @@ def _classify_vehicle_family(model_str: str) -> str:
         return "tway"
     if "s-way" in m or "sway" in m or "çekici" in m or "cekici" in m:
         return "sway"
-    if "eurocargo" in m:
+    if "eurocargo" in m or re.search(r"\bml\s?\d{2,3}|\b\d{2,3}e\d{2}", m):
         return "eurocargo"
     if "70c" in m or "72c" in m or "7 ton" in m:
         return "daily70"
     return "daily35"
+
+
+def _matrix_covers_vehicle(matrix: FinancingMatrix, family: str) -> bool:
+    """Banka tablosu bu araç ailesini kapsıyor mu? Aynı tutar/vade farklı araçta farklı orana sahiptir."""
+    text = (matrix.applicable_models or "").lower()
+    keys = {
+        "tway": ("t-way",),
+        "sway": ("s-way",),
+        "eurocargo": ("eurocargo",),
+        "daily70": ("70c", "72c", "daily 70"),
+        "daily35": ("daily 35", "daily van", "panelvan"),
+    }[family]
+    return any(k in text for k in keys)
 
 
 # ── TOOL IMPLEMENTATIONS ──────────────────────────────────────────────────────
@@ -842,6 +855,9 @@ def _tool_calculate_financing_deterministic(db: Session, args: Dict[str, Any], d
     matrices = db.query(FinancingMatrix).filter(FinancingMatrix.is_active == True).all()
     matched_tier = None
     matched_matrix = None
+    family = _classify_vehicle_family(vehicle_model)
+    # Aynı plan birden çok tabloda varsa en yeni tablo geçerlidir.
+    matrices = sorted((m for m in matrices if _matrix_covers_vehicle(m, family)), key=lambda m: m.id, reverse=True)
     for m in matrices:
         try:
             tiers = json.loads(m.tiers_json or "[]")

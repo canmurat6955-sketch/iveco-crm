@@ -78,12 +78,12 @@ export const BANK_LIST = [
     "id": "kuveyt_turk",
     "name": "Kuveyt Türk",
     "shortName": "Kuveyt Türk",
-    "badge": "Eşit taksit & 6 ay ödemesiz",
+    "badge": "6 ay ödemesiz öne çıkan",
     "color": "#10b981",
     "bg": "rgba(16, 185, 129, 0.15)",
     "border": "rgba(52, 211, 153, 0.4)",
     "icon": "",
-    "description": "800K-1.5M TL %0 kâr payı, €50K-€110K 12-24 ay %0 Euro ve 6 ay ödemesiz Kasım 2026 seçenekleri"
+    "description": "1M-6M TL 6 ay ödemesiz + 18 aya kadar eşit taksit, 800K-1.5M TL %0 kâr payı ve €50K-€110K 12-24 ay %0 Euro"
   },
   {
     "id": "albaraka",

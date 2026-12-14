@@ -6,6 +6,7 @@ import {
   getCampaignsForVehicleAndBank,
   HEAVY_CAMPAIGNS
 } from '../../../data/bankCampaigns';
+import KuveytGraceBoard from './KuveytGraceBoard';
 import { FiDollarSign, FiCheckCircle, FiShield, FiPercent, FiMessageSquare, FiGlobe } from 'react-icons/fi';
 
 // Not: Kaynaksız "hızlı kredi paketi" örnekleri kaldırıldı; yalnızca resmi banka tablolarındaki kampanyalar gösterilir.
@@ -169,7 +170,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               ? `${lockedBank.bankerName ? `Sayın ${lockedBank.bankerName} portföyüne özel hazırlanan bu ekranda ` : 'Bu özel banka bağlantısında '}yalnızca ${lockedBank.name} resmi ticari taşıt kredisi oranları ve vade seçenekleri listelenmektedir. Seçilen şasi için proforma fatura aynı gün kesilir.`
               : currencyMode === 'EUR'
                 ? '32 Sayılı Karar kapsamında döviz geliri olan ihracatçı ve uluslararası lojistik firmalarına Kuveyt Türk, Garanti BBVA, Albaraka Türk ve DenizBank resmi kampanya tablolarından Euro finansman: Kuveyt Türk\'te €50K-€60K\'da 24 aya kadar, €80K-€110K\'da 12 aya kadar %0 kâr payı, 6 ay ödemesiz dönem ve 60 aya kadar eşit taksit seçenekleri.'
-                : 'Vergi levhalı işletmelere ve KOBİ\'lere özel 800.000 TL - 2.180.000 TL arası %0 faiz; Daily 35 için 2.000.000 TL, Daily 70C & Eurocargo için 4.000.000 TL, S-Way & T-Way için 6.000.000 TL\'ye varan ticari krediler.'}
+                : 'Vergi levhalı işletmelere ve KOBİ\'lere özel 800.000 TL - 2.180.000 TL arası %0 faiz; Daily 35 için 2.000.000 TL (Kuveyt Türk 6 ay ödemesizde 4.000.000 TL), Daily 70C & Eurocargo için 4.000.000 TL, S-Way & T-Way için 6.000.000 TL\'ye varan ticari krediler.'}
           </p>
         </div>
         <div style={{
@@ -472,6 +473,14 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
         /* 2. SEÇENEK: TL TİCARİ KREDİLER (TRY MODE)                */
         /* ======================================================== */
         <div>
+          {(!lockedBank || lockedBank.id === 'kuveyt_turk') && (
+            <KuveytGraceBoard
+              category={selectedVehicleCategory}
+              onCategoryChange={setSelectedVehicleCategory}
+              onDirectWhatsApp={onDirectWhatsApp}
+            />
+          )}
+
           {/* Partner Banks Grid (Hidden when lockedBank is active since the header already highlights activeBank) */}
           {!lockedBank && (
             <div style={{ marginBottom: '22px' }}>
@@ -568,7 +577,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               </div>
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '12px' }}>
                 {[
-                  { id: 'daily35', label: 'Daily 35 (maks 2M TL)' },
+                  { id: 'daily35', label: activeBank.id === 'kuveyt_turk' ? 'Daily 35' : 'Daily 35 (maks 2M TL)' },
                   { id: 'daily70', label: '72C / Daily 70 (maks 4M TL)' },
                   { id: 'eurocargo', label: 'Eurocargo (maks 4M TL)' },
                   { id: 'heavy', label: 'S-Way & T-Way (6M TL Filo)' }

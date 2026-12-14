@@ -540,7 +540,7 @@ export default function CampaignList() {
                             </tr>
                           </thead>
                           <tbody>
-                            {tiers.slice(0, 6).map((tier, idx) => (
+                            {tiers.map((tier, idx) => (
                               <tr key={idx} style={{ borderBottom: '1px solid rgba(0,0,0,0.05)' }}>
                                 <td style={{ padding: '5px 8px', fontWeight: 600, whiteSpace: 'nowrap' }}>
                                   {tier.formatted_principal || `${Number(tier.principal).toLocaleString('tr-TR')} TL`}

@@ -3128,6 +3128,41 @@ ${sig}`
         </button>
       </div>
 
+      {/* Öne çıkan Kuveyt Türk kampanyası: fiyat listesindeyken tabloya götürür */}
+      {activeMainTab === 'fiyatlar' && (!lockedBank || lockedBank.id === 'kuveyt_turk') && (
+        <button
+          type="button"
+          data-testid="kuveyt-strip"
+          onClick={() => {
+            setActiveMainTab('krediler');
+            recordCustomerFootprint('Kuveyt Türk 6 Ay Ödemesiz Açıldı', 'Kuveyt Türk', 'Öne Çıkan Kampanya');
+          }}
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+            width: '100%',
+            maxWidth: '1080px',
+            margin: '0 auto 12px',
+            minHeight: '52px',
+            padding: '10px 14px',
+            borderRadius: '12px',
+            border: '1.5px solid #10b981',
+            background: 'linear-gradient(120deg, #065f46 0%, #0f1c32 100%)',
+            color: '#fff',
+            textAlign: 'left',
+            cursor: 'pointer'
+          }}
+        >
+          <span>
+            <span style={{ display: 'block', fontSize: '14px', fontWeight: 900 }}>Kuveyt Türk: ilk 6 ay ödeme yok</span>
+            <span style={{ display: 'block', fontSize: '12px', color: '#d1fae5', marginTop: '2px' }}>1–6 milyon TL, sonra 18 aya kadar eşit taksit</span>
+          </span>
+          <span style={{ flexShrink: 0, fontSize: '13px', fontWeight: 900, color: '#6ee7b7' }}>Taksitleri gör</span>
+        </button>
+      )}
+
       {/* ── SEKME 2: 2026 MODEL FİYAT LİSTESİ ── */}
       {activeMainTab === 'fiyatlar' && (
         <div style={{ maxWidth: '1080px', margin: '0 auto 30px' }}>
