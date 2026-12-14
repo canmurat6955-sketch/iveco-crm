@@ -247,6 +247,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
   const [adrPasteText, setAdrPasteText] = useState(() => {
     try { return window.localStorage.getItem(ADR_OUTREACH_PASTE_KEY) || ''; } catch { return ''; }
   });
+  const [adrQuick, setAdrQuick] = useState('');
   const [adrTemplate, setAdrTemplate] = useState('auto'); // 'auto' | 'sahip' | 'muhasebeci'
   const [adrFilter, setAdrFilter] = useState('unsent'); // 'unsent' | 'all'
   const [adrSearch, setAdrSearch] = useState('');
@@ -1121,6 +1122,18 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       source: 'Dashboard · ADR akaryakıt',
     });
     toast.success(`${target.name || target.contact || target.phone} için ADR mesajı WhatsApp'ta açıldı`);
+  };
+
+  const adrQuickTarget = parseAdrPaste(adrQuick).targets[0] || null;
+
+  const handleSendAdrQuick = (e) => {
+    e.preventDefault();
+    if (!adrQuickTarget) {
+      toast.error('Önce telefon numarasını yazın (05xx xxx xx xx)');
+      return;
+    }
+    handleSendAdrToTarget(adrQuickTarget);
+    setAdrQuick('');
   };
 
   const handleCopyAdrMessage = (target) => {
@@ -3051,7 +3064,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                       ADR uyumlu araçlar: yıl sonu KDV ve ÖTV avantajı mesajı
                     </div>
                     <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
-                      Yalnızca telefon numarası yapıştırmanız yeterli; isim yoksa mesaj "Sayın yetkili" ile başlar. Link 150E21, 160E32 ve S-Way modellerini KDV ve ÖTV ayrı gösterir.
+                      Yalnızca telefon numarası yeterli; isim yoksa mesaj "Sayın yetkili" ile başlar. Link 150E21, 160E32 ve S-Way modellerini KDV ve ÖTV ayrı gösterir.
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -3092,10 +3105,51 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                   </div>
                 </div>
 
+                {/* Tek numaraya hemen gönder */}
+                <form onSubmit={handleSendAdrQuick} style={{ background: '#ffffff', border: '2px solid #16a34a', borderRadius: '10px', padding: '12px' }}>
+                  <label htmlFor="adr-quick-phone" style={{ display: 'block', fontSize: '14px', fontWeight: 800, color: '#0f172a', marginBottom: '6px' }}>
+                    Numarayı yazın, gönderin
+                  </label>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                    <input
+                      id="adr-quick-phone"
+                      type="text"
+                      inputMode="tel"
+                      autoComplete="off"
+                      value={adrQuick}
+                      onChange={(e) => setAdrQuick(e.target.value)}
+                      placeholder="05xx xxx xx xx"
+                      style={{ flex: '1 1 200px', minWidth: 0, minHeight: '48px', padding: '8px 12px', borderRadius: '8px', background: '#ffffff', border: '1px solid #94a3b8', color: '#0f172a', fontSize: '16px' }}
+                    />
+                    <button
+                      type="submit"
+                      style={{ flex: '1 1 200px', minHeight: '48px', padding: '8px 16px', borderRadius: '8px', background: '#22c55e', border: 'none', color: '#052e16', fontSize: '15px', fontWeight: 900, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                    >
+                      <FiSend size={16} /> WhatsApp'tan gönder
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyAdrMessage(adrQuickTarget || {})}
+                      style={{ flex: '0 1 auto', minHeight: '48px', padding: '8px 14px', borderRadius: '8px', background: '#ffffff', border: '1px solid #94a3b8', color: '#0f172a', fontSize: '13px', fontWeight: 800, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                    >
+                      <FiCopy size={14} /> Mesajı kopyala
+                    </button>
+                  </div>
+                  {adrQuickTarget && sentAdrPhones[adrQuickTarget.phoneKey] && (
+                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#b45309', marginTop: '8px' }}>Bu numaraya daha önce gönderdiniz.</div>
+                  )}
+                  <details style={{ marginTop: '8px' }}>
+                    <summary style={{ fontSize: '13px', fontWeight: 700, color: '#1d4ed8', cursor: 'pointer', padding: '4px 0' }}>Gidecek mesajı gör</summary>
+                    <div style={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere', fontSize: '13px', lineHeight: 1.5, color: '#0f172a', marginTop: '6px' }}>
+                      {buildAdrMessage(adrQuickTarget || {})}
+                    </div>
+                  </details>
+                </form>
+
                 {/* Şablon seçici */}
                 <div>
                   <div style={{ fontSize: '12px', fontWeight: 800, color: '#fde047', marginBottom: '5px' }}>
-                    1. Mesaj şablonu:
+                    Mesaj kime gidiyor?
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '6px' }}>
                     {[
@@ -3131,7 +3185,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 {/* Liste yapıştırma */}
                 <div>
                   <div style={{ fontSize: '12px', fontWeight: 800, color: '#fde047', marginBottom: '5px' }}>
-                    2. Numaraları yapıştırın (her satıra bir numara; firma ve yetkili adı isteğe bağlı):
+                    Çok numara varsa buraya yapıştırın (her satıra bir numara); her birinin yanında gönder düğmesi çıkar:
                   </div>
                   <textarea
                     value={adrPasteText}
@@ -3234,7 +3288,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                 }}>
                   {adrParsed.targets.length === 0 ? (
                     <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '12px' }}>
-                      Henüz kayıt yok. Yukarıdaki kutuya listeyi yapıştırın.
+                      Liste boş. Numaraları yapıştırınca gönder düğmeleri burada çıkar.
                     </div>
                   ) : filteredAdrTargets.length === 0 ? (
                     <div style={{ padding: '20px', textAlign: 'center', color: '#94a3b8', fontSize: '12px' }}>
