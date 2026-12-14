@@ -1,4 +1,4 @@
-import { PUBLIC_ORIGIN, PUBLIC_HOST } from '../../../utils/publicUrl';
+import { PUBLIC_ORIGIN } from '../../../utils/publicUrl';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   FiVideo,
@@ -16,9 +16,8 @@ import {
   FiMusic
 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
+import { CINE_SCENES, buildSteps, buildTimeline, locateScene } from './guideVideoScripts';
 
-const STEP_DURATION_SEC = 5.6; // Her sahne 5.6 saniye (Ahmet Neural erkek spiker sesinin 1.0x doğal hızda kesilmeden okunması için)
-const DURATION_SEC = STEP_DURATION_SEC * 4; // 4 adım x 5.6 saniye = 22.4 saniye (WhatsApp Durum 30 sn sınırına tam uyumlu)
 const FPS = 30;
 const CANVAS_W = 1080;
 const CANVAS_H = 1920;
@@ -45,7 +44,7 @@ const SYSTEM_IMAGE_URLS = {
   sales_rep_photo: '/satis-danismani.jpg'
 };
 
-// ── 8 AKILCI & GERÇEK ARAÇ GÖRSELLİ WHATSAPP DURUM VİDEO SENARYOSU ──────────
+// ── 12 WHATSAPP DURUM VİDEOSU (sahne ve metinler: guideVideoScripts.js) ───────────
 // ANDROID WHATSAPP DURUM KURALI:
 // Android'de açıklama + link toplamı ~180 karakteri aşarsa veya yıldız (*), madde imi ve çoklu paragraf
 // kullanılırsa üstteki resimli önizleme kartı kaybolur ve video altında "...devamını oku" çıkıp link gizlenir.
@@ -53,598 +52,118 @@ const SYSTEM_IMAGE_URLS = {
 const VIDEO_SCENARIOS = [
   {
     id: 'kilavuz',
-    dayLabel: '1. Senaryo • Yeni çoktan seçmeli ekran kılavuzu',
     shortTitle: '3 adımda aracını seç & taksit hesapla',
     refCode: 'wa_durum_kilavuz',
-    urlBar: `${PUBLIC_HOST} — Çoktan Seçmeli 2026 Fiyat & Taksit`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kilavuz`,
     caption:
       `Aracınızı 3 dokunuşla seçin, taksiti kendiniz görün. Kimse aramaz, kayıt istemez\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kilavuz`,
-    steps: [
-      {
-        badge: 'Adım 1 / 4 • Resimli 6 araç grubundan birine dokunun',
-        title: '1. Üstten araç grubunu seçin & çoktan seçmeli başlasın',
-        subtitle: 'Daily, Eurocargo, S-Way çekici veya T-Way mikser/hafriyat.',
-        voiceover: 'Daily, Eurocargo, S-Way çekici veya T-Way şantiye grubunu tek dokunuşla seçin.',
-        audioUrl: '/audio/wa-scenarios/kilavuz_1.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.22)'
-      },
-      {
-        badge: 'Adım 2 / 4 • Tek/çift teker → kısa/orta/uzun şasi → vites',
-        title: '2. Teker tipini, şasi boyunu ve vitesi seçin',
-        subtitle: '10 kart arasında kaybolmadan: 1. çift/tek teker → 2. kısa/orta/uzun şasi → 3. manuel/otomatik',
-        voiceover: 'Teker tipini, kısa orta uzun şasi boyunu ve vitesinizi saniyeler içinde belirleyin.',
-        audioUrl: '/audio/wa-scenarios/kilavuz_2.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.22)'
-      },
-      {
-        badge: 'Adım 3 / 4 • Taksit hesapla & ortağa / muhasebeye gönder',
-        title: '3. Taksit hesaplayın & tek tuşla ortağa/muhasebeye atın',
-        subtitle: 'TL veya Euro taksitini görün, tüm hesabı WhatsApp’tan ortağınıza veya muhasebecinize gönderin',
-        voiceover: 'Kart içinde taksit hesaplayın, tüm hesabı tek tuşla ortağınıza veya muhasebecinize gönderin.',
-        audioUrl: '/audio/wa-scenarios/kilavuz_3.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.22)'
-      },
-      {
-        badge: 'Adım 4 / 4 • Şimdi kendi telefonunuzda deneyin',
-        title: 'Aşağıdaki linke dokunun, hesabınızı canlı yapın',
-        subtitle: 'Karmaşık liste yok. Linke tıklayıp 3 adımda aracınızı, taksitinizi ve dip fiyatı görün.',
-        voiceover: 'Aşağıdaki linke dokunun, kendi hesabınızı canlı ekranda hemen yapın.',
-        audioUrl: '/audio/wa-scenarios/kilavuz_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.25)'
-      }
-    ]
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kilavuz`
   },
   {
     id: 'coktan_secmeli',
-    dayLabel: '2. Senaryo • Kamyonet & 7T kamyon çoktan seçmeli',
     shortTitle: 'Tek/çift teker • Kısa/orta/uzun şasi seçici',
     refCode: 'wa_durum_coktan',
-    urlBar: `${PUBLIC_HOST} — 3 Adımlı Kamyonet & 70C Kamyon Seçici`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_coktan`,
     caption:
       `Kısa mı, orta mı, uzun şasi mi? 3 dokunuşta size uyan Daily'yi ve fiyatını görün\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_coktan`,
-    steps: [
-      {
-        badge: 'Çoktan seçmeli 1 / 4 • 3.5T kamyonet & 7T kamyon',
-        title: 'Uzun listelerde arama yok: 3 adımda aracınız hazır',
-        subtitle: 'Hem 3.5 Ton Daily Kamyonette hem 7 Ton Daily 70C Kamyonda adım adım çoktan seçmeli sistem.',
-        voiceover: 'Daily kamyonet ve yedi ton kamyonda uzun listelerde kaybolmadan adım adım aracınızı seçin.',
-        audioUrl: '/audio/wa-scenarios/coktan_secmeli_1.mp3',
-        accent: '#38bdf8',
-        accentBg: 'rgba(56, 189, 248, 0.22)'
-      },
-      {
-        badge: 'Çoktan seçmeli 2 / 4 • Teker tipi & şasi boyu seçimi',
-        title: '1. Çift/tek teker → 2. kısa / orta / uzun şasi',
-        subtitle: '35C çift teker (3.0 motor) veya 35S tek teker; 3.5m kısa, 4.3m orta, 4.8m ve 5.9m uzun şasi',
-        voiceover: "Teker tipini ve kısa, orta, uzun şasiyi seçin.",
-        audioUrl: '/audio/wa-scenarios/coktan_secmeli_2.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.22)'
-      },
-      {
-        badge: 'Çoktan seçmeli 3 / 4 • Son seçim: manuel / Hi-Matic otomatik',
-        title: '3. Manuel veya Hi-Matic otomatik seçin, kart açılsın',
-        subtitle: 'Sadece seçtiğiniz aracın net peşin fiyatı, %20 KDV mahsubu ve taksit hesaplayıcısı açılır.',
-        voiceover: "Vitesi seçin, net fiyat ve KDV avantajı anında açılsın.",
-        audioUrl: '/audio/wa-scenarios/coktan_secmeli_3.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.22)'
-      },
-      {
-        badge: 'Çoktan seçmeli 4 / 4 • Hemen deneyin',
-        title: 'Aşağıdaki linke tıklayın, 3 adımda IVECO’nuzu seçin',
-        subtitle: 'İster 3.5 Ton Kamyonet ister 7 Ton Kamyon; kendi şasi boyunuzu seçip dip fiyat isteyin.',
-        voiceover: 'Aşağıdaki linke tıklayın, üç adımda işinize en uygun IVECO’yu hemen bulun.',
-        audioUrl: '/audio/wa-scenarios/coktan_secmeli_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.25)'
-      }
-    ]
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_coktan`
   },
   {
     id: 'takas',
-    dayLabel: '3. Senaryo • Kart içi takas + kredi & 4 resim',
     shortTitle: 'Eski aracı takasa ver, üstünü kredile',
     refCode: 'wa_durum_takas',
-    urlBar: `${PUBLIC_HOST} — kart içi takas & taksit hesaplayıcı`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_takas`,
     caption:
-      `Eski aracınız sıfır IVECO'ya ne kadar yaklaştırır? 10 saniyede kendiniz bakın\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_takas`,
-    steps: [
-      {
-        badge: 'Takas adım 1 / 4 • Kart içinde peşinat seçin',
-        title: "'Taksit & takas hesapla' tuşuna basıp takası seçin",
-        subtitle: '500 Bin, 1 Milyon, 1.5 Milyon veya 2 Milyon TL takas değerinizi tek dokunuşla seçin.',
-        voiceover: 'Mevcut ticari aracınızı takasa verip sıfır IVECO’ya ayda kaç liraya geçeceğinizi canlı görün.',
-        audioUrl: '/audio/wa-scenarios/takas_1.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.22)'
-      },
-      {
-        badge: 'Takas adım 2 / 4 • Sadece farkı kredilendirin',
-        title: 'Sıfır araçtan takas düşer, aylık taksit anında çıkar',
-        subtitle: 'Örn: 2.390.000 TL araçtan 1.500.000 TL takas düşüldüğünde sadece 890.000 TL kalır.',
-        voiceover: 'Sıfır araç fiyatından takas bedeliniz otomatik düşer, sadece kalan farka kredi kullanırsınız.',
-        audioUrl: '/audio/wa-scenarios/takas_2.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.22)'
-      },
-      {
-        badge: 'Takas adım 3 / 4 • 4 resimle hızlı ekspertiz',
-        title: 'Kalan farka %0 faiz + 4 resimle ekspertiz',
-        subtitle: 'Aracınızın dış, iç, KM ve ruhsat fotoğrafını seçip WhatsApp üzerinden fiyat alın.',
-        voiceover: 'Kalan farka sıfır faiz veya altı ay erteleme seçip dört fotoğrafla hızlı ekspertiz alın.',
-        audioUrl: '/audio/wa-scenarios/takas_3.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.22)'
-      },
-      {
-        badge: 'Takas adım 4 / 4 • Canlı takas simülatörü',
-        title: 'Kendi aracınızla üste ne çıkıyor hemen görün',
-        subtitle: 'Aşağıdaki linke dokunun, istediğiniz aracın kartında kendi fark taksitinizi görün.',
-        voiceover: 'Aşağıdaki linke tıklayın, kendi aracınızla üste çıkacak taksiti hemen hesaplayın.',
-        audioUrl: '/audio/wa-scenarios/takas_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.25)'
-      }
-    ]
+      `1,5 milyon TL takasla sıfır Daily, ayda 83.333 TL. Kendi aracınızla hesaplayın\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_takas`
   },
   {
     id: 'odemesiz',
-    dayLabel: '4. Senaryo • 3-6 ay ödemesiz & %0 faiz',
-    shortTitle: 'Şimdi al, 6 ay sonra öde',
+    shortTitle: 'Şimdi al, 7. ayda ödemeye başla',
     refCode: 'wa_durum_odemesiz',
-    urlBar: `${PUBLIC_HOST} — resmi banka kredi oranları tablosu`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_odemesiz`,
     caption:
-      `Araç bugün çalışsın, ilk taksit 6 ay sonra başlasın. Ödeme tablonuza göz atın\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_odemesiz`,
-    steps: [
-      {
-        badge: 'Finansman 1 / 4 • Nakit akışınızı koruyun',
-        title: 'Aracı şimdi alın, ilk taksiti 3-6 ay sonra ödeyin',
-        subtitle: 'Aracınız hemen kazandırmaya başlasın; ödemeniz 3 veya 6 ay sonra başlasın.',
-        voiceover: 'Aracınızı bugün teslim alıp işinize başlayın, ilk taksitini altı ay sonra ödeyin.',
-        audioUrl: '/audio/wa-scenarios/odemesiz_1.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.22)'
-      },
-      {
-        badge: 'Finansman 2 / 4 • Anlaşmalı bankalarda 5M TL paketi',
-        title: '5 milyon TL’ye kadar 3 ve 6 ay ödemesiz kredi',
-        subtitle: 'Anlaşmalı bankalarda 6 aydan 36 aya kadar esnek vade tablosu tek ekranda.',
-        voiceover: "Anlaşmalı bankalarda beş milyon liraya kadar altı ay ödemesiz krediyi inceleyin.",
-        audioUrl: '/audio/wa-scenarios/odemesiz_2.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.22)'
-      },
-      {
-        badge: 'Finansman 3 / 4 • 1 milyon TL %0 faiz paketleri',
-        title: 'Garanti, Akbank, İş Bankası, DenizBank & TEB',
-        subtitle: '1.000.000 TL %0 Faiz veya 2M - 5M TL yüksek limitli ticari kredi paketleri.',
-        voiceover: 'Garanti, Akbank, İş Bankası ve TEB’de bir milyon lira sıfır faiz fırsatını karşılaştırın.',
-        audioUrl: '/audio/wa-scenarios/odemesiz_3.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.22)'
-      },
-      {
-        badge: 'Finansman 4 / 4 • Tüm bankalar tek ekranda',
-        title: 'Şubeye gitmeden bankaları telefonunuzda kıyaslayın',
-        subtitle: 'Aşağıdaki linke tıklayın, istediğiniz kredi tutarını seçip taksitleri canlı görün.',
-        voiceover: 'Şubeye gitmeden tüm bankaları canlı kıyaslamak için aşağıdaki linke dokunun.',
-        audioUrl: '/audio/wa-scenarios/odemesiz_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.25)'
-      }
-    ]
+      `Araç bugün çalışsın, ilk taksit 7. ayda başlasın. Ödeme tablonuza göz atın\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_odemesiz`
   },
   {
     id: 'kdv',
-    dayLabel: '5. Senaryo • %20 KDV, nakit indirimi & muhasebeye gönder',
-    shortTitle: '%20 KDV & tek tuşla muhasebeye gönder',
+    shortTitle: '500 bin KDV borcu 101 bine iner',
     refCode: 'wa_durum_kdv',
-    urlBar: `${PUBLIC_HOST} — %20 KDV Kalkanı & Peşin İndirimler`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kdv`,
     caption:
-      `Yıl sonu vergisi yerine şirkete araç: %20 KDV avantajını kendi rakamlarınızla görün\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kdv`,
-    steps: [
-      {
-        badge: 'Muhasebe 1 / 4 • Yıl sonu %20 KDV vergi kalkanı',
-        title: 'Her araç kartında %20 KDV vergi indirimi net yazar',
-        subtitle: '380.000 TL’den 975.000 TL’ye varan indirilecek %20 KDV tutarını kart üzerinde görün.',
-        voiceover: "Vergi yerine filoyu yenileyin, KDV avantajını canlı görün.",
-        audioUrl: '/audio/wa-scenarios/kdv_1.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.22)'
-      },
-      {
-        badge: 'Muhasebe 2 / 4 • 325.000 TL’ye varan nakit indirimi',
-        title: 'Daily’de 260 bin, 12 teker T-Way’de 325 bin TL indirim',
-        subtitle: '12 teker mikser 5.750.000 TL nakit, 12 teker hafriyat 5.850.000 TL nakit fırsatıyla.',
-        voiceover: 'Daily’de iki yüz altmış bin, on iki teker T-Way’de üç yüz yirmi beş bin lira nakit indirimini yakalayın.',
-        audioUrl: '/audio/wa-scenarios/kdv_2.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.22)'
-      },
-      {
-        badge: 'Muhasebe 3 / 4 • Tek tuşla ortağa & muhasebeye gönderin',
-        title: "'Tüm hesabı ortağıma / muhasebecime gönder' tuşu",
-        subtitle: 'Aracın KDV matrahını, 1. yıl tam amortismanını ve kredi taksitini tek tuşla WhatsApp’a dökün.',
-        voiceover: "Tüm hesabı tek tuşla muhasebecinize gönderin.",
-        audioUrl: '/audio/wa-scenarios/kdv_3.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.22)'
-      },
-      {
-        badge: 'Muhasebe 4 / 4 • Şirketiniz için canlı hesaplayın',
-        title: 'Aşağıdaki linkten KDV ve nakit tablosunu açın',
-        subtitle: 'Hemen linke dokunun, yıl sonu vergi avantajınızı kendi telefonunuzda inceleyin.',
-        voiceover: 'Şirketinize özel vergi kalkanı ve nakit indirim tablosu için aşağıdaki linke tıklayın.',
-        audioUrl: '/audio/wa-scenarios/kdv_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.25)'
-      }
-    ]
+      `500 bin TL KDV borcu 101 bin TL’ye nasıl iner? Daily 7 ton örneğini görün\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kdv`
   },
   {
     id: 'ihracat_euro',
-    dayLabel: '6. Senaryo • S-Way net Euro €123.000 & ihracatçı kredisi',
     shortTitle: 'S-Way €123.000 net • %0 Euro kredisi',
     refCode: 'ihracat_euro',
-    urlBar: `${PUBLIC_HOST}/?loan=eur — İhracatçı Euro Kredisi`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?loan=eur&ref=ihracat_euro`,
     caption:
       `Döviz geliriniz varsa S-Way €123.000 net ve Euro kredisi daha avantajlı olabilir\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?loan=eur&ref=ihracat_euro`,
-    steps: [
-      {
-        badge: 'İhracatçı 1 / 4 • 32 sayılı karar Euro (€) finansmanı',
-        title: 'S-Way çekici & tüm seride Euro (€) kredisi',
-        subtitle: 'Yüksek TL faiz maliyetine girmeden tüm 2026 IVECO modellerinde Euro bazlı ticari kredi.',
-        voiceover: 'İhracatçı firmalarımıza özel S-Way çekici ve tüm seride Euro kredisi fırsatı başladı.',
-        audioUrl: '/audio/wa-scenarios/ihracat_euro_1.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.24)'
-      },
-      {
-        badge: 'İhracatçı 2 / 4 • Net Euro fiyatı: €123.000 & taksit hesabı',
-        title: 'S-Way €123.000 net fiyat üzerinden canlı Euro taksiti',
-        subtitle: '€15.000 - €75.000 peşinat ve 12-24-36-48 ay Euro taksitlerini aynı kart içinde görün.',
-        voiceover: 'S-Way çekicide yüz yirmi üç bin Euro net fiyat üzerinden peşinat ve Euro taksitinizi canlı hesaplayın.',
-        audioUrl: '/audio/wa-scenarios/ihracat_euro_2.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.22)'
-      },
-      {
-        badge: 'İhracatçı 3 / 4 • %0 kâr payı & ortağa gönder',
-        title: '%0 kâr payı • 6 ay erteleme • Ortağa gönder',
-        subtitle: 'S-Way Çekici, Eurocargo, T-Way ve Daily serisinde Euro hesabınızı tek tuşla ortağınıza atın.',
-        voiceover: "Sıfır kâr payı veya altı ay ödemesiz Euro finansmanını ortağınızla paylaşın.",
-        audioUrl: '/audio/wa-scenarios/ihracat_euro_3.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.22)'
-      },
-      {
-        badge: 'İhracatçı 4 / 4 • Euro kredi ekranını açın',
-        title: 'Aşağıdaki linkten Euro (€) taksitinizi canlı görün',
-        subtitle: 'Linke dokunduğunuzda Euro (€) kredi hesaplayıcısı otomatik açık olarak gelir.',
-        voiceover: 'İhracatçıya özel canlı Euro taksit ekranımız için aşağıdaki linke dokunun.',
-        audioUrl: '/audio/wa-scenarios/ihracat_euro_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.25)'
-      }
-    ]
+      `${PUBLIC_ORIGIN}/fiyat-listesi?loan=eur&ref=ihracat_euro`
   },
   {
     id: 'santiye_tway',
-    dayLabel: '7. Senaryo • 12 Teker T-Way & S-Way',
     shortTitle: '12 Teker T-Way 5.75M • S-Way €123.000',
     refCode: 'beton_agrega',
-    urlBar: `${PUBLIC_HOST} — beton santrali, hafriyat & çekici serisi`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega`,
     caption:
       `12 teker T-Way mikser 5.75M, damper 5.85M TL. Şantiyenize uyanı karşılaştırın\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega`,
-    steps: [
-      {
-        badge: 'Şantiye 1 / 4 • Hazır beton, maden & hafriyat serisi',
-        title: '12 Teker (8x4) T-Way & S-Way Çekici Özel Vitrini',
-        subtitle: 'Beton santralleri, taş ocakları ve hafriyat filoları için 10mm çelik şasili ağır hizmet serisi.',
-        voiceover: 'Hazır beton, hafriyat ve ağır nakliyeye özel on iki teker T-Way ve S-Way çekici serisi.',
-        audioUrl: '/audio/wa-scenarios/santiye_tway_1.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.24)'
-      },
-      {
-        badge: 'Şantiye 2 / 4 • 325.000 TL nakit alım indirimi',
-        title: '12 teker T-Way mikser 5.75M TL • Hafriyat 5.85M TL',
-        subtitle: '6.075.000 TL / 6.175.000 TL liste fiyatı yerine tam 325.000 TL nakit indirimiyle hemen teslim.',
-        voiceover: 'On iki teker T-Way mikser ve hafriyat damperinde tam üç yüz yirmi beş bin lira nakit indirimi.',
-        audioUrl: '/audio/wa-scenarios/santiye_tway_2.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.22)'
-      },
-      {
-        badge: 'Şantiye 3 / 4 • ~975.000 TL %20 KDV & S-Way €123.000',
-        title: 'S-Way €123.000 net fiyat & ~975 bin TL KDV kalkanı',
-        subtitle: 'Üstyapıyı beklemeden şasi faturanızı hemen kesip ~975.000 TL KDV’yi verginizden düşün.',
-        voiceover: "Şantiye hesabını tek tuşla ortağınıza gönderin.",
-        audioUrl: '/audio/wa-scenarios/santiye_tway_3.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.22)'
-      },
-      {
-        badge: 'Şantiye 4 / 4 • Şantiye özel linkini açın',
-        title: 'Aşağıdaki linkten T-Way & S-Way fiyatlarını inceleyin',
-        subtitle: 'Tüm şantiye hesabını ortağınıza gönderin veya yeşil tuşla özel filo iskontosunu öğrenin.',
-        voiceover: 'T-Way ve S-Way canlı fiyat ve taksit ekranımız için aşağıdaki linke tıklayın.',
-        audioUrl: '/audio/wa-scenarios/santiye_tway_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.25)'
-      }
-    ]
+      `${PUBLIC_ORIGIN}/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega`
   },
   {
     id: 'kantar',
-    dayLabel: '8. Senaryo • Daily, Eurocargo, T-Way & S-Way kıyaslama',
     shortTitle: '3.5T, 7T, Eurocargo, T-Way & S-Way',
     refCode: 'wa_durum_kantar',
-    urlBar: `${PUBLIC_HOST} — gerçek görselli araç & fiyat kataloğu`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kantar`,
     caption:
       `3.5 tondan çekiciye kadar tüm IVECO net fiyatları tek ekranda. Merak edene\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kantar`,
-    steps: [
-      {
-        badge: 'Araç grubu 1 / 4 • B ehliyet 3.5T Daily & 7 ton kamyon',
-        title: 'Daily 3.5 ton kamyonet mi, 7 ton güçlü kamyon mu?',
-        subtitle: 'Çoktan seçmeli Kısa, Orta ve Uzun Şasi (1.905.000 TL’den başlayan peşin fiyatlarla).',
-        voiceover: 'B ehliyetle kullanılan üç buçuk ton Daily kamyonet mi, yoksa yedi ton güçlü kamyon mu?',
-        audioUrl: '/audio/wa-scenarios/kantar_1.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.22)'
-      },
-      {
-        badge: 'Araç grubu 2 / 4 • Eurocargo & 12 teker T-Way şantiye',
-        title: '18 ton Eurocargo mu, 12 teker T-Way şantiye serisi mi?',
-        subtitle: '14–20 palet Eurocargo (3.33M TL’den) veya -325.000 TL indirimli 12 teker T-Way mikser/hafriyat.',
-        voiceover: 'On sekiz tona kadar yük taşıyan Eurocargo mu, yoksa on iki teker T-Way şantiye serisi mi?',
-        audioUrl: '/audio/wa-scenarios/kantar_2.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.22)'
-      },
-      {
-        badge: 'Araç grubu 3 / 4 • S-Way €123.000 net fiyatlı çekici',
-        title: 'S-Way 500/580 BG çekici (€123.000 net fiyat)',
-        subtitle: '12-24 ay %0 kâr paylı veya 6 ay ertelemeli ihracatçı Euro kredisiyle hemen teslim',
-        voiceover: "Tüm modellerin net fiyatını tek ekranda karşılaştırın.",
-        audioUrl: '/audio/wa-scenarios/kantar_3.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.22)'
-      },
-      {
-        badge: 'Araç grubu 4 / 4 • Kendi aracınızı seçin & paylaşın',
-        title: 'Aşağıdaki linke dokunun, hesaplayıp ortağınıza atın',
-        subtitle: '6 araç grubundan işinize uygun olana dokunun, tüm hesabı WhatsApp’a tek tuşla dökün.',
-        voiceover: 'Aşağıdaki linke dokunun, tüm modelleri canlı hesaplayıp ortağınıza gönderin.',
-        audioUrl: '/audio/wa-scenarios/kantar_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.25)'
-      }
-    ]
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kantar`
   },
   // ── YENİ: 4 HAREKETLİ CANLI SİSTEM TANITIM VİDEOSU (SİSTEM İÇİNE ÇEKEN) ──
   {
     id: 'promo_canli_sistem',
     category: 'promo',
-    dayLabel: 'Sistem tanıtım 1 • 30 saniyede canlı teklif turu',
     shortTitle: 'Bayiye gitmeden canlı sistemde teklif al',
     refCode: 'wa_promo_sistem',
-    urlBar: `${PUBLIC_HOST} — Canlı 2026 IVECO Dijital Satış Sistemi`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_sistem`,
     caption:
       `Bayi gezmeden aracınızı seçin; taksit ve KDV avantajını telefonda görün. 30 saniye\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_sistem`,
-    steps: [
-      {
-        badge: 'Canlı sistem 1 / 4 • Telefondan anında araç seçimi',
-        title: 'Bayi bayi gezmek bitti. Canlı sisteme girin',
-        subtitle: 'Gerçek araç görselleriyle 6 gruptan aracınızı seçin, güncel net fiyatlar anında açılsın.',
-        voiceover: "Bayi bayi gezmeyin. Aracınızı telefondan canlı sistemde seçin.",
-        audioUrl: '/audio/wa-scenarios/promo_canli_sistem_1.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.26)'
-      },
-      {
-        badge: 'Canlı sistem 2 / 4 • Kaydır & taksiti canlı hesapla',
-        title: 'Peşinatı kaydırın, taksit saniyesinde çıksın',
-        subtitle: 'Kart içinde peşinat ve vadeyi değiştirin; %0 faiz ve banka taksitleri canlı güncellensin.',
-        voiceover: 'Kart içinde peşinatı kaydırın, aylık taksit ve sıfır faiz planı saniyesinde önünüze gelsin.',
-        audioUrl: '/audio/wa-scenarios/promo_canli_sistem_2.mp3',
-        accent: '#38bdf8',
-        accentBg: 'rgba(56, 189, 248, 0.25)'
-      },
-      {
-        badge: 'Canlı sistem 3 / 4 • KDV kalkanı & tek tuş paylaşım',
-        title: '%20 KDV’yi görün, tek tuşla ortağa/muhasebeye atın',
-        subtitle: 'İndirilecek KDV ve nakit indirimini görün, tüm hesabı WhatsApp’tan anında paylaşın.',
-        voiceover: "Yüzde yirmi KDV'yi görün, hesabı tek tuşla muhasebecinize atın.",
-        audioUrl: '/audio/wa-scenarios/promo_canli_sistem_3.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.25)'
-      },
-      {
-        badge: 'Canlı sistem 4 / 4 • Şimdi kendi telefonunuzda deneyin',
-        title: 'Hemen linke dokunun, canlı sistem sizi bekliyor',
-        subtitle: 'Üyelik yok, beklemek yok. 30 saniyede kendi aracınızı ve en dip taksitinizi hesaplayın.',
-        voiceover: 'Kendi aracınızın canlı hesabını görmek için hemen aşağıdaki linke dokunun.',
-        audioUrl: '/audio/wa-scenarios/promo_canli_sistem_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.28)'
-      }
-    ]
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_sistem`
   },
   {
     id: 'promo_sifir_faiz_radar',
     category: 'promo',
-    dayLabel: 'Sistem tanıtım 2 • 5 banka & 6 ay erteleme',
     shortTitle: '5 bankayı canlı kıyasla • İlk 6 ay 0 TL',
     refCode: 'wa_promo_banka',
-    urlBar: `${PUBLIC_HOST} — canlı banka & Euro kredi kıyaslama`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_banka`,
     caption:
       `Hangi banka kaç taksit yapıyor? 5 bankayı şube aramadan tek ekranda kıyaslayın\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_banka`,
-    steps: [
-      {
-        badge: 'Banka radarı 1 / 4 • 5 anlaşmalı banka tek ekranda',
-        title: 'Şube şube aramayın, 5 bankayı canlı kıyaslayın',
-        subtitle: '5 anlaşmalı bankanın %0 faiz ve 6 ay ödemesiz ticari kredi oranları tek canlı ekranda.',
-        voiceover: "Şube aramayın, beş bankanın taksitini tek ekranda kıyaslayın.",
-        audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_1.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.26)'
-      },
-      {
-        badge: 'Banka radarı 2 / 4 • 6 ay ödemesiz zaman çizelgesi',
-        title: 'İlk 6 ay 0 TL ödeme: araç bugün kazansın',
-        subtitle: 'Tek tuşla 6 Ay Ertelemeyi açın; aracınız 6 ay çalışsın, ilk taksit 7. ayda başlasın.',
-        voiceover: "Araç bugün çalışsın, ilk taksiti yedinci ayda ödeyin.",
-        audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_2.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.26)'
-      },
-      {
-        badge: 'Banka radarı 3 / 4 • Tek tuşla TL ↔ Euro kredisi',
-        title: 'İhracatçıya tek tuşla %0 kâr paylı Euro (€) kredisi',
-        subtitle: 'S-Way €123.000 Net ve tüm seride TL yerine düşük oranlı Euro taksitlerine anında geçin.',
-        voiceover: "İhracatçıysanız tek tuşla Euro kredisine geçin.",
-        audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_3.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.26)'
-      },
-      {
-        badge: 'Banka radarı 4 / 4 • Kendi ödeme planınızı çıkarın',
-        title: 'Aşağıdaki linkten banka taksitlerini canlı görün',
-        subtitle: 'Kredi tutarınızı seçin, en avantajlı bankayı ve dip taksiti telefonunuzda hemen görün.',
-        voiceover: 'Kendi ödeme planınızı şubeye gitmeden çıkarmak için aşağıdaki linke hemen tıklayın.',
-        audioUrl: '/audio/wa-scenarios/promo_sifir_faiz_radar_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.28)'
-      }
-    ]
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_banka`
   },
   {
     id: 'promo_takas_motoru',
     category: 'promo',
-    dayLabel: 'Sistem tanıtım 3 • Canlı takas farkı motoru',
-    shortTitle: 'Eski aracı düş, kalan farka %0 faiz gör',
+    shortTitle: '800 bin fark, 8 ay %0: ayda 100 bin TL',
     refCode: 'wa_promo_takas',
-    urlBar: `${PUBLIC_HOST} — canlı takas & sıfır faiz motoru`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_takas`,
     caption:
       `Eski aracı satmadan sıfıra geçmek mümkün mü? Üste kalanı 10 saniyede görün\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_takas`,
-    steps: [
-      {
-        badge: 'Takas motoru 1 / 4 • Anında fiyattan düşen takas',
-        title: 'Eski aracınızı seçin, sıfır fiyattan anında düşsün',
-        subtitle: 'İlanla uğraşmadan aracınızın tahmini değerine dokunun, kalan net fark ekranda anında çıksın',
-        voiceover: "Eski aracınızı seçin, değeri sıfır fiyattan anında düşsün.",
-        audioUrl: '/audio/wa-scenarios/promo_takas_motoru_1.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.26)'
-      },
-      {
-        badge: 'Takas motoru 2 / 4 • Kalan farka %0 faiz taksiti',
-        title: 'Sadece kalan farka %0 faizle taksit hesaplayın',
-        subtitle: 'Örn: 890.000 TL kalan farka 12 ay %0 faizle ayda 74.167 TL taksitle sıfır IVECO’ya geçin.',
-        voiceover: "Sadece kalan farka sıfır faizli taksiti canlı görün.",
-        audioUrl: '/audio/wa-scenarios/promo_takas_motoru_2.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.26)'
-      },
-      {
-        badge: 'Takas motoru 3 / 4 • 4 fotoğrafla hızlı ekspertiz',
-        title: '4 fotoğraf seçin, WhatsApp’tan hızlı ekspertiz alın',
-        subtitle: 'Dış, kabin içi, kilometre ve ruhsat fotoğrafıyla bayiye gelmeden net takas fiyatı alın.',
-        voiceover: "Dört fotoğraf yükleyin, on beş dakikada takas fiyatınız gelsin.",
-        audioUrl: '/audio/wa-scenarios/promo_takas_motoru_3.mp3',
-        accent: '#38bdf8',
-        accentBg: 'rgba(56, 189, 248, 0.25)'
-      },
-      {
-        badge: 'Takas motoru 4 / 4 • Kendi farkınızı canlı görün',
-        title: 'Üste ne kaldığını 10 saniyede canlı hesaplayın',
-        subtitle: 'Aşağıdaki linke dokunun, istediğiniz IVECO modelinde takas farkınızı hemen görün.',
-        voiceover: "Üste ne kaldığını görmek için aşağıdaki linke dokunun.",
-        audioUrl: '/audio/wa-scenarios/promo_takas_motoru_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.28)'
-      }
-    ]
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_takas`
   },
   {
     id: 'promo_vergi_kalkani',
     category: 'promo',
-    dayLabel: 'Sistem tanıtım 4 • Vergi kalkanı & nakit indirimi',
-    shortTitle: 'Vergi yerine sıfır IVECO: canlı KDV hesabı',
+    shortTitle: '1 milyon KDV borcu 25 bine iner',
     refCode: 'wa_promo_vergi',
-    urlBar: `${PUBLIC_HOST} — Canlı %20 KDV & Nakit İndirimi Ekranı`,
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_vergi`,
     caption:
-      `Vergi ödemek yerine filoyu yenilemek mantıklı mı? Kendi KDV hesabınızı görün\n\n` +
-      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_vergi`,
-    steps: [
-      {
-        badge: 'Vergi kalkanı 1 / 4 • Nakit indirimi + %20 KDV sayacı',
-        title: '325 bin TL nakit indirimi + %20 KDV avantajı',
-        subtitle: 'Daily, Eurocargo ve 12 Teker T-Way’de indirilecek KDV tutarını her kartta canlı görün.',
-        voiceover: "Yıl sonu vergisi yerine, aracınızın KDV avantajını canlı görün.",
-        audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_1.mp3',
-        accent: '#10b981',
-        accentBg: 'rgba(16, 185, 129, 0.26)'
-      },
-      {
-        badge: 'Vergi kalkanı 2 / 4 • Vergi vs sıfır araç kıyaslaması',
-        title: 'Devlete vergi yerine şirketinize sıfır varlık alın',
-        subtitle: '%20 KDV mahsubu ve 1. yıl tam amortisman kalkanıyla aracın net şirket maliyeti düşer.',
-        voiceover: "KDV mahsubu ve tam amortismanla aracın net maliyeti düşer.",
-        audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_2.mp3',
-        accent: '#3b82f6',
-        accentBg: 'rgba(59, 130, 246, 0.26)'
-      },
-      {
-        badge: 'Vergi kalkanı 3 / 4 • Mali müşavire tek tuş rapor',
-        title: 'Tek tuşla mali müşavirinize KDV raporu gönderin',
-        subtitle: 'Matrah, %20 KDV ve aylık taksit özetini tek tıkla WhatsApp’tan muhasebecinize iletin.',
-        voiceover: "Şasi faturası hemen kesilir, KDV tablosu tek tuşla muhasebecinize gider.",
-        audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_3.mp3',
-        accent: '#f59e0b',
-        accentBg: 'rgba(245, 158, 11, 0.26)'
-      },
-      {
-        badge: 'Vergi kalkanı 4 / 4 • Şirketinize özel hesap',
-        title: 'Vergi avantajınızı sistemde hemen hesaplayın',
-        subtitle: 'Aşağıdaki linke dokunun, tüm seride KDV mahsubunu ve nakit indirimini canlı inceleyin.',
-        voiceover: "Vergi kalkanınızı görmek için aşağıdaki linke dokunun.",
-        audioUrl: '/audio/wa-scenarios/promo_vergi_kalkani_4.mp3',
-        accent: '#22c55e',
-        accentBg: 'rgba(34, 197, 94, 0.28)'
-      }
-    ]
+      `1 milyon TL KDV borcu 25 bin TL’ye nasıl iner? Kendi hesabınızı yapın\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_vergi`
   }
-];
+].map((sc) => ({ ...sc, steps: buildSteps(sc.id), timeline: buildTimeline(sc.id) }));
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
   const radius = Math.min(r, w / 2, h / 2);
@@ -735,7 +254,7 @@ function drawPopText(ctx, text, cx, cy, { weight = 900, size = 120, maxW = 960, 
 }
 
 // Spiker metnini kelime kelime vurgulayan alt altyazı (ses kapalı izleyen de mesajı alsın)
-function drawKaraokeCaption(ctx, text, localT, accent) {
+function drawKaraokeCaption(ctx, text, sec, wordTimes, accent) {
   if (!text) return;
   const words = text.split(/\s+/).filter(Boolean);
   const maxW = CANVAS_W - 160;
@@ -760,7 +279,7 @@ function drawKaraokeCaption(ctx, text, localT, accent) {
   const lineH = Math.round(size * 1.28);
   const boxH = lines.length * lineH + 44;
   const boxY = CANVAS_H - 150 - boxH;
-  const appear = easeOutCubic(localT * 8);
+  const appear = easeOutCubic(sec * 1.5);
 
   ctx.save();
   ctx.globalAlpha = appear;
@@ -768,9 +287,8 @@ function drawKaraokeCaption(ctx, text, localT, accent) {
   ctx.fillStyle = 'rgba(2, 6, 23, 0.72)';
   ctx.fill();
 
-  // Konuşma sahnenin yaklaşık %6–%88'inde; aktif kelimeyi buna göre ilerlet
-  const speechP = clamp01((localT - 0.06) / 0.82);
-  const activeIdx = Math.min(words.length - 1, Math.floor(speechP * words.length));
+  // Vurgu, spikerin o kelimeyi söylediği ana bağlı
+  const activeIdx = wordTimes.filter((t) => t <= sec).length - 1;
   setCineFont(ctx, 800, size);
   ctx.textAlign = 'left';
   lines.forEach((line, li) => {
@@ -785,147 +303,6 @@ function drawKaraokeCaption(ctx, text, localT, accent) {
   });
   ctx.restore();
 }
-
-// ── SİNEMATİK SAHNE TABLOLARI ────────────────────────────────────────────────
-// Her senaryo 4 sahne: kanca → değer/rakam → kanıt → kapanış (yanıtla-CTA).
-// Rakamların tamamı ilgili senaryonun eski telefon ekranındaki değerlerden alınmıştır.
-// Sahne tipleri: hook | slider | stat | list | close
-const CINE_SCENES = {
-  promo_canli_sistem: [
-    { type: 'hook', photo: 'hero_daily35_front', focusX: 0.1, chip: '2026 IVECO Daily • Canlı fiyat', line1: 'Bayi bayi', line2: 'gezmeyin', sub: 'Aracınızı telefondan seçin, net fiyatı anında görün' },
-    { type: 'slider', photo: 'hero_daily72_box', focusX: 0.35, h1: 'Peşinatı kaydır,', h2: 'taksit anında çıksın', label: 'Peşinat', from: 500000, to: 1000000, round: 10000, suffix: ' TL',
-      rows: [{ label: 'İlk 6 ay', value: '0 TL', big: true }, { label: '7. aydan itibaren', value: '~61.825 TL/ay' }] },
-    { type: 'stat', big: '%20', h: 'KDV avantajı',
-      rows: [{ label: 'Net fiyat', value: '2.170.000 TL' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }],
-      button: { text: 'Muhasebecime gönder', ok: 'Hesap muhasebecinize gitti' } },
-    { type: 'close', keyword: 'Fiyat', sub: 'özel fiyatı hemen gönderelim', photo: 'hero_daily35_box' }
-  ],
-  kilavuz: [
-    { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: '3 adımda • Telefondan', line1: 'Aracını seç,', line2: 'taksiti gör', sub: 'Daily, Eurocargo, S-Way ve T-Way tek ekranda' },
-    { type: 'list', h1: '3 dokunuş', h2: 'aracınız hazır',
-      rows: [
-        { icon: '1.', title: 'Teker tipi', value: 'Tek / Çift' },
-        { icon: '2.', title: 'Şasi boyu', value: 'Kısa / Orta / Uzun' },
-        { icon: '3.', title: 'Vites', value: 'Manuel / Hi-Matic' }
-      ] },
-    { type: 'stat', big: '0 TL', h: 'ilk 6 ay ödeme',
-      rows: [{ label: 'Kalan kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }],
-      button: { text: 'Ortağıma gönder', ok: 'Hesap ortağınıza gitti' } },
-    { type: 'close', keyword: 'Fiyat', sub: 'size özel hesabı hemen gönderelim', photo: 'hero_daily35_front' }
-  ],
-  coktan_secmeli: [
-    { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: 'Daily 3.5 ton & 7 ton', line1: 'Uzun liste yok', line2: '3 adımda hazır', sub: 'Kaybolmadan, adım adım aracınızı seçin' },
-    { type: 'list', h1: 'Teker ve şasi', h2: 'tek dokunuşla',
-      rows: [
-        { photo: 'daily35_sasi', title: '35S tek teker', value: '1.905.000 TL’den' },
-        { photo: 'daily70', title: '35C çift teker', value: '2.035.000 TL' },
-        { icon: '', title: 'Şasi boyu', value: 'Kısa / Orta / Uzun' }
-      ] },
-    { type: 'stat', big: '2.170.000 TL', h: 'net fiyat anında',
-      rows: [{ label: 'Daily 3.5T • Orta şasi', value: 'Otomatik' }, { label: 'İndirilecek KDV', value: '~361.667 TL', color: '#4ade80' }] },
-    { type: 'close', keyword: 'Fiyat', sub: 'işinize uygun IVECO’yu birlikte seçelim', photo: 'hero_daily35_box' }
-  ],
-  takas: [
-    { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: 'Takas + kredi', line1: 'Eski aracın', line2: 'peşinat olsun', sub: 'Ayda kaç liraya sıfır IVECO’ya geçeceğinizi görün' },
-    { type: 'slider', photo: 'hero_daily35_box', focusX: 0.1, h1: 'Takas düşsün,', h2: 'sadece farkı öde', label: 'Takas değeri', from: 1000000, to: 1200000, round: 10000, suffix: ' TL',
-      rows: [{ label: 'Kalan fark', value: '1.190.000 TL', big: true }, { label: 'Sıfır 2026 IVECO', value: '2.390.000 TL' }] },
-    { type: 'stat', big: '%0', h: 'faiz veya 6 ay erteleme',
-      rows: [{ label: '12 ay %0 taksit', value: '~99.167 TL/ay', color: '#4ade80' }, { label: 'Ekspertiz', value: '4 fotoğraf' }],
-      button: { text: 'Fotoğrafları gönder', ok: 'Ekspertiz talebiniz alındı' } },
-    { type: 'close', keyword: 'Takas', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily72_box' }
-  ],
-  odemesiz: [
-    { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: 'Ödemesiz kredi', line1: 'Şimdi al,', line2: '6 ay sonra öde', sub: 'Aracınız bugün çalışsın, ilk taksit 7. ayda' },
-    { type: 'stat', big: '6 ay', h: 'ödemesiz • 5M TL’ye kadar',
-      rows: [{ label: 'Kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }] },
-    { type: 'list', h1: '5 banka', h2: 'tek ekranda',
-      rows: [
-        { icon: '', title: 'Kuveyt Türk', value: '1.2M %0' },
-        { icon: '', title: 'Albaraka Türk', value: '1.5M %0' },
-        { icon: '', title: 'Garanti BBVA', value: '1.1M %0' },
-        { icon: '', title: 'TEB & Cetelem', value: '1.0M %0' },
-        { icon: '', title: 'Akbank & İş Bankası', value: '5M’ye kadar' }
-      ] },
-    { type: 'close', keyword: 'Kredi', sub: 'en uygun bankayı birlikte seçelim', photo: 'hero_daily35_box' }
-  ],
-  kdv: [
-    { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: 'Yıl sonu vergi kalkanı', line1: '%20 KDV', line2: 'verginden düş', sub: 'Vergi yerine filonuzu yenileyin' },
-    { type: 'list', h1: 'Nakit indirim', h2: 'KDV’ye ek olarak',
-      rows: [
-        { photo: 'daily70', title: 'Daily 7 ton', value: '-260.000 TL' },
-        { photo: 'tway', title: 'T-Way 12 teker', value: '-325.000 TL' }
-      ] },
-    { type: 'stat', big: '%20', h: 'KDV + %20 amortisman',
-      rows: [{ label: 'Daily 7 ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 teker KDV', value: '958.333 TL', color: '#4ade80' }],
-      button: { text: 'Muhasebecime gönder', ok: 'Tablo muhasebecinize gitti' } },
-    { type: 'close', keyword: 'KDV', sub: 'şirketinize özel tabloyu gönderelim', photo: 'hero_daily72_tall' }
-  ],
-  ihracat_euro: [
-    { type: 'hook', photo: 'sway', photoMode: 'contain', chip: 'İhracatçıya özel', line1: 'Euro ile', line2: 'S-Way alın', sub: 'S-Way çekici ve tüm seride Euro kredisi' },
-    { type: 'slider', photo: 'sway', photoMode: 'contain', h1: 'Peşinatı seç,', h2: 'Euro taksiti gör', label: 'Peşinat', from: 15000, to: 30000, round: 1000, prefix: '€',
-      rows: [{ label: '12 ay %0 kâr payı', value: '~€7.750/ay', big: true }, { label: 'Net fiyat', value: '€123.000' }] },
-    { type: 'stat', big: '%0', h: 'kâr payı • 6 ay erteleme',
-      rows: [{ label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }, { label: 'Liste fiyatı', value: '€129.000' }],
-      button: { text: 'Ortağıma gönder', ok: 'Plan ortağınıza gitti' } },
-    { type: 'close', keyword: 'Euro', sub: 'Euro taksit planınızı gönderelim', photo: 'hero_eurocargo' }
-  ],
-  santiye_tway: [
-    { type: 'hook', photo: 'tway', photoMode: 'contain', chip: 'Mikser • hafriyat • çekici', line1: '12 teker', line2: 'T-Way', sub: 'Hazır beton, hafriyat ve ağır nakliyeye özel' },
-    { type: 'list', h1: 'Nakit fiyatlar', h2: '325 bin TL indirimle',
-      rows: [
-        { photo: 'tway', title: 'T-Way mikser', value: '5.750.000 TL' },
-        { photo: 'tway', title: 'T-Way hafriyat', value: '5.850.000 TL' },
-        { photo: 'sway', title: 'S-Way çekici', value: '€123.000' }
-      ] },
-    { type: 'stat', big: '~975 bin TL', h: 'KDV kalkanı (hafriyat)',
-      rows: [{ label: 'Mikser KDV', value: '~958.333 TL', color: '#4ade80' }, { label: 'Hafriyat KDV', value: '~975.000 TL', color: '#4ade80' }],
-      button: { text: 'Ortağıma gönder', ok: 'Şantiye hesabı ortağınıza gitti' } },
-    { type: 'close', keyword: 'Fiyat', sub: 'şantiye teklifini hemen hazırlayalım', photo: 'hero_eurocargo' }
-  ],
-  kantar: [
-    { type: 'hook', photo: 'hero_daily72_tall', focusX: 0.15, chip: 'Doğru tonajı seçin', line1: '3.5 ton mu,', line2: '7 ton mu?', sub: 'B ehliyetli kamyonetten güçlü kamyona' },
-    { type: 'list', h1: 'Eurocargo mu,', h2: 'T-Way mi?',
-      rows: [
-        { photo: 'eurocargo', title: 'Eurocargo 10–18 ton', value: '3.330.000 TL’den' },
-        { photo: 'tway', title: 'T-Way 12 teker', value: '5.750.000 TL' }
-      ] },
-    { type: 'list', h1: 'Tüm modeller', h2: 'tek ekranda',
-      rows: [
-        { photo: 'daily35_sasi', title: 'Daily 3.5 ton', value: '1.905.000 TL’den' },
-        { photo: 'daily70', title: 'Daily 7 ton', value: '2.390.000 TL' },
-        { photo: 'eurocargo', title: 'Eurocargo', value: '3.330.000 TL’den' },
-        { photo: 'tway', title: 'T-Way 12 teker', value: '5.750.000 TL' },
-        { photo: 'sway', title: 'S-Way çekici', value: '€123.000' }
-      ] },
-    { type: 'close', keyword: 'Fiyat', sub: 'tonajınıza uygun aracı birlikte seçelim', photo: 'hero_eurocargo' }
-  ],
-  promo_sifir_faiz_radar: [
-    { type: 'hook', photo: 'hero_daily35_front', focusX: 0.1, chip: '5 banka tek ekranda', line1: 'Şube şube', line2: 'gezmeyin', sub: 'Beş bankanın taksitini telefonda kıyaslayın' },
-    { type: 'stat', big: '0 TL', h: 'ilk 6 ay ödeme',
-      rows: [{ label: 'Kredi', value: '1.000.000 TL' }, { label: '7. aydan itibaren', value: '~61.825 TL/ay', color: '#4ade80' }] },
-    { type: 'stat', big: '%0', h: 'kâr paylı Euro kredisi',
-      rows: [{ label: 'İhracatçıya özel', value: 'Tek tuşla' }, { label: 'S-Way net Euro', value: '€123.000', color: '#4ade80' }] },
-    { type: 'close', keyword: 'Kredi', sub: 'ödeme planınızı hemen çıkaralım', photo: 'hero_daily72_box' }
-  ],
-  promo_takas_motoru: [
-    { type: 'hook', photo: 'hero_daily72_box', focusX: 0.35, chip: 'Takas motoru', line1: 'Eski aracı düş,', line2: 'farkı öde', sub: 'Değeri sıfır araç fiyatından anında düşsün' },
-    { type: 'slider', photo: 'hero_daily35_front', focusX: 0.1, h1: 'Sadece farka', h2: '%0 faiz', label: 'Takas değeri', from: 1000000, to: 1200000, round: 10000, suffix: ' TL',
-      rows: [{ label: '12 ay %0 taksit', value: '~99.167 TL/ay', big: true }, { label: 'Kalan fark', value: '1.190.000 TL' }] },
-    { type: 'stat', big: '15 dk', h: 'içinde takas fiyatı',
-      rows: [{ label: 'Gerekenler', value: '4 fotoğraf' }, { label: 'Dış, iç, km, ruhsat', value: 'WhatsApp’tan' }],
-      button: { text: 'Fotoğrafları gönder', ok: 'Ekspertiz talebiniz alındı' } },
-    { type: 'close', keyword: 'Takas', sub: 'aracınızın değerini hemen söyleyelim', photo: 'hero_daily35_front' }
-  ],
-  promo_vergi_kalkani: [
-    { type: 'hook', photo: 'hero_eurocargo', focusX: 0.3, chip: '+ %20 KDV avantajı', line1: '325 bin TL', line2: 'nakit indirim', sub: 'Yıl sonu vergisi yerine sıfır IVECO' },
-    { type: 'stat', big: '%20', h: 'KDV + tam amortisman',
-      rows: [{ label: 'Daily 7 ton KDV', value: '398.333 TL', color: '#4ade80' }, { label: 'T-Way 12 teker KDV', value: '958.333 TL', color: '#4ade80' }] },
-    { type: 'stat', big: '1 tuş', h: 'mali müşavire rapor',
-      rows: [{ label: 'Şasi faturası', value: 'Hemen' }, { label: 'KDV tablosu', value: 'WhatsApp’tan' }],
-      button: { text: 'Muhasebecime gönder', ok: 'KDV raporu gönderildi' } },
-    { type: 'close', keyword: 'KDV', sub: 'vergi kalkanınızı hemen hesaplayalım', photo: 'hero_daily35_box' }
-  ]
-};
 
 export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   const canvasRef = useRef(null);
@@ -962,1924 +339,13 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     });
   }, []);
 
-  // Yuvarlatılmış beyaz/vitrin çerçeve içinde gerçek araç fotoğrafı çizen yardımcı (Canlı Ken-Burns Zoom/Pan + Parlak Işık Geçişi)
-  const drawVehiclePhotoBox = (ctx, imgKey, x, y, w, h, radius = 14, borderColor = '#38bdf8', mode = 'contain', bg = '#ffffff') => {
-    ctx.save();
-    drawRoundedRect(ctx, x, y, w, h, radius);
-    ctx.fillStyle = bg;
-    ctx.fill();
-    if (borderColor) {
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = borderColor;
-      ctx.stroke();
-    }
-    ctx.clip();
-
-    const tNow = performance.now() / 1000;
-    const phase = (x * 0.007) + (y * 0.005);
-    const kenBurnsZoom = 1 + 0.075 * ((Math.sin(tNow * 2.1 + phase) + 1) / 2);
-    const panX = Math.cos(tNow * 1.6 + phase) * 5;
-    const panY = Math.sin(tNow * 1.4 + phase) * 3;
-
-    const img = loadedImagesRef.current[imgKey];
-    if (img && img.complete && img.naturalWidth > 0) {
-      const iw = img.naturalWidth;
-      const ih = img.naturalHeight;
-      const pad = mode === 'contain' ? 6 : 0;
-      const availW = w - pad * 2;
-      const availH = h - pad * 2;
-      const baseScale = mode === 'cover'
-        ? Math.max(availW / iw, availH / ih)
-        : Math.min(availW / iw, availH / ih);
-      const scale = baseScale * kenBurnsZoom;
-      const dw = iw * scale;
-      const dh = ih * scale;
-      const dx = x + (w - dw) / 2 + panX;
-      const dy = y + (h - dh) / 2 + panY;
-      ctx.drawImage(img, dx, dy, dw, dh);
-
-      // Canlı parlak vitrin ışık hüzmesi (Glossy Shimmer Sweep)
-      const sweepPos = ((tNow * 0.65 + phase) % 1.8) - 0.4;
-      const sweepX = x + sweepPos * w;
-      const shimmer = ctx.createLinearGradient(sweepX - 36, y, sweepX + 36, y + h);
-      shimmer.addColorStop(0, 'rgba(255,255,255,0)');
-      shimmer.addColorStop(0.5, 'rgba(255,255,255,0.22)');
-      shimmer.addColorStop(1, 'rgba(255,255,255,0)');
-      ctx.fillStyle = shimmer;
-      ctx.fillRect(x, y, w, h);
-    } else {
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('IVECO 2026', x + w / 2, y + h / 2 + 7);
-      ctx.textAlign = 'left';
-    }
-    ctx.restore();
-  };
-
-  // Ortak: Gerçek sistemdeki 6 Resimli Araç Grubu Seçici Gridini Çizer
-  const drawSixPhotoCategoryGrid = (ctx, contentX, topY, contentW, activeIdx = 0) => {
-    drawRoundedRect(ctx, contentX, topY, contentW, 325, 22);
-    ctx.fillStyle = '#111d35';
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
-    ctx.stroke();
-
-    ctx.fillStyle = '#fde047';
-    ctx.font = '900 22px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('Hangi araç grubuna bakıyorsunuz? (gerçek görselli seçici)', contentX + 22, topY + 38);
-
-    const cats = [
-      { key: 'daily35_sasi', title: '3.5 ton kamyonet', sub: 'B ehliyet • Tek/çift teker' },
-      { key: 'daily_van', title: 'Kapalı panelvan', sub: 'B ehliyet • 12-18 m³' },
-      { key: 'daily70', title: '7 ton kamyon', sub: 'Daily 70C • kısa/orta/uzun' },
-      { key: 'eurocargo', title: 'Eurocargo', sub: '10–18 ton • 14–20 palet' },
-      { key: 'sway', title: 'S-Way çekici (tır)', sub: '500–580 BG • uzun yol' },
-      { key: 'tway', title: 'Mikser & hafriyat', sub: 'T-Way • 12 & 10 teker' }
-    ];
-
-    cats.forEach((c, idx) => {
-      const col = idx % 3;
-      const row = Math.floor(idx / 3);
-      const bx = contentX + 20 + col * 288;
-      const by = topY + 54 + row * 128;
-      const isHot = idx === activeIdx;
-
-      drawRoundedRect(ctx, bx, by, 276, 116, 16);
-      ctx.fillStyle = isHot ? 'rgba(2, 132, 199, 0.36)' : '#0b1324';
-      ctx.fill();
-      ctx.lineWidth = isHot ? 3.5 : 1.5;
-      ctx.strokeStyle = isHot ? '#fde047' : 'rgba(148, 163, 184, 0.28)';
-      ctx.stroke();
-
-      // Sol tarafında gerçek araç fotoğrafı
-      drawVehiclePhotoBox(ctx, c.key, bx + 10, by + 14, 88, 62, 10, isHot ? '#fde047' : '#38bdf8', 'contain');
-
-      ctx.fillStyle = isHot ? '#fde047' : '#ffffff';
-      ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(c.title, bx + 106, by + 38);
-
-      ctx.fillStyle = isHot ? '#e0f2fe' : '#93c5fd';
-      ctx.font = '700 15px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(c.sub, bx + 106, by + 64);
-
-      if (isHot) {
-        drawRoundedRect(ctx, bx + 106, by + 76, 110, 26, 8);
-        ctx.fillStyle = '#22c55e';
-        ctx.fill();
-        ctx.fillStyle = '#052e16';
-        ctx.font = '900 14px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('✓ Seçildi', bx + 124, by + 94);
-      }
-    });
-  };
-
-  // Ortak: Çoktan Seçmeli 3 Adımlı Sihirbaz Kutusu Çizer (Tek/Çift Teker -> Kısa/Orta/Uzun Şasi -> Manuel/Otomatik)
-  const drawMultipleChoiceWizardBox = (ctx, contentX, topY, contentW, mode = 'kamyonet35', stepLocalT = 0.5) => {
-    drawRoundedRect(ctx, contentX, topY, contentW, 470, 24);
-    const grad = ctx.createLinearGradient(0, topY, 0, topY + 470);
-    grad.addColorStop(0, '#132342');
-    grad.addColorStop(1, '#0c172e');
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = '#38bdf8';
-    ctx.stroke();
-
-    ctx.fillStyle = '#fde047';
-    ctx.font = '900 24px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText(
-      mode === 'daily70'
-        ? 'Daily 7 ton kamyon (70C) — çoktan seçmeli şasi & vites seçici'
-        : '3.5 ton kamyonet — 3 adımda çoktan seçmeli araç sihirbazı',
-      contentX + 24,
-      topY + 42
-    );
-
-    // 1. ADIM: TEKER / KABİN SEÇİMİ
-    ctx.fillStyle = '#38bdf8';
-    ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('1. adım: teker / model tipini seçin', contentX + 24, topY + 78);
-
-    const step1Opts = mode === 'daily70'
-      ? [
-          { title: '70C çift teker kamyon', sub: '4.8 ton yük • 3.0 motor', active: true },
-          { title: '70C dev panelvan (19.6 m³)', sub: '5.12m iç boy • 180 BG', active: false },
-          { title: 'Klimalı & C-Profil şasi', sub: '-260.000 TL Nakit İndirimli', active: false }
-        ]
-      : [
-          { title: '35C Çift Teker', sub: '3.0 Büyük Motor (160 BG)', active: stepLocalT < 0.7 },
-          { title: '35S Tek Teker', sub: '2.3 Motor • -190B İndirim', active: stepLocalT >= 0.7 },
-          { title: 'Çift Kabin (6+1)', sub: 'Ekip + 3.0m açık kasa', active: false }
-        ];
-
-    step1Opts.forEach((o, i) => {
-      const ox = contentX + 24 + i * 284;
-      const oy = topY + 90;
-      drawRoundedRect(ctx, ox, oy, 272, 82, 14);
-      ctx.fillStyle = o.active ? 'rgba(16, 185, 129, 0.28)' : '#091122';
-      ctx.fill();
-      ctx.lineWidth = o.active ? 3 : 1.5;
-      ctx.strokeStyle = o.active ? '#4ade80' : '#334155';
-      ctx.stroke();
-
-      ctx.fillStyle = o.active ? '#4ade80' : '#ffffff';
-      ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(o.title, ox + 16, oy + 34);
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '600 16px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(o.sub, ox + 16, oy + 62);
-    });
-
-    // 2. ADIM: KISA / ORTA / UZUN ŞASİ SEÇİMİ
-    ctx.fillStyle = '#fde047';
-    ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('2. adım: şasi boyunu seçin (kısa / orta / uzun)', contentX + 24, topY + 206);
-
-    const step2Opts = mode === 'daily70'
-      ? [
-          { title: 'Kısa Şasi (3750)', kasa: '4.1 – 4.3m kasa uygun', active: false },
-          { title: 'Orta Şasi (4350)', kasa: '5.1 – 5.3m kasa (10 palet)', active: stepLocalT < 0.5 },
-          { title: 'Uzun Şasi (4750)', kasa: '5.6 – 5.9m kasa (12 palet)', active: stepLocalT >= 0.5 }
-        ]
-      : [
-          { title: 'Kısa Şasi (3450)', kasa: '3.5 – 3.8 Metre Kasa', active: false },
-          { title: 'Orta Şasi (3750)', kasa: '4.1 – 4.3 Metre Kasa', active: stepLocalT < 0.55 },
-          { title: 'Uzun Şasi (4100)', kasa: '4.5 – 4.8 Metre Kasa', active: stepLocalT >= 0.55 }
-        ];
-
-    step2Opts.forEach((o, i) => {
-      const ox = contentX + 24 + i * 284;
-      const oy = topY + 218;
-      drawRoundedRect(ctx, ox, oy, 272, 86, 14);
-      ctx.fillStyle = o.active ? 'rgba(245, 158, 11, 0.28)' : '#091122';
-      ctx.fill();
-      ctx.lineWidth = o.active ? 3 : 1.5;
-      ctx.strokeStyle = o.active ? '#fde047' : '#334155';
-      ctx.stroke();
-
-      ctx.fillStyle = o.active ? '#fde047' : '#ffffff';
-      ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(o.title, ox + 16, oy + 34);
-      ctx.fillStyle = '#86efac';
-      ctx.font = '800 16px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(o.kasa, ox + 16, oy + 64);
-    });
-
-    // 3. ADIM: SON SEÇİM (MANUEL / OTOMATİK VİTES)
-    ctx.fillStyle = '#4ade80';
-    ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('3. adım (son seçim): vites tipini seçin', contentX + 24, topY + 338);
-
-    const step3Opts = [
-      { title: 'Manuel vites', sub: '6 ileri manuel şanzıman', active: stepLocalT < 0.45 },
-      { title: 'Otomatik (Hi-Matic)', sub: '8 ileri tam otomatik', active: stepLocalT >= 0.45 },
-      { title: 'İkisini karşılaştır', sub: 'Manuel & otomatik yan yana', active: false }
-    ];
-
-    step3Opts.forEach((o, i) => {
-      const ox = contentX + 24 + i * 284;
-      const oy = topY + 350;
-      drawRoundedRect(ctx, ox, oy, 272, 92, 14);
-      ctx.fillStyle = o.active ? 'rgba(34, 197, 94, 0.28)' : '#091122';
-      ctx.fill();
-      ctx.lineWidth = o.active ? 3 : 1.5;
-      ctx.strokeStyle = o.active ? '#22c55e' : '#334155';
-      ctx.stroke();
-
-      ctx.fillStyle = o.active ? '#4ade80' : '#ffffff';
-      ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(o.title, ox + 16, oy + 36);
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '600 16px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(o.sub, ox + 16, oy + 66);
-    });
-  };
-
-  // Canlı Hareketli Dokunma İmleci + Dalga (Ripple) Çizici
-  const drawAnimatedTouchCursor = (ctx, x, y, stepLocalT, color = '#4ade80') => {
-    const pulse = (Math.sin(stepLocalT * Math.PI * 6) + 1) / 2;
-    const ringR = 22 + pulse * 26;
-    ctx.save();
-    ctx.beginPath();
-    ctx.arc(x, y, ringR, 0, Math.PI * 2);
-    ctx.fillStyle = `${color}28`;
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = color;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(x, y, 11, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-
-    ctx.restore();
-  };
-
-  // Senaryo bazlı özel telefon içi ekran çizici (TÜM SENARYOLAR VE TÜM ADIMLAR CANLI HAREKETLİ)
-  const renderPhoneScreenContent = (ctx, scId, stepIdx, stepLocalT, phoneX, phoneY, phoneW) => {
-    const contentX = phoneX + 34;
-    const contentW = phoneW - 68;
-    const enterP = easeOutCubic(Math.min(1, stepLocalT * 3.2));
-
-    // 4. Adım tüm senaryolarda gerçek araç görsel vitrinli, kayan fotoğraf karuselli "Şimdi Linke Dokunun" final ekranıdır
-    if (stepIdx === 3) {
-      drawRoundedRect(ctx, contentX, phoneY + 108, contentW, 1110, 30);
-      const ctaGrad = ctx.createLinearGradient(0, phoneY + 108, 0, phoneY + 1218);
-      ctaGrad.addColorStop(0, '#0f291e');
-      ctaGrad.addColorStop(1, '#091526');
-      ctx.fillStyle = ctaGrad;
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#22c55e';
-      ctx.stroke();
-
-      // Üstte 4 Gerçek Araç Fotoğraflı Canlı Parlayan Vitrin Şeridi
-      const showcaseKeys = ['daily35_sasi', 'daily70', 'eurocargo_big', 'tway'];
-      const activeShowIdx = Math.floor(stepLocalT * 4) % 4;
-      showcaseKeys.forEach((k, idx) => {
-        const isCurrent = idx === activeShowIdx;
-        const liftY = isCurrent ? -8 : 0;
-        drawVehiclePhotoBox(
-          ctx,
-          k,
-          contentX + 36 + idx * 208,
-          phoneY + 132 + liftY,
-          194,
-          110,
-          14,
-          isCurrent ? '#fde047' : '#4ade80',
-          'cover'
-        );
-      });
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#4ade80';
-      ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(`${currentScenario.dayLabel.toUpperCase()}`, CANVAS_W / 2, phoneY + 282);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 38px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('2026 IVECO çoktan seçmeli katalog', CANVAS_W / 2, phoneY + 332);
-      ctx.fillText('& kart içi taksit / 6 ay erteleme', CANVAS_W / 2, phoneY + 378);
-
-      const scenarioBullets = {
-        kilavuz: [
-          'Resimli 6 araç grubundan işinize uygun olanı seçin',
-          'Çoktan seçmeli: tek/çift teker → kısa/orta/uzun şasi → vites',
-          'Karttaki "taksit & takas hesapla" (TL & Euro kredi) açın',
-          'Hemen taksit (%0 faiz) veya 6 ay erteleme (ilk 6 ay 0 TL) seçin',
-          '"Son oluru / dip fiyatı sor" ile Can Murat’a ulaşın'
-        ],
-        coktan_secmeli: [
-          '1. Adım: 35C çift teker, 35S tek teker veya çift kabin seçin',
-          '2. Adım: Kısa (3.5m), Orta (4.3m) veya Uzun Şasi (4.8m / 5.9m)',
-          '3. Adım: manuel veya 8 ileri otomatik (Hi-Matic) seçin',
-          'Daily 7 ton kamyonda da kısa / orta / uzun çoktan seçmeli',
-          'Seçtiğiniz aracın kartından son dip fiyatı tek tuşla sorun'
-        ],
-        takas: [
-          'Kart içindeki "Taksit & Takas Hesapla" kutusunu açın',
-          '500 bin, 1 milyon, 1.5 milyon, 2 milyon TL hazır tuşlar',
-          'Üste kalan farka 1.2M TL %0 Faiz imkanı',
-          'İsterseniz "6 ay erteleme (ilk 6 ay 0 TL)" seçeneğini açın',
-          '4 Resimle (Dış, İç, KM, Ruhsat) hızlı ön ekspertiz'
-        ],
-        odemesiz: [
-          'Kart içinde tek tuşla "6 Ay Erteleme (İlk 6 Ay 0 TL)" seçimi',
-          'Aracı bugün teslim alıp çalıştırın, taksit 7. ayda başlasın',
-          'Hemen başlayan planda 1.2M - 2M TL %0 Faiz avantajı',
-          '6+24 Ay ve 6+36 Ay resmi anlaşmalı banka oranları',
-          'Şubeye gitmeden tüm banka taksitlerini canlı kıyaslayın'
-        ],
-        kdv: [
-          'Her araçta %20 indirilebilir KDV vergi kalkanı',
-          'Daily 7 ton’da 260 bin, 12 teker T-Way’de 325 bin TL indirim',
-          'Üstyapıyı beklemeden hemen şasi faturası kesim avantajı',
-          '"Muhasebeye Gönder" ile KDV tablosunu müşavirinize atın',
-          'Devlete vergi yerine şirketinizin filosuna sıfır araç alın'
-        ],
-        ihracat_euro: [
-          '32 sayılı karar kapsamında ihracatçıya özel Euro (€) kredisi',
-          'Kart içinde "TL kredi | İhracatçı Euro kredisi" sekmesi',
-          '12-24 ay %0 kâr payı veya 6 ay ertelemeli Euro',
-          'Garanti BBVA & Albaraka & DenizBank 12 - 24 - 36 - 48 ay Euro taksit',
-          'Euro ödeme planınızla birlikte özel filo dip fiyatını sorun'
-        ],
-        santiye_tway: [
-          'T-Way 12 teker (8x4) mikser: 5.750.000 TL (-325.000 TL indirim)',
-          'T-Way 12 teker (8x4) hafriyat: 5.850.000 TL (-325.000 TL indirim)',
-          'S-Way 500 / 580 BG Çekici: €123.000’dan başlayan Euro fiyatı',
-          'Şantiye grubunda araç başı ~975.000 TL %20 KDV mahsubu',
-          'Şantiyenize özel toplu alım ve son dip fiyatı hemen sorun'
-        ],
-        kantar: [
-          'Daily 3.5 ton: çoktan seçmeli kısa/orta/uzun • 1.905.000 TL’den',
-          'Daily 7 ton kamyon: kısa/orta/uzun • 2.390.000 TL’den (-260B)',
-          'Eurocargo (10–18 ton • 14–20 palet): 3.330.000 TL’den başlayan',
-          'T-Way 12 teker mikser & hafriyat: 5.750.000 TL nakit fırsatı',
-          'Her araç kartının içinde tek tuşla TL, Euro & 6 Ay Erteleme'
-        ],
-        promo_canli_sistem: [
-          'Bayi gezmeden 30 saniyede telefonunuzdan canlı teklif alın',
-          'Peşinat & vade sürgüsünü kaydırın, aylık taksit canlı hesaplansın',
-          '5 anlaşmalı bankanın %0 faiz ve 6 ay erteleme planlarını görün',
-          'Her kartta %20 KDV mahsubu ve nakit indirimi anında hesaplanır',
-          'Tek tuşla tüm hesabı ortağınıza veya muhasebecinize gönderin'
-        ],
-        promo_sifir_faiz_radar: [
-          'Kuveyt Türk, Albaraka, Garanti, İş Bankası & DenizBank tek ekranda',
-          '"6 Ay Ödemesiz" tuşuyla ilk 6 ay 0 TL ödeyip aracınızı çalıştırın',
-          'Hemen başlayan planda 1.2M TL’ye kadar %0 Faiz fırsatı',
-          'İhracatçılara tek tuşla Euro (€) kredisi & S-Way €123.000 Net',
-          'Şubeye gitmeden kendi kredi tablonuzu telefonunuzda çıkarın'
-        ],
-        promo_takas_motoru: [
-          'Eski aracınızı ilanla uğraşmadan değerinde takasa verin',
-          'Takas bedeli sıfır IVECO fiyatından sistemde anında düşer',
-          'Sadece üste kalan farka %0 Faiz veya 6 Ay Erteleme kullanın',
-          '4 fotoğraf (Dış, İç, KM, Ruhsat) ile WhatsApp’tan hızlı ekspertiz',
-          'Üste kaç TL kaldığını ve aylık taksiti 10 saniyede canlı görün'
-        ],
-        promo_vergi_kalkani: [
-          'Her sıfır IVECO’da %20 indirilebilir KDV vergi kalkanı',
-          'Daily 7T’de 260 bin, 12 teker T-Way’de 325 bin TL nakit indirimi',
-          '1. yıl tam amortisman + KDV mahsubuyla net şirket maliyeti düşer',
-          'Tek tuşla tüm KDV ve taksit raporunu mali müşavirinize gönderin',
-          'Devlete vergi ödemek yerine şirketinizin filosuna yeni araç katın'
-        ]
-      };
-
-      const bullets = scenarioBullets[scId] || scenarioBullets.kilavuz;
-      const activeBulletIdx = Math.floor(stepLocalT * bullets.length * 1.6) % bullets.length;
-      const scrollWave = Math.sin(stepLocalT * Math.PI * 2) * 8;
-      ctx.textAlign = 'left';
-      bullets.forEach((b, idx) => {
-        const itemAppear = easeOutCubic(Math.min(1, Math.max(0, (stepLocalT - idx * 0.06) * 4.0)));
-        const isCurrentRow = idx === activeBulletIdx;
-        const rowShiftX = isCurrentRow ? 10 : 0;
-        const by = phoneY + 408 + idx * 80 + (1 - itemAppear) * 20 + scrollWave * 0.4;
-        ctx.save();
-        ctx.globalAlpha = itemAppear;
-        drawRoundedRect(ctx, contentX + 34 + rowShiftX, by, contentW - 68, 68, 16);
-        ctx.fillStyle = isCurrentRow ? 'rgba(34, 197, 94, 0.28)' : 'rgba(15, 23, 42, 0.82)';
-        ctx.fill();
-        ctx.lineWidth = isCurrentRow ? 3 : 1.5;
-        ctx.strokeStyle = isCurrentRow ? '#fde047' : 'rgba(148, 163, 184, 0.22)';
-        ctx.stroke();
-
-        // Canlı dolan ilerleme şeridi
-        if (isCurrentRow) {
-          const barFillW = (contentW - 88) * ((stepLocalT * bullets.length * 1.6) % 1);
-          drawRoundedRect(ctx, contentX + 44 + rowShiftX, by + 58, Math.max(24, barFillW), 5, 3);
-          ctx.fillStyle = '#4ade80';
-          ctx.fill();
-        }
-
-        ctx.fillStyle = isCurrentRow ? '#fef08a' : '#e2e8f0';
-        ctx.font = isCurrentRow ? '900 23px "Segoe UI", Inter, Arial, sans-serif' : '700 22px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(b, contentX + 56 + rowShiftX, by + 42);
-        ctx.restore();
-      });
-
-      // Yeni Müşteri Avantajı: Ortağa / Muhasebeciye WhatsApp Gönderim Canlı Kartı
-      const sharePulse = (Math.sin(stepLocalT * Math.PI * 8) + 1) / 2;
-      drawRoundedRect(ctx, contentX + 40, phoneY + 818, contentW - 80, 62, 16);
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#34d399';
-      ctx.stroke();
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#a7f3d0';
-      ctx.font = '900 21px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Tüm hesabı tek tuşla ortağınıza / muhasebecinize (WhatsApp) gönderin', CANVAS_W / 2, phoneY + 857);
-
-      const bounceY = Math.sin(stepLocalT * Math.PI * 6) * 10;
-      drawRoundedRect(ctx, contentX + 40, phoneY + 894 + bounceY, contentW - 80, 162, 26);
-      ctx.fillStyle = '#22c55e';
-      ctx.fill();
-      ctx.lineWidth = 3 + sharePulse * 2;
-      ctx.strokeStyle = '#fef08a';
-      ctx.stroke();
-
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#052e16';
-      ctx.font = '900 35px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Hemen aşağıdaki linke dokunun', CANVAS_W / 2, phoneY + 958 + bounceY);
-
-      ctx.font = '800 24px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(`${PUBLIC_HOST}/fiyat-listesi`, CANVAS_W / 2, phoneY + 1012 + bounceY);
-
-      // Canlı Gezen Dokunma İmleci (Satırlardan Yeşil Link Butonuna Kayar)
-      const cursorTargetY = stepLocalT < 0.55
-        ? phoneY + 440 + activeBulletIdx * 80
-        : phoneY + 965 + bounceY;
-      const cursorTargetX = stepLocalT < 0.55
-        ? contentX + contentW - 110
-        : CANVAS_W / 2 + 230;
-      drawAnimatedTouchCursor(ctx, cursorTargetX, cursorTargetY, stepLocalT, '#fde047');
-
-      ctx.fillStyle = '#fde047';
-      ctx.font = '800 24px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Satış Sorumlusu Can Murat • 0544 622 59 31 | IVECO ERC Samsun', CANVAS_W / 2, phoneY + 1145);
-      ctx.textAlign = 'left';
-      return;
-    }
-
-    // ── SENARYO 2 (ÇOKTAN SEÇMELİ KAMYONET & 7T KAMYON SİHİRBAZI) HER ADIM FARKLI & HAREKETLİ ──
-    if (scId === 'coktan_secmeli') {
-      if (stepIdx === 0) {
-        const activeCat = stepLocalT < 0.5 ? 0 : 2;
-        drawSixPhotoCategoryGrid(ctx, contentX, phoneY + 102, contentW, activeCat);
-        drawMultipleChoiceWizardBox(ctx, contentX, phoneY + 448, contentW, activeCat === 0 ? 'kamyonet35' : 'daily70', stepLocalT);
-        drawAnimatedTouchCursor(
-          ctx,
-          activeCat === 0 ? contentX + 160 : contentX + 720,
-          phoneY + 215,
-          stepLocalT,
-          '#fde047'
-        );
-
-        drawRoundedRect(ctx, contentX + 36, phoneY + 1120, contentW - 72, 100, 20);
-        ctx.fillStyle = '#f59e0b';
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Kamyonet ve 7 ton kamyonda 3 adımlı çoktan seçmeli sistem', CANVAS_W / 2, phoneY + 1180);
-        ctx.textAlign = 'left';
-        return;
-      }
-
-      if (stepIdx === 1) {
-        // Sahne 2: 1. Adım Teker Seçimi -> 2. Adım Kısa/Orta/Uzun Şasi Seçimi Canlı Geçişi
-        drawMultipleChoiceWizardBox(ctx, contentX, phoneY + 102, contentW, 'kamyonet35', stepLocalT);
-        const cursorX = stepLocalT < 0.5 ? contentX + 440 : contentX + 720;
-        const cursorY = stepLocalT < 0.35 ? phoneY + 235 : phoneY + 365;
-        drawAnimatedTouchCursor(ctx, cursorX, cursorY, stepLocalT, '#fde047');
-
-        // Altta Şasi Boyu Karşılaştırma Görsel Kartı (Kısa 3.8m -> Orta 4.3m -> Uzun 4.8m)
-        const boxY = phoneY + 592;
-        drawRoundedRect(ctx, contentX, boxY, contentW, 505, 24);
-        ctx.fillStyle = '#13223e';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#fde047';
-        ctx.stroke();
-
-        ctx.fillStyle = '#fde047';
-        ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Kısa / orta / uzun şasi — kasa ölçüsü canlı önizleme:', contentX + 26, boxY + 46);
-
-        const chassisCards = [
-          { title: '1. Kısa Şasi (3450)', kasa: '3.50 – 3.80m Kasa', palet: '6 Euro palet • Şehir içi', price: '1.905.000 TL’den', img: 'daily35_sasi' },
-          { title: '2. Orta Şasi (3750)', kasa: '4.10 – 4.30m Kasa', palet: '8 Euro palet • Standart', price: '1.950.000 TL’den', img: 'ustyapi_35' },
-          { title: '3. Uzun Şasi (4100)', kasa: '4.50 – 4.80m Kasa', palet: '9–10 palet • Maks. hacim', price: '2.100.000 TL (-190B)', img: 'daily70' }
-        ];
-        const hotIdx = stepLocalT < 0.33 ? 0 : stepLocalT < 0.66 ? 1 : 2;
-        chassisCards.forEach((c, idx) => {
-          const cy = boxY + 68 + idx * 138;
-          const isHot = idx === hotIdx;
-          drawRoundedRect(ctx, contentX + 24, cy, contentW - 48, 124, 16);
-          ctx.fillStyle = isHot ? 'rgba(245, 158, 11, 0.24)' : '#0b1324';
-          ctx.fill();
-          ctx.lineWidth = isHot ? 3 : 1.5;
-          ctx.strokeStyle = isHot ? '#fde047' : '#334155';
-          ctx.stroke();
-
-          drawVehiclePhotoBox(ctx, c.img, contentX + 38, cy + 14, 146, 96, 12, isHot ? '#fde047' : '#38bdf8', 'cover');
-
-          ctx.fillStyle = isHot ? '#fde047' : '#ffffff';
-          ctx.font = '900 24px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(c.title, contentX + 204, cy + 42);
-
-          ctx.fillStyle = '#86efac';
-          ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(`${c.kasa}  •  ${c.palet}`, contentX + 204, cy + 76);
-
-          ctx.fillStyle = '#38bdf8';
-          ctx.font = '900 21px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(`Peşin: ${c.price}`, contentX + 204, cy + 106);
-        });
-
-        drawRoundedRect(ctx, contentX + 36, phoneY + 1120, contentW - 72, 100, 20);
-        ctx.fillStyle = '#fde047';
-        ctx.fill();
-        ctx.fillStyle = '#0f172a';
-        ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Kısa, orta veya uzun şasiyi seçin; kasa boyunu anında görün', CANVAS_W / 2, phoneY + 1180);
-        ctx.textAlign = 'left';
-        return;
-      }
-
-      if (stepIdx === 2) {
-        // Sahne 3: Son Seçim (Manuel vs Otomatik) + Anında Açılan Araç Kartı & Taksit Hesabı
-        const is70Mode = stepLocalT >= 0.5;
-        drawMultipleChoiceWizardBox(ctx, contentX, phoneY + 102, contentW, is70Mode ? 'daily70' : 'kamyonet35', stepLocalT);
-        drawAnimatedTouchCursor(ctx, contentX + 450, phoneY + 490, stepLocalT, '#4ade80');
-
-        const cardY = phoneY + 592 + (1 - enterP) * 35;
-        drawRoundedRect(ctx, contentX, cardY, contentW, 505, 24);
-        ctx.fillStyle = '#162544';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#22c55e';
-        ctx.stroke();
-
-        drawRoundedRect(ctx, contentX + 24, cardY + 20, contentW - 48, 44, 10);
-        ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
-        ctx.fill();
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(
-          is70Mode
-            ? 'Daily 7 ton kamyon (70C) uzun şasi otomatik kartı açıldı:'
-            : 'Daily 3.5 ton çift teker uzun şasi otomatik kartı açıldı:',
-          contentX + 40,
-          cardY + 49
-        );
-
-        drawVehiclePhotoBox(ctx, is70Mode ? 'daily70' : 'daily35_sasi', contentX + contentW - 235, cardY + 78, 210, 136, 16, '#38bdf8', 'contain');
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(
-          is70Mode
-            ? 'Daily 7 ton kamyon — uzun şasi (otomatik)'
-            : 'Daily 3.5 ton çift teker — uzun şasi (otomatik)',
-          contentX + 26,
-          cardY + 115
-        );
-
-        ctx.fillStyle = '#86efac';
-        ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(
-          is70Mode
-            ? '5.6 – 5.9 metre kasa (12 palet) • ~4.7 ton yük • 8 ileri otomatik'
-            : '4.5 – 4.8 metre kasa • 3.0 büyük motor (160 BG) • B ehliyet',
-          contentX + 26,
-          cardY + 152
-        );
-
-        drawRoundedRect(ctx, contentX + 24, cardY + 225, contentW - 48, 148, 16);
-        ctx.fillStyle = '#0b1324';
-        ctx.fill();
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = 'rgba(74, 222, 128, 0.45)';
-        ctx.stroke();
-
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Nakit / peşin fiyatı (-190B / -260B nakit indirimli):', contentX + 44, cardY + 262);
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '700 20px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(is70Mode ? 'Liste / Kredili: 2.800.000 TL' : 'Liste / Kredili: 2.490.000 TL', contentX + 44, cardY + 296);
-
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '900 42px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.fillText(is70Mode ? '2.540.000 TL' : '2.300.000 TL', contentX + contentW - 44, cardY + 288);
-        ctx.textAlign = 'left';
-
-        ctx.fillStyle = '#fcd34d';
-        ctx.font = '800 19px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(
-          is70Mode
-            ? 'Vergiden düşülen %20 KDV: ~423.333 TL   | 6 ay erteleme seçeneği'
-            : 'Vergiden düşülen %20 KDV: ~383.333 TL   | 6 ay erteleme seçeneği',
-          contentX + 44,
-          cardY + 346
-        );
-
-        drawRoundedRect(ctx, contentX + 24, cardY + 392, 410, 88, 16);
-        ctx.fillStyle = '#0284c7';
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 24px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Taksit & takas hesapla', contentX + 229, cardY + 445);
-
-        drawRoundedRect(ctx, contentX + 452, cardY + 392, 424, 88, 16);
-        ctx.fillStyle = '#22c55e';
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText('Son oluru / dip fiyatı sor', contentX + 664, cardY + 445);
-        ctx.textAlign = 'left';
-
-        drawRoundedRect(ctx, contentX + 36, phoneY + 1120, contentW - 72, 100, 20);
-        ctx.fillStyle = '#22c55e';
-        ctx.fill();
-        ctx.fillStyle = '#052e16';
-        ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('3 adımda seçin, taksiti görün & son dip fiyatı sorun', CANVAS_W / 2, phoneY + 1180);
-        ctx.textAlign = 'left';
-        return;
-      }
-    }
-
-    // ── SENARYO 6 (İHRACATÇI EURO € KREDİSİ) HER ADIM FARKLI & HAREKETLİ ─────────
-    if (scId === 'ihracat_euro') {
-      drawRoundedRect(ctx, contentX, phoneY + 104, contentW, 130, 20);
-      ctx.fillStyle = 'rgba(30, 58, 138, 0.78)';
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#60a5fa';
-      ctx.stroke();
-
-      ctx.fillStyle = '#93c5fd';
-      ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('32 sayılı karar • İhracatçı & döviz gelirli firmalara özel Euro (€) kredisi', contentX + 24, phoneY + 142);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 25px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('%0 kâr payı & 6 ay erteleme • 5 anlaşmalı banka tek ekranda', contentX + 24, phoneY + 182);
-      ctx.fillStyle = '#fde047';
-      ctx.font = '700 18px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('S-Way Çekici, Eurocargo, T-Way ve Daily serisinde kart içi canlı Euro (€) taksit hesabı', contentX + 24, phoneY + 214);
-
-      if (stepIdx === 0) {
-        // Sahne 1: İhracatçı Araç Vitrini (S-Way Çekici + Eurocargo + Daily) & Euro Sekmesine Geçiş
-        const eurShowCards = [
-          { img: 'sway', title: 'S-Way 500 / 580 BG çekici (Full Plus)', price: '€123.000', sub: 'Uluslararası TIR & lojistik filoları için Euro kredisi', color: '#60a5fa' },
-          { img: 'eurocargo_big', title: 'Eurocargo 15–18 ton kamyon', price: '~€98.500 Karşılığı', sub: 'İhracatçı fabrika & dağıtım filolarına özel Euro taksit', color: '#4ade80' }
-        ];
-        eurShowCards.forEach((c, idx) => {
-          const cy = phoneY + 254 + idx * 410;
-          const isHot = (stepLocalT < 0.55 && idx === 0) || (stepLocalT >= 0.55 && idx === 1);
-          drawRoundedRect(ctx, contentX, cy, contentW, 388, 24);
-          ctx.fillStyle = '#15233e';
-          ctx.fill();
-          ctx.lineWidth = isHot ? 3.5 : 2;
-          ctx.strokeStyle = isHot ? '#fde047' : c.color;
-          ctx.stroke();
-
-          drawVehiclePhotoBox(ctx, c.img, contentX + contentW - 250, cy + 24, 224, 142, 16, c.color, 'cover');
-
-          ctx.fillStyle = c.color;
-          ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText('İhracatçı Euro (€) finansman uyumlu', contentX + 26, cy + 52);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(c.title, contentX + 26, cy + 96);
-
-          ctx.fillStyle = '#cbd5e1';
-          ctx.font = '700 20px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(c.sub, contentX + 26, cy + 134);
-
-          drawRoundedRect(ctx, contentX + 26, cy + 182, contentW - 52, 92, 16);
-          ctx.fillStyle = '#0b1324';
-          ctx.fill();
-          ctx.fillStyle = '#4ade80';
-          ctx.font = '900 34px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(`Euro fiyat: ${c.price}   |   12-24 ay %0 kâr payı`, contentX + 46, cy + 240);
-
-          drawRoundedRect(ctx, contentX + 26, cy + 294, 412, 70, 14);
-          ctx.fillStyle = '#2563eb';
-          ctx.fill();
-          ctx.fillStyle = '#fef08a';
-          ctx.font = '900 22px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('İhracatçı Euro taksit hesapla', contentX + 232, cy + 338);
-
-          drawRoundedRect(ctx, contentX + 454, cy + 294, 414, 70, 14);
-          ctx.fillStyle = '#22c55e';
-          ctx.fill();
-          ctx.fillStyle = '#052e16';
-          ctx.fillText('Filo Euro dip fiyatı sor', contentX + 661, cy + 338);
-          ctx.textAlign = 'left';
-        });
-
-        drawAnimatedTouchCursor(ctx, contentX + 240, phoneY + 585, stepLocalT, '#fef08a');
-        return;
-      }
-
-      // Sahne 2 ve Sahne 3: Kart İçi Euro Hesaplayıcı (Sahne 2: Peşinat & 6 Ay Erteleme Seçimi, Sahne 3: %0 Kâr Payı vs 36 Ay Karşılaştırma)
-      const cardY = phoneY + 252;
-      drawRoundedRect(ctx, contentX, cardY, contentW, 845, 26);
-      ctx.fillStyle = '#15233e';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#60a5fa';
-      ctx.stroke();
-
-      drawVehiclePhotoBox(ctx, 'sway', contentX + contentW - 235, cardY + 20, 210, 125, 16, '#60a5fa', 'cover');
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('S-Way 500 / 580 BG çekici (Full Plus)', contentX + 26, cardY + 60);
-      ctx.fillStyle = '#86efac';
-      ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Net Euro fiyatı: €123.000', contentX + 26, cardY + 98);
-      ctx.fillStyle = '#93c5fd';
-      ctx.font = '700 18px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('%0 kâr payı & 6 ay erteleme • 5 anlaşmalı banka tek ekranda', contentX + 26, cardY + 132);
-
-      const calcY = cardY + 158;
-      drawRoundedRect(ctx, contentX + 22, calcY, contentW - 44, 662, 20);
-      ctx.fillStyle = '#0b1324';
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#60a5fa';
-      ctx.stroke();
-
-      // TL | EUR Sekme Seçici
-      drawRoundedRect(ctx, contentX + 44, calcY + 18, 380, 52, 12);
-      ctx.fillStyle = '#1e293b';
-      ctx.fill();
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('TL Ticari Kredi', contentX + 234, calcY + 51);
-
-      drawRoundedRect(ctx, contentX + 440, calcY + 18, 416, 52, 12);
-      ctx.fillStyle = '#2563eb';
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#fde047';
-      ctx.stroke();
-      ctx.fillStyle = '#fef08a';
-      ctx.font = '900 21px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('İhracatçı Euro (€) kredisi ✓', contentX + 648, calcY + 51);
-      ctx.textAlign = 'left';
-
-      // 1. Euro Peşinat Seçimi (Canlı Kayarak Değişir: €15.000 -> €30.000 -> €50.000)
-      const activeDpIdx = stepIdx === 1 ? (stepLocalT < 0.5 ? 1 : 2) : 2;
-      const eurDpValues = [0, 15000, 30000, 50000, 75000];
-      const chosenEurDp = eurDpValues[activeDpIdx];
-      const remEur = 123000 - chosenEurDp;
-
-      ctx.fillStyle = '#fde68a';
-      ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('1. Euro (€) peşinat veya takas değeriniz:', contentX + 44, calcY + 104);
-
-      const eurPresets = ['Peşinatsız', '€15.000', '€30.000', '€50.000', '€75.000'];
-      eurPresets.forEach((p, i) => {
-        const px = contentX + 44 + i * 164;
-        const py = calcY + 116;
-        const sel = i === activeDpIdx;
-        drawRoundedRect(ctx, px, py, 152, 48, 10);
-        ctx.fillStyle = sel ? '#f59e0b' : '#1e293b';
-        ctx.fill();
-        ctx.fillStyle = sel ? '#0f172a' : '#e2e8f0';
-        ctx.font = '900 18px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(p, px + 76, py + 31);
-      });
-      ctx.textAlign = 'left';
-
-      // 2. Ödeme Başlangıcı: Hemen Taksit vs 6 Ay Erteleme
-      const isGraceEur = stepIdx === 2 && stepLocalT >= 0.48;
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('2. Ödeme başlangıcı (hemen taksit veya 6 ay erteleme):', contentX + 44, calcY + 196);
-
-      drawRoundedRect(ctx, contentX + 44, calcY + 208, 395, 50, 10);
-      ctx.fillStyle = !isGraceEur ? 'rgba(37, 99, 235, 0.45)' : '#1e293b';
-      ctx.fill();
-      ctx.lineWidth = !isGraceEur ? 2.5 : 1;
-      ctx.strokeStyle = !isGraceEur ? '#60a5fa' : '#334155';
-      ctx.stroke();
-      ctx.fillStyle = !isGraceEur ? '#ffffff' : '#94a3b8';
-      ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Hemen eşit taksit (12-24 ay %0)', contentX + 241, calcY + 240);
-
-      drawRoundedRect(ctx, contentX + 455, calcY + 208, 400, 50, 10);
-      ctx.fillStyle = isGraceEur ? 'rgba(245, 158, 11, 0.35)' : '#1e293b';
-      ctx.fill();
-      ctx.lineWidth = isGraceEur ? 2.5 : 1;
-      ctx.strokeStyle = isGraceEur ? '#fde047' : '#334155';
-      ctx.stroke();
-      ctx.fillStyle = isGraceEur ? '#fde047' : '#94a3b8';
-      ctx.fillText('6 ay erteleme (ilk 6 ay 0 €)', contentX + 655, calcY + 240);
-      ctx.textAlign = 'left';
-
-      // 3. Euro Vade Seçimi
-      const eurTerms = isGraceEur
-        ? ['6+18 Ay Euro', '6+24 Ay Euro', '6+36 Ay Euro', '6+48 Ay Euro']
-        : ['12 Ay (%0)', '24 Ay (%0.17)', '36 Ay (%0.31)', '48 Ay (%0.38)'];
-      const activeEurIdx = stepIdx === 1 ? (stepLocalT < 0.5 ? 0 : 2) : (isGraceEur ? 1 : 0);
-      eurTerms.forEach((t, i) => {
-        const tx = contentX + 44 + i * 206;
-        const ty = calcY + 276;
-        const sel = i === activeEurIdx;
-        drawRoundedRect(ctx, tx, ty, 194, 52, 12);
-        ctx.fillStyle = sel ? '#2563eb' : '#1e293b';
-        ctx.fill();
-        ctx.lineWidth = sel ? 2.5 : 1;
-        ctx.strokeStyle = sel ? '#93c5fd' : '#334155';
-        ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 18px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(t, tx + 97, ty + 33);
-      });
-      ctx.textAlign = 'left';
-
-      // Euro Sonuç Kutusu
-      drawRoundedRect(ctx, contentX + 44, calcY + 344, contentW - 88, 195, 18);
-      ctx.fillStyle = 'rgba(30, 58, 138, 0.42)';
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = isGraceEur ? '#fde047' : '#60a5fa';
-      ctx.stroke();
-
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '700 21px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(`Araç: €123.000  |  Peşinat: -€${chosenEurDp.toLocaleString('tr-TR')}  |  Euro kredi: €${remEur.toLocaleString('tr-TR')}`, contentX + 66, calcY + 384, contentW - 136);
-
-      const estMonthlyEur = isGraceEur ? 4085 : activeEurIdx === 0 ? Math.round(remEur / 12) : Math.round(remEur / 36 + 150);
-      ctx.fillStyle = '#4ade80';
-      ctx.font = '900 38px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(
-        isGraceEur
-          ? `İlk 6 ay: 0 €  →  7. aydan itibaren: ~€${estMonthlyEur.toLocaleString('tr-TR')}/ay`
-          : activeEurIdx === 0
-            ? `12 ay (%0 kâr payı): ~€${estMonthlyEur.toLocaleString('tr-TR')} / ay`
-            : `36 ay (%0.31 oran): ~€${estMonthlyEur.toLocaleString('tr-TR')} / ay`,
-        contentX + 66,
-        calcY + 442,
-        contentW - 136
-      );
-
-      ctx.fillStyle = '#fde047';
-      ctx.font = '800 19px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(
-        isGraceEur
-          ? 'Aracı hemen teslim alıp çalıştırın, ilk Euro taksitini 6 ay sonra ödeyin'
-          : '%0 kâr payı • 5 anlaşmalı bankanın resmi Euro tablosu',
-        contentX + 66,
-        calcY + 492
-      );
-
-      drawRoundedRect(ctx, contentX + 44, calcY + 556, contentW - 88, 84, 16);
-      ctx.fillStyle = '#22c55e';
-      ctx.fill();
-      ctx.fillStyle = '#052e16';
-      ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Euro kredi & son dip fiyatı Can Murat’a sor', CANVAS_W / 2, calcY + 608);
-      ctx.textAlign = 'left';
-
-      drawAnimatedTouchCursor(
-        ctx,
-        isGraceEur ? contentX + 650 : contentX + 350,
-        isGraceEur ? calcY + 235 : calcY + 300,
-        stepLocalT,
-        '#fde047'
-      );
-      return;
-    }
-
-    // ── SENARYO 7 (12 TEKER T-WAY MİKSER & HAFRİYAT + S-WAY ÇEKİCİ) HER ADIM FARKLI & ODAKLI ─
-    if (scId === 'santiye_tway') {
-      const models = [
-        {
-          img: 'tway',
-          secImg: 'ustyapi_ec',
-          badge: 'Sahne 1 • 12 teker (8x4) hazır beton mikseri şasisi (460 BG)',
-          title: 'T-Way AD410T46 8x4 — 10–12 m³ Beton Mikseri',
-          specs: '32 ton yasal kantar • 10mm ağır şasi • Cursor 11 460 BG • Hi-TroniX otomatik',
-          listPrice: '6.075.000 TL',
-          discount: '-325.000 TL Nakit İndirimi',
-          cashPrice: '5.750.000 TL',
-          kdv: '~958.333 TL (%20 İndirilecek KDV)',
-          loanNote: '2.000.000 TL %0 faiz veya 6 ay ertelemeli şantiye kredisi',
-          color: '#fde047'
-        },
-        {
-          img: 'tway',
-          secImg: 'ustyapi_72',
-          badge: 'Sahne 2 • 12 teker (8x4) ağır hafriyat & kaya damperi (540 BG)',
-          title: 'T-Way AD410T54 8x4 — 22–24 m³ Kaya Damperi',
-          specs: '540 BG Cursor 13 motor • 2.500 Nm zirve tork • 50 ton şantiye GVW dayanımı',
-          listPrice: '6.175.000 TL',
-          discount: '-325.000 TL Nakit İndirimi',
-          cashPrice: '5.850.000 TL',
-          kdv: '~975.000 TL (%20 İndirilecek KDV)',
-          loanNote: 'Eski kamyonunuzu takasa verin + kalan farka 6 ay ödemesiz kredi',
-          color: '#4ade80'
-        },
-        {
-          img: 'sway',
-          secImg: 'tway',
-          badge: 'Sahne 3 • S-Way 500 / 580 BG lowbed & damper dorse çekici',
-          title: 'IVECO S-Way 500 & 580 BG çekici (Full Plus / Diamond)',
-          specs: '40 ton katar • Retarderli • 12 ileri Hi-Tronix • İhracatçı Euro & TL kredili',
-          listPrice: '€129.000 Liste',
-          discount: 'Şantiye & filo özel iskontolu',
-          cashPrice: '€123.000',
-          kdv: '€110.000 12 ay %0 kâr payı veya 6 ay ertelemeli Euro kredisi',
-          loanNote: 'Üstyapıyı beklemeden hemen şasi faturası + %20 tam yıl amortisman',
-          color: '#60a5fa'
-        }
-      ];
-
-      const m = models[stepIdx] || models[0];
-
-      // Üstte 3 Şantiye Modeli Sekme Göstergesi (Hangisinin anlatıldığı canlı parlar)
-      const tabNames = ['1. 12 Teker Mikser (460 BG)', '2. 12 Teker Hafriyat (540 BG)', '3. S-Way Çekici (500/580)'];
-      tabNames.forEach((tName, idx) => {
-        const tx = contentX + idx * 302;
-        const isCur = idx === stepIdx;
-        drawRoundedRect(ctx, tx, phoneY + 102, 288, 56, 14);
-        ctx.fillStyle = isCur ? m.color : '#132038';
-        ctx.fill();
-        ctx.fillStyle = isCur ? '#0f172a' : '#94a3b8';
-        ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(tName, tx + 144, phoneY + 137);
-      });
-      ctx.textAlign = 'left';
-
-      // Ana Büyük Şantiye Vitrin Kartı (Ken-Burns Zoom Efektli Büyük Fotoğraf + Canlı Fiyat & Kredi)
-      const cardY = phoneY + 176 + (1 - enterP) * 28;
-      drawRoundedRect(ctx, contentX, cardY, contentW, 915, 26);
-      ctx.fillStyle = '#132038';
-      ctx.fill();
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = m.color;
-      ctx.stroke();
-
-      // Üst Büyük Araç Görseli
-      drawVehiclePhotoBox(ctx, m.img, contentX + 26, cardY + 24, contentW - 52, 250, 20, m.color, 'cover');
-
-      ctx.fillStyle = m.color;
-      ctx.font = '900 21px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(m.badge, contentX + 28, cardY + 314);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 32px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(m.title, contentX + 28, cardY + 358);
-
-      ctx.fillStyle = '#86efac';
-      ctx.font = '700 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(m.specs, contentX + 28, cardY + 394);
-
-      // Fiyat & Nakit İndirimi Kutusu
-      drawRoundedRect(ctx, contentX + 28, cardY + 420, contentW - 56, 175, 20);
-      ctx.fillStyle = '#0b1324';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = m.color;
-      ctx.stroke();
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '700 22px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(`Liste Fiyatı: ${m.listPrice}`, contentX + 48, cardY + 464);
-
-      drawRoundedRect(ctx, contentX + contentW - 350, cardY + 434, 300, 42, 10);
-      ctx.fillStyle = 'rgba(34, 197, 94, 0.22)';
-      ctx.fill();
-      ctx.fillStyle = '#4ade80';
-      ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(m.discount, contentX + contentW - 200, cardY + 462);
-      ctx.textAlign = 'left';
-
-      ctx.fillStyle = '#4ade80';
-      ctx.font = '900 46px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(`Net Peşin: ${m.cashPrice}`, contentX + 48, cardY + 528);
-
-      ctx.fillStyle = '#fde047';
-      ctx.font = '800 21px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(`Vergiden düşülen KDV & avantaj: ${m.kdv}`, contentX + 48, cardY + 572);
-
-      // Şantiye Kredi & 6 Ay Erteleme Şeridi
-      drawRoundedRect(ctx, contentX + 28, cardY + 615, contentW - 56, 95, 18);
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.22)';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#60a5fa';
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '800 22px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(`${m.loanNote}`, contentX + 48, cardY + 672);
-
-      // 2 Büyük Aksiyon Butonu + Ortağa/Muhasebeciye Gönder Butonu
-      drawRoundedRect(ctx, contentX + 28, cardY + 725, 410, 76, 16);
-      ctx.fillStyle = '#0284c7';
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Taksit & 6 ay erteleme', contentX + 233, cardY + 772);
-
-      drawRoundedRect(ctx, contentX + 454, cardY + 725, 410, 76, 16);
-      ctx.fillStyle = '#22c55e';
-      ctx.fill();
-      ctx.fillStyle = '#052e16';
-      ctx.fillText('Şantiye dip fiyatı sor', contentX + 659, cardY + 772);
-
-      drawRoundedRect(ctx, contentX + 28, cardY + 814, contentW - 56, 74, 16);
-      ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#34d399';
-      ctx.stroke();
-      ctx.fillStyle = '#6ee7b7';
-      ctx.font = '900 22px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Tüm hesabı ortağıma / muhasebecime gönder (WhatsApp)', CANVAS_W / 2, cardY + 860);
-      ctx.textAlign = 'left';
-
-      const curX = stepLocalT < 0.35 ? contentX + 233 : stepLocalT < 0.7 ? contentX + 659 : CANVAS_W / 2 + 180;
-      const curY = stepLocalT < 0.7 ? cardY + 768 : cardY + 855;
-      drawAnimatedTouchCursor(ctx, curX, curY, stepLocalT, m.color);
-      return;
-    }
-
-    // ── SENARYO 3 (TAKAS + KREDİ) ÖZEL SAHNELERİ ─────────────────────────────
-    if (scId === 'takas') {
-      if (stepIdx === 0 || stepIdx === 1) {
-        const slideProgress = stepIdx === 0
-          ? easeInOutQuad(Math.min(1, Math.max(0, (stepLocalT - 0.1) / 0.65)))
-          : 1;
-        const tradeInVal = stepIdx === 0
-          ? Math.round((1000000 + slideProgress * 500000) / 50000) * 50000
-          : (stepLocalT < 0.5 ? 1500000 : 1200000);
-        const zeroVehiclePrice = 2390000;
-        const diffLoan = zeroVehiclePrice - tradeInVal;
-        const isZero = diffLoan <= 1200000;
-
-        drawRoundedRect(ctx, contentX, phoneY + 106, contentW, 365, 24);
-        ctx.fillStyle = '#162238';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#3b82f6';
-        ctx.stroke();
-
-        drawVehiclePhotoBox(ctx, 'daily70', contentX + contentW - 195, phoneY + 120, 172, 95, 12, '#38bdf8', 'contain');
-
-        ctx.fillStyle = '#93c5fd';
-        ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Kart içi taksit & takas hesaplayıcı', contentX + 30, phoneY + 152);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 27px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Daily 7 ton / 3.5 ton çift teker şasi', contentX + 30, phoneY + 190);
-
-        const quickBtns = ['Peşinatsız', '500 bin', '1 milyon', '1.2 milyon', '1.5 milyon'];
-        quickBtns.forEach((qb, idx) => {
-          const qx = contentX + 30 + idx * 168;
-          const qy = phoneY + 228;
-          const isSelected =
-            (tradeInVal === 1000000 && idx === 2) ||
-            (tradeInVal === 1200000 && idx === 3) ||
-            (tradeInVal >= 1450000 && idx === 4);
-          drawRoundedRect(ctx, qx, qy, 158, 54, 12);
-          ctx.fillStyle = isSelected ? '#f59e0b' : '#0f172a';
-          ctx.fill();
-          ctx.lineWidth = 2;
-          ctx.strokeStyle = isSelected ? '#fde047' : '#334155';
-          ctx.stroke();
-          ctx.fillStyle = isSelected ? '#0f172a' : '#cbd5e1';
-          ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(qb, qx + 79, qy + 35);
-        });
-        ctx.textAlign = 'left';
-
-        drawRoundedRect(ctx, contentX + 30, phoneY + 298, contentW - 60, 74, 16);
-        ctx.fillStyle = '#0f172a';
-        ctx.fill();
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '700 23px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Seçilen takas / peşinat tutarı:', contentX + 55, phoneY + 344);
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '900 34px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(`${tradeInVal.toLocaleString('tr-TR')} TL`, contentX + 500, phoneY + 346);
-
-        // Alt Fark Hesabı Tablosu
-        drawRoundedRect(ctx, contentX, phoneY + 495, contentW, 580, 26);
-        ctx.fillStyle = '#132038';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#10b981';
-        ctx.stroke();
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Takas düşüldükten sonra kalan kredi & taksit', contentX + 34, phoneY + 552);
-
-        const rows = [
-          { label: 'Sıfır 2026 IVECO (nakit indirimli):', val: '2.390.000 TL', color: '#ffffff' },
-          { label: 'Mevcut aracınızın takas peşinatı (-):', val: `-${tradeInVal.toLocaleString('tr-TR')} TL`, color: '#fbbf24' },
-          { label: 'Üste kredilendirilecek net fark:', val: `${diffLoan.toLocaleString('tr-TR')} TL`, color: '#4ade80' }
-        ];
-
-        rows.forEach((r, idx) => {
-          const ry = phoneY + 585 + idx * 106;
-          drawRoundedRect(ctx, contentX + 34, ry, contentW - 68, 88, 16);
-          ctx.fillStyle = idx === 2 ? 'rgba(16, 185, 129, 0.18)' : '#0f172a';
-          ctx.fill();
-          ctx.fillStyle = '#cbd5e1';
-          ctx.font = '700 24px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(r.label, contentX + 58, ry + 54);
-          ctx.fillStyle = r.color;
-          ctx.font = '900 34px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(r.val, contentX + 540, ry + 56);
-        });
-
-        drawRoundedRect(ctx, contentX + 34, phoneY + 915, contentW - 68, 128, 16);
-        ctx.fillStyle = 'rgba(59, 130, 246, 0.22)';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#60a5fa';
-        ctx.stroke();
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(
-          `12 ay %0 faiz taksiti: ~${Math.round(diffLoan / 12).toLocaleString('tr-TR')} TL / ay`,
-          contentX + 55,
-          phoneY + 965
-        );
-        ctx.fillStyle = '#fde047';
-        ctx.font = '800 21px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(
-          isZero ? 'İsterseniz "6 ay erteleme (ilk 6 ay 0 TL)" seçeneğiyle alın' : 'Kalan farka %0 faiz veya 6 ay ertelemeli kredi',
-          contentX + 55,
-          phoneY + 1015
-        );
-
-        drawAnimatedTouchCursor(
-          ctx,
-          stepIdx === 0 ? contentX + 610 : contentX + 450,
-          stepIdx === 0 ? phoneY + 260 : phoneY + 950,
-          stepLocalT,
-          '#fde047'
-        );
-        return;
-      }
-
-      if (stepIdx === 2) {
-        // 4 Resimle Takas Ekspertiz Ekranı (Tek Tek Tiklenen Canlı Yükleme Animasyonu)
-        drawRoundedRect(ctx, contentX, phoneY + 115, contentW, 950, 28);
-        ctx.fillStyle = '#132038';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#3b82f6';
-        ctx.stroke();
-
-        drawVehiclePhotoBox(ctx, 'ustyapi_35', contentX + contentW - 205, phoneY + 135, 175, 110, 14, '#10b981', 'cover');
-
-        ctx.fillStyle = '#60a5fa';
-        ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('WhatsApp’tan 4 resimle takas ekspertizi', contentX + 36, phoneY + 175);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 31px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Sanayiye gitmeden 15 dk’da fiyat alın', contentX + 36, phoneY + 225);
-
-        const photoSlots = [
-          { icon: '', title: '1. Dışarıdan Görünüm', desc: 'Aracın dış kasa/şasi resmi', img: 'daily35_sasi' },
-          { icon: '', title: '2. İç kabin görünümü', desc: 'Koltuk ve göğüs durumu', img: 'ustyapi_35' },
-          { icon: '', title: '3. Kilometre (KM) Saati', desc: 'Güncel KM kadran resmi', img: 'daily70' },
-          { icon: '', title: '4. Araç ruhsat resmi', desc: 'Model yılı ve teknik bilgi', img: 'eurocargo' }
-        ];
-
-        const activeUploadSlot = Math.min(3, Math.floor(stepLocalT * 4));
-        photoSlots.forEach((slot, idx) => {
-          const col = idx % 2;
-          const row = Math.floor(idx / 2);
-          const sx = contentX + 36 + col * 420;
-          const sy = phoneY + 275 + row * 260;
-          const isUploaded = idx <= activeUploadSlot;
-
-          drawRoundedRect(ctx, sx, sy, 400, 230, 20);
-          ctx.fillStyle = isUploaded ? 'rgba(16, 185, 129, 0.14)' : '#0f172a';
-          ctx.fill();
-          ctx.lineWidth = isUploaded ? 3 : 1.5;
-          ctx.strokeStyle = isUploaded ? '#10b981' : '#334155';
-          ctx.stroke();
-
-          drawVehiclePhotoBox(ctx, slot.img, sx + 24, sy + 24, 110, 74, 10, isUploaded ? '#4ade80' : '#475569', 'cover');
-
-          ctx.fillStyle = isUploaded ? '#4ade80' : '#fbbf24';
-          ctx.font = '900 22px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(isUploaded ? '✓ Yüklendi' : 'Seçiliyor...', sx + 235, sy + 65);
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '800 25px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(slot.title, sx + 24, sy + 145);
-
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '600 20px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(slot.desc, sx + 24, sy + 185);
-        });
-
-        drawRoundedRect(ctx, contentX + 36, phoneY + 830, contentW - 72, 110, 22);
-        ctx.fillStyle = '#22c55e';
-        ctx.fill();
-        ctx.fillStyle = '#052e16';
-        ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`4 resmi & takas hesabımı gönder (${activeUploadSlot + 1}/4 hazır ✓)`, CANVAS_W / 2, phoneY + 898);
-        ctx.textAlign = 'left';
-
-        drawAnimatedTouchCursor(ctx, CANVAS_W / 2 + 220, phoneY + 885, stepLocalT, '#4ade80');
-        return;
-      }
-    }
-
-    // ── SENARYO 4 (3-6 AY ÖDEMESİZ / ERTELEMELİ & 5 BANKA) HER ADIM FARKLI & HAREKETLİ ──
-    if (scId === 'odemesiz') {
-      if (stepIdx === 0) {
-        // Sahne 1: Kart İçinde "Hemen Başlasın (%0 Faiz)" vs "6 Ay Erteleme (İlk 6 Ay 0 TL)" Canlı Seçimi
-        drawRoundedRect(ctx, contentX, phoneY + 106, contentW, 985, 26);
-        ctx.fillStyle = '#132038';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#f59e0b';
-        ctx.stroke();
-
-        drawVehiclePhotoBox(ctx, 'daily35_sasi', contentX + contentW - 220, phoneY + 126, 194, 120, 14, '#f59e0b', 'contain');
-
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Kart içinde yeni özellik: 6 ay taksit erteleme', contentX + 30, phoneY + 162);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 31px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Aracı bugün alın, taksit 6 ay sonra başlasın', contentX + 30, phoneY + 208);
-
-        const isGraceSelected = stepLocalT >= 0.35;
-        // 2. Adım Seçim Kutusu
-        drawRoundedRect(ctx, contentX + 28, phoneY + 262, contentW - 56, 175, 20);
-        ctx.fillStyle = '#0b1324';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#38bdf8';
-        ctx.stroke();
-
-        ctx.fillStyle = '#fde047';
-        ctx.font = '900 22px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('2. İlk taksit ne zaman başlasın? (tek dokunuşla seçin):', contentX + 48, phoneY + 304);
-
-        drawRoundedRect(ctx, contentX + 48, phoneY + 324, 380, 86, 14);
-        ctx.fillStyle = !isGraceSelected ? 'rgba(2, 132, 199, 0.38)' : '#1e293b';
-        ctx.fill();
-        ctx.lineWidth = !isGraceSelected ? 3 : 1.5;
-        ctx.strokeStyle = !isGraceSelected ? '#38bdf8' : '#334155';
-        ctx.stroke();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 21px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Hemen başlasın (%0 faiz)', contentX + 238, phoneY + 375);
-
-        drawRoundedRect(ctx, contentX + 448, phoneY + 324, 412, 86, 14);
-        ctx.fillStyle = isGraceSelected ? 'rgba(245, 158, 11, 0.35)' : '#1e293b';
-        ctx.fill();
-        ctx.lineWidth = isGraceSelected ? 3.5 : 1.5;
-        ctx.strokeStyle = isGraceSelected ? '#fde047' : '#334155';
-        ctx.stroke();
-        ctx.fillStyle = isGraceSelected ? '#fde047' : '#cbd5e1';
-        ctx.fillText('6 ay erteleme (ilk 6 ay 0 TL) ✓', contentX + 654, phoneY + 375);
-        ctx.textAlign = 'left';
-
-        // 1. - 6. Ay 0 TL Zaman Çizelgesi
-        drawRoundedRect(ctx, contentX + 28, phoneY + 462, contentW - 56, 360, 22);
-        ctx.fillStyle = '#0b1324';
-        ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = '#10b981';
-        ctx.stroke();
-
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '900 25px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('6 ay ertelemeli ödeme takvimi nasıl işler?', contentX + 50, phoneY + 512);
-
-        const timelineRows = [
-          { m: '1. – 6. ay arası (ilk 6 ay):', v: '0 TL taksit (hiç ödeme yok)', c: '#fde047' },
-          { m: '7. Aydan itibaren (24 taksit):', v: '1.000.000 TL İçin ~61.825 TL / Ay', c: '#4ade80' },
-          { m: 'Geçerli bankalar:', v: '5 anlaşmalı bankanın resmi kampanyası', c: '#93c5fd' }
-        ];
-        timelineRows.forEach((tr, idx) => {
-          const ty = phoneY + 538 + idx * 88;
-          drawRoundedRect(ctx, contentX + 48, ty, contentW - 96, 72, 14);
-          ctx.fillStyle = idx === 0 ? 'rgba(245, 158, 11, 0.18)' : 'rgba(255,255,255,0.05)';
-          ctx.fill();
-          ctx.fillStyle = '#cbd5e1';
-          ctx.font = '700 21px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(tr.m, contentX + 68, ty + 44);
-          ctx.fillStyle = tr.c;
-          ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.textAlign = 'right';
-          ctx.fillText(tr.v, contentX + contentW - 68, ty + 44);
-          ctx.textAlign = 'left';
-        });
-
-        drawAnimatedTouchCursor(ctx, contentX + 654, phoneY + 365, stepLocalT, '#fde047');
-        return;
-      }
-
-      if (stepIdx === 1) {
-        // Sahne 2: 5 Anlaşmalı Banka %0 Faiz ve 6 Ay Erteleme Karşılaştırma Tablosu
-        drawRoundedRect(ctx, contentX, phoneY + 106, contentW, 985, 26);
-        ctx.fillStyle = '#132038';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#38bdf8';
-        ctx.stroke();
-
-        ctx.fillStyle = '#38bdf8';
-        ctx.font = '900 24px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('5 anlaşmalı bankada 2026 resmi kredi tablosu', contentX + 32, phoneY + 158);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Hemen %0 faiz veya 6 ay erteleme seçenekleri', contentX + 32, phoneY + 202);
-
-        const bankRows = [
-          { name: 'Kuveyt Türk', pkg: '1.2M TL %0 kâr payı  |  6 ay ödemesiz + 24/36 ay', tag: '6 ay erteleme', color: '#4ade80' },
-          { name: 'Albaraka Türk', pkg: '1.5M TL %0 kâr payı  |  6 ay ödemesiz + 24 ay', tag: '6 ay erteleme', color: '#fbbf24' },
-          { name: 'Garanti BBVA', pkg: '1.1M TL 12 ay %0 faiz  |  €100K 6 ay ödemesiz Euro', tag: '%0 faiz & Euro', color: '#38bdf8' },
-          { name: 'TEB & Cetelem', pkg: '1.0M TL 12 ay %0 faiz  |  Kefilsiz hızlı tahsis', tag: 'Hızlı onay', color: '#a78bfa' },
-          { name: 'Akbank & İş Bankası', pkg: '1.0M – 2.0M TL %0 faiz  |  5M TL’ye kadar filo', tag: 'Yüksek limit', color: '#f87171' }
-        ];
-        const activeBankRow = Math.min(4, Math.floor(stepLocalT * 5));
-        bankRows.forEach((b, idx) => {
-          const by = phoneY + 232 + idx * 142;
-          const isHot = idx === activeBankRow;
-          drawRoundedRect(ctx, contentX + 28, by, contentW - 56, 126, 18);
-          ctx.fillStyle = isHot ? 'rgba(16, 185, 129, 0.2)' : '#0b1324';
-          ctx.fill();
-          ctx.lineWidth = isHot ? 3 : 1.5;
-          ctx.strokeStyle = isHot ? b.color : '#334155';
-          ctx.stroke();
-
-          ctx.fillStyle = b.color;
-          ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(b.name, contentX + 48, by + 48);
-
-          drawRoundedRect(ctx, contentX + contentW - 260, by + 20, 210, 38, 10);
-          ctx.fillStyle = 'rgba(255,255,255,0.08)';
-          ctx.fill();
-          ctx.fillStyle = b.color;
-          ctx.font = '900 17px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(b.tag, contentX + contentW - 155, by + 45);
-          ctx.textAlign = 'left';
-
-          ctx.fillStyle = '#e2e8f0';
-          ctx.font = '700 22px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(b.pkg, contentX + 48, by + 95);
-        });
-
-        drawAnimatedTouchCursor(ctx, contentX + 450, phoneY + 285 + activeBankRow * 142, stepLocalT, '#4ade80');
-        return;
-      }
-    }
-
-    // ── SENARYO 5 (%20 KDV VERGİ KALKANI & HEMEN ŞASİ FATURASI) HER ADIM FARKLI & HAREKETLİ ──
-    if (scId === 'kdv') {
-      if (stepIdx === 0) {
-        // Sahne 1: Model Bazlı %20 İndirilecek KDV + 1. Yıl Tam Amortisman Canlı Hesaplama Tablosu
-        drawRoundedRect(ctx, contentX, phoneY + 106, contentW, 985, 26);
-        ctx.fillStyle = '#132038';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#10b981';
-        ctx.stroke();
-
-        ctx.fillStyle = '#fde047';
-        ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Yıl sonu vergi kalkanı: %20 KDV + %20 tam amortisman', contentX + 30, phoneY + 156);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Vergi ödemek yerine filonuza sıfır IVECO alın', contentX + 30, phoneY + 200);
-
-        const taxCards = [
-          { img: 'daily35_sasi', name: 'Daily 3.5 Ton Çift Teker', price: '2.035.000 TL', kdv: '339.167 TL KDV', amort: '339.167 TL Amortisman', color: '#38bdf8' },
-          { img: 'daily70', name: 'Daily 7 Ton Kamyon (70C)', price: '2.390.000 TL', kdv: '398.333 TL KDV', amort: '398.333 TL Amortisman', color: '#fbbf24' },
-          { img: 'tway', name: 'T-Way 12 Teker Mikser (8x4)', price: '5.750.000 TL', kdv: '958.333 TL KDV', amort: '958.333 TL Amortisman', color: '#4ade80' }
-        ];
-        const activeTaxIdx = Math.min(2, Math.floor(stepLocalT * 3));
-        taxCards.forEach((tc, idx) => {
-          const ty = phoneY + 232 + idx * 245;
-          const isHot = idx === activeTaxIdx;
-          drawRoundedRect(ctx, contentX + 28, ty, contentW - 56, 224, 20);
-          ctx.fillStyle = isHot ? 'rgba(16, 185, 129, 0.18)' : '#0b1324';
-          ctx.fill();
-          ctx.lineWidth = isHot ? 3.5 : 1.5;
-          ctx.strokeStyle = isHot ? tc.color : '#334155';
-          ctx.stroke();
-
-          drawVehiclePhotoBox(ctx, tc.img, contentX + contentW - 225, ty + 20, 175, 110, 14, tc.color, 'contain');
-
-          ctx.fillStyle = '#ffffff';
-          ctx.font = '900 27px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(tc.name, contentX + 48, ty + 54);
-
-          ctx.fillStyle = '#cbd5e1';
-          ctx.font = '700 22px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(`Nakit fatura: ${tc.price} (KDV dahil)`, contentX + 48, ty + 94);
-
-          drawRoundedRect(ctx, contentX + 48, ty + 118, contentW - 96, 84, 14);
-          ctx.fillStyle = '#09101f';
-          ctx.fill();
-          ctx.fillStyle = '#fde047';
-          ctx.font = '900 24px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(`İndirilecek KDV: ${tc.kdv}   | 1.Yıl: ${tc.amort}`, contentX + 66, ty + 170);
-        });
-
-        drawAnimatedTouchCursor(ctx, contentX + 420, phoneY + 350 + activeTaxIdx * 245, stepLocalT, '#fde047');
-        return;
-      }
-
-      if (stepIdx === 1) {
-        // Sahne 2: Üstyapıyı Beklemeden Hemen Şasi Faturası + Mali Müşavire Tek Tuşla Gönder
-        drawRoundedRect(ctx, contentX, phoneY + 106, contentW, 985, 26);
-        ctx.fillStyle = '#132038';
-        ctx.fill();
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#fde047';
-        ctx.stroke();
-
-        drawVehiclePhotoBox(ctx, 'ustyapi_72', contentX + contentW - 230, phoneY + 128, 200, 126, 16, '#fde047', 'cover');
-
-        ctx.fillStyle = '#fde047';
-        ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Üstyapıyı beklemeden hemen şasi faturası avantajı', contentX + 32, phoneY + 162);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('Kasa sırası beklerken vergi avantajını kaçırmayın', contentX + 32, phoneY + 206);
-
-        const stepsKdv = [
-          { t: '1. Şasi faturanızı aynı gün kesiyoruz', d: 'Kasa/frigo/damper imalatının bitmesini beklemeden şasi faturanız hemen kesilir.', c: '#4ade80' },
-          { t: '2. %20 KDV’nin tamamını bu ay mahsup edin', d: 'Binek araç kısıtlaması yoktur; %20 KDV doğrudan ödenecek KDV’nizden düşer.', c: '#fde047' },
-          { t: '3. Kıst amortisman yok: 1. yıl %20 tam gider', d: 'Yılın son günü bile fatura kesilse 12 aylık tam amortisman gider yazılır.', c: '#38bdf8' }
-        ];
-        stepsKdv.forEach((sk, idx) => {
-          const sy = phoneY + 275 + idx * 178;
-          drawRoundedRect(ctx, contentX + 30, sy, contentW - 60, 156, 18);
-          ctx.fillStyle = '#0b1324';
-          ctx.fill();
-          ctx.lineWidth = 2.5;
-          ctx.strokeStyle = sk.c;
-          ctx.stroke();
-
-          ctx.fillStyle = sk.c;
-          ctx.font = '900 25px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(sk.t, contentX + 52, sy + 56);
-
-          ctx.fillStyle = '#e2e8f0';
-          ctx.font = '600 21px "Segoe UI", Inter, Arial, sans-serif';
-          ctx.fillText(sk.d, contentX + 52, sy + 106);
-        });
-
-        drawRoundedRect(ctx, contentX + 30, phoneY + 835, contentW - 60, 110, 20);
-        ctx.fillStyle = '#10b981';
-        ctx.fill();
-        ctx.fillStyle = '#052e16';
-        ctx.font = '900 28px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('KDV & amortisman tablosunu mali müşavirime gönder', CANVAS_W / 2, phoneY + 900);
-        ctx.textAlign = 'left';
-
-        drawAnimatedTouchCursor(ctx, CANVAS_W / 2 + 210, phoneY + 895, stepLocalT, '#fde047');
-        return;
-      }
-    }
-
-    // ── SENARYO 8 (3.5T, 7T, EUROCARGO & 12 TEKER T-WAY KANTAR & TONAJ) HER ADIM FARKLI ──
-    if (scId === 'kantar') {
-      const kantarScenes = [
-        {
-          badge: 'Sahne 1 • B ehliyet 3.5T kamyonet vs C1/C ehliyet 7 ton kamyon',
-          cards: [
-            {
-              img: 'daily35_sasi',
-              tag: 'B ehliyet • Şehir içi serbest • Takograf muafiyetli',
-              title: 'Daily 3.5 ton (35S tek teker & 35C çift teker)',
-              kasa: 'Kısa (3.8m) • Orta (4.3m) • Uzun (4.8m kasa) | 6–10 palet',
-              price: 'Tek teker: 1.905.000 TL  |  Çift teker: 2.035.000 TL (-190B indirim)',
-              color: '#38bdf8'
-            },
-            {
-              img: 'daily70',
-              tag: '7.2 ton resmi kantar • 4.7 ton net yük • C-profil çelik şasi',
-              title: 'Daily 7 ton kamyon (70C16 kısa / orta / uzun şasi)',
-              kasa: 'Kısa (4.3m) • Orta (5.2m) • Uzun (5.9m kasa) | 10–12 Euro palet',
-              price: 'Nakit / peşin: 2.390.000 TL (-260.000 TL nakit indirimli)',
-              color: '#fbbf24'
-            }
-          ]
-        },
-        {
-          badge: 'Sahne 2 • Orta tonaj lideri: Eurocargo (10 – 18 ton • 14–20 palet)',
-          cards: [
-            {
-              img: 'eurocargo',
-              tag: '10 – 12 ton kantar • 6.5 – 8 ton net yük • 14–16 palet',
-              title: 'Eurocargo ML100E19 & ML120EL19 (6.2m – 7.2m Kasa)',
-              kasa: 'Gıda, frigo, hal, kargo & şehirlerarası lojistik dağıtım',
-              price: 'Nakit / peşin: 3.330.000 TL’den başlayan kampanya fiyatı',
-              color: '#4ade80'
-            },
-            {
-              img: 'eurocargo_big',
-              tag: '15 – 18 ton kantar • 10 – 12.5 ton net yük • 18–20 palet',
-              title: 'Eurocargo ML150E21, ML160E32 & ML180E32 (8.2m kasa)',
-              kasa: '210 BG – 320 BG motor • Uzun şasi & damper şasi seçenekleri',
-              price: '1.000.000 TL %0 faiz, 6 ay erteleme veya ihracatçı Euro kredisi',
-              color: '#60a5fa'
-            }
-          ]
-        },
-        {
-          badge: 'Sahne 3 • Ağır şantiye & tır: 12 teker T-Way & S-Way çekici',
-          cards: [
-            {
-              img: 'tway',
-              tag: '32 ton yasal kantar • 8x4 (12 teker) • 460 BG & 540 BG',
-              title: 'T-Way 12 teker beton mikseri & ağır hafriyat damperi',
-              kasa: '10–12 m³ mikser şasisi  |  22–24 m³ kaya damperi (-325.000 TL indirim)',
-              price: 'Mikser nakit: 5.750.000 TL  |  Hafriyat nakit: 5.850.000 TL',
-              color: '#fde047'
-            },
-            {
-              img: 'sway',
-              tag: '40 ton katar • 500 BG & 580 BG • Retarderli çekici',
-              title: 'IVECO S-Way 500 Full Plus & 580 Diamond çekici',
-              kasa: 'Uluslararası lojistik, tenteli treyler & lowbed ağır nakliye',
-              price: 'Net Euro: €123.000  |  12-24 ay %0 Euro kredisi',
-              color: '#38bdf8'
-            }
-          ]
-        }
-      ];
-
-      const curScene = kantarScenes[stepIdx] || kantarScenes[0];
-      drawRoundedRect(ctx, contentX, phoneY + 102, contentW, 56, 14);
-      ctx.fillStyle = 'rgba(37, 99, 235, 0.28)';
-      ctx.fill();
-      ctx.fillStyle = '#fde047';
-      ctx.font = '900 22px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText(curScene.badge, contentX + 24, phoneY + 138);
-
-      curScene.cards.forEach((c, idx) => {
-        const cy = phoneY + 176 + idx * 456 + (1 - enterP) * 24;
-        const isFocused = (stepLocalT < 0.5 && idx === 0) || (stepLocalT >= 0.5 && idx === 1);
-        drawRoundedRect(ctx, contentX, cy, contentW, 434, 24);
-        ctx.fillStyle = '#132038';
-        ctx.fill();
-        ctx.lineWidth = isFocused ? 4 : 2;
-        ctx.strokeStyle = isFocused ? c.color : 'rgba(148, 163, 184, 0.35)';
-        ctx.stroke();
-
-        drawVehiclePhotoBox(ctx, c.img, contentX + contentW - 238, cy + 22, 214, 138, 16, c.color, 'contain');
-
-        ctx.fillStyle = c.color;
-        ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(c.tag, contentX + 26, cy + 48);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(c.title, contentX + 26, cy + 96);
-
-        ctx.fillStyle = '#86efac';
-        ctx.font = '800 21px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(c.kasa, contentX + 26, cy + 138);
-
-        drawRoundedRect(ctx, contentX + 26, cy + 178, contentW - 52, 110, 16);
-        ctx.fillStyle = '#0b1324';
-        ctx.fill();
-        ctx.fillStyle = '#4ade80';
-        ctx.font = '900 29px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText(c.price, contentX + 46, cy + 230);
-        ctx.fillStyle = '#fde047';
-        ctx.font = '700 19px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.fillText('%20 indirilecek KDV + 1. yıl tam amortisman + 6 ay erteleme seçeneği', contentX + 46, cy + 268);
-
-        drawRoundedRect(ctx, contentX + 26, cy + 312, 412, 86, 16);
-        ctx.fillStyle = '#0284c7';
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('Taksit & 6 ay erteleme', contentX + 232, cy + 363);
-
-        drawRoundedRect(ctx, contentX + 454, cy + 312, 414, 86, 16);
-        ctx.fillStyle = '#22c55e';
-        ctx.fill();
-        ctx.fillStyle = '#052e16';
-        ctx.fillText('Son oluru / dip fiyatı sor', contentX + 661, cy + 363);
-        ctx.textAlign = 'left';
-      });
-
-      drawAnimatedTouchCursor(
-        ctx,
-        contentX + 650,
-        stepLocalT < 0.5 ? phoneY + 530 : phoneY + 985,
-        stepLocalT,
-        '#4ade80'
-      );
-      return;
-    }
-
-    // ── SENARYO 1 (GENEL KILAVUZ - YENİ ÇOKTAN SEÇMELİ & GÖRSELLİ SİSTEM) ────
-    if (stepIdx === 0) {
-      const activeGroupIdx = stepLocalT < 0.5 ? 0 : 2;
-      drawSixPhotoCategoryGrid(ctx, contentX, phoneY + 102, contentW, activeGroupIdx);
-      drawMultipleChoiceWizardBox(ctx, contentX, phoneY + 446, contentW, activeGroupIdx === 0 ? 'kamyonet35' : 'daily70', stepLocalT);
-      drawAnimatedTouchCursor(
-        ctx,
-        activeGroupIdx === 0 ? contentX + 160 : contentX + 720,
-        phoneY + 215,
-        stepLocalT,
-        '#fde047'
-      );
-
-      drawRoundedRect(ctx, contentX + 40, phoneY + 1110, contentW - 80, 110, 22);
-      ctx.fillStyle = '#f59e0b';
-      ctx.fill();
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '900 27px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Üstten resimli araç grubunu seçin, 3 adımda aracınızı bulun', CANVAS_W / 2, phoneY + 1176, contentW - 130);
-      ctx.textAlign = 'left';
-      return;
-    }
-
-    if (stepIdx === 1) {
-      drawMultipleChoiceWizardBox(ctx, contentX, phoneY + 104, contentW, 'kamyonet35', stepLocalT);
-
-      const cardY = phoneY + 594;
-      drawRoundedRect(ctx, contentX, cardY, contentW, 495, 24);
-      ctx.fillStyle = '#162544';
-      ctx.fill();
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#38bdf8';
-      ctx.stroke();
-
-      drawVehiclePhotoBox(ctx, 'daily35_sasi', contentX + contentW - 225, cardY + 24, 200, 130, 16, '#38bdf8', 'contain');
-
-      ctx.fillStyle = '#4ade80';
-      ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('3 adımda seçilen kamyonet:', contentX + 26, cardY + 50);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 30px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Daily 3.5 ton çift teker — orta şasi (otomatik)', contentX + 26, cardY + 95, contentW - 280);
-
-      ctx.fillStyle = '#86efac';
-      ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('4.1 – 4.3 metre kasa • 3.0 büyük motor • 8 ileri otomatik', contentX + 26, cardY + 132);
-
-      drawRoundedRect(ctx, contentX + 24, cardY + 172, contentW - 48, 138, 16);
-      ctx.fillStyle = '#0b1324';
-      ctx.fill();
-      ctx.fillStyle = '#4ade80';
-      ctx.font = '900 38px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Net Fiyat: 2.170.000 TL  (KDV: ~361.667 TL)', contentX + 44, cardY + 235, contentW - 90);
-      ctx.fillStyle = '#fde047';
-      ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('Peşin, takaslı veya referanslı alıma özel son dip fiyatı yeşil tuşla sorun', contentX + 44, cardY + 284);
-
-      drawRoundedRect(ctx, contentX + 24, cardY + 340, 412, 92, 16);
-      ctx.fillStyle = '#0284c7';
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 24px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Taksit & takas hesapla', contentX + 230, cardY + 396);
-
-      drawRoundedRect(ctx, contentX + 452, cardY + 340, 424, 92, 16);
-      ctx.fillStyle = '#22c55e';
-      ctx.fill();
-      ctx.fillStyle = '#ffffff';
-      ctx.fillText('Son oluru / dip fiyatı sor', contentX + 664, cardY + 396);
-      ctx.textAlign = 'left';
-
-      drawAnimatedTouchCursor(ctx, contentX + 230, cardY + 390, stepLocalT, '#38bdf8');
-      return;
-    }
-
-    // Sahne 3 (Kılavuz & Ödemesiz 3. Adım): Kart İçi Açılan Taksit, 6 Ay Erteleme & Euro Kredi Hesaplayıcı
-    drawRoundedRect(ctx, contentX, phoneY + 108, contentW, 985, 26);
-    ctx.fillStyle = '#162238';
-    ctx.fill();
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = '#3b82f6';
-    ctx.stroke();
-
-    drawVehiclePhotoBox(ctx, 'daily35_sasi', contentX + contentW - 190, phoneY + 122, 164, 96, 12, '#38bdf8', 'contain');
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 29px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('Daily 3.5 ton çift teker — orta şasi', contentX + 30, phoneY + 162);
-    ctx.fillStyle = '#4ade80';
-    ctx.font = '800 21px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('Peşin: 2.170.000 TL   |   Kredili liste: 2.360.000 TL', contentX + 30, phoneY + 198);
-
-    const boxY = phoneY + 232;
-    drawRoundedRect(ctx, contentX + 24, boxY, contentW - 48, 835, 22);
-    ctx.fillStyle = '#0f172a';
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#38bdf8';
-    ctx.stroke();
-
-    // TL | Euro Sekmesi
-    drawRoundedRect(ctx, contentX + 48, boxY + 20, 380, 50, 10);
-    ctx.fillStyle = '#0284c7';
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('TL Ticari Kredi ✓', contentX + 238, boxY + 52);
-
-    drawRoundedRect(ctx, contentX + 442, boxY + 20, 412, 50, 10);
-    ctx.fillStyle = '#1e293b';
-    ctx.fill();
-    ctx.fillStyle = '#fef08a';
-    ctx.fillText('İhracatçı Euro (€) kredisi', contentX + 648, boxY + 52);
-    ctx.textAlign = 'left';
-
-    // 1. Peşinat / Takas
-    ctx.fillStyle = '#fde68a';
-    ctx.font = '900 21px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('1. Peşinatınız veya takas aracınızın değeri:', contentX + 48, boxY + 104);
-
-    const dpOptions = ['Peşinatsız', '500 Bin TL', '1 Milyon TL', '1.36 Milyon TL'];
-    const activeDpIdx = stepLocalT < 0.5 ? 2 : 3;
-    dpOptions.forEach((opt, idx) => {
-      const ox = contentX + 48 + idx * 202;
-      const oy = boxY + 118;
-      const isSel = idx === activeDpIdx;
-      drawRoundedRect(ctx, ox, oy, 190, 54, 12);
-      ctx.fillStyle = isSel ? '#f59e0b' : '#1e293b';
-      ctx.fill();
-      ctx.fillStyle = isSel ? '#0f172a' : '#e2e8f0';
-      ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(opt, ox + 95, oy + 34);
-    });
-    ctx.textAlign = 'left';
-
-    // 2. İlk Taksit Ne Zaman Başlasın? (Hemen vs 6 Ay Erteleme)
-    const showGrace = stepLocalT >= 0.45;
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = '900 21px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('2. İlk taksit ne zaman başlasın?', contentX + 48, boxY + 206);
-
-    drawRoundedRect(ctx, contentX + 48, boxY + 220, 390, 56, 12);
-    ctx.fillStyle = !showGrace ? 'rgba(2, 132, 199, 0.38)' : '#1e293b';
-    ctx.fill();
-    ctx.lineWidth = !showGrace ? 2.5 : 1;
-    ctx.strokeStyle = !showGrace ? '#38bdf8' : '#334155';
-    ctx.stroke();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '900 19px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Hemen başlasın (%0 faiz)', contentX + 243, boxY + 255);
-
-    drawRoundedRect(ctx, contentX + 452, boxY + 220, 404, 56, 12);
-    ctx.fillStyle = showGrace ? 'rgba(245, 158, 11, 0.32)' : '#1e293b';
-    ctx.fill();
-    ctx.lineWidth = showGrace ? 2.5 : 1;
-    ctx.strokeStyle = showGrace ? '#fde047' : '#334155';
-    ctx.stroke();
-    ctx.fillStyle = showGrace ? '#fde047' : '#cbd5e1';
-    ctx.fillText('6 ay erteleme (ilk 6 ay 0 TL)', contentX + 654, boxY + 255);
-    ctx.textAlign = 'left';
-
-    // 3. Vade Seçimi
-    const termOptions = showGrace
-      ? ['6 ay erteleme + 24 taksit', '6 ay erteleme + 36 taksit']
-      : ['12 Ay (%0 Faiz)', '24 Ay (%1.30 Oran)', '36 ay vade'];
-    termOptions.forEach((tOpt, idx) => {
-      const colW = showGrace ? 395 : 260;
-      const tx = contentX + 48 + idx * (colW + 16);
-      const ty = boxY + 294;
-      const isSel = idx === 0;
-      drawRoundedRect(ctx, tx, ty, colW, 56, 12);
-      ctx.fillStyle = isSel ? '#0284c7' : '#1e293b';
-      ctx.fill();
-      ctx.lineWidth = isSel ? 2.5 : 1;
-      ctx.strokeStyle = isSel ? '#7dd3fc' : '#334155';
-      ctx.stroke();
-      ctx.fillStyle = '#ffffff';
-      ctx.font = '900 20px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(tOpt, tx + colW / 2, ty + 35);
-    });
-    ctx.textAlign = 'left';
-
-    // Canlı Sonuç Özeti Kutusu
-    drawRoundedRect(ctx, contentX + 48, boxY + 372, contentW - 96, 225, 18);
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.14)';
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = '#10b981';
-    ctx.stroke();
-
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '700 22px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('Araç: 2.360.000 TL  |  Takas/peşinat: -1.360.000 TL  |  Kalan kredi: 1.000.000 TL', contentX + 68, boxY + 416, contentW - 140);
-
-    ctx.fillStyle = '#4ade80';
-    ctx.font = '900 40px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText(
-      showGrace
-        ? 'İlk 6 ay: 0 TL  →  7. aydan itibaren: ~61.825 TL/ay'
-        : '12 ay aylık taksit (%0 faiz): ~83.333 TL / ay',
-      contentX + 68,
-      boxY + 482,
-      contentW - 140
-    );
-
-    ctx.fillStyle = '#fde047';
-    ctx.font = '800 20px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText(
-      showGrace
-        ? 'Aracı hemen teslim alıp çalıştırın, taksit ödemesine 7. ayda başlayın'
-        : '1.2M TL’ye kadar %0 faiz veya 6 ay erteleme',
-      contentX + 68,
-      boxY + 536
-    );
-
-    drawRoundedRect(ctx, contentX + 48, boxY + 615, contentW - 96, 82, 16);
-    ctx.fillStyle = '#22c55e';
-    ctx.fill();
-    ctx.fillStyle = '#052e16';
-    ctx.font = '900 26px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Son dip fiyat & taksiti Can Murat’a sor', CANVAS_W / 2, boxY + 666);
-
-    drawRoundedRect(ctx, contentX + 48, boxY + 712, contentW - 96, 78, 16);
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.22)';
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = '#34d399';
-    ctx.stroke();
-    ctx.fillStyle = '#6ee7b7';
-    ctx.font = '900 23px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText('Tüm hesabı ortağıma / muhasebecime gönder (WhatsApp)', CANVAS_W / 2, boxY + 760);
-    ctx.textAlign = 'left';
-
-    drawAnimatedTouchCursor(
-      ctx,
-      stepLocalT > 0.72 ? CANVAS_W / 2 + 180 : (showGrace ? contentX + 654 : contentX + 243),
-      stepLocalT > 0.72 ? boxY + 755 : boxY + 250,
-      stepLocalT,
-      '#fde047'
-    );
-  };
-
   // Ana Canvas Çizim Motoru
   // ── SİNEMATİK ŞABLON ÇİZİCİ (CINE_SCENES tablosu olan tüm senaryolar) ──────
   const renderCinematicFrame = (ctx, tSec, activeScenario) => {
     const imgs = loadedImagesRef.current;
     const scenes = CINE_SCENES[activeScenario.id];
-    const clampedT = Math.max(0, Math.min(DURATION_SEC - 0.001, tSec));
-    const stepIdx = Math.min(3, Math.floor(clampedT / STEP_DURATION_SEC));
-    const lt = (clampedT % STEP_DURATION_SEC) / STEP_DURATION_SEC;
-    const sec = lt * STEP_DURATION_SEC;
+    const { idx: stepIdx, sec, dur: sceneDur } = locateScene(activeScenario.timeline, tSec);
+    const lt = sec / sceneDur;
     const step = activeScenario.steps[stepIdx] || activeScenario.steps[0];
     const scene = scenes[stepIdx];
     const accent = step.accent;
@@ -3143,6 +609,59 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         }
       }
       ctx.restore();
+    } else if (scene.type === 'calc') {
+      // HESAP: satırlar sırayla gelir, altta sonuç sayarak iner
+      const fmt = (v) => `${Math.round(v).toLocaleString('tr-TR')} TL`;
+      const glow = ctx.createRadialGradient(W / 2, 1180, 40, W / 2, 1180, 700);
+      glow.addColorStop(0, 'rgba(16,185,129,0.30)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 400, W, 1200);
+      drawPopText(ctx, scene.h1, W / 2, 330, { size: 116, progress: pop(0.05) });
+      drawPopText(ctx, scene.h2, W / 2, 455, { size: 104, color: accent, progress: pop(0.25) });
+
+      const cx = 70, cwid = W - 140;
+      scene.rows.forEach((r, i) => {
+        const p = easeOutCubic(pop(0.5 + i * 0.75, 0.45));
+        if (p <= 0) return;
+        const ry = 540 + i * 190;
+        const minus = r.value < 0;
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.translate((1 - p) * 120, 0);
+        drawCardBox(cx, ry, cwid, 165, minus ? '#4ade80' : 'rgba(148,163,184,0.4)');
+        drawRow(r.label, `${minus ? '− ' : ''}${fmt(Math.abs(r.value))}`, cx + 45, ry + 102, cwid - 90, minus ? '#4ade80' : '#ffffff', 72);
+        ctx.restore();
+      });
+
+      const start = scene.rows[0].value;
+      const resP = pop(2.0, 0.4);
+      if (resP > 0) {
+        const down = easeInOutQuad((sec - 2.1) / 1.0);
+        const by = 540 + scene.rows.length * 190 + 25;
+        ctx.save();
+        ctx.globalAlpha = resP;
+        drawRoundedRect(ctx, cx, by, cwid, 370, 40);
+        ctx.fillStyle = 'rgba(6,78,59,0.92)';
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#4ade80';
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        fitCineFont(ctx, scene.result.label, 800, 56, cwid - 80);
+        ctx.fillStyle = '#d1fae5';
+        ctx.fillText(scene.result.label, W / 2, by + 95);
+        // Yazı boyu başlangıç rakamına göre sabit: sayarken zıplamasın
+        fitCineFont(ctx, fmt(start), 900, 170, cwid - 80);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(fmt(start + (scene.result.value - start) * down), W / 2, by + 265);
+        if (scene.note) {
+          fitCineFont(ctx, scene.note, 700, 36, cwid - 80);
+          ctx.fillStyle = '#a7f3d0';
+          ctx.fillText(scene.note, W / 2, by + 335);
+        }
+        ctx.restore();
+      }
     } else if (scene.type === 'list') {
       // LİSTE: modeller / bankalar / adımlar; sırayla belirir, aktif satır vurgulanır
       const glow = ctx.createRadialGradient(W / 2, 300, 40, W / 2, 300, 700);
@@ -3160,7 +679,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.translate(0, listShift);
       drawPopText(ctx, scene.h1, W / 2, 300, { size: 104, progress: pop(0.05) });
       drawPopText(ctx, scene.h2, W / 2, 410, { size: 92, color: accent, progress: pop(0.3) });
-      const activeRow = Math.min(n - 1, Math.floor(clamp01((sec - 0.9) / (STEP_DURATION_SEC - 1.4)) * n));
+      const activeRow = Math.min(n - 1, Math.floor(clamp01((sec - 0.9) / (sceneDur - 1.4)) * n));
       rows.forEach((r, i) => {
         const p = easeOutCubic(pop(0.55 + i * 0.22, 0.45));
         if (p <= 0) return;
@@ -3288,9 +807,9 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.textAlign = 'center';
       setCineFont(ctx, 800, 60);
       ctx.fillStyle = '#ffffff';
-      ctx.fillText('Bu duruma', W / 2, cy + 175);
+      ctx.fillText(scene.byLink ? 'Hemen aşağıdaki' : 'Bu duruma', W / 2, cy + 175);
       ctx.restore();
-      drawPopText(ctx, `“${scene.keyword}” yazın`, W / 2, cy + 320 + (1 - ctaP) * 80, { size: 124, maxW: cwid - 100, color: '#facc15', progress: pop(1.0, 0.6) });
+      drawPopText(ctx, scene.byLink ? 'linke dokunun' : `“${scene.keyword}” yazın`, W / 2, cy + 320 + (1 - ctaP) * 80, { size: 124, maxW: cwid - 100, color: '#facc15', progress: pop(1.0, 0.6) });
       const subP = pop(1.4, 0.5);
       if (subP > 0) {
         ctx.save();
@@ -3308,7 +827,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         ctx.textAlign = 'center';
         setCineFont(ctx, 700, 44);
         ctx.fillStyle = '#cbd5e1';
-        ctx.fillText('veya alttaki linke dokunun', W / 2, 1440);
+        ctx.fillText(scene.byLink ? `veya bu duruma “${scene.keyword}” yazın` : 'veya alttaki linke dokunun', W / 2, 1440);
         ctx.restore();
       }
     }
@@ -3347,156 +866,12 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       }
     }
 
-    drawKaraokeCaption(ctx, step.voiceover, lt, accent);
+    drawKaraokeCaption(ctx, step.voiceover, sec, step.wordTimes, accent);
     ctx.restore();
     ctx.textAlign = 'left';
   };
 
-  const renderFrame = (ctx, tSec, activeScenario = currentScenario) => {
-    if (CINE_SCENES[activeScenario.id]) {
-      renderCinematicFrame(ctx, tSec, activeScenario);
-      return;
-    }
-    const clampedT = Math.max(0, Math.min(DURATION_SEC - 0.001, tSec));
-    const stepIdx = Math.min(3, Math.floor(clampedT / STEP_DURATION_SEC));
-    const stepLocalT = (clampedT % STEP_DURATION_SEC) / STEP_DURATION_SEC;
-    const stepMeta = activeScenario.steps[stepIdx] || activeScenario.steps[0];
-
-    // 1. Arka Plan
-    const bgGrad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
-    bgGrad.addColorStop(0, '#060b16');
-    bgGrad.addColorStop(0.5, '#0b1528');
-    bgGrad.addColorStop(1, '#070d19');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-
-    // Dekoratif Işık Halesi
-    const glowGrad = ctx.createRadialGradient(CANVAS_W / 2, 340, 40, CANVAS_W / 2, 340, 560);
-    glowGrad.addColorStop(0, stepMeta.accentBg);
-    glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = glowGrad;
-    ctx.fillRect(0, 0, CANVAS_W, 900);
-
-    // 2. Üst WhatsApp Durum İlerleme Çubukları (4 Segment)
-    const barGap = 14;
-    const totalBarsW = CANVAS_W - 100;
-    const singleBarW = (totalBarsW - barGap * 3) / 4;
-    for (let i = 0; i < 4; i++) {
-      const bx = 50 + i * (singleBarW + barGap);
-      const by = 42;
-      drawRoundedRect(ctx, bx, by, singleBarW, 10, 5);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
-      ctx.fill();
-
-      let fillRatio = 0;
-      if (i < stepIdx) fillRatio = 1;
-      else if (i === stepIdx) fillRatio = stepLocalT;
-
-      if (fillRatio > 0) {
-        drawRoundedRect(ctx, bx, by, singleBarW * fillRatio, 10, 5);
-        ctx.fillStyle = stepMeta.accent;
-        ctx.fill();
-      }
-    }
-
-    // 3. Üst Kılavuz Başlık Alanı
-    const headerEnter = easeOutCubic(Math.min(1, stepLocalT * 4.5));
-    ctx.save();
-    ctx.translate(0, (1 - headerEnter) * 28);
-    ctx.globalAlpha = headerEnter;
-
-    // Etiket hapı yazı genişliğine göre büyür (sabit 580px'te uzun etiketler dışarı taşıyordu)
-    fitCineFont(ctx, `${stepMeta.badge}`, 800, 23, CANVAS_W - 176, 16);
-    const badgeW = Math.min(CANVAS_W - 120, ctx.measureText(`${stepMeta.badge}`).width + 56);
-    drawRoundedRect(ctx, 60, 82, badgeW, 54, 27);
-    ctx.fillStyle = stepMeta.accentBg;
-    ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = stepMeta.accent;
-    ctx.stroke();
-
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'left';
-    ctx.fillText(`${stepMeta.badge}`, 88, 117);
-
-    ctx.fillStyle = '#ffffff';
-    fitCineFont(ctx, stepMeta.title, 900, 41, CANVAS_W - 120, 26);
-    ctx.fillText(stepMeta.title, 60, 198);
-
-    ctx.fillStyle = '#cbd5e1';
-    fitCineFont(ctx, stepMeta.subtitle, 600, 25, CANVAS_W - 120, 18);
-    ctx.fillText(stepMeta.subtitle, 60, 248);
-    ctx.restore();
-
-    // 4. ORTA BÖLÜM: AKILLI TELEFON EKRANI ÇERÇEVESİ
-    const phoneX = 60;
-    const phoneY = 290;
-    const phoneW = CANVAS_W - 120;
-    const phoneH = 1360;
-
-    drawRoundedRect(ctx, phoneX - 6, phoneY - 6, phoneW + 12, phoneH + 12, 48);
-    ctx.fillStyle = '#1e293b';
-    ctx.fill();
-    ctx.lineWidth = 4;
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-    ctx.stroke();
-
-    drawRoundedRect(ctx, phoneX, phoneY, phoneW, phoneH, 42);
-    ctx.fillStyle = '#0f172a';
-    ctx.fill();
-
-    // Telefon Üst Adres Çubuğu
-    drawRoundedRect(ctx, phoneX + 24, phoneY + 22, phoneW - 48, 62, 18);
-    ctx.fillStyle = '#090f1d';
-    ctx.fill();
-    ctx.fillStyle = '#34d399';
-    ctx.font = '700 22px "Segoe UI", Inter, Arial, sans-serif';
-    ctx.fillText(activeScenario.urlBar, phoneX + 46, phoneY + 61);
-
-    // Senaryo içeriğini çiz. Telefon ekranı içindeki her yazı ekran kenarını (veya verilen maxWidth'i)
-    // aşarsa yazı boyutu orantılı küçültülür; böylece hiçbir metin kesilmez/kutudan taşmaz.
-    const nativeFillText = ctx.fillText;
-    // İç kartlar telefon kenarından ~54px içeride; yazı kart iç boşluğunu da aşmasın
-    const innerLeft = phoneX + 64;
-    const innerRight = phoneX + phoneW - 64;
-    ctx.fillText = function fitFillText(text, x, y, maxWidth) {
-      const align = this.textAlign;
-      let avail;
-      if (align === 'center') avail = 2 * Math.min(x - innerLeft, innerRight - x);
-      else if (align === 'right' || align === 'end') avail = x - innerLeft;
-      else avail = innerRight - x;
-      if (typeof maxWidth === 'number') avail = Math.min(avail, maxWidth);
-      const w = this.measureText(text).width;
-      if (avail > 40 && w > avail) {
-        const font = this.font;
-        const m = font.match(/(\d+(?:\.\d+)?)px/);
-        if (m) {
-          const size = parseFloat(m[1]);
-          this.font = font.replace(m[0], `${Math.max(10, Math.floor((size * avail) / w))}px`);
-          nativeFillText.call(this, text, x, y);
-          this.font = font;
-          return;
-        }
-      }
-      nativeFillText.call(this, text, x, y);
-    };
-    try {
-      renderPhoneScreenContent(ctx, activeScenario.id, stepIdx, stepLocalT, phoneX, phoneY, phoneW);
-    } finally {
-      delete ctx.fillText;
-    }
-
-    // 5. En Alt Kurumsal İmza Bandı
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#94a3b8';
-    fitCineFont(ctx, 'IVECO ERC Samsun Otomotiv  •  Aşağıdaki linke tıklayıp canlı hesaplayın', 700, 24, CANVAS_W - 100, 16);
-    ctx.fillText(
-      'IVECO ERC Samsun Otomotiv  •  Aşağıdaki linke tıklayıp canlı hesaplayın',
-      CANVAS_W / 2,
-      CANVAS_H - 95
-    );
-    ctx.textAlign = 'left';
-  };
+  const renderFrame = (ctx, tSec, activeScenario = currentScenario) => renderCinematicFrame(ctx, tSec, activeScenario);
 
   // ── WEB AUDIO API: GERÇEK TÜRKÇE ERKEK SPİKER (AHMET NEURAL) & FON MÜZİĞİ ──
   const getAudioContext = () => {
@@ -3547,7 +922,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
   const loadStepAudioBuffer = async (audioUrl) => {
     if (!audioUrl) return null;
-    const cacheKey = `${audioUrl}?v=ahmet_short_v7`;
+    const cacheKey = `${audioUrl}?v=ahmet_v8`;
     if (audioBufferCacheRef.current[cacheKey]) {
       return audioBufferCacheRef.current[cacheKey];
     }
@@ -3650,7 +1025,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     });
   };
 
-  const scheduleCorporateBackgroundBed = (ctx, destination, startAtTime, totalSec = DURATION_SEC) => {
+  const scheduleCorporateBackgroundBed = (ctx, destination, startAtTime, timeline) => {
     if (!bgMusicEnabled) return [];
     const nodes = [];
     // 4 sahne için sıcak kurumsal akor yürüyüşü (Am9 -> Fmaj7 -> Cmaj7 -> G6)
@@ -3662,7 +1037,8 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     ];
 
     for (let s = 0; s < 4; s++) {
-      const sceneStart = startAtTime + s * STEP_DURATION_SEC;
+      const sceneStart = startAtTime + timeline.starts[s];
+      const sceneDur = timeline.durs[s];
       scheduleTransitionChime(ctx, destination, sceneStart + 0.02, s);
 
       const chord = chords[s];
@@ -3679,22 +1055,22 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
         gain.gain.setValueAtTime(0.0001, sceneStart);
         gain.gain.linearRampToValueAtTime(0.015, sceneStart + 0.35);
-        gain.gain.setValueAtTime(0.013, sceneStart + STEP_DURATION_SEC - 0.5);
-        gain.gain.linearRampToValueAtTime(0.0001, sceneStart + STEP_DURATION_SEC - 0.02);
+        gain.gain.setValueAtTime(0.013, sceneStart + sceneDur - 0.5);
+        gain.gain.linearRampToValueAtTime(0.0001, sceneStart + sceneDur - 0.02);
 
         osc.connect(filter);
         filter.connect(gain);
         gain.connect(destination);
 
         osc.start(sceneStart);
-        osc.stop(sceneStart + STEP_DURATION_SEC);
+        osc.stop(sceneStart + sceneDur);
         nodes.push(osc);
       });
 
       // Hafif kurumsal tempo nabzı
-      for (let beat = 0; beat < Math.floor(STEP_DURATION_SEC); beat++) {
+      for (let beat = 0; beat < Math.floor(sceneDur); beat++) {
         const bTime = sceneStart + beat * 1.0;
-        if (bTime >= startAtTime + totalSec) break;
+        if (bTime >= startAtTime + timeline.total) break;
         const pulseOsc = ctx.createOscillator();
         const pulseGain = ctx.createGain();
         pulseOsc.type = 'sine';
@@ -3741,7 +1117,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
           const startAt = ctx.currentTime + 0.06;
           const src = scheduleVoiceClip(ctx, ctx.destination, buf, startAt, overrideMode);
           if (src) {
-            try { src.stop(startAt + STEP_DURATION_SEC - 0.12); } catch (_) {}
+            try { src.stop(startAt + currentScenario.timeline.durs[stepIdx] - 0.12); } catch (_) {}
           }
           activePreviewSourceRef.current = src;
         }
@@ -3767,8 +1143,8 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     startTimeRef.current = performance.now() - currentTime * 1000;
 
     const tick = (now) => {
-      const elapsedSec = ((now - startTimeRef.current) / 1000) % DURATION_SEC;
-      const stepNow = Math.min(3, Math.floor(elapsedSec / STEP_DURATION_SEC));
+      const elapsedSec = ((now - startTimeRef.current) / 1000) % currentScenario.timeline.total;
+      const stepNow = locateScene(currentScenario.timeline, elapsedSec).idx;
       if (liveAudioPreview && stepNow !== lastSpokenStepRef.current) {
         lastSpokenStepRef.current = stepNow;
         playSingleStepPreview(stepNow);
@@ -3806,6 +1182,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     setRecordProgress(0);
 
     const ctx = canvas.getContext('2d');
+    const { timeline } = currentScenario;
     const videoStream = canvas.captureStream(FPS);
 
     // Web Audio API üzerinden Ahmet Neural Erkek Spiker + Kurumsal Fon Müziği kanalını hazırla
@@ -3835,17 +1212,17 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
         const baseAudioTime = audioCtx.currentTime + 0.08;
         if (bgMusicEnabled) {
-          const bgNodes = scheduleCorporateBackgroundBed(audioCtx, masterMix, baseAudioTime, DURATION_SEC);
+          const bgNodes = scheduleCorporateBackgroundBed(audioCtx, masterMix, baseAudioTime, timeline);
           scheduledNodes.push(...bgNodes);
         }
 
         stepBuffers.forEach((buf, idx) => {
           if (buf && voiceMode !== 'muted') {
-            const clipStart = baseAudioTime + idx * STEP_DURATION_SEC + 0.08;
+            const clipStart = baseAudioTime + timeline.starts[idx] + 0.08;
             const srcNode = scheduleVoiceClip(audioCtx, masterMix, buf, clipStart, voiceMode);
             if (srcNode) {
               // Sahne bitince sesi kes: bir sonraki sahnenin sesiyle ASLA üst üste binmesin
-              try { srcNode.stop(baseAudioTime + (idx + 1) * STEP_DURATION_SEC - 0.05); } catch (_) {}
+              try { srcNode.stop(baseAudioTime + timeline.starts[idx] + timeline.durs[idx] - 0.05); } catch (_) {}
               scheduledNodes.push(srcNode);
             }
           }
@@ -3908,14 +1285,14 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     const startWallMs = performance.now();
     while (true) {
       const elapsedSec = (performance.now() - startWallMs) / 1000;
-      if (elapsedSec >= DURATION_SEC) break;
+      if (elapsedSec >= timeline.total) break;
       renderFrame(ctx, elapsedSec, currentScenario);
       setCurrentTime(elapsedSec);
-      setRecordProgress(Math.min(99, Math.round((elapsedSec / DURATION_SEC) * 100)));
+      setRecordProgress(Math.min(99, Math.round((elapsedSec / timeline.total) * 100)));
       await new Promise(r => setTimeout(r, 1000 / FPS));
     }
 
-    renderFrame(ctx, DURATION_SEC - 0.01, currentScenario);
+    renderFrame(ctx, timeline.total - 0.01, currentScenario);
     setRecordProgress(100);
     recorder.stop();
   };
@@ -3925,7 +1302,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const sampleTimes = [0, 1, 2, 3].map(i => i * STEP_DURATION_SEC + 4.4);
+    const sampleTimes = currentScenario.timeline.starts.map(t => t + 4.4);
 
     sampleTimes.forEach((t, idx) => {
       renderFrame(ctx, t, currentScenario);
@@ -3951,7 +1328,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
   if (!isOpen) return null;
 
-  const activeStepIdx = Math.min(3, Math.floor(currentTime / STEP_DURATION_SEC));
+  const activeStepIdx = locateScene(currentScenario.timeline, currentTime).idx;
 
   return (
     <div style={{
@@ -3996,7 +1373,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                 WhatsApp durum videoları • 12 hazır video (sesli ve hareketli)
               </h2>
               <p style={{ margin: 0, fontSize: '0.79rem', color: 'var(--text-secondary)' }}>
-                Çoktan seçmeli yeni ekran görselleri, gerçek IVECO araç fotoğrafları, Ahmet AI erkek spiker sesi ve takip linki
+                Güncel fiyat ve KDV örnekleri, gerçek IVECO araç fotoğrafları, Ahmet AI erkek spiker sesi ve takip linki
               </p>
             </div>
           </div>
@@ -4198,7 +1575,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                   type="button"
                   disabled={isRecording}
                   onClick={() => {
-                    const targetT = idx * STEP_DURATION_SEC + 0.05;
+                    const targetT = currentScenario.timeline.starts[idx] + 0.05;
                     setCurrentTime(targetT);
                     startTimeRef.current = performance.now() - targetT * 1000;
                     lastSpokenStepRef.current = idx;
@@ -4317,7 +1694,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
                   <div
                     key={idx}
                     onClick={() => {
-                      const targetT = idx * STEP_DURATION_SEC + 0.05;
+                      const targetT = currentScenario.timeline.starts[idx] + 0.05;
                       setCurrentTime(targetT);
                       startTimeRef.current = performance.now() - targetT * 1000;
                       lastSpokenStepRef.current = idx;
