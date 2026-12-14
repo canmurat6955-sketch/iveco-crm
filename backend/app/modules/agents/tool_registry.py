@@ -30,7 +30,7 @@ from app.modules.campaigns.models import Campaign, FinancingMatrix
 from app.modules.discovery.models import DiscoveredCompany, WebIntentSignal
 from app.modules.vehicles.models import VehicleMaster
 
-PUBLIC_PORTAL_BASE = "https://iveco-crm.onrender.com/fiyat-listesi"
+PUBLIC_PORTAL_BASE = f"{settings.PUBLIC_ORIGIN.rstrip('/')}/fiyat-listesi"
 
 # Onaylı IVECO Şasi -> Üstyapı Uyumluluk Matrisi (Teknik Doğrulama)
 APPROVED_BODYWORK_MATRIX: Dict[str, List[Dict[str, Any]]] = {

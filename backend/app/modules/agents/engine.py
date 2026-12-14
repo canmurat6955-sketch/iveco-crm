@@ -22,7 +22,7 @@ from app.modules.crm.vip_outreach_service import (
     norm_city_tr,
 )
 
-PUBLIC_PORTAL_BASE = "https://iveco-crm.onrender.com/fiyat-listesi"
+PUBLIC_PORTAL_BASE = f"{settings.PUBLIC_ORIGIN.rstrip('/')}/fiyat-listesi"
 
 # Onay bekleyen görev durumu (yeni orkestratörle aynı). Eski kayıtlarda 'pending_approval' de olabilir.
 WAITING = "WAITING_FOR_APPROVAL"

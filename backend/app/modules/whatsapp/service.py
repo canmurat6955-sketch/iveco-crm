@@ -12,6 +12,7 @@ import urllib.request
 from typing import Optional, Dict, Any
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.modules.whatsapp.models import WhatsAppSession, WhatsAppMessageLog
 
 _EMOJI_RE = re.compile(
@@ -372,7 +373,7 @@ class WhatsAppService:
         alert_text = (
             f"Teklif açıldı\n\n"
             f"{company_name}{city_text}, {vehicle_model} teklifini az önce açtı. Aramak için iyi bir zaman.\n\n"
-            f"Teklif: https://iveco-crm.onrender.com/p/{token}"
+            f"Teklif: {settings.PUBLIC_ORIGIN.rstrip('/')}/p/{token}"
         )
 
         return self.send_message(

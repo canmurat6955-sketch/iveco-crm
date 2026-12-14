@@ -1,3 +1,4 @@
+import { PUBLIC_ORIGIN } from '../utils/publicUrl';
 /**
  * B2B Dernek, Oda, Birlik & Kooperatif Özel İndirim Protokolleri
  * Satış Sorumlusu (IVECO ERC Samsun Otomotiv)
@@ -294,7 +295,7 @@ export function calculatePartnerVehiclePricing(vehicle, partnerProtocol, tcmbEur
  * Dashboard veya Asistan üzerinden seçilen dernek ayarlarıyla paylaşılabilir takip linki üretir.
  */
 export function buildPartnerShareUrl(origin, config) {
-  const baseOrigin = (origin || 'https://iveco-crm.onrender.com').replace(/\/$/, '');
+  const baseOrigin = (origin || PUBLIC_ORIGIN).replace(/\/$/, '');
   const params = new URLSearchParams();
 
   const partnerId = (config.id || 'custom').toLowerCase();

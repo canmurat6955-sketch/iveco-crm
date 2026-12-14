@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     # Database
     DATABASE_URL: str = "sqlite:///./iveco_crm.db"
 
+    # Müşteriye gönderilen linklerin adresi
+    PUBLIC_ORIGIN: str = "https://erc-samsun.onrender.com"
+
     # CORS
     CORS_ORIGINS: str = "http://localhost:5173"
 

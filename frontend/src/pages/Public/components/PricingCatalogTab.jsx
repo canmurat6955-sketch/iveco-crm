@@ -1,3 +1,4 @@
+import { PUBLIC_ORIGIN } from '../../../utils/publicUrl';
 import React, { useState, useMemo, useEffect } from 'react';
 import { IVECO_PRICING_CATALOG, getVehicleSticker } from '../../../data/ivecoPricingCatalog';
 import { calculatePartnerVehiclePricing } from '../../../data/partnerProtocols';
@@ -857,7 +858,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     }
 
     const bankQuery = lockedBank ? `&bank=${lockedBank.id}` : '';
-    const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_ortak_muhasebe_hesap${bankQuery}`;
+    const shareUrl = `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_ortak_muhasebe_hesap${bankQuery}`;
     const bankNameLabel = lockedBank ? lockedBank.name : `IVECO anlaşmalı banka (${PARTNER_BANK_NAMES})`;
 
     let priceBlock = '';
@@ -4097,7 +4098,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
             );
           }
           const bankQuery = lockedBank ? `&bank=${lockedBank.id}` : '';
-          const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_smmm_tablo${bankQuery}`;
+          const shareUrl = `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_smmm_tablo${bankQuery}`;
           const msg =
             `2026 IVECO yıl sonu KDV, amortisman ve kampanya tablosu (mali müşavir özeti)\n\n` +
             `Seçilen Araç: ${selectedModalVeh?.model || 'IVECO 2026 Ticari Şasi'}\n` +

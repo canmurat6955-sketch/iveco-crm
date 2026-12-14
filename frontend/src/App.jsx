@@ -1,3 +1,4 @@
+import { isCustomerHost } from './utils/publicUrl';
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
@@ -65,8 +66,7 @@ const page = (Comp) => <Suspense fallback={<PageLoader />}><Comp /></Suspense>;
 
 function isPublicCatalogHost() {
   if (typeof window === 'undefined') return false;
-  const host = (window.location.hostname || '').toLowerCase();
-  return host.includes('fiyat-listesi');
+  return isCustomerHost(window.location.hostname);
 }
 
 function isSharedPortalVisit(location) {
@@ -91,7 +91,7 @@ function ProtectedRoute({ children }) {
   const location = useLocation();
   const isRoot = location.pathname === '/' || location.pathname === '';
 
-  // Eğer müşteri domainindeyse (iveco-fiyat-listesi.vercel.app) veya paylaşım parametresi (?ref=...) varsa
+  // Eğer müşteri domainindeyse (erc-samsun.onrender.com) veya paylaşım parametresi (?ref=...) varsa
   // doğrudan Müşteri Fiyat Listesi Portalını aç!
   if (isRoot && isSharedPortalVisit(location)) {
     return page(PublicVehicleFinder);
@@ -113,7 +113,7 @@ function ProtectedRoute({ children }) {
 export default function App() {
   const isCatalogDomain = isPublicCatalogHost();
 
-  // Müşteri domaini (iveco-fiyat-listesi.vercel.app) üzerinde YÖNETİCİ GİRİŞİ HİÇBİR ZAMAN AÇILMAZ;
+  // Müşteri domaini (erc-samsun.onrender.com) üzerinde YÖNETİCİ GİRİŞİ HİÇBİR ZAMAN AÇILMAZ;
   // tüm linkler (ana sayfa dahil) doğrudan Müşteri Fiyat Listesi Portalını açar.
   if (isCatalogDomain) {
     return (

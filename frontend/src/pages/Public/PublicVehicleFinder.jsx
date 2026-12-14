@@ -33,7 +33,7 @@ import {
   FiPhone,
   FiMail
 } from 'react-icons/fi';
-import { getPublicOrigin } from '../../utils/publicUrl';
+import { getPublicOrigin, PUBLIC_ORIGIN, PUBLIC_HOST } from '../../utils/publicUrl';
 import { openWhatsAppChat, openWhatsAppPartnerShare, openExternal } from '../../utils/openExternal';
 import { getVehicleSticker } from '../../data/ivecoPricingCatalog';
 import PricingCatalogTab from './components/PricingCatalogTab';
@@ -1837,7 +1837,7 @@ ORG:IVECO ERC Samsun Otomotiv
 TITLE:Satış Sorumlusu Can Murat
 TEL;TYPE=CELL,VOICE;VALUE=uri:tel:+905446225931
 EMAIL;TYPE=WORK,INTERNET:murat.onay@ercsamsunotomotiv.com
-URL:https://iveco-crm.onrender.com/fiyat-listesi
+URL:${PUBLIC_ORIGIN}/fiyat-listesi
 NOTE:IVECO ERC Samsun Otomotiv Satış Sorumlusu Can Murat
 END:VCARD`;
     const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8;' });
@@ -3986,7 +3986,7 @@ ${sig}`
                       ? `• Seçilen kredi planı (${bankTitle}): ${activeCampaign.title} — aylık ${(activeCampaign.monthly || 0).toLocaleString('tr-TR')} TL / ay (toplam: ${(activeCampaign.total || (activeCampaign.monthly * activeCampaign.term) || 0).toLocaleString('tr-TR')} TL)`
                       : `• Kredi kampanyası: 1.000.000 TL 12 ay %0 faiz (83.333 TL/ay) veya 6 ay ödemesiz ticari kredi`;
                   recordCustomerFootprint('Hesap Özeti Ortağa / Muhasebeciye Gönderildi', matched?.modelTitle, campLine);
-                  const shareUrl = `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_ortak_muhasebe_secici${lockedBank ? `&bank=${lockedBank.id}` : ''}`;
+                  const shareUrl = `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_ortak_muhasebe_secici${lockedBank ? `&bank=${lockedBank.id}` : ''}`;
                   const msg =
                     `2026 IVECO araç fiyatı, kredi ve muhasebe özeti\n\n` +
                     `Seçilen Araç: ${matched?.fullTitle || matched?.title}\n` +
@@ -4683,7 +4683,7 @@ ${sig}`
                       />
                       <div style={{ padding: '8px 10px' }}>
                         <div style={{ fontSize: '11px', color: '#8696a0', letterSpacing: '0.5px' }}>
-                          iveco-crm.onrender.com
+                          {PUBLIC_HOST}
                         </div>
                         <div style={{ fontSize: '12px', fontWeight: 800, color: '#f8fafc', marginTop: '2px' }}>
                           IVECO ERC Samsun – 2026 Fiyat Listesi

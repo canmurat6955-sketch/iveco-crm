@@ -1,3 +1,4 @@
+import { PUBLIC_ORIGIN, PUBLIC_HOST } from '../../../utils/publicUrl';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   FiVideo,
@@ -55,11 +56,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: '1. Senaryo • Yeni çoktan seçmeli ekran kılavuzu',
     shortTitle: '3 adımda aracını seç & taksit hesapla',
     refCode: 'wa_durum_kilavuz',
-    urlBar: 'iveco-crm.onrender.com — Çoktan Seçmeli 2026 Fiyat & Taksit',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kilavuz',
+    urlBar: `${PUBLIC_HOST} — Çoktan Seçmeli 2026 Fiyat & Taksit`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kilavuz`,
     caption:
       `Aracınızı 3 dokunuşla seçin, taksiti kendiniz görün. Kimse aramaz, kayıt istemez\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kilavuz`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kilavuz`,
     steps: [
       {
         badge: 'Adım 1 / 4 • Resimli 6 araç grubundan birine dokunun',
@@ -104,11 +105,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: '2. Senaryo • Kamyonet & 7T kamyon çoktan seçmeli',
     shortTitle: 'Tek/çift teker • Kısa/orta/uzun şasi seçici',
     refCode: 'wa_durum_coktan',
-    urlBar: 'iveco-crm.onrender.com — 3 Adımlı Kamyonet & 70C Kamyon Seçici',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_coktan',
+    urlBar: `${PUBLIC_HOST} — 3 Adımlı Kamyonet & 70C Kamyon Seçici`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_coktan`,
     caption:
       `Kısa mı, orta mı, uzun şasi mi? 3 dokunuşta size uyan Daily'yi ve fiyatını görün\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_coktan`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_coktan`,
     steps: [
       {
         badge: 'Çoktan seçmeli 1 / 4 • 3.5T kamyonet & 7T kamyon',
@@ -153,11 +154,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: '3. Senaryo • Kart içi takas + kredi & 4 resim',
     shortTitle: 'Eski aracı takasa ver, üstünü kredile',
     refCode: 'wa_durum_takas',
-    urlBar: 'iveco-crm.onrender.com — kart içi takas & taksit hesaplayıcı',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_takas',
+    urlBar: `${PUBLIC_HOST} — kart içi takas & taksit hesaplayıcı`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_takas`,
     caption:
       `Eski aracınız sıfır IVECO'ya ne kadar yaklaştırır? 10 saniyede kendiniz bakın\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_takas`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_takas`,
     steps: [
       {
         badge: 'Takas adım 1 / 4 • Kart içinde peşinat seçin',
@@ -202,11 +203,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: '4. Senaryo • 3-6 ay ödemesiz & %0 faiz',
     shortTitle: 'Şimdi al, 6 ay sonra öde',
     refCode: 'wa_durum_odemesiz',
-    urlBar: 'iveco-crm.onrender.com — resmi banka kredi oranları tablosu',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_odemesiz',
+    urlBar: `${PUBLIC_HOST} — resmi banka kredi oranları tablosu`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_odemesiz`,
     caption:
       `Araç bugün çalışsın, ilk taksit 6 ay sonra başlasın. Ödeme tablonuza göz atın\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_odemesiz`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_odemesiz`,
     steps: [
       {
         badge: 'Finansman 1 / 4 • Nakit akışınızı koruyun',
@@ -251,11 +252,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: '5. Senaryo • %20 KDV, nakit indirimi & muhasebeye gönder',
     shortTitle: '%20 KDV & tek tuşla muhasebeye gönder',
     refCode: 'wa_durum_kdv',
-    urlBar: 'iveco-crm.onrender.com — %20 KDV Kalkanı & Peşin İndirimler',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kdv',
+    urlBar: `${PUBLIC_HOST} — %20 KDV Kalkanı & Peşin İndirimler`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kdv`,
     caption:
       `Yıl sonu vergisi yerine şirkete araç: %20 KDV avantajını kendi rakamlarınızla görün\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kdv`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kdv`,
     steps: [
       {
         badge: 'Muhasebe 1 / 4 • Yıl sonu %20 KDV vergi kalkanı',
@@ -300,11 +301,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: '6. Senaryo • S-Way net Euro €123.000 & ihracatçı kredisi',
     shortTitle: 'S-Way €123.000 net • %0 Euro kredisi',
     refCode: 'ihracat_euro',
-    urlBar: 'iveco-crm.onrender.com/?loan=eur — İhracatçı Euro Kredisi',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?loan=eur&ref=ihracat_euro',
+    urlBar: `${PUBLIC_HOST}/?loan=eur — İhracatçı Euro Kredisi`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?loan=eur&ref=ihracat_euro`,
     caption:
       `Döviz geliriniz varsa S-Way €123.000 net ve Euro kredisi daha avantajlı olabilir\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?loan=eur&ref=ihracat_euro`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?loan=eur&ref=ihracat_euro`,
     steps: [
       {
         badge: 'İhracatçı 1 / 4 • 32 sayılı karar Euro (€) finansmanı',
@@ -349,11 +350,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: '7. Senaryo • 12 Teker T-Way & S-Way',
     shortTitle: '12 Teker T-Way 5.75M • S-Way €123.000',
     refCode: 'beton_agrega',
-    urlBar: 'iveco-crm.onrender.com — beton santrali, hafriyat & çekici serisi',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega',
+    urlBar: `${PUBLIC_HOST} — beton santrali, hafriyat & çekici serisi`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega`,
     caption:
       `12 teker T-Way mikser 5.75M, damper 5.85M TL. Şantiyenize uyanı karşılaştırın\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?groups=tway,sway,daily35_chassis&ref=beton_agrega`,
     steps: [
       {
         badge: 'Şantiye 1 / 4 • Hazır beton, maden & hafriyat serisi',
@@ -398,11 +399,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: '8. Senaryo • Daily, Eurocargo, T-Way & S-Way kıyaslama',
     shortTitle: '3.5T, 7T, Eurocargo, T-Way & S-Way',
     refCode: 'wa_durum_kantar',
-    urlBar: 'iveco-crm.onrender.com — gerçek görselli araç & fiyat kataloğu',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kantar',
+    urlBar: `${PUBLIC_HOST} — gerçek görselli araç & fiyat kataloğu`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kantar`,
     caption:
       `3.5 tondan çekiciye kadar tüm IVECO net fiyatları tek ekranda. Merak edene\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_durum_kantar`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_durum_kantar`,
     steps: [
       {
         badge: 'Araç grubu 1 / 4 • B ehliyet 3.5T Daily & 7 ton kamyon',
@@ -449,11 +450,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: 'Sistem tanıtım 1 • 30 saniyede canlı teklif turu',
     shortTitle: 'Bayiye gitmeden canlı sistemde teklif al',
     refCode: 'wa_promo_sistem',
-    urlBar: 'iveco-crm.onrender.com — Canlı 2026 IVECO Dijital Satış Sistemi',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_sistem',
+    urlBar: `${PUBLIC_HOST} — Canlı 2026 IVECO Dijital Satış Sistemi`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_sistem`,
     caption:
       `Bayi gezmeden aracınızı seçin; taksit ve KDV avantajını telefonda görün. 30 saniye\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_sistem`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_sistem`,
     steps: [
       {
         badge: 'Canlı sistem 1 / 4 • Telefondan anında araç seçimi',
@@ -499,11 +500,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: 'Sistem tanıtım 2 • 5 banka & 6 ay erteleme',
     shortTitle: '5 bankayı canlı kıyasla • İlk 6 ay 0 TL',
     refCode: 'wa_promo_banka',
-    urlBar: 'iveco-crm.onrender.com — canlı banka & Euro kredi kıyaslama',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_banka',
+    urlBar: `${PUBLIC_HOST} — canlı banka & Euro kredi kıyaslama`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_banka`,
     caption:
       `Hangi banka kaç taksit yapıyor? 5 bankayı şube aramadan tek ekranda kıyaslayın\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_banka`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_banka`,
     steps: [
       {
         badge: 'Banka radarı 1 / 4 • 5 anlaşmalı banka tek ekranda',
@@ -549,11 +550,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: 'Sistem tanıtım 3 • Canlı takas farkı motoru',
     shortTitle: 'Eski aracı düş, kalan farka %0 faiz gör',
     refCode: 'wa_promo_takas',
-    urlBar: 'iveco-crm.onrender.com — canlı takas & sıfır faiz motoru',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_takas',
+    urlBar: `${PUBLIC_HOST} — canlı takas & sıfır faiz motoru`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_takas`,
     caption:
       `Eski aracı satmadan sıfıra geçmek mümkün mü? Üste kalanı 10 saniyede görün\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_takas`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_takas`,
     steps: [
       {
         badge: 'Takas motoru 1 / 4 • Anında fiyattan düşen takas',
@@ -599,11 +600,11 @@ const VIDEO_SCENARIOS = [
     dayLabel: 'Sistem tanıtım 4 • Vergi kalkanı & nakit indirimi',
     shortTitle: 'Vergi yerine sıfır IVECO: canlı KDV hesabı',
     refCode: 'wa_promo_vergi',
-    urlBar: 'iveco-crm.onrender.com — Canlı %20 KDV & Nakit İndirimi Ekranı',
-    onlyLink: 'https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_vergi',
+    urlBar: `${PUBLIC_HOST} — Canlı %20 KDV & Nakit İndirimi Ekranı`,
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_vergi`,
     caption:
       `Vergi ödemek yerine filoyu yenilemek mantıklı mı? Kendi KDV hesabınızı görün\n\n` +
-      `https://iveco-crm.onrender.com/fiyat-listesi?ref=wa_promo_vergi`,
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_promo_vergi`,
     steps: [
       {
         badge: 'Vergi kalkanı 1 / 4 • Nakit indirimi + %20 KDV sayacı',
@@ -1410,7 +1411,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
       ctx.fillText('Hemen aşağıdaki linke dokunun', CANVAS_W / 2, phoneY + 958 + bounceY);
 
       ctx.font = '800 24px "Segoe UI", Inter, Arial, sans-serif';
-      ctx.fillText('iveco-crm.onrender.com/fiyat-listesi', CANVAS_W / 2, phoneY + 1012 + bounceY);
+      ctx.fillText(`${PUBLIC_HOST}/fiyat-listesi`, CANVAS_W / 2, phoneY + 1012 + bounceY);
 
       // Canlı Gezen Dokunma İmleci (Satırlardan Yeşil Link Butonuna Kayar)
       const cursorTargetY = stepLocalT < 0.55

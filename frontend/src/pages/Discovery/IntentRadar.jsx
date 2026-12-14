@@ -32,7 +32,7 @@ import {
   FiGrid,
   FiVideo
 } from 'react-icons/fi';
-import { getPublicOrigin } from '../../utils/publicUrl';
+import { getPublicOrigin, PUBLIC_ORIGIN } from '../../utils/publicUrl';
 import { downloadStyledWorkbook } from '../../utils/excelWorkbookBuilder';
 import WhatsAppGuideVideoModal from './components/WhatsAppGuideVideoModal';
 
@@ -1167,7 +1167,7 @@ export default function IntentRadar() {
     const cleanPhone = signal.phone.replace(/\D/g, '');
     const last10 = cleanPhone.slice(-10);
     const model = (signal.realModelsList && signal.realModelsList[0]) || '2026 IVECO Ticari Şasi';
-    const baseOrigin = (getPublicOrigin() || 'https://iveco-crm.onrender.com').replace(/\/$/, '');
+    const baseOrigin = (getPublicOrigin() || PUBLIC_ORIGIN).replace(/\/$/, '');
     const params = new URLSearchParams();
     if (signal.matched_customer_id) params.set('cid', String(signal.matched_customer_id));
     if (signal.company_name && !isGenericVisitorName(signal.company_name)) params.set('company', signal.company_name);

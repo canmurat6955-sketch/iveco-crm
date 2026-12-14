@@ -10,7 +10,7 @@ import {
 import { BANK_LIST } from '../../data/bankCampaigns';
 import { REGIONAL_PROSPECTS_DIRECTORY, PROSPECT_CATEGORY_TABS } from '../../data/regionalProspectsDirectory';
 import { crmApi, discoveryApi } from '../../api/client';
-import { getPublicOrigin } from '../../utils/publicUrl';
+import { getPublicOrigin, PUBLIC_ORIGIN } from '../../utils/publicUrl';
 import { openWhatsAppChat } from '../../utils/openExternal';
 import { logSent } from '../../utils/sentLog';
 import {
@@ -336,7 +336,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
 
   // Sekme 1 için üretilen Link
   const channelGeneratedLink = useMemo(() => {
-    const baseOrigin = (origin || 'https://iveco-crm.onrender.com').replace(/\/$/, '');
+    const baseOrigin = (origin || PUBLIC_ORIGIN).replace(/\/$/, '');
     const params = new URLSearchParams();
     const isEurLoanActive = enableExporterEurLoan || hookStyle === 'exporter_eur' || (selectedChannelId === 'mail_kurumsal' && mailTemplate === 'ihracat_euro');
 
@@ -963,7 +963,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
   }, [studioMode]);
 
   const buildTaxRadarCustomerLink = (target) => {
-    const baseOrigin = (origin || 'https://iveco-crm.onrender.com').replace(/\/$/, '');
+    const baseOrigin = (origin || PUBLIC_ORIGIN).replace(/\/$/, '');
     const params = new URLSearchParams();
     if (target.customerId) params.set('cid', String(target.customerId));
     if (target.name && !target.name.includes('Ziyaretçisi')) params.set('company', target.name);
@@ -1051,7 +1051,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
   };
 
   const buildAdrLink = (target) => {
-    const baseOrigin = (origin || 'https://iveco-crm.onrender.com').replace(/\/$/, '');
+    const baseOrigin = (origin || PUBLIC_ORIGIN).replace(/\/$/, '');
     const params = new URLSearchParams();
     if (target.name) params.set('company', target.name);
     if (target.contact) params.set('yetkili', target.contact);
@@ -1167,7 +1167,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
   };
 
   const handleSendMailToTarget = (target) => {
-    const baseOrigin = (origin || 'https://iveco-crm.onrender.com').replace(/\/$/, '');
+    const baseOrigin = (origin || PUBLIC_ORIGIN).replace(/\/$/, '');
     const mailParams = new URLSearchParams();
     if (target.name && !target.name.includes('Ziyaretçisi')) mailParams.set('company', target.name);
     if (Array.isArray(target.groups) && target.groups.length > 0) {
