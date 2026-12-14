@@ -851,7 +851,7 @@ export default function LoanFinanceTab({ onDirectWhatsApp, salesRep, lockedBank 
               4. 6 aya varan ödemesiz dönem (katılım finansmanı)
             </div>
             <p style={{ fontSize: '12px', color: '#94a3b8', margin: 0, lineHeight: 1.45 }}>
-              Kuveyt Türk ve Vakıf Katılım anlaşmalarımızla aracınızı hemen teslim alıp işe başlatabilir, ilk 6 ay taksit ödemeden aracın kendi gelirini üretmesini sağlayabilirsiniz.
+              Kuveyt Türk ve Albaraka Türk anlaşmalarımızla aracınızı hemen teslim alıp işe başlatabilir, ilk 6 ay taksit ödemeden aracın kendi gelirini üretmesini sağlayabilirsiniz.
             </p>
           </div>
 
