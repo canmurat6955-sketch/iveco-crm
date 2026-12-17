@@ -528,6 +528,7 @@ export default function IntentRadar() {
   const [isLinkModalOpen, setIsLinkModalOpen] = useState(false);
   const [isStatusModalOpen, setIsStatusModalOpen] = useState(false);
   const [isGuideVideoModalOpen, setIsGuideVideoModalOpen] = useState(false);
+  const [isAdVideoModalOpen, setIsAdVideoModalOpen] = useState(false);
   const [statusTemplateIdx, setStatusTemplateIdx] = useState(0);
   const [copiedStatusText, setCopiedStatusText] = useState(false);
   const [generatorModel, setGeneratorModel] = useState('Daily 35C16 Şasi');
@@ -1587,6 +1588,28 @@ export default function IntentRadar() {
           >
             <FiVideo size={15} />
             WA kılavuz videosu
+          </button>
+
+          <button
+            onClick={() => setIsAdVideoModalOpen(true)}
+            style={{
+              background: 'linear-gradient(135deg, #1e5bb8 0%, #2563eb 100%)',
+              color: '#fff',
+              border: '1px solid rgba(96, 165, 250, 0.45)',
+              borderRadius: '8px',
+              padding: '9px 14px',
+              fontWeight: 800,
+              fontSize: '13px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '7px',
+              cursor: 'pointer',
+              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.35)'
+            }}
+            title="Gerçek sistem ekranlarıyla 15 saniyelik 6 reklam videosu (Reels ve WhatsApp Durum)"
+          >
+            <FiVideo size={15} />
+            Reklam videoları (15 sn)
           </button>
 
           <button
@@ -3561,6 +3584,12 @@ export default function IntentRadar() {
       <WhatsAppGuideVideoModal
         isOpen={isGuideVideoModalOpen}
         onClose={() => setIsGuideVideoModalOpen(false)}
+      />
+      {/* 15 saniyelik reklam videoları: ayrı butondan, ayrı pencere */}
+      <WhatsAppGuideVideoModal
+        mode="reklam"
+        isOpen={isAdVideoModalOpen}
+        onClose={() => setIsAdVideoModalOpen(false)}
       />
     </div>
   );

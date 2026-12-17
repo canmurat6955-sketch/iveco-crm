@@ -41,8 +41,19 @@ const SYSTEM_IMAGE_URLS = {
   hero_daily72_tall: '/ustyapi/daily72-1.jpg',
   hero_eurocargo: '/ustyapi/eurocargo-5.jpg',
   // Kapanış kartındaki satış danışmanı fotoğrafı (yoksa baş harfli rozet çizilir)
-  sales_rep_photo: '/satis-danismani.jpg'
+  sales_rep_photo: '/satis-danismani.jpg',
+  // Reklam videoları: canlı portalın gerçek mobil ekran görüntüleri (390 px genişlik × 2,5)
+  scr_fiyat: '/promo-screens/fiyat.jpg',
+  scr_taksit: '/promo-screens/taksit.jpg',
+  scr_banka: '/promo-screens/banka.jpg',
+  scr_bar: '/promo-screens/bar.jpg',
+  scr_banka2: '/promo-screens/banka2.jpg',
+  scr_vergi: '/promo-screens/vergi.jpg',
+  logo_erc: '/logo-erc-samsun-white.png',
+  erc_plaza: '/erc-samsun-plaza.jpg'
 };
+const SCREEN_DPR = 2.5; // promo-screens görsellerinin CSS piksel başına görüntü pikseli
+const SCREEN_CSS_W = 390;
 
 // ── 12 WHATSAPP DURUM VİDEOSU (sahne ve metinler: guideVideoScripts.js) ───────────
 // ANDROID WHATSAPP DURUM KURALI:
@@ -50,6 +61,67 @@ const SYSTEM_IMAGE_URLS = {
 // kullanılırsa üstteki resimli önizleme kartı kaybolur ve video altında "...devamını oku" çıkıp link gizlenir.
 // Bu yüzden tüm senaryo metinleri tek cümle (~80 krk) + alt satırda tek başına link (~155 krk toplam) olarak sınırlandırılmıştır.
 const VIDEO_SCENARIOS = [
+  // ── 15 SANİYELİK REKLAM VİDEOLARI (gerçek sistem ekranları, Reels + WhatsApp Durum) ──
+  {
+    id: 'reklam_bayi',
+    category: 'reklam',
+    shortTitle: '1. Bayi bayi gezmeyin (15 sn)',
+    refCode: 'wa_reklam_bayi',
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_bayi`,
+    caption:
+      `IVECO’nuzu seçin, bankaları kıyaslayın, taksit ve KDV avantajınızı görün\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_bayi`
+  },
+  {
+    id: 'reklam_banka',
+    category: 'reklam',
+    shortTitle: '2. Bankalar tek ekranda (15 sn)',
+    refCode: 'wa_reklam_banka',
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_banka`,
+    caption:
+      `Anlaşmalı bankaların kampanyalarını tek ekranda kıyaslayın, planınızı seçin\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_banka`
+  },
+  {
+    id: 'reklam_taksit',
+    category: 'reklam',
+    shortTitle: '3. Taksitinizi kendiniz hesaplayın (15 sn)',
+    refCode: 'wa_reklam_taksit',
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_taksit`,
+    caption:
+      `Peşinatı ve vadeyi seçin, aylık taksitinizi anında görün\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_taksit`
+  },
+  {
+    id: 'reklam_kdv',
+    category: 'reklam',
+    shortTitle: '4. KDV avantajını keşfedin (15 sn)',
+    refCode: 'wa_reklam_kdv',
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_kdv`,
+    caption:
+      `Fiyatın yanında KDV, net maliyet ve amortisman avantajını da görün\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_kdv`
+  },
+  {
+    id: 'reklam_telefon',
+    category: 'reklam',
+    shortTitle: '5. Her şey telefonunuzda (15 sn)',
+    refCode: 'wa_reklam_telefon',
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_telefon`,
+    caption:
+      `IVECO modelleri, güncel fiyatlar, kampanyalar ve krediler telefonunuzda\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_telefon`
+  },
+  {
+    id: 'reklam_link',
+    category: 'reklam',
+    shortTitle: '6. Ortağınıza link gönderin (15 sn)',
+    refCode: 'wa_reklam_link',
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_link`,
+    caption:
+      `Aracı ortağınızla seçin; hesabı WhatsApp’tan tek dokunuşla gönderin\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_link`
+  },
   {
     id: 'kilavuz',
     shortTitle: '3 adımda aracını seç & taksit hesapla',
@@ -304,7 +376,10 @@ function drawKaraokeCaption(ctx, text, sec, wordTimes, accent) {
   ctx.restore();
 }
 
-export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
+// mode: 'durum' = WhatsApp durum videoları, 'reklam' = 15 sn reklam videoları (ayrı butondan açılır)
+export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum' }) {
+  const isAdMode = mode === 'reklam';
+  const scenarios = VIDEO_SCENARIOS.filter((sc) => (sc.category === 'reklam') === isAdMode);
   const canvasRef = useRef(null);
   const animFrameRef = useRef(null);
   const startTimeRef = useRef(null);
@@ -314,7 +389,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   const lastSpokenStepRef = useRef(-1);
   const loadedImagesRef = useRef({});
 
-  const [scenarioIdx, setScenarioIdx] = useState(8);
+  const [scenarioIdx, setScenarioIdx] = useState(isAdMode ? 0 : 8);
   const [isPlaying, setIsPlaying] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
@@ -324,7 +399,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
   const [bgMusicEnabled, setBgMusicEnabled] = useState(true);
   const [liveAudioPreview, setLiveAudioPreview] = useState(false);
 
-  const currentScenario = VIDEO_SCENARIOS[scenarioIdx] || VIDEO_SCENARIOS[0];
+  const currentScenario = scenarios[scenarioIdx] || scenarios[0];
 
   // Sistemdeki gerçek araç ve üstyapı görsellerini Canvas için belleğe yükle
   useEffect(() => {
@@ -662,6 +737,157 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         }
         ctx.restore();
       }
+    } else if (scene.type === 'screen') {
+      // GERÇEK EKRAN: telefon çerçevesinde canlı sistem görüntüsü, yavaş kaydırma + yakınlaşma + vurgu
+      const glow = ctx.createRadialGradient(W / 2, 900, 60, W / 2, 900, 900);
+      glow.addColorStop(0, step.accentBg || 'rgba(56,189,248,0.25)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+      drawPopText(ctx, scene.h1, W / 2, 260, { size: 96, progress: pop(0.05) });
+      drawPopText(ctx, scene.h2, W / 2, 366, { size: 88, color: accent, progress: pop(0.25) });
+
+      const pw = 800, ph = 1320, px = (W - pw) / 2;
+      const enter = stepIdx === 0 ? easeOutCubic(pop(0.1, 0.7)) : 1;
+      const py = 430 + (1 - enter) * 500;
+      const bezel = 22;
+      const sx = px + bezel, sy = py + bezel, sw = pw - bezel * 2, sh = ph - bezel * 2;
+      ctx.save();
+      ctx.globalAlpha = clamp01(enter * 1.5);
+      // Telefon gövdesi
+      drawRoundedRect(ctx, px, py, pw, ph, 84);
+      ctx.fillStyle = '#0b0f19';
+      ctx.shadowColor = 'rgba(0,0,0,0.6)';
+      ctx.shadowBlur = 60;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(148,163,184,0.45)';
+      ctx.stroke();
+      // Ekran
+      ctx.save();
+      drawRoundedRect(ctx, sx, sy, sw, sh, 64);
+      ctx.fillStyle = '#f1f5f9';
+      ctx.fill();
+      ctx.clip();
+      const shots = scene.shots || [];
+      const n = shots.length;
+      const slot = sceneDur / n;
+      const si = Math.min(n - 1, Math.floor(sec / slot));
+      const drawShot = (shot, local, alpha) => {
+        const img = imgs[shot.img];
+        if (!img || alpha <= 0) return;
+        const e = easeInOutQuad(clamp01(local));
+        const z = (shot.z0 ?? 1) + ((shot.z1 ?? 1) - (shot.z0 ?? 1)) * e;
+        const k = (sw / SCREEN_CSS_W) * z;
+        const viewW = SCREEN_CSS_W / z;
+        const viewH = sh / k;
+        const imgCssH = (img.naturalHeight || img.height) / SCREEN_DPR;
+        const cx = shot.cx ?? (shot.hl ? shot.hl[0] + shot.hl[2] / 2 : SCREEN_CSS_W / 2);
+        const left = Math.max(0, Math.min(SCREEN_CSS_W - viewW, cx - viewW / 2));
+        // overscroll: sayfanın en altındaki öğe altyazının altında kalmasın diye ekranın ortasına kadar kaydırılabilir
+        const maxTop = imgCssH - viewH * (shot.overscroll ? 0.5 : 1);
+        const top = Math.max(0, Math.min(maxTop, shot.top0 + (shot.top1 - shot.top0) * e));
+        ctx.save();
+        ctx.globalAlpha *= alpha;
+        ctx.drawImage(img, left * SCREEN_DPR, top * SCREEN_DPR, viewW * SCREEN_DPR, viewH * SCREEN_DPR, sx, sy, sw, sh);
+        if (shot.bar && imgs.scr_bar) {
+          const bar = imgs.scr_bar;
+          const bh = (bar.naturalHeight / bar.naturalWidth) * sw;
+          ctx.drawImage(bar, sx, sy + sh - bh, sw, bh);
+        }
+        if (shot.hl && local > 0.15) {
+          const hp = easeOutCubic(clamp01((local - 0.15) / 0.2));
+          const pulse = 0.5 + 0.5 * Math.sin(sec * 6);
+          const [hx, hy, hw, hh] = shot.hl;
+          ctx.globalAlpha *= hp;
+          drawRoundedRect(ctx, sx + (hx - left) * k - 6, sy + (hy - top) * k - 6, hw * k + 12, hh * k + 12, 22);
+          ctx.lineWidth = 7;
+          ctx.strokeStyle = accent;
+          ctx.shadowColor = accent;
+          ctx.shadowBlur = 18 + 18 * pulse;
+          ctx.stroke();
+        }
+        ctx.restore();
+      };
+      const local = (sec - si * slot) / slot;
+      drawShot(shots[si], local, 1);
+      // Bir sonraki ekrana yumuşak geçiş (son 0,3 sn)
+      const fadeLen = Math.min(0.3, slot * 0.25);
+      if (si < n - 1 && sec > (si + 1) * slot - fadeLen) {
+        drawShot(shots[si + 1], 0, (sec - ((si + 1) * slot - fadeLen)) / fadeLen);
+      }
+      ctx.restore();
+      // Kamera / hoparlör çentiği
+      drawRoundedRect(ctx, W / 2 - 70, sy + 18, 140, 34, 17);
+      ctx.fillStyle = '#0b0f19';
+      ctx.fill();
+      ctx.restore();
+    } else if (scene.type === 'endcard') {
+      // KAPANIŞ (son ~2 sn): ERC Samsun logosu + çağrı
+      const plaza = imgs.erc_plaza;
+      if (plaza) {
+        ctx.save();
+        ctx.filter = 'blur(10px)';
+        drawCoverImage(ctx, plaza, -40, -40, W + 80, H + 80, 1.06 + 0.04 * lt, 0.5, 0.5);
+        ctx.filter = 'none';
+        ctx.restore();
+      }
+      ctx.fillStyle = 'rgba(5,10,21,0.78)';
+      ctx.fillRect(0, 0, W, H);
+      const lp = easeOutBack(pop(0.05, 0.6));
+      const erc = imgs.logo_erc;
+      if (erc) {
+        const lw = 640;
+        const lh = (erc.naturalHeight / erc.naturalWidth) * lw;
+        ctx.save();
+        ctx.globalAlpha = clamp01(lp * 1.5);
+        ctx.translate(W / 2, 470);
+        ctx.scale(0.7 + 0.3 * lp, 0.7 + 0.3 * lp);
+        ctx.drawImage(erc, -lw / 2, -lh / 2, lw, lh);
+        ctx.restore();
+      }
+      const iv = imgs.logo_iveco;
+      if (iv) {
+        const ih = 62;
+        const iw = (iv.naturalWidth / iv.naturalHeight) * ih;
+        ctx.save();
+        ctx.globalAlpha = pop(0.3, 0.5);
+        ctx.drawImage(iv, (W - iw) / 2, 690, iw, ih);
+        ctx.restore();
+      }
+      drawPopText(ctx, scene.h, W / 2, 940, { size: 130, maxW: W - 120, color: accent, progress: pop(0.45, 0.55) });
+      const subP = pop(0.75, 0.45);
+      if (subP > 0) {
+        ctx.save();
+        ctx.globalAlpha = subP;
+        ctx.textAlign = 'center';
+        fitCineFont(ctx, scene.sub, 700, 50, W - 160);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.fillText(scene.sub, W / 2, 1030);
+        ctx.restore();
+      }
+      const ctaP = easeOutCubic(pop(0.9, 0.45));
+      if (ctaP > 0) {
+        const pulse = 0.5 + 0.5 * Math.sin(sec * 5);
+        const bw = W - 220, bh = 150, by = 1110 + (1 - ctaP) * 60;
+        ctx.save();
+        ctx.globalAlpha = ctaP;
+        drawRoundedRect(ctx, (W - bw) / 2, by, bw, bh, 75);
+        ctx.fillStyle = '#25d366';
+        ctx.shadowColor = `rgba(37,211,102,${0.4 + 0.3 * pulse})`;
+        ctx.shadowBlur = 30 + 30 * pulse;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.textAlign = 'center';
+        setCineFont(ctx, 900, 62);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('Linke dokunun', W / 2, by + 96);
+        setCineFont(ctx, 700, 42);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillText(`${SALES_REP.name} • ${SALES_REP.phone}`, W / 2, by + bh + 80);
+        ctx.restore();
+      }
     } else if (scene.type === 'list') {
       // LİSTE: modeller / bankalar / adımlar; sırayla belirir, aktif satır vurgulanır
       const glow = ctx.createRadialGradient(W / 2, 300, 40, W / 2, 300, 700);
@@ -840,12 +1066,13 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
 
     // Üst marka bandı + WhatsApp durum ilerleme çubukları
     const logo = imgs.logo_iveco;
-    if (logo && scene.type !== 'close') {
+    const fullBleed = scene.type === 'close' || scene.type === 'endcard';
+    if (logo && !fullBleed) {
       const lh = 40;
       const lw = (logo.naturalWidth / logo.naturalHeight) * lh;
       ctx.drawImage(logo, 50, 84, lw, lh);
     }
-    if (scene.type !== 'close') {
+    if (!fullBleed) {
       ctx.textAlign = 'right';
       setCineFont(ctx, 800, 30);
       ctx.fillStyle = 'rgba(255,255,255,0.9)';
@@ -1302,7 +1529,8 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const sampleTimes = currentScenario.timeline.starts.map(t => t + 4.4);
+    const { starts, durs } = currentScenario.timeline;
+    const sampleTimes = starts.map((t, i) => t + Math.min(4.4, durs[i] * 0.8));
 
     sampleTimes.forEach((t, idx) => {
       renderFrame(ctx, t, currentScenario);
@@ -1370,10 +1598,10 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
             </div>
             <div>
               <h2 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800 }}>
-                WhatsApp durum videoları • 12 hazır video (sesli ve hareketli)
+                {isAdMode ? `Reklam videoları • ${scenarios.length} hazır video (15 sn)` : `WhatsApp durum videoları • ${scenarios.length} hazır video (sesli ve hareketli)`}
               </h2>
               <p style={{ margin: 0, fontSize: '0.79rem', color: 'var(--text-secondary)' }}>
-                Güncel fiyat ve KDV örnekleri, gerçek IVECO araç fotoğrafları, Ahmet AI erkek spiker sesi ve takip linki
+                {isAdMode ? 'Canlı sistemin gerçek ekranları, Ahmet AI erkek spiker sesi, Reels ve WhatsApp Durum için takip linki' : 'Güncel fiyat ve KDV örnekleri, gerçek IVECO araç fotoğrafları, Ahmet AI erkek spiker sesi ve takip linki'}
               </p>
             </div>
           </div>
@@ -1396,11 +1624,12 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
         {/* ── VİDEO KATEGORİ SEKMELERİ + KOMPAKT SENARYO SEÇİCİ ─────────────── */}
         {(() => {
           const CATS = [
+            { id: 'reklam', label: 'Reklam 15 sn', hint: 'Gerçek sistem ekranlarıyla 15 saniyelik Reels / Durum reklamı', color: '#60a5fa' },
             { id: 'promo', label: 'Sistem tanıtımı', hint: 'Müşteriyi sisteme çeken hareketli tanıtımlar', color: '#34d399' },
             { id: 'guide', label: 'Kullanım kılavuzu', hint: 'Ekranı nasıl kullanacağını gösteren kısa rehber', color: '#38bdf8' },
             { id: 'campaign', label: 'Kampanya ve fiyat', hint: 'Takas, KDV, Euro, şantiye ve fiyat odaklı', color: '#fbbf24' },
           ];
-          const catOf = (sc) => (sc.category === 'promo' ? 'promo' : (sc.id === 'kilavuz' || sc.id === 'coktan_secmeli') ? 'guide' : 'campaign');
+          const catOf = (sc) => (sc.category === 'reklam' ? 'reklam' : sc.category === 'promo' ? 'promo' : (sc.id === 'kilavuz' || sc.id === 'coktan_secmeli') ? 'guide' : 'campaign');
           const activeCat = catOf(currentScenario);
           const pickScenario = (idx) => {
             setScenarioIdx(idx);
@@ -1419,9 +1648,9 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
               border: '1px solid var(--border-color)'
             }}>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                {CATS.map((c) => {
-                  const firstIdx = VIDEO_SCENARIOS.findIndex((sc) => catOf(sc) === c.id);
-                  const count = VIDEO_SCENARIOS.filter((sc) => catOf(sc) === c.id).length;
+                {CATS.filter((c) => scenarios.some((sc) => catOf(sc) === c.id)).map((c) => {
+                  const firstIdx = scenarios.findIndex((sc) => catOf(sc) === c.id);
+                  const count = scenarios.filter((sc) => catOf(sc) === c.id).length;
                   const isActive = activeCat === c.id;
                   return (
                     <button
@@ -1450,7 +1679,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose }) {
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: '6px' }}>
-                {VIDEO_SCENARIOS.map((sc, idx) => {
+                {scenarios.map((sc, idx) => {
                   if (catOf(sc) !== activeCat) return null;
                   const isSelected = scenarioIdx === idx;
                   return (

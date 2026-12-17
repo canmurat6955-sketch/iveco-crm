@@ -7,6 +7,7 @@ const VOICE_LEAD_SEC = 0.12;
 const SCENE_TAIL_SEC = 1.0;
 
 const SCENE_NAMES = ["Kanca", "Rakam", "Kanıt", "Kapanış"];
+const AD_SCENE_NAMES = ["Kanca", "Sistem ekranı", "Sistem ekranı", "Logo ve çağrı"];
 const ACCENTS = ["#f59e0b", "#38bdf8", "#4ade80", "#22c55e"];
 const ACCENT_BGS = ["rgba(245, 158, 11, 0.25)", "rgba(56, 189, 248, 0.25)", "rgba(74, 222, 128, 0.25)", "rgba(34, 197, 94, 0.25)"];
 
@@ -77,6 +78,17 @@ const SCENE_TITLES = {
     "4 fotoğraf, 15 dakikada takas fiyatı",
     "Aracınızın değeri"
   ],
+  "reklam_bayi": [
+    "Bayi bayi gezmeyin",
+    "Aracınızı seçin, bankaları kıyaslayın",
+    "Taksit ve KDV avantajı",
+    "ERC Samsun Otomotiv: bir link yeter"
+  ],
+  "reklam_banka": ["Bankaları tek tek aramayın", "Bütün bankalar tek ekranda", "Planınızı seçin, ödemenizi görün", "Finansman artık kolay"],
+  "reklam_taksit": ["Taksitinizi kendiniz hesaplayın", "Peşinat ve vade sizin seçiminiz", "Aylık ödemeniz anında hazır", "Hesap sizin elinizde"],
+  "reklam_kdv": ["Sadece fiyata bakmayın", "KDV ve net maliyet tek bakışta", "Vergi ve amortisman avantajı", "Bütün hesap tek linkte"],
+  "reklam_telefon": ["Her şey telefonunuzda", "Modeller ve güncel fiyatlar", "Kampanyalar ve finansman", "ERC Samsun cebinizde"],
+  "reklam_link": ["Ortağınızla birlikte seçin", "Hesabı WhatsApp'tan gönderin", "O da kendi telefonunda görsün", "Bir link, bütün hesap"],
   "promo_vergi_kalkani": [
     "T-Way 12 teker: 975.000 TL KDV avantajı",
     "Hangi araçta ne kadar KDV?",
@@ -88,7 +100,7 @@ const SCENE_TITLES = {
 export const buildSteps = (id) => SCENE_TITLES[id].map((title, i) => {
   const voice = VOICE[`${id}_${i + 1}`];
   return {
-    badge: `Sahne ${i + 1} / 4 • ${SCENE_NAMES[i]}`,
+    badge: `Sahne ${i + 1} / 4 • ${(id.startsWith('reklam_') ? AD_SCENE_NAMES : SCENE_NAMES)[i]}`,
     title,
     voiceover: voice.text,
     wordTimes: voice.times.map((t) => t + VOICE_LEAD_SEC),
@@ -98,7 +110,21 @@ export const buildSteps = (id) => SCENE_TITLES[id].map((title, i) => {
   };
 });
 
+// Reklam videoları (reklam_*): toplam tam 15 sn. Sahne = ses + kısa pay, kalan süre sahnelere oranla dağıtılır.
+export const AD_TOTAL_SEC = 15;
+const AD_TAIL_SEC = 0.3;
+const AD_MIN_LAST_SEC = 2.4; // son sahne (logo + çağrı) en az ~2 sn ekranda kalsın
+
 export const buildTimeline = (id) => {
+  if (id.startsWith('reklam_')) {
+    const need = [1, 2, 3, 4].map((n) => VOICE[`${id}_${n}`].dur + VOICE_LEAD_SEC + AD_TAIL_SEC);
+    need[3] = Math.max(need[3], AD_MIN_LAST_SEC);
+    const sum = need.reduce((a, b) => a + b, 0);
+    const k = AD_TOTAL_SEC / sum;
+    const durs = need.map((d) => d * k);
+    const starts = durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
+    return { durs, starts, total: AD_TOTAL_SEC };
+  }
   const durs = [1, 2, 3, 4].map((n) => Math.max(MIN_SCENE_SEC, VOICE[`${id}_${n}`].dur + VOICE_LEAD_SEC + SCENE_TAIL_SEC));
   const starts = durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
   return { durs, starts, total: starts[3] + durs[3] };
@@ -118,13 +144,98 @@ export const locateScene = (timeline, t) => {
 // kampanya fiyatı, peşin örneklerde nakit fiyat kullanılır; KDV = KDV dahil fiyat / 6.
 // Sahne tipleri: hook | slider | stat | list | calc | close
 const KDV_NOTE = 'KDV mükellefi işletmeler için örnek hesap';
+// Reklam sahneleri: "screen" = gerçek sistem ekran görüntüsü telefon çerçevesinde kayar/yakınlaşır.
+// shots: aynı sahnede sırayla gösterilen ekranlar. top0/top1: ekranın üst kenarı (390 px genişlikteki
+// mobil sayfanın CSS pikseli, kırpılmış görselin başına göre), z0/z1: yakınlaşma (1'e yakın tutun: yazılar kenardan kesilmesin), hl: vurgulanan alan [x, y, w, h].
+// Görseller canlı portaldan alınmış ekranlardır (public/promo-screens); fiyat değişirse yeniden alınmalı.
 export const CINE_SCENES = {
+  reklam_bayi: [
+    { type: 'screen', h1: 'Bayi bayi', h2: 'gezmeyin', shots: [
+      { img: 'scr_fiyat', top0: 0, top1: 60, z0: 1, z1: 1.03, cx: 195, bar: true }
+    ] },
+    { type: 'screen', h1: 'Aracınızı seçin,', h2: 'bankaları kıyaslayın', shots: [
+      { img: 'scr_fiyat', top0: 440, top1: 470, z0: 1, z1: 1.03, cx: 195, bar: true, hl: [12, 540, 176, 92] },
+      { img: 'scr_banka', top0: 1320, top1: 1480, z0: 1, z1: 1.03, cx: 195 }
+    ] },
+    { type: 'screen', h1: 'Taksit ve KDV', h2: 'anında karşınızda', shots: [
+      { img: 'scr_taksit', top0: 250, top1: 300, z0: 1, z1: 1.03, cx: 195, hl: [14, 482, 362, 42] },
+      { img: 'scr_fiyat', top0: 1400, top1: 1440, z0: 1, z1: 1.03, cx: 195, bar: true, hl: [14, 1476, 362, 110] }
+    ] },
+    { type: 'endcard', h: 'Bir link yeter!', sub: 'Fiyat, banka ve taksit tek ekranda' }
+  ],
   promo_canli_sistem: [
     { type: 'hook', photo: 'hero_daily35_front', focusX: 0.1, chip: '2026 IVECO • Canlı fiyat', line1: 'Bayi bayi', line2: 'gezmeyin', sub: 'Sıfır IVECO’nun fiyatı cebinizde' },
     { type: 'slider', photo: 'hero_daily72_box', focusX: 0.35, h1: 'Peşinatı kaydır,', h2: 'taksit anında çıksın', label: 'Peşinat', from: 500000, to: 1000000, round: 10000, suffix: ' TL',
       rows: [{ label: 'İlk 6 ay', value: '0 TL' }, { label: 'Sonra 24 ay', value: '93.903 TL/ay' }] },
     { type: 'calc', h1: 'Daily 7 ton', h2: 'KDV avantajı', rows: [{ label: 'Fiyat (KDV dahil)', value: 2390000 }, { label: 'İndirilecek KDV', value: -398333 }], result: { label: 'KDV hariç maliyet', value: 1991667 }, note: KDV_NOTE },
     { type: 'close', byLink: true, keyword: 'Fiyat', sub: 'kendi hesabınızı 30 saniyede yapın', photo: 'hero_daily35_box' }
+  ],
+  reklam_banka: [
+    { type: 'screen', h1: 'Bankaları', h2: 'tek tek aramayın', shots: [
+      { img: 'scr_banka', top0: 0, top1: 40, z0: 1, z1: 1.03 }
+    ] },
+    { type: 'screen', h1: 'Bütün bankalar', h2: 'tek ekranda', shots: [
+      { img: 'scr_banka', top0: 1290, top1: 1560, z0: 1, z1: 1 },
+      { img: 'scr_banka2', top0: 40, top1: 70, z0: 1, z1: 1.03, hl: [14, 84, 362, 92] }
+    ] },
+    { type: 'screen', h1: 'Planınızı seçin,', h2: 'ödemenizi görün', shots: [
+      { img: 'scr_banka', top0: 420, top1: 470, z0: 1, z1: 1.03, hl: [14, 846, 352, 72] },
+      { img: 'scr_banka2', top0: 760, top1: 790, z0: 1, z1: 1.03, hl: [20, 862, 340, 100] }
+    ] },
+    { type: 'endcard', h: 'Finansman artık kolay', sub: 'Banka kampanyaları tek ekranda' }
+  ],
+  reklam_taksit: [
+    { type: 'screen', h1: 'Taksitinizi', h2: 'kendiniz hesaplayın', shots: [
+      { img: 'scr_fiyat', top0: 1380, top1: 1420, z0: 1, z1: 1.03, bar: true, hl: [14, 1468, 362, 50] }
+    ] },
+    { type: 'screen', h1: 'Peşinat ve vade', h2: 'sizin seçiminiz', shots: [
+      { img: 'scr_taksit', top0: 0, top1: 0, z0: 1, z1: 1.03, hl: [14, 92, 362, 150] },
+      { img: 'scr_taksit', top0: 0, top1: 0, z0: 1.03, z1: 1.05, hl: [14, 298, 362, 62] }
+    ] },
+    { type: 'screen', h1: 'Aylık ödemeniz', h2: 'anında hazır', shots: [
+      { img: 'scr_taksit', top0: 0, top1: 0, z0: 1, z1: 1.04, hl: [14, 482, 362, 42] }
+    ] },
+    { type: 'endcard', h: 'Hesap sizin elinizde', sub: 'Peşinat, vade ve aylık taksit' }
+  ],
+  reklam_kdv: [
+    { type: 'screen', h1: 'Sadece fiyata', h2: 'bakmayın', shots: [
+      { img: 'scr_fiyat', top0: 1380, top1: 1410, z0: 1, z1: 1.03, bar: true, hl: [14, 1468, 362, 50] }
+    ] },
+    { type: 'screen', h1: 'KDV ve net maliyet', h2: 'tek bakışta', shots: [
+      { img: 'scr_fiyat', top0: 1410, top1: 1430, z0: 1, z1: 1.04, bar: true, hl: [14, 1520, 362, 78] }
+    ] },
+    { type: 'screen', h1: 'Vergi ve amortisman', h2: 'avantajınızı görün', shots: [
+      { img: 'scr_vergi', top0: 30, top1: 60, z0: 1, z1: 1.03, hl: [30, 140, 340, 165] },
+      { img: 'scr_vergi', top0: 250, top1: 280, z0: 1, z1: 1.03, hl: [30, 318, 340, 148] }
+    ] },
+    { type: 'endcard', h: 'Bütün hesap tek linkte', sub: 'Fiyat, KDV ve net maliyet' }
+  ],
+  reklam_telefon: [
+    { type: 'screen', h1: 'Her şey', h2: 'telefonunuzda', shots: [
+      { img: 'scr_fiyat', top0: 0, top1: 60, z0: 1, z1: 1.03, bar: true }
+    ] },
+    { type: 'screen', h1: 'Modeller ve', h2: 'güncel fiyatlar', shots: [
+      { img: 'scr_fiyat', top0: 440, top1: 500, z0: 1, z1: 1.02, bar: true },
+      { img: 'scr_fiyat', top0: 1390, top1: 1420, z0: 1, z1: 1.03, bar: true, hl: [14, 1468, 362, 50] }
+    ] },
+    { type: 'screen', h1: 'Kampanyalar ve', h2: 'finansman', shots: [
+      { img: 'scr_fiyat', top0: 200, top1: 230, z0: 1, z1: 1.03, bar: true, hl: [10, 302, 370, 90] },
+      { img: 'scr_banka', top0: 420, top1: 470, z0: 1, z1: 1.03 }
+    ] },
+    { type: 'endcard', h: 'Her şey telefonunuzda', sub: 'Modeller, fiyatlar, kampanyalar' }
+  ],
+  reklam_link: [
+    { type: 'screen', h1: 'Ortağınızla', h2: 'birlikte seçin', shots: [
+      { img: 'scr_fiyat', top0: 440, top1: 470, z0: 1, z1: 1.03, bar: true, hl: [12, 540, 176, 92] }
+    ] },
+    { type: 'screen', h1: 'Hesabı WhatsApp’tan', h2: 'tek dokunuşla gönderin', shots: [
+      { img: 'scr_taksit', top0: 200, top1: 290, z0: 1, z1: 1.04, overscroll: true, hl: [18, 590, 354, 58] }
+    ] },
+    { type: 'screen', h1: 'O da kendi', h2: 'telefonunda görsün', shots: [
+      { img: 'scr_fiyat', top0: 1390, top1: 1420, z0: 1, z1: 1.03, bar: true, hl: [14, 1468, 362, 130] },
+      { img: 'scr_banka', top0: 1290, top1: 1500, z0: 1, z1: 1 }
+    ] },
+    { type: 'endcard', h: 'Bir link, bütün hesap', sub: 'Ortağınıza ve muhasebecinize gönderin' }
   ],
   kilavuz: [
     { type: 'hook', photo: 'hero_daily35_box', focusX: 0.1, chip: 'Telefondan • Kayıt yok', line1: '3 dokunuş,', line2: 'taksit hazır', sub: 'Daily, Eurocargo, S-Way ve T-Way tek ekranda' },
