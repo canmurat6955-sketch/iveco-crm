@@ -96,18 +96,20 @@ class CRMService:
         # Araç Odaklı Satış Zekâsı Filtreleri
         if filters.vehicle_group or filters.model_code or filters.interest_level or filters.purchase_timeframe:
             from app.modules.vehicles.models import CustomerVehicleInterest, VehicleMaster
-            query = query.join(CustomerVehicleInterest, Customer.id == CustomerVehicleInterest.customer_id)
+            # JOIN + DISTINCT yerine alt sorgu: Postgres'te DISTINCT, select listesinde olmayan
+            # ORDER BY ifadesiyle (stage_priority) birlikte hata veriyordu (500).
+            sub = self.db.query(CustomerVehicleInterest.customer_id)
             if filters.vehicle_group or filters.model_code:
-                query = query.join(VehicleMaster, CustomerVehicleInterest.vehicle_id == VehicleMaster.id)
+                sub = sub.join(VehicleMaster, CustomerVehicleInterest.vehicle_id == VehicleMaster.id)
                 if filters.vehicle_group:
-                    query = query.filter(VehicleMaster.vehicle_group == filters.vehicle_group)
+                    sub = sub.filter(VehicleMaster.vehicle_group == filters.vehicle_group)
                 if filters.model_code:
-                    query = query.filter(VehicleMaster.model_code.ilike(f"%{filters.model_code}%"))
+                    sub = sub.filter(VehicleMaster.model_code.ilike(f"%{filters.model_code}%"))
             if filters.interest_level:
-                query = query.filter(CustomerVehicleInterest.interest_level == filters.interest_level)
+                sub = sub.filter(CustomerVehicleInterest.interest_level == filters.interest_level)
             if filters.purchase_timeframe:
-                query = query.filter(CustomerVehicleInterest.purchase_timeframe == filters.purchase_timeframe)
-            query = query.distinct()
+                sub = sub.filter(CustomerVehicleInterest.purchase_timeframe == filters.purchase_timeframe)
+            query = query.filter(Customer.id.in_(sub))
 
         total = query.count()
         sort_col = getattr(Customer, filters.sort_by, Customer.created_at)
