@@ -717,3 +717,60 @@ def reject_agent_task(
     ))
     db.commit()
     return {"id": task.id, "status": task.status}
+
+
+# ── Reklam videoları için tonlamalı spiker sesi (Gemini TTS) ──────────────────
+# Anahtar sunucuda kalır; istemci sadece metni gönderir, WAV (24 kHz mono) alır.
+TTS_DEFAULT_MODEL = "gemini-2.5-flash-preview-tts"
+TTS_DEFAULT_STYLE = (
+    "Aşağıdaki cümleyi bir IVECO ticari araç reklamı için Türkçe seslendir. "
+    "Doğal, sıcak ve güven veren bir erkek sesi kullan; abartılı spiker tonu olmasın. "
+    "Anlamlı kelimeleri hafifçe vurgula, cümle sonunu kendinden emin bitir. "
+    "Sadece cümleyi oku, başka bir şey söyleme:\n"
+)
+
+
+@router.post("/tts")
+def synthesize_ad_voice(body: dict, current_user=Depends(get_current_user)):
+    import base64
+    import re
+    import struct
+    import httpx
+
+    text = str(body.get("text") or "").strip()
+    if not text or len(text) > 400:
+        raise HTTPException(status_code=400, detail="Metin 1-400 karakter olmalı")
+    style = str(body.get("style") or TTS_DEFAULT_STYLE)[:800]
+    voice = str(body.get("voice") or "Charon")
+    model = str(body.get("model") or TTS_DEFAULT_MODEL)
+    if not re.fullmatch(r"[A-Za-z]{3,20}", voice) or not re.fullmatch(r"gemini-[\w.-]{3,60}", model):
+        raise HTTPException(status_code=400, detail="Geçersiz ses veya model adı")
+    api_key = (settings.GEMINI_API_KEY or "").strip()
+    if not api_key:
+        raise HTTPException(status_code=503, detail="GEMINI_API_KEY sunucuda tanımlı değil")
+
+    payload = {
+        "contents": [{"parts": [{"text": style + text}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
+        },
+    }
+    try:
+        r = httpx.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            json=payload, headers={"x-goog-api-key": api_key}, timeout=90,
+        )
+    except httpx.HTTPError as e:
+        raise HTTPException(status_code=502, detail=f"Gemini'ye ulaşılamadı: {type(e).__name__}")
+    if r.status_code != 200:
+        raise HTTPException(status_code=502, detail=f"Gemini TTS hata {r.status_code}: {r.text[:300]}")
+    try:
+        pcm = base64.b64decode(r.json()["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+    except Exception:
+        raise HTTPException(status_code=502, detail="Gemini ses döndürmedi")
+    rate = 24000
+    wav = (b"RIFF" + struct.pack("<I", 36 + len(pcm)) + b"WAVEfmt "
+           + struct.pack("<IHHIIHH", 16, 1, 1, rate, rate * 2, 2, 16)
+           + b"data" + struct.pack("<I", len(pcm)) + pcm)
+    return {"audio_b64": base64.b64encode(wav).decode(), "sample_rate": rate, "model": model, "voice": voice}
