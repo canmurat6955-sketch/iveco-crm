@@ -335,7 +335,7 @@ const STEP_GRID_MOBILE_CSS = `
 }
 `;
 
-export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], allowedModelIds = null, partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery, onLeavePhone, knownPhone = '' }) {
+export default function PricingCatalogTab({ initialSector = '', allowedGroups = [], allowedModelIds = null, partnerProtocol = null, lockedBank = null, onSelectVehicle, onOpenLoanTab, onDirectWhatsApp, onTrackFootprint, salesRep, onFocusVehicleChange, onOpenBodyworkGallery, onLeavePhone, onOpenKvkk, knownPhone = '' }) {
   const hasGroupRestriction = Array.isArray(allowedGroups) && allowedGroups.length > 0;
   // Katılım bankası linkinde (Kuveyt Türk / Albaraka) "faiz" değil "kâr payı" yazılır.
   const isParticipationBank = !!lockedBank && ['kuveyt_turk', 'albaraka'].includes(lockedBank.id);
@@ -1265,7 +1265,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                         <span style={{ fontSize: '12px', fontWeight: 800, color: uploaded ? '#34d399' : '#f8fafc' }}>
                           {slot.icon} {slot.label}
                         </span>
-                        {uploaded && <span style={{ fontSize: '11px', color: '#10b981', fontWeight: 900 }}></span>}
+                        {uploaded && <span style={{ fontSize: '11px', color: '#10b981', fontWeight: 900, display: 'inline-flex', alignItems: 'center' }}><FiCheck size={13} /></span>}
                       </div>
                       <div style={{ fontSize: '11px', color: '#94a3b8' }}>
                         {slot.desc}
@@ -1434,6 +1434,27 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                 </button>
               </div>
             </div>
+            {typeof onOpenKvkk === 'function' && (
+              <div style={{ fontSize: '10.5px', color: '#94a3b8', textAlign: 'right', marginTop: '4px' }}>
+                Paylaşılan araç ve iletişim bilgileri yalnızca takas ön değerlemesi için işlenir.{' '}
+                <button
+                  type="button"
+                  onClick={onOpenKvkk}
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    padding: 0,
+                    color: '#38bdf8',
+                    fontSize: '10.5px',
+                    fontWeight: 700,
+                    textDecoration: 'underline',
+                    cursor: 'pointer'
+                  }}
+                >
+                  KVKK aydınlatma metni
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -2943,8 +2964,26 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             </form>
                           )}
                           {!sent && (
-                            <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 600 }}>
-                              Numaranız yalnızca bu fiyat teklifi için kullanılır.
+                            <div style={{ fontSize: '10px', color: '#94a3b8', fontWeight: 600, lineHeight: 1.35 }}>
+                              Numaranız yalnızca bu fiyat teklifi için kullanılır.{' '}
+                              {typeof onOpenKvkk === 'function' && (
+                                <button
+                                  type="button"
+                                  onClick={onOpenKvkk}
+                                  style={{
+                                    background: 'transparent',
+                                    border: 'none',
+                                    padding: 0,
+                                    color: '#38bdf8',
+                                    fontSize: '10px',
+                                    fontWeight: 700,
+                                    textDecoration: 'underline',
+                                    cursor: 'pointer'
+                                  }}
+                                >
+                                  KVKK aydınlatma metni
+                                </button>
+                              )}
                             </div>
                           )}
                         </div>

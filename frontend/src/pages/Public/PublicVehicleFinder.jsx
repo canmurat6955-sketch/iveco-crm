@@ -900,6 +900,7 @@ export default function PublicVehicleFinder() {
 
   // Ortağa / Muhasebeciye Tüm Hesabı WhatsApp'tan Gönderme Penceresi
   const [partnerShareModal, setPartnerShareModal] = useState(null);
+  const [showKvkkModal, setShowKvkkModal] = useState(false);
   const [partnerTargetPhone, setPartnerTargetPhone] = useState(() => {
     if (typeof window === 'undefined') return '';
     try {
@@ -3204,6 +3205,7 @@ ${sig}`
             salesRep={SALES_REP}
             onFocusVehicleChange={(f) => { catalogFocusRef.current = f; }}
             knownPhone={quickPhoneUnlocked ? customerPhone : ''}
+            onOpenKvkk={() => setShowKvkkModal(true)}
             onLeavePhone={(phone, vehicleLabel) => handleQuickPhoneIdentify(
               phone,
               '',
@@ -3926,7 +3928,7 @@ ${sig}`
                                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                   {bank.icon} {bank.shortName}
                                 </span>
-                                {isSelected && <span style={{ color: '#4ade80' }}></span>}
+                                {isSelected && <span style={{ color: '#4ade80', display: 'inline-flex', alignItems: 'center', flexShrink: 0 }}><FiCheck size={13} /></span>}
                               </button>
                             );
                           })}
@@ -4751,7 +4753,7 @@ ${sig}`
                     {/* WhatsApp Saati & Mavi Tık */}
                     <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: '3px', marginTop: '4px', fontSize: '11px', color: '#8696a0' }}>
                       <span>20:25</span>
-                      <span style={{ color: '#53bdeb', fontWeight: 800 }}></span>
+                      <span style={{ color: '#53bdeb', fontWeight: 800 }}>✓✓</span>
                     </div>
                   </div>
 
@@ -4868,6 +4870,25 @@ ${sig}`
         <p style={{ margin: 0, color: '#94a3b8', fontSize: '11px' }}>
           Bu ekrandaki fiyatlar ve kredi hesaplamaları bilgilendirme amaçlıdır. Kesin proforma fatura ve teslimat tarihi için Satış Sorumlusu Can Murat (0544 622 59 31) ile iletişime geçebilirsiniz.
         </p>
+        <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px solid rgba(148, 163, 184, 0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '8px' }}>
+          <button
+            type="button"
+            onClick={() => setShowKvkkModal(true)}
+            style={{
+              background: 'transparent',
+              border: 'none',
+              padding: '2px 4px',
+              color: '#38bdf8',
+              fontSize: '11px',
+              fontWeight: 700,
+              textDecoration: 'underline',
+              textUnderlineOffset: '2px',
+              cursor: 'pointer'
+            }}
+          >
+            6698 sayılı KVKK aydınlatma metni ve gizlilik bilgilendirmesi
+          </button>
+        </div>
       </div>
 
       {/* ── MOBİL SABİT HIZLI İLETİŞİM BARI (TEK BAR: ÜST ÜSTE BİNMEZ, NET 2 BUTON) ── */}
@@ -5013,18 +5034,23 @@ ${sig}`
               <button
                 type="button"
                 onClick={() => setPartnerShareModal(null)}
+                aria-label="Kapat"
                 style={{
                   background: 'rgba(255,255,255,0.1)',
                   border: 'none',
                   color: '#cbd5e1',
                   borderRadius: '8px',
                   padding: '6px 10px',
-                  fontSize: '13px',
-                  fontWeight: 900,
-                  cursor: 'pointer'
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  flexShrink: 0
                 }}
               >
-                
+                <FiX size={15} /> Kapat
               </button>
             </div>
 
@@ -5188,6 +5214,124 @@ ${sig}`
                   resize: 'vertical'
                 }}
               />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── 6698 SAYILI KVKK AYDINLATMA METNİ PENCERESİ ── */}
+      {showKvkkModal && (
+        <div
+          onClick={() => setShowKvkkModal(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 10060,
+            background: 'rgba(2, 6, 23, 0.82)',
+            backdropFilter: 'blur(5px)',
+            WebkitBackdropFilter: 'blur(5px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '12px'
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '640px',
+              maxHeight: '88dvh',
+              overflowY: 'auto',
+              WebkitOverflowScrolling: 'touch',
+              background: 'linear-gradient(165deg, #0f172a 0%, #172554 100%)',
+              border: '1.5px solid rgba(56, 189, 248, 0.45)',
+              borderRadius: '12px',
+              padding: isMobileView ? '16px' : '22px',
+              boxShadow: '0 20px 50px rgba(0, 0, 0, 0.7)',
+              color: '#f8fafc',
+              textAlign: 'left',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px'
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', borderBottom: '1px solid rgba(148, 163, 184, 0.2)', paddingBottom: '10px' }}>
+              <div>
+                <div style={{ fontSize: '11px', fontWeight: 800, color: '#38bdf8' }}>
+                  6698 sayılı Kişisel Verilerin Korunması Kanunu
+                </div>
+                <h3 style={{ margin: '2px 0 0', fontSize: isMobileView ? '1rem' : '1.12rem', fontWeight: 900, color: '#ffffff' }}>
+                  Kişisel verilerin işlenmesine ilişkin aydınlatma metni
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowKvkkModal(false)}
+                aria-label="Kapat"
+                style={{
+                  background: 'rgba(255,255,255,0.1)',
+                  border: 'none',
+                  color: '#cbd5e1',
+                  borderRadius: '8px',
+                  padding: '6px 10px',
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px',
+                  flexShrink: 0
+                }}
+              >
+                <FiX size={15} /> Kapat
+              </button>
+            </div>
+
+            <div style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.55, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div>
+                <strong style={{ color: '#f8fafc' }}>1. Veri sorumlusu:</strong> 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla <strong>ERC Samsun Otomotiv San. ve Tic. A.Ş.</strong> (Atatürk Bulvarı No:122/3, Çarşamba / Samsun • Tel: {SALES_REP.phoneDisplay} • E-posta: {SALES_REP.email}) tarafından aşağıda açıklanan kapsamda işlenmektedir.
+              </div>
+
+              <div>
+                <strong style={{ color: '#f8fafc' }}>2. İşlenen kişisel veriler ve işleme amaçları:</strong>
+                <ul style={{ margin: '4px 0 0', paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                  <li><strong>İletişim ve talep bilgileri</strong> (tarafınızca paylaşılması halinde cep telefonu numarası, ad-soyad, firma unvanı): talep ettiğiniz ticari araç fiyat teklifinin, özel iskonto çalışmasının, kredi/kâr payı ödeme planının ve proforma faturanın hazırlanarak tarafınıza iletilmesi.</li>
+                  <li><strong>Takas araç bilgileri</strong> (tarafınızca yüklenmesi halinde araç fotoğrafları, km ve ruhsat bilgileri): takas ön değerleme hesabının yapılması.</li>
+                  <li><strong>İşlem güvenliği ve portal kullanım kayıtları</strong> (IP adresi, cihaz/tarayıcı bilgisi, incelenen araç ve finansman seçenekleri): bilgi güvenliğinin sağlanması, sistemin kötüye kullanımının önlenmesi ve talebinize uygun araç/finansman seçeneğinin hazırlanması.</li>
+                </ul>
+              </div>
+
+              <div>
+                <strong style={{ color: '#f8fafc' }}>3. Hukuki sebep ve toplama yöntemi:</strong> Kişisel verileriniz bu dijital fiyat ve finansman portalı üzerinden elektronik ortamda; KVKK Madde 5/2-(c) kapsamında <em>“bir sözleşmenin kurulması veya ifasıyla doğrudan doğruya ilgili olması”</em> (teklif ve satış öncesi hazırlık talebiniz), Madde 5/2-(ç) hukuki yükümlülük ve Madde 5/2-(f) temel hak ve özgürlüklerinize zarar vermemek kaydıyla veri sorumlusunun meşru menfaati hukuki sebeplerine dayanılarak işlenmektedir.
+              </div>
+
+              <div>
+                <strong style={{ color: '#f8fafc' }}>4. Kişisel verilerin aktarılması:</strong> Kişisel verileriniz üçüncü kişilere pazarlama amacıyla satılmaz veya devredilmez. Yalnızca finansman/kredi talebiniz olması halinde anlaşmalı banka ve katılım bankası iş ortaklarıyla, üstyapı talebiniz halinde yetkili üstyapı çözüm ortaklarıyla ve güvenli bulut barındırma/yazılım altyapısı sağlayıcılarıyla KVKK Madde 8 ve Madde 9 hükümlerine uygun teknik ve idari tedbirler alınarak sınırlı biçimde paylaşılabilir.
+              </div>
+
+              <div>
+                <strong style={{ color: '#f8fafc' }}>5. KVKK Madde 11 kapsamındaki haklarınız:</strong> Kişisel verilerinizin işlenip işlenmediğini öğrenme, işlenmişse bilgi talep etme, eksik/yanlış işlenmişse düzeltilmesini isteme, KVKK Madde 7 çerçevesinde silinmesini veya yok edilmesini talep etme ve bilgilendirme iletişimini dilediğiniz an ücretsiz durdurma haklarına sahipsiniz. Taleplerinizi <strong>{SALES_REP.email}</strong> e-posta adresine veya yazılı olarak şirket adresimize iletebilirsiniz.
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '6px', borderTop: '1px solid rgba(148, 163, 184, 0.2)' }}>
+              <button
+                type="button"
+                onClick={() => setShowKvkkModal(false)}
+                style={{
+                  background: 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: '8px',
+                  padding: '9px 18px',
+                  fontSize: '12.5px',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                Anladım, kapat
+              </button>
             </div>
           </div>
         </div>
