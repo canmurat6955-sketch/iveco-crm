@@ -641,6 +641,173 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
       );
     }
 
+    // KİŞİYE ÖZEL VIP MÜŞTERİ LİNKİ (wa_ozel): 3 Üslup (friendly / new_lead / corporate) × Tüm Mesaj Kancaları
+    if (selectedChannelId === 'wa_ozel') {
+      const cleanComp = vipCompanyName.trim();
+      const targetTitle = cleanComp || 'Değerli müşterimiz';
+      const friendlyPrefix = cleanComp ? `${cleanComp} — ` : '';
+      const stdGreet = cleanComp ? `Sayın ${cleanComp}, merhaba.` : 'Merhaba, hayırlı işler.';
+      const corpGreet = `Sayın ${targetTitle} yönetimi,`;
+
+      if (hookStyle === 'exporter_eur') {
+        if (vipTone === 'friendly') {
+          return (
+            `${friendlyPrefix}Abi merhaba, hayırlı işler.\n\n` +
+            `Döviz gelirin varsa ticari aracı 32 sayılı karar kapsamında Euro kredisiyle alabiliyorsun. Kuveyt Türk'te %0 kâr payı veya 6 ay ödemesiz seçenek; Garanti BBVA, Albaraka ve DenizBank'ta 12-60 ay Euro taksitleri var${discountShortNote}. Model bazında Euro taksitlerini kendin görebileceğin sayfayı aşağıya bıraktım:\n\n` +
+            discountLine +
+            `${link}\n\n` +
+            sig
+          );
+        }
+        if (vipTone === 'corporate') {
+          return (
+            `${corpGreet}\n\n` +
+            `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+            `İhracat ve döviz gelirli filo yatırımlarınız için 32 sayılı karar kapsamında Kuveyt Türk (%0 kâr payı veya 6 ay ödemesiz) ile Garanti BBVA, Albaraka ve DenizBank (12-60 ay) Euro finansman tablosunu ve %20 KDV / 1. yıl tam amortisman şasi faturası özetini hazırladım${discountShortNote}:\n\n` +
+            discountLine +
+            `${link}\n\n` +
+            `Saygılarımla,\n` +
+            sig
+          );
+        }
+        return (
+          `${stdGreet}\n\n` +
+          `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+          `Döviz geliri olan firmalar 32 sayılı karar kapsamında ticari aracı Euro kredisiyle alabiliyor. Kuveyt Türk'te %0 kâr payı veya 6 ay ödemesiz seçenek var; Garanti BBVA, Albaraka ve DenizBank'ta 12-60 ay Euro paketleri mevcut${discountShortNote}. Model bazında Euro taksitlerini aşağıdaki sayfada görebilirsiniz.\n\n` +
+          discountLine +
+          `${link}\n\n` +
+          sig
+        );
+      }
+
+      if (hookStyle === 'curiosity_short') {
+        if (vipTone === 'friendly') {
+          return (
+            `${friendlyPrefix}Abi merhaba, hayırlı işler.\n\n` +
+            `Telefonla bölmek istemedim. Elindeki aracı takasa düşüp kalan taksiti${isEurLoanActive ? ' (istersen Euro krediyle)' : ''} ve 2026 fiyatlarını kendin görebileceğin bir sayfa hazırladım${discountShortNote}. Lazım olunca bakarsın:\n\n` +
+            `${link}\n\n` +
+            sig
+          );
+        }
+        if (vipTone === 'corporate') {
+          return (
+            `${corpGreet}\n\n` +
+            `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Filo yenileme ve vergi planlamanız kapsamında; %20 KDV mahsubu, 1. yıl tam amortisman (üstyapıyı beklemeden şasi faturası) ve 2026 kredi${isEurLoanActive ? ' / Euro finansman' : ''} tablosunu firmanız için tek sayfada hazırladım${discountShortNote}:\n\n` +
+            `${link}\n\n` +
+            `Saygılarımla,\n` +
+            sig
+          );
+        }
+        return (
+          `${stdGreet}\n\n` +
+          `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Firmanız için 2026 model fiyat listemizi, banka kredi seçeneklerini${isEurLoanActive ? ' (Euro kredisi dahil)' : ''} ve takaslı taksit hesaplamasını tek ekranda inceleyebileceğiniz bir sayfa hazırladım${discountShortNote}:\n\n` +
+          `${link}\n\n` +
+          sig
+        );
+      }
+
+      if (hookStyle === 'tradein_hook') {
+        if (vipTone === 'friendly') {
+          return (
+            `${friendlyPrefix}Abi merhaba, hayırlı işler.\n\n` +
+            `Elindeki aracı takasa versen kaça sayılır, üstüne 1 milyon TL 12 ay %0 faizle ayda ne ödersin diye kendin hesaplayabileceğin bir sayfa hazırladım${discountShortNote}.\n\n` +
+            eurBonusLine +
+            `İstersen aracın 4 fotoğrafını (dış, iç, KM, ruhsat) sayfadan gönder, 15 dakikada takas ön fiyatı vereyim:\n\n` +
+            `${link}\n\n` +
+            sig
+          );
+        }
+        if (vipTone === 'corporate') {
+          return (
+            `${corpGreet}\n\n` +
+            `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Filonuzdaki mevcut araçların takas mahsubu sonrasında kalan tutar için kredi ödeme planını ve %20 KDV + 1. yıl tam amortisman vergi kalkanı hesabını aşağıdaki sayfada inceleyebilirsiniz${discountShortNote}.\n\n` +
+            eurBonusLine +
+            `Araçlarınızın 4 fotoğrafını iletmeniz halinde 15 dakika içinde kurumsal takas ön değerlemesi sunuyoruz:\n\n` +
+            `${link}\n\n` +
+            `Saygılarımla,\n` +
+            sig
+          );
+        }
+        return (
+          `${stdGreet}\n\n` +
+          `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Mevcut aracınızı takasa vererek 1 milyon TL'ye 12 ay %0 faizle kalan aylık taksiti hesaplayabileceğiniz sayfamızı paylaşıyorum${discountShortNote}.\n\n` +
+          eurBonusLine +
+          `Aracınızın 4 fotoğrafını gönderirseniz 15 dakika içinde takas ön fiyatı iletiyoruz:\n\n` +
+          `${link}\n\n` +
+          sig
+        );
+      }
+
+      if (hookStyle === 'tax_hook') {
+        if (vipTone === 'friendly') {
+          return (
+            `${friendlyPrefix}Abi merhaba, hayırlı işler.\n\n` +
+            `Vergi ödemek yerine aracı yenilemeyi düşünürsen kasa sırasını beklemeden şasi faturanı hemen kesebiliyoruz; faturadaki %20 KDV'nin tamamını ve 1. yıl tam amortismanı vergiden düşebiliyorsun${discountShortNote}.\n\n` +
+            eurBonusLine +
+            `Araç kartındaki "Teknik & KDV Detayı" kısmından kendi hesabını görüp muhasebecine gönderebilirsin:\n\n` +
+            `${link}\n\n` +
+            sig
+          );
+        }
+        if (vipTone === 'corporate') {
+          return (
+            `${corpGreet}\n\n` +
+            `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+            `Filo yenileme ve vergi planlamanız kapsamında ticari şasi alımlarındaki üç temel avantajı firmanız için tek sayfada topladım${discountShortNote}:\n` +
+            `- Faturadaki %20 KDV'nin tamamı ödenecek KDV'den tek seferde mahsup edilir.\n` +
+            `- Ticari araçta kıst amortisman sınırı olmaksızın 1. yıl %20 tam amortisman gider yazılır.\n` +
+            `- Üstyapı imalatını beklemeden şasi faturası hemen kesilebilir; 1.000.000 TL 12 ay %0 faiz geçerlidir.\n\n` +
+            eurBonusLine +
+            `${link}\n\n` +
+            `Saygılarımla,\n` +
+            sig
+          );
+        }
+        return (
+          `${stdGreet}\n\n` +
+          `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat. Ticari araç yatırımlarınızda faturadaki %20 KDV'nin tamamı ödenecek KDV'den düşülebilmekte ve kıst amortisman sınırı olmadan 1. yıl %20 amortisman gider yazılabilmektedir${discountShortNote}.\n\n` +
+          eurBonusLine +
+          `Model bazında KDV, amortisman ve kredi hesabını aşağıdaki sayfadan inceleyip mali müşavirinizle paylaşabilirsiniz:\n\n` +
+          `${link}\n\n` +
+          sig
+        );
+      }
+
+      // hookStyle === 'detailed'
+      if (vipTone === 'friendly') {
+        return (
+          `${friendlyPrefix}Abi merhaba, hayırlı işler.\n\n` +
+          `Senin için bir fiyat ve hesaplama sayfası hazırladım; 2026 fiyatlarına bakmak ya da takas/kredi hesabı yapmak için beni aramana gerek kalmasın diye.\n\n` +
+          discountLine +
+          eurBonusLine +
+          `Elindeki aracı takasa düşüp 1 milyon TL 12 ay %0 faizle (aylık 83.333 TL) kalan taksiti görebilirsin. Aracının 4 fotoğrafını (dış, iç, KM, ruhsat) atarsan 15 dakikada takas fiyatı veririm.\n\n` +
+          `${link}\n\n` +
+          sig
+        );
+      }
+      if (vipTone === 'corporate') {
+        return (
+          `${corpGreet}\n\n` +
+          `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+          `2026 filo yenileme planınız için firmanıza özel fiyat listesi, %20 KDV ve amortisman özeti ile kredi hesaplama sayfasını hazırladım. Üstyapıyı beklemeden şasi faturası kesebildiğimizi de belirtmek isterim.\n\n` +
+          discountLine +
+          eurBonusLine +
+          `${link}\n\n` +
+          `Saygılarımla,\n` +
+          sig
+        );
+      }
+      return (
+        `Sayın ${targetTitle},\n\n` +
+        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
+        `Firmanız için 2026 model fiyat listesini, KDV ve kampanya tablosunu ve takaslı kredi hesaplamasını içeren sayfayı aşağıya bırakıyorum. Mevcut aracınızın 4 fotoğrafını gönderirseniz 15 dakika içinde takas ön değerlemesi yapabiliriz.\n\n` +
+        discountLine +
+        eurBonusLine +
+        `${link}\n\n` +
+        sig
+      );
+    }
+
     // İHRACATÇI EURO (€) KREDİSİ
     if (hookStyle === 'exporter_eur') {
       const greet = vipCompanyName.trim() ? `Sayın ${vipCompanyName.trim()} yönetimi, merhaba.` : 'Merhaba, hayırlı işler.';
@@ -744,42 +911,6 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
         discountLine +
         eurBonusLine +
         `Elinizdeki aracı takasa düşüp 1 milyon TL 12 ay %0 faizle kalan taksiti görebilir, isterseniz aracınızın 4 fotoğrafını gönderip 15 dakikada takas ön fiyatı alabilirsiniz.\n\n` +
-        `${link}\n\n` +
-        sig
-      );
-    }
-
-    if (selectedChannelId === 'wa_ozel') {
-      const targetTitle = vipCompanyName.trim() || 'Değerli müşterimiz';
-      if (vipTone === 'friendly') {
-        return (
-          `${vipCompanyName.trim() ? `${vipCompanyName.trim()} — ` : ''}Abi merhaba, hayırlı işler.\n\n` +
-          `Senin için bir fiyat ve hesaplama sayfası hazırladım; 2026 fiyatlarına bakmak ya da takas/kredi hesabı yapmak için beni aramana gerek kalmasın diye.\n\n` +
-          discountLine +
-          eurBonusLine +
-          `Elindeki aracı takasa düşüp 1 milyon TL 12 ay %0 faizle (aylık 83.333 TL) kalan taksiti görebilirsin. Aracının 4 fotoğrafını (dış, iç, KM, ruhsat) atarsan 15 dakikada takas fiyatı veririm.\n\n` +
-          `${link}\n\n` +
-          sig
-        );
-      }
-      if (vipTone === 'corporate') {
-        return (
-          `Sayın ${targetTitle} yönetimi,\n\n` +
-          `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
-          `2026 filo yenileme planınız için firmanıza özel fiyat listesi, %20 KDV ve amortisman özeti ile kredi hesaplama sayfasını hazırladım. Üstyapıyı beklemeden şasi faturası kesebildiğimizi de belirtmek isterim.\n\n` +
-          discountLine +
-          eurBonusLine +
-          `${link}\n\n` +
-          `Saygılarımla,\n` +
-          sig
-        );
-      }
-      return (
-        `Sayın ${targetTitle},\n\n` +
-        `IVECO ERC Samsun Otomotiv'den Satış Sorumlusu Can Murat.\n\n` +
-        `Firmanız için 2026 model fiyat listesini, KDV ve kampanya tablosunu ve takaslı kredi hesaplamasını içeren sayfayı aşağıya bırakıyorum. Mevcut aracınızın 4 fotoğrafını gönderirseniz 15 dakika içinde takas ön değerlemesi yapabiliriz.\n\n` +
-        discountLine +
-        eurBonusLine +
         `${link}\n\n` +
         sig
       );
@@ -2123,7 +2254,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
                               {grp.label}
                             </span>
                             <span style={{ color: isChecked ? '#4ade80' : '#475569', fontSize: '12px', fontWeight: 900, flexShrink: 0 }}>
-                              {isChecked ? '' : '○'}
+                              {isChecked ? '✓' : '○'}
                             </span>
                           </button>
                         );
