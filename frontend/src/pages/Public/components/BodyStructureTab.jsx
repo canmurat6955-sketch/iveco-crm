@@ -48,7 +48,7 @@ const BODY_STRUCTURE_LIST = [
     recommendedChassis: [
       { name: 'Daily 35C16 (3450/3750 mm çift teker)', note: 'Şehir içi dar sokak kum, çakıl ve tadilat hafriyatı' },
       { name: 'T-Way 10 Teker (6x4 460/540 BG)', note: '26 ton karayolları / 41 ton şantiye GVW, 16-18 m³ Hardox damper' },
-      { name: 'T-Way 12 Teker (8x4 460/540 BG)', note: '32 ton karayolları / 50 ton GVW, 22-24 m³ ağır kaya damperi' }
+      { name: 'T-Way 12 Teker (8x4 460 BG)', note: '32 ton karayolları / 50 ton GVW, 22-24 m³ ağır kaya damperi' }
     ],
     features: [
       'Taban 5 mm, yanlar 4 mm Hardox 450 aşınmaz çelik',

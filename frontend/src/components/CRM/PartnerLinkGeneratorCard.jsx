@@ -517,7 +517,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
           intro +
           `Beton, maden ve şantiye işleriniz için güncel T-Way, S-Way ve Daily fiyatlarını paylaşmak istedim. Örnek olarak:\n\n` +
           `- T-Way AD410T46 (460 BG) 8x4 mikser şasisi: liste 6.075.000 TL, peşin 5.750.000 TL (KDV dahil)\n` +
-          `- T-Way AD410T54 (540 BG) 8x4 hafriyat / kaya damperi şasisi: liste 6.175.000 TL, peşin 5.850.000 TL (KDV dahil)\n\n` +
+          `- T-Way AD410T46 (460 BG) 8x4 hafriyat / kaya damperi şasisi: liste 6.175.000 TL, peşin 5.850.000 TL (KDV dahil)\n\n` +
           `Faturadaki %20 KDV'nin tamamı mahsup ediliyor ve ticari araçta kıst amortisman olmadığı için 1. yıl %20 amortisman gider yazılabiliyor. Üstyapıyı beklemeden şasi faturasını hemen kesebiliyoruz.\n\n` +
           plainDiscountLine +
           plainEurBonusLine +

@@ -83,7 +83,7 @@ const QUICK_TONNAGES = [
   { id: '11_0_ton', label: '11.0 Ton', payloadKg: 11000, badge: 'Eurocargo 160', desc: '17.080 kg kantar geçeri, havalı süspansiyon, 320 BG' },
   { id: '16_0_ton', label: '16.0 ton (10 teker yol)', payloadKg: 16000, badge: 'Eurocargo 10 teker', desc: '26.000 kg kantar geçeri, 3 dingil 10 teker, 16 ton net yük, 8.40m dev kasa' },
   { id: '18_0_ton', label: '18.0 Ton (10T T-Way)', payloadKg: 18000, badge: 'T-Way 10 Teker 6x4', desc: '26.000 kg kantar / 41 ton GVW, 460/540 BG Cursor 13, Hardox damper' },
-  { id: '24_0_ton', label: '24.0 Ton (12T T-Way)', payloadKg: 24000, badge: 'T-Way 12 Teker 8x4', desc: '32.000 kg kantar / 50 Ton GVW, 4 aks çift çeker, 460/540 BG Cursor 13' },
+  { id: '24_0_ton', label: '24.0 Ton (12T T-Way)', payloadKg: 24000, badge: 'T-Way 12 Teker 8x4', desc: '32.000 kg kantar / 50 Ton GVW, 4 aks çift çeker, 460 BG Cursor 11/13' },
   { id: '25_0_ton', label: '25 ton+ çekici', payloadKg: 25000, badge: 'IVECO S-Way', desc: '40.000+ kg çekici katar ağırlığı, 13.60 dorse, 530 HP' },
 ];
 
@@ -552,20 +552,20 @@ const VEHICLE_CATALOG = [
     key: 'tway_12teker_540',
     category: 'hafriyat',
     categoryLabel: '12 teker hafriyat (T-Way)',
-    title: 'T-Way 12 teker ağır hafriyat 540 BG (8x4)',
-    fullTitle: 'IVECO T-Way AD 410T 54 (8x4 - 12 teker 540 BG ağır hafriyat damperi)',
-    modelTitle: 'IVECO T-Way AD 410T 54 8x4 (12 teker 540 BG ağır hafriyat)',
-    series: 'T-Way 12 Teker 540',
+    title: 'T-Way 12 teker ağır hafriyat 460 BG (8x4)',
+    fullTitle: 'IVECO T-Way AD 410T 46 (8x4 - 12 teker 460 BG ağır hafriyat damperi)',
+    modelTitle: 'IVECO T-Way AD 410T 46 8x4 (12 teker 460 BG ağır hafriyat)',
+    series: 'T-Way 12 Teker 460',
     wheelbase: '4350 - 4750 mm (10 mm Çelik Şasi)',
     payloadKg: 18000,
     volumeM3: 24,
-    badge: '8x4 çift çeker • 540 BG Cursor 13 • 12 teker ağır hafriyat',
+    badge: '8x4 çift çeker • 460 BG Cursor 11/13 • 12 teker ağır hafriyat',
     license: 'C sınıfı kamyon',
     kantarLimit: 32000,
     unladenWeight: 14000,
     kantarStatus: 'safe',
     kantarTitle: '32.000 kg karayolları kantarı / 50.000 kg şantiye GVW',
-    kantarDesc: 'Cursor 13 (540 BG / 2.500 Nm Tork), 16 ileri Hi-Tronix otomatik, 10 mm şasi et kalınlığı, ön çift yönlendirilebilir dümen aksı + arka çift çeker tandem akslar, 22-24 m³ Hardox 450/500 kaya ve hafriyat damperi.',
+    kantarDesc: 'Cursor 11/13 (460 BG / 2.150 Nm Tork), 16 ileri Hi-Tronix otomatik, 10 mm şasi et kalınlığı, ön çift yönlendirilebilir dümen aksı + arka çift çeker tandem akslar, 22-24 m³ Hardox 450/500 kaya ve hafriyat damperi.',
     dims: {
       length: '640 cm (damper kasa)',
       width: '240 cm',
@@ -574,7 +574,7 @@ const VEHICLE_CATALOG = [
       pallets: 'Hardox kaya damperi'
     },
     pdfUrl: '/specs/t-way-ad410t54-tipper.pdf',
-    pdfName: 'Teknik Foy_T-Way_AD410T54_Rigid_8x4_Tipper.pdf',
+    pdfName: 'Teknik Foy_TW_Rigid_8x4_AD410T46.pdf',
     priceRange: '5.850.000 TL (nakit) / 6.175.000 TL (liste)',
     campaignPriceText: '6.175.000 TL',
     cashPriceText: '5.850.000 TL',
@@ -1050,8 +1050,8 @@ export default function PublicVehicleFinder() {
             });
             multiRecs.push({
               key: 'tway_12teker_540',
-              title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
-              badge: '32.000 kg kantar • 50 ton GVW • 8x4 zirve',
+              title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
+              badge: '32.000 kg kantar • 50 ton GVW • 8x4 damper',
               reason: '4 aks (ön çift dümen, arka çift tandem çeker) ile 32 ton yasal kantar ve 50 ton şantiye taşıma kapasitesi.',
               icon: ''
             });
@@ -1064,18 +1064,18 @@ export default function PublicVehicleFinder() {
               icon: ''
             });
             multiRecs.push({
-              key: 'tway_12teker_460',
+              key: 'tway_12teker_540',
               title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
               badge: '32.000 kg Kantar • 8x4 12 Teker',
-              reason: 'Daha yüksek kasa hacmi (20-24 m³) ve 32 ton yasal kantar için 4 akslı 8x4 şantiye şasisi.',
+              reason: 'Daha yüksek kasa hacmi (22-24 m³) ve 32 ton yasal kantar için 4 akslı 8x4 şantiye şasisi.',
               icon: ''
             });
           } else if (item.key === 'tway_12teker_540') {
             multiRecs.push({
               key: 'tway_12teker_460',
-              title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
-              badge: 'Ekonomik 460 BG • 8x4 12 teker',
-              reason: '32 ton yasal kantar geçeri ve 12 teker dengesiyle hafriyat ve hazır beton mikseri için optimize motor.',
+              title: 'T-Way 12 Teker Beton Mikseri 460 BG (8x4)',
+              badge: '10–12 m³ mikser • 460 BG • 8x4 12 teker',
+              reason: '32 ton yasal kantar geçeri ve 12 teker dengesiyle hazır beton mikseri üstyapısına tam uyumlu şasi.',
               icon: ''
             });
             multiRecs.push({
@@ -1088,9 +1088,9 @@ export default function PublicVehicleFinder() {
           } else if (item.key === 'tway_12teker_460') {
             multiRecs.push({
               key: 'tway_12teker_540',
-              title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
-              badge: '540 BG Cursor 13 • 8x4 en güçlü şantiye',
-              reason: 'En dik ocak rampalarında ve ağır madencilik şartlarında maksimum çekiş gücü ve dayanım.',
+              title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
+              badge: '460 BG • 8x4 ağır hafriyat damperi',
+              reason: '22-24 m³ Hardox kaya ve hafriyat damperi üstyapısına uygun 8x4 ağır hizmet şasisi.',
               icon: ''
             });
             multiRecs.push({
@@ -1180,9 +1180,9 @@ export default function PublicVehicleFinder() {
           multiRecommendations: [
             {
               key: 'tway_12teker_460',
-              title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
-              badge: 'Ekonomik 460 BG • 8x4 12 teker',
-              reason: '32 ton yasal kantar geçeri ve 12 teker dengesiyle hafriyat ve hazır beton mikseri için optimize motor.',
+              title: 'T-Way 12 Teker Beton Mikseri 460 BG (8x4)',
+              badge: '10–12 m³ mikser • 460 BG • 8x4 12 teker',
+              reason: '32 ton yasal kantar geçeri ve 12 teker dengesiyle hazır beton mikseri üstyapısına tam uyumlu şasi.',
               icon: ''
             },
             {
@@ -1211,8 +1211,8 @@ export default function PublicVehicleFinder() {
             },
             {
               key: 'tway_12teker_540',
-              title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
-              badge: '32.000 kg kantar • 50 ton GVW • 8x4 zirve',
+              title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
+              badge: '32.000 kg kantar • 50 ton GVW • 8x4 damper',
               reason: '4 aks (ön çift dümen, arka çift tandem çeker) ile 32 ton yasal kantar ve 50 ton şantiye taşıma kapasitesi.',
               icon: ''
             }
@@ -1238,7 +1238,7 @@ export default function PublicVehicleFinder() {
           },
           {
             key: 'tway_12teker_540',
-            title: 'T-Way 12 Teker Hafriyat 540 BG (8x4)',
+            title: 'T-Way 12 Teker Hafriyat 460 BG (8x4)',
             badge: '32.000 kg kantar • 50 ton GVW • 8x4 damper',
             reason: 'Şantiye ve dökme malzeme taşımacılığı için 8x4 çift çeker ağır hizmet şasisi.',
             icon: ''
@@ -2235,8 +2235,8 @@ ${sig}`
                   { id: '10teker', label: 'Eurocargo 10 teker', desc: '16 ton / 26.000 kg kantar' },
                   { id: 'tway_10_540', label: 'T-Way 10T 540 BG', desc: '6x4 / 10 teker / Cursor 13' },
                   { id: 'tway_10_460', label: 'T-Way 10T 460 BG', desc: '6x4 / 10 teker hafriyat' },
-                  { id: 'tway_12_540', label: 'T-Way 12T 540 BG', desc: '8x4 / 12 Teker / 32-50t GVW' },
-                  { id: 'tway_12_460', label: 'T-Way 12T 460 BG', desc: '8x4 / 12 teker hafriyat' },
+                  { id: 'tway_12_540', label: 'T-Way 12T 460 BG Damper', desc: '8x4 / 12 Teker / 32-50t GVW' },
+                  { id: 'tway_12_460', label: 'T-Way 12T 460 BG Mikser', desc: '8x4 / 12 teker mikser' },
                   { id: 'sway', label: 'IVECO S-Way', desc: '25t+ / 40 ton katar' }
                 ].map(item => (
                   <button
@@ -3361,7 +3361,7 @@ ${sig}`
             defaultKey: 'tway_12teker_460',
             options: [
               { key: 'tway_12teker_460', label: '12 teker beton mikseri 460 BG (8x4)', sub: '5.750.000 TL nakit / 6.075.000 TL liste' },
-              { key: 'tway_12teker_540', label: '12 teker ağır hafriyat 540 BG (8x4)', sub: '5.850.000 TL nakit / 6.175.000 TL liste' },
+              { key: 'tway_12teker_540', label: '12 teker ağır hafriyat 460 BG (8x4)', sub: '5.850.000 TL nakit / 6.175.000 TL liste' },
               { key: 'tway_10teker_540', label: '10 teker hafriyat 540 BG (6x4)', sub: '26 ton kantar (özel proje)' },
               { key: 'tway_10teker_460', label: '10 teker hafriyat 460 BG (6x4)', sub: '26 ton kantar (özel proje)' }
             ]

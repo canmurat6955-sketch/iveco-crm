@@ -203,8 +203,8 @@ const FRIENDLY_VEHICLE_TITLES = {
     subtitle: '10–12 m³ beton mikseri uygun • 32 ton kantar • Otomatik'
   },
   'tway-ad410t54-8x4': {
-    title: 'T-Way 12 teker (8x4) ağır hafriyat & kaya damperi (540 BG)',
-    subtitle: '22–24 m³ kaya damperi uygun • 540 BG • 32 ton kantar'
+    title: 'T-Way 12 teker (8x4) ağır hafriyat & kaya damperi (460 BG)',
+    subtitle: '22–24 m³ kaya damperi uygun • 460 BG • 32 ton kantar'
   },
   'tway-ad380t54-6x4': {
     title: 'T-Way 10 teker (6x4) ağır şantiye damperi (540 BG)',
