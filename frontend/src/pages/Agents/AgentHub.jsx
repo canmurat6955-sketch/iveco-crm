@@ -56,6 +56,7 @@ export default function AgentHub() {
   const [editingTaskId, setEditingTaskId] = useState(null);
   const [editMessage, setEditMessage] = useState('');
   const [editSummary, setEditSummary] = useState('');
+  const [stageOverrides, setStageOverrides] = useState({});
 
   // Görev Zinciri state
   const [chainGoal, setChainGoal] = useState(
@@ -148,9 +149,13 @@ export default function AgentHub() {
   const handleApprove = async (task, waUrl = null) => {
     if (waUrl) openExternal(waUrl);
     try {
-      await agentsApi.approveTask(task.id, waUrl ? { sent_via_whatsapp: true } : {});
+      const overrideStage = stageOverrides[task.id];
+      const body = {};
+      if (waUrl) body.sent_via_whatsapp = true;
+      if (overrideStage) body.override_stage = overrideStage;
+      await agentsApi.approveTask(task.id, body);
       showToast(
-        waUrl ? `#${task.id} WhatsApp'ta açıldı ve onaylandı.` : `#${task.id} onaylandı (mesaj gönderilmedi).`,
+        waUrl ? `#${task.id} WhatsApp'ta açıldı ve onaylandı.` : `#${task.id} onaylandı ve CRM/Pipeline güncellendi.`,
         'success'
       );
       await loadAll();
@@ -736,6 +741,75 @@ export default function AgentHub() {
                           <Link to={`/customers/${t.customer_id}`} style={{ color: '#38bdf8', marginLeft: 6 }}>
                             Kartı aç 
                           </Link>
+                        )}
+                      </div>
+                    )}
+
+                    {t.task_type === 'whatsapp_pipeline_update' && t.payload && (
+                      <div style={{
+                        marginTop: 8,
+                        padding: '8px 10px',
+                        borderRadius: 8,
+                        background: 'rgba(37, 211, 102, 0.1)',
+                        border: '1px solid rgba(37, 211, 102, 0.35)',
+                        fontSize: 12,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 6
+                      }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                          <span style={{ fontWeight: 800, color: '#4ade80' }}>
+                            Pipeline Hamlesi: {t.payload.current_stage_label || 'Havuz'} →{' '}
+                          </span>
+                          {isWaiting ? (
+                            <select
+                              value={stageOverrides[t.id] || t.payload.suggested_stage || 'contact'}
+                              onChange={(e) => setStageOverrides(prev => ({ ...prev, [t.id]: e.target.value }))}
+                              style={{
+                                padding: '3px 8px',
+                                borderRadius: 6,
+                                background: '#0f172a',
+                                color: '#86efac',
+                                border: '1px solid #22c55e',
+                                fontSize: 12,
+                                fontWeight: 800
+                              }}
+                            >
+                              <option value="lead">Potansiyel (Lead)</option>
+                              <option value="contact">İlk Temas & Ziyaret</option>
+                              <option value="proposal">Teklif & Proforma</option>
+                              <option value="negotiation">Ticari Pazarlık</option>
+                              <option value="won">Teslimat & Satış</option>
+                              <option value="lost">Arşiv / İptal</option>
+                            </select>
+                          ) : (
+                            <strong style={{ color: '#86efac' }}>{t.payload.suggested_stage_label}</strong>
+                          )}
+                          {t.payload.is_status_reply && (
+                            <span style={{ padding: '2px 7px', borderRadius: 99, background: 'rgba(245,158,11,0.22)', color: '#fcd34d', fontSize: 11, fontWeight: 800 }}>
+                              📸 WhatsApp Durum Yanıtı
+                            </span>
+                          )}
+                          {t.payload.detected_vehicle && (
+                            <span style={{ padding: '2px 7px', borderRadius: 99, background: 'rgba(56,189,248,0.18)', color: '#7dd3fc', fontSize: 11, fontWeight: 700 }}>
+                              🚚 {t.payload.detected_vehicle}
+                            </span>
+                          )}
+                          {t.payload.detected_trade_in && (
+                            <span style={{ padding: '2px 7px', borderRadius: 99, background: 'rgba(168,85,247,0.2)', color: '#e9d5ff', fontSize: 11, fontWeight: 700 }}>
+                              🔄 Takas: {t.payload.detected_trade_in}
+                            </span>
+                          )}
+                          {t.payload.followup_date && (
+                            <span style={{ padding: '2px 7px', borderRadius: 99, background: 'rgba(234,179,8,0.2)', color: '#fde68a', fontSize: 11, fontWeight: 700 }}>
+                              📅 Takip: {t.payload.followup_date}
+                            </span>
+                          )}
+                        </div>
+                        {t.payload.raw_excerpt && (
+                          <div style={{ fontSize: 11, color: '#cbd5e1', fontStyle: 'italic' }}>
+                            “{t.payload.raw_excerpt.slice(0, 220)}{t.payload.raw_excerpt.length > 220 ? '…' : ''}”
+                          </div>
                         )}
                       </div>
                     )}

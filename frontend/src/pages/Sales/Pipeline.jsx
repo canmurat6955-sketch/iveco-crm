@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { crmApi } from '../../api/client';
+import { crmApi, agentsApi } from '../../api/client';
 import toast from 'react-hot-toast';
 import { openWhatsApp as triggerWhatsApp } from '../../utils/whatsapp';
 import PipelineOpportunityModal from '../../components/CRM/PipelineOpportunityModal';
@@ -98,26 +98,51 @@ export default function Pipeline() {
   const [searchQuery, setSearchQuery] = useState('');
   const [showOpportunityModal, setShowOpportunityModal] = useState(false);
   const [modalStage, setModalStage] = useState('lead');
+  const [tunaTasks, setTunaTasks] = useState([]);
   const navigate = useNavigate();
 
   const load = async () => {
     setLoading(true);
     try {
-      const r = await crmApi.getCustomers({ 
-        page: 1, 
-        page_size: 500, 
-        city: cityFilter !== 'all' ? cityFilter : undefined,
-        search: searchQuery || undefined,
-        pipeline_stage: 'active',
-        sort_by: 'potential_score', 
-        sort_order: 'desc' 
-      });
+      const [r, tRes] = await Promise.all([
+        crmApi.getCustomers({ 
+          page: 1, 
+          page_size: 500, 
+          city: cityFilter !== 'all' ? cityFilter : undefined,
+          search: searchQuery || undefined,
+          pipeline_stage: 'active',
+          sort_by: 'potential_score', 
+          sort_order: 'desc' 
+        }),
+        agentsApi.getTasks({ status: 'WAITING_FOR_APPROVAL', agent_key: 'tuna', limit: 15 }).catch(() => ({ data: { items: [] } })),
+      ]);
       setCustomers(r.data.items || []);
+      setTunaTasks(tRes?.data?.items || []);
     } catch (err) { 
       console.error('Pipeline error:', err);
       toast.error('Pipeline verileri yüklenemedi'); 
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleApproveTunaTask = async (taskId) => {
+    try {
+      await agentsApi.approveTask(taskId, {});
+      toast.success('WhatsApp konuşması Pipeline aşamasına işlendi.');
+      await load();
+    } catch {
+      toast.error('Onay işlenemedi.');
+    }
+  };
+
+  const handleRejectTunaTask = async (taskId) => {
+    try {
+      await agentsApi.rejectTask(taskId);
+      setTunaTasks(prev => prev.filter(t => t.id !== taskId));
+      toast('Öneri kapatıldı.');
+    } catch {
+      toast.error('İşlem başarısız.');
     }
   };
 
@@ -277,6 +302,98 @@ export default function Pipeline() {
           </button>
         </div>
       </div>
+
+      {/* ── TUNA WHATSAPP PIPELINE ÖNERİLERİ ŞERİDİ ── */}
+      {tunaTasks.length > 0 && (
+        <div style={{
+          background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.14) 0%, rgba(15, 23, 42, 0.92) 100%)',
+          border: '1px solid rgba(37, 211, 102, 0.45)',
+          borderRadius: 12,
+          padding: '12px 16px',
+          marginBottom: 16,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 8
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <div style={{ fontSize: 13, fontWeight: 900, color: '#4ade80' }}>
+              💬 Tuna — WhatsApp Konuşma & Durum Önerileri ({tunaTasks.length} onay bekliyor)
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/agents')}
+              style={{ background: 'transparent', border: 'none', color: '#7dd3fc', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
+            >
+              Tümünü Ajan Merkezinde Gör →
+            </button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {tunaTasks.slice(0, 4).map((t) => (
+              <div
+                key={t.id}
+                style={{
+                  background: 'rgba(15, 23, 42, 0.85)',
+                  border: '1px solid rgba(148, 163, 184, 0.2)',
+                  borderRadius: 8,
+                  padding: '8px 12px',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: 10
+                }}
+              >
+                <div style={{ fontSize: 12, color: '#e2e8f0', flex: 1, minWidth: 220 }}>
+                  <strong style={{ color: '#86efac' }}>{t.company_name || t.phone}</strong>
+                  {t.payload?.is_status_reply && (
+                    <span style={{ marginLeft: 6, padding: '1px 6px', borderRadius: 99, background: 'rgba(245,158,11,0.22)', color: '#fcd34d', fontSize: 10, fontWeight: 800 }}>
+                      Durum Yanıtı
+                    </span>
+                  )}
+                  <span style={{ color: '#94a3b8', marginLeft: 6 }}>
+                    ({t.payload?.current_stage_label || 'Havuz'} → <strong style={{ color: '#4ade80' }}>{t.payload?.suggested_stage_label || t.payload?.suggested_stage}</strong>)
+                  </span>
+                  <div style={{ color: '#cbd5e1', marginTop: 2 }}>{t.summary}</div>
+                </div>
+                <div style={{ display: 'flex', gap: 6 }}>
+                  <button
+                    type="button"
+                    onClick={() => handleApproveTunaTask(t.id)}
+                    style={{
+                      background: '#16a34a',
+                      border: 'none',
+                      color: '#fff',
+                      borderRadius: 6,
+                      padding: '6px 12px',
+                      fontSize: 12,
+                      fontWeight: 800,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Pipeline’a İşle
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleRejectTunaTask(t.id)}
+                    style={{
+                      background: 'rgba(239,68,68,0.15)',
+                      border: '1px solid rgba(239,68,68,0.45)',
+                      color: '#fca5a5',
+                      borderRadius: 6,
+                      padding: '6px 10px',
+                      fontSize: 12,
+                      fontWeight: 700,
+                      cursor: 'pointer'
+                    }}
+                  >
+                    Kapat
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* ── KURUMSAL SATIŞ HUNİSİ (EXECUTIVE PIPELINE METRİK ŞERİDİ) ── */}
       <div style={{

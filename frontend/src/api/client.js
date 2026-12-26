@@ -584,6 +584,7 @@ export const whatsappApi = {
   sendMessage: (data) => api.post('/whatsapp/send', data),
   sendTestMessage: () => api.post('/whatsapp/test'),
   updateSettings: (data) => api.post('/whatsapp/settings', data),
+  analyzePipelineChat: (data) => api.post('/whatsapp/pipeline/analyze', data),
 };
 
 // ── AI Satış Ekibi (8 Agent) API ─────────────────────────────────

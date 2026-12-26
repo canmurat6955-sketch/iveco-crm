@@ -190,6 +190,21 @@ TOOL_DECLARATIONS: Dict[str, Dict[str, Any]] = {
             },
         },
     },
+    "analyze_whatsapp_pipeline_event": {
+        "name": "analyze_whatsapp_pipeline_event",
+        "description": "WhatsApp mesajı, Durum (Status) yanıtı veya konuşma metnini CRM müşteri tablolarıyla eşleştirir; konu, araç, üstyapı, takas, takip tarihi ve önerilen pipeline_stage kararını üretir.",
+        "parameters": {
+            "type": "OBJECT",
+            "properties": {
+                "phone": {"type": "STRING", "description": "Muhatap telefon numarası"},
+                "message_text": {"type": "STRING", "description": "WhatsApp mesaj veya konuşma metni"},
+                "sender_name": {"type": "STRING", "description": "WhatsApp profil adı veya firma adı"},
+                "is_status_reply": {"type": "BOOLEAN", "description": "WhatsApp Durum paylaşımına yanıt mı"},
+                "direction": {"type": "STRING", "description": "inbound veya outbound"},
+            },
+            "required": ["phone", "message_text"],
+        },
+    },
 }
 
 
@@ -1169,6 +1184,60 @@ def _tool_audit_task_chain_db(db: Session, args: Dict[str, Any], dry_run: bool =
     }
 
 
+def _tool_analyze_whatsapp_pipeline_event(db: Session, args: Dict[str, Any], dry_run: bool = False) -> Dict[str, Any]:
+    """Tuna: WhatsApp mesajını veya Durum yanıtını CRM veritabanıyla eşleştirip pipeline önerisi çıkarır."""
+    from app.modules.whatsapp.pipeline_agent import analyze_whatsapp_event_core
+
+    phone = str(args.get("phone") or "").strip()
+    message_text = str(args.get("message_text") or args.get("text") or "").strip()
+    sender_name = args.get("sender_name")
+    is_status_reply = bool(args.get("is_status_reply", False))
+    direction = str(args.get("direction") or "inbound")
+
+    if not phone and not message_text:
+        return {"error": "Analiz için telefon veya mesaj metni zorunludur."}
+
+    res = analyze_whatsapp_event_core(
+        db=db,
+        phone=phone or "05320000000",
+        text=message_text,
+        sender_name=sender_name,
+        direction=direction,
+        is_status_reply=is_status_reply,
+        use_gemini=not dry_run,
+    )
+
+    matched = res.get("matched_customer")
+    is_rel = bool(res.get("is_business_relevant"))
+    ev_lines = [
+        f"WhatsApp Analizi ({res.get('formatted_phone') or phone}): {'Ticari kayıt' if is_rel else 'Ticari dışı filtrelendi'}",
+        f"Özet: {res.get('topic_summary')}",
+    ]
+    if is_rel:
+        ev_lines.append(f"Pipeline aşama önerisi: {res.get('current_stage_label')} -> {res.get('suggested_stage_label')}")
+    if matched:
+        ev_lines.append(f"CRM Eşleşmesi: Customer#{matched['id']} ({matched['company_name']})")
+
+    return {
+        "records_found": 1 if matched else 0,
+        "is_business_relevant": is_rel,
+        "intent_category": res.get("intent_category"),
+        "topic_summary": res.get("topic_summary"),
+        "suggested_stage": res.get("suggested_stage"),
+        "suggested_stage_label": res.get("suggested_stage_label"),
+        "current_stage": res.get("current_stage"),
+        "detected_vehicle": res.get("detected_vehicle"),
+        "detected_body_type": res.get("detected_body_type"),
+        "detected_trade_in": res.get("detected_trade_in"),
+        "followup_date": res.get("followup_date"),
+        "handoff_agent": res.get("handoff_agent"),
+        "whatsapp_message": res.get("suggested_reply") or "",
+        "matched_customer": matched,
+        "source_references": ["db://customers", "db://customer_contacts", "db://whatsapp_inbound_events"],
+        "evidence": ev_lines,
+    }
+
+
 TOOL_HANDLERS = {
     "search_discovery_sources": _tool_search_discovery_sources,
     "search_crm_customers": _tool_search_crm_customers,
@@ -1180,6 +1249,7 @@ TOOL_HANDLERS = {
     "build_proforma_and_bodywork_draft": _tool_build_proforma_and_bodywork_draft,
     "scan_fleet_renewal_candidates": _tool_scan_fleet_renewal_candidates,
     "audit_task_chain_db": _tool_audit_task_chain_db,
+    "analyze_whatsapp_pipeline_event": _tool_analyze_whatsapp_pipeline_event,
 }
 
 

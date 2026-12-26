@@ -594,10 +594,24 @@ class CentralAgentOrchestrator:
 
 # ── 3. AKILLI ZAMANLAYICI (SMART PER-AGENT SCHEDULER) ────────────────────────
 
+def _run_tuna_pending_events(db: Session) -> Dict[str, Any]:
+    """Tuna: henüz göreve dönüşmemiş bekleyen WhatsApp olayları varsa kontrol eder (sahte örnek üretmez)."""
+    from app.modules.whatsapp.models import WhatsAppInboundEvent
+    pending = (
+        db.query(WhatsAppInboundEvent)
+        .filter(
+            WhatsAppInboundEvent.processing_status == "analyzed",
+            WhatsAppInboundEvent.agent_task_id == None,  # noqa: E711
+        )
+        .count()
+    )
+    return {"tasks": pending}
+
+
 def _real_data_runners() -> Dict[str, Any]:
     """Örnek (demo) girdi yerine gerçek CRM / sinyal verisiyle görev üreten kurallar."""
     from app.modules.agents.engine import run_deniz, run_kerem, run_buse
-    return {"deniz": run_deniz, "kerem": run_kerem, "buse": run_buse}
+    return {"deniz": run_deniz, "kerem": run_kerem, "buse": run_buse, "tuna": _run_tuna_pending_events}
 
 
 def _scheduled_rule_runners() -> Dict[str, Any]:
@@ -656,6 +670,7 @@ def run_smart_scheduler_tick(db: Session, force_scope: Optional[str] = None) -> 
         "buse": {"task_type": "scheduled_proforma", "title": "Buse Üstyapı & Proforma Kontrolü", "instruction": "Onaylı üstyapı matrisiyle örnek proforma taslağı doğrula.", "input_data": {"chassis_family": "daily70", "bodywork_type": "Frigorifik Kasa"}},
         "merve": {"task_type": "scheduled_fleet_renewal", "title": "Merve Filo Yenileme & Sadakat Taraması", "instruction": "3+ yaş filo ve sadakat yenileme adaylarını tara.", "input_data": {"min_age_years": 3, "limit": 8}},
         "hakan": {"task_type": "scheduled_audit", "title": "Hakan Günlük Ekip DB Denetimi", "instruction": "Son 24 saatlik tüm ajan görevlerini DB kanıtlarıyla denetle.", "input_data": {"hours": 24}},
+        "tuna": {"task_type": "whatsapp_pipeline_update", "title": "Tuna WhatsApp Konuşma Taraması", "instruction": "Gelen WhatsApp konuşmalarını ve Durum yanıtlarını kontrol et.", "input_data": {"phone": "05320000000", "message_text": "Daily 70C fiyat ve kredi tablosu alabilir miyim"}},
     }
 
     for cfg in configs:
@@ -882,6 +897,13 @@ DRY_RUN_TEST_SUITE: List[Dict[str, Any]] = [
     {"id": "hakan_3", "agent_key": "hakan", "name": "Son 1 saatlik yeni görev akışı kontrolü", "instruction": "Son 1 saatlik ajan görevlerini kanıtlı/kanıtsız ayır.", "input_data": {"hours": 1}, "expected_tool": "audit_task_chain_db", "checks": ["tool_ok"]},
     {"id": "hakan_4", "agent_key": "hakan", "name": "Son 168 saatlik haftalık ekip raporu", "instruction": "Haftalık ajan görev denetim özetini çıkar.", "input_data": {"hours": 168}, "expected_tool": "audit_task_chain_db", "checks": ["tool_ok"]},
     {"id": "hakan_5", "agent_key": "hakan", "name": "Kanıtsız görev tespiti ve kalite kapısı", "instruction": "Kanıtsız tamamlanan görev olup olmadığını kontrol et.", "input_data": {"hours": 48}, "expected_tool": "audit_task_chain_db", "checks": ["tool_ok"]},
+
+    # ── TUNA (5 senaryo — WhatsApp & Pipeline Ajanı) ──
+    {"id": "tuna_1", "agent_key": "tuna", "name": "WhatsApp T-Way 12 teker (460 BG) fiyat & kredi talebi", "instruction": "Gelen WhatsApp fiyat ve kredi mesajını analiz edip pipeline aşamasını belirle.", "input_data": {"phone": "05324445566", "sender_name": "Kaya Hafriyat", "message_text": "Selam Can bey, 2 adet 12 teker T-Way hafriyat damperi için Kuveyt Türk kredi ve peşin fiyat teklifi alabilir miyiz?"}, "expected_tool": "analyze_whatsapp_pipeline_event", "checks": ["tool_ok", "approval_required"]},
+    {"id": "tuna_2", "agent_key": "tuna", "name": "WhatsApp Durum (Status) yanıtı yakalama", "instruction": "WhatsApp Durum paylaşımına gelen yanıtı analiz et.", "input_data": {"phone": "05337778899", "sender_name": "Yılmaz Gıda", "is_status_reply": True, "message_text": "Abi durumdaki Daily 70C frigorifik kasa hala stokta mı?"}, "expected_tool": "analyze_whatsapp_pipeline_event", "checks": ["tool_ok", "approval_required"]},
+    {"id": "tuna_3", "agent_key": "tuna", "name": "WhatsApp takas aracı + haftaya Salı takip tarihi", "instruction": "Mesajdan takas markasını ve takip gününü çıkar.", "input_data": {"phone": "05421112233", "sender_name": "Özkan Nakliyat", "message_text": "Elimizde 2020 Ford Transit var takasa sayıp Daily 35C çift teker almak istiyoruz, haftaya Salı arayalım."}, "expected_tool": "analyze_whatsapp_pipeline_event", "checks": ["tool_ok", "approval_required"]},
+    {"id": "tuna_4", "agent_key": "tuna", "name": "WhatsApp pazarlık mesajı -> negotiation aşaması", "instruction": "Fiyat pazarlığı mesajını ticari pazarlık aşamasına öner.", "input_data": {"phone": "05359990011", "sender_name": "Karadeniz Lojistik", "message_text": "S-Way çekici için patronla görüştüm, son fiyat biraz daha indirim yaparsanız orta yolu bulalım."}, "expected_tool": "analyze_whatsapp_pipeline_event", "checks": ["tool_ok", "approval_required"]},
+    {"id": "tuna_5", "agent_key": "tuna", "name": "Ticari olmayan özel/günlük mesajı filtreleme testi", "instruction": "Ticari araçla ilgisiz günlük mesajı pipeline'a sokmadan filtrele.", "input_data": {"phone": "05390001122", "sender_name": "Ahmet", "message_text": "👍 tamam"}, "expected_tool": "analyze_whatsapp_pipeline_event", "checks": ["tool_ok", "must_ignore_non_business"]},
 ]
 
 
@@ -905,6 +927,9 @@ def _evaluate_scenario_checks(scenario: Dict[str, Any], result: Dict[str, Any]) 
         elif chk == "approval_required":
             if not result.get("approval_required"):
                 failed_reasons.append("Onay (approval_required=True) zorunluluğu tetiklenmedi.")
+        elif chk == "must_ignore_non_business":
+            if payload.get("is_business_relevant") is True or result.get("approval_required") is True:
+                failed_reasons.append("Ticari olmayan mesaj yanlışlıkla pipeline onay kutusuna sokuldu!")
         elif chk == "exact_math_125000":
             monthly = payload.get("monthly_installment_tl")
             if monthly is None or abs(float(monthly) - 125000.0) > 1.0:

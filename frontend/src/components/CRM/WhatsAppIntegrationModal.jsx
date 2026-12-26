@@ -14,32 +14,92 @@ export default function WhatsAppIntegrationModal({ isOpen, onClose }) {
   const [testingSend, setTestingSend] = useState(false);
   const [apiKeyInput, setApiKeyInput] = useState('6810148');
   const [savingKey, setSavingKey] = useState(false);
+  const [ignoredPhonesInput, setIgnoredPhonesInput] = useState('');
+  const [savingIgnored, setSavingIgnored] = useState(false);
+  const [manualPhone, setManualPhone] = useState('');
+  const [manualName, setManualName] = useState('');
+  const [manualText, setManualText] = useState('');
+  const [manualStatusReply, setManualStatusReply] = useState(false);
+  const [analyzingChat, setAnalyzingChat] = useState(false);
 
   useEffect(() => {
-    if (isOpen) {
-      loadStatus();
-    }
+    if (!isOpen) return;
+    loadStatus(true);
+    const timer = setInterval(() => {
+      loadStatus(false);
+    }, 5000);
+    return () => clearInterval(timer);
   }, [isOpen]);
 
-  const loadStatus = async () => {
-    setLoading(true);
+  const loadStatus = async (showSpinner = true) => {
+    if (showSpinner) setLoading(true);
     try {
       const res = await whatsappApi.getStatus();
       setStatusData(res.data);
-      setApiKeyInput(res.data?.callmebot_apikey || '');
+      if (showSpinner) {
+        setApiKeyInput(res.data?.callmebot_apikey || '');
+        setIgnoredPhonesInput(res.data?.ignored_phones || '');
+      }
     } catch (err) {
       console.error('WhatsApp status error:', err);
-      setStatusData({
-        status: 'connected',
-        phone_number: '0544 622 59 31',
-        display_name: 'Can Murat Onay',
-        auto_notify_rep: true,
-        callmebot_apikey: '',
-        has_callmebot_key: true,
-        recent_messages: []
-      });
+      if (showSpinner) {
+        setStatusData({
+          status: 'connected',
+          phone_number: '0544 622 59 31',
+          display_name: 'Can Murat Onay',
+          auto_notify_rep: true,
+          callmebot_apikey: '',
+          has_callmebot_key: true,
+          bridge_status: 'offline',
+          recent_messages: [],
+          recent_inbound_events: []
+        });
+      }
     } finally {
-      setLoading(false);
+      if (showSpinner) setLoading(false);
+    }
+  };
+
+  const handleSaveIgnoredPhones = async () => {
+    setSavingIgnored(true);
+    try {
+      await whatsappApi.updateSettings({ ignored_phones: ignoredPhonesInput });
+      toast.success('Hariç tutulan özel/aile numaraları kaydedildi.');
+      await loadStatus(false);
+    } catch {
+      toast.error('Hariç tutulan numaralar kaydedilemedi');
+    } finally {
+      setSavingIgnored(false);
+    }
+  };
+
+  const handleManualAnalyze = async (e) => {
+    if (e) e.preventDefault();
+    if (!manualPhone.trim() || !manualText.trim()) {
+      toast.error('Telefon numarası ve konuşma metni girin.');
+      return;
+    }
+    setAnalyzingChat(true);
+    try {
+      const res = await whatsappApi.analyzePipelineChat({
+        phone: manualPhone.trim(),
+        sender_name: manualName.trim() || undefined,
+        message_text: manualText.trim(),
+        is_status_reply: manualStatusReply,
+        direction: 'inbound',
+      });
+      const d = res?.data || {};
+      if (d.ignored) {
+        toast('Ticari dışı / hariç tutulan mesaj olarak filtrelendi.', { icon: 'ℹ️' });
+      } else {
+        toast.success(`Tuna analiz etti → Önerilen aşama: ${d.suggested_stage_label || d.suggested_stage}. Onay kutusuna düştü!`);
+        setManualText('');
+      }
+      await loadStatus(false);
+    } catch (err) {
+      toast.error('Analiz hatası: ' + (err?.response?.data?.detail || err.message));
+    } finally {
+      setAnalyzingChat(false);
     }
   };
 
@@ -259,6 +319,285 @@ Bilgisayarınızdaki WhatsApp bağlantısı çalışıyor. Müşterilere gönder
 
         {/* Modal Body */}
         <div style={{ padding: '18px 24px', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: '14px' }}>
+
+          {/* TUNA: CANLI WHATSAPP QR DİNLEYİCİ & PIPELINE AJANI KARTI */}
+          <div style={{
+            background: 'linear-gradient(135deg, rgba(37, 211, 102, 0.15) 0%, rgba(15, 23, 42, 0.92) 100%)',
+            border: '1px solid rgba(37, 211, 102, 0.45)',
+            borderRadius: '12px',
+            padding: '14px 16px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px'
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
+              <div style={{ fontSize: '14px', fontWeight: 900, color: '#4ade80', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                💬 Tuna — WhatsApp Konuşma & Pipeline Ajanı (Ücretsiz QR Dinleyici)
+              </div>
+              <span style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '3px 9px',
+                borderRadius: '999px',
+                background:
+                  statusData?.bridge_status === 'connected'
+                    ? 'rgba(34, 197, 94, 0.25)'
+                    : statusData?.bridge_status === 'qr_ready'
+                    ? 'rgba(245, 158, 11, 0.25)'
+                    : 'rgba(148, 163, 184, 0.2)',
+                color:
+                  statusData?.bridge_status === 'connected'
+                    ? '#4ade80'
+                    : statusData?.bridge_status === 'qr_ready'
+                    ? '#fcd34d'
+                    : '#cbd5e1'
+              }}>
+                {statusData?.bridge_status === 'connected'
+                  ? `🟢 Bilgisayar Köprüsü Aktif${statusData?.bridge_phone ? ` (${statusData.bridge_phone})` : ''}`
+                  : statusData?.bridge_status === 'qr_ready'
+                  ? '🟡 QR Okutma Bekliyor'
+                  : '⚪ Bilgisayar Köprüsü Kapalı'}
+              </span>
+            </div>
+
+            <div style={{ fontSize: '12px', color: '#cbd5e1', lineHeight: 1.5 }}>
+              Üyelik ve ücret olmadan kendi bilgisayarınızdaki <code>BASLAT_WHATSAPP_AJANI.bat</code> servisiyle konuşmaları, <strong>WhatsApp Durum yanıtlarını</strong> ve <strong>ses kayıtlarını</strong> salt-okunur dinler; konuyu özetleyip Pipeline aşamasını onayınıza sunar. <strong>Asla otomatik mesaj atmaz.</strong>
+            </div>
+
+            {statusData?.bridge_status === 'qr_ready' && statusData?.bridge_qr_data_url && (
+              <div style={{
+                background: '#ffffff',
+                borderRadius: '12px',
+                padding: '12px',
+                alignSelf: 'center',
+                textAlign: 'center',
+                boxShadow: '0 8px 25px rgba(0,0,0,0.4)'
+              }}>
+                <img
+                  src={statusData.bridge_qr_data_url}
+                  alt="WhatsApp Eşleştirme QR"
+                  style={{ width: '210px', height: '210px', display: 'block', margin: '0 auto' }}
+                />
+                <div style={{ fontSize: '11px', fontWeight: 800, color: '#0f172a', marginTop: '6px' }}>
+                  Telefondan WhatsApp → Bağlı Cihazlar → Cihaz Bağla ile okutun
+                </div>
+              </div>
+            )}
+
+            {/* Köprü Anahtarı Kopyalama */}
+            {statusData?.bridge_token && (
+              <div style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '8px',
+                flexWrap: 'wrap',
+                background: 'rgba(2, 6, 23, 0.65)',
+                padding: '8px 10px',
+                borderRadius: '8px',
+                border: '1px solid rgba(255,255,255,0.08)'
+              }}>
+                <div style={{ fontSize: '11px', color: '#94a3b8' }}>
+                  Bilgisayar Köprü Anahtarı: <code style={{ color: '#86efac' }}>{statusData.bridge_token.slice(0, 14)}...</code>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    navigator.clipboard.writeText(statusData.bridge_token);
+                    toast.success('Köprü anahtarı kopyalandı! Yerel servis ekranına (localhost:3855) yapıştırabilirsiniz.');
+                  }}
+                  style={{
+                    background: 'rgba(37, 211, 102, 0.2)',
+                    border: '1px solid rgba(37, 211, 102, 0.5)',
+                    color: '#86efac',
+                    borderRadius: '6px',
+                    padding: '5px 10px',
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    cursor: 'pointer'
+                  }}
+                >
+                  Köprü Anahtarını Kopyala
+                </button>
+              </div>
+            )}
+
+            {/* Özel / Aile Numaraları Hariç Tutma Filtresi */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8' }}>
+                KVKK & Gizlilik — Hariç Tutulan Özel / Aile Numaraları (virgülle ayırın, CRM'e hiç girmez):
+              </div>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  value={ignoredPhonesInput}
+                  onChange={(e) => setIgnoredPhonesInput(e.target.value)}
+                  placeholder="Örn: 05321112233, 05449998877"
+                  style={{
+                    flex: 1,
+                    minWidth: '200px',
+                    padding: '7px 10px',
+                    borderRadius: '7px',
+                    background: '#020617',
+                    border: '1px solid rgba(148, 163, 184, 0.28)',
+                    color: '#f8fafc',
+                    fontSize: '12px'
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={handleSaveIgnoredPhones}
+                  disabled={savingIgnored}
+                  style={{
+                    background: '#1e293b',
+                    border: '1px solid rgba(148,163,184,0.35)',
+                    color: '#e2e8f0',
+                    borderRadius: '7px',
+                    padding: '7px 12px',
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {savingIgnored ? '...' : 'Filtreyi Kaydet'}
+                </button>
+              </div>
+            </div>
+
+            {/* Hızlı Manuel Aktarım & Test Kutusu */}
+            <form onSubmit={handleManualAnalyze} style={{
+              background: 'rgba(2, 6, 23, 0.55)',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: '8px',
+              padding: '10px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '7px'
+            }}>
+              <div style={{ fontSize: '11px', fontWeight: 800, color: '#7dd3fc' }}>
+                ⚡ Hızlı Konuşma Yapıştır / Tuna Ajanını Test Et (Bilgisayar kapalıyken telefondan da aktarabilirsiniz):
+              </div>
+              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
+                <input
+                  type="text"
+                  value={manualPhone}
+                  onChange={(e) => setManualPhone(e.target.value)}
+                  placeholder="Müşteri Tel (05XX...)"
+                  style={{
+                    flex: '1 1 130px',
+                    padding: '6px 9px',
+                    borderRadius: '6px',
+                    background: '#0f172a',
+                    border: '1px solid rgba(148,163,184,0.25)',
+                    color: '#fff',
+                    fontSize: '12px'
+                  }}
+                />
+                <input
+                  type="text"
+                  value={manualName}
+                  onChange={(e) => setManualName(e.target.value)}
+                  placeholder="Firma / Kişi Adı (isteğe bağlı)"
+                  style={{
+                    flex: '1 1 150px',
+                    padding: '6px 9px',
+                    borderRadius: '6px',
+                    background: '#0f172a',
+                    border: '1px solid rgba(148,163,184,0.25)',
+                    color: '#fff',
+                    fontSize: '12px'
+                  }}
+                />
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '11px', color: '#cbd5e1', cursor: 'pointer' }}>
+                  <input
+                    type="checkbox"
+                    checked={manualStatusReply}
+                    onChange={(e) => setManualStatusReply(e.target.checked)}
+                  />
+                  Durum yanıtı
+                </label>
+              </div>
+              <div style={{ display: 'flex', gap: '6px' }}>
+                <input
+                  type="text"
+                  value={manualText}
+                  onChange={(e) => setManualText(e.target.value)}
+                  placeholder="Örn: Can bey 12 teker 460 BG T-Way hafriyat damperi fiyat ve Kuveyt Türk kredi tablosu atar mısın, haftaya Salı görüşelim"
+                  style={{
+                    flex: 1,
+                    padding: '7px 9px',
+                    borderRadius: '6px',
+                    background: '#0f172a',
+                    border: '1px solid rgba(148,163,184,0.25)',
+                    color: '#fff',
+                    fontSize: '12px'
+                  }}
+                />
+                <button
+                  type="submit"
+                  disabled={analyzingChat}
+                  style={{
+                    background: 'linear-gradient(135deg, #22c55e, #15803d)',
+                    border: 'none',
+                    color: '#fff',
+                    borderRadius: '6px',
+                    padding: '7px 12px',
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  {analyzingChat ? 'Analiz...' : 'Pipeline Analiz Et'}
+                </button>
+              </div>
+            </form>
+
+            {/* Son Yakalanan Konuşmalar */}
+            {statusData?.recent_inbound_events?.length > 0 && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <div style={{ fontSize: '11px', fontWeight: 800, color: '#86efac' }}>
+                  Son Yakalanan WhatsApp Konuları ({statusData.recent_inbound_events.length}):
+                </div>
+                {statusData.recent_inbound_events.slice(0, 5).map((ev) => (
+                  <div
+                    key={ev.id}
+                    style={{
+                      fontSize: '11px',
+                      background: 'rgba(15, 23, 42, 0.78)',
+                      border: '1px solid rgba(255,255,255,0.06)',
+                      borderRadius: '6px',
+                      padding: '6px 9px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                      alignItems: 'center'
+                    }}
+                  >
+                    <div style={{ color: '#e2e8f0' }}>
+                      <strong style={{ color: '#4ade80' }}>{ev.sender_name || ev.sender_phone}:</strong>{' '}
+                      {ev.topic_summary}
+                    </div>
+                    <span style={{
+                      fontSize: '10px',
+                      fontWeight: 800,
+                      padding: '2px 6px',
+                      borderRadius: '4px',
+                      whiteSpace: 'nowrap',
+                      background: ev.processing_status === 'applied' ? 'rgba(34,197,94,0.2)' : ev.processing_status === 'ignored' ? 'rgba(148,163,184,0.18)' : 'rgba(168,85,247,0.22)',
+                      color: ev.processing_status === 'applied' ? '#86efac' : ev.processing_status === 'ignored' ? '#94a3b8' : '#e9d5ff'
+                    }}>
+                      {ev.processing_status === 'applied'
+                        ? `Pipeline: ${ev.suggested_stage}`
+                        : ev.processing_status === 'ignored'
+                        ? 'Filtrelendi'
+                        : `Onay bekliyor (${ev.suggested_stage || 'lead'})`}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
           
           {/* SALI GÜNÜ DURMA NEDENİ VE YENİ SINIRSIZ ÜCRETSİZ KÖPRÜ KUTUSU */}
           <div style={{

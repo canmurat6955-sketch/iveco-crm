@@ -150,6 +150,7 @@ def import_all_models():
     import app.modules.notifications.models  # noqa: F401
     import app.modules.vehicles.models  # noqa: F401
     import app.modules.contacts.models  # noqa: F401
+    import app.modules.whatsapp.models  # noqa: F401
     import app.modules.agents.models  # noqa: F401
 
 
@@ -160,12 +161,18 @@ def create_all_tables():
     if not is_sqlite:
         with engine.begin() as conn:
             conn.execute(text(PG_TR_NORM_SQL))
-    # customers ve agent tablolarına eksik sütunları güvenle ekle (geriye uyumlu)
+    # customers, whatsapp ve agent tablolarına eksik sütunları güvenle ekle (geriye uyumlu)
     for alter_sql in (
         "ALTER TABLE customers ADD COLUMN landline_phone VARCHAR(50)",
         "ALTER TABLE customers ADD COLUMN vip_link_sent_at TIMESTAMP",
         "ALTER TABLE customers ADD COLUMN vip_link_status VARCHAR(30)",
         "ALTER TABLE customers ADD COLUMN vip_link_opened_at TIMESTAMP",
+        "ALTER TABLE whatsapp_sessions ADD COLUMN bridge_token VARCHAR(120)",
+        "ALTER TABLE whatsapp_sessions ADD COLUMN bridge_status VARCHAR(40) DEFAULT 'offline'",
+        "ALTER TABLE whatsapp_sessions ADD COLUMN bridge_qr_raw TEXT",
+        "ALTER TABLE whatsapp_sessions ADD COLUMN bridge_phone VARCHAR(50)",
+        "ALTER TABLE whatsapp_sessions ADD COLUMN bridge_last_seen_at TIMESTAMP",
+        "ALTER TABLE whatsapp_sessions ADD COLUMN ignored_phones TEXT",
         "ALTER TABLE agent_tasks ADD COLUMN parent_task_id INTEGER",
         "ALTER TABLE agent_tasks ADD COLUMN idempotency_key VARCHAR(160)",
         "ALTER TABLE agent_tasks ADD COLUMN input_data_json TEXT",

@@ -48,6 +48,7 @@ VIP_LINK_TASK_TYPES = ("vip_outreach_ready", "vip_link_campaign_draft", "schedul
 WA_MESSAGE_TASK_LABELS = {
     "hot_intent_followup": "Sıcak sinyal dönüş mesajı",
     "fleet_renewal": "48 saat takip mesajı",
+    "whatsapp_pipeline_update": "WhatsApp yanıt mesajı",
 }
 
 
@@ -152,6 +153,7 @@ def get_agents_overview(
         "deniz": "Her sabah 08:00'de en fazla 10 VIP paketi hazırlar.",
         "kerem": "Sadece müşteri takas resmi yüklediğinde anında çalışır: KDV + %0 faiz notu ve telefona bildirim.",
         "buse": "Sadece müşteri teklif/pazarlık aşamasına geçtiğinde anında proforma taslağı hazırlar ve bildirir.",
+        "tuna": "WhatsApp mesajlarını, Durum yanıtlarını ve ses kayıtlarını dinler; konu özeti çıkarıp Pipeline aşamasını onaya sunar.",
     }
 
     agents = []
@@ -611,6 +613,8 @@ def edit_and_approve_agent_task(
             pl["vip_drafts"][0]["whatsapp_message"] = msg
     if payload.get("summary") is not None:
         task.summary = str(payload["summary"])
+    if payload.get("suggested_stage") is not None:
+        pl["suggested_stage"] = str(payload["suggested_stage"]).strip().lower()
     task.payload_json = json.dumps(pl, ensure_ascii=False)
     db.commit()
     return approve_agent_task(task_id=task_id, payload=payload, db=db, current_user=current_user)
@@ -630,7 +634,20 @@ def approve_agent_task(
     task.resolved_at = datetime.utcnow()
     created_customer_id = task.customer_id
 
-    if task.task_type == "lead_discovery" and not task.customer_id:
+    if task.task_type == "whatsapp_pipeline_update":
+        from app.modules.whatsapp.pipeline_agent import apply_tuna_pipeline_task
+        pl = _parse_json_safe(task.payload_json, {})
+        override_st = (payload or {}).get("override_stage") or (payload or {}).get("suggested_stage")
+        applied_cid = apply_tuna_pipeline_task(
+            db=db,
+            task=task,
+            payload=pl,
+            override_stage=override_st,
+            current_user_id=getattr(current_user, "id", None),
+        )
+        if applied_cid:
+            created_customer_id = applied_cid
+    elif task.task_type == "lead_discovery" and not task.customer_id:
         pl = _parse_json_safe(task.payload_json, {})
         d10 = clean_phone_10(task.phone)
         fmt_p = format_phone_tr(d10) if d10 else task.phone

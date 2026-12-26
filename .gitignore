@@ -43,3 +43,9 @@ backend/corum_members.json
 # Canli veritabani baglantisi - ASLA repoya girmemeli
 backend/.env.prod.local
 backend/.env.*.local
+
+# Yerel WhatsApp QR Dinleyici oturum ve anahtar dosyalari - ASLA repoya girmemeli
+whatsapp-bridge/node_modules/
+whatsapp-bridge/auth_info/
+whatsapp-bridge/bridge-config.local.json
+

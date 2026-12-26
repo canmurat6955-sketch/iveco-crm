@@ -359,6 +359,30 @@ def _run_deterministic_tool_plan(
                 f"{data.get('verified_tasks', 0)} kanıtlı, {data.get('waiting_for_approval', 0)} onay bekliyor, "
                 f"{data.get('missing_evidence_tasks', 0)} kanıtsız."
             )
+    elif agent_key == "tuna":
+        t_args = {
+            "phone": input_data.get("phone") or "05320000000",
+            "message_text": input_data.get("message_text") or input_data.get("text") or "",
+            "sender_name": input_data.get("sender_name"),
+            "is_status_reply": bool(input_data.get("is_status_reply", False)),
+            "direction": input_data.get("direction") or "inbound",
+        }
+        r = _call("analyze_whatsapp_pipeline_event", {k: v for k, v in t_args.items() if v is not None})
+        if r.get("ok"):
+            data = r["result"]
+            is_rel = bool(data.get("is_business_relevant", False))
+            records_found = int(data.get("records_found") or 0)
+            records_created = 1 if is_rel else 0
+            approval_required = is_rel
+            next_agent = data.get("handoff_agent")
+            extra_payload = data
+            if is_rel:
+                summary = (
+                    f"Tuna WhatsApp analizi: {data.get('topic_summary')} | "
+                    f"Önerilen aşama: {data.get('suggested_stage_label')}."
+                )
+            else:
+                summary = f"Ticari olmayan WhatsApp mesajı filtrelendi: {data.get('topic_summary')}"
 
     has_ok_tool = any(t.get("ok") for t in tool_calls_log)
     status = "failed"
@@ -405,6 +429,7 @@ AGENT_PRIMARY_TOOL = {
     "buse": "build_proforma_and_bodywork_draft",
     "merve": "scan_fleet_renewal_candidates",
     "hakan": "audit_task_chain_db",
+    "tuna": "analyze_whatsapp_pipeline_event",
 }
 
 
