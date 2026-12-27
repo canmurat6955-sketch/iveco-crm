@@ -78,6 +78,12 @@ const SCENE_TITLES = {
     "4 fotoğraf, 15 dakikada takas fiyatı",
     "Aracınızın değeri"
   ],
+  "reklam_yilsonu_kdv": [
+    "Yıl sonuna sayılı günler kaldı",
+    "Motor, şasi ve teknik detaylar",
+    "Aracın üzerindeki net KDV hesabı",
+    "31 Aralık bitmeden inceleyin"
+  ],
   "reklam_bayi": [
     "Bayi bayi gezmeyin",
     "Aracınızı seçin, bankaları kıyaslayın",
@@ -104,7 +110,7 @@ export const buildSteps = (id) => SCENE_TITLES[id].map((title, i) => {
     title,
     voiceover: voice.text,
     wordTimes: voice.times.map((t) => t + VOICE_LEAD_SEC),
-    audioUrl: `/audio/wa-scenarios/${id}_${i + 1}.mp3`,
+    audioUrl: `/audio/wa-scenarios/${id}_${i + 1}.${voice.ext || 'mp3'}`,
     accent: ACCENTS[i],
     accentBg: ACCENT_BGS[i]
   };
@@ -116,6 +122,12 @@ const AD_TAIL_SEC = 0.3;
 const AD_MIN_LAST_SEC = 2.4; // son sahne (logo + çağrı) en az ~2 sn ekranda kalsın
 
 export const buildTimeline = (id) => {
+  if (id === 'reklam_yilsonu_kdv') {
+    // Yıl sonu özel reklam filmi (~27 sn): spiker sesi hiç kesilmez, WhatsApp Durum (30 sn) ve Reels uyumlu
+    const durs = [1, 2, 3, 4].map((n) => Math.round((VOICE[`${id}_${n}`].dur + VOICE_LEAD_SEC + 0.52) * 100) / 100);
+    const starts = durs.map((_, i) => durs.slice(0, i).reduce((a, b) => a + b, 0));
+    return { durs, starts, total: Math.round((starts[3] + durs[3]) * 100) / 100 };
+  }
   if (id.startsWith('reklam_')) {
     const need = [1, 2, 3, 4].map((n) => VOICE[`${id}_${n}`].dur + VOICE_LEAD_SEC + AD_TAIL_SEC);
     need[3] = Math.max(need[3], AD_MIN_LAST_SEC);
@@ -149,6 +161,100 @@ const KDV_NOTE = 'KDV mükellefi işletmeler için örnek hesap';
 // mobil sayfanın CSS pikseli, kırpılmış görselin başına göre), z0/z1: yakınlaşma (1'e yakın tutun: yazılar kenardan kesilmesin), hl: vurgulanan alan [x, y, w, h].
 // Görseller canlı portaldan alınmış ekranlardır (public/promo-screens); fiyat değişirse yeniden alınmalı.
 export const CINE_SCENES = {
+  reklam_yilsonu_kdv: [
+    {
+      type: 'screen',
+      ribbon: 'YIL SONUNA SAYILI GÜNLER • 31 ARALIK KDV FIRSATI',
+      h1: 'Yıl bitmeden',
+      h2: 'aracınızı inceleyin',
+      shots: [
+        {
+          img: 'scr_yilsonu_vitrin',
+          top0: 410,
+          top1: 485,
+          z0: 1.0,
+          z1: 1.03,
+          cx: 195,
+          hl: [10, 466, 370, 56],
+          tag: '31 Aralık’a Kadar Faturalanan Şaside Tam KDV Avantajı'
+        },
+        {
+          img: 'scr_yilsonu_vitrin',
+          top0: 475,
+          top1: 545,
+          z0: 1.0,
+          z1: 1.04,
+          cx: 195,
+          hl: [10, 524, 370, 374],
+          tag: '3.5T Daily • Panelvan • 7T • Eurocargo • S-Way • T-Way'
+        }
+      ]
+    },
+    {
+      type: 'screen',
+      ribbon: 'TEKNİK ÖZELLİKLER & ŞASİ SEÇİCİ CANLI EKRANDA',
+      h1: 'Motor, tonaj ve şasi',
+      h2: 'teknik detaylar açık',
+      shots: [
+        {
+          img: 'scr_yilsonu_vitrin',
+          top0: 930,
+          top1: 980,
+          z0: 1.0,
+          z1: 1.03,
+          cx: 195,
+          hl: [16, 1082, 358, 286],
+          tag: 'Teker Tipi • Şasi Boyu (Kasa Ölçüsü) • Vites Seçimi'
+        },
+        {
+          img: 'scr_yilsonu_teknik',
+          top0: 235,
+          top1: 310,
+          z0: 1.02,
+          z1: 1.06,
+          cx: 195,
+          hl: [30, 682, 330, 66],
+          tag: 'Motor Hacmi • Beygir Gücü • Vites • Dingil Mesafesi'
+        }
+      ]
+    },
+    {
+      type: 'screen',
+      ribbon: '%20 PEŞİN KDV MAHSUBU + KIST OLMAYAN TAM AMORTİSMAN',
+      h1: 'Üzerine ne kadar',
+      h2: 'KDV alacağınızı görün',
+      shots: [
+        {
+          img: 'scr_yilsonu_teknik',
+          top0: 290,
+          top1: 350,
+          z0: 1.02,
+          z1: 1.06,
+          cx: 195,
+          hl: [32, 748, 326, 112],
+          tag: 'KDV Hariç Matrah • İndirilecek %20 KDV • 1. Yıl Tam Gider'
+        },
+        {
+          img: 'scr_yilsonu_hesap',
+          top0: 660,
+          top1: 890,
+          z0: 1.0,
+          z1: 1.03,
+          cx: 195,
+          overscroll: true,
+          hl: [16, 862, 358, 635],
+          tag: 'Daily 320 Bin ₺ • 70C 398 Bin ₺ • T-Way 975 Bin ₺ KDV'
+        }
+      ]
+    },
+    {
+      type: 'endcard',
+      ribbon: '31 ARALIK ÖNCESİ HEMEN ŞASİ FATURASI İMKANI',
+      h: 'KDV Hesabınız Hazır',
+      sub: 'Aracı seçin • Teknik detaya bakın • KDV tutarını görün',
+      ctaText: 'Linke dokunun • İnceleyin'
+    }
+  ],
   reklam_bayi: [
     { type: 'screen', h1: 'Bayi bayi', h2: 'gezmeyin', shots: [
       { img: 'scr_fiyat', top0: 0, top1: 60, z0: 1, z1: 1.03, cx: 195, bar: true }

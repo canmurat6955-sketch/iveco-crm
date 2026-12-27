@@ -49,6 +49,9 @@ const SYSTEM_IMAGE_URLS = {
   scr_bar: '/promo-screens/bar.jpg',
   scr_banka2: '/promo-screens/banka2.jpg',
   scr_vergi: '/promo-screens/vergi.jpg',
+  scr_yilsonu_vitrin: '/promo-screens/yilsonu_vitrin.jpg',
+  scr_yilsonu_teknik: '/promo-screens/yilsonu_teknik.jpg',
+  scr_yilsonu_hesap: '/promo-screens/yilsonu_hesap.jpg',
   logo_erc: '/logo-erc-samsun-white.png',
   erc_plaza: '/erc-samsun-plaza.jpg'
 };
@@ -61,7 +64,17 @@ const SCREEN_CSS_W = 390;
 // kullanılırsa üstteki resimli önizleme kartı kaybolur ve video altında "...devamını oku" çıkıp link gizlenir.
 // Bu yüzden tüm senaryo metinleri tek cümle (~80 krk) + alt satırda tek başına link (~155 krk toplam) olarak sınırlandırılmıştır.
 const VIDEO_SCENARIOS = [
-  // ── 15 SANİYELİK REKLAM VİDEOLARI (gerçek sistem ekranları, Reels + WhatsApp Durum) ──
+  // ── YIL SONU ÖZEL KDV & TEKNİK İNCELEME REKLAM FİLMİ + 15 SANİYELİK REKLAMLAR ──
+  {
+    id: 'reklam_yilsonu_kdv',
+    category: 'reklam',
+    shortTitle: '★ Yıl sonu KDV & teknik inceleme reklamı (Özel)',
+    refCode: 'wa_reklam_yilsonu_kdv',
+    onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_yilsonu_kdv`,
+    caption:
+      `Yıl bitmeden IVECO araçları, teknik bilgileri ve alacağınız net KDV’yi görün\n\n` +
+      `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_yilsonu_kdv`
+  },
   {
     id: 'reklam_bayi',
     category: 'reklam',
@@ -377,7 +390,7 @@ function drawKaraokeCaption(ctx, text, sec, wordTimes, accent) {
 }
 
 // mode: 'durum' = WhatsApp durum videoları, 'reklam' = 15 sn reklam videoları (ayrı butondan açılır)
-export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum' }) {
+export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum', initialScenarioId = null }) {
   const isAdMode = mode === 'reklam';
   const scenarios = VIDEO_SCENARIOS.filter((sc) => (sc.category === 'reklam') === isAdMode);
   const canvasRef = useRef(null);
@@ -389,7 +402,24 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum
   const lastSpokenStepRef = useRef(-1);
   const loadedImagesRef = useRef({});
 
-  const [scenarioIdx, setScenarioIdx] = useState(isAdMode ? 0 : 8);
+  const [scenarioIdx, setScenarioIdx] = useState(() => {
+    if (initialScenarioId) {
+      const found = scenarios.findIndex((s) => s.id === initialScenarioId);
+      if (found >= 0) return found;
+    }
+    return isAdMode ? 0 : 8;
+  });
+
+  useEffect(() => {
+    if (!isOpen || !initialScenarioId) return;
+    const found = scenarios.findIndex((s) => s.id === initialScenarioId);
+    if (found >= 0) {
+      setScenarioIdx(found);
+      setCurrentTime(0);
+      lastSpokenStepRef.current = -1;
+      setIsPlaying(true);
+    }
+  }, [isOpen, initialScenarioId]);
   const [isPlaying, setIsPlaying] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [isRecording, setIsRecording] = useState(false);
@@ -744,8 +774,29 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum
       glow.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, W, H);
-      drawPopText(ctx, scene.h1, W / 2, 260, { size: 96, progress: pop(0.05) });
-      drawPopText(ctx, scene.h2, W / 2, 366, { size: 88, color: accent, progress: pop(0.25) });
+
+      if (scene.ribbon) {
+        const rbP = easeOutCubic(pop(0.0, 0.45));
+        ctx.save();
+        ctx.globalAlpha = rbP;
+        fitCineFont(ctx, scene.ribbon, 900, 27, W - 180, 20);
+        const rw = ctx.measureText(scene.ribbon).width + 58;
+        drawRoundedRect(ctx, (W - rw) / 2, 138, rw, 48, 24);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.2)';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#fbbf24';
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.fillText(scene.ribbon, W / 2, 171);
+        ctx.restore();
+      }
+
+      const h1Y = scene.ribbon ? 274 : 260;
+      const h2Y = scene.ribbon ? 374 : 366;
+      drawPopText(ctx, scene.h1, W / 2, h1Y, { size: scene.ribbon ? 90 : 96, progress: pop(0.05) });
+      drawPopText(ctx, scene.h2, W / 2, h2Y, { size: scene.ribbon ? 84 : 88, color: accent, progress: pop(0.25) });
 
       const pw = 800, ph = 1320, px = (W - pw) / 2;
       const enter = stepIdx === 0 ? easeOutCubic(pop(0.1, 0.7)) : 1;
@@ -796,8 +847,8 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum
           const bh = (bar.naturalHeight / bar.naturalWidth) * sw;
           ctx.drawImage(bar, sx, sy + sh - bh, sw, bh);
         }
-        if (shot.hl && local > 0.15) {
-          const hp = easeOutCubic(clamp01((local - 0.15) / 0.2));
+        if (shot.hl && local > 0.12) {
+          const hp = easeOutCubic(clamp01((local - 0.12) / 0.2));
           const pulse = 0.5 + 0.5 * Math.sin(sec * 6);
           const [hx, hy, hw, hh] = shot.hl;
           ctx.globalAlpha *= hp;
@@ -823,6 +874,30 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum
       ctx.fillStyle = '#0b0f19';
       ctx.fill();
       ctx.restore();
+
+      // Aktif shot için altyazı üstü sinematik özellik rozeti (shot.tag)
+      const activeTag = shots[si]?.tag;
+      if (activeTag) {
+        const tagP = easeOutCubic(clamp01(local / 0.25));
+        ctx.save();
+        ctx.globalAlpha = tagP;
+        fitCineFont(ctx, activeTag, 800, 33, W - 160, 22);
+        const tw = Math.min(W - 110, ctx.measureText(activeTag).width + 64);
+        const ty = 1458 + (1 - tagP) * 24;
+        drawRoundedRect(ctx, (W - tw) / 2, ty, tw, 66, 33);
+        ctx.fillStyle = 'rgba(2, 6, 23, 0.92)';
+        ctx.shadowColor = 'rgba(0,0,0,0.55)';
+        ctx.shadowBlur = 24;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = accent;
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillText(activeTag, W / 2, ty + 44);
+        ctx.restore();
+      }
     } else if (scene.type === 'endcard') {
       // KAPANIŞ (son ~2 sn): ERC Samsun logosu + çağrı
       const plaza = imgs.erc_plaza;
@@ -835,6 +910,23 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum
       }
       ctx.fillStyle = 'rgba(5,10,21,0.78)';
       ctx.fillRect(0, 0, W, H);
+      if (scene.ribbon) {
+        const rbP = easeOutCubic(pop(0.05, 0.45));
+        ctx.save();
+        ctx.globalAlpha = rbP;
+        fitCineFont(ctx, scene.ribbon, 900, 28, W - 160, 20);
+        const rw = ctx.measureText(scene.ribbon).width + 62;
+        drawRoundedRect(ctx, (W - rw) / 2, 240, rw, 54, 27);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.22)';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#fbbf24';
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#fde68a';
+        ctx.fillText(scene.ribbon, W / 2, 276);
+        ctx.restore();
+      }
       const lp = easeOutBack(pop(0.05, 0.6));
       const erc = imgs.logo_erc;
       if (erc) {
@@ -880,9 +972,10 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum
         ctx.fill();
         ctx.shadowBlur = 0;
         ctx.textAlign = 'center';
-        setCineFont(ctx, 900, 62);
+        const btnLabel = scene.ctaText || 'Linke dokunun';
+        fitCineFont(ctx, btnLabel, 900, 62, bw - 80);
         ctx.fillStyle = '#ffffff';
-        ctx.fillText('Linke dokunun', W / 2, by + 96);
+        ctx.fillText(btnLabel, W / 2, by + 96);
         setCineFont(ctx, 700, 42);
         ctx.fillStyle = '#cbd5e1';
         ctx.fillText(`${SALES_REP.name} • ${SALES_REP.phone}`, W / 2, by + bh + 80);

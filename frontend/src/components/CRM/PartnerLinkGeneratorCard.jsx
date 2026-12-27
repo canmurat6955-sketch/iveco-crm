@@ -18,9 +18,10 @@ import { openWhatsAppChat } from '../../utils/openExternal';
 import { logSent } from '../../utils/sentLog';
 import {
   FiCopy, FiExternalLink, FiPlus, FiCheck, FiSend, FiTag,
-  FiTrash2, FiChevronDown, FiChevronUp, FiShare2, FiUsers, FiSearch
+  FiTrash2, FiChevronDown, FiChevronUp, FiShare2, FiUsers, FiSearch, FiVideo
 } from 'react-icons/fi';
 import toast from 'react-hot-toast';
+import WhatsAppGuideVideoModal from '../../pages/Discovery/components/WhatsAppGuideVideoModal';
 
 const SECTOR_OPTIONS = [
   { id: 'all', label: 'Tüm 2026 modeller (genel vitrin)' },
@@ -189,6 +190,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
   }, []);
   const isMobile = Boolean(isMobileProp || viewportMobile);
   const [isExpanded, setIsExpanded] = useState(true);
+  const [isYilSonuAdOpen, setIsYilSonuAdOpen] = useState(false);
   // 'channels' = WhatsApp Durum / Müşteri / Özel Müşteri / Kurumsal Mail / Bankacılara Özel / Mali Müşavir / FB Grupları / Instagram / LinkedIn
   // 'partners' = Dernek, Oda & Birlik Protokolleri (SİMDER, SMMM, Arıcılar Birliği vb.)
   // 'tax_radar' = Madde 4: CRM'deki Eski Kayıtlara & Niyet Radarı'na "Yıl Sonu KDV / Vergi Uyarısı" Hızlı Tarama
@@ -1609,24 +1611,50 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
           </div>
         </div>
 
-        <button
-          type="button"
-          style={{
-            background: 'rgba(255,255,255,0.06)',
-            border: '1px solid rgba(255,255,255,0.14)',
-            color: '#cbd5e1',
-            borderRadius: '8px',
-            padding: '6px 10px',
-            fontSize: '12px',
-            fontWeight: 700,
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '5px',
-            cursor: 'pointer'
-          }}
-        >
-          {isExpanded ? <><FiChevronUp size={14} /> Daralt</> : <><FiChevronDown size={14} /> Link üreticiyi aç</>}
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsYilSonuAdOpen(true);
+            }}
+            style={{
+              background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
+              border: '1px solid #fde047',
+              color: '#0f172a',
+              borderRadius: '8px',
+              padding: '7px 13px',
+              fontSize: '12px',
+              fontWeight: 900,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              cursor: 'pointer',
+              boxShadow: '0 4px 14px rgba(245, 158, 11, 0.4)'
+            }}
+          >
+            <FiVideo size={15} /> Yıl Sonu KDV Reklam Videosu (İzle & İndir)
+          </button>
+
+          <button
+            type="button"
+            style={{
+              background: 'rgba(255,255,255,0.06)',
+              border: '1px solid rgba(255,255,255,0.14)',
+              color: '#cbd5e1',
+              borderRadius: '8px',
+              padding: '6px 10px',
+              fontSize: '12px',
+              fontWeight: 700,
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '5px',
+              cursor: 'pointer'
+            }}
+          >
+            {isExpanded ? <><FiChevronUp size={14} /> Daralt</> : <><FiChevronDown size={14} /> Link üreticiyi aç</>}
+          </button>
+        </div>
       </div>
 
       {isExpanded && (
@@ -3861,6 +3889,13 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
           )}
         </div>
       )}
+
+      <WhatsAppGuideVideoModal
+        mode="reklam"
+        initialScenarioId="reklam_yilsonu_kdv"
+        isOpen={isYilSonuAdOpen}
+        onClose={() => setIsYilSonuAdOpen(false)}
+      />
     </div>
   );
 }

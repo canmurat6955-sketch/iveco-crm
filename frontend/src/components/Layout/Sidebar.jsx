@@ -83,7 +83,7 @@ export default function Sidebar() {
           </NavLink>
           <NavLink to="/ai-ekip" className={`nav-item ${isActive('/ai-ekip') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#38bdf8' }}><FiActivity size={18} /></span>
-            AI satış ekibi (8)
+            AI satış ekibi (9)
           </NavLink>
           <NavLink to="/proforma/quick" className={`nav-item ${isActive('/proforma/quick') ? 'active' : ''}`}>
             <span className="nav-icon" style={{ color: '#38bdf8' }}><FiFileText size={18} /></span>

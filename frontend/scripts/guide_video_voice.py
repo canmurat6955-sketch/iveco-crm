@@ -23,6 +23,12 @@ T={
 'reklam_telefon':["Aradığınız her şey artık telefonunuzda.","IVECO modelleri ve güncel fiyatlar,","kampanyalar ve finansman seçenekleri.","ERC|E_Re_Ce Samsun Otomotiv, şimdi cebinizde."],
 'reklam_link':["Aracı ortağınızla birlikte seçin.","Bütün hesabı tek dokunuşla WhatsApp'tan gönderin.","Taksiti ve KDV'yi o da kendi telefonunda görsün.","ERC|E_Re_Ce Samsun Otomotiv. Bir link, bütün hesap."],
 'reklam_bayi':["Araç almak için bayi bayi gezmenize gerek yok!","IVECO'nuzu seçin, bankaları karşılaştırın,","taksit ve KDV avantajınızı görün.","ERC|E_Re_Ce Samsun Otomotiv. Bir link yeter!"],
+'reklam_yilsonu_kdv':[
+    "Yıl sonuna sayılı günler kaldı. KDV ihtiyacınız için tüm IVECO araçları tek ekranda inceleyin.",
+    "Motor gücünden şasi boyuna ve kasa ölçüsüne kadar bütün teknik bilgilere anında bakın.",
+    "Seçtiğiniz aracın üzerinden ne kadar KDV alabileceğinizi ve yıl sonu vergi avantajınızı hemen görün.",
+    "31|Otuz_bir Aralık bitmeden hesabınızı görmek için linke dokunun. ERC|E_Re_Ce Samsun Otomotiv."
+],
 'promo_vergi_kalkani':["12|On_iki teker T-Way'de, tam 975|dokuz_yüz_yetmiş_beş bin lira KDV avantajı.","Daily'de 320|üç_yüz_yirmi bin, Eurocargo'da 555|beş_yüz_elli_beş bin lira KDV'yi vergiden düşün.","1|Bir milyon lira KDV borcunuz, 25|yirmi_beş bin liraya kadar iner.","KDV yazın, kendi rakamlarınızla hesaplayalım."],
 }
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")

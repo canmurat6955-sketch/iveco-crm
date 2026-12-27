@@ -31,6 +31,18 @@ const BURST_WINDOW_MS = 12000; // 12 sn konuşma birleştirme penceresi
 const createSocket = makeWASocket.default || makeWASocket;
 const logger = pino({ level: 'silent' });
 
+// Baileys gecici paket/oturum hatalarinin (orn. grup retry bad-request) servisi dusurmesini engelle
+process.on('unhandledRejection', (err) => {
+  console.warn('[Tuna Gecici Uyari - Yoksayildi]:', err?.message || err);
+});
+process.on('uncaughtException', (err) => {
+  if (err?.code === 'EADDRINUSE') {
+    console.error('[Tuna] Port ' + LOCAL_PORT + ' zaten kullanimda, mevcut servis calisiyor.');
+    process.exit(0);
+  }
+  console.warn('[Tuna Istisna - Servis Ayakta Tutuldu]:', err?.message || err);
+});
+
 function loadConfig() {
   const defaults = {
     crmBaseUrl: 'https://iveco-crm.onrender.com',
@@ -213,6 +225,13 @@ async function startWhatsAppListener() {
     markOnlineOnConnect: false, // Telefon bildirimlerini engellemez
     syncFullHistory: false,
     generateHighQualityLinkPreview: false,
+    shouldIgnoreJid: (jid) =>
+      Boolean(
+        jid &&
+          (jid.endsWith('@g.us') ||
+            jid.endsWith('@newsletter') ||
+            jid === 'status@broadcast')
+      ),
     browser: ['IVECO CRM Tuna Ajani', 'Chrome', '1.0.0'],
   });
   activeSock = sock;
@@ -358,6 +377,52 @@ setInterval(() => {
 
 // Yerel Kontrol & QR Arayüzü (http://localhost:3855)
 const server = http.createServer(async (req, res) => {
+  if (req.method === 'POST' && req.url === '/auto-pair') {
+    let body = '';
+    req.on('data', (chunk) => (body += chunk));
+    req.on('end', async () => {
+      const params = new URLSearchParams(body);
+      const passcode = (params.get('passcode') || '').trim();
+      const url = (params.get('crmBaseUrl') || config.crmBaseUrl || 'https://iveco-crm.onrender.com').trim().replace(/\/+$/, '');
+      config.crmBaseUrl = url;
+      try {
+        const authResp = await fetch(`${url}/api/auth/passcode`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: passcode }),
+        });
+        if (!authResp.ok) {
+          const errTxt = await authResp.text();
+          bridgeState.lastCrmSyncOk = false;
+          bridgeState.lastError = `CRM Giriş Kodu doğrulanamadı (${authResp.status}): ${errTxt.slice(0, 120)}`;
+          res.writeHead(302, { Location: '/' });
+          res.end();
+          return;
+        }
+        const authData = await authResp.json();
+        const jwt = authData.access_token;
+        const stResp = await fetch(`${url}/api/whatsapp/status`, {
+          headers: { Authorization: `Bearer ${jwt}` },
+        });
+        const stData = await stResp.json();
+        if (stData?.bridge_token) {
+          config.bridgeToken = stData.bridge_token;
+          saveConfig(config);
+          await sendHeartbeat();
+        } else {
+          bridgeState.lastCrmSyncOk = false;
+          bridgeState.lastError = 'Canlı CRM henüz yeni sürüme geçmemiş olabilir, 30 sn sonra tekrar deneyin.';
+        }
+      } catch (err) {
+        bridgeState.lastCrmSyncOk = false;
+        bridgeState.lastError = `Otomatik eşleştirme hatası: ${err.message}`;
+      }
+      res.writeHead(302, { Location: '/' });
+      res.end();
+    });
+    return;
+  }
+
   if (req.method === 'POST' && req.url === '/save-config') {
     let body = '';
     req.on('data', (chunk) => (body += chunk));
@@ -396,11 +461,14 @@ const server = http.createServer(async (req, res) => {
       ? '🟡 Telefonunuzdan QR Okutun'
       : '⚪ Bağlantı Kuruluyor...';
 
+  // Sadece QR beklenirken sayfayı otomatik yenile; bağlıyken input kutusu silinmesin!
+  const autoRefreshMeta = bridgeState.status !== 'connected' ? '<meta http-equiv="refresh" content="6" />' : '';
+
   const html = `<!doctype html>
 <html lang="tr">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="refresh" content="6" />
+  ${autoRefreshMeta}
   <title>IVECO CRM — Tuna WhatsApp & Pipeline Köprüsü</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background:#020617; color:#f8fafc; margin:0; padding:24px; }
@@ -409,6 +477,7 @@ const server = http.createServer(async (req, res) => {
     .sub { font-size:13px; color:#94a3b8; margin-bottom:16px; }
     .badge { display:inline-block; padding:5px 12px; border-radius:99px; font-weight:800; font-size:12px; background:rgba(255,255,255,0.08); color:${badgeColor}; margin-bottom:14px; }
     .qr-box { background:#fff; padding:16px; border-radius:12px; text-align:center; width:280px; margin:12px auto; color:#0f172a; font-weight:700; font-size:12px; }
+    .fast-box { background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.4); border-radius:12px; padding:14px; margin-bottom:14px; }
     input { width:100%; box-sizing:border-box; padding:9px 11px; border-radius:8px; border:1px solid #334155; background:#020617; color:#fff; margin:6px 0 10px; font-size:13px; }
     button { background:#16a34a; color:#fff; border:none; padding:9px 16px; border-radius:8px; font-weight:800; cursor:pointer; }
     .err { background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.4); color:#fca5a5; padding:9px 12px; border-radius:8px; font-size:12px; margin-top:10px; }
@@ -431,13 +500,28 @@ const server = http.createServer(async (req, res) => {
         : ''
     }
 
-    <form method="POST" action="/save-config">
-      <label style="font-size:12px;font-weight:700;color:#cbd5e1">1. Canlı CRM Adresi:</label>
-      <input name="crmBaseUrl" value="${config.crmBaseUrl}" />
-      <label style="font-size:12px;font-weight:700;color:#cbd5e1">2. CRM Köprü Anahtarı (iveco-crm.onrender.com → WhatsApp penceresinden "Köprü Anahtarını Kopyala"):</label>
-      <input name="bridgeToken" value="${config.bridgeToken}" placeholder="iveco_br_..." />
-      <button type="submit">Kaydet & CRM ile Eşleştir</button>
-    </form>
+    ${
+      !config.bridgeToken
+        ? `<form class="fast-box" method="POST" action="/auto-pair">
+             <div style="font-size:13px;font-weight:800;color:#4ade80;margin-bottom:4px">⚡ Tek Adımda Otomatik Bağla (Kopyala-Yapıştır Gerekmez)</div>
+             <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px">CRM'e girerken kullandığınız <strong>Giriş Kodunu (PIN / Şifre)</strong> yazıp tuşa basın, anahtarı kendisi otomatik alır:</div>
+             <input type="hidden" name="crmBaseUrl" value="${config.crmBaseUrl}" />
+             <input type="password" name="passcode" placeholder="CRM Giriş Kodunuzu yazın..." required />
+             <button type="submit">⚡ CRM ile Otomatik Eşleştir</button>
+           </form>`
+        : ''
+    }
+
+    <details ${config.bridgeToken ? 'open' : ''}>
+      <summary style="cursor:pointer;font-size:12px;color:#94a3b8;margin-bottom:8px">Manuel Köprü Anahtarı Ayarları</summary>
+      <form method="POST" action="/save-config">
+        <label style="font-size:12px;font-weight:700;color:#cbd5e1">1. Canlı CRM Adresi:</label>
+        <input name="crmBaseUrl" value="${config.crmBaseUrl}" />
+        <label style="font-size:12px;font-weight:700;color:#cbd5e1">2. CRM Köprü Anahtarı:</label>
+        <input name="bridgeToken" value="${config.bridgeToken}" placeholder="iveco_br_..." />
+        <button type="submit">Kaydet & CRM ile Eşleştir</button>
+      </form>
+    </details>
 
     ${
       bridgeState.lastError

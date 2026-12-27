@@ -321,7 +321,7 @@ export default function Pipeline() {
             </div>
             <button
               type="button"
-              onClick={() => navigate('/agents')}
+              onClick={() => navigate('/ai-ekip')}
               style={{ background: 'transparent', border: 'none', color: '#7dd3fc', fontSize: 12, fontWeight: 700, cursor: 'pointer' }}
             >
               Tümünü Ajan Merkezinde Gör →
