@@ -1242,7 +1242,7 @@ export default function WhatsAppGuideVideoModal({ isOpen, onClose, mode = 'durum
 
   const loadStepAudioBuffer = async (audioUrl) => {
     if (!audioUrl) return null;
-    const cacheKey = `${audioUrl}?v=ahmet_v8`;
+    const cacheKey = `${audioUrl}?v=ahmet_v10`;
     if (audioBufferCacheRef.current[cacheKey]) {
       return audioBufferCacheRef.current[cacheKey];
     }

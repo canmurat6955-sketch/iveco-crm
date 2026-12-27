@@ -17,17 +17,17 @@ T={
 'promo_sifir_faiz_radar':["Şube şube gezmeyin. Bankaları telefonunuzda yarıştırın.","1|Bir milyon lira, 12|on_iki ay, sıfır faiz. Ayda 83|seksen_üç bin 333|üç_yüz_otuz_üç lira.","Döviz geliriniz varsa, sıfır kâr paylı Euro seçeneği de burada.","Kredi yazın, ödeme planınızı hemen çıkaralım."],
 'promo_takas_motoru':["Eski aracı satmakla uğraşmayın. Değeri, sıfırın fiyatından düşsün.","Kalan fark 800|sekiz_yüz bin lira mı? 8|Sekiz ay sıfır faizle, ayda 100|yüz bin lira.","4|Dört fotoğraf gönderin, 15|on_beş dakikada takas fiyatınız gelsin.","Takas yazın, aracınızın değerini hemen öğrenin."],
 # 15 saniyelik reklam videoları (gerçek sistem ekranları): 4 cümlenin toplamı ~13 sn'yi geçmemeli
-'reklam_banka':["Bankaları tek tek aramayın.","Anlaşmalı bankaların kampanyaları tek ekranda.","Size uyan planı seçin, aylık ödemenizi görün.","ERC|E_Re_Ce ile finansman artık çok kolay."],
+'reklam_banka':["Bankaları tek tek aramayın.","Anlaşmalı bankaların kampanyaları tek ekranda.","Size uyan planı seçin, aylık ödemenizi görün.","ERC|E_R_C ile finansman artık çok kolay."],
 'reklam_taksit':["Taksitinizi kendiniz hesaplayın.","Peşinatınızı ve vadenizi seçin.","Aylık ödemeniz anında karşınızda.","Araç alımında hesap artık sizin elinizde."],
 'reklam_kdv':["Sadece araç fiyatına bakmayın.","KDV tutarını ve net maliyetinizi de görün.","Vergi ve amortisman avantajınızı keşfedin.","IVECO'nuz için bütün hesap tek linkte."],
-'reklam_telefon':["Aradığınız her şey artık telefonunuzda.","IVECO modelleri ve güncel fiyatlar,","kampanyalar ve finansman seçenekleri.","ERC|E_Re_Ce Samsun Otomotiv, şimdi cebinizde."],
-'reklam_link':["Aracı ortağınızla birlikte seçin.","Bütün hesabı tek dokunuşla WhatsApp'tan gönderin.","Taksiti ve KDV'yi o da kendi telefonunda görsün.","ERC|E_Re_Ce Samsun Otomotiv. Bir link, bütün hesap."],
-'reklam_bayi':["Araç almak için bayi bayi gezmenize gerek yok!","IVECO'nuzu seçin, bankaları karşılaştırın,","taksit ve KDV avantajınızı görün.","ERC|E_Re_Ce Samsun Otomotiv. Bir link yeter!"],
+'reklam_telefon':["Aradığınız her şey artık telefonunuzda.","IVECO modelleri ve güncel fiyatlar,","kampanyalar ve finansman seçenekleri.","ERC|E_R_C Samsun Otomotiv, şimdi cebinizde."],
+'reklam_link':["Aracı ortağınızla birlikte seçin.","Bütün hesabı tek dokunuşla WhatsApp'tan gönderin.","Taksiti ve KDV'yi o da kendi telefonunda görsün.","ERC|E_R_C Samsun Otomotiv. Bir link, bütün hesap."],
+'reklam_bayi':["Araç almak için bayi bayi gezmenize gerek yok!","IVECO'nuzu seçin, bankaları karşılaştırın,","taksit ve KDV avantajınızı görün.","ERC|E_R_C Samsun Otomotiv. Bir link yeter!"],
 'reklam_yilsonu_kdv':[
     "Yıl sonuna sayılı günler kaldı. KDV ihtiyacınız için tüm IVECO araçları tek ekranda inceleyin.",
     "Motor gücünden şasi boyuna ve kasa ölçüsüne kadar bütün teknik bilgilere anında bakın.",
     "Seçtiğiniz aracın üzerinden ne kadar KDV alabileceğinizi ve yıl sonu vergi avantajınızı hemen görün.",
-    "31|Otuz_bir Aralık bitmeden hesabınızı görmek için linke dokunun. ERC|E_Re_Ce Samsun Otomotiv."
+    "31|Otuzbir Aralık bitmeden, hesabınızı görmek için şimdi linke dokunun. ERC|E_R_C Samsun Otomotiv."
 ],
 'promo_vergi_kalkani':["12|On_iki teker T-Way'de, tam 975|dokuz_yüz_yetmiş_beş bin lira KDV avantajı.","Daily'de 320|üç_yüz_yirmi bin, Eurocargo'da 555|beş_yüz_elli_beş bin lira KDV'yi vergiden düşün.","1|Bir milyon lira KDV borcunuz, 25|yirmi_beş bin liraya kadar iner.","KDV yazın, kendi rakamlarınızla hesaplayalım."],
 }
@@ -35,7 +35,17 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 OUT = os.path.join(ROOT, "public/audio/wa-scenarios")
 JSON = os.path.join(ROOT, "src/pages/Discovery/components/guideVideoVoice.json")
 only = sys.argv[1:]
-PH=[("IVECO","İveko"),("Daily","Deyli"),("Eurocargo","Yurokargo"),("S-Way","Es Vey"),("T-Way","Ti Vey"),("KDV","Kadeve"),("Euroluk","Yuroluk"),("Euro","Yuro"),("WhatsApp","Vatsap")]
+PH=[
+    ("KDV'yi","Kaa De Veyi"),("KDV’yi","Kaa De Veyi"),
+    ("KDV'si","Kaa De Vesi"),("KDV’si","Kaa De Vesi"),
+    ("KDV'den","Kaa De Veden"),("KDV’den","Kaa De Veden"),
+    ("KDV","Kaa De Ve"),
+    ("şasi","şa si"),("Şasi","Şa si"),
+    ("ERC","E R C"),
+    ("IVECO","İveko"),("Daily","Deyli"),("Eurocargo","Yurokargo"),
+    ("S-Way","Es Vey"),("T-Way","Ti Vey"),
+    ("Euroluk","Yuroluk"),("Euro","Yuro"),("WhatsApp","Vatsap")
+]
 def spoken(w):
     if '|' in w:
         d,s=w.split('|'); w=s.replace('_',' ')

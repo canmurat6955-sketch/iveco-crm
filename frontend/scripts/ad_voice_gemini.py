@@ -19,8 +19,10 @@ STYLE = ("Aşağıdaki cümleyi bir IVECO ticari araç reklamı için Türkçe s
          "Anlamlı kelimeleri hafifçe vurgula, cümle sonunu kendinden emin bitir. "
          "Sadece cümleyi oku, başka bir şey söyleme:\n")
 
-PH = [("IVECO", "İveko"), ("Daily", "Deyli"), ("Eurocargo", "Yurokargo"), ("S-Way", "Es Vey"),
-      ("T-Way", "Ti Vey"), ("KDV", "Kadeve"), ("WhatsApp", "Vatsap")]
+PH = [("KDV'yi", "Kaa De Veyi"), ("KDV’yi", "Kaa De Veyi"), ("KDV", "Kaa De Ve"),
+      ("şasi", "şa si"), ("Şasi", "Şa si"), ("ERC", "E R C"),
+      ("IVECO", "İveko"), ("Daily", "Deyli"), ("Eurocargo", "Yurokargo"), ("S-Way", "Es Vey"),
+      ("T-Way", "Ti Vey"), ("WhatsApp", "Vatsap")]
 
 
 def load_key():
