@@ -515,5 +515,47 @@ describe('Vehicle Configurator Rules & Exhaustive Combination Matrix', () => {
       expect(html).toContain('touch-action: manipulation');
       expect(html).toContain('min-height: 44px');
     });
+
+    it('renders ZF TraXon transmission on Eurocargo, S-Way, and T-Way and renders S-Way 5th-wheel coupling plate', () => {
+      const swayDorsesizSel = applyConfiguratorChange(DEFAULT_CONFIGURATOR_SELECTION, {
+        family: 'sway',
+        swayPackageId: '500_full_plus',
+        swayTrailer: 'dorsesiz',
+      });
+      const swayDorseliSel = applyConfiguratorChange(swayDorsesizSel, {
+        swayTrailer: 'dorseli',
+      });
+      const eurocargoAutoSel = applyConfiguratorChange(DEFAULT_CONFIGURATOR_SELECTION, {
+        family: 'eurocargo',
+        gear: 'otomatik',
+      });
+      const twaySel = applyConfiguratorChange(DEFAULT_CONFIGURATOR_SELECTION, {
+        family: 'tway',
+      });
+
+      const swayDorsesizHtml = renderToStaticMarkup(
+        <VehicleConfigurator selection={swayDorsesizSel} onChange={() => {}} />
+      );
+      const swayDorseliHtml = renderToStaticMarkup(
+        <VehicleConfigurator selection={swayDorseliSel} onChange={() => {}} />
+      );
+      const eurocargoHtml = renderToStaticMarkup(
+        <VehicleConfigurator selection={eurocargoAutoSel} onChange={() => {}} />
+      );
+      const twayHtml = renderToStaticMarkup(
+        <VehicleConfigurator selection={twaySel} onChange={() => {}} />
+      );
+
+      expect(swayDorsesizHtml).toContain('ZF TraXon');
+      expect(swayDorsesizHtml).toContain('data-testid="sway-fifth-wheel-plate"');
+      expect(swayDorsesizHtml).toContain('data-testid="sway-fifth-wheel-callout"');
+      expect(swayDorsesizHtml).toContain('5. teker (pleyt)');
+
+      expect(swayDorseliHtml).toContain('data-testid="sway-fifth-wheel-plate"');
+      expect(swayDorseliHtml).not.toContain('data-testid="sway-fifth-wheel-callout"');
+
+      expect(eurocargoHtml).toContain('ZF TraXon');
+      expect(twayHtml).toContain('ZF TraXon');
+    });
   });
 });

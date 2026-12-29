@@ -1633,7 +1633,7 @@ export default function PartnerLinkGeneratorCard({ isMobile: isMobileProp = fals
               boxShadow: '0 4px 14px rgba(245, 158, 11, 0.4)'
             }}
           >
-            <FiVideo size={15} /> Yıl Sonu KDV Reklam Videosu (İzle & İndir)
+            <FiVideo size={15} /> Yıl Sonuna Son 2 Gün — KDV Reklam Videosu (İzle & İndir)
           </button>
 
           <button

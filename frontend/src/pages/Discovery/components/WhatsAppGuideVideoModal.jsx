@@ -52,6 +52,12 @@ const SYSTEM_IMAGE_URLS = {
   scr_yilsonu_vitrin: '/promo-screens/yilsonu_vitrin.jpg',
   scr_yilsonu_teknik: '/promo-screens/yilsonu_teknik.jpg',
   scr_yilsonu_hesap: '/promo-screens/yilsonu_hesap.jpg',
+  scr_son2gun_daily: '/promo-screens/son2gun_daily.jpg',
+  scr_son2gun_panelvan: '/promo-screens/son2gun_panelvan.jpg',
+  scr_son2gun_sway_pleyt: '/promo-screens/son2gun_sway_pleyt.jpg',
+  scr_son2gun_eurocargo_traxon: '/promo-screens/son2gun_eurocargo_traxon.jpg',
+  scr_son2gun_tway_kdv: '/promo-screens/son2gun_tway_kdv.jpg',
+  scr_son2gun_kdv_tablo: '/promo-screens/son2gun_kdv_tablo.jpg',
   logo_erc: '/logo-erc-samsun-white.png',
   erc_plaza: '/erc-samsun-plaza.jpg'
 };
@@ -68,11 +74,11 @@ const VIDEO_SCENARIOS = [
   {
     id: 'reklam_yilsonu_kdv',
     category: 'reklam',
-    shortTitle: '★ Yıl sonu KDV & teknik inceleme reklamı (Özel)',
+    shortTitle: '★ Yıl sonuna son 2 gün — %20 KDV & görsel seçici reklamı',
     refCode: 'wa_reklam_yilsonu_kdv',
     onlyLink: `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_yilsonu_kdv`,
     caption:
-      `Yıl bitmeden IVECO araçları, teknik bilgileri ve alacağınız net KDV’yi görün\n\n` +
+      `Yıl sonuna son 2 gün! IVECO araçları ve alacağınız %20 net KDV’yi hemen görün\n\n` +
       `${PUBLIC_ORIGIN}/fiyat-listesi?ref=wa_reklam_yilsonu_kdv`
   },
   {

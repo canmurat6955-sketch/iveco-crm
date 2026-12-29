@@ -583,7 +583,9 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
   if (g.bodyStyle === 'tractor_fifth_wheel' || g.bodyStyle === 'tractor_with_trailer') {
     const rearX = g.rearAxleXs[0] ?? g.chassisStartX + 90;
     const withTrailer = g.bodyStyle === 'tractor_with_trailer';
-    const trailerTopY = chassisY - 108;
+    const fifthWheelTopY = 116;
+    const trailerTopY = 22;
+    const trailerBodyH = fifthWheelTopY - trailerTopY;
 
     return (
       <g>
@@ -598,34 +600,60 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
           stroke="#1e293b"
           strokeWidth={1.8}
         />
-        {/* Yan yakıt tankı / etek */}
+        {/* Kabin arkası kedi yolu & spiral dorse hava / elektrik bağlantı hortumları */}
+        <g>
+          <line
+            x1={g.chassisStartX + 5}
+            y1={chassisY}
+            x2={g.chassisStartX + 5}
+            y2={chassisY - 46}
+            stroke="#475569"
+            strokeWidth={2}
+            strokeLinecap="round"
+          />
+          <path
+            d={
+              withTrailer
+                ? `M ${g.chassisStartX + 5} ${chassisY - 40} C ${g.chassisStartX + 12} ${chassisY - 30}, ${g.bodyStartX - 6} ${chassisY - 50}, ${g.bodyStartX} ${chassisY - 38}`
+                : `M ${g.chassisStartX + 5} ${chassisY - 42} Q ${g.chassisStartX + 16} ${chassisY - 35} ${g.chassisStartX + 7} ${chassisY - 27} Q ${g.chassisStartX + 16} ${chassisY - 20} ${g.chassisStartX + 8} ${chassisY - 12}`
+            }
+            fill="none"
+            stroke="#eab308"
+            strokeWidth={1.7}
+            strokeLinecap="round"
+          />
+          <path
+            d={
+              withTrailer
+                ? `M ${g.chassisStartX + 5} ${chassisY - 32} C ${g.chassisStartX + 13} ${chassisY - 22}, ${g.bodyStartX - 5} ${chassisY - 40}, ${g.bodyStartX} ${chassisY - 28}`
+                : `M ${g.chassisStartX + 5} ${chassisY - 36} Q ${g.chassisStartX + 19} ${chassisY - 29} ${g.chassisStartX + 9} ${chassisY - 21} Q ${g.chassisStartX + 18} ${chassisY - 14} ${g.chassisStartX + 10} ${chassisY - 7}`
+            }
+            fill="none"
+            stroke="#ef4444"
+            strokeWidth={1.6}
+            strokeLinecap="round"
+          />
+        </g>
+        {/* Yan yakıt tankı / alüminyum depo */}
         <MorphRect
-          x={g.chassisStartX + 10}
-          y={chassisY - 4}
-          width={Math.max(44, rearX - g.chassisStartX - 44)}
+          x={g.chassisStartX + 12}
+          y={chassisY - 5}
+          width={Math.max(42, rearX - g.chassisStartX - 48)}
           height={22}
           rx={4}
           fill="#cbd5e1"
           stroke="#1e293b"
           strokeWidth={1.8}
         />
-        {/* 5. Teker (Tabla) */}
-        <g className="vc-morph-x" style={{ transform: `translateX(${rearX - 6}px)` }}>
-          <polygon
-            points="-18,0 18,0 13,-8 -13,-8"
-            transform={`translate(0, ${chassisY})`}
-            fill="#1e293b"
-          />
-        </g>
 
-        {/* 13.60 m Treyler / Dorse */}
+        {/* 13.60 m Treyler / Dorse (5. teker pleyt üzerine kingpin ile oturur) */}
         {withTrailer && (
           <g>
             <MorphRect
               x={g.bodyStartX}
               y={trailerTopY}
               width={g.bodyLengthPx}
-              height={102}
+              height={trailerBodyH}
               rx={3}
               fill="#f8fafc"
               stroke="#1e293b"
@@ -639,30 +667,42 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
                   x1={px}
                   y1={trailerTopY + 8}
                   x2={px}
-                  y2={chassisY - 12}
+                  y2={fifthWheelTopY - 8}
                   stroke="#cbd5e1"
                   strokeWidth={1.5}
                 />
               );
             })}
-            {/* Dorse ayakları */}
+            {/* Dorse park ayakları (katlı/yarı açık) */}
             <rect
-              x={g.bodyStartX + 128}
-              y={chassisY - 6}
+              x={g.bodyStartX + 132}
+              y={fifthWheelTopY}
               width={8}
-              height={24}
+              height={34}
               rx={1}
               fill="#475569"
               stroke="#1e293b"
               strokeWidth={1.5}
             />
-            {/* Dorse alt şasi kirişi */}
+            <line
+              x1={g.bodyStartX + 128}
+              y1={fifthWheelTopY + 34}
+              x2={g.bodyStartX + 144}
+              y2={fifthWheelTopY + 34}
+              stroke="#1e293b"
+              strokeWidth={2.2}
+              strokeLinecap="round"
+            />
+            {/* Dorse arka şasi alt kirişi */}
             <rect
-              x={g.bodyStartX + 124}
-              y={chassisY - 6}
-              width={g.bodyLengthPx - 132}
-              height={10}
+              x={g.bodyStartX + 148}
+              y={fifthWheelTopY}
+              width={g.bodyLengthPx - 156}
+              height={12}
+              rx={1.5}
               fill="#334155"
+              stroke="#1e293b"
+              strokeWidth={1.5}
             />
           </g>
         )}
@@ -915,6 +955,123 @@ export default function VehicleSketchStage({
             spinning={geometry.isAutomatic}
           />
         ))}
+
+        {/* S-Way Çekici Arka Dingil Üstü Yatay 5. Teker & Pleyt Bağlama Yeri (Teker katmanının üstünde çizilir ki asla kapanmasın) */}
+        {(geometry.bodyStyle === 'tractor_fifth_wheel' ||
+          geometry.bodyStyle === 'tractor_with_trailer') && (() => {
+          const rearX = geometry.rearAxleXs[0] ?? geometry.chassisStartX + 90;
+          const withTrailer = geometry.bodyStyle === 'tractor_with_trailer';
+          return (
+            <g
+              data-testid="sway-fifth-wheel-plate"
+              className="vc-morph-x"
+              style={{ transform: `translateX(${rearX}px)` }}
+            >
+              {/* Çekici arka çamurluk kemeri & paçalık */}
+              <path
+                d="M -31 158 A 31 31 0 0 1 31 158 L 31 175"
+                fill="none"
+                stroke="#1e293b"
+                strokeWidth={2.8}
+                strokeLinecap="round"
+              />
+              {/* Oluklu pleyt bağlama alt tablası (şasi üstü montaj plakası) */}
+              <rect
+                x={-34}
+                y={129}
+                width={62}
+                height={5.5}
+                rx={1.5}
+                fill="#475569"
+                stroke="#1e293b"
+                strokeWidth={1.6}
+              />
+              {[-25, -13, -1, 11, 21].map((bx) => (
+                <circle key={bx} cx={bx} cy={131.8} r={1.1} fill="#e2e8f0" />
+              ))}
+              {/* 5. teker mafsal ayakları (trunnion kaidesi) */}
+              <polygon
+                points="-16,129 12,129 7,121 -11,121"
+                fill="#334155"
+                stroke="#1e293b"
+                strokeWidth={1.7}
+                strokeLinejoin="round"
+              />
+              <circle cx={-2} cy={125} r={2} fill="#e2e8f0" stroke="#1e293b" strokeWidth={1.1} />
+              {/* Pleyt kilit açma kolu */}
+              <line x1={-14} y1={124} x2={-33} y2={124} stroke="#1e293b" strokeWidth={2} strokeLinecap="round" />
+              <circle cx={-35} cy={124} r={2.3} fill="#ffffff" stroke="#1e293b" strokeWidth={1.5} />
+              {/* Arka dorse giriş çatalı / eğimli kılavuz rampa */}
+              <polygon
+                points="17,118.5 31,125.5 27,128 14,121.5"
+                fill="#94a3b8"
+                stroke="#1e293b"
+                strokeWidth={1.6}
+                strokeLinejoin="round"
+              />
+              {/* Arka dingil üstü YATAY 5. TEKER (PLEYT DİSKİ) */}
+              <ellipse
+                cx={-2}
+                cy={119.5}
+                rx={24}
+                ry={4.6}
+                fill="#cbd5e1"
+                stroke="#1e293b"
+                strokeWidth={2.1}
+              />
+              {/* Pleyt merkez kingpin kilit yuvası */}
+              <ellipse cx={-2} cy={119.3} rx={10} ry={1.9} fill="#1e293b" />
+
+              {withTrailer ? (
+                /* Dorseli modda pleyt yuvasına oturan çelik kingpin */
+                <rect
+                  x={-5}
+                  y={114}
+                  width={6}
+                  height={5.5}
+                  rx={1}
+                  fill="#0284c7"
+                  stroke="#1e293b"
+                  strokeWidth={1.3}
+                />
+              ) : (
+                /* Dorsesiz modda pleyt bağlama yerini net gösteren işaretçi (rijit kamyon sanılmasın) */
+                <g data-testid="sway-fifth-wheel-callout">
+                  <line
+                    x1={-2}
+                    y1={96}
+                    x2={-2}
+                    y2={113}
+                    stroke="#0284c7"
+                    strokeWidth={1.7}
+                    strokeDasharray="3 2"
+                  />
+                  <polygon points="-2,115 -5.5,109.5 1.5,109.5" fill="#0284c7" />
+                  <rect
+                    x={-45}
+                    y={77}
+                    width={86}
+                    height={18}
+                    rx={5}
+                    fill="#e0f2fe"
+                    stroke="#0284c7"
+                    strokeWidth={1.4}
+                  />
+                  <text
+                    x={-2}
+                    y={89.5}
+                    textAnchor="middle"
+                    fontSize="10.5"
+                    fontWeight="800"
+                    fill="#0369a1"
+                  >
+                    5. teker (pleyt)
+                  </text>
+                </g>
+              )}
+            </g>
+          );
+        })()}
 
         {/* S-Way 500 Full Plus / 580 "+15 cm" Arka Aks Kayma İşareti */}
         {geometry.plus15Cm.visible && (

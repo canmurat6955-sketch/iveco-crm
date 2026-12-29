@@ -571,7 +571,7 @@ export const VEHICLE_CONFIGURATOR_RULES: Readonly<Record<ModelFamilyId, ModelFam
         isVisible: () => true,
         getOptions: () => [
           { value: 'manuel', label: 'Manuel' },
-          { value: 'otomatik', label: 'Otomatik (+220.000 TL)' },
+          { value: 'otomatik', label: 'Otomatik (ZF TraXon)', subLabel: '+220.000 TL opsiyon' },
         ],
         isOptionAllowed: (_s, val) => (VALID_GEARS as readonly string[]).includes(val),
       },
@@ -603,7 +603,7 @@ export const VEHICLE_CONFIGURATOR_RULES: Readonly<Record<ModelFamilyId, ModelFam
         'Eurocargo',
         s.eurocargoCab === 'yatakli' ? 'Yataklı kabin' : 'Yataksız kabin',
         bodyOpt?.bodyLengthLabel ?? '',
-        s.gear === 'otomatik' ? 'Otomatik' : 'Manuel',
+        s.gear === 'otomatik' ? 'ZF TraXon Otomatik' : 'Manuel',
       ].filter(Boolean);
     },
   },
@@ -653,9 +653,9 @@ export const VEHICLE_CONFIGURATOR_RULES: Readonly<Record<ModelFamilyId, ModelFam
       },
       {
         key: 'gear',
-        label: 'Vites',
+        label: 'Vites / Şanzıman',
         isVisible: () => true,
-        getOptions: () => [{ value: 'otomatik', label: 'Otomatik (HI-TRONIX)' }],
+        getOptions: () => [{ value: 'otomatik', label: 'Otomatik (ZF TraXon)', subLabel: '12 ileri otomatik' }],
         isOptionAllowed: (_s, val) => val === 'otomatik',
       },
     ],
@@ -700,8 +700,8 @@ export const VEHICLE_CONFIGURATOR_RULES: Readonly<Record<ModelFamilyId, ModelFam
         'Yataklı yüksek tavan',
         pkg?.label ?? s.swayPackageId,
         s.swayChassis === 'kisa' ? 'Kısa şasi' : 'Uzun şasi',
-        s.swayTrailer === 'dorseli' ? 'Dorseli' : 'Dorsesiz',
-        'Otomatik',
+        s.swayTrailer === 'dorseli' ? 'Dorseli' : 'Dorsesiz (5. teker pleyt)',
+        'ZF TraXon Otomatik',
       ];
     },
   },
@@ -733,9 +733,9 @@ export const VEHICLE_CONFIGURATOR_RULES: Readonly<Record<ModelFamilyId, ModelFam
       },
       {
         key: 'gear',
-        label: 'Vites',
+        label: 'Vites / Şanzıman',
         isVisible: () => true,
-        getOptions: () => [{ value: 'otomatik', label: 'Otomatik (Hi-Tronix)' }],
+        getOptions: () => [{ value: 'otomatik', label: 'Otomatik (ZF TraXon)', subLabel: '16 ileri şantiye tipi' }],
         isOptionAllowed: (_s, val) => val === 'otomatik',
       },
     ],
@@ -764,7 +764,7 @@ export const VEHICLE_CONFIGURATOR_RULES: Readonly<Record<ModelFamilyId, ModelFam
       'T-Way şantiye',
       s.twayBody === 'mikser' ? 'Beton mikseri' : 'Hafriyat damperi',
       s.twayWheels === '12_teker' ? '12 teker (8x4)' : '10 teker (6x4)',
-      'Otomatik',
+      'ZF TraXon Otomatik',
     ],
   },
 };
@@ -1071,6 +1071,7 @@ function isAutoTransString(transmission: string, id: string): boolean {
     t.includes('otomatik') ||
     t.includes('hi-matic') ||
     t.includes('hi-tronix') ||
+    t.includes('traxon') ||
     lowId.includes('himatic') ||
     lowId.includes('-a8-')
   );

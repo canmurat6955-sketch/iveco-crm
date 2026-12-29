@@ -79,10 +79,10 @@ const SCENE_TITLES = {
     "Aracınızın değeri"
   ],
   "reklam_yilsonu_kdv": [
-    "Yıl sonuna sayılı günler kaldı",
-    "Motor, şasi ve teknik detaylar",
-    "Aracın üzerindeki net KDV hesabı",
-    "31 Aralık bitmeden inceleyin"
+    "Yıl sonuna son 2 gün kaldı!",
+    "Çekiciden kamyona canlı seçin",
+    "%20 peşin KDV ve tam amortisman",
+    "Son 2 gün • 31 Aralık son fatura"
   ],
   "reklam_bayi": [
     "Bayi bayi gezmeyin",
@@ -164,95 +164,98 @@ export const CINE_SCENES = {
   reklam_yilsonu_kdv: [
     {
       type: 'screen',
-      ribbon: 'YIL SONUNA SAYILI GÜNLER • 31 ARALIK KDV FIRSATI',
-      h1: 'Yıl bitmeden',
-      h2: 'aracınızı inceleyin',
+      ribbon: 'YIL SONUNA SON 2 GÜN • 31 ARALIK %20 KDV FIRSATI',
+      h1: 'Yıl sonuna',
+      h2: 'son 2 gün kaldı!',
       shots: [
         {
-          img: 'scr_yilsonu_vitrin',
-          top0: 410,
-          top1: 485,
+          img: 'scr_son2gun_daily',
+          top0: 0,
+          top1: 55,
           z0: 1.0,
           z1: 1.03,
           cx: 195,
-          hl: [10, 466, 370, 56],
-          tag: '31 Aralık’a Kadar Faturalanan Şaside Tam KDV Avantajı'
+          hl: [18, 70, 354, 318],
+          tag: 'Yıl Sonuna Son 2 Gün • Daily 3,5T Şaside ~386 Bin ₺ KDV'
         },
         {
-          img: 'scr_yilsonu_vitrin',
-          top0: 475,
-          top1: 545,
+          img: 'scr_son2gun_panelvan',
+          top0: 880,
+          top1: 940,
           z0: 1.0,
           z1: 1.04,
           cx: 195,
-          hl: [10, 524, 370, 374],
-          tag: '3.5T Daily • Panelvan • 7T • Eurocargo • S-Way • T-Way'
+          overscroll: true,
+          hl: [34, 1132, 322, 128],
+          tag: '18 m³ Çift Teker Panelvanda ~390 Bin ₺ Peşin KDV Mahsubu'
         }
       ]
     },
     {
       type: 'screen',
-      ribbon: 'TEKNİK ÖZELLİKLER & ŞASİ SEÇİCİ CANLI EKRANDA',
-      h1: 'Motor, tonaj ve şasi',
-      h2: 'teknik detaylar açık',
+      ribbon: '5. TEKER ÇEKİCİDEN KAMYONA • ZF TRAXON ŞANZIMAN',
+      h1: 'S-Way, Eurocargo',
+      h2: 've net KDV ekranda',
       shots: [
         {
-          img: 'scr_yilsonu_vitrin',
-          top0: 930,
-          top1: 980,
+          img: 'scr_son2gun_sway_pleyt',
+          top0: 20,
+          top1: 75,
           z0: 1.0,
           z1: 1.03,
           cx: 195,
-          hl: [16, 1082, 358, 286],
-          tag: 'Teker Tipi • Şasi Boyu (Kasa Ölçüsü) • Vites Seçimi'
+          hl: [18, 114, 354, 292],
+          tag: 'S-Way 5. Teker Çekici • ZF TraXon • ~1.130.000 ₺ KDV'
         },
         {
-          img: 'scr_yilsonu_teknik',
-          top0: 235,
-          top1: 310,
-          z0: 1.02,
-          z1: 1.06,
+          img: 'scr_son2gun_eurocargo_traxon',
+          top0: 780,
+          top1: 850,
+          z0: 1.0,
+          z1: 1.04,
           cx: 195,
-          hl: [30, 682, 330, 66],
-          tag: 'Motor Hacmi • Beygir Gücü • Vites • Dingil Mesafesi'
+          overscroll: true,
+          hl: [34, 1072, 322, 128],
+          tag: 'Eurocargo Yataklı Kabin ZF TraXon • ~750.000 ₺ Peşin KDV'
         }
       ]
     },
     {
       type: 'screen',
-      ribbon: '%20 PEŞİN KDV MAHSUBU + KIST OLMAYAN TAM AMORTİSMAN',
-      h1: 'Üzerine ne kadar',
-      h2: 'KDV alacağınızı görün',
+      ribbon: 'ÜSTYAPIYI BEKLEMEDEN ŞASİ FATURASI • KIST AMORTİSMAN YOK',
+      h1: '%20 KDV mahsubu',
+      h2: 've tam amortisman',
       shots: [
         {
-          img: 'scr_yilsonu_teknik',
-          top0: 290,
-          top1: 350,
-          z0: 1.02,
-          z1: 1.06,
+          img: 'scr_son2gun_tway_kdv',
+          top0: 1320,
+          top1: 1390,
+          z0: 1.0,
+          z1: 1.04,
           cx: 195,
-          hl: [32, 748, 326, 112],
-          tag: 'KDV Hariç Matrah • İndirilecek %20 KDV • 1. Yıl Tam Gider'
+          overscroll: true,
+          hl: [34, 1634, 322, 112],
+          tag: '12 Teker T-Way’de 975.000 ₺ KDV + 975.000 ₺ 1. Yıl Gider'
         },
         {
-          img: 'scr_yilsonu_hesap',
-          top0: 660,
-          top1: 890,
+          img: 'scr_son2gun_kdv_tablo',
+          top0: 290,
+          top1: 620,
           z0: 1.0,
           z1: 1.03,
           cx: 195,
           overscroll: true,
-          hl: [16, 862, 358, 635],
-          tag: 'Daily 320 Bin ₺ • 70C 398 Bin ₺ • T-Way 975 Bin ₺ KDV'
+          hl: [22, 384, 346, 422],
+          tag: 'Tüm Modeller İçin Canlı %20 KDV & Vergi Kalkanı Tablosu'
         }
       ]
     },
     {
       type: 'endcard',
-      ribbon: '31 ARALIK ÖNCESİ HEMEN ŞASİ FATURASI İMKANI',
-      h: 'KDV Hesabınız Hazır',
-      sub: 'Aracı seçin • Teknik detaya bakın • KDV tutarını görün',
-      ctaText: 'Linke dokunun • İnceleyin'
+      ribbon: 'YIL SONUNA SON 2 GÜN • 31 ARALIK SON ŞASİ FATURASI',
+      h: 'Son 2 Gün • KDV Fırsatı',
+      sub: 'Şasi faturası hemen kesilir • %20 KDV vergiden düşer',
+      ctaText: 'Linke dokunun • KDV’nizi görün'
     }
   ],
   reklam_bayi: [

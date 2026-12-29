@@ -24,10 +24,10 @@ T={
 'reklam_link':["Aracı ortağınızla birlikte seçin.","Bütün hesabı tek dokunuşla WhatsApp'tan gönderin.","Taksiti ve KDV'yi o da kendi telefonunda görsün.","ERC|E_R_C Samsun Otomotiv. Bir link, bütün hesap."],
 'reklam_bayi':["Araç almak için bayi bayi gezmenize gerek yok!","IVECO'nuzu seçin, bankaları karşılaştırın,","taksit ve KDV avantajınızı görün.","ERC|E_R_C Samsun Otomotiv. Bir link yeter!"],
 'reklam_yilsonu_kdv':[
-    "Yıl sonuna sayılı günler kaldı. KDV ihtiyacınız için tüm IVECO araçları tek ekranda inceleyin.",
-    "Motor gücünden şasi boyuna ve kasa ölçüsüne kadar bütün teknik bilgilere anında bakın.",
-    "Seçtiğiniz aracın üzerinden ne kadar KDV alabileceğinizi ve yıl sonu vergi avantajınızı hemen görün.",
-    "31|Otuzbir Aralık bitmeden, hesabınızı görmek için şimdi linke dokunun. ERC|E_R_C Samsun Otomotiv."
+    "Yıl sonuna son 2|iki gün kaldı, KDV ihtiyacınız için tüm IVECO araçları görsel ekranda canlı inceleyin.",
+    "S-Way çekiciden Eurocargo'ya ve TraXon şanzımana kadar aracınızı kurun, düşeceğiniz net KDV'yi anında görün.",
+    "Üstyapıyı beklemeden kesilen şasi faturasıyla, %20|yüzde_yirmi KDV'yi ve ilk yıl tam amortismanı verginizden düşün.",
+    "31|Otuz_bir Aralık bitmeden son 2|iki gün, KDV hesabınız için hemen linke dokunun. ERC|E_R_C Samsun Otomotiv."
 ],
 'promo_vergi_kalkani':["12|On_iki teker T-Way'de, tam 975|dokuz_yüz_yetmiş_beş bin lira KDV avantajı.","Daily'de 320|üç_yüz_yirmi bin, Eurocargo'da 555|beş_yüz_elli_beş bin lira KDV'yi vergiden düşün.","1|Bir milyon lira KDV borcunuz, 25|yirmi_beş bin liraya kadar iner.","KDV yazın, kendi rakamlarınızla hesaplayalım."],
 }
@@ -36,10 +36,13 @@ OUT = os.path.join(ROOT, "public/audio/wa-scenarios")
 JSON = os.path.join(ROOT, "src/pages/Discovery/components/guideVideoVoice.json")
 only = sys.argv[1:]
 PH=[
+    ("KDV'nin","Kaa De Venin"),("KDV’nin","Kaa De Venin"),
+    ("KDV'nizi","Kaa De Venizi"),("KDV’nizi","Kaa De Venizi"),
     ("KDV'yi","Kaa De Veyi"),("KDV’yi","Kaa De Veyi"),
     ("KDV'si","Kaa De Vesi"),("KDV’si","Kaa De Vesi"),
     ("KDV'den","Kaa De Veden"),("KDV’den","Kaa De Veden"),
     ("KDV","Kaa De Ve"),
+    ("TraXon","Trakson"),("traxon","trakson"),
     ("şasi","şa si"),("Şasi","Şa si"),
     ("ERC","E R C"),
     ("IVECO","İveko"),("Daily","Deyli"),("Eurocargo","Yurokargo"),
@@ -54,7 +57,8 @@ def spoken(w):
     return w.replace("'","").replace("’","")
 async def one(k,i,txt):
     toks=txt.split(); sp=[spoken(t) for t in toks]; disp=[t.split('|')[0] if '|' in t else t for t in toks]
-    c=edge_tts.Communicate(" ".join(sp),"tr-TR-AhmetNeural",rate="+0%",boundary="WordBoundary")
+    rate_str = "+8%" if k == "reklam_yilsonu_kdv" else "+0%"
+    c=edge_tts.Communicate(" ".join(sp),"tr-TR-AhmetNeural",rate=rate_str,boundary="WordBoundary")
     b=[];a=b''
     async for x in c.stream():
         if x['type']=='audio': a+=x['data']

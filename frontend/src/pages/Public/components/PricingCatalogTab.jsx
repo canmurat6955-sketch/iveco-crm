@@ -194,38 +194,49 @@ const FRIENDLY_VEHICLE_TITLES = {
   },
   'sway-500-full-plus': {
     title: 'S-Way 500 BG çekici (Full Plus tır)',
-    subtitle: '4x2 uzun yol çekici • 12 ileri otomatik • Retarderli'
+    subtitle: '4x2 uzun yol çekici • 12 ileri ZF TraXon otomatik • Retarderli'
   },
   'sway-580-full-plus': {
     title: 'S-Way 580 BG çekici (Full Plus tır)',
-    subtitle: '4x2 ağır tonaj / rampacı 580 BG • 12 ileri otomatik'
+    subtitle: '4x2 ağır tonaj / rampacı 580 BG • 12 ileri ZF TraXon otomatik'
   },
   'sway-580-diamond': {
     title: 'S-Way 580 BG Diamond özel seri çekici',
-    subtitle: '4x2 en üst donanım paketi • 580 BG Cursor 13 • Otomatik'
+    subtitle: '4x2 en üst donanım paketi • 580 BG Cursor 13 • ZF TraXon otomatik'
   },
   'tway-ad410t46-8x4': {
     title: 'T-Way 12 teker (8x4) beton mikseri şasisi (460 BG)',
-    subtitle: '10–12 m³ beton mikseri uygun • 32 ton kantar • Otomatik'
+    subtitle: '10–12 m³ beton mikseri uygun • 32 ton kantar • ZF TraXon otomatik'
   },
   'tway-ad410t54-8x4': {
     title: 'T-Way 12 teker (8x4) ağır hafriyat & kaya damperi (460 BG)',
-    subtitle: '22–24 m³ kaya damperi uygun • 460 BG • 32 ton kantar'
+    subtitle: '22–24 m³ kaya damperi uygun • 460 BG • ZF TraXon otomatik'
   },
   'tway-ad380t54-6x4': {
     title: 'T-Way 10 teker (6x4) ağır şantiye damperi (540 BG)',
-    subtitle: '16–18 m³ damper uygun • 540 BG • 26 ton kantar'
+    subtitle: '16–18 m³ damper uygun • 540 BG • ZF TraXon otomatik'
   },
   'tway-ad380t46-6x4': {
     title: 'T-Way 10 teker (6x4) şantiye damperi (460 BG)',
-    subtitle: '16–18 m³ damper uygun • 460 BG • 26 ton kantar'
+    subtitle: '16–18 m³ damper uygun • 460 BG • ZF TraXon otomatik'
   }
 };
 
 function getFriendlyVehicleDisplay(vehicle) {
   if (!vehicle) return { title: '', subtitle: '' };
   if (FRIENDLY_VEHICLE_TITLES[vehicle.id]) {
-    return FRIENDLY_VEHICLE_TITLES[vehicle.id];
+    const base = FRIENDLY_VEHICLE_TITLES[vehicle.id];
+    if (
+      vehicle.segment === 'Eurocargo' &&
+      String(vehicle.transmission || '').toLowerCase().includes('traxon') &&
+      !base.subtitle.toLowerCase().includes('traxon')
+    ) {
+      return {
+        title: base.title,
+        subtitle: `${base.subtitle} • ZF TraXon otomatik`,
+      };
+    }
+    return base;
   }
   return {
     title: vehicle.model,
@@ -313,9 +324,9 @@ const CATEGORY_ZERO_RATE_SEGMENT = {
 function yearEndInfo() {
   const now = new Date();
   if (now.getMonth() !== 11) return null;
-  const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
-  const days = Math.max(0, Math.ceil((end - now) / 86400000));
-  return { days, year: now.getFullYear() };
+  const days = Math.max(0, 31 - now.getDate());
+  const label = days === 0 ? 'Yıl sonu son gün' : `Yıl sonuna son ${days} gün`;
+  return { days, label, year: now.getFullYear() };
 }
 
 function bodyworkSeriesForVehicle(vehicle) {
@@ -568,8 +579,8 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           if (resolvedConfiguratorMatch.applyEurocargoAutoOption && v.autoTransmissionCost) {
             return {
               ...v,
-              model: v.model.replace(/\bMANUEL\b/i, 'OTOMATİK (+ Opsiyon)'),
-              transmission: `Otomatik (+${v.autoTransmissionCost.toLocaleString('tr-TR')} TL Opsiyon Dahil)`,
+              model: v.model.replace(/\bMANUEL\b/i, 'ZF TRAXON OTOMATİK (+ Opsiyon)'),
+              transmission: `ZF TraXon Otomatik (+${v.autoTransmissionCost.toLocaleString('tr-TR')} TL Opsiyon Dahil)`,
               campaignPrice: (v.campaignPrice || 0) + v.autoTransmissionCost,
               cashPrice: (v.cashPrice || 0) + v.autoTransmissionCost,
             };
@@ -1584,7 +1595,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           }}
           yearEndNotice={
             yearEndInfo()
-              ? `Yıl sonuna ${yearEndInfo().days} gün: bu yıl faturalanan şasinin KDV ve amortismanı ${yearEndInfo().year} vergisinden düşer`
+              ? `${yearEndInfo().label}: bu yıl faturalanan şasinin KDV ve amortismanı ${yearEndInfo().year} vergisinden düşer`
               : null
           }
           matchCountBadge={
@@ -2232,7 +2243,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                             lineHeight: 1.35
                           }}
                         >
-                          <strong style={{ color: '#fbbf24' }}>Yıl sonuna {ye.days} gün:</strong>{' '}
+                          <strong style={{ color: '#fbbf24' }}>{ye.label}:</strong>{' '}
                           31 Aralık'a kadar faturalanan bu şasinin ~{vatShieldTl.toLocaleString('tr-TR')} TL KDV'si indirilir;
                           {amortY1 === vatShieldTl ? ' aynı tutarda' : ` ~${amortY1.toLocaleString('tr-TR')} TL`} 1. yıl amortismanı da {ye.year} giderine tam yazılır (kıst yok).
                           <span style={{ color: '#94a3b8' }}> Mali müşavirinize danışın ›</span>
