@@ -209,13 +209,13 @@ export const CINE_SCENES = {
         },
         {
           img: 'scr_son2gun_eurocargo_traxon',
-          top0: 780,
-          top1: 850,
+          top0: 795,
+          top1: 865,
           z0: 1.0,
           z1: 1.04,
           cx: 195,
           overscroll: true,
-          hl: [34, 1072, 322, 128],
+          hl: [34, 1090, 322, 128],
           tag: 'Eurocargo Yataklı Kabin ZF TraXon • ~750.000 ₺ Peşin KDV'
         }
       ]

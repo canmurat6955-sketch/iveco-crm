@@ -414,15 +414,24 @@ describe('Vehicle Configurator Rules & Exhaustive Combination Matrix', () => {
     }
   });
 
-  describe('7. SVG Presentation & Zero-Photo / Animation / Marker Invariants', () => {
-    it('renders zero <img> tags across all 6 vehicle families', () => {
+  describe('7. SVG Presentation, Model Tag Thumbnails & Animation / Marker Invariants', () => {
+    it('keeps VehicleSketchStage pure SVG (zero <img>) while rendering small vehicle thumbnails on the 6 Model tags', () => {
       for (const fam of MODEL_FAMILY_ORDER) {
         const sel = applyConfiguratorChange(DEFAULT_CONFIGURATOR_SELECTION, { family: fam });
-        const html = renderToStaticMarkup(
+        const stageHtml = renderToStaticMarkup(
+          <VehicleSketchStage
+            geometry={computeSketchGeometry(sel)}
+            summaryText={getSelectionSummaryText(sel)}
+          />
+        );
+        expect(stageHtml).not.toContain('<img');
+        expect(stageHtml).toContain('<svg');
+
+        const fullHtml = renderToStaticMarkup(
           <VehicleConfigurator selection={sel} onChange={() => {}} />
         );
-        expect(html).not.toContain('<img');
-        expect(html).toContain('<svg');
+        expect(fullHtml).toContain('vc-model-thumb-img');
+        expect(fullHtml).toContain('/vehicles/');
       }
     });
 

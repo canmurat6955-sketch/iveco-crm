@@ -21,6 +21,15 @@ export interface VehicleConfiguratorProps {
   readonly yearEndNotice?: string | null;
 }
 
+const MODEL_FAMILY_THUMBS: Record<ModelFamilyId, string> = {
+  daily35_chassis: '/vehicles/daily-35s-sasi.jpg',
+  daily35_van: '/vehicles/daily-panelvan.jpg',
+  daily70: '/vehicles/daily-35c-72c.jpg',
+  eurocargo: '/vehicles/eurocargo-100-120.jpg',
+  sway: '/vehicles/sway-cekici.jpg?v=2',
+  tway: '/vehicles/tway-damper.jpg',
+};
+
 const CONFIGURATOR_CSS = `
 .vc-shell {
   background: #f1f5f9;
@@ -217,6 +226,39 @@ html:not([data-theme="light"]) .vc-pill-btn:disabled {
   line-height: 1.15;
 }
 
+.vc-model-btn {
+  padding: 7px 8px;
+  gap: 5px;
+}
+
+.vc-model-thumb-wrap {
+  width: 56px;
+  height: 34px;
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1px solid rgba(203, 213, 225, 0.7);
+}
+
+.vc-pill-btn.is-selected .vc-model-thumb-wrap {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.vc-model-thumb-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
 @media (max-width: 860px) {
   .vc-model-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -241,6 +283,17 @@ html:not([data-theme="light"]) .vc-pill-btn:disabled {
     padding: 8px 6px;
     font-size: 12px;
     min-height: 44px;
+  }
+  .vc-model-btn {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 6px 8px;
+    gap: 7px;
+  }
+  .vc-model-thumb-wrap {
+    width: 44px;
+    height: 30px;
   }
 }
 
@@ -341,9 +394,17 @@ export default function VehicleConfigurator({
                         type="button"
                         data-testid={`model-btn-${famId}`}
                         aria-pressed={selected}
-                        className={`vc-pill-btn ${selected ? 'is-selected' : ''}`}
+                        className={`vc-pill-btn vc-model-btn ${selected ? 'is-selected' : ''}`}
                         onClick={() => handleFamilyClick(famId)}
                       >
+                        <span className="vc-model-thumb-wrap" aria-hidden="true">
+                          <img
+                            src={MODEL_FAMILY_THUMBS[famId]}
+                            alt=""
+                            loading="lazy"
+                            className="vc-model-thumb-img"
+                          />
+                        </span>
                         <span>{famRule.title}</span>
                       </button>
                     );
