@@ -43,6 +43,7 @@ PH=[
     ("KDV'den","Kaa De Veden"),("KDV’den","Kaa De Veden"),
     ("KDV","Kaa De Ve"),
     ("TraXon","Trakson"),("traxon","trakson"),
+    ("Üstyapı","Üst yapı"),("üstyapı","üst yapı"),
     ("şasi","şa si"),("Şasi","Şa si"),
     ("ERC","E R C"),
     ("IVECO","İveko"),("Daily","Deyli"),("Eurocargo","Yurokargo"),

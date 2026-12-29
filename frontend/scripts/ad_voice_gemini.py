@@ -20,6 +20,7 @@ STYLE = ("Aşağıdaki cümleyi bir IVECO ticari araç reklamı için Türkçe s
          "Sadece cümleyi oku, başka bir şey söyleme:\n")
 
 PH = [("KDV'yi", "Kaa De Veyi"), ("KDV’yi", "Kaa De Veyi"), ("KDV", "Kaa De Ve"),
+      ("Üstyapı", "Üst yapı"), ("üstyapı", "üst yapı"), ("TraXon", "Trakson"),
       ("şasi", "şa si"), ("Şasi", "Şa si"), ("ERC", "E R C"),
       ("IVECO", "İveko"), ("Daily", "Deyli"), ("Eurocargo", "Yurokargo"), ("S-Way", "Es Vey"),
       ("T-Way", "Ti Vey"), ("WhatsApp", "Vatsap")]

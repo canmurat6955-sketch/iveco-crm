@@ -110,7 +110,7 @@ export const buildSteps = (id) => SCENE_TITLES[id].map((title, i) => {
     title,
     voiceover: voice.text,
     wordTimes: voice.times.map((t) => t + VOICE_LEAD_SEC),
-    audioUrl: `/audio/wa-scenarios/${id}_${i + 1}.${voice.ext || 'mp3'}`,
+    audioUrl: `/audio/wa-scenarios/${id}_${i + 1}.${voice.ext || 'mp3'}?v=${Math.round((voice.dur || 1) * 100)}_2`,
     accent: ACCENTS[i],
     accentBg: ACCENT_BGS[i]
   };
