@@ -10,6 +10,12 @@ import { fetchTcmbEurRate } from '../../../api/client';
 import { openWhatsAppChat, openWhatsAppPartnerShare } from '../../../utils/openExternal';
 import { FiTruck, FiSearch, FiFilter, FiCheck, FiMessageSquare, FiExternalLink, FiDollarSign, FiTag, FiCamera } from 'react-icons/fi';
 import toast from 'react-hot-toast';
+import VehicleConfigurator from '../../../configurator/VehicleConfigurator';
+import {
+  DEFAULT_CONFIGURATOR_SELECTION,
+  normalizeConfiguratorSelection,
+  resolveCatalogMatch,
+} from '../../../configurator/vehicleConfiguratorRules';
 
 const REQUIRED_TRADEIN_PHOTOS = [
   { id: 'dis_gorunum', label: '1. Dışarıdan resim', icon: '', desc: 'Dıştan genel görünüm' },
@@ -344,18 +350,15 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
   const [selectedCategory, setSelectedCategory] = useState(() =>
     resolveDefaultCategory(hasGroupRestriction, allowedGroups, initialSector)
   );
+  const [configSelection, setConfigSelection] = useState(() =>
+    normalizeConfiguratorSelection({
+      ...DEFAULT_CONFIGURATOR_SELECTION,
+      family: resolveDefaultCategory(hasGroupRestriction, allowedGroups, initialSector),
+    })
+  );
   const [selectedSectorFilter, setSelectedSectorFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [onlyDoubleWheels, setOnlyDoubleWheels] = useState(false);
-  // 3.5 Ton Kamyonet (daily35_chassis) Çoktan Seçmeli 3 Adımlı Seçici State'leri
-  const [kamyonetWheelType, setKamyonetWheelType] = useState('cift_teker'); // 'cift_teker' | 'tek_teker' | 'cift_kabin' (varsayılan: en çok tercih edilen)
-  const [kamyonetChassisLen, setKamyonetChassisLen] = useState('3750'); // '3450' | '3750' | '4100' | null
-  const [kamyonetGearType, setKamyonetGearType] = useState('manuel'); // 'manuel' | 'otomatik' | 'both' | null
-  const [showAllKamyonetList, setShowAllKamyonetList] = useState(false);
-  // 7 Ton Daily Kamyon (daily70) Çoktan Seçmeli (Kısa / Orta / Uzun Şasi) State'leri
-  const [daily70ChassisLen, setDaily70ChassisLen] = useState('4350'); // '3750' | '4350' | '4750' | 'van' | null
-  const [daily70GearType, setDaily70GearType] = useState('manuel'); // 'manuel' | 'otomatik' | 'both' | null
-  const [showAllDaily70List, setShowAllDaily70List] = useState(false);
   const [activeInlineCalcId, setActiveInlineCalcId] = useState(null);
   const [showInlinePhotoUpload, setShowInlinePhotoUpload] = useState(false);
   const [showTradeInBox, setShowTradeInBox] = useState(false);
@@ -538,8 +541,10 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
   useEffect(() => {
     if (hasGroupRestriction) {
       setSelectedSectorFilter('all');
-      if (allowedGroups.length > 0 && !allowedGroups.includes(selectedCategory)) {
-        setSelectedCategory(allowedGroups[0]);
+      if (allowedGroups.length > 0 && selectedCategory !== 'all' && !allowedGroups.includes(selectedCategory)) {
+        const fallbackFam = allowedGroups[0];
+        setSelectedCategory(fallbackFam);
+        setConfigSelection(prev => normalizeConfiguratorSelection({ ...prev, family: fallbackFam }));
       }
     }
   }, [hasGroupRestriction, allowedGroups, selectedCategory]);
@@ -550,8 +555,30 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const resolvedConfiguratorMatch = useMemo(() => {
+    return resolveCatalogMatch(configSelection, IVECO_PRICING_CATALOG);
+  }, [configSelection]);
+
   const filteredVehicles = useMemo(() => {
-    return IVECO_PRICING_CATALOG.filter(v => {
+    const isSearching = Boolean(searchQuery.trim());
+    const isConfiguratorMode = !isSearching && selectedCategory !== 'all';
+
+    const basePool = isConfiguratorMode
+      ? resolvedConfiguratorMatch.vehicles.map(v => {
+          if (resolvedConfiguratorMatch.applyEurocargoAutoOption && v.autoTransmissionCost) {
+            return {
+              ...v,
+              model: v.model.replace(/\bMANUEL\b/i, 'OTOMATİK (+ Opsiyon)'),
+              transmission: `Otomatik (+${v.autoTransmissionCost.toLocaleString('tr-TR')} TL Opsiyon Dahil)`,
+              campaignPrice: (v.campaignPrice || 0) + v.autoTransmissionCost,
+              cashPrice: (v.cashPrice || 0) + v.autoTransmissionCost,
+            };
+          }
+          return v;
+        })
+      : IVECO_PRICING_CATALOG;
+
+    return basePool.filter(v => {
       if (allowedModelIds && !allowedModelIds.includes(v.id)) return false;
       // Linkten belirli araç grupları seçildiyse (?groups=sway,tway,daily35_chassis vb.) sadece o grupları göster
       if (hasGroupRestriction) {
@@ -586,60 +613,6 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         }
       }
 
-      // Category filter (Arama kutusuna bir şey yazıldığında tüm gruplarda arar!)
-      if (!searchQuery.trim()) {
-        if (selectedCategory === 'daily35_chassis') {
-          if (v.segment !== 'Daily 35' || v.category.toLowerCase().includes('panelvan')) return false;
-          // Çoktan Seçmeli 3 Adımlı Kamyonet Seçici aktifse (Tümünü Listele açık değilse):
-          if (!showAllKamyonetList) {
-            if (!kamyonetWheelType) return false;
-            const isDoubleCab = v.category.toLowerCase().includes('çift kabin') || v.id.includes('-dc-');
-            const isDoubleWheel = !isDoubleCab && (v.category.toLowerCase().includes('çift teker') || v.model.toLowerCase().includes('35 c'));
-            const isSingleWheel = !isDoubleCab && !isDoubleWheel;
-
-            if (kamyonetWheelType === 'cift_kabin') {
-              return isDoubleCab;
-            }
-            if (kamyonetWheelType === 'cift_teker' && !isDoubleWheel) return false;
-            if (kamyonetWheelType === 'tek_teker' && !isSingleWheel) return false;
-
-            if (!kamyonetChassisLen) return false;
-            if (String(v.wheelbase) !== String(kamyonetChassisLen)) return false;
-
-            if (!kamyonetGearType) return false;
-            const isAuto = (v.transmission || '').toLowerCase().includes('otomatik') || (v.transmission || '').toLowerCase().includes('hi-matic') || v.id.includes('himatic');
-            if (kamyonetGearType === 'manuel' && isAuto) return false;
-            if (kamyonetGearType === 'otomatik' && !isAuto) return false;
-          }
-        } else if (selectedCategory === 'daily35_van') {
-          if (v.segment !== 'Daily 35' || !v.category.toLowerCase().includes('panelvan')) return false;
-        } else if (selectedCategory === 'daily70') {
-          if (v.segment !== 'Daily 70 C' && v.segment !== 'Daily 70' && !v.segment.includes('70') && !v.segment.includes('72')) return false;
-          // Çoktan Seçmeli Daily 7 Ton Kamyon (Kısa / Orta / Uzun Şasi) Seçici aktifse:
-          if (!showAllDaily70List) {
-            if (!daily70ChassisLen) return false;
-            const is70Van = v.category.toLowerCase().includes('panelvan') || v.id.includes('-van-');
-            if (daily70ChassisLen === 'van') {
-              if (!is70Van) return false;
-            } else {
-              if (is70Van) return false;
-              if (String(v.wheelbase) !== String(daily70ChassisLen)) return false;
-            }
-
-            if (!daily70GearType) return false;
-            const isAuto70 = (v.transmission || '').toLowerCase().includes('otomatik') || (v.transmission || '').toLowerCase().includes('hi-matic') || v.id.includes('himatic') || v.id.includes('-a8-');
-            if (daily70GearType === 'manuel' && isAuto70) return false;
-            if (daily70GearType === 'otomatik' && !isAuto70) return false;
-          }
-        } else if (selectedCategory === 'eurocargo') {
-          if (v.segment !== 'Eurocargo') return false;
-        } else if (selectedCategory === 'sway') {
-          if (v.segment !== 'S-Way') return false;
-        } else if (selectedCategory === 'tway') {
-          if (v.segment !== 'T-Way') return false;
-        }
-      }
-
       // Double wheel filter
       if (onlyDoubleWheels) {
         if (v.segment === 'Daily 35' && !v.category.toLowerCase().includes('çift teker') && !v.model.toLowerCase().includes(' 35 c')) {
@@ -648,7 +621,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
       }
 
       // Search query (Hem halk dili başlığında hem fabrika kodunda arar)
-      if (searchQuery.trim()) {
+      if (isSearching) {
         const q = searchQuery.toLowerCase();
         const friendly = getFriendlyVehicleDisplay(v);
         const matchFriendlyTitle = (friendly.title || '').toLowerCase().includes(q);
@@ -663,7 +636,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
 
       return true;
     });
-  }, [hasGroupRestriction, allowedGroups, allowedModelIds, selectedSectorFilter, selectedCategory, searchQuery, onlyDoubleWheels, showAllKamyonetList, kamyonetWheelType, kamyonetChassisLen, kamyonetGearType, showAllDaily70List, daily70ChassisLen, daily70GearType]);
+  }, [hasGroupRestriction, allowedGroups, allowedModelIds, selectedSectorFilter, selectedCategory, searchQuery, onlyDoubleWheels, resolvedConfiguratorMatch]);
 
   useEffect(() => {
     if (typeof onFocusVehicleChange !== 'function') return undefined;
@@ -1592,177 +1565,37 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         )}
       </div>
 
-      {/* 1. TEK ADIMLI SADE ARAÇ GRUBU SEÇİCİ */}
-      {visibleCategories.length > 1 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: isMobileView ? '8px' : '16px' }}>
-          <div style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            flexWrap: 'wrap',
-            gap: '6px'
-          }}>
-            <div style={{ fontSize: isMobileView ? '0.78rem' : '0.9rem', fontWeight: 900, color: '#fde047' }}>
-              Hangi araca bakıyorsunuz?
-            </div>
-            <button
-              type="button"
-              onClick={() => setSelectedCategory(selectedCategory === 'all' ? visibleCategories[0].id : 'all')}
-              style={{
-                background: selectedCategory === 'all' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(15, 23, 42, 0.7)',
-                color: selectedCategory === 'all' ? '#7dd3fc' : '#cbd5e1',
-                border: '1px solid rgba(148, 163, 184, 0.3)',
-                borderRadius: '8px',
-                padding: '6px 12px',
-                minHeight: '44px',
-                fontSize: '12px',
-                fontWeight: 800,
-                cursor: 'pointer'
-              }}
-            >
-              {selectedCategory === 'all' ? 'Tümü açık' : 'Tümünü listele'}
-            </button>
-          </div>
-
-          {yearEndInfo() && (
-            <div style={{ fontSize: isMobileView ? '0.68rem' : '0.72rem', fontWeight: 800, color: '#fbbf24', marginTop: '-2px' }}>
-              Yıl sonuna {yearEndInfo().days} gün: bu yıl faturalanan şasinin KDV ve amortismanı {yearEndInfo().year} vergisinden düşer
-            </div>
-          )}
-
-          <div style={isMobileView ? {
-            display: 'grid',
-            gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-            gap: '6px'
-          } : {
-            display: 'grid',
-            gridTemplateColumns: `repeat(${visibleCategories.length}, minmax(0, 1fr))`,
-            gap: '8px'
-          }}>
-            {visibleCategories.map(cat => {
-              const isSelected = selectedCategory === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory(cat.id);
-                    if (onTrackFootprint) {
-                      onTrackFootprint('Araç Grubu Seçildi', cat.title, cat.licenseBadge);
-                    }
-                    if (isMobileView) {
-                      setTimeout(() => {
-                        const anchor = (cat.id === 'daily35_chassis' || cat.id === 'daily70')
-                          ? document.getElementById('kamyonet-result-anchor')
-                          : document.getElementById('vehicle-cards-grid-anchor');
-                        if (anchor) {
-                          anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                        }
-                      }, 60);
-                    }
-                  }}
-                  style={{
-                    background: isSelected
-                      ? 'linear-gradient(135deg, #0284c7 0%, #004B93 100%)'
-                      : 'rgba(30, 48, 80, 0.92)',
-                    color: '#fff',
-                    border: isSelected ? '2px solid #fde047' : '1px solid rgba(148, 163, 184, 0.32)',
-                    borderRadius: '12px',
-                    padding: isMobileView ? '6px 6px' : '8px 8px',
-                    cursor: 'pointer',
-                    textAlign: 'center',
-                    transition: 'all 0.18s',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: isMobileView ? '4px' : '5px',
-                    minWidth: 0,
-                    boxShadow: isSelected ? '0 4px 14px rgba(2, 132, 199, 0.4)' : '0 2px 6px rgba(0, 0, 0, 0.18)'
-                  }}
-                >
-                  <div style={{
-                    width: '100%',
-                    height: isMobileView ? '34px' : '44px',
-                    background: '#ffffff',
-                    borderRadius: '6px',
-                    padding: '2px 5px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    overflow: 'hidden',
-                    flexShrink: 0,
-                    boxSizing: 'border-box'
-                  }}>
-                    <img
-                      src={cat.image}
-                      alt={cat.title}
-                      loading="lazy"
-                      style={{
-                        maxWidth: '100%',
-                        maxHeight: '100%',
-                        width: 'auto',
-                        height: 'auto',
-                        objectFit: 'contain',
-                        display: 'block'
-                      }}
-                    />
-                  </div>
-
-                  <div style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '1px',
-                    minWidth: 0,
-                    width: '100%'
-                  }}>
-                    <span style={{
-                      fontSize: isMobileView ? '0.76rem' : '0.78rem',
-                      fontWeight: 900,
-                      color: isSelected ? '#fde047' : '#ffffff',
-                      lineHeight: 1.15,
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      maxWidth: '100%'
-                    }}>
-                      {cat.title}
-                    </span>
-                    <span style={{
-                      fontSize: isMobileView ? '0.63rem' : '0.65rem',
-                      fontWeight: 700,
-                      color: isSelected ? '#e0f2fe' : '#93c5fd',
-                      lineHeight: 1.1,
-                      whiteSpace: 'nowrap',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      maxWidth: '100%'
-                    }}>
-                      {cat.licenseBadge}
-                    </span>
-                    {CATEGORY_ZERO_RATE_SEGMENT[cat.id] && (
-                      <span style={{
-                        fontSize: isMobileView ? '0.62rem' : '0.64rem',
-                        fontWeight: 900,
-                        color: isSelected ? '#fde047' : '#4ade80',
-                        lineHeight: 1.15,
-                        whiteSpace: 'nowrap',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        maxWidth: '100%',
-                        marginTop: '1px'
-                      }}>
-                        {isParticipationBank ? '%0 kâr payıyla' : '%0 faizle'} ayda {zeroRateMonthlyText(...CATEGORY_ZERO_RATE_SEGMENT[cat.id])}
-                      </span>
-                    )}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      {/* GÖRSEL SVG ARAÇ KONFİGÜRATÖRÜ (OYUN TARZI YANDAN ESKİZ SEÇİCİ — FOTOĞRAFSIZ) */}
+      {!searchQuery.trim() && (
+        <VehicleConfigurator
+          selection={configSelection}
+          allowedFamilies={hasGroupRestriction ? allowedGroups : undefined}
+          showAllActive={selectedCategory === 'all'}
+          onToggleShowAll={() => {
+            if (selectedCategory === 'all') {
+              setSelectedCategory(configSelection.family);
+            } else {
+              setSelectedCategory('all');
+            }
+          }}
+          yearEndNotice={
+            yearEndInfo()
+              ? `Yıl sonuna ${yearEndInfo().days} gün: bu yıl faturalanan şasinin KDV ve amortismanı ${yearEndInfo().year} vergisinden düşer`
+              : null
+          }
+          matchCountBadge={
+            filteredVehicles.length > 0
+              ? `${filteredVehicles.length} hazır fiyatlı model`
+              : 'Özel sipariş konfigürasyonu'
+          }
+          onChange={(nextSel, actionLabel) => {
+            setConfigSelection(nextSel);
+            setSelectedCategory(nextSel.family);
+            if (onTrackFootprint && actionLabel) {
+              onTrackFootprint('Konfigüratör Seçimi', actionLabel, `${nextSel.family} • ${nextSel.gear}`);
+            }
+          }}
+        />
       )}
 
       {/* ÖZEL BAYİ / REFERANS İSKONTOSU MERAK KANCASI BANNERI (Mobilde Kompakt 2 Satır) */}
@@ -1794,673 +1627,70 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
               </div>
             )}
           </div>
-
-                  </div>
-      )}
-
-      {/* 3.5 TON KAMYONET GRUBU — ADIM ADIM ÇOKTAN SEÇMELİ SİHİRBAZ */}
-      {selectedCategory === 'daily35_chassis' && !searchQuery.trim() && (
-        <div style={{
-          background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.94) 100%)',
-          border: '2px solid rgba(56, 189, 248, 0.55)',
-          borderRadius: '12px',
-          padding: isMobileView ? '12px' : '15px 18px',
-          marginBottom: '14px',
-          boxShadow: '0 8px 24px rgba(2, 132, 199, 0.2)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px'
-        }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <div>
-              <div style={{ fontSize: isMobileView ? '0.84rem' : '0.95rem', fontWeight: 900, color: '#fde047' }}>
-                3,5 ton kamyonet – en çok tercih edilen hazır
-              </div>
-              <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
-                Fiyat aşağıda hazır. Teker, şasi boyu veya vitesi değiştirdikçe fiyat ve taksit anında güncellenir.
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              {(kamyonetWheelType !== 'cift_teker' || kamyonetChassisLen !== '3750' || kamyonetGearType !== 'manuel') && !showAllKamyonetList && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setKamyonetWheelType('cift_teker');
-                    setKamyonetChassisLen('3750');
-                    setKamyonetGearType('manuel');
-                  }}
-                  style={{
-                    background: 'rgba(255,255,255,0.08)',
-                    border: '1px solid rgba(255,255,255,0.2)',
-                    color: '#e2e8f0',
-                    borderRadius: '6px',
-                    padding: '5px 9px',
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    cursor: 'pointer'
-                  }}
-                >
-                  Seçimi sıfırla
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setShowAllKamyonetList(prev => !prev)}
-                style={{
-                  background: showAllKamyonetList ? 'rgba(16, 185, 129, 0.25)' : 'rgba(15, 23, 42, 0.85)',
-                  border: showAllKamyonetList ? '1.5px solid #10b981' : '1px solid rgba(148, 163, 184, 0.35)',
-                  color: showAllKamyonetList ? '#4ade80' : '#93c5fd',
-                  borderRadius: '8px',
-                  padding: '6px 12px',
-                  minHeight: '44px',
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  cursor: 'pointer'
-                }}
-              >
-                {showAllKamyonetList ? 'Adım adım seçime dön' : 'Tümünü listele (10 model)'}
-              </button>
-            </div>
-          </div>
-
-          {!showAllKamyonetList && (
-            <>
-              {/* 1. ADIM: TEKER / KABİN TİPİ */}
-              <div>
-                <div style={{ fontSize: '12px', fontWeight: 900, color: '#38bdf8', marginBottom: '6px' }}>
-                  Teker / kabin tipi:
-                </div>
-                <div className="pw-step-grid" style={{
-                  display: 'grid',
-                  gridTemplateColumns: isMobileView ? '1fr' : 'repeat(3, 1fr)',
-                  gap: '8px'
-                }}>
-                  {[
-                    {
-                      id: 'cift_teker',
-                      icon: '',
-                      title: '35C çift teker kamyonet',
-                      sub: '3.0 büyük motor (160 BG) • Ağır yük şasisi',
-                      badge: 'En çok tercih edilen'
-                    },
-                    {
-                      id: 'tek_teker',
-                      icon: '',
-                      title: '35S tek teker kamyonet',
-                      sub: '2.3 ekonomik motor (156 BG) • Şehir içi dağıtım',
-                      badge: '190.000 TL nakit indirimli'
-                    },
-                    {
-                      id: 'cift_kabin',
-                      icon: '',
-                      title: 'Çift kabin (6+1 kişilik)',
-                      sub: 'Ekip + yük taşıma (3.0m kasa • 8 ileri otomatik)',
-                      badge: 'Ekip aracı'
-                    }
-                  ].map(opt => {
-                    const active = kamyonetWheelType === opt.id;
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => {
-                          setKamyonetWheelType(opt.id);
-                          if (opt.id === 'cift_kabin') {
-                            setKamyonetChassisLen('3450');
-                            setKamyonetGearType('otomatik');
-                            if (onTrackFootprint) {
-                              onTrackFootprint('Kamyonet Seçimi Yapıldı', 'IVECO DAILY 35 S 16 H A 8 DC 3450', 'Çift Kabin 6+1 Otomatik');
-                            }
-                            setTimeout(() => {
-                              const el = document.getElementById('kamyonet-result-anchor');
-                              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }, 80);
-                          } else {
-                            const keepLen = (!kamyonetChassisLen || (opt.id === 'tek_teker' && kamyonetChassisLen === '4100'))
-                              ? '3750'
-                              : kamyonetChassisLen;
-                            setKamyonetChassisLen(keepLen);
-                            setKamyonetGearType(
-                              opt.id === 'tek_teker' && keepLen === '3750'
-                                ? 'manuel'
-                                : (kamyonetGearType || 'manuel')
-                            );
-                            if (onTrackFootprint) {
-                              onTrackFootprint('Kamyonet Seçimi Yapıldı', opt.title, opt.sub);
-                            }
-                          }
-                        }}
-                        style={{
-                          padding: isMobileView ? '10px 12px' : '11px 12px',
-                          borderRadius: '8px',
-                          border: active ? '2px solid #4ade80' : '1px solid rgba(148, 163, 184, 0.3)',
-                          background: active
-                            ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
-                            : 'rgba(15, 23, 42, 0.82)',
-                          color: '#ffffff',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '3px',
-                          boxShadow: active ? '0 4px 14px rgba(16, 185, 129, 0.25)' : 'none'
-                        }}
-                      >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
-                          <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#4ade80' : '#f8fafc' }}>
-                            {opt.icon} {opt.title}
-                          </span>
-                          <span style={{
-                            fontSize: '11px',
-                            fontWeight: 800,
-                            padding: '2px 6px',
-                            borderRadius: '999px',
-                            background: active ? '#22c55e' : 'rgba(56, 189, 248, 0.18)',
-                            color: active ? '#052e16' : '#7dd3fc'
-                          }}>
-                            {active ? 'Seçildi' : opt.badge}
-                          </span>
-                        </div>
-                        <div style={{ fontSize: '11px', color: '#cbd5e1', fontWeight: 600 }}>
-                          {opt.sub}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 2. ADIM: KISA / ORTA / UZUN ŞASİ SEÇİMİ */}
-              {kamyonetWheelType && kamyonetWheelType !== 'cift_kabin' && (
-                <div style={{
-                  paddingTop: '10px',
-                  borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
-                }}>
-                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#fde047', marginBottom: '6px' }}>
-                    Şasi boyu (kasa uzunluğu):
-                  </div>
-                  <div className="pw-step-grid" style={{
-                    display: 'grid',
-                    gridTemplateColumns: isMobileView ? '1fr' : 'repeat(3, 1fr)',
-                    gap: '8px'
-                  }}>
-                    {[
-                      {
-                        len: '3450',
-                        title: 'Kısa şasi',
-                        kasa: '3.5 – 3.8 metre kasa uygun',
-                        sub: '3450 mm dingil mesafesi • Şehir içi manevra'
-                      },
-                      {
-                        len: '3750',
-                        title: 'Orta şasi',
-                        kasa: '4.1 – 4.3 metre kasa uygun',
-                        sub: '3750 mm dingil mesafesi • Standart 8 palet'
-                      },
-                      {
-                        len: '4100',
-                        title: 'Uzun şasi',
-                        kasa: '4.5 – 4.8 metre kasa uygun',
-                        sub: kamyonetWheelType === 'tek_teker'
-                          ? '4100 mm uzun şasi (35C çift teker modelinde mevcut)'
-                          : '4100 mm dingil mesafesi • Maksimum hacim (-190.000 TL nakit indirimli)'
-                      }
-                    ].map(sOpt => {
-                      const active = kamyonetChassisLen === sOpt.len;
-                      return (
-                        <button
-                          key={sOpt.len}
-                          type="button"
-                          onClick={() => {
-                            if (kamyonetWheelType === 'tek_teker' && sOpt.len === '4100') {
-                              setKamyonetWheelType('cift_teker');
-                              setKamyonetChassisLen('4100');
-                              setKamyonetGearType(prev => prev || 'manuel');
-                              if (onTrackFootprint) {
-                                onTrackFootprint('Kamyonet Şasi Seçimi Yapıldı', '35C Çift Teker Uzun Şasi (4100mm)', sOpt.kasa);
-                              }
-                              toast.success('4.5–4.8m Uzun Şasi 35C Çift Teker modelimizde üretilmektedir; 35C Uzun Şasi seçildi');
-                              return;
-                            }
-                            setKamyonetChassisLen(sOpt.len);
-                            if (kamyonetWheelType === 'tek_teker' && sOpt.len === '3750') {
-                              // Tek teker orta şasi sadece Manuel olarak mevcuttur
-                              setKamyonetGearType('manuel');
-                              if (onTrackFootprint) {
-                                onTrackFootprint('Kamyonet Seçimi Yapıldı', 'IVECO DAILY 35 S 16 CC 3750 H 2.3', 'Tek Teker Orta Şasi Manuel');
-                              }
-                              setTimeout(() => {
-                                const el = document.getElementById('kamyonet-result-anchor');
-                                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                              }, 80);
-                            } else {
-                              setKamyonetGearType(prev => prev || 'manuel');
-                              if (onTrackFootprint) {
-                                onTrackFootprint(
-                                  'Kamyonet Şasi Seçimi Yapıldı',
-                                  `${kamyonetWheelType === 'cift_teker' ? '35C Çift Teker' : '35S Tek Teker'} ${sOpt.title} (${sOpt.len}mm)`,
-                                  sOpt.kasa
-                                );
-                              }
-                            }
-                          }}
-                          style={{
-                            padding: isMobileView ? '10px 12px' : '11px 12px',
-                            borderRadius: '8px',
-                            border: active ? '2px solid #fde047' : '1px solid rgba(148, 163, 184, 0.3)',
-                            background: active
-                              ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
-                              : 'rgba(15, 23, 42, 0.82)',
-                            color: '#ffffff',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '2px',
-                            boxShadow: active ? '0 4px 14px rgba(245, 158, 11, 0.25)' : 'none'
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#fde047' : '#ffffff' }}>
-                              {sOpt.title}
-                            </span>
-                            {active && (
-                              <span style={{ fontSize: '11px', background: '#fde047', color: '#0f172a', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
-                               Seçildi
-                              </span>
-                            )}
-                          </div>
-                          <div style={{ fontSize: '12px', color: '#86efac', fontWeight: 800 }}>
-                            {sOpt.kasa}
-                          </div>
-                          <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>
-                            {sOpt.sub}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* 3. ADIM (SON SEÇİM): VİTES TİPİ (MANUEL / OTOMATİK) */}
-              {kamyonetWheelType && kamyonetWheelType !== 'cift_kabin' && kamyonetChassisLen && (
-                <div style={{
-                  paddingTop: '10px',
-                  borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
-                }}>
-                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', marginBottom: '6px' }}>
-                    Vites:
-                  </div>
-                  <div className="pw-step-grid" style={{
-                    display: 'grid',
-                    gridTemplateColumns: isMobileView ? '1fr' : 'repeat(3, 1fr)',
-                    gap: '8px'
-                  }}>
-                    {[
-                      {
-                        id: 'manuel',
-                        icon: '',
-                        title: 'Manuel vites',
-                        sub: '6 ileri manuel şanzıman'
-                      },
-                      {
-                        id: 'otomatik',
-                        icon: '',
-                        title: 'Otomatik vites (Hi-Matic)',
-                        sub: kamyonetWheelType === 'tek_teker' && kamyonetChassisLen === '3750'
-                          ? '8 ileri otomatik (35C çift teker orta şaside mevcut)'
-                          : '8 ileri tam otomatik şanzıman'
-                      },
-                      {
-                        id: 'both',
-                        icon: '',
-                        title: 'İkisini yan yana karşılaştır',
-                        sub: 'Manuel ve otomatik fiyatını birlikte gör'
-                      }
-                    ].map(gOpt => {
-                      const active = kamyonetGearType === gOpt.id;
-                      return (
-                        <button
-                          key={gOpt.id}
-                          type="button"
-                          onClick={() => {
-                            if (kamyonetWheelType === 'tek_teker' && kamyonetChassisLen === '3750' && gOpt.id === 'otomatik') {
-                              setKamyonetWheelType('cift_teker');
-                              setKamyonetChassisLen('3750');
-                              setKamyonetGearType('otomatik');
-                              toast.success('Orta Şasi Otomatik vites 35C Çift Teker modelimizde mevcuttur; otomatik seçildi');
-                            } else {
-                              setKamyonetGearType(gOpt.id);
-                            }
-                            if (onTrackFootprint) {
-                              onTrackFootprint(
-                                'Kamyonet Son Seçimi Yapıldı',
-                                `${kamyonetWheelType === 'cift_teker' ? '35C Çift Teker' : '35S Tek Teker'} ${kamyonetChassisLen}mm`,
-                                gOpt.title
-                              );
-                            }
-                            setTimeout(() => {
-                              const el = document.getElementById('kamyonet-result-anchor');
-                              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }, 80);
-                          }}
-                          style={{
-                            padding: isMobileView ? '10px 12px' : '11px 12px',
-                            borderRadius: '8px',
-                            border: active ? '2px solid #22c55e' : '1px solid rgba(148, 163, 184, 0.3)',
-                            background: active
-                              ? 'linear-gradient(135deg, rgba(34, 197, 94, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
-                              : 'rgba(15, 23, 42, 0.82)',
-                            color: '#ffffff',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '2px',
-                            boxShadow: active ? '0 4px 14px rgba(34, 197, 94, 0.25)' : 'none'
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#4ade80' : '#ffffff' }}>
-                              {gOpt.icon} {gOpt.title}
-                            </span>
-                            {active && (
-                              <span style={{ fontSize: '11px', background: '#22c55e', color: '#052e16', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
-                               Seçildi
-                              </span>
-                            )}
-                          </div>
-                          <div style={{ fontSize: '0.69rem', color: '#cbd5e1', fontWeight: 600 }}>
-                            {gOpt.sub}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      )}
-
-      {/* 7 TON DAILY KAMYON (70C) GRUBU — KISA / ORTA / UZUN ŞASİ ÇOKTAN SEÇMELİ SİHİRBAZ */}
-      {selectedCategory === 'daily70' && !searchQuery.trim() && (
-        <div style={{
-          background: 'linear-gradient(160deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 37, 84, 0.94) 100%)',
-          border: '2px solid rgba(56, 189, 248, 0.55)',
-          borderRadius: '12px',
-          padding: isMobileView ? '12px' : '15px 18px',
-          marginBottom: '14px',
-          boxShadow: '0 8px 24px rgba(2, 132, 199, 0.2)',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px'
-        }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <div>
-              <div style={{ fontSize: isMobileView ? '0.84rem' : '0.95rem', fontWeight: 900, color: '#fde047' }}>
-                Daily 7 ton kamyon (70C) — Şasi boyu ve vites seçin
-              </div>
-              <div style={{ fontSize: '12px', color: '#cbd5e1', marginTop: '2px' }}>
-                Fiyat aşağıda hazır. Şasi boyunu veya vitesi değiştirdikçe fiyat ve taksit anında güncellenir.
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              {(daily70ChassisLen !== '4350' || daily70GearType !== 'manuel') && !showAllDaily70List && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setDaily70ChassisLen('4350');
-                    setDaily70GearType('manuel');
-                  }}
-                  style={{
-                    background: 'rgba(255,255,255,0.08)',
-                    border: '1px solid rgba(255,255,255,0.2)',
-                    color: '#e2e8f0',
-                    borderRadius: '6px',
-                    padding: '5px 9px',
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    cursor: 'pointer'
-                  }}
-                >
-                  Seçimi sıfırla
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => setShowAllDaily70List(prev => !prev)}
-                style={{
-                  background: showAllDaily70List ? 'rgba(16, 185, 129, 0.25)' : 'rgba(15, 23, 42, 0.85)',
-                  border: showAllDaily70List ? '1.5px solid #10b981' : '1px solid rgba(148, 163, 184, 0.35)',
-                  color: showAllDaily70List ? '#4ade80' : '#93c5fd',
-                  borderRadius: '6px',
-                  padding: '5px 10px',
-                  fontSize: '0.69rem',
-                  fontWeight: 800,
-                  cursor: 'pointer'
-                }}
-              >
-                {showAllDaily70List ? 'Adım adım seçime dön' : 'Tümünü listele (8 model)'}
-              </button>
-            </div>
-          </div>
-
-          {!showAllDaily70List && (
-            <>
-              {/* 1. ADIM: KISA / ORTA / UZUN ŞASİ (VEYA DEV PANELVAN) SEÇİMİ */}
-              <div>
-                <div style={{ fontSize: '12px', fontWeight: 900, color: '#38bdf8', marginBottom: '6px' }}>
-                  Şasi boyu:
-                </div>
-                <div className="pw-step-grid pw-step-grid-4" style={{
-                  display: 'grid',
-                  gridTemplateColumns: isMobileView ? '1fr' : 'repeat(4, 1fr)',
-                  gap: '8px'
-                }}>
-                  {[
-                    {
-                      len: '3750',
-                      title: 'Kısa şasi',
-                      kasa: '4.1 – 4.3 metre kasa uygun',
-                      sub: '3750 mm dingil • ~4.8 ton yük • Klimalı',
-                      badge: 'Manevra & oto kurtarma'
-                    },
-                    {
-                      len: '4350',
-                      title: 'Orta şasi',
-                      kasa: '5.1 – 5.3 metre kasa (10 palet)',
-                      sub: '4350 mm dingil • ~4.8 ton yük • Klimalı',
-                      badge: 'En çok tercih edilen'
-                    },
-                    {
-                      len: '4750',
-                      title: 'Uzun şasi',
-                      kasa: '5.6 – 5.9 metre kasa (12 palet)',
-                      sub: '4750 mm dingil • ~4.7 ton yük • Klimalı',
-                      badge: '-260.000 TL nakit indirimli'
-                    },
-                    {
-                      len: 'van',
-                      title: '7 ton dev panelvan',
-                      kasa: '19.6 m³ kapalı sac gövde',
-                      sub: '5.12m iç uzunluk • 180 BG büyük motor',
-                      badge: '19.6 m³ hazır van'
-                    }
-                  ].map(sOpt => {
-                    const active = daily70ChassisLen === sOpt.len;
-                    return (
-                      <button
-                        key={sOpt.len}
-                        type="button"
-                        onClick={() => {
-                          setDaily70ChassisLen(sOpt.len);
-                          setDaily70GearType(prev => prev || 'manuel');
-                          if (onTrackFootprint) {
-                            onTrackFootprint('Daily 70C Kamyon Seçimi Yapıldı', `Daily 70C ${sOpt.title}`, sOpt.kasa);
-                          }
-                        }}
-                        style={{
-                          padding: isMobileView ? '10px 12px' : '11px 12px',
-                          borderRadius: '8px',
-                          border: active ? '2px solid #fde047' : '1px solid rgba(148, 163, 184, 0.3)',
-                          background: active
-                            ? 'linear-gradient(135deg, rgba(245, 158, 11, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
-                            : 'rgba(15, 23, 42, 0.82)',
-                          color: '#ffffff',
-                          cursor: 'pointer',
-                          textAlign: 'left',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '3px',
-                          boxShadow: active ? '0 4px 14px rgba(245, 158, 11, 0.25)' : 'none'
-                        }}
-                      >
-                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '4px' }}>
-                          <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#fde047' : '#ffffff' }}>
-                            {sOpt.title}
-                          </span>
-                          <span style={{
-                            fontSize: '11px',
-                            fontWeight: 800,
-                            padding: '2px 6px',
-                            borderRadius: '999px',
-                            background: active ? '#fde047' : 'rgba(56, 189, 248, 0.18)',
-                            color: active ? '#0f172a' : '#7dd3fc'
-                          }}>
-                            {active ? 'Seçildi' : sOpt.badge}
-                          </span>
-                        </div>
-                        <div style={{ fontSize: '12px', color: '#86efac', fontWeight: 800 }}>
-                          {sOpt.kasa}
-                        </div>
-                        <div style={{ fontSize: '11px', color: '#94a3b8', fontWeight: 600 }}>
-                          {sOpt.sub}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* 2. ADIM (SON SEÇİM): VİTES TİPİ (MANUEL / OTOMATİK) */}
-              {daily70ChassisLen && (
-                <div style={{
-                  paddingTop: '10px',
-                  borderTop: '1px dashed rgba(56, 189, 248, 0.35)'
-                }}>
-                  <div style={{ fontSize: '12px', fontWeight: 900, color: '#4ade80', marginBottom: '6px' }}>
-                    Vites:
-                  </div>
-                  <div className="pw-step-grid" style={{
-                    display: 'grid',
-                    gridTemplateColumns: isMobileView ? '1fr' : 'repeat(3, 1fr)',
-                    gap: '8px'
-                  }}>
-                    {[
-                      {
-                        id: 'manuel',
-                        icon: '',
-                        title: 'Manuel vites',
-                        sub: '6 ileri manuel şanzıman (klimalı)'
-                      },
-                      {
-                        id: 'otomatik',
-                        icon: '',
-                        title: 'Otomatik vites (Hi-Matic)',
-                        sub: '8 ileri tam otomatik şanzıman (klimalı)'
-                      },
-                      {
-                        id: 'both',
-                        icon: '',
-                        title: 'İkisini yan yana karşılaştır',
-                        sub: 'Manuel ve otomatik fiyatını birlikte gör'
-                      }
-                    ].map(gOpt => {
-                      const active = daily70GearType === gOpt.id;
-                      return (
-                        <button
-                          key={gOpt.id}
-                          type="button"
-                          onClick={() => {
-                            setDaily70GearType(gOpt.id);
-                            if (onTrackFootprint) {
-                              onTrackFootprint(
-                                'Daily 70C Kamyon Seçimi Yapıldı',
-                                `Daily 70C ${daily70ChassisLen === '3750' ? 'Kısa Şasi (3750)' : daily70ChassisLen === '4350' ? 'Orta Şasi (4350)' : daily70ChassisLen === '4750' ? 'Uzun Şasi (4750)' : 'Dev Panelvan (19.6m3)'}`,
-                                gOpt.title
-                              );
-                            }
-                            setTimeout(() => {
-                              const el = document.getElementById('kamyonet-result-anchor');
-                              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            }, 80);
-                          }}
-                          style={{
-                            padding: isMobileView ? '10px 12px' : '11px 12px',
-                            borderRadius: '8px',
-                            border: active ? '2px solid #22c55e' : '1px solid rgba(148, 163, 184, 0.3)',
-                            background: active
-                              ? 'linear-gradient(135deg, rgba(34, 197, 94, 0.28) 0%, rgba(15, 23, 42, 0.95) 100%)'
-                              : 'rgba(15, 23, 42, 0.82)',
-                            color: '#ffffff',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: '2px',
-                            boxShadow: active ? '0 4px 14px rgba(34, 197, 94, 0.25)' : 'none'
-                          }}
-                        >
-                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                            <span style={{ fontSize: '13px', fontWeight: 900, color: active ? '#4ade80' : '#ffffff' }}>
-                              {gOpt.icon} {gOpt.title}
-                            </span>
-                            {active && (
-                              <span style={{ fontSize: '11px', background: '#22c55e', color: '#052e16', padding: '1px 6px', borderRadius: '999px', fontWeight: 900 }}>
-                               Seçildi
-                              </span>
-                            )}
-                          </div>
-                          <div style={{ fontSize: '0.69rem', color: '#cbd5e1', fontWeight: 600 }}>
-                            {gOpt.sub}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
         </div>
       )}
 
       <div id="kamyonet-result-anchor" style={{ scrollMarginTop: '12px' }} />
 
-      {/* Seçilen Kamyonet / Daily 70C Kamyon Başlığı */}
-      {!isMobileView && ((selectedCategory === 'daily35_chassis' && !showAllKamyonetList) || (selectedCategory === 'daily70' && !showAllDaily70List)) && !searchQuery.trim() && filteredVehicles.length > 0 && (
-        <div style={{
-          marginBottom: '10px',
-          padding: '8px 12px',
-          borderRadius: '8px',
-          background: 'rgba(16, 185, 129, 0.16)',
-          border: '1px solid rgba(16, 185, 129, 0.45)',
-          color: '#86efac',
-          fontSize: '12px',
-          fontWeight: 900,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: '6px'
-        }}>
-          <span>Seçiminize uygun {selectedCategory === 'daily70' ? 'Daily 7 ton kamyon' : 'Kamyonet'} Modeli Aşağıda Hazır:</span>
-          <span style={{ fontSize: '11px', color: '#fde047' }}>
-            Taksit hesaplayabilir veya Can Murat’a son dip fiyatı sorabilirsiniz
-          </span>
+      {/* HAZIR FİYAT VERİSİNDE YER ALMAYAN ÖZEL SİPARİŞ / PROJE KOMBİNASYON KARTI (VERİ UYDURULMAZ) */}
+      {!searchQuery.trim() && selectedCategory !== 'all' && resolvedConfiguratorMatch.unpricedNotice && (
+        <div
+          data-testid="unpriced-config-card"
+          style={{
+            background: 'linear-gradient(165deg, rgba(33, 55, 90, 0.96) 0%, rgba(20, 36, 62, 0.96) 100%)',
+            border: '1.5px solid rgba(245, 158, 11, 0.55)',
+            borderRadius: '12px',
+            padding: isMobileView ? '14px' : '16px 18px',
+            marginBottom: '14px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '10px',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6 }}>
+            <span style={{
+              fontSize: '11px', fontWeight: 800, padding: '3px 9px', borderRadius: 6,
+              background: 'rgba(245, 158, 11, 0.2)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.45)'
+            }}>
+              Özel sipariş / proje konfigürasyonu
+            </span>
+          </div>
+          <div style={{ fontSize: '1.02rem', fontWeight: 900, color: '#ffffff' }}>
+            {resolvedConfiguratorMatch.unpricedNotice.title}
+          </div>
+          <div style={{ fontSize: '12.5px', color: '#cbd5e1', lineHeight: 1.45 }}>
+            {resolvedConfiguratorMatch.unpricedNotice.description}
+          </div>
+          <div>
+            <button
+              type="button"
+              onClick={() => {
+                if (onDirectWhatsApp) {
+                  onDirectWhatsApp(resolvedConfiguratorMatch.unpricedNotice.whatsappMessage);
+                } else {
+                  openWhatsAppChat(
+                    salesRep?.phoneWhatsapp || '905446225931',
+                    resolvedConfiguratorMatch.unpricedNotice.whatsappMessage
+                  );
+                }
+              }}
+              style={{
+                background: '#16a34a',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '8px',
+                padding: '10px 16px',
+                fontSize: '13px',
+                fontWeight: 800,
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+              }}
+            >
+              <FiMessageSquare size={15} /> Bu konfigürasyon için WhatsApp&apos;tan fiyat iste
+            </button>
+          </div>
         </div>
       )}
 
@@ -2689,33 +1919,19 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   {sticker && (
                     <div
                       style={{
-                        width: isMobileView ? '76px' : '72px',
-                        height: isMobileView ? '52px' : '50px',
+                        width: isMobileView ? '52px' : '50px',
+                        height: isMobileView ? '44px' : '42px',
                         borderRadius: '8px',
-                        background: '#ffffff',
-                        border: '2px solid rgba(56, 189, 248, 0.65)',
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.35)',
-                        overflow: 'hidden',
+                        background: 'rgba(2, 132, 199, 0.15)',
+                        border: '1.5px solid rgba(56, 189, 248, 0.45)',
                         flexShrink: 0,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        padding: '2px'
                       }}
                       title={sticker.label}
                     >
-                      <img
-                        src={sticker.src}
-                        alt={sticker.label}
-                        loading="lazy"
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          borderRadius: '6px',
-                          display: 'block'
-                        }}
-                      />
+                      <FiTruck size={20} color="#38bdf8" />
                     </div>
                   )}
                 </div>
@@ -3988,7 +3204,7 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
         })}
       </div>
 
-      {filteredVehicles.length === 0 && !(!searchQuery.trim() && ((selectedCategory === 'daily35_chassis' && !showAllKamyonetList) || (selectedCategory === 'daily70' && !showAllDaily70List))) && (
+      {filteredVehicles.length === 0 && (Boolean(searchQuery.trim()) || selectedCategory === 'all' || !resolvedConfiguratorMatch.unpricedNotice) && (
         <div style={{ textAlign: 'center', padding: '40px 20px', color: '#94a3b8' }}>
           Aradığınız kriterlere uygun araç bulunamadı. Lütfen filtreleri sıfırlayın.
         </div>
