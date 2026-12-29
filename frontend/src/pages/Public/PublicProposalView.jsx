@@ -22,6 +22,9 @@ export default function PublicProposalView() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [proposal, setProposal] = useState(null);
+  const [consentDone, setConsentDone] = useState(false);
+  const [iysChecked, setIysChecked] = useState(true);
+  const [consentSubmitting, setConsentSubmitting] = useState(false);
 
   useEffect(() => {
     if (!token) return;
@@ -30,6 +33,9 @@ export default function PublicProposalView() {
         setLoading(true);
         const res = await crmApi.getPublicProformaView(token);
         setProposal(res.data);
+        if (res.data?.kvkk_consent === 'approved') {
+          setConsentDone(true);
+        }
       } catch (err) {
         console.error(err);
         setError('Bu teklif bağlantısı bulunamadı ya da süresi dolmuş.');
@@ -39,6 +45,22 @@ export default function PublicProposalView() {
     };
     fetchProposal();
   }, [token]);
+
+  const handleApproveConsent = async () => {
+    try {
+      setConsentSubmitting(true);
+      await crmApi.submitPublicConsent({
+        token,
+        cid: proposal?.customer_id || undefined,
+        kvkk_approved: true,
+        iys_approved: iysChecked,
+        source: 'public_proforma',
+      });
+      setConsentDone(true);
+    } catch (_) {} finally {
+      setConsentSubmitting(false);
+    }
+  };
 
   if (loading) {
     return (
@@ -256,6 +278,61 @@ export default function PublicProposalView() {
             selectedModelHint={proposal.vehicle_model || ''}
             compact
           />
+
+          {/* Dijital KVKK & Ticari İletişim (İYS) Onay Şeridi */}
+          <div style={{
+            marginTop: '18px',
+            padding: '12px 16px',
+            borderRadius: '10px',
+            background: consentDone ? 'rgba(16, 185, 129, 0.14)' : 'rgba(15, 23, 42, 0.55)',
+            border: consentDone ? '1px solid rgba(16, 185, 129, 0.45)' : '1px solid rgba(148, 163, 184, 0.28)',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '12px'
+          }}>
+            {consentDone ? (
+              <div style={{ fontSize: '12.5px', color: '#6ee7b7', fontWeight: 700, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <FiCheckCircle size={15} /> 6698 sayılı KVKK aydınlatma ve iletişim tercihiniz dijital zaman damgasıyla kaydedilmiştir.
+              </div>
+            ) : (
+              <>
+                <div style={{ flex: '1 1 260px', fontSize: '12px', color: '#cbd5e1', lineHeight: 1.45 }}>
+                  <div style={{ fontWeight: 800, color: '#f1f5f9', marginBottom: 3, display: 'flex', alignItems: 'center', gap: 5 }}>
+                    <FiShield size={13} style={{ color: '#38bdf8' }} /> KVKK Aydınlatma & Kampanya Bilgilendirme Tercihi
+                  </div>
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={iysChecked}
+                      onChange={e => setIysChecked(e.target.checked)}
+                      style={{ accentColor: '#10b981' }}
+                    />
+                    <span>6698 sayılı KVKK aydınlatma metnini okudum; kampanya, fiyat ve kredi güncellemelerinden haberdar olmak istiyorum.</span>
+                  </label>
+                </div>
+                <button
+                  type="button"
+                  disabled={consentSubmitting}
+                  onClick={handleApproveConsent}
+                  style={{
+                    background: '#0284c7',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '7px',
+                    padding: '8px 14px',
+                    fontSize: '12px',
+                    fontWeight: 800,
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  {consentSubmitting ? 'Kaydediliyor...' : '✓ Dijital Onay Ver'}
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
         {/* Kurumsal Alt Bilgi */}

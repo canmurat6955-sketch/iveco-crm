@@ -8,8 +8,16 @@ import {
   FiPhone, FiMapPin, FiArrowRight, FiMessageSquare, 
   FiChevronDown, FiChevronUp, FiSearch, FiRefreshCw, FiTruck, FiPlus,
   FiCamera, FiTarget, FiPhoneCall, FiFileText, FiTrendingUp, FiCheckCircle, 
-  FiArchive, FiLayers, FiBriefcase, FiRotateCcw
+  FiArchive, FiLayers, FiBriefcase, FiRotateCcw, FiShield, FiEdit2
 } from 'react-icons/fi';
+
+const DELIVERY_STAGES = [
+  { key: 'contract', short: '1. Sözleşme', label: 'Kapora & Sözleşme' },
+  { key: 'chassis_allocated', short: '2. Şasi', label: 'Şasi Ayrıldı' },
+  { key: 'bodybuilder', short: '3. Üstyapı', label: 'Üstyapıcıda (Kasa/Damper)' },
+  { key: 'invoiced', short: '4. Fatura', label: 'Faturalandı & ARTES' },
+  { key: 'delivered', short: '5. Teslim', label: 'Teslim Edildi' },
+];
 
 const TARGET_PROVINCES = [
   'Samsun', 'Ordu', 'Sivas', 'Giresun', 'Çorum', 'Amasya', 'Sinop', 'Tokat', 'Kastamonu'
@@ -99,6 +107,8 @@ export default function Pipeline() {
   const [showOpportunityModal, setShowOpportunityModal] = useState(false);
   const [modalStage, setModalStage] = useState('lead');
   const [tunaTasks, setTunaTasks] = useState([]);
+  const [editingDeliveryId, setEditingDeliveryId] = useState(null);
+  const [deliveryDraft, setDeliveryDraft] = useState({ delivery_bodybuilder: '', delivery_chassis_no: '', delivery_eta: '' });
   const navigate = useNavigate();
 
   const load = async () => {
@@ -157,13 +167,65 @@ export default function Pipeline() {
 
   const moveStage = async (customerId, newStage) => {
     try {
-      await crmApi.updateCustomer(customerId, { pipeline_stage: newStage });
-      setCustomers(prev => prev.map(c => c.id === customerId ? { ...c, pipeline_stage: newStage } : c));
+      const res = await crmApi.updateCustomer(customerId, { pipeline_stage: newStage });
+      setCustomers(prev => prev.map(c => c.id === customerId ? { ...c, ...res.data, pipeline_stage: newStage } : c));
       const targetLabel = STAGES.find(s => s.key === newStage)?.label || newStage;
       toast.success(`Aşama güncellendi: ${targetLabel}`);
     } catch { 
       toast.error('Aşama güncelleme hatası'); 
     }
+  };
+
+  const handleSetDeliveryStage = async (customer, dStage) => {
+    try {
+      const res = await crmApi.updateCustomer(customer.id, { delivery_stage: dStage });
+      setCustomers(prev => prev.map(c => c.id === customer.id ? { ...c, ...res.data, delivery_stage: dStage } : c));
+      const meta = DELIVERY_STAGES.find(s => s.key === dStage);
+      toast.success(`Teslimat durumu: ${meta?.label || dStage}`);
+    } catch {
+      toast.error('Teslimat durumu güncellenemedi');
+    }
+  };
+
+  const openDeliveryEditor = (c) => {
+    if (editingDeliveryId === c.id) {
+      setEditingDeliveryId(null);
+      return;
+    }
+    setEditingDeliveryId(c.id);
+    setDeliveryDraft({
+      delivery_bodybuilder: c.delivery_bodybuilder || '',
+      delivery_chassis_no: c.delivery_chassis_no || '',
+      delivery_eta: c.delivery_eta || '',
+    });
+  };
+
+  const handleSaveDeliveryDetails = async (customerId) => {
+    try {
+      const payload = {
+        delivery_bodybuilder: deliveryDraft.delivery_bodybuilder?.trim() || null,
+        delivery_chassis_no: deliveryDraft.delivery_chassis_no?.trim() || null,
+        delivery_eta: deliveryDraft.delivery_eta || null,
+      };
+      const res = await crmApi.updateCustomer(customerId, payload);
+      setCustomers(prev => prev.map(c => c.id === customerId ? { ...c, ...res.data } : c));
+      setEditingDeliveryId(null);
+      toast.success('Üstyapı ve teslimat bilgileri kaydedildi');
+    } catch {
+      toast.error('Kaydedilemedi');
+    }
+  };
+
+  const handleDeliveryWhatsApp = (c) => {
+    if (!c?.phone) return toast.error('Telefon numarası kayıtlı değil');
+    const stepMeta = DELIVERY_STAGES.find(s => s.key === (c.delivery_stage || 'contract')) || DELIVERY_STAGES[0];
+    const extra = [
+      c.delivery_chassis_no ? `Şasi No: ${c.delivery_chassis_no}` : '',
+      c.delivery_bodybuilder ? `Üstyapı: ${c.delivery_bodybuilder}` : '',
+      c.delivery_eta ? `Planlanan Teslim: ${c.delivery_eta}` : '',
+    ].filter(Boolean).join(' • ');
+    const msg = `Sayın Yetkili (${c.company_name || ''}), IVECO ERC Samsun Otomotiv'den Can Murat. Siparişinizdeki aracınızın güncel durumu: "${stepMeta.label}".${extra ? `\nDetay: ${extra}` : ''}\nHerhangi bir sorunuz olursa bu mesajdan ulaşabilirsiniz.`;
+    triggerWhatsApp(c.phone, msg, { customer: c, defaultStatus: 'converted' });
   };
 
   const getStageCustomers = (stageKey) => {
@@ -841,19 +903,165 @@ export default function Pipeline() {
                               <FiTruck size={11} /> {c.segment || 'IVECO Daily'}
                             </span>
 
-                            {/* Öncelik / Skor Rozeti */}
-                            <span style={{
-                              fontSize: '12px', 
-                              padding: '3px 8px', 
-                              borderRadius: 4, 
-                              fontWeight: 800,
-                              background: c.potential_score >= 70 ? 'rgba(16, 185, 129, 0.22)' : c.potential_score >= 50 ? 'rgba(245, 158, 11, 0.22)' : 'rgba(148, 163, 184, 0.22)',
-                              color: c.potential_score >= 70 ? '#4ade80' : c.potential_score >= 50 ? '#fde047' : '#e2e8f0',
-                              border: `1px solid ${c.potential_score >= 70 ? 'rgba(52, 211, 153, 0.45)' : c.potential_score >= 50 ? 'rgba(251, 191, 36, 0.45)' : 'rgba(203, 213, 225, 0.35)'}`
-                            }}>
-                              Skor: {c.potential_score || 0}
-                            </span>
+                            {/* Öncelik / Skor + KVKK Rozeti */}
+                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                              {c.kvkk_consent === 'approved' && (
+                                <span
+                                  title="Dijital KVKK Onaylı"
+                                  style={{
+                                    fontSize: '10.5px', padding: '2px 6px', borderRadius: 4, fontWeight: 800,
+                                    background: 'rgba(16, 185, 129, 0.2)', color: '#6ee7b7', border: '1px solid rgba(16, 185, 129, 0.4)'
+                                  }}
+                                >
+                                  KVKK ✓
+                                </span>
+                              )}
+                              {c.iys_consent === 'rejected' && (
+                                <span
+                                  title="Ticari İleti (İYS) Red"
+                                  style={{
+                                    fontSize: '10.5px', padding: '2px 6px', borderRadius: 4, fontWeight: 800,
+                                    background: 'rgba(239, 68, 68, 0.22)', color: '#fca5a5', border: '1px solid rgba(239, 68, 68, 0.45)'
+                                  }}
+                                >
+                                  İYS Yok
+                                </span>
+                              )}
+                              <span style={{
+                                fontSize: '12px', 
+                                padding: '3px 8px', 
+                                borderRadius: 4, 
+                                fontWeight: 800,
+                                background: c.potential_score >= 70 ? 'rgba(16, 185, 129, 0.22)' : c.potential_score >= 50 ? 'rgba(245, 158, 11, 0.22)' : 'rgba(148, 163, 184, 0.22)',
+                                color: c.potential_score >= 70 ? '#4ade80' : c.potential_score >= 50 ? '#fde047' : '#e2e8f0',
+                                border: `1px solid ${c.potential_score >= 70 ? 'rgba(52, 211, 153, 0.45)' : c.potential_score >= 50 ? 'rgba(251, 191, 36, 0.45)' : 'rgba(203, 213, 225, 0.35)'}`
+                              }}>
+                                Skor: {c.potential_score || 0}
+                              </span>
+                            </div>
                           </div>
+
+                          {/* ── KAZANILDI SONRASI MİNİ TESLİMAT & ÜSTYAPICI TAKİP ÇUBUĞU ── */}
+                          {stage.key === 'won' && (() => {
+                            const curStageKey = c.delivery_stage || 'contract';
+                            const curIdx = Math.max(0, DELIVERY_STAGES.findIndex(ds => ds.key === curStageKey));
+                            return (
+                              <div
+                                onClick={e => e.stopPropagation()}
+                                style={{
+                                  marginBottom: 10,
+                                  padding: '8px 9px',
+                                  borderRadius: 8,
+                                  background: 'rgba(15, 23, 42, 0.72)',
+                                  border: '1px solid rgba(52, 211, 153, 0.32)',
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: 6
+                                }}
+                              >
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
+                                  <span style={{ fontSize: '11px', fontWeight: 800, color: '#6ee7b7' }}>
+                                    🚚 {DELIVERY_STAGES[curIdx]?.label}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => openDeliveryEditor(c)}
+                                    style={{
+                                      background: 'transparent', border: 'none', color: '#7dd3fc',
+                                      fontSize: '11px', fontWeight: 700, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 3
+                                    }}
+                                  >
+                                    <FiEdit2 size={11} /> Üstyapı/Şasi
+                                  </button>
+                                </div>
+
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 3 }}>
+                                  {DELIVERY_STAGES.map((ds, idx) => {
+                                    const active = idx <= curIdx;
+                                    return (
+                                      <button
+                                        key={ds.key}
+                                        type="button"
+                                        title={ds.label}
+                                        onClick={() => handleSetDeliveryStage(c, ds.key)}
+                                        style={{
+                                          padding: '4px 2px',
+                                          borderRadius: 4,
+                                          border: 'none',
+                                          cursor: 'pointer',
+                                          fontSize: '9.5px',
+                                          fontWeight: 800,
+                                          background: active ? '#10b981' : 'rgba(148, 163, 184, 0.18)',
+                                          color: active ? '#052e16' : '#cbd5e1',
+                                          whiteSpace: 'nowrap',
+                                          overflow: 'hidden',
+                                          textOverflow: 'ellipsis'
+                                        }}
+                                      >
+                                        {idx + 1}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+
+                                {(c.delivery_bodybuilder || c.delivery_chassis_no || c.delivery_eta) && (
+                                  <div style={{ fontSize: '11px', color: '#cbd5e1', lineHeight: 1.35 }}>
+                                    {c.delivery_bodybuilder && <div>🔧 Üstyapı: <strong>{c.delivery_bodybuilder}</strong></div>}
+                                    {c.delivery_chassis_no && <div>🔢 Şasi: <strong style={{ fontFamily: 'monospace' }}>{c.delivery_chassis_no}</strong></div>}
+                                    {c.delivery_eta && <div>📅 Teslim: <strong>{c.delivery_eta}</strong></div>}
+                                  </div>
+                                )}
+
+                                {editingDeliveryId === c.id && (
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginTop: 2 }}>
+                                    <input
+                                      type="text"
+                                      placeholder="Üstyapıcı & Kasa (örn: Özdemir Damper)"
+                                      value={deliveryDraft.delivery_bodybuilder}
+                                      onChange={e => setDeliveryDraft({ ...deliveryDraft, delivery_bodybuilder: e.target.value })}
+                                      style={{ padding: '5px 7px', borderRadius: 5, border: '1px solid #334155', background: '#0f172a', color: '#fff', fontSize: '11.5px' }}
+                                    />
+                                    <input
+                                      type="text"
+                                      placeholder="Ayrılan Şasi No (ZCF...)"
+                                      value={deliveryDraft.delivery_chassis_no}
+                                      onChange={e => setDeliveryDraft({ ...deliveryDraft, delivery_chassis_no: e.target.value })}
+                                      style={{ padding: '5px 7px', borderRadius: 5, border: '1px solid #334155', background: '#0f172a', color: '#fff', fontSize: '11.5px' }}
+                                    />
+                                    <input
+                                      type="date"
+                                      value={deliveryDraft.delivery_eta}
+                                      onChange={e => setDeliveryDraft({ ...deliveryDraft, delivery_eta: e.target.value })}
+                                      style={{ padding: '5px 7px', borderRadius: 5, border: '1px solid #334155', background: '#0f172a', color: '#fff', fontSize: '11.5px' }}
+                                    />
+                                    <div style={{ display: 'flex', gap: 5, justifyContent: 'flex-end' }}>
+                                      <button
+                                        type="button"
+                                        onClick={() => handleSaveDeliveryDetails(c.id)}
+                                        style={{ padding: '4px 9px', borderRadius: 5, border: 'none', background: '#10b981', color: '#052e16', fontSize: '11px', fontWeight: 800, cursor: 'pointer' }}
+                                      >
+                                        Kaydet
+                                      </button>
+                                    </div>
+                                  </div>
+                                )}
+
+                                {c.phone && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleDeliveryWhatsApp(c)}
+                                    style={{
+                                      marginTop: 2, padding: '4px 8px', borderRadius: 5, cursor: 'pointer',
+                                      background: 'rgba(16, 185, 129, 0.16)', border: '1px solid rgba(52, 211, 153, 0.35)',
+                                      color: '#6ee7b7', fontSize: '11px', fontWeight: 700, textAlign: 'center'
+                                    }}
+                                  >
+                                    📲 Müşteriye durum bilgisi gönder
+                                  </button>
+                                )}
+                              </div>
+                            );
+                          })()}
 
                           {/* ── KURUMSAL HIZLI AKSİYON ÇUBUĞU ── */}
                           <div style={{ 

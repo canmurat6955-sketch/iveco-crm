@@ -233,6 +233,8 @@ export const crmApi = {
   getProformaTrackingLink: (proformaId) => api.post(`/crm/proformas/${proformaId}/tracking-link`),
   resolveShortLink: (cid, code) => api.get(`/crm/short-link/${cid}/${code || 'x'}`, { timeout: 5000 }),
   getPublicProformaView: (token) => api.get(`/crm/proformas/public-view/${token}`),
+  submitPublicConsent: (data) => api.post('/crm/public/consent', data),
+  getPublicConsentStatus: (cid) => api.get(`/crm/public/consent-status/${cid}`),
   getFleetRenewalRadar: (params) => api.get('/crm/fleet-renewal-radar', { params }),
   
   // Vehicle Catalog Endpoints

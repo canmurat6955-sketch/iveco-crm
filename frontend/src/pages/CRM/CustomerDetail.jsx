@@ -18,7 +18,7 @@ import {
   FiCheckCircle, FiStar, FiUser, FiEdit2, FiSave, FiX, FiTrash2, 
   FiUsers, FiFileText, FiBell, FiAlertCircle, FiCheck, FiRefreshCw,
   FiCamera, FiNavigation, FiRepeat, FiShare2, FiCopy, FiExternalLink, FiEye,
-  FiTrendingUp, FiArchive, FiTarget, FiPhoneCall
+  FiTrendingUp, FiArchive, FiTarget, FiPhoneCall, FiShield
 } from 'react-icons/fi';
 import { getPublicOrigin } from '../../utils/publicUrl';
 import { shortenPortalLink } from '../../utils/shortLink';
@@ -62,6 +62,7 @@ export default function CustomerDetail() {
     model: '',
     model_year: 2022,
     plate_number: '',
+    chassis_no: '',
     body_type: 'Açık Sac Kasa',
     fuel_type: 'Dizel',
     estimated_replacement_year: 2026,
@@ -346,7 +347,7 @@ export default function CustomerDetail() {
       }
       setShowAddFleet(false);
       setEditingFleet(null);
-      setFleetForm({ brand: 'IVECO', model: '', model_year: 2022, plate_number: '', body_type: 'Açık Sac Kasa', fuel_type: 'Dizel', estimated_replacement_year: 2026, mileage: '', notes: '' });
+      setFleetForm({ brand: 'IVECO', model: '', model_year: 2022, plate_number: '', chassis_no: '', body_type: 'Açık Sac Kasa', fuel_type: 'Dizel', estimated_replacement_year: 2026, mileage: '', notes: '' });
       crmApi.getFleet(id).then(r => setFleet(r.data));
       crmApi.getCustomer(id).then(r => setCustomer(r.data));
     } catch { toast.error('Filo kaydı sırasında hata oluştu'); }
@@ -369,6 +370,7 @@ export default function CustomerDetail() {
       model: veh.model || '',
       model_year: veh.model_year || 2022,
       plate_number: veh.plate_number || '',
+      chassis_no: veh.chassis_no || '',
       body_type: veh.body_type || 'Açık Sac Kasa',
       fuel_type: veh.fuel_type || 'Dizel',
       estimated_replacement_year: veh.estimated_replacement_year || 2026,
@@ -597,8 +599,60 @@ export default function CustomerDetail() {
           <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
             <div style={{ minWidth: 0 }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: 800 }}>{customer.company_name}</h2>
-              <p className="text-muted" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
+              <p className="text-muted" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4, flexWrap: 'wrap' }}>
                 <FiMapPin size={14} /> {customer.city}{customer.district ? ` / ${customer.district}` : ''}
+                {/* Dijital KVKK & İYS Hızlı Durum Rozetleri */}
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const next = customer.kvkk_consent === 'approved' ? 'pending' : 'approved';
+                    try {
+                      const res = await crmApi.updateCustomer(id, { kvkk_consent: next, kvkk_consent_source: 'field_visit' });
+                      setCustomer(res.data);
+                      toast.success(next === 'approved' ? 'KVKK onayı kaydedildi' : 'KVKK durumu bekliyor olarak güncellendi');
+                    } catch { toast.error('Güncellenemedi'); }
+                  }}
+                  title={customer.kvkk_consent_at ? `Son kayıt: ${new Date(customer.kvkk_consent_at).toLocaleString('tr-TR')} (${customer.kvkk_consent_source || 'manuel'}) — Tıklayarak değiştir` : 'Tıklayarak KVKK onay durumunu değiştir'}
+                  style={{
+                    marginLeft: 6, padding: '2px 8px', borderRadius: 99, fontSize: '11px', fontWeight: 800, cursor: 'pointer',
+                    display: 'inline-flex', alignItems: 'center', gap: 4,
+                    background: customer.kvkk_consent === 'approved' ? 'rgba(16, 185, 129, 0.18)' : 'rgba(148, 163, 184, 0.15)',
+                    color: customer.kvkk_consent === 'approved' ? '#34d399' : '#cbd5e1',
+                    border: `1px solid ${customer.kvkk_consent === 'approved' ? 'rgba(16, 185, 129, 0.45)' : 'rgba(148, 163, 184, 0.3)'}`
+                  }}
+                >
+                  <FiShield size={11} /> KVKK: {customer.kvkk_consent === 'approved' ? 'Onaylı ✓' : 'Bekliyor'}
+                </button>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const cur = customer.iys_consent || 'pending';
+                    const next = cur === 'pending' ? 'approved' : cur === 'approved' ? 'rejected' : 'pending';
+                    try {
+                      const res = await crmApi.updateCustomer(id, { iys_consent: next });
+                      setCustomer(res.data);
+                      toast.success(`Ticari ileti (İYS): ${next === 'approved' ? 'İzin Var' : next === 'rejected' ? 'İzin Yok' : 'Belli Değil'}`);
+                    } catch { toast.error('Güncellenemedi'); }
+                  }}
+                  title="Tıklayarak Ticari Elektronik İleti (İYS) izin durumunu değiştir (Bekliyor → İzin Var → İzin Yok)"
+                  style={{
+                    padding: '2px 8px', borderRadius: 99, fontSize: '11px', fontWeight: 800, cursor: 'pointer',
+                    display: 'inline-flex', alignItems: 'center', gap: 4,
+                    background: customer.iys_consent === 'approved'
+                      ? 'rgba(16, 185, 129, 0.18)'
+                      : customer.iys_consent === 'rejected'
+                        ? 'rgba(239, 68, 68, 0.2)'
+                        : 'rgba(148, 163, 184, 0.15)',
+                    color: customer.iys_consent === 'approved'
+                      ? '#34d399'
+                      : customer.iys_consent === 'rejected'
+                        ? '#f87171'
+                        : '#cbd5e1',
+                    border: `1px solid ${customer.iys_consent === 'approved' ? 'rgba(16, 185, 129, 0.45)' : customer.iys_consent === 'rejected' ? 'rgba(239, 68, 68, 0.45)' : 'rgba(148, 163, 184, 0.3)'}`
+                  }}
+                >
+                  İYS: {customer.iys_consent === 'approved' ? 'İzin Var ✓' : customer.iys_consent === 'rejected' ? 'İzin Yok ⚠️' : 'Belli Değil'}
+                </button>
               </p>
             </div>
             <div className="flex gap-2 flex-wrap" style={{ minWidth: 0, maxWidth: '100%' }}>
@@ -813,8 +867,8 @@ export default function CustomerDetail() {
               return (
                 <button key={s.key} onClick={async () => {
                   try {
-                    await crmApi.updateCustomer(id, { pipeline_stage: s.key });
-                    setCustomer(prev => ({ ...prev, pipeline_stage: s.key }));
+                    const res = await crmApi.updateCustomer(id, { pipeline_stage: s.key });
+                    setCustomer(res.data);
                     toast.success(`Aşama: ${s.label}`);
                   } catch { toast.error('Aşama güncellenemedi'); }
                 }}
@@ -834,6 +888,108 @@ export default function CustomerDetail() {
               );
             })}
           </div>
+
+          {/* Kazanıldı Sonrası Mini Teslimat & Üstyapıcı Takibi */}
+          {customer.pipeline_stage === 'won' && (() => {
+            const dSteps = [
+              { key: 'contract', label: '1. Kapora & Sözleşme' },
+              { key: 'chassis_allocated', label: '2. Şasi Ayrıldı' },
+              { key: 'bodybuilder', label: '3. Üstyapıcıda' },
+              { key: 'invoiced', label: '4. Fatura & ARTES' },
+              { key: 'delivered', label: '5. Teslim Edildi' },
+            ];
+            const curKey = customer.delivery_stage || 'contract';
+            const curIdx = Math.max(0, dSteps.findIndex(x => x.key === curKey));
+            return (
+              <div style={{
+                marginBottom: 16, padding: '12px 14px', borderRadius: 10,
+                background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(52, 211, 153, 0.35)',
+                display: 'flex', flexDirection: 'column', gap: 10
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                  <span style={{ fontSize: '13px', fontWeight: 800, color: '#6ee7b7' }}>
+                    🚚 Satış Sonrası Teslimat & Üstyapı Takibi — Aktif Aşama: {dSteps[curIdx]?.label}
+                  </span>
+                </div>
+                <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                  {dSteps.map((ds, idx) => {
+                    const done = idx <= curIdx;
+                    return (
+                      <button
+                        key={ds.key}
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const res = await crmApi.updateCustomer(id, { delivery_stage: ds.key });
+                            setCustomer(res.data);
+                            toast.success(`Teslimat aşaması: ${ds.label}`);
+                          } catch { toast.error('Güncellenemedi'); }
+                        }}
+                        style={{
+                          padding: '5px 11px', borderRadius: 6, fontSize: '11.5px', fontWeight: 800, cursor: 'pointer',
+                          border: done ? '1px solid #10b981' : '1px solid rgba(148, 163, 184, 0.3)',
+                          background: done ? '#10b981' : 'rgba(15, 23, 42, 0.6)',
+                          color: done ? '#052e16' : '#cbd5e1'
+                        }}
+                      >
+                        {ds.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 8 }}>
+                  <input
+                    className="form-input"
+                    placeholder="Üstyapıcı & Kasa (örn: Özdemir Damper)"
+                    defaultValue={customer.delivery_bodybuilder || ''}
+                    onBlur={async e => {
+                      const val = e.target.value.trim() || null;
+                      if (val !== (customer.delivery_bodybuilder || null)) {
+                        try {
+                          const res = await crmApi.updateCustomer(id, { delivery_bodybuilder: val });
+                          setCustomer(res.data);
+                          toast.success('Üstyapıcı bilgisi kaydedildi');
+                        } catch {}
+                      }
+                    }}
+                    style={{ fontSize: '12px', padding: '6px 9px' }}
+                  />
+                  <input
+                    className="form-input"
+                    placeholder="Ayrılan Şasi No (ZCF...)"
+                    defaultValue={customer.delivery_chassis_no || ''}
+                    onBlur={async e => {
+                      const val = e.target.value.trim() || null;
+                      if (val !== (customer.delivery_chassis_no || null)) {
+                        try {
+                          const res = await crmApi.updateCustomer(id, { delivery_chassis_no: val });
+                          setCustomer(res.data);
+                          toast.success('Teslimat şasi numarası kaydedildi');
+                        } catch {}
+                      }
+                    }}
+                    style={{ fontSize: '12px', padding: '6px 9px', fontFamily: 'monospace' }}
+                  />
+                  <input
+                    type="date"
+                    className="form-input"
+                    defaultValue={customer.delivery_eta || ''}
+                    onBlur={async e => {
+                      const val = e.target.value || null;
+                      if (val !== (customer.delivery_eta || null)) {
+                        try {
+                          const res = await crmApi.updateCustomer(id, { delivery_eta: val });
+                          setCustomer(res.data);
+                          toast.success('Planlanan teslim tarihi kaydedildi');
+                        } catch {}
+                      }
+                    }}
+                    style={{ fontSize: '12px', padding: '6px 9px' }}
+                  />
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Müşteri Segmenti (1-Tıkla Değiştir) */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 20, flexWrap: 'wrap' }}>
@@ -1922,6 +2078,11 @@ export default function CustomerDetail() {
                           {veh.plate_number}
                         </span>
                       )}
+                      {veh.chassis_no && (
+                        <span style={{ marginLeft: 6, background: 'rgba(2, 132, 199, 0.15)', border: '1px solid rgba(56, 189, 248, 0.3)', color: '#7dd3fc', padding: '2px 6px', borderRadius: 4, fontSize: '11px', fontFamily: 'monospace' }}>
+                          Şasi: {veh.chassis_no}
+                        </span>
+                      )}
                     </div>
                     <div style={{ display: 'flex', gap: 4 }}>
                       <button onClick={() => openEditFleet(veh)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: 3 }}>
@@ -2709,6 +2870,10 @@ export default function CustomerDetail() {
                 <div className="form-group">
                   <label className="form-label">Plaka</label>
                   <input className="form-input" value={fleetForm.plate_number || ''} onChange={e => setFleetForm({ ...fleetForm, plate_number: e.target.value.toUpperCase() })} placeholder="55 ABC 123" />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Şasi No (opsiyonel)</label>
+                  <input className="form-input" value={fleetForm.chassis_no || ''} onChange={e => setFleetForm({ ...fleetForm, chassis_no: e.target.value.toUpperCase() })} placeholder="ZCF..." />
                 </div>
               </div>
 

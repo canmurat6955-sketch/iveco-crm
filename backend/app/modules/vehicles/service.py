@@ -504,6 +504,76 @@ class VehicleService:
         }
 
     # ── 5. Stock Management & Matchmaking ─────────────────────────
+    @staticmethod
+    def _compute_artes_info(it: VehicleStock) -> tuple[str, str]:
+        """
+        IVECOBIS ARTES Yönetim Kurulu Kuralı:
+        01.01.2026 tarihinden sonra üretilen M2, M3, N2, N3 kategorisi
+        'TAM ARAÇ' (complete) uygunluk belgeli araçların 15.04.2026 itibarıyla
+        ARTES Bayi Uygulamasına yüklenmesi zorunludur.
+        Başlığında TAM ARAÇ yazmayan (şasi) veya İmal Tarihi < 01.01.2026 olanlar muaftır.
+        """
+        cert = (getattr(it, "certificate_type", None) or "incomplete").lower()
+        cat = (getattr(it, "homologation_category", None) or "N1").upper()
+        mfg = getattr(it, "manufacturing_date", None)
+        uploaded = bool(getattr(it, "artes_uploaded", False))
+
+        is_artes_scope = (
+            cert == "complete"
+            and cat in {"M2", "M3", "N2", "N3"}
+            and mfg is not None
+            and mfg >= date(2026, 1, 1)
+        )
+        if not is_artes_scope:
+            return ("exempt", "ARTES Muaf • Standart Tescil")
+        if uploaded:
+            return ("uploaded", "ARTES Yüklendi • Tescile Hazır")
+        return ("required", "ARTES Zorunlu (15.04.2026 Tescil Şartı)")
+
+    def _build_stock_response(self, it: VehicleStock) -> VehicleStockResponse:
+        v_resp = None
+        if it.vehicle:
+            v_resp = VehicleMasterResponse.model_validate(it.vehicle)
+            v_resp.display_title = self._format_vehicle_title(it.vehicle)
+
+        matching_count = self.db.query(CustomerVehicleInterest).filter(
+            CustomerVehicleInterest.vehicle_id == it.vehicle_id
+        ).count()
+
+        artes_status, artes_label = self._compute_artes_info(it)
+        res_until = getattr(it, "reserved_until", None)
+        reservation_expired = bool(
+            it.status == "reserved" and res_until is not None and res_until < date.today()
+        )
+
+        return VehicleStockResponse(
+            id=it.id,
+            vehicle_id=it.vehicle_id,
+            chassis_no=it.chassis_no,
+            motor_no=getattr(it, "motor_no", None),
+            package_code=getattr(it, "package_code", None),
+            status=it.status,
+            location=it.location,
+            year=it.year,
+            color=it.color,
+            list_price=it.list_price,
+            currency=it.currency,
+            notes=it.notes,
+            reserved_customer_id=getattr(it, "reserved_customer_id", None),
+            reserved_customer_name=getattr(it, "reserved_customer_name", None),
+            reserved_until=res_until,
+            reservation_expired=reservation_expired,
+            manufacturing_date=getattr(it, "manufacturing_date", None),
+            homologation_category=getattr(it, "homologation_category", None) or "N1",
+            certificate_type=getattr(it, "certificate_type", None) or "incomplete",
+            artes_uploaded=bool(getattr(it, "artes_uploaded", False)),
+            artes_status=artes_status,
+            artes_label=artes_label,
+            created_at=it.created_at,
+            vehicle=v_resp,
+            matching_customer_count=matching_count,
+        )
+
     def list_stock(
         self,
         status: Optional[str] = None,
@@ -519,45 +589,17 @@ class VehicleService:
             q = q.join(VehicleMaster).filter(VehicleMaster.vehicle_group == vehicle_group)
 
         items = q.order_by(desc(VehicleStock.created_at)).all()
-        results = []
-        for it in items:
-            v_resp = None
-            if it.vehicle:
-                v_resp = VehicleMasterResponse.model_validate(it.vehicle)
-                v_resp.display_title = self._format_vehicle_title(it.vehicle)
-
-            # Count potential customers
-            matching_count = self.db.query(CustomerVehicleInterest).filter(
-                CustomerVehicleInterest.vehicle_id == it.vehicle_id
-            ).count()
-
-            res = VehicleStockResponse(
-                id=it.id,
-                vehicle_id=it.vehicle_id,
-                chassis_no=it.chassis_no,
-                status=it.status,
-                location=it.location,
-                year=it.year,
-                color=it.color,
-                list_price=it.list_price,
-                currency=it.currency,
-                notes=it.notes,
-                created_at=it.created_at,
-                vehicle=v_resp,
-                matching_customer_count=matching_count
-            )
-            results.append(res)
-        return results
+        return [self._build_stock_response(it) for it in items]
 
     def create_stock(self, data: VehicleStockCreate) -> VehicleStockResponse:
         st = VehicleStock(**data.model_dump())
         self.db.add(st)
         self.db.commit()
-        self.db.refresh(st)
-        return self.list_stock(status=st.status)[0]
+        st = self.db.query(VehicleStock).options(joinedload(VehicleStock.vehicle)).filter(VehicleStock.id == st.id).first()
+        return self._build_stock_response(st)
 
     def update_stock(self, stock_id: int, data: VehicleStockUpdate) -> VehicleStockResponse:
-        st = self.db.query(VehicleStock).filter(VehicleStock.id == stock_id).first()
+        st = self.db.query(VehicleStock).options(joinedload(VehicleStock.vehicle)).filter(VehicleStock.id == stock_id).first()
         if not st:
             raise ValueError(f"Stok aracı id={stock_id} bulunamadı")
 
@@ -566,7 +608,7 @@ class VehicleService:
 
         self.db.commit()
         self.db.refresh(st)
-        return self.list_stock()[0]
+        return self._build_stock_response(st)
 
     def delete_stock(self, stock_id: int) -> Dict[str, Any]:
         st = self.db.query(VehicleStock).filter(VehicleStock.id == stock_id).first()

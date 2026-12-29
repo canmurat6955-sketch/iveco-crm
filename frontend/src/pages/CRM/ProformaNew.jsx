@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { crmApi } from '../../api/client';
+import { crmApi, vehiclesApi } from '../../api/client';
 import toast from 'react-hot-toast';
-import { FiArrowLeft, FiSave, FiFileText } from 'react-icons/fi';
+import { FiArrowLeft, FiSave, FiFileText, FiPackage } from 'react-icons/fi';
 
 export default function ProformaNew() {
   const { customerId } = useParams();
   const navigate = useNavigate();
   const [customer, setCustomer] = useState(null);
+  const [stockItems, setStockItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -43,6 +44,9 @@ export default function ProformaNew() {
   });
 
   useEffect(() => {
+    vehiclesApi.getStockList()
+      .then(r => setStockItems((r.data || []).filter(s => s.status !== 'sold')))
+      .catch(() => {});
     crmApi.getCustomer(customerId)
       .then(res => {
         setCustomer(res.data);
@@ -53,6 +57,24 @@ export default function ProformaNew() {
         navigate('/customers');
       });
   }, [customerId, navigate]);
+
+  const handleApplyStockChassis = (stockId) => {
+    const st = stockItems.find(item => String(item.id) === String(stockId));
+    if (!st) return;
+    const v = st.vehicle;
+    const modelLabel = v?.display_title || `IVECO ${v?.vehicle_group || ''} ${v?.model_code || ''}`.trim();
+    setForm(prev => ({
+      ...prev,
+      vehicle_model: modelLabel + (st.package_code ? ` (${st.package_code})` : ''),
+      model_year: String(st.year || prev.model_year),
+      chassis_no: st.chassis_no || prev.chassis_no,
+      motor_no: st.motor_no || prev.motor_no,
+      color: (st.color || prev.color || 'BEYAZ').toUpperCase(),
+      motor_power: v?.engine_power ? `${v.engine_volume ? Math.round(v.engine_volume * 1000) + ' CM3 ' : ''}${v.engine_power} BG` : prev.motor_power,
+      max_weight: v?.tonnage_kg ? `${v.tonnage_kg} KG.` : prev.max_weight,
+    }));
+    toast.success(`Hazır şasi bilgileri (${st.chassis_no || modelLabel}) proformaya aktarıldı.`);
+  };
 
   // Recalculate values when unit_price, otv_rate or kdv_rate changes
   useEffect(() => {
@@ -133,6 +155,25 @@ export default function ProformaNew() {
           </div>
 
           <div className="section-title">Araç bilgileri</div>
+          {stockItems.length > 0 && (
+            <div className="form-group" style={{ background: 'rgba(5, 150, 105, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: 8, padding: '10px 12px', marginBottom: 12 }}>
+              <label className="form-label" style={{ color: '#6ee7b7', display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                <FiPackage size={14} /> Hazır stoktaki şasiden tek tıkla doldur (opsiyonel)
+              </label>
+              <select
+                className="form-input"
+                defaultValue=""
+                onChange={e => handleApplyStockChassis(e.target.value)}
+              >
+                <option value="">-- Stoktaki hazır / opsiyonlu şasiyi seçin --</option>
+                {stockItems.map(st => (
+                  <option key={st.id} value={st.id}>
+                    {st.vehicle?.display_title || `${st.vehicle?.vehicle_group} ${st.vehicle?.model_code}`} — Şasi: {st.chassis_no || 'Yok'} ({st.color}, {st.year})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
           <div className="form-group">
             <label className="form-label">Araç modeli / açıklaması *</label>
             <input className="form-input" value={form.vehicle_model} onChange={e => setForm({ ...form, vehicle_model: e.target.value })} placeholder="örn: IVECO DAILY 70 C 16 H 3.0 A 8 CC 4350 EVIE" required />

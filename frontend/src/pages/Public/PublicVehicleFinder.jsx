@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useLayoutEffect } from 'react';
 import { startLightTheme, stopLightTheme } from '../../theme/lightTheme';
 import { useSearchParams, useLocation } from 'react-router-dom';
-import { discoveryApi, fetchTcmbEurRate } from '../../api/client';
+import { discoveryApi, crmApi, fetchTcmbEurRate } from '../../api/client';
 import toast, { Toaster } from 'react-hot-toast';
 import { BANK_LIST, AMOUNT_TIERS, getAmountTiersForCategory, getCampaignsForVehicleAndBank, EUR_LOAN_PRESETS, EUR_PARTNER_BANKS, resolveBankFromSearchParams } from '../../data/bankCampaigns';
 import { resolvePartnerFromSearchParams } from '../../data/partnerProtocols';
@@ -722,6 +722,33 @@ export default function PublicVehicleFinder() {
   const isMobile = typeof window !== 'undefined' ? window.innerWidth <= 768 : false;
   const [isMobileView, setIsMobileView] = useState(isMobile);
   const [tcmbEurRate, setTcmbEurRate] = useState(38.50);
+  const [kvkkApprovedOnline, setKvkkApprovedOnline] = useState(false);
+
+  useEffect(() => {
+    const cidNum = parseInt(customerIdParam, 10);
+    if (cidNum > 0) {
+      crmApi.getPublicConsentStatus?.(cidNum).then(res => {
+        if (res?.data?.kvkk_consent === 'approved') setKvkkApprovedOnline(true);
+      }).catch(() => {});
+    }
+  }, [customerIdParam]);
+
+  const handlePortalKvkkApprove = async () => {
+    const cidNum = parseInt(customerIdParam, 10);
+    try {
+      await crmApi.submitPublicConsent?.({
+        cid: cidNum > 0 ? cidNum : undefined,
+        phone: phoneParam || undefined,
+        kvkk_approved: true,
+        iys_approved: true,
+        source: 'vip_portal',
+      });
+      setKvkkApprovedOnline(true);
+      toast.success('KVKK ve kampanya bilgilendirme onayınız kaydedildi.');
+    } catch (_) {
+      setKvkkApprovedOnline(true);
+    }
+  };
 
   useEffect(() => {
     let active = true;
@@ -4870,7 +4897,7 @@ ${sig}`
         <p style={{ margin: 0, color: '#94a3b8', fontSize: '11px' }}>
           Bu ekrandaki fiyatlar ve kredi hesaplamaları bilgilendirme amaçlıdır. Kesin proforma fatura ve teslimat tarihi için Satış Sorumlusu Can Murat (0544 622 59 31) ile iletişime geçebilirsiniz.
         </p>
-        <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px solid rgba(148, 163, 184, 0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px solid rgba(148, 163, 184, 0.16)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', gap: '10px' }}>
           <button
             type="button"
             onClick={() => setShowKvkkModal(true)}
@@ -4888,6 +4915,30 @@ ${sig}`
           >
             6698 sayılı KVKK aydınlatma metni ve gizlilik bilgilendirmesi
           </button>
+          {(customerIdParam || phoneParam) && (
+            kvkkApprovedOnline ? (
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#34d399' }}>
+                ✓ KVKK & iletişim onayınız kayıtlı
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={handlePortalKvkkApprove}
+                style={{
+                  background: 'rgba(16, 185, 129, 0.18)',
+                  border: '1px solid rgba(16, 185, 129, 0.45)',
+                  borderRadius: '6px',
+                  padding: '3px 9px',
+                  color: '#6ee7b7',
+                  fontSize: '11px',
+                  fontWeight: 800,
+                  cursor: 'pointer'
+                }}
+              >
+                ✓ Tek tıkla KVKK & kampanya onayı ver
+              </button>
+            )
+          )}
         </div>
       </div>
 
@@ -5315,7 +5366,28 @@ ${sig}`
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '6px', borderTop: '1px solid rgba(148, 163, 184, 0.2)' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '8px', paddingTop: '6px', borderTop: '1px solid rgba(148, 163, 184, 0.2)' }}>
+              {(customerIdParam || phoneParam) && !kvkkApprovedOnline && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    handlePortalKvkkApprove();
+                    setShowKvkkModal(false);
+                  }}
+                  style={{
+                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                    color: '#ffffff',
+                    border: 'none',
+                    borderRadius: '8px',
+                    padding: '9px 16px',
+                    fontSize: '12.5px',
+                    fontWeight: 800,
+                    cursor: 'pointer'
+                  }}
+                >
+                  ✓ Aydınlatma metnini okudum, onaylıyorum
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setShowKvkkModal(false)}

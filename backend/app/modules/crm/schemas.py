@@ -68,6 +68,17 @@ class CustomerUpdate(BaseModel):
     vip_link_sent_at: Optional[datetime] = None
     vip_link_status: Optional[str] = None
     vip_link_opened_at: Optional[datetime] = None
+
+    # Dijital KVKK & İYS izinleri
+    kvkk_consent: Optional[str] = None  # pending | approved | rejected
+    kvkk_consent_source: Optional[str] = None
+    iys_consent: Optional[str] = None  # pending | approved | rejected
+
+    # Kazanıldı sonrası mini teslimat & üstyapıcı takibi
+    delivery_stage: Optional[str] = None  # contract | chassis_allocated | bodybuilder | invoiced | delivered
+    delivery_chassis_no: Optional[str] = None
+    delivery_bodybuilder: Optional[str] = None
+    delivery_eta: Optional[dt_date] = None
     
     # GPS ve Google Places
     google_place_id: Optional[str] = None
@@ -115,6 +126,20 @@ class CustomerResponse(BaseModel):
     vip_link_sent_at: Optional[datetime] = None
     vip_link_status: Optional[str] = None
     vip_link_opened_at: Optional[datetime] = None
+
+    # Dijital KVKK & İYS izinleri
+    kvkk_consent: Optional[str] = "pending"
+    kvkk_consent_at: Optional[datetime] = None
+    kvkk_consent_source: Optional[str] = None
+    kvkk_consent_ip: Optional[str] = None
+    iys_consent: Optional[str] = "pending"
+    iys_consent_at: Optional[datetime] = None
+
+    # Kazanıldı sonrası mini teslimat & üstyapıcı takibi
+    delivery_stage: Optional[str] = None
+    delivery_chassis_no: Optional[str] = None
+    delivery_bodybuilder: Optional[str] = None
+    delivery_eta: Optional[dt_date] = None
 
     created_at: datetime
     updated_at: datetime
@@ -342,6 +367,7 @@ class FleetVehicleCreate(BaseModel):
     model: str = Field(..., description="Model (Daily 35S16 vb.)")
     model_year: Optional[int] = None
     plate_number: Optional[str] = None
+    chassis_no: Optional[str] = None
     body_type: Optional[str] = None
     fuel_type: Optional[str] = "Dizel"
     estimated_replacement_year: Optional[int] = None
@@ -354,6 +380,7 @@ class FleetVehicleUpdate(BaseModel):
     model: Optional[str] = None
     model_year: Optional[int] = None
     plate_number: Optional[str] = None
+    chassis_no: Optional[str] = None
     body_type: Optional[str] = None
     fuel_type: Optional[str] = None
     estimated_replacement_year: Optional[int] = None
@@ -368,6 +395,7 @@ class FleetVehicleResponse(BaseModel):
     model: str
     model_year: Optional[int] = None
     plate_number: Optional[str] = None
+    chassis_no: Optional[str] = None
     body_type: Optional[str] = None
     fuel_type: Optional[str] = None
     estimated_replacement_year: Optional[int] = None
@@ -380,6 +408,15 @@ class FleetVehicleResponse(BaseModel):
     is_renewal_due: bool = False
 
     model_config = {"from_attributes": True}
+
+
+class PublicConsentRequest(BaseModel):
+    token: Optional[str] = None
+    cid: Optional[int] = None
+    phone: Optional[str] = None
+    kvkk_approved: bool = True
+    iys_approved: bool = True
+    source: str = "public_portal"
 
 
 # ── Customer Reminder Schemas ────────────────────────────────────────

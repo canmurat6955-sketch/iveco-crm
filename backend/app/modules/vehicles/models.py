@@ -108,13 +108,27 @@ class VehicleStock(Base):
     id = Column(Integer, primary_key=True, autoincrement=True)
     vehicle_id = Column(Integer, ForeignKey("vehicle_master.id", ondelete="RESTRICT"), nullable=False, index=True)
     chassis_no = Column(String(50), nullable=True, index=True)
+    motor_no = Column(String(100), nullable=True)
+    package_code = Column(String(120), nullable=True)
     status = Column(String(30), default="in_stock", index=True)  # in_stock, in_transit, reserved, sold
     location = Column(String(100), default="Samsun Merkez")
-    year = Column(Integer, default=2024)
+    year = Column(Integer, default=2026)
     color = Column(String(50), default="Beyaz")
     list_price = Column(Float, nullable=True)
-    currency = Column(String(10), default="EUR")
+    currency = Column(String(10), default="TL")
     notes = Column(Text, nullable=True)
+
+    # Opsiyon / Rezervasyon Alanları
+    reserved_customer_id = Column(Integer, nullable=True)
+    reserved_customer_name = Column(String(300), nullable=True)
+    reserved_until = Column(Date, nullable=True)
+
+    # İmal Tarihi & ARTES Uygunluk Belgesi Takibi (01.01.2026 / 15.04.2026 Kuralı)
+    manufacturing_date = Column(Date, nullable=True)
+    homologation_category = Column(String(20), nullable=True, default="N1")  # N1, N2, N3, M2, M3
+    certificate_type = Column(String(40), nullable=True, default="incomplete")  # incomplete (Şasi), complete (TAM ARAÇ)
+    artes_uploaded = Column(Boolean, default=False)
+
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
 
     # Relationships

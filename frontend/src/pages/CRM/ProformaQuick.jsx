@@ -142,9 +142,38 @@ export default function ProformaQuick() {
   const [paymentType, setPaymentType] = useState('cash'); // 'cash' (peşin) or 'campaign' (vadeli/kampanyalı)
   const [hasAutoTransmission, setHasAutoTransmission] = useState(false);
   const [eurRate, setEurRate] = useState(38.0);
+  const [stockItems, setStockItems] = useState([]);
+
+  const handleApplyStockItem = (st) => {
+    if (!st) return;
+    const v = st.vehicle;
+    const modelLabel = (v?.display_title || `IVECO ${v?.vehicle_group || ''} ${v?.model_code || ''}`.trim()) + (st.package_code ? ` (${st.package_code})` : '');
+    setVehicle(prev => ({
+      ...prev,
+      vehicle_model: modelLabel,
+      model_year: String(st.year || prev.model_year || '2026'),
+      chassis_no: st.chassis_no || prev.chassis_no,
+      motor_no: st.motor_no || prev.motor_no,
+      color: (st.color || prev.color || 'BEYAZ').toUpperCase(),
+      motor_power: v?.engine_power ? `${v.engine_volume ? Math.round(v.engine_volume * 1000) + ' CM3 ' : ''}${v.engine_power} BG` : prev.motor_power,
+      max_weight: v?.tonnage_kg ? `${v.tonnage_kg} KG.` : prev.max_weight,
+      unit_price: st.list_price && st.currency === 'TL' ? String(st.list_price) : prev.unit_price,
+    }));
+    toast.success(`Stok şasisi (${st.chassis_no || modelLabel}) proformaya aktarıldı.`);
+  };
 
   // Authenticated CRM users fetch live pricing with internal dealer cost + daily TCMB EUR rate
   useEffect(() => {
+    const queryStockId = new URLSearchParams(location.search).get('stock_id');
+    vehiclesApi.getStockList?.().then(res => {
+      const available = (res?.data || []).filter(s => s.status !== 'sold');
+      setStockItems(available);
+      if (queryStockId) {
+        const matchedStock = available.find(s => String(s.id) === String(queryStockId));
+        if (matchedStock) handleApplyStockItem(matchedStock);
+      }
+    }).catch(() => {});
+
     vehiclesApi.getExchangeRates?.().then(res => {
       const r = Number(res?.data?.eur_try || res?.data?.forex_selling || 0);
       if (r > 0) setEurRate(Number(r.toFixed(2)));
@@ -786,6 +815,30 @@ export default function ProformaQuick() {
                 </div>
               )}
             </div>
+
+            {/* Hazır Stoktaki Şasiden Otomatik Doldur */}
+            {stockItems.length > 0 && (
+              <div className="form-group" style={{ background: 'rgba(5, 150, 105, 0.12)', border: '1px solid rgba(16, 185, 129, 0.35)', borderRadius: 8, padding: '10px 12px', marginBottom: 12 }}>
+                <label className="form-label" style={{ color: '#6ee7b7', fontWeight: 700, marginBottom: 6 }}>
+                  📦 Hazır stoktaki şasiden otomatik doldur (Şasi & Motor No)
+                </label>
+                <select
+                  className="form-input"
+                  defaultValue=""
+                  onChange={e => {
+                    const st = stockItems.find(s => String(s.id) === String(e.target.value));
+                    if (st) handleApplyStockItem(st);
+                  }}
+                >
+                  <option value="">-- Envanterdeki şasilerden seçin --</option>
+                  {stockItems.map(st => (
+                    <option key={st.id} value={st.id}>
+                      {st.vehicle?.display_title || `${st.vehicle?.vehicle_group} ${st.vehicle?.model_code}`} — Şasi: {st.chassis_no || 'Yok'} ({st.color}, {st.year})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
 
             {/* Vehicle Model & Speech */}
             <div className="form-group">

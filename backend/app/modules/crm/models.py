@@ -52,6 +52,20 @@ class Customer(Base):
     vip_link_status = Column(String(30), nullable=True, index=True)  # None=bekliyor | sent=atıldı | opened=inceledi
     vip_link_opened_at = Column(DateTime, nullable=True)  # Müşterinin kişiye özel (cid'li) linki son açtığı an (UTC)
 
+    # Dijital KVKK & Ticari İleti (İYS) Onay Takibi
+    kvkk_consent = Column(String(20), nullable=True, default="pending")  # pending | approved | rejected
+    kvkk_consent_at = Column(DateTime, nullable=True)
+    kvkk_consent_source = Column(String(60), nullable=True)  # public_proforma | vip_portal | field_visit | manual
+    kvkk_consent_ip = Column(String(100), nullable=True)
+    iys_consent = Column(String(20), nullable=True, default="pending")  # pending | approved | rejected
+    iys_consent_at = Column(DateTime, nullable=True)
+
+    # Kazanıldı Sonrası Mini Teslimat & Üstyapıcı Takibi
+    delivery_stage = Column(String(40), nullable=True)  # contract | chassis_allocated | bodybuilder | invoiced | delivered
+    delivery_chassis_no = Column(String(100), nullable=True)
+    delivery_bodybuilder = Column(String(200), nullable=True)
+    delivery_eta = Column(Date, nullable=True)
+
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
     updated_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc))
 
@@ -197,6 +211,7 @@ class CustomerFleetVehicle(Base):
     model = Column(String(200), nullable=False)  # Daily 35S16, Transit 350L, Sprinter, etc.
     model_year = Column(Integer, nullable=True)  # 2020, 2021, 2022 etc.
     plate_number = Column(String(50), nullable=True)  # 55 ABC 123
+    chassis_no = Column(String(100), nullable=True)  # ZCF...
     body_type = Column(String(100), nullable=True)  # Açık Sac Kasa, Kapalı Alüminyum, Frigorifik, Damper, vb.
     fuel_type = Column(String(50), nullable=True, default="Dizel")
     estimated_replacement_year = Column(Integer, nullable=True)  # 2026 vb.

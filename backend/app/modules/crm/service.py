@@ -196,7 +196,21 @@ class CRMService:
     def update_customer(self, customer_id: int, data: CustomerUpdate) -> Customer:
         customer = self.get_customer(customer_id)
         _old_stage = customer.pipeline_stage
-        for field, value in data.model_dump(exclude_unset=True).items():
+        now = datetime.now(timezone.utc)
+        updates = data.model_dump(exclude_unset=True)
+
+        if "kvkk_consent" in updates and updates["kvkk_consent"] != customer.kvkk_consent:
+            customer.kvkk_consent_at = now
+            if not updates.get("kvkk_consent_source"):
+                customer.kvkk_consent_source = "manual"
+        if "iys_consent" in updates and updates["iys_consent"] != customer.iys_consent:
+            customer.iys_consent_at = now
+
+        # Kazanıldı aşamasına geçildiğinde teslimat aşaması henüz boşsa otomatik Sözleşme/Kapora başlat
+        if updates.get("pipeline_stage") == "won" and not customer.delivery_stage and not updates.get("delivery_stage"):
+            customer.delivery_stage = "contract"
+
+        for field, value in updates.items():
             setattr(customer, field, value)
         self.db.commit()
         self.db.refresh(customer)
@@ -895,6 +909,7 @@ class CRMService:
                 model=v.model,
                 model_year=v.model_year,
                 plate_number=v.plate_number,
+                chassis_no=getattr(v, "chassis_no", None),
                 body_type=v.body_type,
                 fuel_type=v.fuel_type,
                 estimated_replacement_year=v.estimated_replacement_year,
@@ -919,6 +934,7 @@ class CRMService:
             model=data.model,
             model_year=data.model_year,
             plate_number=data.plate_number,
+            chassis_no=data.chassis_no,
             body_type=data.body_type,
             fuel_type=data.fuel_type or "Dizel",
             estimated_replacement_year=data.estimated_replacement_year,
@@ -1373,6 +1389,9 @@ class CRMService:
             "notes": proforma.notes,
             "delivery_place": proforma.delivery_place,
             "company_name": customer.company_name if customer else "Sayın Müşterimiz",
+            "customer_id": customer.id if customer else None,
+            "kvkk_consent": getattr(customer, "kvkk_consent", "pending") if customer else "pending",
+            "iys_consent": getattr(customer, "iys_consent", "pending") if customer else "pending",
             "city": customer.city if customer else "",
             "sales_rep_name": creator.full_name if creator else "Can Murat Onay",
             "sales_rep_email": creator.email if creator else "murat.onay@ercsamsunotomotiv.com",
@@ -1380,6 +1399,63 @@ class CRMService:
             "dealer_title": "ERC SAMSUN OTOMOTİV SAN. VE TİC. A.Ş.",
             "dealer_address": "Kirazlık Mah. 19 Mayıs San. Sit. No:1 Tekkeköy / SAMSUN",
             "view_count": tracking.view_count,
+        }
+
+    def record_public_consent(
+        self,
+        token: Optional[str] = None,
+        cid: Optional[int] = None,
+        phone: Optional[str] = None,
+        kvkk_approved: bool = True,
+        iys_approved: bool = True,
+        source: str = "public_portal",
+        ip_address: Optional[str] = None,
+    ) -> dict:
+        """
+        Müşteri VIP fiyat portalı veya dijital proforma bağlantısında tek tıkla
+        KVKK & Ticari İleti (İYS) tercihini onayladığında zaman ve IP damgalı kaydeder.
+        """
+        customer = None
+        if token:
+            tracking = self.db.query(ProposalTracking).filter(
+                (ProposalTracking.token == token) | (ProposalTracking.short_code == token)
+            ).first()
+            if tracking:
+                customer = self.db.query(Customer).filter(Customer.id == tracking.customer_id).first()
+
+        if not customer and cid:
+            cand = self.db.query(Customer).filter(Customer.id == cid).first()
+            if cand:
+                customer = cand
+
+        if not customer and phone:
+            digits = "".join(ch for ch in str(phone) if ch.isdigit())[-10:]
+            if len(digits) == 10:
+                for cand in self.db.query(Customer).filter(Customer.phone.isnot(None)).all():
+                    c_digits = "".join(ch for ch in str(cand.phone) if ch.isdigit())[-10:]
+                    if c_digits == digits:
+                        customer = cand
+                        break
+
+        if not customer:
+            return {"ok": True, "matched": False, "kvkk_consent": "approved" if kvkk_approved else "pending"}
+
+        now = datetime.now(timezone.utc)
+        customer.kvkk_consent = "approved" if kvkk_approved else "rejected"
+        customer.kvkk_consent_at = now
+        customer.kvkk_consent_source = source or "public_portal"
+        customer.kvkk_consent_ip = ip_address
+        customer.iys_consent = "approved" if iys_approved else "rejected"
+        customer.iys_consent_at = now
+        self.db.commit()
+
+        return {
+            "ok": True,
+            "matched": True,
+            "customer_id": customer.id,
+            "kvkk_consent": customer.kvkk_consent,
+            "iys_consent": customer.iys_consent,
+            "recorded_at": now.isoformat(),
         }
 
     # ── Filo Yaşam Döngüsü & Yenileme Radarı (Fleet Lifecycle Predictor) ──

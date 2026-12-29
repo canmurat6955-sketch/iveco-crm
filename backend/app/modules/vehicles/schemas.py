@@ -138,18 +138,29 @@ class CustomerVehicleInterestResponse(BaseModel):
 class VehicleStockCreate(BaseModel):
     vehicle_id: int
     chassis_no: Optional[str] = None
+    motor_no: Optional[str] = None
+    package_code: Optional[str] = None
     status: str = "in_stock"  # in_stock, in_transit, reserved, sold
     location: str = "Samsun Merkez"
-    year: int = 2024
+    year: int = 2026
     color: str = "Beyaz"
     list_price: Optional[float] = None
-    currency: str = "EUR"
+    currency: str = "TL"
     notes: Optional[str] = None
+    reserved_customer_id: Optional[int] = None
+    reserved_customer_name: Optional[str] = None
+    reserved_until: Optional[date] = None
+    manufacturing_date: Optional[date] = None
+    homologation_category: Optional[str] = "N1"
+    certificate_type: Optional[str] = "incomplete"  # incomplete (Şasi), complete (TAM ARAÇ)
+    artes_uploaded: bool = False
 
 
 class VehicleStockUpdate(BaseModel):
     vehicle_id: Optional[int] = None
     chassis_no: Optional[str] = None
+    motor_no: Optional[str] = None
+    package_code: Optional[str] = None
     status: Optional[str] = None
     location: Optional[str] = None
     year: Optional[int] = None
@@ -157,12 +168,21 @@ class VehicleStockUpdate(BaseModel):
     list_price: Optional[float] = None
     currency: Optional[str] = None
     notes: Optional[str] = None
+    reserved_customer_id: Optional[int] = None
+    reserved_customer_name: Optional[str] = None
+    reserved_until: Optional[date] = None
+    manufacturing_date: Optional[date] = None
+    homologation_category: Optional[str] = None
+    certificate_type: Optional[str] = None
+    artes_uploaded: Optional[bool] = None
 
 
 class VehicleStockResponse(BaseModel):
     id: int
     vehicle_id: int
     chassis_no: Optional[str] = None
+    motor_no: Optional[str] = None
+    package_code: Optional[str] = None
     status: str
     location: str
     year: int
@@ -170,6 +190,16 @@ class VehicleStockResponse(BaseModel):
     list_price: Optional[float] = None
     currency: str
     notes: Optional[str] = None
+    reserved_customer_id: Optional[int] = None
+    reserved_customer_name: Optional[str] = None
+    reserved_until: Optional[date] = None
+    reservation_expired: bool = False
+    manufacturing_date: Optional[date] = None
+    homologation_category: Optional[str] = "N1"
+    certificate_type: Optional[str] = "incomplete"
+    artes_uploaded: bool = False
+    artes_status: str = "exempt"  # exempt | required | uploaded
+    artes_label: str = "ARTES Muaf (Standart Tescil)"
     created_at: Optional[datetime] = None
     vehicle: Optional[VehicleMasterResponse] = None
     matching_customer_count: int = 0

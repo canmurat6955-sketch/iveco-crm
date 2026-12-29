@@ -30,6 +30,7 @@ from app.modules.crm.schemas import (
     ReminderCreate, ReminderUpdate, ReminderResponse,
     TradeInCreate, TradeInUpdate, TradeInResponse,
     AttachmentResponse, NearbyCustomerResponse,
+    PublicConsentRequest,
 )
 
 router = APIRouter(prefix="/api/crm", tags=["CRM"])
@@ -340,6 +341,37 @@ def public_view_proforma(
     ip = request.client.host if request.client else None
     ua = request.headers.get("user-agent")
     return CRMService(db).get_public_proforma_view(token, ip, ua)
+
+
+@router.post("/public/consent")
+def submit_public_consent(
+    data: PublicConsentRequest,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+    """Müşterinin dijital teklif veya VIP fiyat portalından verdiği KVKK & Ticari İleti (İYS) onayını kaydeder."""
+    ip = request.client.host if request.client else None
+    return CRMService(db).record_public_consent(
+        token=data.token,
+        cid=data.cid,
+        phone=data.phone,
+        kvkk_approved=data.kvkk_approved,
+        iys_approved=data.iys_approved,
+        source=data.source,
+        ip_address=ip,
+    )
+
+
+@router.get("/public/consent-status/{customer_id}")
+def get_public_consent_status(customer_id: int, db: Session = Depends(get_db)):
+    """VIP fiyat portalında ?cid= parametresi geldiğinde yalnızca KVKK/İYS onay bayrağını PII sızdırmadan döner."""
+    customer = db.query(Customer).filter(Customer.id == customer_id).first()
+    if not customer:
+        return {"kvkk_consent": "pending", "iys_consent": "pending"}
+    return {
+        "kvkk_consent": getattr(customer, "kvkk_consent", "pending") or "pending",
+        "iys_consent": getattr(customer, "iys_consent", "pending") or "pending",
+    }
 
 
 @router.get("/fleet-renewal-radar")

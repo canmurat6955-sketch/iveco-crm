@@ -1,11 +1,40 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { vehiclesApi } from '../../api/client';
-import { FiTruck, FiPlus, FiEdit2, FiTrash2, FiSearch, FiCheck, FiX, FiBarChart2, FiLayers, FiPackage, FiUsers } from 'react-icons/fi';
+import { FiTruck, FiPlus, FiEdit2, FiTrash2, FiSearch, FiCheck, FiX, FiBarChart2, FiLayers, FiPackage, FiUsers, FiShield, FiClock, FiFileText, FiAlertTriangle } from 'react-icons/fi';
 import StockMatchModal from './StockMatchModal';
 import SmartChassisMatcherModal from '../../components/Vehicles/SmartChassisMatcherModal';
 import toast from 'react-hot-toast';
 
+const EMPTY_STOCK_FORM = {
+  vehicle_id: '',
+  chassis_no: '',
+  motor_no: '',
+  package_code: '',
+  status: 'in_stock',
+  location: 'Samsun Merkez Bayi',
+  year: 2026,
+  color: 'Beyaz',
+  list_price: '',
+  currency: 'TL',
+  notes: '',
+  reserved_customer_name: '',
+  reserved_until: '',
+  manufacturing_date: '',
+  homologation_category: 'N1',
+  certificate_type: 'incomplete',
+  artes_uploaded: false,
+};
+
+const STOCK_STATUS_META = {
+  in_stock: { label: 'Hazır Stokta', bg: 'rgba(16, 185, 129, 0.2)', color: '#34d399', border: 'rgba(52, 211, 153, 0.4)' },
+  in_transit: { label: 'Yolda / Sevkiyatta', bg: 'rgba(56, 189, 248, 0.2)', color: '#38bdf8', border: 'rgba(56, 189, 248, 0.4)' },
+  reserved: { label: 'Opsiyonlu (Rezerve)', bg: 'rgba(245, 158, 11, 0.22)', color: '#fbbf24', border: 'rgba(251, 191, 36, 0.45)' },
+  sold: { label: 'Satıldı / Faturalandı', bg: 'rgba(148, 163, 184, 0.2)', color: '#cbd5e1', border: 'rgba(148, 163, 184, 0.35)' },
+};
+
 export default function VehicleManagement() {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('master'); // 'master', 'stock', 'reports'
   const [showChassisMatcher, setShowChassisMatcher] = useState(false);
 
@@ -44,19 +73,11 @@ export default function VehicleManagement() {
 
   // Stock State
   const [stocks, setStocks] = useState([]);
+  const [stockStatusFilter, setStockStatusFilter] = useState('all');
   const [selectedStockForMatch, setSelectedStockForMatch] = useState(null);
   const [showAddStockModal, setShowAddStockModal] = useState(false);
-  const [stockForm, setStockForm] = useState({
-    vehicle_id: '',
-    chassis_no: '',
-    status: 'in_stock',
-    location: 'Samsun Merkez Bayi',
-    year: 2024,
-    color: 'Beyaz',
-    list_price: '',
-    currency: 'EUR',
-    notes: ''
-  });
+  const [editingStock, setEditingStock] = useState(null);
+  const [stockForm, setStockForm] = useState({ ...EMPTY_STOCK_FORM });
 
   // Reports State
   const [reports, setReports] = useState(null);
@@ -147,6 +168,36 @@ export default function VehicleManagement() {
   };
 
   // Stock Handlers
+  const openNewStockModal = () => {
+    setEditingStock(null);
+    setStockForm({ ...EMPTY_STOCK_FORM });
+    setShowAddStockModal(true);
+  };
+
+  const openEditStockModal = (st) => {
+    setEditingStock(st);
+    setStockForm({
+      vehicle_id: st.vehicle_id || '',
+      chassis_no: st.chassis_no || '',
+      motor_no: st.motor_no || '',
+      package_code: st.package_code || '',
+      status: st.status || 'in_stock',
+      location: st.location || 'Samsun Merkez Bayi',
+      year: st.year || 2026,
+      color: st.color || 'Beyaz',
+      list_price: st.list_price ?? '',
+      currency: st.currency || 'TL',
+      notes: st.notes || '',
+      reserved_customer_name: st.reserved_customer_name || '',
+      reserved_until: st.reserved_until || '',
+      manufacturing_date: st.manufacturing_date || '',
+      homologation_category: st.homologation_category || 'N1',
+      certificate_type: st.certificate_type || 'incomplete',
+      artes_uploaded: Boolean(st.artes_uploaded),
+    });
+    setShowAddStockModal(true);
+  };
+
   const handleSaveStock = async (e) => {
     e.preventDefault();
     if (!stockForm.vehicle_id) {
@@ -154,18 +205,57 @@ export default function VehicleManagement() {
       return;
     }
 
+    const payload = {
+      ...stockForm,
+      vehicle_id: parseInt(stockForm.vehicle_id, 10),
+      year: parseInt(stockForm.year, 10) || 2026,
+      list_price: stockForm.list_price !== '' && stockForm.list_price !== null ? parseFloat(stockForm.list_price) : null,
+      chassis_no: stockForm.chassis_no?.trim() || null,
+      motor_no: stockForm.motor_no?.trim() || null,
+      package_code: stockForm.package_code?.trim() || null,
+      reserved_customer_name: stockForm.status === 'reserved' ? (stockForm.reserved_customer_name?.trim() || null) : null,
+      reserved_until: stockForm.status === 'reserved' && stockForm.reserved_until ? stockForm.reserved_until : null,
+      manufacturing_date: stockForm.manufacturing_date || null,
+      artes_uploaded: Boolean(stockForm.artes_uploaded),
+    };
+
     try {
-      await vehiclesApi.createStock({
-        ...stockForm,
-        vehicle_id: parseInt(stockForm.vehicle_id),
-        year: parseInt(stockForm.year) || 2024,
-        list_price: stockForm.list_price ? parseFloat(stockForm.list_price) : null
-      });
-      toast.success('Stok aracı envantere eklendi.');
+      if (editingStock) {
+        await vehiclesApi.updateStock(editingStock.id, payload);
+        toast.success('Şasi ve opsiyon bilgileri güncellendi.');
+      } else {
+        await vehiclesApi.createStock(payload);
+        toast.success('Stok şasisi envantere eklendi.');
+      }
       setShowAddStockModal(false);
+      setEditingStock(null);
       loadStocks();
     } catch {
-      toast.error('Stok eklenemedi');
+      toast.error('Stok kaydedilemedi');
+    }
+  };
+
+  const handleQuickReleaseReservation = async (st) => {
+    try {
+      await vehiclesApi.updateStock(st.id, {
+        status: 'in_stock',
+        reserved_customer_name: null,
+        reserved_until: null,
+      });
+      toast.success('Opsiyon kaldırıldı, şasi tekrar hazır stoğa alındı.');
+      loadStocks();
+    } catch {
+      toast.error('Opsiyon kaldırılamadı');
+    }
+  };
+
+  const handleQuickMarkArtesUploaded = async (st) => {
+    try {
+      await vehiclesApi.updateStock(st.id, { artes_uploaded: true });
+      toast.success('ARTES uygunluk belgesi yüklendi olarak işaretlendi.');
+      loadStocks();
+    } catch {
+      toast.error('ARTES durumu güncellenemedi');
     }
   };
 
@@ -349,49 +439,155 @@ export default function VehicleManagement() {
       {/* ── TAB 2: PHYSICAL VEHICLE STOCK ── */}
       {activeTab === 'stock' && (
         <div className="card">
-          <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <h3 className="card-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-              <FiPackage size={18} color="#059669" /> Bayi araç envanteri & müşteri eşleştirme
-            </h3>
-            <button
-              className="btn btn-success btn-sm"
-              onClick={() => setShowAddStockModal(true)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
-            >
-              <FiPlus size={14} /> Stok aracı ekle
-            </button>
+          <div className="card-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+            <div>
+              <h3 className="card-title" style={{ margin: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
+                <FiPackage size={18} color="#059669" /> Canlı şasi stoğu, opsiyon & ARTES tescil takibi
+              </h3>
+              <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: 4 }}>
+                Hazır Stok: <strong style={{ color: '#34d399' }}>{stocks.filter(s => s.status === 'in_stock').length}</strong> •{' '}
+                Opsiyonlu: <strong style={{ color: '#fbbf24' }}>{stocks.filter(s => s.status === 'reserved').length}</strong> •{' '}
+                Yolda: <strong style={{ color: '#38bdf8' }}>{stocks.filter(s => s.status === 'in_transit').length}</strong>
+                {stocks.some(s => s.artes_status === 'required') && (
+                  <span style={{ marginLeft: 8, color: '#f87171', fontWeight: 800 }}>
+                    • ⚠️ ARTES Yükleme Bekleyen: {stocks.filter(s => s.artes_status === 'required').length}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <select
+                className="form-select"
+                style={{ width: 175 }}
+                value={stockStatusFilter}
+                onChange={e => setStockStatusFilter(e.target.value)}
+              >
+                <option value="all">Tüm şasiler ({stocks.length})</option>
+                <option value="in_stock">Hazır stokta</option>
+                <option value="reserved">Opsiyonlu (rezerve)</option>
+                <option value="in_transit">Yolda / sevkiyatta</option>
+                <option value="sold">Satıldı / faturalandı</option>
+              </select>
+              <button
+                className="btn btn-success btn-sm"
+                onClick={openNewStockModal}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700 }}
+              >
+                <FiPlus size={14} /> Yeni şasi ekle
+              </button>
+            </div>
           </div>
 
           <div style={{ overflowX: 'auto', padding: '1rem' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(320px, 100%), 1fr))', gap: '1rem' }}>
-              {stocks.map(st => {
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(340px, 100%), 1fr))', gap: '1rem' }}>
+              {stocks
+                .filter(st => stockStatusFilter === 'all' || st.status === stockStatusFilter)
+                .map(st => {
                 const v = st.vehicle;
+                const statusMeta = STOCK_STATUS_META[st.status] || STOCK_STATUS_META.in_stock;
+                const isArtesRequired = st.artes_status === 'required';
+                const isArtesUploaded = st.artes_status === 'uploaded';
                 return (
                   <div key={st.id} style={{
                     background: 'var(--bg-input)', borderRadius: 12, padding: '1.1rem',
-                    border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', flexDirection: 'column', gap: 10
+                    border: isArtesRequired
+                      ? '1px solid rgba(248, 113, 113, 0.55)'
+                      : st.status === 'reserved'
+                        ? '1px solid rgba(251, 191, 36, 0.45)'
+                        : '1px solid rgba(255, 255, 255, 0.08)',
+                    display: 'flex', flexDirection: 'column', gap: 10
                   }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
                       <div>
                         <h4 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#f8fafc' }}>
-                          {v?.display_title || `${v?.vehicle_group} ${v?.model_code}`}
+                          {v?.display_title || `${v?.vehicle_group || 'IVECO'} ${v?.model_code || ''}`}
                         </h4>
-                        <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                          Şasi: {st.chassis_no || 'Belirtilmedi'} • {st.location}
-                        </span>
+                        <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: 2, fontFamily: 'monospace' }}>
+                          Şasi: <strong style={{ color: '#e2e8f0' }}>{st.chassis_no || 'Belirtilmedi'}</strong>
+                          {st.motor_no ? ` • Motor: ${st.motor_no}` : ''}
+                        </div>
+                        <div style={{ fontSize: '0.75rem', color: '#7dd3fc', marginTop: 2 }}>
+                          📍 {st.location}{st.package_code ? ` • Paket: ${st.package_code}` : ''}
+                        </div>
                       </div>
-                      <span className="badge badge-green">{st.status}</span>
+                      <span style={{
+                        padding: '3px 9px', borderRadius: 99, fontSize: '11px', fontWeight: 800,
+                        background: statusMeta.bg, color: statusMeta.color, border: `1px solid ${statusMeta.border}`,
+                        whiteSpace: 'nowrap'
+                      }}>
+                        {statusMeta.label}
+                      </span>
                     </div>
 
-                    <div style={{ display: 'flex', gap: 10, fontSize: '13px', color: '#cbd5e1' }}>
-                      <span>Model: {st.year}</span>
-                      <span>Renk: {st.color}</span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontSize: '12.5px', color: '#cbd5e1' }}>
+                      <span>Model: <strong>{st.year}</strong></span>
+                      <span>• Renk: <strong>{st.color}</strong></span>
+                      <span>• Sınıf: <strong>{st.homologation_category || 'N1'} ({st.certificate_type === 'complete' ? 'TAM ARAÇ' : 'Şasi'})</strong></span>
                       {st.list_price && (
-                        <span style={{ color: '#10b981', fontWeight: 700 }}>
-                          {st.list_price.toLocaleString('tr-TR')} {st.currency}
+                        <span style={{ color: '#10b981', fontWeight: 800 }}>
+                          • {st.list_price.toLocaleString('tr-TR')} {st.currency}
                         </span>
                       )}
                     </div>
+
+                    {/* ARTES Uygunluk & Tescil Durumu Şeridi */}
+                    <div style={{
+                      display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8,
+                      padding: '6px 10px', borderRadius: 8, fontSize: '11.5px', fontWeight: 700,
+                      background: isArtesRequired
+                        ? 'rgba(239, 68, 68, 0.16)'
+                        : isArtesUploaded
+                          ? 'rgba(16, 185, 129, 0.15)'
+                          : 'rgba(148, 163, 184, 0.12)',
+                      color: isArtesRequired ? '#fca5a5' : isArtesUploaded ? '#6ee7b7' : '#cbd5e1',
+                      border: `1px solid ${isArtesRequired ? 'rgba(239, 68, 68, 0.4)' : isArtesUploaded ? 'rgba(16, 185, 129, 0.35)' : 'rgba(148, 163, 184, 0.2)'}`
+                    }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                        {isArtesRequired ? <FiAlertTriangle size={13} /> : <FiShield size={13} />}
+                        {st.artes_label || 'ARTES Muaf • Standart Tescil'}
+                        {st.manufacturing_date ? ` (İmal: ${st.manufacturing_date})` : ''}
+                      </span>
+                      {isArtesRequired && (
+                        <button
+                          type="button"
+                          onClick={() => handleQuickMarkArtesUploaded(st)}
+                          style={{
+                            background: '#ef4444', color: '#fff', border: 'none', borderRadius: 5,
+                            padding: '2px 7px', fontSize: '11px', fontWeight: 800, cursor: 'pointer', whiteSpace: 'nowrap'
+                          }}
+                        >
+                          ARTES Yüklendi İşaretle
+                        </button>
+                      )}
+                    </div>
+
+                    {/* Opsiyon / Rezervasyon Bilgisi */}
+                    {st.status === 'reserved' && (
+                      <div style={{
+                        display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8,
+                        padding: '6px 10px', borderRadius: 8, fontSize: '12px',
+                        background: st.reservation_expired ? 'rgba(239, 68, 68, 0.18)' : 'rgba(245, 158, 11, 0.15)',
+                        border: `1px solid ${st.reservation_expired ? 'rgba(239, 68, 68, 0.45)' : 'rgba(245, 158, 11, 0.35)'}`,
+                        color: st.reservation_expired ? '#fca5a5' : '#fde68a'
+                      }}>
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 700 }}>
+                          <FiClock size={13} />
+                          Opsiyon: {st.reserved_customer_name || 'Müşteri belirtilmedi'}
+                          {st.reserved_until ? ` (${st.reserved_until}${st.reservation_expired ? ' — SÜRESİ DOLDU' : ''})` : ''}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleQuickReleaseReservation(st)}
+                          style={{
+                            background: 'rgba(15, 23, 42, 0.7)', color: '#f8fafc', border: '1px solid rgba(255,255,255,0.2)',
+                            borderRadius: 5, padding: '2px 7px', fontSize: '11px', fontWeight: 700, cursor: 'pointer'
+                          }}
+                        >
+                          Boşa çıkar
+                        </button>
+                      </div>
+                    )}
 
                     {st.notes && (
                       <div style={{ fontSize: '0.75rem', color: '#94a3b8', background: 'rgba(0,0,0,0.2)', padding: '6px 8px', borderRadius: 6 }}>
@@ -400,22 +596,49 @@ export default function VehicleManagement() {
                     )}
 
                     <div style={{
-                      display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                      display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 6,
                       borderTop: '1px dashed rgba(255,255,255,0.08)', paddingTop: 10, marginTop: 4
                     }}>
-                      <button
-                        className="btn btn-sm btn-primary"
-                        onClick={() => setSelectedStockForMatch(st.id)}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontWeight: 700, fontSize: '12px' }}
-                      >
-                        <FiUsers size={13} /> Bu araçla ilgilenen müşteriler
-                      </button>
-                      <button
-                        onClick={() => handleDeleteStock(st.id)}
-                        style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: 4 }}
-                      >
-                        <FiTrash2 size={14} />
-                      </button>
+                      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                        <button
+                          className="btn btn-sm btn-primary"
+                          onClick={() => setSelectedStockForMatch(st.id)}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 700, fontSize: '11.5px' }}
+                        >
+                          <FiUsers size={13} /> Eşleşen müşteriler ({st.matching_customer_count || 0})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => navigate(`/proforma/quick?stock_id=${st.id}`)}
+                          style={{
+                            display: 'inline-flex', alignItems: 'center', gap: 5, fontWeight: 700, fontSize: '11.5px',
+                            padding: '5px 9px', borderRadius: 6, cursor: 'pointer',
+                            background: 'rgba(2, 132, 199, 0.22)', color: '#7dd3fc', border: '1px solid rgba(56, 189, 248, 0.4)'
+                          }}
+                          title="Bu şasinin bilgileriyle hızlı proforma hazırla"
+                        >
+                          <FiFileText size={12} /> Proforma kes
+                        </button>
+                      </div>
+
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <button
+                          type="button"
+                          onClick={() => openEditStockModal(st)}
+                          style={{ background: 'none', border: 'none', color: '#60a5fa', cursor: 'pointer', padding: 4 }}
+                          title="Şasi / opsiyon / ARTES düzenle"
+                        >
+                          <FiEdit2 size={14} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteStock(st.id)}
+                          style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', padding: 4 }}
+                          title="Sil"
+                        >
+                          <FiTrash2 size={14} />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );
@@ -675,36 +898,59 @@ export default function VehicleManagement() {
         </div>
       )}
 
-      {/* Add Stock Modal */}
+      {/* Add / Edit Stock Modal */}
       {showAddStockModal && (
         <div className="modal-overlay" style={{
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999
+          background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999,
+          padding: 12
         }}>
           <div className="modal-card animate-in" style={{
-            background: '#0f172a', border: '1px solid rgba(255,255,255,0.1)',
-            borderRadius: 12, width: '100%', maxWidth: 540, padding: '1.5rem'
+            background: '#0f172a', border: '1px solid rgba(255,255,255,0.12)',
+            borderRadius: 12, width: '100%', maxWidth: 620, maxHeight: '92vh', overflowY: 'auto', padding: '1.4rem'
           }}>
-            <h3 style={{ margin: '0 0 1rem 0', color: '#f8fafc' }}>Yeni stok aracı girişi</h3>
-            <form onSubmit={handleSaveStock} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div>
-                <label className="form-label">Araç modeli *</label>
-                <select
-                  className="form-control"
-                  value={stockForm.vehicle_id}
-                  onChange={e => setStockForm({ ...stockForm, vehicle_id: e.target.value })}
-                  required
-                >
-                  <option value="">-- Araç seçin --</option>
-                  {masterVehicles.filter(v => v.active).map(v => (
-                    <option key={v.id} value={v.id}>
-                      {v.display_title || `${v.vehicle_group} ${v.model_code}`}
-                    </option>
-                  ))}
-                </select>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <h3 style={{ margin: 0, color: '#f8fafc' }}>
+                {editingStock ? 'Şasi, opsiyon & ARTES bilgilerini düzenle' : 'Yeni hazır şasi / stok aracı girişi'}
+              </h3>
+              <button type="button" onClick={() => setShowAddStockModal(false)} style={{ background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}>
+                <FiX size={20} />
+              </button>
+            </div>
+            <form onSubmit={handleSaveStock} style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 10 }}>
+                <div>
+                  <label className="form-label">Araç modeli *</label>
+                  <select
+                    className="form-control"
+                    value={stockForm.vehicle_id}
+                    onChange={e => setStockForm({ ...stockForm, vehicle_id: e.target.value })}
+                    required
+                  >
+                    <option value="">-- Araç seçin --</option>
+                    {masterVehicles.filter(v => v.active).map(v => (
+                      <option key={v.id} value={v.id}>
+                        {v.display_title || `${v.vehicle_group} ${v.model_code}`}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="form-label">Stok durumu</label>
+                  <select
+                    className="form-control"
+                    value={stockForm.status}
+                    onChange={e => setStockForm({ ...stockForm, status: e.target.value })}
+                  >
+                    <option value="in_stock">Hazır Stokta</option>
+                    <option value="reserved">Opsiyonlu (Rezerve)</option>
+                    <option value="in_transit">Yolda / Sevkiyatta</option>
+                    <option value="sold">Satıldı / Faturalandı</option>
+                  </select>
+                </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
                 <div>
                   <label className="form-label">Şasi No (VIN)</label>
                   <input
@@ -716,6 +962,56 @@ export default function VehicleManagement() {
                   />
                 </div>
                 <div>
+                  <label className="form-label">Motor No</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="F1CFL411..."
+                    value={stockForm.motor_no}
+                    onChange={e => setStockForm({ ...stockForm, motor_no: e.target.value })}
+                  />
+                </div>
+                <div>
+                  <label className="form-label">Paket / Donanım</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    placeholder="Business / Comfort / ADR"
+                    value={stockForm.package_code}
+                    onChange={e => setStockForm({ ...stockForm, package_code: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              {stockForm.status === 'reserved' && (
+                <div style={{
+                  display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 10,
+                  padding: '10px', borderRadius: 8, background: 'rgba(245, 158, 11, 0.1)', border: '1px solid rgba(245, 158, 11, 0.35)'
+                }}>
+                  <div>
+                    <label className="form-label" style={{ color: '#fcd34d' }}>Opsiyonlanan müşteri / firma</label>
+                    <input
+                      type="text"
+                      className="form-control"
+                      placeholder="Firma veya müşteri adı"
+                      value={stockForm.reserved_customer_name}
+                      onChange={e => setStockForm({ ...stockForm, reserved_customer_name: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <label className="form-label" style={{ color: '#fcd34d' }}>Opsiyon bitiş tarihi</label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      value={stockForm.reserved_until}
+                      onChange={e => setStockForm({ ...stockForm, reserved_until: e.target.value })}
+                    />
+                  </div>
+                </div>
+              )}
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+                <div>
                   <label className="form-label">Bulunduğu yer</label>
                   <input
                     type="text"
@@ -724,9 +1020,6 @@ export default function VehicleManagement() {
                     onChange={e => setStockForm({ ...stockForm, location: e.target.value })}
                   />
                 </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
                 <div>
                   <label className="form-label">Model yılı</label>
                   <input
@@ -746,20 +1039,86 @@ export default function VehicleManagement() {
                   />
                 </div>
                 <div>
-                  <label className="form-label">Fiyat</label>
+                  <label className="form-label">Fiyat (TL)</label>
                   <input
                     type="number"
                     className="form-control"
                     placeholder="Liste fiyatı"
                     value={stockForm.list_price}
-                    onChange={e => setStockForm({ ...stockForm, list_price: e.target.value })}
+                    onChange={e => setStockForm({ ...stockForm, list_price: e.target.value, currency: 'TL' })}
                   />
                 </div>
               </div>
 
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 10 }}>
+              {/* ARTES & Uygunluk Belgesi Kutusu */}
+              <div style={{
+                padding: '10px 12px', borderRadius: 8,
+                background: 'rgba(2, 132, 199, 0.1)', border: '1px solid rgba(56, 189, 248, 0.3)',
+                display: 'flex', flexDirection: 'column', gap: 8
+              }}>
+                <div style={{ fontSize: '12px', fontWeight: 800, color: '#7dd3fc' }}>
+                  🛡️ Uygunluk Belgesi & ARTES Tescil Kontrolü (01.01.2026 / 15.04.2026 Kuralı)
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10 }}>
+                  <div>
+                    <label className="form-label">İmal Tarihi</label>
+                    <input
+                      type="date"
+                      className="form-control"
+                      value={stockForm.manufacturing_date}
+                      onChange={e => setStockForm({ ...stockForm, manufacturing_date: e.target.value })}
+                    />
+                  </div>
+                  <div>
+                    <label className="form-label">Araç Sınıfı</label>
+                    <select
+                      className="form-control"
+                      value={stockForm.homologation_category}
+                      onChange={e => setStockForm({ ...stockForm, homologation_category: e.target.value })}
+                    >
+                      <option value="N1">N1 (3.5T Kamyonet)</option>
+                      <option value="N2">N2 (Orta Kamyon)</option>
+                      <option value="N3">N3 (Ağır Kamyon / Çekici)</option>
+                      <option value="M2">M2 (Minibüs)</option>
+                      <option value="M3">M3 (Otobüs)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="form-label">Uygunluk Belgesi Tipi</label>
+                    <select
+                      className="form-control"
+                      value={stockForm.certificate_type}
+                      onChange={e => setStockForm({ ...stockForm, certificate_type: e.target.value })}
+                    >
+                      <option value="incomplete">Şasi (Tamamlanmamış Araç)</option>
+                      <option value="complete">TAM ARAÇ (Panelvan / Fabrika Kasa)</option>
+                    </select>
+                  </div>
+                </div>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: '12.5px', color: '#e2e8f0', cursor: 'pointer', marginTop: 2 }}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(stockForm.artes_uploaded)}
+                    onChange={e => setStockForm({ ...stockForm, artes_uploaded: e.target.checked })}
+                  />
+                  ARTES Bayi Uygulamasına uygunluk belgesi yüklendi
+                </label>
+              </div>
+
+              <div>
+                <label className="form-label">Notlar (opsiyonel)</label>
+                <input
+                  type="text"
+                  className="form-control"
+                  placeholder="Üstyapı, kasko kodu veya özel iskonto notu..."
+                  value={stockForm.notes}
+                  onChange={e => setStockForm({ ...stockForm, notes: e.target.value })}
+                />
+              </div>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, marginTop: 6 }}>
                 <button type="button" className="btn btn-secondary" onClick={() => setShowAddStockModal(false)}>İptal</button>
-                <button type="submit" className="btn btn-success">Stoka ekle</button>
+                <button type="submit" className="btn btn-success">{editingStock ? 'Güncelle' : 'Stoka ekle'}</button>
               </div>
             </form>
           </div>
