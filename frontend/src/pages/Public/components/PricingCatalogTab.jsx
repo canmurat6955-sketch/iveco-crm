@@ -1530,12 +1530,13 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           placeholder="Araç, tonaj veya model arayın (ör. 7 ton, mikser, panelvan)"
           style={{
             width: '100%',
-            padding: isMobileView ? '9px 34px 9px 34px' : '10px 36px 10px 36px',
+            minHeight: isMobileView ? '44px' : undefined,
+            padding: isMobileView ? '9px 38px 9px 34px' : '10px 36px 10px 36px',
             background: 'rgba(15, 23, 42, 0.92)',
             border: '1.5px solid rgba(56, 189, 248, 0.42)',
             borderRadius: '8px',
             color: '#ffffff',
-            fontSize: isMobileView ? '0.78rem' : '0.84rem',
+            fontSize: isMobileView ? '16px' : '0.84rem',
             fontWeight: 700,
             outline: 'none',
             boxSizing: 'border-box'
@@ -1545,22 +1546,25 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
           <button
             type="button"
             onClick={() => setSearchQuery('')}
+            aria-label="Aramayı temizle"
             style={{
               position: 'absolute',
-              right: '8px',
+              right: '6px',
               top: '50%',
               transform: 'translateY(-50%)',
-              background: 'rgba(255,255,255,0.12)',
+              background: 'rgba(255,255,255,0.14)',
               border: 'none',
               color: '#cbd5e1',
               borderRadius: '6px',
-              padding: '2px 7px',
-              fontSize: '11px',
+              minWidth: '32px',
+              minHeight: '32px',
+              padding: '2px 8px',
+              fontSize: '13px',
               fontWeight: 800,
               cursor: 'pointer'
             }}
           >
-            
+            ✕
           </button>
         )}
       </div>

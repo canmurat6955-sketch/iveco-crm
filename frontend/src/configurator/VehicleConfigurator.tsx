@@ -72,16 +72,26 @@ html:not([data-theme="light"]) .vc-yearend {
 }
 
 .vc-list-all-btn {
+  appearance: none;
+  -webkit-appearance: none;
   background: #ffffff;
   color: #1e293b;
   border: 1.5px solid #cbd5e1;
   border-radius: 9px;
-  padding: 7px 12px;
-  min-height: 38px;
+  padding: 8px 12px;
+  min-height: 44px;
   font-size: 12px;
   font-weight: 800;
   cursor: pointer;
-  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+}
+
+.vc-list-all-btn:active {
+  transform: scale(0.98);
 }
 
 .vc-list-all-btn.is-active {
@@ -134,15 +144,21 @@ html:not([data-theme="light"]) .vc-dim-label {
 
 .vc-pill-btn {
   appearance: none;
+  -webkit-appearance: none;
   background: #ffffff;
   color: #0f172a;
   border: 1.5px solid #cbd5e1;
   border-radius: 10px;
   padding: 9px 10px;
-  min-height: 42px;
+  min-height: 44px;
   font-size: 12.5px;
   font-weight: 800;
+  line-height: 1.2;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -151,7 +167,12 @@ html:not([data-theme="light"]) .vc-dim-label {
   gap: 2px;
   min-width: 0;
   box-sizing: border-box;
-  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+  word-break: break-word;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease, transform 100ms ease;
+}
+
+.vc-pill-btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .vc-pill-btn:hover:not(:disabled) {
@@ -212,9 +233,27 @@ html:not([data-theme="light"]) .vc-pill-btn:disabled {
   .vc-option-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .vc-option-grid > .vc-pill-btn:only-child,
+  .vc-option-grid > .vc-pill-btn:nth-child(3):last-child {
+    grid-column: 1 / -1;
+  }
   .vc-pill-btn {
     padding: 8px 6px;
     font-size: 12px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 350px) {
+  .vc-shell {
+    padding: 8px;
+  }
+  .vc-pill-btn {
+    padding: 7px 4px;
+    font-size: 11.5px;
+  }
+  .vc-pill-sub {
+    font-size: 10px;
   }
 }
 

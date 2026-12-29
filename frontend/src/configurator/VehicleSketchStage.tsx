@@ -21,12 +21,14 @@ const STAGE_CSS = `
 .vc-svg-root {
   width: 100%;
   height: auto;
+  aspect-ratio: 680 / 224;
   display: block;
   overflow: visible;
 }
 
 .vc-morph-x {
   transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .vc-morph-rect {
@@ -37,19 +39,27 @@ const STAGE_CSS = `
     height 340ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Sola giden araç için saat yönünün tersine dönen teker göbeği */
+/* Sola giden araç için saat yönünün tersine dönen teker göbeği.
+   Merkez (0, 0) koordinatında çizildiği için iOS Safari / WebKit transform-box hatasından %100 bağımsızdır. */
 @keyframes vcWheelSpinCCW {
   from { transform: rotate(0deg); }
   to { transform: rotate(-360deg); }
 }
 
 .vc-wheel-rotor {
-  transform-box: fill-box;
-  transform-origin: center;
+  transform-origin: 0px 0px;
 }
 
 .vc-wheel-rotor.vc-spinning {
   animation: vcWheelSpinCCW 1.35s linear infinite;
+  will-change: transform;
+}
+
+@media (max-width: 480px) {
+  .vc-stage-card {
+    padding: 10px 10px 10px;
+    border-radius: 12px;
+  }
 }
 
 /* Otomatik viteste arkada akan rüzgar çizgileri */
@@ -92,6 +102,41 @@ const STAGE_CSS = `
 }
 `;
 
+function MorphRect({
+  x,
+  y,
+  width,
+  height,
+  rx,
+  fill,
+  stroke,
+  strokeWidth,
+}: {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+  readonly rx?: number;
+  readonly fill: string;
+  readonly stroke?: string;
+  readonly strokeWidth?: number;
+}) {
+  return (
+    <rect
+      className="vc-morph-rect"
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+      rx={rx}
+      fill={fill}
+      stroke={stroke}
+      strokeWidth={strokeWidth}
+      style={{ x, y, width, height }}
+    />
+  );
+}
+
 function WheelSvg({
   cx,
   cy,
@@ -108,24 +153,24 @@ function WheelSvg({
   const lugAngles = [0, 60, 120, 180, 240, 300];
 
   return (
-    <g className="vc-morph-x" style={{ transform: `translateX(${cx}px)` }}>
+    <g className="vc-morph-x" style={{ transform: `translate(${cx}px, ${cy}px)` }}>
       {/* Çamurluk boşluğu halkası */}
-      <circle cx={0} cy={cy} r={r + 4} fill="#ffffff" />
+      <circle cx={0} cy={0} r={r + 4} fill="#ffffff" />
       {/* Lastik */}
-      <circle cx={0} cy={cy} r={r} fill="#1e293b" stroke="#0f172a" strokeWidth={1.8} />
+      <circle cx={0} cy={0} r={r} fill="#1e293b" stroke="#0f172a" strokeWidth={1.8} />
       {/* Jant çemberi */}
-      <circle cx={0} cy={cy} r={hubR} fill="#e2e8f0" stroke="#1e293b" strokeWidth={1.6} />
-      {/* Dönen bijon ve göbek grubu */}
+      <circle cx={0} cy={0} r={hubR} fill="#e2e8f0" stroke="#1e293b" strokeWidth={1.6} />
+      {/* Dönen bijon ve göbek grubu — yerel (0,0) etrafında döner (iOS WebKit & Android tam uyumlu) */}
       <g className={spinning ? 'vc-wheel-rotor vc-spinning' : 'vc-wheel-rotor'}>
-        <line x1={-hubR + 3} y1={cy} x2={hubR - 3} y2={cy} stroke="#94a3b8" strokeWidth={1.3} />
-        <line x1={0} y1={cy - hubR + 3} x2={0} y2={cy + hubR - 3} stroke="#94a3b8" strokeWidth={1.3} />
+        <line x1={-hubR + 3} y1={0} x2={hubR - 3} y2={0} stroke="#94a3b8" strokeWidth={1.3} />
+        <line x1={0} y1={-hubR + 3} x2={0} y2={hubR - 3} stroke="#94a3b8" strokeWidth={1.3} />
         {lugAngles.map((deg) => {
           const rad = (deg * Math.PI) / 180;
           const lx = Math.cos(rad) * lugR;
-          const ly = cy + Math.sin(rad) * lugR;
+          const ly = Math.sin(rad) * lugR;
           return <circle key={deg} cx={lx} cy={ly} r={1.8} fill="#1e293b" />;
         })}
-        <circle cx={0} cy={cy} r={4.2} fill="#334155" />
+        <circle cx={0} cy={0} r={4.2} fill="#334155" />
       </g>
     </g>
   );
@@ -392,8 +437,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
     const ribStep = Math.round(g.bodyLengthPx / 4);
     return (
       <g>
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.bodyStartX - 2}
           y={topY}
           width={g.bodyLengthPx + 2}
@@ -424,8 +468,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
           />
         ))}
         {/* Arka stop lambası */}
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.bodyStartX + g.bodyLengthPx - 5}
           y={bottomY - 34}
           width={5}
@@ -444,8 +487,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
     return (
       <g>
         {/* Şasi kolu */}
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.chassisStartX}
           y={chassisY}
           width={g.chassisLengthPx}
@@ -467,8 +509,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
           strokeWidth={1.8}
         />
         {/* Açık sac kasa kapakları */}
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.bodyStartX + 6}
           y={bedY}
           width={g.bodyLengthPx - 6}
@@ -501,8 +542,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
     const panelCount = 5;
     return (
       <g>
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.chassisStartX}
           y={chassisY}
           width={g.chassisLengthPx}
@@ -512,8 +552,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
           stroke="#1e293b"
           strokeWidth={1.8}
         />
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.bodyStartX}
           y={boxY}
           width={g.bodyLengthPx}
@@ -549,8 +588,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
     return (
       <g>
         {/* Çekici şasisi */}
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.chassisStartX}
           y={chassisY}
           width={g.chassisLengthPx}
@@ -561,8 +599,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
           strokeWidth={1.8}
         />
         {/* Yan yakıt tankı / etek */}
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.chassisStartX + 10}
           y={chassisY - 4}
           width={Math.max(44, rearX - g.chassisStartX - 44)}
@@ -584,8 +621,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
         {/* 13.60 m Treyler / Dorse */}
         {withTrailer && (
           <g>
-            <rect
-              className="vc-morph-rect"
+            <MorphRect
               x={g.bodyStartX}
               y={trailerTopY}
               width={g.bodyLengthPx}
@@ -641,8 +677,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
     const ribCount = 5;
     return (
       <g>
-        <rect
-          className="vc-morph-rect"
+        <MorphRect
           x={g.chassisStartX}
           y={chassisY}
           width={g.chassisLengthPx}
@@ -686,8 +721,7 @@ function BodyAndChassisSvg({ g }: { readonly g: SketchGeometry }) {
   const drumLen = g.bodyLengthPx - 18;
   return (
     <g>
-      <rect
-        className="vc-morph-rect"
+      <MorphRect
         x={g.chassisStartX}
         y={chassisY}
         width={g.chassisLengthPx}
@@ -790,6 +824,8 @@ export default function VehicleSketchStage({
 
       <svg
         className="vc-svg-root"
+        width={680}
+        height={224}
         viewBox="0 0 680 224"
         role="img"
         aria-label={`Araç yandan görünüş eskizi: ${summaryText}`}

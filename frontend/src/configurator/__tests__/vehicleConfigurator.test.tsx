@@ -496,5 +496,24 @@ describe('Vehicle Configurator Rules & Exhaustive Combination Matrix', () => {
       expect(sway580Html).toContain('+15 cm');
       expect(sway580Html).toContain('Arkadan: çift teker');
     });
+
+    it('enforces iOS Safari WebKit (0,0) wheel origin, intrinsic SVG aspect ratio, and >=44px Android/iOS touch targets', () => {
+      const html = renderToStaticMarkup(
+        <VehicleConfigurator
+          selection={applyConfiguratorChange(DEFAULT_CONFIGURATOR_SELECTION, {
+            family: 'daily35_van',
+            vanVolume: '18',
+          })}
+          onChange={() => {}}
+          onToggleShowAll={() => {}}
+        />
+      );
+
+      expect(html).toContain('width="680" height="224" viewBox="0 0 680 224"');
+      expect(html).toContain('transform-origin: 0px 0px');
+      expect(html).not.toContain('transform-box: fill-box');
+      expect(html).toContain('touch-action: manipulation');
+      expect(html).toContain('min-height: 44px');
+    });
   });
 });
