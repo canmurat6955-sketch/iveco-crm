@@ -1934,18 +1934,18 @@ export default function PricingCatalogTab({ initialSector = '', allowedGroups = 
                   {sticker && (
                     <div
                       style={{
-                        width: isMobileView ? '68px' : '66px',
-                        height: isMobileView ? '50px' : '48px',
-                        borderRadius: '8px',
+                        width: isMobileView ? '96px' : '88px',
+                        height: isMobileView ? '68px' : '62px',
+                        borderRadius: '10px',
                         background: '#ffffff',
-                        border: '1.5px solid rgba(56, 189, 248, 0.55)',
-                        boxShadow: '0 3px 10px rgba(8, 15, 30, 0.18)',
+                        border: '1.5px solid rgba(56, 189, 248, 0.6)',
+                        boxShadow: '0 4px 12px rgba(8, 15, 30, 0.22)',
                         overflow: 'hidden',
                         flexShrink: 0,
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        padding: '2px',
+                        padding: '3px',
                         boxSizing: 'border-box',
                       }}
                       title={sticker.label}

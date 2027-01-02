@@ -227,15 +227,15 @@ html:not([data-theme="light"]) .vc-pill-btn:disabled {
 }
 
 .vc-model-btn {
-  padding: 7px 8px;
-  gap: 5px;
+  padding: 8px 8px;
+  gap: 6px;
 }
 
 .vc-model-thumb-wrap {
-  width: 56px;
-  height: 34px;
+  width: 82px;
+  height: 48px;
   background: #ffffff;
-  border-radius: 6px;
+  border-radius: 7px;
   padding: 2px 4px;
   display: flex;
   align-items: center;
@@ -243,7 +243,7 @@ html:not([data-theme="light"]) .vc-pill-btn:disabled {
   overflow: hidden;
   flex-shrink: 0;
   box-sizing: border-box;
-  border: 1px solid rgba(203, 213, 225, 0.7);
+  border: 1px solid rgba(203, 213, 225, 0.75);
 }
 
 .vc-pill-btn.is-selected .vc-model-thumb-wrap {
@@ -267,7 +267,7 @@ html:not([data-theme="light"]) .vc-pill-btn:disabled {
 
 @media (max-width: 480px) {
   .vc-shell {
-    padding: 10px;
+    padding: 10px 8px;
   }
   .vc-model-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -285,15 +285,16 @@ html:not([data-theme="light"]) .vc-pill-btn:disabled {
     min-height: 44px;
   }
   .vc-model-btn {
-    flex-direction: row;
-    justify-content: flex-start;
-    text-align: left;
-    padding: 6px 8px;
-    gap: 7px;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 6px;
+    gap: 5px;
+    min-height: 78px;
   }
   .vc-model-thumb-wrap {
-    width: 44px;
-    height: 30px;
+    width: 78px;
+    height: 46px;
   }
 }
 

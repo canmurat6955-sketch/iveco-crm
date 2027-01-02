@@ -518,7 +518,7 @@ describe('Vehicle Configurator Rules & Exhaustive Combination Matrix', () => {
         />
       );
 
-      expect(html).toContain('width="680" height="224" viewBox="0 0 680 224"');
+      expect(html).toContain('width="418" height="170" viewBox="54 36 418 170"');
       expect(html).toContain('transform-origin: 0px 0px');
       expect(html).not.toContain('transform-box: fill-box');
       expect(html).toContain('touch-action: manipulation');

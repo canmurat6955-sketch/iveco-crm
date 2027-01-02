@@ -21,7 +21,6 @@ const STAGE_CSS = `
 .vc-svg-root {
   width: 100%;
   height: auto;
-  aspect-ratio: 680 / 224;
   display: block;
   overflow: visible;
 }
@@ -55,10 +54,13 @@ const STAGE_CSS = `
   will-change: transform;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .vc-stage-card {
-    padding: 10px 10px 10px;
+    padding: 8px 6px 10px;
     border-radius: 12px;
+  }
+  .vc-stage-footer {
+    padding: 0 4px;
   }
 }
 
@@ -847,16 +849,44 @@ function RearAxleMiniDiagram({ kind }: { readonly kind: 'single' | 'twin' }) {
   );
 }
 
+function getStageCameraBox(g: SketchGeometry): {
+  readonly vbX: number;
+  readonly vbY: number;
+  readonly vbW: number;
+  readonly vbH: number;
+} {
+  if (g.bodyStyle === 'tractor_with_trailer') {
+    return { vbX: 54, vbY: 14, vbW: 586, vbH: 202 };
+  }
+  switch (g.family) {
+    case 'daily35_chassis':
+      return { vbX: 54, vbY: 50, vbW: 460, vbH: 156 };
+    case 'daily35_van':
+      return { vbX: 54, vbY: 36, vbW: 418, vbH: 170 };
+    case 'daily70':
+      return { vbX: 54, vbY: 46, vbW: 512, vbH: 160 };
+    case 'eurocargo':
+      return { vbX: 54, vbY: 26, vbW: 520, vbH: 180 };
+    case 'sway':
+      return { vbX: 54, vbY: 24, vbW: 386, vbH: 192 };
+    case 'tway':
+      return { vbX: 54, vbY: 28, vbW: 468, vbH: 178 };
+  }
+}
+
 export default function VehicleSketchStage({
   geometry,
   summaryText,
   badgeText,
 }: VehicleSketchStageProps) {
+  const { vbX, vbY, vbW, vbH } = getStageCameraBox(geometry);
+  const maxStageX = vbX + vbW - 6;
+
   const rightmostVehicleX = Math.max(
     geometry.chassisStartX + geometry.chassisLengthPx,
     geometry.bodyStartX + geometry.bodyLengthPx
   );
-  const windStartX = Math.min(608, rightmostVehicleX + 14);
+  const windStartX = Math.min(maxStageX - 34, rightmostVehicleX + 8);
 
   return (
     <div className="vc-stage-card" data-testid="vehicle-sketch-stage">
@@ -864,17 +894,18 @@ export default function VehicleSketchStage({
 
       <svg
         className="vc-svg-root"
-        width={680}
-        height={224}
-        viewBox="0 0 680 224"
+        width={vbW}
+        height={vbH}
+        viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`}
+        style={{ aspectRatio: `${vbW} / ${vbH}` }}
         role="img"
         aria-label={`Araç yandan görünüş eskizi: ${summaryText}`}
       >
         {/* Zemin çizgisi */}
         <line
-          x1={24}
+          x1={vbX + 4}
           y1={geometry.groundY}
-          x2={656}
+          x2={maxStageX}
           y2={geometry.groundY}
           stroke="#94a3b8"
           strokeWidth={2.4}
@@ -888,7 +919,7 @@ export default function VehicleSketchStage({
               className="vc-wind-line vc-wind-1"
               x1={windStartX}
               y1={geometry.groundY - 98}
-              x2={Math.min(666, windStartX + 48)}
+              x2={Math.min(maxStageX, windStartX + 38)}
               y2={geometry.groundY - 98}
               stroke="#38bdf8"
               strokeWidth={2.2}
@@ -896,9 +927,9 @@ export default function VehicleSketchStage({
             />
             <line
               className="vc-wind-line vc-wind-2"
-              x1={windStartX + 8}
+              x1={windStartX + 6}
               y1={geometry.groundY - 72}
-              x2={Math.min(668, windStartX + 62)}
+              x2={Math.min(maxStageX, windStartX + 48)}
               y2={geometry.groundY - 72}
               stroke="#0284c7"
               strokeWidth={2.2}
@@ -908,7 +939,7 @@ export default function VehicleSketchStage({
               className="vc-wind-line vc-wind-3"
               x1={windStartX + 2}
               y1={geometry.groundY - 46}
-              x2={Math.min(664, windStartX + 44)}
+              x2={Math.min(maxStageX, windStartX + 34)}
               y2={geometry.groundY - 46}
               stroke="#38bdf8"
               strokeWidth={2.2}
@@ -1135,6 +1166,7 @@ export default function VehicleSketchStage({
 
       {/* Özet Başlık & Arkadan Aks Görünümü */}
       <div
+        className="vc-stage-footer"
         style={{
           marginTop: 6,
           display: 'flex',

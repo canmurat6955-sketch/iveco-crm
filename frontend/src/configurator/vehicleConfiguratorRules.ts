@@ -827,7 +827,7 @@ export function computeSketchGeometry(rawState: ConfiguratorSelection): SketchGe
 
   if (s.family === 'daily35_chassis') {
     const isDoubleCab = s.daily35Variant === 'cift_kabin';
-    const cabX = 96;
+    const cabX = 72;
     const cabWidth = isDoubleCab ? 156 : 112;
     const cabHeight = 96;
     const wbExtra = s.daily35Chassis === '3450' ? 0 : s.daily35Chassis === '3750' ? 38 : 78;
@@ -863,7 +863,7 @@ export function computeSketchGeometry(rawState: ConfiguratorSelection): SketchGe
   }
 
   if (s.family === 'daily35_van') {
-    const cabX = 96;
+    const cabX = 72;
     const cabWidth = 104;
     const cargoLengthPx = s.vanVolume === '12' ? 174 : 232;
     const roofRaisePx = s.vanVolume === '18' ? 18 : 0;
@@ -896,7 +896,7 @@ export function computeSketchGeometry(rawState: ConfiguratorSelection): SketchGe
   }
 
   if (s.family === 'daily70') {
-    const cabX = 92;
+    const cabX = 72;
     const cabWidth = 116;
     const cabHeight = 100;
     const wbExtra = s.daily70Chassis === 'kisa' ? 14 : s.daily70Chassis === 'orta' ? 62 : 108;
@@ -932,7 +932,7 @@ export function computeSketchGeometry(rawState: ConfiguratorSelection): SketchGe
 
   if (s.family === 'eurocargo') {
     const isSleeper = s.eurocargoCab === 'yatakli';
-    const cabX = 84;
+    const cabX = 72;
     const cabWidth = isSleeper ? 124 : 98;
     const cabHeight = isSleeper ? 114 : 106;
     const bodyOpt = EUROCARGO_BODY_OPTIONS.find((b) => b.id === s.eurocargoBodyId);
@@ -974,7 +974,7 @@ export function computeSketchGeometry(rawState: ConfiguratorSelection): SketchGe
   if (s.family === 'sway') {
     // S-Way çekici: Yalnızca yataklı yüksek tavan kabin, otomatik vites.
     // 500 Full Plus ile 580 şasisi BİREBİR AYNIDIR ve ikisi de aynı şasi boyundaki 500 Full'den 15 cm uzundur.
-    const cabX = 76;
+    const cabX = 72;
     const cabWidth = 122;
     const cabHeight = 132;
     const chassisStartX = cabX + cabWidth;
@@ -1029,7 +1029,7 @@ export function computeSketchGeometry(rawState: ConfiguratorSelection): SketchGe
 
   // 6. T-Way Mikser & Hafriyat (10 / 12 teker)
   const is12Wheel = s.twayWheels === '12_teker';
-  const cabX = 78;
+  const cabX = 72;
   const cabWidth = 108;
   const cabHeight = 118;
   const chassisStartX = cabX + cabWidth;
